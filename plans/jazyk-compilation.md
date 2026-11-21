@@ -33,6 +33,7 @@
 - Reconciled diagram prose at generation 39 and the three PlantUML reference sections at generation 41. Their concepts are grouped as reference output under the renderer. Corrected the state-view descriptions to require an authored view, consistent with the render tests. Updated the Graphviz dependency description against the lockfile and the resolved crate build script.
 - Corrected test-case extraction to store concrete inputs and expected outcomes in criteria. The existing criterion coverage test confirmed that a quoted criterion can cover its own section. Re-anchored and updated the four existing graph requirements. The correction committed at generation 45.
 - Completed the diagram specification at generation 48, including authored intent and the updated Graphviz dependency details. The state-machine document’s authored-view correction remains in its pending reconciliation scope. The graph holds 45 entities and 663 requirements. The board has 736 reconciliation and 1,394 pair judgment goals, with no failed or parked goals.
+- Corrected the store overview to describe one graph per document set. Reconciled the store overview, storage layout and node files at generation 50. The graph holds 46 entities and 693 requirements. The board has 733 section reconciliation and 1,462 pair judgment goals.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

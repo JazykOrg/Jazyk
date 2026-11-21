@@ -8,7 +8,7 @@ configuration, aggregate reads, management commands, and grouped compilation.
 The graph store is the persistent home of the [semantic graph](./model.md). It owns
 identifiers, enforces invariants, recomputes derived data, records every change, and
 writes the typed dirtiness each commit causes. The store is deterministic code. No LLM
-runs inside it. One graph per project, edited in place, never regenerated.
+runs inside it. Each document set owns one graph, edited in place across builds.
 
 ## Storage layout
 

@@ -38,6 +38,7 @@
 - Reconciled changesets and conflicts at generation 54, derived data at 55, and validation gates at 57. Corrected the coverage and cardinality rules against the implementation. Corrected the distinction between derived findings and open change records persisted in `local/run.yaml`, then reconciled change records at generation 59.
 - Completed the graph-store specification at generation 65. Corrected the sweep documentation to preserve requirements with remaining source locations, and reconciled the correction at generation 62. The registry thresholds were checked against `bootstrap/src/limits.rs`.
 - Completed the model overview at generation 70. Corrected graph ownership, authored view provenance, ID hash inputs, and the role of optional confidence metadata against the implementation. Reused existing requirement IDs for repeated provenance rules.
+- Reconciled the criterion specification through generation 74. Updated the prose to describe the persisted stale flag and its lifecycle, as implemented by the store and consumed by the criterion derivation goal.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -58,3 +59,4 @@
 - Verified the replacement build, SHA-256 `568ca8daa7bb17e5733ed738b2f8d06ba18a7ec18df90e78521038f0d242c307`. It performed the same three staged writes on the matching generation 47 copy in 8.48 seconds, a 2× speedup. The live batch prompt now says to attach equivalent quotes to the existing requirement ID.
 - Follow-up CPU sampling on the faster artifact attributed the remaining live write cost to full store loads in conflict notice handling. Shared the trace with the Feedback agent for a follow-up fix.
 - The owner reported about 20 seconds to open setup and roughly two minutes for Jazyk Web to connect while the graph was compiling. Sent the setup store-busy error, measured local listener response and slow commit profile to the Feedback agent. The Web boot path is still under investigation.
+- Sampled the local GUI process after the page connected. The trace recorded 899 samples in pair-neighbor computation under store finding derivation. Shared it with the Feedback agent to trace the caller and establish how much of the connection delay it explains.

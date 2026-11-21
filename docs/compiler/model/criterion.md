@@ -41,13 +41,10 @@ An Order paid on day 5 is never cancelled for non-payment.
   the documents state none, `from` naming the requirement, with a ratification proposal
   toward prose like every derived fact ([provenance](../model.md#provenance)); or
   `{decree: {...}}` for a human write. Exactly one of `source` or `provenance`.
-- `statement_hash`: on a derived criterion, the hash of the owning requirement's
-  `statement` when the criterion was written, set by the store at every create, update,
-  and re-upsert. A derived criterion whose `statement_hash` no longer matches the
-  statement is stale: its evidence was written against older text, and
-  [`derive-criteria`](../goals/derive-criteria.md) reads it as `revised`. Nothing marks
-  it; the mismatch is computed. A quoted criterion carries none: its own quote anchors
-  it.
+- `stale`: the store marks a derived criterion stale when its requirement statement
+  changes. [`derive-criteria`](../goals/derive-criteria.md) reads it as `revised`.
+  Updating or re-upserting the criterion clears the mark. A quoted criterion
+  relies on its own source quote.
 - `confidence` and `reasoning`; `created` and `updated`.
 
 ## Identity
@@ -88,10 +85,9 @@ The [criteria skill](../skills/criteria.md) carries the method.
   its case is a criterion of the requirement under test.
 - [`derive-criteria`](../goals/derive-criteria.md) writes the rest for the requirements
   generation will bind, as derived facts with proposals.
-- A requirement's statement change leaves its derived criteria with a `statement_hash`
-  that no longer matches (their evidence may no longer fit) and leaves quoted ones to
-  their own quotes; deleting a requirement
-  deletes its criteria in [the sweep](../graph.md#the-sweep).
+- A requirement statement change marks its derived criteria stale and leaves quoted
+  criteria anchored to their own quotes. Deleting a requirement deletes its
+  criteria in [the sweep](../graph.md#the-sweep).
 - A criterion whose content differs from the hash its ledger test was written against
   invalidates that test ([the ledger](../../consumers/gen.md#the-ledger)).
 

@@ -36,6 +36,7 @@
 - Corrected the store overview to describe one graph per document set. Reconciled the store overview, storage layout and node files at generation 50. The graph holds 46 entities and 693 requirements. The board has 733 section reconciliation and 1,462 pair judgment goals.
 - Updated the graph mutation catalog for requirement source operations, grouping, input classification, and diagram suppressions. Reconciled atomic writes, version policy, and mutation tools at generation 53. The graph holds 46 entities and 739 requirements, with 727 section reconciliations and 1,606 pair judgments remaining. No goals failed or parked.
 - Reconciled changesets and conflicts at generation 54, derived data at 55, and validation gates at 57. Corrected the coverage and cardinality rules against the implementation. Corrected the distinction between derived findings and open change records persisted in `local/run.yaml`, then reconciled change records at generation 59.
+- Completed the graph-store specification at generation 65. Corrected the sweep documentation to preserve requirements with remaining source locations, and reconciled the correction at generation 62. The registry thresholds were checked against `bootstrap/src/limits.rs`.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

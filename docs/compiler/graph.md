@@ -847,9 +847,9 @@ settles below), each a generation; a sweep with nothing to do writes nothing. Th
 commit's reply lists the sweep's actions, so a serving or a frontend can say what a
 commit swept. Nothing waits for the next build: the graph is honest between builds.
 
-- A requirement whose source section disappeared and was not re-anchored during
-  reconcile is deleted by the store, journaled. Its criteria go with it, and a quoted
-  criterion whose own section disappeared goes the same way.
+- The sweep removes disappeared source locations unless alignment still proposes them.
+  It deletes a quoted requirement and its criteria when no source location remains.
+  A quoted criterion whose own section disappears is also deleted.
 - A requirement whose `statement` changed marks its derived criteria revised
   (`criterion-revised`, via `requirement`): the evidence was written against the old
   text. An anchor named by a pending

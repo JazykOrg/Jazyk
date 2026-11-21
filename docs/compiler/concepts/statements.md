@@ -315,8 +315,9 @@ statement: The shop confirms checkout within 2 seconds.
   (a slide, a chapter, a department, a service), not a software vocabulary imposed on
   it.
 - Stable. Re-reading an unchanged sentence yields the same statement, so the upsert
-  lands on the existing requirement (the natural key is the source section plus the
-  punctuation-insensitive statement, see [identity](../model/requirement.md#identity)).
+  lands on the existing requirement. The natural key is the punctuation-insensitive
+  statement within its entity scopes. An upsert unions matching source locations
+  ([identity](../model/requirement.md#identity)).
   Rewording an existing requirement is `update_requirement` on its id, never a second
   upsert. A key deleted and recreated across builds is `unstable-extraction`; see
   [flip detection](../reconciler.md#flip-detection).

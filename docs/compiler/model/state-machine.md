@@ -104,7 +104,7 @@ through the diagnostic and answered in prose.
 - The `state` view kind renders the machine: `[*] --> <initial>` when the machine has an
   initial state, then one arrow per transition from `from` to `to`, labeled with the
   trigger and the guard in brackets. A machine with no initial state draws no `[*]` arrow.
-  One `state` view derives per machine by default. See
+  An authored `state` view selects the machine to render. See
   [authored diagrams](./view.md#membership).
 - The `timing` view kind reads the machine plus the subject's `quality` requirements that
   carry a time `measure`: the lane shows the states the measure governs. Timing views are

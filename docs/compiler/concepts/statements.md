@@ -254,21 +254,20 @@ same way: each element and each arrow is a claim about the subject. See
 
 ## Test cases state obligations
 
-A documented test case is a behavior contract on the subject under test. Concrete input
-with expected output is a triggered obligation: extract it, with the input and the
-expected output in the statement. E.g.:
+A documented test case supplies a criterion for the requirement it exercises.
+Record the concrete input and expected output in the criterion's statement.
+If the case implies a rule that has no requirement, record the rule first.
+E.g.:
 
 ```
 quote: Test the following input:
 statement: Given the input lines `321`, `654`, `453`, the sort utility outputs `321`, `453`, `654`.
 ```
 
-- The quote anchors to the case's lead-in line; the concrete values ride in the
-  statement.
-- The subject is the system under test, never the test file or the suite. A test
-  document describes the subject's behavior; its cases reference the same entity the
-  main document introduced.
-- A test-case section is never non-normative.
+- The criterion quotes the case's lead-in line and carries the concrete values.
+- The case concerns the system under test. Its requirement references the same
+  subject entity the main document introduced.
+- A test-case section is normative. A quoted criterion can cover the section.
 
 ## Wording
 

@@ -163,8 +163,8 @@ The kinds, with what each reads from the graph:
   action on the `yes` branch, the rest on the `no` branch. `start` and `stop` frame the
   flow.
 - `state`: the derived state machine of the view's subject entity: `[*] -->` the initial
-  state, one `from --> to : trigger [guard]` line per transition. The default is one per
-  entity that has a machine ([derivation](./model/state-machine.md#derivation)). E.g.:
+  state, one `from --> to : trigger [guard]` line per transition. An authored state view
+  selects the entity whose machine it shows ([derivation](./model/state-machine.md#derivation)). E.g.:
 
   ```
   @startuml
@@ -334,18 +334,19 @@ One renderer for the whole catalog, in process.
 
 - `plantuml-little = "=1.2026.2-4"`: a pure-Rust reimplementation of PlantUML with
   byte-exact SVG parity against the Java release, verified by its reference suite,
-  covering every kind in the catalog. Graphviz is linked as the
-  `graphviz-anywhere = "=0.2.5"` prebuilt static archive. The archive comes through the
-  crate's own opt-in path: `bootstrap/.cargo/config.toml` sets
-  `[env] GRAPHVIZ_ANYWHERE_ALLOW_DOWNLOAD = "1"`, and the crate version pins the download
-  to the `v0.2.5` release assets (macOS universal, Linux x86_64 and aarch64, Windows).
+  covering every kind in the catalog. Native rendering uses the
+  transitive `graphviz-anywhere` dependency, locked at `0.2.6` in `bootstrap/Cargo.lock`.
+  Native builds try a configured library and local assets before downloading the
+  matching release asset. The fallback is enabled by the dependency by default.
+  `GRAPHVIZ_ANYWHERE_DIR` selects a local library and
+  `GRAPHVIZ_ANYWHERE_NO_DOWNLOAD=1` disables the fallback.
   No Java, no external tool, nothing to install. The conversion runs the crate's
   parser, layout, and SVG stages directly, never its filesystem preprocessor, so no
   `!include` or `%load_json` reads a file.
 - `resvg = "0.48"` rasterizes `.svg` to `.png`, with system fonts loaded
   (`fontdb.load_system_fonts()`) so text measures as a viewer would draw it.
-- `plantuml-little` and `graphviz-anywhere` are pinned exactly (`=`); `resvg` is pinned
-  to its `0.48` line. A bump is a deliberate change: the reference graph and the
+- `plantuml-little` is pinned exactly (`=`), the lockfile resolves `graphviz-anywhere`,
+  and the `resvg` dependency uses the `0.48` line. A bump is a deliberate change: the reference graph and the
   fixtures re-render and the diffs are reviewed.
 
 The seam is one function:

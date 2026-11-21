@@ -165,8 +165,9 @@ rerun before concluding. The scorecard keeps history for exactly this comparison
 
 ## Results file
 
-Every run writes `<set-id>/benchmark/results.yaml` in the log directory, one entry per graded configuration
-(agent profile, plus the model under the `embedded` profile):
+A measured embedded benchmark run writes `<set-id>/benchmark/results.yaml` in the log directory.
+Entries are keyed by model. Filtered runs can update an entry. Unmeasured runs leave it intact.
+The MCP agent report writes to the machine-wide history. Each results file entry includes:
 
 - the workflow verdicts, tier scores, efficiency, throughput, and each case's score,
   rounds, tokens, and first failing check, per codec,
@@ -231,9 +232,9 @@ path, so an agent's grade sits in the same table as an endpoint's.
 
 ## Machine-wide history
 
-Every run also appends one entry to `~/.jazyk/benchmarks/history.yaml`, keyed by
-nothing and never overwritten: model, endpoint, `gradedAt`, `caseSetHash`, and the
-per-codec report. Grades outlive the project that produced them, so a model graded
+A measured, unfiltered embedded benchmark or an MCP agent report appends one entry
+to `~/.jazyk/benchmarks/history.yaml`. Entries are append-only and contain the model,
+endpoint, `gradedAt`, `caseSetHash`, and the per-codec report. Grades outlive the project that produced them, so a model graded
 once is comparable everywhere, and endpoint variance shows up as history instead of
 overwriting itself.
 

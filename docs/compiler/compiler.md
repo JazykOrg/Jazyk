@@ -125,13 +125,13 @@ external agent given `--write`.
 
 ### The renderer
 
-The [renderer](./diagrams.md) draws every view on every commit: one
-[emitter](./diagrams.md#the-emitters) per view kind, each a pure function of the store
-snapshot and the view, writing `<out>/derived/diagrams/<kind>/<slug>.puml` and `.svg`, with
-`.png` on request. Diagrams are projections. There are no diagram elements in the graph,
-and a rendering cannot drift from it because every build recomputes it. Rendering runs
-in process (`plantuml-little`, `resvg`): no Java, no external tool. See
-[the renderer](./diagrams.md#the-renderer).
+The [renderer](./diagrams.md) evaluates every view on each commit and regenerates
+changed output. One [emitter](./diagrams.md#the-emitters) per view kind computes
+PlantUML from the store snapshot and the view. Outputs are
+`<out>/derived/diagrams/<kind>/<slug>.puml` and `.svg`, with `.png` on request.
+Diagrams project graph facts. The default renderer uses `plantuml-little` and
+`resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native
+PlantUML binary. See [the renderer](./diagrams.md#the-renderer).
 
 ### The control plane
 
@@ -139,8 +139,10 @@ The [control plane](./control-plane.md) decides whether anyone may act and who i
 acting: everything in `auto` mode, only released work in `manual`
 ([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
 worker registry are files in the out directory, so every frontend reads the same
-policy. Nothing claims work: builds, sessions, and agents work the same board at once,
-and the first commit wins ([workers and open work](./control-plane.md#workers-and-open-work)).
+policy. Builds, sessions, and agents can open the same work concurrently.
+Commits serialize publication. Later commits replay against the current graph,
+preserve disjoint fields, and report overwrites
+([workers and open work](./control-plane.md#workers-and-open-work)).
 
 ### The ACP bridge
 
@@ -162,9 +164,9 @@ One build, from `jazyk compile` to the verdict:
 open the store → parse → align → dirty set → derive the board → sessions and commits,
 re-deriving after each → checks → verdict
 
-- Open the store for the build and register the build's run. A store of another version is
-  archived and the graph starts empty. The first build is not special: it is
-  reconciliation against an empty graph.
+- Open the store and register the build. Upgrade the immediately preceding store version
+  in place. Open newer versions read-only. Archive older versions and start with an empty
+  graph. The first build reconciles against an empty graph.
 - Parse every document into its section tree ([parsing](./parsing.md)), align the trees
   across all documents ([alignment](./alignment.md)), and compute the
   [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an

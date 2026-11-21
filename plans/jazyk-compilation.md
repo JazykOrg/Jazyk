@@ -24,6 +24,9 @@
 - Committed the build lifecycle and selected-build semantics at generation 13. Checkpointed compile and garbage-collection scheduling at generation 14.
 - Checkpointed edit paths at generation 15. Compared convergence with `bootstrap/src/board/readiness.rs`, `bootstrap/src/reconcile/build_loop.rs`, and `bootstrap/src/cli/build.rs`. The build checks before computing the verdict, and its verdict follows mandatory work. `jazyk check` separately fails on open unsuppressed error diagnostics. Corrected the convergence specification and committed it to the graph at generation 17. Deterministic checks were reconciled at generation 18.
 - Completed all sections in `docs/compiler/compilation.md` at generation 21. Corrected the same convergence wording in the compiler overview, which is the next reconciliation batch. The graph holds 29 entities and 325 requirements. The board includes 787 remaining section reconciliations and 594 pair judgments.
+- Reconciled the compiler overview at generation 22. Corrected the renderer summary to describe changed-output rendering and the native PlantUML override. Corrected commit coordination to describe preservation of disjoint fields and overwrite reporting. Reconciled those sections at generation 25.
+- Corrected lifecycle store admission to distinguish the immediately preceding version, newer read-only stores, and archived older stores. Checked the policy in `bootstrap/src/store/files.rs`.
+- Completed the compiler overview document at generation 27. The graph holds 29 entities and 404 requirements. There are 775 remaining section reconciliations and 767 pair judgments, with zero failed or parked goals.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -35,3 +38,6 @@
 - Sent the Feedback agent an example of the per-mutation overhead in a three-section benchmark batch and asked about a compact batch API.
 - The changed-line gate caught an uncovered adjacent claim after a prose edit changed its line wrapping. Adding the missing claim with a quote spanning that line passed. The investigation did not establish a gate bug.
 - Ordered JSON-RPC arrays returned a result for every mutation. In the build lifecycle batch, arrays of 7, 22, and 12 writes took 5.2, 24.57, and 19.1 seconds. Sent the timings to the Feedback agent to investigate server-side cost.
+- Restarted the stdio serving on validated local build `0.2.2+202.g74a91f4`. The compiler overview's prose-only prompt omitted blob guidance. On fresh copies of the project docs and configuration, source diagrams went from four ready before extraction on the previous binary to zero ready on the new one.
+- Sent pair-candidate scale data to the Feedback agent at generation 21. The board held 594 pair judgment goals and 143 edge declaration goals after extracting 325 requirements.
+- Sampled judgment candidates at generation 24. Of 675 pairs, 93 linked different documents, and 65 of those scored 3. Shared stems produced both genuine overlap and unrelated candidates. Sent examples to the Feedback agent.

@@ -34,6 +34,7 @@
 - Corrected test-case extraction to store concrete inputs and expected outcomes in criteria. The existing criterion coverage test confirmed that a quoted criterion can cover its own section. Re-anchored and updated the four existing graph requirements. The correction committed at generation 45.
 - Completed the diagram specification at generation 48, including authored intent and the updated Graphviz dependency details. The state-machine document’s authored-view correction remains in its pending reconciliation scope. The graph holds 45 entities and 663 requirements. The board has 736 reconciliation and 1,394 pair judgment goals, with no failed or parked goals.
 - Corrected the store overview to describe one graph per document set. Reconciled the store overview, storage layout and node files at generation 50. The graph holds 46 entities and 693 requirements. The board has 733 section reconciliation and 1,462 pair judgment goals.
+- Updated the graph mutation catalog for requirement source operations, grouping, input classification, and diagram suppressions. Reconciled atomic writes, version policy, and mutation tools at generation 53. The graph holds 46 entities and 739 requirements, with 727 section reconciliations and 1,606 pair judgments remaining. No goals failed or parked.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -51,3 +52,5 @@
 - Sampled the running release binary during the levels batch. In roughly 1,832 main-thread samples, 1,062 were in overlap-warning handling beneath a full store load. Finding derivation and pair scoring dominated this path. Shared the profile with the Feedback agent for a targeted performance fix.
 - Identified conflicting guidance in the reconcile prompt about reused facts. Sent the sibling-creation versus source-attachment contradiction to the Feedback agent, along with the implementation and the requirement-discovery limitation.
 - Prepared two identical disposable copies of the generation 47 graph for a before/after warning-path comparison. The baseline binary completed three identical staged requirement writes in 16.98 seconds. No graph commit was made in the copies.
+- Verified the replacement build, SHA-256 `568ca8daa7bb17e5733ed738b2f8d06ba18a7ec18df90e78521038f0d242c307`. It performed the same three staged writes on the matching generation 47 copy in 8.48 seconds, a 2× speedup. The live batch prompt now says to attach equivalent quotes to the existing requirement ID.
+- Follow-up CPU sampling on the faster artifact attributed the remaining live write cost to full store loads in conflict notice handling. Shared the trace with the Feedback agent for a follow-up fix.

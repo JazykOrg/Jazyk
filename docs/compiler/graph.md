@@ -285,21 +285,20 @@ sources, and ledger committed; machine state remains local.
 
 ## Mutations
 
-A mutation is one operation on the graph. The full set:
+A mutation is one operation on the graph. Sessions stage operations through the
+[write tools](./tools.md#write-tools) and [view tools](./tools.md#view-tools).
 
-- `upsert_entity`, `update_entity`, `delete_entity`, `merge_entities`
-- `upsert_requirement`, `update_requirement`, `delete_requirement`
-- `upsert_criterion`, `update_criterion`, `delete_criterion`
-- `upsert_view`, `update_view`, `delete_view`
-- `place_anchor`, `orphan_anchor`
-- `report_diagnostic`, `update_diagnostic`, `resolve_diagnostic`
-- `set_coverage`
-- `edit_doc_prose`
-- `edit_fact`, `retract_decree`, `bump_limit`
+- Entity tools create, update, delete, merge, group, and dissolve entities.
+  `retract_entity_mention` removes an independently sourced mention.
+- Requirement tools create, update, delete and merge obligations.
+  `add_requirement_source` and `remove_requirement_source` manage source locations.
+- Criterion and view tools create, update and delete their respective nodes.
+  Diagram coverage tools can record or remove a suppression.
+- Anchor tools place or orphan anchors. Input tools classify files and record coverage.
+- Diagnostic tools report, update and resolve findings.
 
-Sessions reach the first six groups as [write tools](./tools.md#write-tools) and
-[view tools](./tools.md#view-tools). The last two groups are human paths: the
-[chat tools](./tools.md#chat-tools) and the GUI inspector stage them. `mark_goal_done` and
+Dual-write operations can stage `edit_doc_prose`. The [chat tools](./tools.md#chat-tools)
+and GUI inspector also stage fact edits, decree retractions, and limit bumps. `mark_goal_done` and
 `mark_goal_failed` are not mutations: they record goal resolutions in the journal and
 clear or keep change records ([goal tools](./tools.md#goal-tools)). Relationships, state
 machines have no mutation at all: they are

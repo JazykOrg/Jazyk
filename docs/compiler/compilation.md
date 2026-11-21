@@ -334,16 +334,13 @@ Unfinished work files no diagnostic: it is open work, and the verdict counts it.
 
 ## Convergence
 
-The build is done when both goal classes derive empty of open mandatory goals, no
-`goal-failed` diagnostic is open, and the checks are clean: every finding is recorded as a diagnostic or a goal, and no
-section with a body of its own is left `unprocessed`. Idempotence is what makes this a
-fixed point rather than a loop: a session that re-derives an unchanged conclusion stages
-a no-op upsert, no mutation lands, and that branch of the cascade dies.
+The build runs deterministic checks before deriving its verdict. The checks record
+findings as diagnostics, and unprocessed sections remain reconciliation work.
+Idempotent upserts leave unchanged conclusions in place without opening another cascade.
 
 The verdict in `local/build.yaml` is `verdict: {state, open, failed, blocked, optional}`:
 
-- `converged` when no open or failed mandatory goal of either class remains and the
-  checks are clean. The counts ride with it: `blocked` (goals waiting on a human:
+- `converged` when no open or failed mandatory goal of either class remains. The counts ride with it: `blocked` (goals waiting on a human:
   unanswered prompts, ratification proposals, gated releases) and `optional` (standing
   advice). Printed as `converged, 2 blocked, 1 optional advised`.
 - `incomplete` otherwise, with `open` (open mandatory goals, those this build parked

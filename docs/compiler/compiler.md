@@ -19,8 +19,8 @@ downstream (generated code, tests, tickets, triage, pictures) stays bound. See
 
 Compilation is a goal board. The harness derives goals from the documents and the graph,
 and one agent resolves them in sessions, one goal batch at a time. A build is converged
-when no mandatory goal is open or failed and the checks are clean. A rebuild with no
-changes derives zero goals and makes zero LLM calls.
+when no mandatory goal is open or failed. The build reports diagnostics alongside the
+verdict. A rebuild with no changes derives zero goals and makes zero LLM calls.
 
 ## Division of labor
 

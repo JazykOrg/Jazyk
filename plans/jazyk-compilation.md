@@ -21,6 +21,9 @@
 - Committed benchmark replay, case filtering, and project snippets at generation 8.
 - Corrected benchmark result persistence against `bootstrap/src/benchmark/run.rs`, `bootstrap/src/benchmark/results.rs`, and `bootstrap/src/mcp/benchmark.rs`. Measured embedded runs write model-keyed results, filtered runs can update the local result, unmeasured runs preserve it, and the MCP report appends machine-wide history. Committed the result, scoring, and MCP benchmark sections to the graph at generation 10.
 - Corrected the machine-wide history section to name measured unfiltered embedded runs and MCP agent reports as writers. Committed history, graded skills, and deterministic grading at generation 12.
+- Committed the build lifecycle and selected-build semantics at generation 13. Checkpointed compile and garbage-collection scheduling at generation 14.
+- Checkpointed edit paths at generation 15. Compared convergence with `bootstrap/src/board/readiness.rs`, `bootstrap/src/reconcile/build_loop.rs`, and `bootstrap/src/cli/build.rs`. The build checks before computing the verdict, and its verdict follows mandatory work. `jazyk check` separately fails on open unsuppressed error diagnostics. Corrected the convergence specification and committed it to the graph at generation 17. Deterministic checks were reconciled at generation 18.
+- Completed all sections in `docs/compiler/compilation.md` at generation 21. Corrected the same convergence wording in the compiler overview, which is the next reconciliation batch. The graph holds 29 entities and 325 requirements. The board includes 787 remaining section reconciliations and 594 pair judgments.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -30,4 +33,5 @@
 - Before release, four source diagram goals surfaced as ready while semantic extraction was gated. After release, the scheduler chose the root prose batch first. The Feedback agent reproduced the readiness bug and reported a patch in an isolated worktree. The compiling process still uses the previous binary.
 - The clean worktree resolved `jazyk` to Homebrew, whose binary rejected `--all-tools`. The explicit launcher `~/bin/jazyk` exposed the expected MCP version.
 - Sent the Feedback agent an example of the per-mutation overhead in a three-section benchmark batch and asked about a compact batch API.
-- The changed-line gate required a single quote to span a line containing parts of two sentences. An expanded quote passed. Sent the case to the Feedback agent.
+- The changed-line gate caught an uncovered adjacent claim after a prose edit changed its line wrapping. Adding the missing claim with a quote spanning that line passed. The investigation did not establish a gate bug.
+- Ordered JSON-RPC arrays returned a result for every mutation. In the build lifecycle batch, arrays of 7, 22, and 12 writes took 5.2, 24.57, and 19.1 seconds. Sent the timings to the Feedback agent to investigate server-side cost.

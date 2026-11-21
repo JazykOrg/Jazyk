@@ -524,8 +524,8 @@ The gates:
 - A requirement must reference at least one entity.
 - `edges` are directional (`a` acts on `b`), `a` and `b` are distinct, and both are among
   the requirement's own `entities`. `type`, when given, is a
-  [relationship type](./model/relationship.md#types); `cardinality`, when given, is one
-  of `1`, `0..1`, `1..*`, `*`.
+  [relationship type](./model/relationship.md#types). The optional `cardinality` is
+  `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.
 - `transition.subject` must exist and be among the requirement's `entities`; `from` and
   `to` are non-empty state names. See [transition](./model/requirement.md#transition).
 - A view's `kind` is from the [catalog](./model/view.md#kinds), its `title` is
@@ -554,8 +554,8 @@ batch's target sections, every stale anchor in the batch is addressed (its quote
 again, or a staged mutation re-records it under its natural key, revises it, or deletes
 it), every dirty section carries a coverage mark (staged or already recorded; enforced
 for the explicit `done` only, see [budgets](./sessions.md#budgets)), and a `covered`
-claim is honest. A section may be claimed `covered` only when at least one requirement
-is sourced from it. A section with nothing to extract is `non-normative` with a note,
+claim is honest. For prose sections, a requirement or criterion sourced from the section
+can support a `covered` claim. A section with nothing to extract is `non-normative` with a note,
 never silently `covered`. This stops a session from dropping a rejected requirement and
 claiming the section anyway, and from skimming past declarative prose without extracting
 ([declarative prose states obligations](./concepts/statements.md#declarative-prose-states-obligations)).
@@ -628,8 +628,9 @@ a goal.
 ### Change records
 
 A change record is one finding of that computation: which goal kind it feeds, its
-subject, and the evidence, which becomes the goal's `change`. It lives in memory for one
-derivation and is never written.
+subject, and the evidence, which becomes the goal's `change`. Findings without a
+local commit cause are re-derived in memory. Open records caused by local commits
+persist in `local/run.yaml`.
 
 ```yaml
 kind: section-dirty

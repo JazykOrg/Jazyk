@@ -29,6 +29,7 @@
 - Completed the compiler overview document at generation 27. The graph holds 29 entities and 404 requirements. There are 775 remaining section reconciliations and 767 pair judgments, with zero failed or parked goals.
 - Completed the containment levels and grouping document at generation 29. The graph holds 31 entities and 446 requirements.
 - Completed the statements specification at generation 34. Corrected its stale source-section natural key wording to match normalized statement plus entity scope in `bootstrap/src/tools/requirements.rs`. Used source attachment for repeated obligations and confirmed persisted multi-source coverage. The graph holds 34 entities and 510 requirements. The board has 759 section reconciliations and 1,003 pair judgments remaining, with no failed or parked goals.
+- Completed the context specification at generation 37. Verified that its repeated document-set requirements attached to existing IDs with the matching source excerpts. The graph holds 36 entities and 568 requirements. The next batch starts the diagram specification.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

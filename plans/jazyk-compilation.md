@@ -58,6 +58,10 @@
 - Completed all session prose at generation 115 and all nine site sections at 125. Corrected the site asset scope and workflow triggers against source. No site files or workflow behavior changed.
 - Completed GUI scope at generation 131, with 19 covered sections and one navigation-only pointer to the separate editor project. The generation specification has 30 covered sections and one edited source-location tail pending.
 - Clarified binding selector reuse and deliverable-relative paths. Keep valid existing test names and selectors after inspecting the behavior they cover. Corrected reverse-compilation inventory to describe the bounded, tests-first file package. Deterministic extraction of module boundaries, public interfaces and entry points remains an implementation gap.
+- Completed all 31 generation sections at 134 and all nine bind sections at 141. Clarified draft landing and later reconciliation, MCP setup and named-batch selection, and docsgen scheduling and level links. The edited MCP intro and docsgen sections are being reconciled.
+- Verified and repaired binding after a secondary criterion test is renamed. The quoted contract requires rebinding missing legacy programmatic cases. The focused regression, native suite (1385 passed, four ignored), WASM, Clippy, and isolated release build passed. The signed repair commit is `a04b2ca1`.
+- Preserved the intended draft-recording safety contract. If draft metadata cannot persist, current submission can leave changed or untracked content and consume approval. A repair needs durable receipt ordering, retryable release and protection for author edits.
+- Preserved authored-only diagram intent. Docsgen can synthesize links for a derived state machine without an authored state view. The candidate repair removes those fallback links and verifies that the machine remains available independently.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

@@ -83,7 +83,7 @@ separated; each adds its tools to the union:
   out the binding, generation, and verification lifecycles, which need a shell
   ([chat in a tab](./wasm.md#chat)).
 
-Every serving includes the [read tools](../compiler/tools.md#read-tools) (`load`,
+Graph-facing servings include the [read tools](../compiler/tools.md#read-tools) (`load`,
 `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`,
 `get_view`, `diagnostics`), [`report_feedback`](../compiler/tools.md#feedback-tool),
 [`report_spend`](../compiler/tools.md#spend-tool) (what an external agent's run
@@ -132,8 +132,9 @@ On a compile serving, `done` is the one finishing call: the session prompt says
 ## MCP into ACP sessions
 
 When jazyk creates an [ACP session](./acp.md#worker-sessions), it injects one MCP
-server into it: `jazyk mcp` with the batch's toolsets and flags. The flags exist for
-this spawning path and are not for standalone servings:
+server into it: `jazyk mcp` with the batch's toolsets and flags. Worker-specific
+flags use the surrounding run or batch context. Standalone servings can also use
+`--all-tools`.
 
 - `--ephemeral`: the serving belongs to one session. It does not register in the
   [worker registry](../compiler/control-plane.md#workers-and-open-work) (the session is not
@@ -215,15 +216,15 @@ packages constrain what the agent can do.
 
 Every coding agent that reads MCP configuration can run jazyk's tools without the
 [IDE proxy](./acp.md#the-ide-proxy): its config gets one server entry named `jazyk`
-serving `jazyk mcp all`. `.mcp.json` is the canonical project file: every project
-setup writes the `jazyk` entry there too, whichever agents are chosen, because
-Claude Code, VS Code, and jazyk's own [agent context](./agent-context.md#mcp-servers)
-read it. A row's own file is written only for an agent that does not read
-`.mcp.json`. The setup also keeps the [jazyk section of
-`AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) current. The [launcher](./cli.md#ide-agents) and
-[`jazyk init`](./cli.md#jazyk-init) write these entries, and
-[`jazyk setup`](./cli.md#jazyk-setup) lists and removes them; each agent has a setup
-name.
+serving `jazyk mcp all`. Project checklist setup through
+[`jazyk init`](./cli.md#jazyk-init) and [`jazyk setup`](./cli.md#jazyk-setup) writes
+the canonical `.mcp.json` entry. Claude Code, VS Code, and Jazyk's
+[agent context](./agent-context.md#mcp-servers) read that file. A selected row adds
+its own file when the agent needs one. Setup also keeps the [Jazyk section of
+`AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) current.
+The [launcher](./cli.md#coding-agents) configures the selected coding agent's file
+and any approval it needs. Each agent has a setup name, and `jazyk setup` lists
+and removes the managed entries.
 The command in every entry follows the [registration rule](./acp.md#registration):
 `jazyk` when that name on `PATH` is this binary, the absolute path otherwise, with a
 warning that the entry breaks when the binary moves.
@@ -376,11 +377,11 @@ Omit `filter` to inspect the board and its `readyCount`.
 1. Ask for work: `goals`, `binding_tasks`, `generation_tasks`, or
    `verification_tasks`. An empty answer is an answer, not an error; the board
    carries the build verdict when no goal is open.
-2. Begin: `begin_goals` opens the next ready batch, the named batch, or the named
-   goals as one batch; `begin_binding`, `begin_generation`, `begin_verification`
-   claim one row each. The reply is the batch's contract: the assembled prompt as
-   `instructions` and the loaded set as `package` for goals, the package for the
-   rest.
+2. Begin: `begin_goals` opens the next ready batch, the named batch, or the
+   scheduled batch containing all named goals. `begin_binding`, `begin_generation`,
+   and `begin_verification` claim one row each. The reply is the batch's contract.
+   Goal batches return the assembled prompt in `instructions` and the loaded set
+   in `package`. Ledger calls return the row package.
 3. Do the work: a goal batch stages graph writes and marks each goal
    `mark_goal_done` with a one-line justification (or `mark_goal_failed` with a
    reason); binding searches the deliverable and writes the missing test; generation
@@ -413,11 +414,11 @@ notice it prints (`--once` for a single blocking wake-up), or call `await_change
 
 ### Watching edits
 
-An agent edits project files with its own tools. Jazyk has no edit tool of its own
-for them and needs none: the [dirty set](../compiler/reconciler.md#dirty-set) is
-computed from content hashes on disk, so the next build sees every edit, whatever
-wrote it. The serving watches so the agent sees the effect of an edit at once,
-before any build.
+An agent edits project files with its own tools or the project edit tools the
+serving exposes. Writable chat offers guarded prose edits through `write_document`.
+The [dirty set](../compiler/reconciler.md#dirty-set) uses on-disk content hashes,
+so the next build sees edits from either path. The serving watches so the agent
+sees their effect before a build.
 
 - A native serving watches the project root with native file events from its first
   request until it exits. A file counts when it is `.jazyk/jazyk.toml` or a `docs`

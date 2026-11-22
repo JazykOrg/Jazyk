@@ -132,5 +132,5 @@ a scratch project and diff the drafts against the human documents.
 
 ## Obligation locations
 
-Reverse compilation searches existing obligations and attaches supporting locations
-instead of creating a requirement for each sentence.
+Draft submission saves the proposed prose. Reconciliation searches for existing
+obligations and attaches equivalent draft quotes as additional source locations.

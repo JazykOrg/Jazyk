@@ -5,13 +5,12 @@ prose and builds a graph; this consumer reads the graph, through the
 [loaded set](../compiler/context.md#the-loaded-set) and the
 [read tools](../compiler/tools.md#read-tools), and produces pages, rendered diagrams,
 reports, and proposals that improve the prose. Nothing is written to a source file
-without human review. Every output on this page is deterministic (no LLM runs), so it is
-always as fresh as the graph: after every commit, during builds, and on builds that park
-work alike.
+without human review. The outputs are deterministic. `jazyk docsgen` renders them on
+demand. Compilation renders them during finalization, including a build that parks work.
 
 ## The requirements document
 
-Every committed changeset renders one human-readable document per entity into
+A docsgen run renders one human-readable document per entity into
 `<out>/derived/docsgen/<entity-slug>.md`. `jazyk docsgen` renders the same pages on demand
 ([CLI](../frontends/cli.md#jazyk-docsgen)). A page whose entity is absent from the graph
 is pruned, so a link never lands on a dead page; a merged entity's page is pruned with it
@@ -24,7 +23,7 @@ The page, in order:
   containment line, the `parent` and the children as links to their pages
   ([containment](../compiler/model/entity.md#containment)); the level line, a link to
   the level page of the parent (the scope root's for a parentless entity) when that
-  level has a page, and, for an entity with a level of its own (two or more children),
+  level has a page, and, for an entity with a level of its own (at least one child),
   a link to its own [level page](#level-pages); the `attributes` (name, type, value, each with its
   provenance). An entity whose provenance is `derived` or `decree` says so last in
   the header and links to its proposal. The requirements documents link among

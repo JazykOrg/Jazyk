@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-existing-projects-4t6j
+statement: Read only current .jazyk/jazyk.toml as config. Never automatically backfill or convert old project layouts. Manual example conversion and old-folder setup preserve original files. Reset archives selected store only.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/existing-projects
+  quote: The runtime reads only `.jazyk/jazyk.toml`. It does not backfill old projects, convert root configs, or migrate graphs. Repository examples and bundled demos are converted manually. Opening an old folder leaves its files unchanged and shows setup until the user defines document sets. A graph reset archives only the selected set's store. Configuration and other sets remain in place.

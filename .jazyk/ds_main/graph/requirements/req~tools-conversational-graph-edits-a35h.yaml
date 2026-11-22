@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-graph-edits-a35h
+statement: edit_graph applies one ordered atomic graph transaction under one shared budget, prohibiting lifecycle, task, file, nested and human-answer calls. Validation or commit failure saves none; success returns per-entry outcomes, generation and pending work.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    `edit_graph` takes `edits`, a non-empty ordered list of `{tool, arguments}`.
+    Each entry calls an authored graph mutation tool. It validates and stages all
+    entries in one session and commits them as one atomic changeset. The mutation
+    budget applies to the entire list. Nested transactions, lifecycle tools, task
+    execution, file writes, and human-answer tools are not entries. Prose dual writes
+    use their dedicated tools. Results contain each entry's reply, `committed`, the
+    new `generation`, and any pending reconciliation effects. Failed validation or
+    commit saves none of the transaction's graph mutations.

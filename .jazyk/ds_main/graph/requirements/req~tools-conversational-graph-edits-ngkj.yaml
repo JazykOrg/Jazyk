@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-graph-edits-ngkj
+statement: Authorized writable chat can commit individual graph edits without opening a compiler batch or requiring a release. Reviews stay read-only and graph edits search before creation.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Writable chat exposes the authored graph mutation tools for entities,
+    requirements, criteria, views, input classification, coverage, anchors, and
+    findings. A single call outside a goal batch commits immediately. No compiler
+    goal, `begin_goals`, or workflow release is needed. Reads and reviews remain
+    read-only requests. Within authorized work, the agent may make relevant graph
+    repairs without asking for a separate build. Search before creating nodes and
+    explain the edit's reason and downstream work.

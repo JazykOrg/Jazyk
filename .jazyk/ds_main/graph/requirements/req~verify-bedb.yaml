@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-bedb
+statement: Verification is mandatory tier-four compile work scoped to one ledger row.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 4. - Unit: one ledger row. Goal id `g:verify:req:<stem>-<hash>`. - Skill: none.'

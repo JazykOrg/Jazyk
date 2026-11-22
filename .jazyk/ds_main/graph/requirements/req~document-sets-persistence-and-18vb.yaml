@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-persistence-and-18vb
+statement: Removed IDs are never silently reused. An orphan store appears for recovery and implies no membership. Set archive/reset and mismatch must preserve project config and other stores.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Removed IDs cannot be silently reused for an unrelated set. An externally deleted definition leaves an orphaned store visible for recovery; do not infer new memberships from it. - Archive/reset operations target a set store, never the enclosing `.jazyk` folder. A graph-version mismatch must not archive the config or other sets.

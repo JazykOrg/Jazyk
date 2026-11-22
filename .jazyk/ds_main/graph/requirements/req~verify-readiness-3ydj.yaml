@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-readiness-3ydj
+statement: Tier-four verification waits for tiers zero through two, the entity's mandatory diagram review, requirement or entity binding and entity generation.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/readiness
+  quote: '- Tier 4 waits for open or parked work in tiers 0, 1, and 2 and mandatory diagram review for the entity''s area ([tiers](../reconciler.md#tiers)). Verification also waits for binding on the requirement or its entity and generation on the entity ([readiness](../reconciler.md#readiness)).'

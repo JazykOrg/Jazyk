@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-persistence-and-94br
+statement: Remove archives the set definition and detaches while retaining store and files; restore validates names/paths and keeps identity, dirtying changes made while detached. Purge destroys only retained set state and definition.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Remove set saves its definition in `removed-sets/<id>.toml`, detaches it from config, and retains its store. Restore validates the saved paths/name and attaches the same ID; files changed while detached are dirty on restore. A separate purge action explicitly deletes retained state and the saved definition. Neither action deletes docs or source.

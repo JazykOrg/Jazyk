@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-dirty-state-and-twbx
+statement: Reconciliation works per resolved set. Projects open definitions and summaries, route explicit graph reads within context budgets, and schedule work at project level.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: The reconciler continues to operate on one resolved set. Project orchestration opens stores as needed, assembles summaries, routes operations, and serializes jobs. Opening a project loads every definition and summary, not every graph into an agent prompt. Graph access stays explicit and subject to existing context budgets.

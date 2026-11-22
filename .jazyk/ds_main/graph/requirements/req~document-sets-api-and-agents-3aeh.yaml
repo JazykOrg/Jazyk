@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-api-and-agents-3aeh
+statement: Use /api/sets for management and its set route for graph. Project aggregates allow a set filter. Graph generations remain per set; cursors and events are project-scoped with set identity where applicable. Reconnect refreshes affected summaries.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: Use `/api/sets` for management and `/api/sets/{setId}/...` for graph routes. Project aggregates use project routes with optional set filters. Project-level events carry no set; set events and child jobs always carry one. Event cursors are project-wide while graph generations remain per set. On reconnect, refresh all affected summaries rather than comparing generations across stores.

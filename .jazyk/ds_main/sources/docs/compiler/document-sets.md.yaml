@@ -531,14 +531,34 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g303
+  /document-sets/api-and-agents:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g311
+  /document-sets/cli-and-lsp:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g311
+  /document-sets/dirty-state-and-execution:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g308
   /document-sets/discovery-and-opening:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g303
+  /document-sets/existing-projects:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g311
   /document-sets/matching-and-file-roles:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g305
+  /document-sets/persistence-and-identity:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g308
   /document-sets/project-configuration:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.

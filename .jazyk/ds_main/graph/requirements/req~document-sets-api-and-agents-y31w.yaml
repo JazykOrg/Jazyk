@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-api-and-agents-y31w
+statement: Protocol 2 carries set scope on native and WASM. If a client retains explicit legacy read support it must not send multi-set writes to legacy. Validate backend compatibility before replacing active project or drafts.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: The editor protocol is version `2`. It carries explicit document-set scope. Native and WASM expose the same contract. A newer editor can retain an explicit legacy single-set adapter, but must not send multi-set writes to an older engine. Check protocol/capabilities before replacing the active project or drafts.

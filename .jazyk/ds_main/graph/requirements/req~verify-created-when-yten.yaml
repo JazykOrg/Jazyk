@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-created-when-yten
+statement: Missing or stale-statement rows and invalid test names require binding. Unimplemented rows need generation. Established failures reverify after code or test changes, and removed requirements owe no work.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/created-when
+  quote: 'Rows the other ledger goals own derive no `verify` goal: `missing` and `stale-requirement` rows, and artifacts that lost their declared test name, are [`bind`](./bind.md) work; `unimplemented` rows are [`generate`](./generate.md) work; a `failing` row (a `fail` verdict on implementing files) is a finding for the author, re-verified only when its test or files change. Rows whose requirement left the graph are not work.'

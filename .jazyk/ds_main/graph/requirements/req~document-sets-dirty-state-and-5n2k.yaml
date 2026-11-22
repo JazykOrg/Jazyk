@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-dirty-state-and-5n2k
+statement: Dirty compile includes new nonempty sets, actionable graph work and approved invalidated ledger work. Human-only work is blocked, empty sets show no documents. Handling an answer needs compile even with current documents.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: The all-dirty compile action includes new sets with documents and sets with pending runnable compile work, including invalidated ledger work allowed by their workflow gates. Sets awaiting only a human response are listed as blocked. Empty sets appear as `No documents`, not as successfully compiled. - A set with an open diagnostic answer in `handling` state ([reply](./goals/answer.md#reply)) needs compile. It remains dirty even when its documents match the graph and no compile goal is ready. The all-dirty compile action includes it so the build can process the answer.

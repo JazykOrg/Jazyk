@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-graph-edits-tp7j
+statement: Independent chat transactions preserve pending compiler staging. The pending batch replays against latest committed graph at done with gate validation and reported overwrites. Compiler worker scope and read-only authority remain enforced.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Ordinary calls in an open compiler batch keep staging under its scope and gates.
+    `edit_graph` is an explicit independent chat transaction, even when a batch is
+    open. It leaves that batch's goals and staged mutations intact. A successful
+    independent commit reports that the batch will rebase. On `done`, the batch
+    replays against the latest generation and reports any overwritten fields.
+    The usual integrity and completion gates can refuse the replay and name what
+    needs repair. The same rules apply when another chat or worker commits to the
+    set. A scoped compiler worker remains within its goal assignment. Read-only
+    servings permit only reads.

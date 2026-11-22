@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-persistence-and-8qvc
+statement: Set IDs use a normalized slug up to 24 characters plus five lowercase Crockford base-32 characters. Reserve local, accept existing legacy IDs and mint alternate IDs on collision.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: 'Each set lives directly at `.jazyk/<set-id>/` and owns its store. Its id is minted once from its name when the set is created: the [id slug](./model.md#identifiers) of the name cut to 24 characters, then `-` and five random characters of lowercase Crockford base 32 (`0123456789abcdefghjkmnpqrstvwxyz`). E.g. a set named `My set` gets `my-set-ks8mf`, `Checkout API` gets `checkout-api-7q2xd`. A name with no letters or digits gives the slug `set`. The suffix keeps two sets with one name apart and two people creating a set of the same name on two branches from meeting in one folder; a new id that already exists draws again. - An id is lowercase ASCII letters, digits, and `-`, starts with a letter or digit, and is never `local`, the project''s own [local folder](./jazyk-folder.md#local). Ids minted before this rule (`ds_` and 32 hex digits) and hand-written ones such as `ds_main` stay valid: an id never changes.'

@@ -249,3 +249,16 @@ sections:
       Reply with a verdict line `PASS` or `FAIL`, then your reasoning.
       ```
     hash: c459638221d72ae5
+coverage:
+  /the-verify-goal:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-zkyd, req:verify-bedb.
+    claimedBy: g309
+  /the-verify-goal/created-when:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-created-when-h9js, req:verify-created-when-yten, req:verify-created-when-7bb0.
+    claimedBy: g309
+  /the-verify-goal/readiness:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-readiness-3ydj, req:verify-readiness-9vga.
+    claimedBy: g309

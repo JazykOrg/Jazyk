@@ -1055,8 +1055,8 @@ before any row is judged and reports the build's own output. A row cannot say an
 true about an artifact that was never produced, so reporting failures per requirement
 would name the wrong culprit.
 
-- `programmatic`: `jazyk test` executes `run` in `cwd` under the deliverable, bounded
-  by the command timeout ([budgets](../compiler/graph.md#budgets-and-thresholds)). Exit
+- For a legacy `programmatic` test, `jazyk test` executes `run` in `cwd` under the
+  deliverable within the [command timeout](../compiler/graph.md#budgets-and-thresholds). Exit
   0 is a pass, anything else is a fail. Before running, the runner greps the artifact for the
   test `name`; if absent the row is `missing` (reason `artifact-gone`), not `failing`,
   nothing executes, and the row is bind work. The row records the exit code beside the
@@ -1098,8 +1098,7 @@ The same rule applies to a criterion test. A failed launch or a runner failure
 clears that criterion's previous verdict and retains the error as evidence. A
 passing headline cannot hide the now unverified criterion.
 
-The harness cannot read a runner's mind, so it uses two signals that need no knowledge
-of the tool:
+The harness detects runner failure from standard exit codes or repeated evidence:
 
 - Exit `127` or `126`: the command was not found, or was not executable. That is the
   runner, never the requirement.

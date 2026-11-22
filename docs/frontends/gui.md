@@ -692,8 +692,8 @@ renders against it:
     refetches after every write).
   - `lsp`: whether `GET /lsp` exists. Without it the editor derives the same
     decorations from the graph's mentions and quotes on the client.
-  - `jobs`: the job kinds the backend runs, from `compile`, `gen`, `verify`, `audit`,
-    `decompile`, `benchmark`.
+  - `jobs`: the job kinds the backend advertises, from `workflow`, `build`,
+    `compile`, `gen`, `verify`, `audit`, `decompile`, and `benchmark`.
   - `selection`: whether compile and workflow jobs take a
     [selection](#selected-builds).
   - `agent`: `embedded`, `external`, or `none`. Without an agent the chat column

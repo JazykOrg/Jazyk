@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:live-preview-zdw3~req:sessions-provider-reasoning-6h8c
+verdict: consistent
+statements:
+  req:live-preview-zdw3: 11de67a726dd29db
+  req:sessions-provider-reasoning-6h8c: c5dda065cbb477d6

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-answer-sessions-q2fw~req:agent-workflows-requests-and-erj3
+verdict: consistent
+statements:
+  req:acp-answer-sessions-q2fw: 0507c6cde9ca7f58
+  req:agent-workflows-requests-and-erj3: 6e8ab7fefa0a6205

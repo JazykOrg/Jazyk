@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-architecture-0d80~req:main-architecture-nt9h
+verdict: consistent
+statements:
+  req:main-architecture-0d80: 978cc1f7e933d96f
+  req:main-architecture-nt9h: 9c8ea65b944c0ad6

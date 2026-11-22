@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-browser-setup-handoff-rd1c~req:acp-the-embedded-agent-yzmx
+verdict: consistent
+statements:
+  req:acp-browser-setup-handoff-rd1c: 15ffcd20126f8cb3
+  req:acp-the-embedded-agent-yzmx: fd6beefa89bfd1ca

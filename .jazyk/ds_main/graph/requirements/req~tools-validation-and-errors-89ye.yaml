@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-89ye
+statement: Release, batch ownership and tool scope errors protect staging without dropping recoverable work.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    `stated-entity`: `dissolve_entity` on an entity a document states; revise the
+      documents instead ([grouping tools](#grouping-tools)).
+    - `awaiting-release`: `begin_goals` or a ledger `begin_*` under a `manual` mode with no
+      release ([modes and releases](./control-plane.md#modes-and-releases)).
+    - `batch-required`: a write tool, goal tool, `done`, or `abandon_goals` without
+      `batch` on a serving with several open batches; the error lists the open ids
+      ([the control plane over MCP](../frontends/mcp.md#the-control-plane-over-mcp)).
+    - `open-work-owner`: the work expired or ownership changed. Resume with the current
+      receipt or adopt expired work explicitly. Staged data remains persisted.

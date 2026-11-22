@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-8p7k
+statement: File write bytes and replacement guards remain literal. Empty payload can delete a matched slice; empty guards cannot permit overwrite. Replacement uses explicit or last-returned expected hash.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    `write_text_file` preserves supplied `content`, `old_text` and `expectedHash`
+      before validation. File bytes and edit guards are literal data. Empty `content`
+      can delete a matched region. Empty `old_text` or `expectedHash` is refused, never
+      treated as permission for an unconditional overwrite. An omitted `expectedHash`
+      on a replacement takes the hash the serving last returned for that path
+      ([file tools](./goals/generate.md#file-and-command-tools)), never none.
+    - `write_document` preserves supplied `text` and `old_text` the same way.

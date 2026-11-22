@@ -297,6 +297,10 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-readiness-ycaw, req:bind-readiness-fntg.
     claimedBy: g301
+  /the-bind-goal/tools:
+    state: covered
+    note: Binding goal behavior covered by verbatim sources for req:bind-tools-yc9k, req:bind-tools-kahc, req:bind-tools-nv2s.
+    claimedBy: g307
   /the-bind-goal/what-the-model-sees:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-what-the-model-sees-82gv, req:bind-what-the-model-sees-72ta, req:bind-what-the-model-sees-rfcg, req:bind-what-the-model-sees-22a2, req:bind-what-the-model-sees-a8eb.

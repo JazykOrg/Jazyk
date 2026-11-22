@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-toolsets-0tkg
+statement: Place-anchors work uses provenance placement and orphaning. Reconcile-section stages scoped extraction facts, criteria and coverage; diagnostic judgment lives in its own goals.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: |-
+    [`place-anchors`](./goals/place-anchors.md): `place_anchor`, `orphan_anchor`.
+    - [`reconcile-section`](./goals/reconcile-section.md): `upsert_entity`,
+      `update_entity`, `delete_entity`, `upsert_requirement`, `update_requirement`,
+      `delete_requirement`, `upsert_criterion`, `update_criterion`, `delete_criterion`
+      (the stated criteria: test cases, examples, thresholds), `set_coverage`. No `report_diagnostic`: extraction records,
+      judgment goals judge.

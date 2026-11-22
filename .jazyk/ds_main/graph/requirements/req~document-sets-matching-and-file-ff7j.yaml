@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-matching-and-file-ff7j
+statement: Infer intent from one changed role or specific source under broad docs. Broad source preserves docs; other conflicting simultaneous choices require intent. Ignore positive patterns defeated by later exclusions.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Without explicit intent, one changed role supplies the selection intent. A new set with broad documents and a specific source folder assigns that folder to source. Broad source `**` preserves documents. Other simultaneous selections with a known conflict require explicit intent. Disjoint edits remain valid. Matching uses the shared glob matcher, not a client glob approximation. Inference ignores positive rules disabled by later exclusions. It never re-enables a selection that the submitted rules exclude.

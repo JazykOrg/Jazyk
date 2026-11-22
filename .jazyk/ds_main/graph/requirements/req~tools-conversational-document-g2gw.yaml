@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-document-g2gw
+statement: write_document operates before compile, validates selected safe paths, refuses binary editing, and delegates through IDE sink when available. Normal write dirties affected source sections and leaves compilation unreleased; compiled facts use dual write.
+entities:
+- ent:mcp-server
+- ent:parser
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-document-writes
+  quote: |-
+    tool works before compilation and never releases compile work. It validates
+    document-set membership and safe paths, refuses binary documents, and uses the
+    same document writer as the editor. ACP document edits use the editor sink when
+    one is attached. Normal document saves dirty the affected sections for the next
+    build. Editing an identified compiled fact uses the existing dual-write tools.

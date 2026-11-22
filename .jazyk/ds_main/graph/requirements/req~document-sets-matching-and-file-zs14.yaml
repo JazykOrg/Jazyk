@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-matching-and-file-zs14
+statement: One resolver serves compiler, explorer, source tools, watchers, ACP and LSP. Mix exact files and ordered globs; last match wins and deduplicate membership.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: One engine resolver computes membership for the explorer, compiler, source tools, watchers, LSP, and ACP. Clients do not approximate globs or infer membership from folder names. - Exact file paths and globs can be mixed. `!` excludes. Later matches override earlier matches, as in current docs matching. Matches are deduplicated.

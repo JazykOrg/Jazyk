@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-toolsets-kqw8
+statement: The tool schema file defines tool input and output shapes.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: Tool input and output shapes are specified in [`tools.schema.yaml`](./tools.schema.yaml).

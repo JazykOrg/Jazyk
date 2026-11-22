@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-matching-and-file-73h1
+statement: Document overlaps are intentional and preview separate compilation and cost. Editing shared documents dirties each set. Source overlap is valid but its badge is only path scope evidence.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: A document can belong to several sets. Preview lists these overlaps and explains that compilation and cost occur separately. Saving deliberately retains them. Editing that file dirties every claiming set. - Source overlaps are normal. A source badge states scope, not proof that a requirement implements or owns the file. The ledger remains that evidence.

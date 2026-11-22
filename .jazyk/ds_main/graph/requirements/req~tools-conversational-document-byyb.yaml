@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-conversational-document-byyb
+statement: write_document guards updates by base hash and supports unique literal span replacement or replaceAll. A new path is exclusive. An omitted guard for a replacement can use the serving’s last read/write hash.
+entities:
+- ent:mcp-server
+- ent:parser
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/conversational-document-writes
+  quote: |-
+    `write_document({path, text, baseHash?, old_text?, replaceAll?})` replaces one
+    prose document. A read returns the current `hash`, which the write sends as
+    `baseHash`. Omitting the hash creates a new document exclusively. A stale hash
+    refuses the write. With `old_text`, the write is a literal edit, the same as
+    `write_text_file`'s ([file tools](./goals/generate.md#file-and-command-tools)):
+    `old_text` must match exactly once, or at least once with `replaceAll: true`, and
+    `text` replaces it. A refusal counts the matches and names a whitespace-only near
+    match. An edit without `baseHash` takes the hash the serving's own last
+    `read_document` or `write_document` of that path returned, and is refused toward
+    `read_document` when there is none. An edit sends only the changed region, so a
+    long document is never resent whole for a small change.

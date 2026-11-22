@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-7sen
+statement: A blank transition is omitted. If both quote and derivation arrive, keep valid quote and note the dropped derivation. Exclusive-field errors name the supplied shape and repair.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    A `transition` that names no state (`from` and `to` both empty) is a filled-in blank
+      and counts as absent.
+    - A fact that arrives with its quote and a derivation both (an entity's `mention`, a
+      requirement's or a criterion's `section` and `quote`, beside `provenance.derived`)
+      keeps the quote, its one provenance, and the derivation is dropped. The reply says
+      so in `note`. A quote that does not locate is still refused (`bad-quote`).
+    - A refusal names the case it met. An exclusive pair that arrives with both says to
+      drop one and which; with neither, it says which to give. E.g., a prompt option with
+      both `edit` and `answer` is told to keep `edit` when the option changes the document.

@@ -535,6 +535,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g303
+  /document-sets/matching-and-file-roles:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g305
   /document-sets/project-configuration:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.

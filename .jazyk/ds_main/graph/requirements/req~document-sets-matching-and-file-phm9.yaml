@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-matching-and-file-phm9
+statement: Membership removal preserves files, triggers deleted-document reconciliation, and invalidates affected source bindings and checks rather than keeping a clean verdict.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Config changes preview added/removed documents and source files for each affected set. Removing membership never deletes the file. Removing a document triggers that set's normal deleted-document reconciliation. Source membership changes invalidate affected bindings and checks. They never silently preserve a clean verdict.

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-verification-tools-erpw
+statement: Verification package carries current requirement, quote, fact hash, implementation files and test evidence needs. Shared tasks use per-case evidence; mixed criteria expose both programmatic and LLM guidance.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    `begin_verification({requirement})`: the package for one row: the statement, quote,
+      and hash; the loaded set; the manifest files; and either the run command
+      (`programmatic`) or the criteria and confirm-steps (`llm`).
+      A saved-task reference includes instructions to use `run_tests` and inspect
+      per-case evidence, not infer a verdict from the container's exit code.
+      `criterionTests` lists every bound test with its criterion id, statement hash,
+      kind, artifact, and current verdict. LLM entries include the criteria text.
+      A mixed row includes both execution guidance and LLM judgment guidance.

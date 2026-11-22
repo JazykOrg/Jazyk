@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-decompilation-tools-1vag
+statement: Decompilation runs outside graph goal writes, using released scope inventory and draft context with test evidence and lint constraints.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/decompilation-tools
+  quote: |-
+    [Decompilation](../consumers/decompile.md) produces documents, never graph writes. It
+    stays outside the goal board: released scopes are its worklist.
+
+    - `decompile_tasks({})`: the released scopes with their unclaimed files and inventory
+      summaries.
+    - `begin_decompile({scope})`: the package for one draft: the inventory slice, the test
+      files with their assertions, the lint rules, and the
+      [drafting contract](../consumers/decompile.md#draft-goals).

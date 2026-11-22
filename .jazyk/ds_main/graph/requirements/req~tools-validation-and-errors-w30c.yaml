@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-validation-and-errors-w30c
+statement: Strip empty arguments before validation and repeat guards, preserving explicit top-level null for removal.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    The arguments are normalized once, where every call enters, before any gate or the
+      repeated-call guard reads them: empty values go at any depth, so two calls that
+      differ only in filler are the same call. A top-level `null` stays, since some tools
+      read it as "remove".

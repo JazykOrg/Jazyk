@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-proof-ide-integration-xs0c
+statement: Proof LSP ranges refer to extracted text and map onto original bytes in editor. The editor saves DOCX and draws visual findings without persisting comments or annotations.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/ide-integration
+  quote: The proof uses a read-only extracted text projection for LSP ranges. Its client maps those ranges onto the original document. The custom editor owns DOCX writes. Jazyk findings are view decorations and are not saved as Word comments or PDF annotations.

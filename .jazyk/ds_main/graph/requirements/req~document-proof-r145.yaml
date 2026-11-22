@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-proof-r145
+statement: Proof document-read returns projection JSON and JAZYK_PROOF_PDFIUM selects native PDFium. Its scope excludes release packaging and has no Office, JS or .NET input dependency.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof
+  quote: '`jazyk document-read FILE` prints the native projection as JSON in this build. `JAZYK_PROOF_PDFIUM` names the native PDFium library. Packaging or statically linking that library is separate release work. The proof does not require an installed office suite, JavaScript runtime, or .NET runtime for reading or compilation.'

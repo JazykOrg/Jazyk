@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-proof-acceptance-as0k
+statement: Acceptance requires rejecting stale DOCX revisions without replacing bytes, PDF overlays retaining location through zoom and refusing PDF writes.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/acceptance
+  quote: A second save from an outdated revision fails without replacing the file. - PDF diagnostics remain correctly placed after zooming. PDF writes fail.

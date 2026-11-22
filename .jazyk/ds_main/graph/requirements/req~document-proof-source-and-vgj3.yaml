@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-proof-source-and-vgj3
+statement: DOCX and PDF paths become supported document link targets in the proof build.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/source-and-projection
+  quote: DOCX and PDF paths become supported document-link targets in this build.

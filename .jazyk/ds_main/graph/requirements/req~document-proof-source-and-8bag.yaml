@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-proof-source-and-8bag
+statement: The historical proof hashed projected text for dirtiness/releases and original bytes for save conflicts and formatting changes. A DOCX-only set had to select without Markdown.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/source-and-projection
+  quote: Compile dirtiness and release gates hash the reader's text projection. A DOCX-only set must be selected for compilation without needing a companion Markdown file. The editor's byte revision detects formatting-only changes and save conflicts.

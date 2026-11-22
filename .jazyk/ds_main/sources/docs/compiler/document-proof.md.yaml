@@ -136,3 +136,28 @@ sections:
         The editor's byte revision detects formatting-only changes and save conflicts.
       - DOCX and PDF paths become supported document-link targets in this build.
     hash: a16d001bc43a7df3
+coverage:
+  /binary-document-proof:
+    state: covered
+    note: Quoted requirements capture the documented historical binary document evaluation scope this section defines.
+    claimedBy: g401
+  /binary-document-proof/acceptance:
+    state: covered
+    note: Quoted requirements capture the documented historical binary document evaluation scope this section defines.
+    claimedBy: g402
+  /binary-document-proof/evaluation-surface:
+    state: covered
+    note: Quoted requirements capture the documented historical binary document evaluation scope this section defines.
+    claimedBy: g401
+  /binary-document-proof/ide-integration:
+    state: covered
+    note: Quoted requirements capture the documented historical binary document evaluation scope this section defines.
+    claimedBy: g402
+  /binary-document-proof/recorded-result:
+    state: non-normative
+    note: Historical observations, outcomes, and scope of a completed prototype evaluation. The standing native reader behavior is specified in Binary documents.
+    claimedBy: g402
+  /binary-document-proof/source-and-projection:
+    state: covered
+    note: Quoted requirements capture the documented historical binary document evaluation scope this section defines.
+    claimedBy: g401

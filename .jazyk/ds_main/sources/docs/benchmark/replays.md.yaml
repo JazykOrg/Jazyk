@@ -159,6 +159,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented benchmark replay contract this section defines.
     claimedBy: g399
+  /replays/running-replays:
+    state: covered
+    note: Quoted requirements capture the documented benchmark replay contract this section defines.
+    claimedBy: g400
   /replays/where-replays-come-from:
     state: covered
     note: Quoted requirements capture the documented benchmark replay contract this section defines.

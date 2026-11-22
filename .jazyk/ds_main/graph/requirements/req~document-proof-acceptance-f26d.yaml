@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-proof-acceptance-f26d
+statement: Acceptance requires native parse of both fixture formats, real located deterministic warning, both DOCX editors writing the original file, and headless native reread/compile seeing those changes.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/acceptance
+  quote: The native compiler parses DOCX and PDF fixture paths directly. - A real deterministic Jazyk warning appears on the corresponding visible text. - Both DOCX candidates save a user edit into the original DOCX path. - With the browser closed, native reading and compilation observe that edit.

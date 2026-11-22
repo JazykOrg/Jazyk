@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:replays-running-replays-1873
+statement: Replay command accepts files/directories and defaults to bundled replays. Report each actual step/check and final status, distinguishing expected refusal from successful reply. Any mismatch or empty named replay file exits nonzero.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/replays.md
+  section: /replays/running-replays
+  quote: '`jazyk replay <file|dir>...` runs every replay in the named files and directories and prints one line per step and one per check, then a summary. A step''s line says what the harness actually did, not only that the expectation held: `ok` for a reply, `ok (refused: <rule>)` for an expected refusal, or the mismatch with what was expected and what came back. A reader who cannot tell a refusal from a reply cannot read the log; the exit code is non-zero when any step or check fails. With no argument it runs [`replays/`](./replays). A named file holding no replay is an error, never a silent pass: an unclosed fence once graded nothing and exited 0.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-unused-session-mvge
+statement: Remove unused unchanged session-owned tasks at build end only when no ledger, build or generation references remain. Preserve author-created or edited tasks.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/unused-session-tasks
+  quote: Tasks a binding, generation, or verification session adds are session-owned while their definition is unchanged. When a build ends, a session-owned task that no ledger row, build, or generation record uses is removed. Tasks an author writes or edits are never removed.

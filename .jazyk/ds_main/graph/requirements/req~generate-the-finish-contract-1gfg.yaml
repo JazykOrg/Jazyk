@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-the-finish-contract-1gfg
+statement: Run the build once and then the recorded programmatic tests, saving verdicts. Complete with a justified done; missing generation evidence fails the goal.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/the-finish-contract
+  quote: '`run_tests` then verifies the programmatic rows: the build first, once, then each row''s command; verdicts land as a side effect. The session marks the goal done with a one-line justification and ends with `done`. A session that ends without recording has failed the goal.'

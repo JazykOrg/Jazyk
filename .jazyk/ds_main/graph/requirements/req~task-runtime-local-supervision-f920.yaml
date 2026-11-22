@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-local-supervision-f920
+statement: Publication and cache promotion share finalization lock with cancellation; committed finalization wins over later cancellation.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/local-supervision-and-ownership
+  quote: Publication and cache promotion share a finalization lock with cancellation. Once finalization commits, later cancellation cannot change its outcome.

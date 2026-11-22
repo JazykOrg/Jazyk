@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:scopes-5w7f
+statement: Entity scope comes from the source documents and determines resolution of same-named concepts. Public is the default, private is document-local, and a named context matches only itself.
+entities:
+- ent:compiler
+- ent:graph-store
+sources:
+- doc: docs/compiler/concepts/scopes.md
+  section: /scopes
+  quote: |-
+    Same-named mentions across documents usually name the same concept, but not always. Two
+    bounded contexts may both define `Order` and mean different things. A scope lets the
+    documentation itself say which same-named entities are one concept and which are
+    deliberately distinct.
+
+    Scope is a property of the [entity](../model/entity.md), captured from the documents
+    during reconciliation. It is not a project setting. Values:
+
+    - `public` (the default): the concept resolves across the whole project.
+    - `private`: the entity stays within its own document.
+    - a named context (e.g. `billing`, `fulfillment`): the entity resolves only against
+      entities in the same named context.

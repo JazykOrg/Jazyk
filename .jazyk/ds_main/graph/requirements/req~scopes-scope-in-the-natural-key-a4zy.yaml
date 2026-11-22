@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:scopes-scope-in-the-natural-key-a4zy
+statement: Entity upsert keys on name and scope with optional parent. A named scope resolves only its own same-named entities.
+entities:
+- ent:compiler
+- ent:graph-store
+sources:
+- doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-in-the-natural-key
+  quote: |-
+    The natural key for entity upserts is `name` plus `scope`, and `parent` joins the key
+    when the caller supplies it. See
+    [the natural key under containment](./identity.md#the-natural-key-under-containment)
+    and [mutations](../graph.md#mutations). An `upsert_entity` call for `Order` in scope
+    `billing` matches only an existing `Order` in scope `billing`; a public `Order`
+    elsewhere is a different node.

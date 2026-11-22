@@ -91,6 +91,7 @@
 - Completed all eight Verify contract sections at generation 315 and all 26 Tools sections at generation 316. Tools now records how named selection expands to the scheduled batch, how partial checkpoints end that batch, and how independent edits interact with replay.
 - Completed all six Identity sections at generation 323. The downstream binding section points to stored redirect records. Generation 324 has 648 covered sections, five non-normative sections, and 167 open section goals. The board separately lists 8,800 pair judgments.
 - Completed the four Judgment contract sections at generation 328. A change to the level-one Levels document stopped downstream reconciliation until its source anchor and requirement were repaired. Anchor placement committed at generation 331 and same-ID requirement reconciliation at 332. All six Levels sections are covered.
+- Preserved the document-private scope contract while reconciling Scopes. The implementation uses normalized name, literal scope and parent for natural-key lookup and replay. Two parentless `private` entities with the same name in different source documents can therefore resolve to one ID. A repair must namespace new lookup and replay by source document while preserving existing IDs and deciding how to handle records already shared across documents.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

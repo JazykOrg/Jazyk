@@ -76,3 +76,16 @@ sections:
       The separation is intentional and recorded in the documents, so it is not ambiguity to
       flag.
     hash: d1be915d2f4042a2
+coverage:
+  /scopes:
+    state: covered
+    note: Quoted requirements req:scopes-5w7f cover the section’s stated behavior.
+    claimedBy: g336
+  /scopes/scope-and-containment:
+    state: covered
+    note: Quoted requirements req:scopes-scope-and-containment-4he3, req:scopes-scope-and-containment-8kh5 cover the section’s stated behavior.
+    claimedBy: g336
+  /scopes/scope-in-the-natural-key:
+    state: covered
+    note: Quoted requirements req:scopes-scope-in-the-natural-key-a4zy, req:scopes-scope-in-the-natural-key-0nxy cover the section’s stated behavior.
+    claimedBy: g336

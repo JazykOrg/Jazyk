@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:scopes-scope-and-containment-8kh5
+statement: Scope and containment provide diagram areas. Every populated containment level stays navigable without a view, and authored package views can group by scope or subtree.
+entities:
+- ent:containment-level
+- ent:diagram
+sources:
+- doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-and-containment
+  quote: |-
+    Both axes supply diagram areas and navigation. Every nonempty containment level
+    is navigable without a diagram. A model chooses diagrams for the questions the
+    area raises. Package diagrams can group by scope or containment subtree. See
+    [authored views](../model/view.md) and [the emitters](../diagrams.md#the-emitters).

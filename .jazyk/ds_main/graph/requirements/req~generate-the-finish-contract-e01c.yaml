@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-the-finish-contract-e01c
+statement: Manage asset symlinks through link, inspect and remove tools. Read authored views and suppression decisions.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/the-finish-contract
+  quote: '`link_asset`, `inspect_asset_link`, and `remove_asset_link` manage native or virtual asset symlinks. See [asset links](../tools.md#asset-links). `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-asset-symlinks-in-1ph4
+statement: Materialize exact target bytes of validated direct Source-to-selected-asset symlinks. Reject broken/invalid source links, exclude other links and refuse writing products through symlinks.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/asset-symlinks-in-snapshots
+  quote: Direct file symlinks from selected Source to selected assets are materialized as exact target bytes in task inputs. Resolve and validate both paths inside the project. Other symlinks remain excluded. A selected Source link that is broken or violates the asset-link contract fails snapshot creation. Tasks cannot write products through a symlink in the project.

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:scopes-scope-in-the-natural-key-0nxy
+statement: Explicitly separate same-named concepts in different named scopes without an ambiguity diagnostic.
+entities:
+- ent:compiler
+- ent:graph-store
+sources:
+- doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-in-the-natural-key
+  quote: |-
+    Two same-named entities in different named contexts stay distinct, with no diagnostic.
+    The separation is intentional and recorded in the documents, so it is not ambiguity to
+    flag.

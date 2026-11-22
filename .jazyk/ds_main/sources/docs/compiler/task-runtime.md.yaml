@@ -429,10 +429,26 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g317
+  /task-execution/asset-symlinks-in-snapshots:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g335
   /task-execution/cancellation-and-limits:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g321
+  /task-execution/granted-credentials:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g335
+  /task-execution/local-supervision-and-ownership:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g334
+  /task-execution/remote-execution-from-a-local-engine:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g334
   /task-execution/results-and-verification:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
@@ -449,3 +465,7 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g321
+  /task-execution/unused-session-tasks:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g334

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-remote-execution-pj4v
+statement: A project owner can grant a project runtime token scoped to execution and retained reads, expiring in 30 days and revocable. It does not grant project/account edits or credentials; billing applies.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/remote-execution-from-a-local-engine
+  quote: The Cloud project owner creates a project-scoped token in Tasks settings. The token permits execution and retained run reads, not project editing, account operations, or credential grants. It expires after 30 days and can be revoked. Cloud limits and billing apply.

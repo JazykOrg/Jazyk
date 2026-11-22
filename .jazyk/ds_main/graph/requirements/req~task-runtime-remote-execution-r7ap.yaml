@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-remote-execution-r7ap
+statement: Select hosted project runtime and private access token file using host environment, never project TOML or model tools. Require HTTPS off loopback and refuse redirects.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/remote-execution-from-a-local-engine
+  quote: '`JAZYK_RUNTIME_URL` selects a Cloud project''s runtime endpoint. `JAZYK_RUNTIME_TOKEN_FILE` names a private host file holding its runtime access token. These are host settings. They are not project TOML or model tools. HTTPS is required except for loopback development servers. Redirects are refused.'

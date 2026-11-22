@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:scopes-scope-and-containment-4he3
+statement: Entity scope controls name resolution and parent controls containment. Children do not inherit the scope of their parent.
+entities:
+- ent:containment-level
+- ent:graph-store
+sources:
+- doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-and-containment
+  quote: |-
+    Scope and `parent` are different axes. Scope says which same-named mentions resolve to
+    one concept; `parent` says which entity contains this one. See
+    [containment](../model/entity.md#containment). An entity's scope is stated for that
+    entity; containment does not set it, and a child does not inherit its parent's scope.

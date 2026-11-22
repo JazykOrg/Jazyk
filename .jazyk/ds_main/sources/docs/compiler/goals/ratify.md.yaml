@@ -318,3 +318,15 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human ratification contract this section defines.
     claimedBy: g364
+  /the-ratify-goal/hints:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g367
+  /the-ratify-goal/the-proposal:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g367
+  /the-ratify-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g367

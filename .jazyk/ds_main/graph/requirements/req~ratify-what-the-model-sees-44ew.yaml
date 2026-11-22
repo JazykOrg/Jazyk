@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-what-the-model-sees-44ew
+statement: Do not assign ratify to sessions. Show loaded provenance, prefer quoted facts on contradiction, and allow refining the proposed derived statement without closing its goal.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/what-the-model-sees
+  quote: 'No session claims a `ratify` goal, and no contract paragraph exists for it. A session that loads the fact sees it like any other node, with its provenance kind in the loaded set, and treats a `derived` fact as invented until ratified: judgment goals prefer the quoted side of a contradiction. A session may stage a better statement on a derived fact (the statement is the proposal), which refreshes the proposal without closing the goal.'

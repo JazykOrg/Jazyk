@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-gate-5t03
+statement: Commit rebuilds relationships and affected views. Edge-only updates retain the statement hash; composition changes the fact hashes of the endpoints.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: At `done`, the per-mutation gates hold and a clean batch commits ([commit](../sessions.md#commit)). The commit recomputes the relationships ([derived data](../graph.md#derived-data)) and the views that show the pair redraw at the same commit. An edges-only `update_requirement` leaves the statement hash alone, so no pair is judged again ([pairs](../reconciler.md#pairs)). A `composition` edge changes the fact hash of both ends, so [`review-entity`](./review-entity.md#created-when) sees it on its next review.

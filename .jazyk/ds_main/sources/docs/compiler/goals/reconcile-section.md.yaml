@@ -472,3 +472,16 @@ sections:
 
       `classify_input` selects whole-file asset processing or normal document parsing. See [asset classification](../parsing.md#asset-classification).
     hash: f41ab69e40db89ae
+coverage:
+  /the-reconcile-section-goal:
+    state: covered
+    note: Quoted requirements req:reconcile-section-hax2, req:reconcile-section-fv9r cover the section’s stated behavior.
+    claimedBy: g369
+  /the-reconcile-section-goal/created-when:
+    state: covered
+    note: Quoted requirements req:reconcile-section-created-when-fezz, req:reconcile-section-created-when-nzzt, req:reconcile-section-created-when-2z48, req:reconcile-section-created-when-4nas cover the section’s stated behavior.
+    claimedBy: g369
+  /the-reconcile-section-goal/readiness:
+    state: covered
+    note: Quoted requirements req:reconcile-section-readiness-0w10, req:reconcile-section-readiness-p4tz cover the section’s stated behavior.
+    claimedBy: g369

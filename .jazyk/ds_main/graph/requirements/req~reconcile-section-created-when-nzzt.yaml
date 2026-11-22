@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-created-when-nzzt
+statement: Unlocated requirement or independent mention provenance, orphaning, or unprocessed text creates reconcile work for the owning section.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/created-when
+  quote: |-
+    `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
+      locates in the section on disk, including one a `place_anchor` moved here with a quote
+      that does not locate ([place-anchors](./place-anchors.md#gate)). An orphaned anchor
+      lands on the nearest surviving ancestor of its old section. `detail` lists the
+      anchors: the id, the `statement` or the entity name, the dead quote.
+    - Unprocessed coverage: a section with a body of its own whose coverage is
+      `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
+      is `{unprocessed: true}`.

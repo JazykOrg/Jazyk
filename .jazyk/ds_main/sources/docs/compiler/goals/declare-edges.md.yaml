@@ -295,3 +295,23 @@ coverage:
     state: covered
     note: Edge declaration behavior covered by verbatim sources for req:declare-edges-batching-6dcn.
     claimedBy: g361
+  /the-declare-edges-goal/gate:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-gate-gv2a, req:declare-edges-gate-x2cp, req:declare-edges-gate-5t03, req:declare-edges-gate-70qb.
+    claimedBy: g366
+  /the-declare-edges-goal/hints:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-hints-4e7d.
+    claimedBy: g366
+  /the-declare-edges-goal/tools:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-tools-knqf.
+    claimedBy: g368
+  /the-declare-edges-goal/what-the-model-sees:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-what-the-model-gye2.
+    claimedBy: g366
+  /the-declare-edges-goal/what-the-model-sees/judging-the-type:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-judging-the-type-0qeg, req:declare-edges-judging-the-type-mehj.
+    claimedBy: g368

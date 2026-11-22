@@ -146,9 +146,8 @@ what the session has staged:
 
 - A coverage mark is staged or recorded: `covered`, or `non-normative` with a note
   ([coverage](../compilation.md#coverage)).
-- A `covered` claim has a requirement sourced from the section behind it, staged in this
-  session or already recorded, or, for a test-case or examples section, a criterion
-  sourced from it ([criterion](../model/criterion.md)).
+- A `covered` prose claim has a requirement or [criterion](../model/criterion.md)
+  sourced from the section, staged in the session or already recorded.
 - A `covered` claim accounts for every line the edit added (`addedLines` in the
   goal's `change`, still in the body, prose only: not a heading, a fence, or a line
   without a letter or digit). A line is accounted for when a quote staged in this
@@ -175,21 +174,17 @@ what the session has staged:
 
 `mark_goal_done({goal, justification})` is validated against these and rejected naming
 the failing rule and the section. `done` runs the same gate over every goal in the
-batch ([validation gates](../graph.md#validation-gates)) and gives the model repair
-rounds; a batch that cannot be repaired finishes implicitly, and a goal left open after
-its one fresh session parks
-([resolving, failing, parking](../sessions.md#resolving-failing-parking)). The paths
-differ in what one bad claim can sink ([commit](../sessions.md#commit)):
+batch ([validation gates](../graph.md#validation-gates)) and returns the rule to repair.
+See [completion and parking](../sessions.md#resolving-failing-parking) and
+[commit](../sessions.md#commit).
 
-- An explicit `done` with a dishonest `covered` claim is sent back to repair it.
-- An implicit `done` (the session ended with mutations staged) drops the offending
-  coverage marks and commits the rest: the extracted requirements land, the miscovered
-  section stays `unprocessed`, and the goal derives again next build.
-- An untouched stale anchor keeps the goal open and commits nothing for its section: the
-  mutations staged against the section are dropped, the batch's other goals commit as
-  their own gates allow, and the goal gets one fresh session in the same build before it
-  parks. Stale anchors are a contract only the model can honor, and the harness never
-  commits around one.
+- A dishonest `covered` claim or an untouched stale anchor refuses completion.
+  The changeset remains staged for repair.
+- Ending an MCP session without `done` retains accepted staging for
+  [recovery](../../frontends/mcp.md#recoverable-changesets).
+- An explicit `done({checkpoint: true})` can save valid staged work and accepted outcomes
+  while other goals remain open. Coverage honesty, provenance, stale-anchor and
+  store integrity gates still apply.
 - `mark_goal_failed({goal, reason})` is for a section that cannot honestly be
   reconciled: its stale anchors match nothing it says and nothing it deletes, or its
   text contradicts itself sentence by sentence. A failed goal becomes a `goal-failed`

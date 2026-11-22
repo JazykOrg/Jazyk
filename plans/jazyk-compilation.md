@@ -96,6 +96,7 @@
 - Completed all five Concepts documents at generation 341, all nine Hosted Runtime sections at 345, and all seven Conform-instance contract sections at 346. Conform-instance states how authored object views use instantiation edges. No hosted service or Cloud repository was compiled.
 - Completed Workflows at generation 347, Place-anchors at 352, and Review-entity at 357. Updated Review-entity to merge confirmed equivalent requirements with their source evidence. Forwarded the stale review and pair-judgment prompt guidance to the Feedback agent. Answer’s first six sections and Retrace’s first three are reconciled by generation 358.
 - Completed all ten Answer sections at generation 362. In Declare Edges, preserved the documented rule that changes to a requirement’s entities invalidate its nonstructural decision. `bootstrap/src/store/v5.rs` currently persists and compares the normalized statement alone. This can retain a decision after new entity bindings expose an edge. The cardinality prose independently matches the existing parser, including finite count ranges.
+- Completed Declare Edges at generation 368. At generation 369, 735 sections were covered, five were classified non-normative, and 80 reconciliation goals remained. The board also listed 9,554 open pair judgments.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

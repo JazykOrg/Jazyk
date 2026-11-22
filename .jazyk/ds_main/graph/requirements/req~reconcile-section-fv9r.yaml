@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-fv9r
+statement: Reconcile-section is mandatory tier one, identifies one document section per goal, and loads extraction.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal
+  quote: |-
+    Class: compile. Mandatory. Readiness tier 1.
+    - Unit: one section. Goal id `g:reconcile-section:<doc>#/<ref>`, e.g.
+      `g:reconcile-section:docs/orders.md#/orders/holds`.
+    - Skill: [`extraction`](../skills/extraction.md).

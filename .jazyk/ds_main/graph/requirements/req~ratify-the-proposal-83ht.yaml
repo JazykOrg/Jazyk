@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-the-proposal-83ht
+statement: Mechanically file one ratification-pending proposal with the fact commit and render it in docsgen. Use supplied statement/note or compose prose using requirement, entity or attribute values.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-proposal
+  quote: 'Every pending fact carries one proposal, a `ratification-pending` diagnostic with a `prompt` ([ratification proposals](../model/diagnostic.md#ratification-proposals)), filed mechanically by the commit that lands the fact. Docsgen composes the sentence and its target and renders the proposal on the subject''s page ([ratification proposals](../../consumers/docsgen.md#ratification-proposals)): - The sentence. When the fact''s author staged one, it stands: a session that stages a derived fact writes its statement to be read as prose, because the statement is the proposal; a decree carries the human''s `note`. Otherwise docsgen composes it from the fact: a requirement''s `statement`; an entity''s name and `definition` as one sentence; an attribute as the entity, the attribute, and its type or value.'

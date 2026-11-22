@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-created-when-fezz
+statement: A changed or new section derives dirtiness with bounded diff from its old stored text. Exact moves carry references without adding dirtiness.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/created-when
+  quote: |-
+    Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
+    The goal derives from two [change record](../graph.md#change-records) kinds on the
+    section, both computed per derivation, and from one coverage state:
+
+    - `section-dirty`: a section on disk whose hash differs from its entry in the document's
+      [`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml), or that the file lacks:
+      added, or changed in title or body. An exact move is not dirty; references are
+      rewritten mechanically ([section diffing](../parsing.md#section-diffing)). `detail`
+      carries the diff between the two texts: the previous hash, the counts of lines
+      `added` and `removed`, and the lines themselves (`addedLines`, `removedLines`, blank
+      lines left out, twenty of each at most). `sources/` keeps the section's old text
+      until the goal resolves, so the diff is computed again, the same, by every derivation
+      until then.

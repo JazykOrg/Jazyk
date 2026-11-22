@@ -105,10 +105,9 @@ through the diagnostic and answered in prose.
   trigger and the guard in brackets. A machine with no initial state draws no `[*]` arrow.
   An authored `state` view selects the machine to render. See
   [authored diagrams](./view.md#membership).
-- The `timing` view kind reads the machine plus the subject's `quality` requirements that
-  carry a time `measure`: the lane shows the states the measure governs. Timing views are
-  curated, never default; one over a subject with no time measure draws the lane with no
-  marks. See [kinds](./view.md#kinds).
+- An authored `timing` view draws the machine as a lane. It takes the first
+  criterion `measure` on a requirement in the view or referring to a view entity.
+  Without a measure, the lane has no marks. See [kinds](./view.md#kinds).
 - The `activity` view kind reads transitions among its members for branch labels.
 
 E.g. the machine above renders as:

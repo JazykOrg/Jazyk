@@ -72,6 +72,8 @@
 - Completed all nine LSP sections at generation 195. The hover specification now describes the containment-level fallback and the fields the requirement card prints. Rendering requirement edges and transitions in hover remains a separate gap.
 - Completed all 37 CLI sections at generation 201 and all 11 Sub-agents sections at 210. The CLI preserves current viewer output-path behavior and dedicated runtime MCP toolset. Collected candidate existing harness tests for sub-agent scope, results and cancellation.
 - By generation 213, ACP covered 33 of 36 sections, including verified Paseo registration, worker recovery, authored view effects and native sign-in. WASM covered the browser API, portable seams, persistence, workflow modes, Chat and trace. Corrected browser boot defaults, docsgen output path, chat history and cancellation behavior.
+- Completed ACP at generation 214 and WASM at 218, clearing the first document link level. The next readiness audit returned 391 ready sections and 10108 total goals.
+- Completed state-machine at 226, Distribution at 228, Parsing at 229, Protocol at 233, and Relationship at 236. The state-rendering example is an exact quoted criterion with an existing emitter test candidate. Relationship YAML now describes one derived node file per ID.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

@@ -11,9 +11,9 @@ direction and type.
 
 ## Fields
 
-- The map key is the id: `rel:<a>~<b>`, the two member entity slugs in lexical order. E.g.
-  `rel:order-item~shopping-cart`. Like every node kind, the id is not repeated inside the
-  record.
+- `id`: `rel:<a>~<b>`, with the two member entity slugs in lexical order. E.g.
+  `rel:order-item~shopping-cart`. Each relationship has one file under
+  `derived/graph/relationships/`.
 - `members: [a, b]`: the two entity ids, in the id's order.
 - `contributions: [{a, b, type, cardinality?, requirements: [ids]}]`: one group per
   direction and type. `a` acts on `b`. `requirements` lists the contributing requirement
@@ -27,11 +27,11 @@ direction and type.
 E.g.:
 
 ```yaml
-rel:order-item~shopping-cart:
-  members: [ent:order-item, ent:shopping-cart]
-  contributions:
-    - {a: ent:shopping-cart, b: ent:order-item, type: composition, cardinality: "1..*",
-       requirements: [req:shop-6]}
+id: rel:order-item~shopping-cart
+members: [ent:order-item, ent:shopping-cart]
+contributions:
+  - {a: ent:shopping-cart, b: ent:order-item, type: composition, cardinality: "1..*",
+     requirements: [req:shop-6]}
 ```
 
 ## Types
@@ -77,8 +77,8 @@ On every commit, after the changeset lands:
   entity merged) is removed. A relationship with no group is removed. A merge redirects
   the absorbed entity's edges to the survivor before the recompute. No cleanup goal runs
   for it, and nothing retraces derived data.
-- The recompute is per pair and per direction: an edge change touches only its own pair's
-  node.
+- A requirement edge contributes to its own pair and direction. A relationship
+  with unchanged contributions retains the same node contents.
 - The `related` axis of the loaded set walks relationships, `instantiation` included. See
   [axes](../context.md#axes).
 - Consumers read the groups. Generation orders entities topologically over the

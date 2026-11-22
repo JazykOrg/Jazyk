@@ -69,18 +69,18 @@ fn bind_reason(
                 if t.criterion_hash != hash_hex(&c.statement) {
                     return Some("criterion-changed");
                 }
-                if t.test.kind == "llm"
-                    && crate::gen::validate_criteria_file(
-                        store,
-                        _rid,
-                        Some(&cid),
-                        &artifact_path(&store.out, gs, &t.test),
-                    )
-                    .is_err()
+                let artifact = artifact_path(&store.out, gs, &t.test);
+                if !artifact.vexists()
+                    || (t.test.kind == "programmatic"
+                        && !t.test.run.starts_with("task:")
+                        && !crate::verify::artifact_names(&artifact, &t.test.name))
                 {
                     return Some("artifact-gone");
                 }
-                if !artifact_path(&store.out, gs, &t.test).vexists() {
+                if t.test.kind == "llm"
+                    && crate::gen::validate_criteria_file(store, _rid, Some(&cid), &artifact)
+                        .is_err()
+                {
                     return Some("artifact-gone");
                 }
             }
@@ -1450,6 +1450,16 @@ mod tests {
         assert_eq!(row.tests.len(), 2);
         assert_eq!(row.test.name, n1);
         assert!(pending(&s, &gs).is_empty());
+        let artifact = gs.deliverable.join("tests/shop.sh");
+        crate::vfs::write(
+            &artifact,
+            format!("# {}\n# renamed_second_test\nexit 1\n", n1),
+        )
+        .unwrap();
+        let p = pending(&s, &gs);
+        assert_eq!(p.len(), 1);
+        assert_eq!(p[0]["reason"], "artifact-gone");
+        crate::vfs::write(&artifact, format!("# {}\n# {}\nexit 1\n", n1, n2)).unwrap();
         // A criterion moves: the row owes a bind again.
         s.graph.criteria.get_mut("crit:shop-2").unwrap().statement =
             "An empty shop prints nothing.".into();

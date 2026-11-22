@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-generation-tools-8s6z
+statement: generation_tasks lists pending entity changes and readiness, and begin refuses required graph, criteria or release prerequisites with the board reason.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: |-
+    `generation_tasks({entity?})`: entities whose facts differ from the ledger, the targets of
+      the open `generate` goals: `{entity, reason, changed, ready, blockedBy?}` where
+      `changed` lists the requirement ids added, removed, or reworded since the entity was
+      last generated and `blockedBy` is the board's readiness reason for a row that is not
+      ready (its graph or criteria work is open, or a release). `begin_generation` refuses a
+      row that is not ready with the same reason (`not-ready`).

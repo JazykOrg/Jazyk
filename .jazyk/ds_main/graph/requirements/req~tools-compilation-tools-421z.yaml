@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-compilation-tools-421z
+statement: abandon_goals discards only the selected owned changeset and retains an identity audit receipt. Goals rederive independently.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
+      derivable. Only an identity-only lifecycle receipt remains.

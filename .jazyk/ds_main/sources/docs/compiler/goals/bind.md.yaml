@@ -141,10 +141,10 @@ sections:
     raw: |
       ## Readiness
 
-      - Tier 3: ready when no tier 0, 1, or 2 goal is open or parked anywhere on the board
-        ([readiness](../reconciler.md#readiness)). Tiers are global, not cone-scoped: a
-        cone gates GC goals only. The statement must be final before a test encodes it, so
-        every `reconcile-section` and `rejudge-pair` goal runs first.
+      - Tier 4 waits for open or parked work in tiers 0, 1, and 2 across the board
+        ([readiness](../reconciler.md#readiness)). Mandatory diagram review for the entity's
+        area also blocks binding. The set needs a source mapping, the requirement needs
+        at least one criterion, and the entity's `derive-criteria` work must finish.
       - The session writes test files into the deliverable, so in `manual` mode the goal is
         `blocked {on: release}` until the generate
         [release](../control-plane.md#modes-and-releases) lands. A blocked goal counts in
@@ -155,7 +155,7 @@ sections:
       - The executor resolves through [`[executors]`](../project-settings.md#executors).
         Searching a codebase is what a coding agent's own tools do best; the
         [embedded agent](../../frontends/acp.md#the-embedded-agent) gets file tools served.
-    hash: c976b6eafd529be8
+    hash: 881d16ab5f05452b
   /the-bind-goal/tools:
     title: Tools
     kind: heading
@@ -276,3 +276,16 @@ sections:
       context                            the requirement's neighborhood (../context.md#rendering)
       ```
     hash: c1bc0eb978418c30
+coverage:
+  /the-bind-goal:
+    state: covered
+    note: Binding goal behavior covered by verbatim sources for req:bind-9t1m, req:bind-mygz, req:bind-gqt2.
+    claimedBy: g301
+  /the-bind-goal/created-when:
+    state: covered
+    note: Binding goal behavior covered by verbatim sources for req:bind-created-when-kx6j, req:bind-created-when-e68m.
+    claimedBy: g301
+  /the-bind-goal/readiness:
+    state: covered
+    note: Binding goal behavior covered by verbatim sources for req:bind-readiness-ycaw, req:bind-readiness-fntg.
+    claimedBy: g301

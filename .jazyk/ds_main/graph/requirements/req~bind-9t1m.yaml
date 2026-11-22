@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-9t1m
+statement: A set without Source mapping waits for criteria and binding. Inspect the selection and revision then configure paths while preserving its identity and Documents.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal
+  quote: A document set with no `source` selection waits for source mapping before criteria or binding. `list_document_sets` exposes the selection and configuration hash; `update_document_set` saves the generated implementation and test paths without changing the set's identity or documents. The next board derives criteria work.

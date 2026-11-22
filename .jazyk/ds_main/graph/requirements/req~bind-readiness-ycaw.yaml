@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-readiness-ycaw
+statement: Tier-four binding waits for unsettled tiers zero through two and applicable mandatory diagram review. It needs Source mapping, a criterion and finished criterion derivation on its owner.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/readiness
+  quote: '- Tier 4 waits for open or parked work in tiers 0, 1, and 2 across the board ([readiness](../reconciler.md#readiness)). Mandatory diagram review for the entity''s area also blocks binding. The set needs a source mapping, the requirement needs at least one criterion, and the entity''s `derive-criteria` work must finish.'

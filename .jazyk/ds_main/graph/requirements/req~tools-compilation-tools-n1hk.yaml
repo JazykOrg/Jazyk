@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-compilation-tools-n1hk
+statement: goals defaults compact and full true lists every goal with readiness, gating, open workers, evidence and causes. Batches are generation-scoped, and an empty mandatory board reports its verdict.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `goals({full?})` returns the board. The default compact reply summarizes counts,
+      ready batches, and blocked goals. `full: true` lists every goal with its kind,
+      class (`compile` or `gc`), `mandatory`, target, unit, `change`, `cause`, state, hints, and
+      [readiness](./reconciler.md#readiness) (`ready`, or the blocking reason as a
+      sentence), plus `gated` and `openBy` from the
+      [control plane](./control-plane.md). The reply groups the ready goals into the
+      batches the scheduler would form, each under its id. A batch id is
+      `b<generation>-<n>`: the generation the board derives from and the batch's index
+      within it. Batch ids are derived with the board, so a commit re-derives both and an
+      id from an earlier generation names nothing. When no goal is open the reply carries
+      the build [verdict](./compilation.md#convergence) with its counts instead; nothing
+      to do is an answer.

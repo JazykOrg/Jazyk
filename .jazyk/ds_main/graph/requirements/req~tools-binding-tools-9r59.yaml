@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-binding-tools-9r59
+statement: begin_binding returns requirement source and hash, loaded context, the deliverable and test conventions, and existing test discovery by ID, slug or hash. Worker and standalone contract placement differ.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/binding-tools
+  quote: |-
+    `begin_binding({requirement})`: the package for one requirement: the instructions
+      (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
+      directions get a test, the two test kinds, falsifiability, the naming scheme), the
+      statement, quote, and hash, the loaded set, the deliverable directory, the decided
+      [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
+      and build when they exist, the test conventions already recorded in the ledger, and
+      `existingTests`, the deliverable files that name the requirement by id, slug, or
+      statement hash (a test left under an earlier id is found here, never by hand).
+      An owned worker batch receives the execution contract in its opening prompt, so
+      this reply carries only the full binding contract. A standalone serving carries
+      both contracts.
+      Stateless on the server; the first recording wins.

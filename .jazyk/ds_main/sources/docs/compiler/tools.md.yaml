@@ -1409,14 +1409,26 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-agent-tools-q7ar cover the section’s stated behavior.
     claimedBy: g295
+  /tools/binding-tools:
+    state: covered
+    note: Quoted requirements req:tools-binding-tools-bkzy, req:tools-binding-tools-9r59, req:tools-binding-tools-zjrm cover the section’s stated behavior.
+    claimedBy: g300
   /tools/chat-tools:
     state: covered
     note: Quoted requirements req:tools-chat-tools-ez6t, req:tools-chat-tools-decm, req:tools-chat-tools-skyd, req:tools-chat-tools-747n, req:tools-chat-tools-mx09, req:tools-chat-tools-7qby, req:tools-chat-tools-byk2, req:tools-chat-tools-mmp3 cover the section’s stated behavior.
     claimedBy: g291
+  /tools/compilation-tools:
+    state: covered
+    note: Quoted requirements req:tools-compilation-tools-hexy, req:tools-compilation-tools-n1hk, req:tools-compilation-tools-h7ff, req:tools-compilation-tools-62mb, req:tools-compilation-tools-421z cover the section’s stated behavior.
+    claimedBy: g300
   /tools/feedback-tool:
     state: covered
     note: Quoted requirements req:tools-feedback-tool-tzvw, req:tools-feedback-tool-skpt, req:tools-feedback-tool-0pnk cover the section’s stated behavior.
     claimedBy: g295
+  /tools/generation-tools:
+    state: covered
+    note: Quoted requirements req:tools-generation-tools-d7jm, req:tools-generation-tools-h86k, req:tools-generation-tools-8s6z, req:tools-generation-tools-qbdx, req:tools-generation-tools-b9r4, req:tools-generation-tools-nzgr, req:tools-generation-tools-yv47 cover the section’s stated behavior.
+    claimedBy: g300
   /tools/goal-tools:
     state: covered
     note: Quoted requirements req:tools-goal-tools-bsp8, req:tools-goal-tools-eg8d, req:tools-goal-tools-tg5s, req:tools-goal-tools-a42g, req:tools-goal-tools-zfe7, req:tools-goal-tools-23wc, req:tools-goal-tools-ev5d, req:tools-goal-tools-27vm, req:tools-goal-tools-ecrf, req:tools-goal-tools-yfmx cover the section’s stated behavior.

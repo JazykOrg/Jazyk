@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-compilation-tools-hexy
+statement: MCP compilation opens scheduled goal batches and stages changesets with the same semantic gates as in-process work.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    Compilation over MCP is goal-based: the agent claims goal batches from
+    [the board](./reconciler.md#goal-derivation), staging graph writes into an open
+    changeset exactly as an in-process session does. Several batches may be open per
+    serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).

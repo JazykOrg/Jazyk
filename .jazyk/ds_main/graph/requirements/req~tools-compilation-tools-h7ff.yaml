@@ -1,0 +1,28 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-compilation-tools-h7ff
+statement: begin_goals selects a named scheduled batch, one containing all named goals, or next ready batch. Named goals open the entire packing. It syncs the snapshot, validates release, supplies assembled context and uses compact acknowledgment for prepackaged workers.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `begin_goals({batch?, goals?, full?})` claims the named batch (`batch`, an ID from
+      the `goals` reply) or the scheduled batch containing all named `goals`. The reply
+      includes every goal in that batch. With neither selector it takes the next ready
+      batch (the highest ready tier, one locality, filled to the context budget:
+      [batching](./reconciler.md#batching)). A `batch` the current board does not hold is
+      refused, and the reply carries the current batches so the agent picks again without
+      a second `goals` call. The claim reloads the store, syncs section trees in memory,
+      opens a changeset, and returns the batch id, its goals, the assembled
+      [session prompt](./sessions.md#the-prompt) as `instructions`, and the initially
+      [loaded set](./context.md#the-loaded-set) as `package`. The serving's toolset for the
+      batch is the union of its goal kinds' [toolsets](#toolsets). The first batch of a
+      serving ships the agent contract and the active skills in full; later batches elide
+      what the agent already saw. `full: true` repeats everything for a client that lost
+      its context. Claiming under a `manual` mode without a release is rejected
+      `awaiting-release`. In a session's serving, which already holds its batch, the
+      protocol line's `begin_goals({batch})` names that batch and answers with a short
+      acknowledgement ([execution](./sessions.md#execution)).

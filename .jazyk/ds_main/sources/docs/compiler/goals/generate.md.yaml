@@ -209,9 +209,9 @@ sections:
     raw: |
       ## Readiness
 
-      - Tier 3: ready when no tier 0, 1, or 2 goal is open or parked and the entity owes
-        no `derive-criteria` ([readiness](../reconciler.md#readiness)). Missing bindings
-        do not delay implementation. The requirements and criteria define the outcome;
+      - Tier 4 waits for open or parked work in tiers 0, 1, and 2, the entity's
+        `derive-criteria` work, and mandatory diagram review for its area
+        ([readiness](../reconciler.md#readiness)). Missing bindings do not delay implementation. The requirements and criteria define the outcome;
         the coding agent chooses source, tests, and their development order. Over MCP,
         `begin_generation` refuses an entity whose goal is not ready with the reason
         (`not-ready`). Existing bindings remain available for reuse.
@@ -227,7 +227,7 @@ sections:
         dense entity generates in parts of `{GROUP}` (20) requirements
         ([dense entities](../../consumers/gen.md#dense-entities-generate-in-parts)).
       - The executor resolves through [`[executors]`](../project-settings.md#executors).
-    hash: 0af09a4e667a8e32
+    hash: e3e2aac2239d1d31
   /the-generate-goal/the-medium-decision:
     title: The medium decision
     kind: heading

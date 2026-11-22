@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-compilation-tools-62mb
+statement: MCP done runs completion gates, commits and journals goal outcomes, and rederives the board. It optionally opens the next batch. Empty mandatory work runs the deterministic tail and returns the verdict and newly ready generation rows.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
+      batch gates, commit atomically, write the journal entry with `resolved_goals` and
+      `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
+      ready batch. `beginNext: true` claims it in the same call and carries its
+      `instructions` and `package` in the reply. The commit that leaves no open goal on the
+      board (blocked and optional goals aside) also runs the deterministic tail
+      ([checks](./compilation.md#checks), rendering, docsgen, verdict) and reports the
+      verdict and the generation rows that became ready.

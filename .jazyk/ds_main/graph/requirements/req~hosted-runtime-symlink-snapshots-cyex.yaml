@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-symlink-snapshots-cyex
+statement: Text projections attach symlink candidate metadata without changing text shape or writing a project manifest. Git uses symlink mode 120000.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/symlink-snapshots
+  quote: Text delivery projections carry `symlinks`, the candidate paths whose text is a relative link target. Git consumers use mode `120000` for those entries. Ordinary text maps keep their existing shape. This is entry metadata in the projection, not a project manifest file.

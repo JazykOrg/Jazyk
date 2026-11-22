@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-conversation-v8bj
+statement: Owned manual jobs take conversationId and numeric jobId only on existing idle conversations. Preserve numbered workflow updates, apply batch steering through the same callback, and retain original tools, goals, gates and single owner.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/conversation-input-and-model-deltas
+  quote: A manually started job can name its owning `conversationId` and numeric `jobId`. The conversation must exist and have no running conversational turn. Its transcript records a `workflow` update with that job identity. The update survives workspace snapshots. A worker batch drains inputs for its owning conversation through the same input callback. It records delivery after inserting the text into worker history. It keeps the batch's tools, goals, and commit gates. Steering does not authorize unrelated writes or a second writer.

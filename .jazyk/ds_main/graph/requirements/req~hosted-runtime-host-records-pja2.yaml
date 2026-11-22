@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-host-records-pja2
+statement: Without record store, refuse conversations and owned jobs with 501, omit feedback, keep other reads, and refuse staged graph writes without durable records. Stop succeeds without restoring; legacy files remain until a record-backed save.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: Without a record store, a hosted run keeps no conversations and no feedback, and writes no record into the snapshot. A chat request, or a job request that names a `conversationId`, answers `501` with the error `this host keeps no conversation records`. A `report_feedback` entry is dropped, since feedback is best effort. Every other read works and loads no conversations. Graph staging requires a durable open-work record store and does not fall back to project files. Stop recovery restores nothing and succeeds. A version 4 `.jazyk/conversations.json` stays where it is until a request with a store saves.

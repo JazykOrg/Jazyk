@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-host-records-xasx
+statement: Stop recovery restores conversation records under host execution. Legacy version-four conversation book is loaded in memory and migrated only on save, never on reads.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: Stopping a recovered job runs under the host's execution (`Workspace::stop_recovery_with`), so the stopped job's conversations are restored in the host's record store. - A version 4 workspace holds its book in `.jazyk/conversations.json`. A request reads it in memory; only a request that saves writes it through the store and removes the file, so a read never writes.

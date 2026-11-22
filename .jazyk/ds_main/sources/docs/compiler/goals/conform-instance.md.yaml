@@ -354,7 +354,23 @@ coverage:
     state: covered
     note: Instance conformance behavior covered by verbatim sources for req:conform-instance-created-when-1rwh, req:conform-instance-created-when-7ncz, req:conform-instance-created-when-pt8t.
     claimedBy: g339
+  /the-conform-instance-goal/gate:
+    state: covered
+    note: Instance conformance behavior covered by verbatim sources for req:conform-instance-gate-3r3e, req:conform-instance-gate-72c0, req:conform-instance-gate-f96a, req:conform-instance-gate-mkp6.
+    claimedBy: g343
+  /the-conform-instance-goal/hints:
+    state: covered
+    note: Instance conformance behavior covered by verbatim sources for req:conform-instance-hints-gds8.
+    claimedBy: g343
   /the-conform-instance-goal/readiness:
     state: covered
     note: Instance conformance behavior covered by verbatim sources for req:conform-instance-readiness-wx77, req:conform-instance-readiness-r4zp.
     claimedBy: g339
+  /the-conform-instance-goal/tools:
+    state: covered
+    note: Instance conformance behavior covered by verbatim sources for req:conform-instance-tools-h2w1, req:conform-instance-tools-sbps, req:conform-instance-tools-avrk.
+    claimedBy: g346
+  /the-conform-instance-goal/what-the-model-sees:
+    state: covered
+    note: Instance conformance behavior covered by verbatim sources for req:conform-instance-what-the-model-fd0f, req:conform-instance-what-the-model-7jcx.
+    claimedBy: g343

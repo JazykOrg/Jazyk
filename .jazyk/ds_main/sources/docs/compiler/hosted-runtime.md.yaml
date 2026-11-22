@@ -348,10 +348,22 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented hosted engine behavior this section defines.
     claimedBy: g338
+  /hosted-runtime/conversation-input-and-model-deltas:
+    state: covered
+    note: Quoted requirements capture the documented hosted engine behavior this section defines.
+    claimedBy: g342
+  /hosted-runtime/durable-execution:
+    state: covered
+    note: Quoted requirements capture the documented hosted engine behavior this section defines.
+    claimedBy: g345
   /hosted-runtime/execution-profile:
     state: covered
     note: Quoted requirements capture the documented hosted engine behavior this section defines.
     claimedBy: g340
+  /hosted-runtime/host-records:
+    state: covered
+    note: Quoted requirements capture the documented hosted engine behavior this section defines.
+    claimedBy: g342
   /hosted-runtime/models-and-events:
     state: covered
     note: Quoted requirements capture the documented hosted engine behavior this section defines.
@@ -360,6 +372,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented hosted engine behavior this section defines.
     claimedBy: g338
+  /hosted-runtime/symlink-snapshots:
+    state: covered
+    note: Quoted requirements capture the documented hosted engine behavior this section defines.
+    claimedBy: g345
   /hosted-runtime/workspace-snapshots:
     state: covered
     note: Quoted requirements capture the documented hosted engine behavior this section defines.

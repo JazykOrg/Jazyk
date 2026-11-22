@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-symlink-snapshots-ts2f
+statement: Snapshot entries encode file bytes or relative symlink target. Normal inserts replace links with files. Reject absolute or escaping targets; preserve dangling entries and fail reads. VFS keeps links through requests and recovery.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/symlink-snapshots
+  quote: 'A hosted snapshot retains each entry''s bytes and type. A symlink stores its relative target as its contents, as Git mode `120000` does. `Snapshot::insert_symlink` creates that entry. A normal `insert` replaces it with a regular file. Snapshot serialization uses entries `{kind: file, bytes}` or `{kind: symlink, target}`. No project file stores a second list of links. Workspace validation rejects absolute targets and paths escaping the project. Dangling links remain entries and fail reads explicitly. The VFS preserves link entries across requests and recovery checkpoints.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-host-records-z6t2
+statement: Leave earlier local/records files untouched for host migration. Native local uses logs directory; browser uses page storage. Host controls compression and retention but restores ordered stream entries and treats missing keys as empty.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: Files an earlier version wrote under `.jazyk/local/records/` stay in the snapshot as they are. The engine never reads, writes, or removes them; the host imports them into its own store. - A local run writes conversations and feedback to the [log directory](./jazyk-folder.md#logs), a browser run to the page's storage. The host chooses retention and compression. The engine only requires that a stream it reads back holds what it appended, in order, and treats a missing key as empty.

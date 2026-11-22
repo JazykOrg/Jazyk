@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-durable-execution-8h19
+statement: Hosted execution carries versioned resume capsule, separate suspend signal, admitted asynchronous transport and checkpoint callback. Callback saves execution plus scoped workspace and advances/validates execution sequence.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/durable-execution
+  quote: Hosted execution supplies a versioned resume capsule, a suspension signal distinct from Stop, an admitted asynchronous model transport and an asynchronous checkpoint callback. The callback receives owned execution state and the scoped workspace snapshot. It validates and advances the execution sequence before returning.

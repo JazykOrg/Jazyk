@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-host-records-mmgc
+statement: Load conversation index eagerly and individual history on access. Append new records or replace generation after compaction/stop. Save records before capsule, avoid history copies, and fail on read errors rather than overwrite data.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: 'A conversation is read lazily: a request reads the conversation index, and loads one conversation''s records when it touches it. A save appends what is new since the load, or replaces the history under the next generation when compaction or a stop restored it. A checkpoint commits the conversation''s records before it saves the capsule, so a capsule never carries a copy of the history. A store that fails a read fails the request: a conversation that looked empty would be saved over its records.'

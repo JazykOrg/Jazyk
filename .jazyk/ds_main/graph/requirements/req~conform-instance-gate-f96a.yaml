@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:conform-instance-gate-f96a
+statement: A conformance repair only edits the instance or its requirements. Permit review-only annotations and edits separately owned by another goal in the same batch.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/gate
+  quote: '- The type is never edited from this goal: an `update_entity` whose `id` is the type, or an `update_requirement` on a requirement whose `entities` do not include the instance, is rejected naming this rule (`type-edited`). An update that only records `not_about` (the review annotation a `review-entity` goal on the type stages in the same batch) edits nothing the instance conforms to and passes. So does an edit another goal of the batch owns: one whose target is the edited type, the edited requirement, or an entity that requirement names (a `review-entity` goal on the type updating the type''s statements, a sibling instance''s own goal).'

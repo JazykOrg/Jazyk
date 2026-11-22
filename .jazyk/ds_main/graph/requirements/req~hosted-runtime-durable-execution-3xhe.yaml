@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-durable-execution-3xhe
+statement: Hosted build progress including batch, parked goals, spend and reopen counts lives in its capsule. Resume suspended builds at save boundary; delete completed capsules. Missing capsule causes restart from derived work.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/durable-execution
+  quote: 'A hosted build''s progress (its batch, the goals it parked, its spend, its reopen counts) is part of the resume capsule, not of the workspace snapshot: the snapshot holds only the committed graph and the set''s local files. A build suspended for a deploy resumes from the capsule where it stopped. The host deletes the capsule when the build ends. A build whose capsule is lost starts over, and its first derivation finds the same work ([a build''s progress](./graph.md#a-builds-progress)).'

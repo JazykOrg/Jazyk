@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-conversation-pqtw
+statement: Drain admitted ordered inputs at safe loop boundaries. Atomically close only if none remain; retry delivery if close loses a race. Fence callbacks to owner, preserve undelivered inputs across failure, and emit delivery after history insertion.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/conversation-input-and-model-deltas
+  quote: '`Execution.inputs` drains ordered accepted inputs for one conversation at safe agent-loop boundaries. `Execution.input_close` atomically closes admission only when no input remains. A failed close returns to input delivery. Hosted adapters fence these callbacks to the current job owner and preserve undelivered messages across pauses and worker failure. Input delivery events follow history insertion.'

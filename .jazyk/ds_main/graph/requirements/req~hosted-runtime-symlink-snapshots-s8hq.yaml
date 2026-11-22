@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-symlink-snapshots-s8hq
+statement: Retain committed changeset recovery data until a durable host snapshot proves a journal receipt. Compact after checkpoint acknowledgement or confirm_open_work on durable data. Replay a crash gap; the candidate snapshot is not durability evidence.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/symlink-snapshots
+  quote: A hosted graph commit retains its recovery payload until a durable workspace proves its journal receipt. Checkpoint acknowledgment compacts that payload after the host save succeeds. Other host writers call `confirm_open_work` with a loaded durable snapshot. A crash between a tool commit and the host workspace save can replay the retained changeset. A candidate snapshot is never evidence of durable publication.

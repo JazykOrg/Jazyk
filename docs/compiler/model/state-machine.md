@@ -6,19 +6,19 @@ directly, and there is no write tool for it. On every commit the store recompute
 subject's machine from the transitions, exactly as relationships are recomputed from
 edges. See [derived data](../graph.md#derived-data).
 
-The shape, stored in `graph/state-machines.yaml`:
+Each machine is stored in `derived/graph/state-machines/<id>.yaml`.
 
 ```yaml
-sm:order:
-  subject: ent:order
-  states: [placed, paid, held]
-  initial: placed
-  transitions:
-    - {from: placed, to: paid, trigger: payment succeeds, requirements: [req:shop-7, req:shop-12]}
-    - {from: placed, to: held, trigger: payment declined, requirements: [req:shop-8]}
+id: sm:order
+subject: ent:order
+states: [placed, paid, held]
+initial: placed
+transitions:
+  - {from: placed, to: paid, trigger: payment succeeds, requirements: [req:shop-7, req:shop-12]}
+  - {from: placed, to: held, trigger: payment declined, requirements: [req:shop-8]}
 ```
 
-- The map key is the id: `sm:<entity-slug>`, the subject's slug. See
+- `id`: `sm:<entity-slug>`, using the subject's slug. See
   [identifiers](../model.md#identifiers).
 - `subject`: the entity whose lifecycle this is.
 - `states`: the union of the names the transitions use.
@@ -49,9 +49,8 @@ On every commit, after the changeset lands:
   With none or several, `initial` is absent.
 - Arrows are ordered by their lowest requirement id and `requirements` within an arrow
   by id, so the file diffs cleanly.
-- A machine whose last transition disappears is removed. Nothing retraces it: the default
-  `state` view that renders it is removed at the same commit, and a curated `state` or
-  `timing` view over the subject renders without it.
+- A machine whose last transition disappears is removed during recomputation.
+  An authored `state` or `timing` view remains and renders without the machine.
 - A machine over `states-per-state-machine` (12 soft, 20 hard) is the
   `threshold-crossed` change and opens [`abstract-entity`](../goals/abstract-entity.md)
   on the subject, since the machine derives from the subject's requirements. A bump in

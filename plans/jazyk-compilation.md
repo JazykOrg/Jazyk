@@ -39,6 +39,8 @@
 - Completed the graph-store specification at generation 65. Corrected the sweep documentation to preserve requirements with remaining source locations, and reconciled the correction at generation 62. The registry thresholds were checked against `bootstrap/src/limits.rs`.
 - Completed the model overview at generation 70. Corrected graph ownership, authored view provenance, ID hash inputs, and the role of optional confidence metadata against the implementation. Reused existing requirement IDs for repeated provenance rules.
 - Reconciled the criterion specification through generation 74. Updated the prose to describe the persisted stale flag and its lifecycle, as implemented by the store and consumed by the criterion derivation goal.
+- Reconciled authored diagram fields, renderer kinds, membership and identity at generations 75 and 76. Reused existing requirements for view authorship, computed facts, provenance, and per-view limits.
+- Corrected the state-machine spec to describe one derived file per machine and the persistence of authored views after their machine disappears. Graph reconciliation of those sections is pending.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -60,3 +62,4 @@
 - Follow-up CPU sampling on the faster artifact attributed the remaining live write cost to full store loads in conflict notice handling. Shared the trace with the Feedback agent for a follow-up fix.
 - The owner reported about 20 seconds to open setup and roughly two minutes for Jazyk Web to connect while the graph was compiling. Sent the setup store-busy error, measured local listener response and slow commit profile to the Feedback agent. The Web boot path is still under investigation.
 - Sampled the local GUI process after the page connected. The trace recorded 899 samples in pair-neighbor computation under store finding derivation. Shared it with the Feedback agent to trace the caller and establish how much of the connection delay it explains.
+- The GUI trace showed full store loads in worker polling and a scoped HTTP request. The Feedback agent is investigating both paths. A generation 74 checkpoint profile also showed pair tokenization during a full store load after the checkpoint had written.

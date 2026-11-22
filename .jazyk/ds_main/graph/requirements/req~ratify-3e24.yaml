@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-3e24
+statement: Ratify is a human-blocked compile goal for pending derived or decreed facts. Resolve by supporting quote or retraction. It runs no session, names counts without blocking convergence and uses one node target, with attribute distinguished in change. Units include entities, requirements, criteria and attributes.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal
+  quote: '`ratify` is where an invented fact meets its prose. A fact whose provenance is `derived` (synthesized by a session from upstream nodes) or `decree` (authored by a human directly on the graph) has no sentence in the documents behind it. The goal stands until one does: the owner accepts the proposed sentence and the fact flips to `quote`, or the fact is retracted. No session runs it. It keeps the report honest: a build with open ratifications is `converged, 2 blocked`, never silently done. See [provenance](../model.md#provenance). - Class: compile. Readiness tier 4 ([the catalog](../reconciler.md#the-catalog), [readiness](../reconciler.md#readiness)). Blocked on a human: it is never ready for a session, it never blocks convergence, and it rides in the verdict as a count. - Unit: a pending entity, requirement, criterion, or attribute. Goal id `g:ratify:<node id>`. An attribute''s goal targets its entity and names the attribute in `change`.'

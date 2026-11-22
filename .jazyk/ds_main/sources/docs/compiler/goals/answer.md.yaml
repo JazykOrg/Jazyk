@@ -338,10 +338,26 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g358
+  /the-answer-goal/on-status-surfaces:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g359
   /the-answer-goal/the-human-path:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g358
+  /the-answer-goal/the-human-path/apply-an-edit:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g359
+  /the-answer-goal/the-human-path/reply:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g359
+  /the-answer-goal/tools:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g362
   /the-answer-goal/what-the-model-sees:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.

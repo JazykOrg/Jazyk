@@ -282,3 +282,16 @@ sections:
         [check](../compilation.md#checks) files the disagreement, and setting `parent` is
         `review-entity`'s move ([containment](../model/entity.md#containment)).
     hash: b6efae334bb21a66
+coverage:
+  /the-declare-edges-goal:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-9de7, req:declare-edges-sxpk.
+    claimedBy: g361
+  /the-declare-edges-goal/created-when:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-created-when-bts4, req:declare-edges-created-when-cxs1, req:declare-edges-created-when-27v9.
+    claimedBy: g361
+  /the-declare-edges-goal/created-when/batching:
+    state: covered
+    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-batching-6dcn.
+    claimedBy: g361

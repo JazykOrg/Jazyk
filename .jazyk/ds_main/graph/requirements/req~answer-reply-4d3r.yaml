@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-reply-4d3r
+statement: Harness applies unstable-derivation rulings to prevent the flip and treats docs-right pinned-fact decisions as verification debt on the deliverable, preserving the pinned-test evidence.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: 'Two replies have consequences the harness owns: - `unstable-derivation`: the ruling settles the flipping pair, and the next build follows the chosen direction ([flip detection](../reconciler.md#flip-detection)). - `pinned-fact-drift`, when the reply says the docs are right: the diagnostic resolves with the ruling, and the requirement''s row is the deliverable''s debt; the bound test encodes the pinned value, and the row''s verdict says whether the code caught up ([the cascade](../../consumers/gen.md#the-cascade)).'

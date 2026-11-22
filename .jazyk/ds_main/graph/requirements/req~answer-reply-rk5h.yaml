@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-reply-rk5h
+statement: Browser keeps replies in handling until next build runs the answer session before any batch. Journal session changes under answer and cause newly derived goals from its generation.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: 'In a browser tab nothing runs in the background: the reply waits with `handling`, and the next build runs the answer session before its first batch ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)). - The session''s changeset journals as an `answer` entry naming the diagnostic, with the mutations it staged; every goal those mutations open carries that generation as its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade at the human''s reply.'

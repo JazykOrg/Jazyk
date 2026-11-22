@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-created-when-cxs1
+statement: Record a nonstructural decision until statement or entity references change. An edge supplied by any path closes the finding; deletion removes the requirement and its swept decision.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/created-when
+  quote: '- A requirement the session judged not structural carries a `graph/decisions/structure/<requirement>.yaml` decision with the hash of its statement and its `entities`, and is not asked about again until either changes. - The finding stops by itself when the requirement gains an edge by any path: a [`review-entity`](./review-entity.md) session adding one, a dual write, a decree. Deleting the requirement takes it, and the sweep deletes its decision.'

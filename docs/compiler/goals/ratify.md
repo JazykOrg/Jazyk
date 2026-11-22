@@ -11,8 +11,8 @@ build with open ratifications is `converged, 2 blocked`, never silently done. Se
 - Class: compile. Readiness tier 4 ([the catalog](../reconciler.md#the-catalog),
   [readiness](../reconciler.md#readiness)). Blocked on a human: it is never ready for
   a session, it never blocks convergence, and it rides in the verdict as a count.
-- Unit: one fact: an entity, a requirement, or an attribute. Goal id
-  `g:ratify:<node id>`; an attribute's goal targets its entity and names the
+- Unit: a pending entity, requirement, criterion, or attribute. Goal id
+  `g:ratify:<node id>`. An attribute's goal targets its entity and names the
   attribute in `change`.
 - Skill: none. No contract paragraph: `prompts/` carries no `ratify.md`.
 

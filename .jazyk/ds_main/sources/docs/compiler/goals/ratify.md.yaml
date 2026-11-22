@@ -305,3 +305,16 @@ sections:
       a derived fact (the statement is the proposal), which refreshes the proposal without
       closing the goal.
     hash: 33c97e89e2a293f3
+coverage:
+  /the-ratify-goal:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g364
+  /the-ratify-goal/created-when:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g364
+  /the-ratify-goal/gate:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g364

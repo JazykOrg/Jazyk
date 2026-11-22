@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-on-status-surfaces-22za
+statement: GUI board and inspector expose blocked questions and failed handler recovery. LSP shows diagnostic actions and hover, chat lists questions, and docsgen links them under affected entities.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/on-status-surfaces
+  quote: The GUI board shows a card in the compile column, blocked with the reason `awaiting answer`, linking to the questions panel; the inspector shows the prompt on each subject ([GUI](../../frontends/gui.md)). A `failed` handling shows on the same card and in the panel, with the error and a way to run the reply again. - The LSP shows the diagnostic inline with its code actions; hover on a subject names the open question. - Chat lists it in the session-start summary and under `/questions`. - [Docsgen](../../consumers/docsgen.md#the-requirements-document) lists it under the subject entity's open diagnostics with the question.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-apply-an-edit-dg4g
+statement: Apply an edit option without inference. Write document and graph in one changeset, absorb section hashes, re-anchor surviving statements and mechanically update compatible wording. Mark nonlocatable quotes stale. Resolve diagnostic with applied status and option label.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/apply-an-edit
+  quote: 'Choosing an `edit` option is deterministic: no model runs. The serving applies it as a dual write ([edit paths](../compilation.md#edit-paths)): - The replacement lands in the document. - The section hashes are absorbed in the same changeset, so the edit does not dirty the document it just changed. - A requirement whose own quoted sentence the edit rewrites is re-anchored in the same changeset, its `statement` mechanically updated when the replaced text appears in it verbatim. Anchors that cannot be re-anchored mechanically go stale, and [`reconcile-section`](./reconcile-section.md) addresses them next build. - The diagnostic resolves with the option''s label as the reason (`answer.status: applied`); the goal is gone.'

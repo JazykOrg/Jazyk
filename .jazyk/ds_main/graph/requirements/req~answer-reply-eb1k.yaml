@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-reply-eb1k
+statement: Record non-edit replies as handling and close the goal. Chat agents act with serving tools and resolve or re-prompt. Other frontends use a dedicated answer session with diagnostic, question, reply and subjects. It has no goal batch/tools and follows ordinary commit rules; the saved answer is its cause.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: 'Choosing an `answer` option or replying freeform records the text on the node with `answer.status: handling` and resolves the goal. A model then acts on it: - In a chat session, the session''s own agent acts on the reply with the chat serving''s tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question and leaves it open (`update_diagnostic`). - Anywhere else (an LSP code action, the GUI panel, `jazyk answer`), jazyk spawns an [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker session, the `chat` serving injected, the prompt carrying the diagnostic, the question, the reply, and the subjects in the loaded set, with the contract to act on the reply and then resolve or re-prompt. It runs without a goal batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency). The recorded answer is its cause.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-reply-fj6s
+statement: Record answer handled or failed with session error and expose the same status everywhere. A refined prompt with no answer opens a new answer goal.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: '`answer.status` moves to `handled` when the session lands, or `failed` with the session error. Every frontend shows the same progress from the store. - A re-prompt is a new question: the refined prompt carries no answer yet, and a new `answer` goal derives for it.'

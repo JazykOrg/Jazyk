@@ -1,0 +1,30 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-tools-5hc0
+statement: Retrace exposes read and goal tools, scoped view/entity/requirement changes, and missing-link or decision findings.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/tools
+  quote: |-
+    The `retrace` toolset ([toolsets](../tools.md#toolsets)):
+
+    - The [read tools](../tools.md#read-tools): `load`, `expand`, `unload`, `graph_status`,
+      `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`.
+    - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
+      `load_skill`, `done`.
+    - The [view tools](../tools.md#view-tools): `upsert_view`, `update_view` (`members`,
+      `add_members`, `remove_members`, `exclude`, `collapse`), `delete_view({id, reason})`.
+    - Entity tools: `upsert_entity`, `update_entity` (an attribute removed or re-anchored,
+      a `parent` corrected), `retract_entity_mention` (an independent stale quote),
+      `delete_entity({id, reason})`, `merge_entities`.
+    - Requirement tools: `upsert_requirement` (a value re-anchored to the sentence that
+      still states it), `update_requirement` (an edge or an entity reference on a derived
+      requirement), `delete_requirement({id, reason})`.
+    - `report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})`:
+      `missing-link` when the documents rely on a step or a part they stopped stating;
+      `decision` with a prompt when the repair is a human's choice (drop the flow, or
+      restate the step).
+    - [`report_feedback`](../tools.md#feedback-tool).

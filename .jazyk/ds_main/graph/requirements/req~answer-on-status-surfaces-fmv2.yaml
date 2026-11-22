@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-on-status-surfaces-fmv2
+statement: MCP compact board reports blocked reason, and empty goals and done attach open diagnostic counts.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/on-status-surfaces
+  quote: '`goals({})` over MCP lists it as `blocked` with the reason; the empty-board `goals` reply and the final `done` reply carry the open diagnostic counts beside the verdict ([compilation over MCP](../../frontends/mcp.md#compilation-over-mcp)).'

@@ -361,11 +361,31 @@ coverage:
     state: covered
     note: Quoted requirements req:retrace-fw0c, req:retrace-2sd1 cover the section’s stated behavior.
     claimedBy: g355
+  /the-retrace-goal/consolidated-requirements:
+    state: covered
+    note: Quoted requirements req:retrace-consolidated-jyx5 cover the section’s stated behavior.
+    claimedBy: g363
   /the-retrace-goal/created-when:
     state: covered
     note: Quoted requirements req:retrace-created-when-agc2, req:retrace-created-when-3teb, req:retrace-created-when-ta5x cover the section’s stated behavior.
     claimedBy: g355
+  /the-retrace-goal/gate:
+    state: covered
+    note: Quoted requirements req:retrace-gate-z3rq, req:retrace-gate-88hd cover the section’s stated behavior.
+    claimedBy: g360
+  /the-retrace-goal/hints:
+    state: covered
+    note: Quoted requirements req:retrace-hints-bpnk cover the section’s stated behavior.
+    claimedBy: g360
   /the-retrace-goal/readiness:
     state: covered
     note: Quoted requirements req:retrace-readiness-tc82 cover the section’s stated behavior.
     claimedBy: g355
+  /the-retrace-goal/tools:
+    state: covered
+    note: Quoted requirements req:retrace-tools-5hc0, req:retrace-tools-9y1z cover the section’s stated behavior.
+    claimedBy: g363
+  /the-retrace-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements req:retrace-what-the-model-sees-7km6, req:retrace-what-the-model-sees-xnh3 cover the section’s stated behavior.
+    claimedBy: g360

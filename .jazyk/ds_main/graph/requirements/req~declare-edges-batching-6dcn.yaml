@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:declare-edges-batching-6dcn
+statement: Group declare-edges work by shared-entity locality so a session can judge the neighborhood together, commonly after entity reviews settle.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/created-when/batching
+  quote: 'Requirements that share an entity form one locality ([batching](../reconciler.md#batching)). A batch holds the `declare-edges` goals of one neighborhood, so the session judges the pairs of one entity together and declares them consistently: one whole, one set of parts, one interface and its realizer. A burst often lands in the session that just settled the neighborhood''s reviews ([bubbling](../reconciler.md#bubbling)).'

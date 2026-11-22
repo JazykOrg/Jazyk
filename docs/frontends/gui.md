@@ -143,7 +143,8 @@ opens:
 
 ## API
 
-All endpoints live under `/api` and speak JSON. Reads load the store the same
+The API lives under `/api`. Structured endpoints exchange JSON. File and download
+routes return the formats specified for each route. Reads load the store the same
 [lock-free way](../compiler/graph.md#concurrency) every frontend does. Node ids resolve
 through [redirects](../compiler/graph.md#mutations).
 
@@ -603,9 +604,10 @@ The agent chooses the order of source work and checks, as in the CLI and ACP.
   ([selected builds](#selected-builds)).
 - A job whose run panics ends `failed` with the panic message as its result, and the
   worker goes on to the next job: nothing stays `running`.
-- Stop cancels the active session and discards its staged changes and model context.
+- Stop cancels the active session and releases its live attachments. Durable staged
+  work remains available through [recoverable changesets](./mcp.md#recoverable-changesets).
   Completed session commits remain. Cancellation prevents late replies and implicit
-  end-of-input finishes from committing the discarded session. A commit already
+  end-of-input finishes from committing the cancelled session. A commit already
   accepted remains atomic. The job reports `cancelRequested` while stopping and
   `cancelled` after cleanup. The provider request is cancelled where supported;
   otherwise its eventual reply is ignored.

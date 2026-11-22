@@ -501,9 +501,9 @@ as setup work. They direct an explicitly requested generation workflow to
 the newly derived criteria goals. An empty source selection is not a finished
 deliverable or a request for a nonexistent criteria batch.
 
-Goal batches mutate the graph, so the serving holds an open changeset between calls,
-exactly one at a time. The lifecycle has the same begin and done shape as every other
-serving; what it claims is a batch:
+Each goal batch retains its own open changeset between calls. The
+[control plane](#the-control-plane-over-mcp) defines how a call chooses its batch when
+several are open. The compile lifecycle uses the following tools.
 
 - `goals({full?})` derives [the board](../compiler/reconciler.md#goal-derivation) from
   disk. The default reply is compact: the counts, the batches the scheduler would form
@@ -570,7 +570,7 @@ serving; what it claims is a batch:
 - Write tools and goal tools outside an open batch are rejected toward
   `begin_goals`. Identity, provenance, and scope rules hold because they are the
   same code path.
-- `done({summary, goals?, beginNext?})` accepts final goal claims with the same
+- `done({summary, goals?, beginNext?, checkpoint?})` accepts final goal claims with the same
   `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. It checks
   every inline claim before accepting the combined finish. A rejected claim or
   batch gate leaves none of this call's claims or staged effects behind. Earlier
@@ -601,9 +601,10 @@ serving; what it claims is a batch:
   `load_skill` returns its text, since a session once heard that a skill it had never
   seen "already stands in the conversation". `begin_goals` with `full: true` repeats everything
   for a client that lost its context.
-- A goal the batch neither resolved nor failed when `done` commits parks; a parked
-  goal resumes first in the next batch that fits it
-  ([parked and failed](../compiler/reconciler.md#parked-and-failed)).
+- An ordinary `done` requires an outcome for every mandatory goal.
+  `checkpoint: true` saves validated progress and leaves unfinished goals open for a
+  later batch. A checkpoint still runs the applicable batch gates and requires staged
+  work or an outcome.
 - `abandon_goals({reason})` explicitly discards own staged work. A lifecycle receipt
   remains. A server that dies mid-batch retains staging for resume or adoption.
 - GC goals become ready as their cones settle

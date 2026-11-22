@@ -530,9 +530,9 @@ Every goal in the batch ends in one of three states, and the session says which.
   target while the diagnostic is open. A failed mandatory goal blocks convergence; a
   failed optional goal is recorded and stands. A change to the target resolves the
   diagnostic, and so does a person retrying it.
-- Parking is neither. A goal the session neither resolved nor failed when it finished
-  (out of rounds, disconnection, a claim the gate refused) stays open, gets one
-  fresh session in the same build, and parks when that session leaves it open too.
+- Parking is neither. A goal that a session leaves unresolved and unfailed stays open
+  for another session in the same build. The build parks it after four counted
+  attempts. Cancellation and endpoint failures that spent nothing do not count.
   Parking is the build's own progress, never committed: the goal stays in memory, and in
   the build's run file while a local build runs
   ([a build's progress](./graph.md#a-builds-progress)). A parked goal counts as open in

@@ -536,10 +536,11 @@ serving; what it claims is a batch:
   derived with the board, so a commit re-derives both and an id from an earlier
   generation names nothing. When no goal is open the reply carries the verdict with
   its counts instead.
-- `begin_goals({batch?, goals?, full?})` claims the named batch, the named goals as
-  one batch when they share a locality and their kinds' executors agree, or (with
-  neither) the next ready batch (the highest ready tier, one locality, filled to the
-  context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the
+- `begin_goals({batch?, goals?, full?})` opens the named batch or the scheduled batch
+  containing all named goals, including the other goals packed into that batch. With
+  neither argument, it opens the next ready batch from the highest ready tier, using
+  one locality and the available context budget
+  ([batching](../compiler/reconciler.md#batching)). A `batch` the
   current board does not hold is refused, and the reply carries the current
   batches so the agent picks again without a second `goals` call. The claim reloads
   the store, syncs the section trees in memory, opens a changeset, assembles the

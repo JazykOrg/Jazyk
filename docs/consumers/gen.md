@@ -254,11 +254,10 @@ component and its subtree generate as one group, in one session, so the parts of
 component are written together under one set of conventions. The group is derived from
 the graph at batch time, never stored:
 
-- A system is a containment root with at least one child; with two or more it holds a
-  level view of its own, `view:component/<system-slug>`
-  ([level views](../compiler/model/view.md#membership)). A group root is a direct
-  child of a system: the «service»-like tier of the tree, whatever stereotype the
-  documents gave it. A group is its root plus every descendant through `parent`.
+- A system is a containment root with at least one child. Its
+  [level view](../compiler/model/view.md#membership) is authored separately.
+  A group root is a direct child of a system, whatever stereotype the documents
+  gave it. A group is its root plus every descendant through `parent`.
 - Every other entity generates alone: the system itself, for the requirements that name
   it directly, and a parentless entity without children.
 - The `generate` goal stays per entity. The scheduler batches the ready goals of one
@@ -477,17 +476,13 @@ Each [criterion](../compiler/model/criterion.md) derives a test, keyed by the cr
 id; the requirement it belongs to is the row that groups them, and the requirement
 verifies when every criterion's test is green. Tests are written during generation
 or explicit [binding](./bind.md). A failing test names the
-criterion it verifies and the requirement above it, and a changed criterion invalidates
-exactly the test keyed to it, while a changed requirement statement leaves its derived
-criteria stale (their `statement_hash` no longer matches,
-[criterion fields](../compiler/model/criterion.md#fields)) and reaches the tests through
-them. Both are computed by the ledger comparison, never recorded
-([what needs building](../compiler/graph.md#what-needs-building)). A requirement with no criterion
-is not bound: `bind` waits on `derive-criteria`
-([tiers](../compiler/reconciler.md#tiers)). A requirement several entities
-share (an actor's statement about the tool it uses lists both) has one row and one
-test: the entity generated later finds the row in its package's `boundTests` and lists
-it unchanged, never a second test beside it.
+criterion it verifies and the requirement above it. A changed requirement statement
+marks its derived criteria [stale](../compiler/model/criterion.md#fields). The ledger
+compares the current requirement and criterion statements with the recorded hashes.
+When a requirement has no criterion, `bind`
+waits on `derive-criteria` ([tiers](../compiler/reconciler.md#tiers)).
+A requirement shared by several entities has one row. Later generation sessions
+reuse its current criterion tests from `boundTests`.
 
 `record_generation` accepts `manifest.tests` entries with `requirement` and
 `criterion` for each criterion test. A requirement with no criteria uses a
@@ -572,11 +567,10 @@ its upstream nodes or its author, and a ratification proposal toward a quote
 ([provenance](../compiler/model.md#provenance)). The trail from deliverable to prose has
 two carriers:
 
-- The test name embeds the requirement id and the first 8 hex characters of the hash of
-  its `statement`: `req_catalog_3_a1b2c3d4`. The name is part of the artifact itself and
-  of the recorded run command, so a reworded requirement mechanically breaks the
-  recorded command: even a harness that has never heard of Jazyk fails to find the
-  stale test.
+- The suggested test name embeds the requirement or criterion ID and the first eight
+  hexadecimal characters of its statement hash. E.g. `req_catalog_3_a1b2c3d4`.
+  The ledger records the actual test name and selector and compares the stored
+  statement hash with the current statement to detect stale bindings.
 - Anchored sites in [the ledger](#the-ledger). While writing, a worker puts a
   single-line marker comment directly above each implementing site: `req:catalog-3
   hash:a1b2c3d4` in the medium's comment syntax, nothing else on the line. The marker

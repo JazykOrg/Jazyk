@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-gate-rw4z
+statement: LLM verification settles through recorded verdict with mandatory evidence checks. Mark failure when source or criteria cannot be inspected.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/gate
+  quote: '- An `llm` row resolves when `record_verdict` lands. `mark_goal_done` is validated against the row; a claim without a verdict is rejected naming the gate. A session that recorded and ended without marking still resolves the goal at the next derivation. `mark_goal_failed({goal, reason})` when the implementing files cannot be read or the criteria cannot be followed.'

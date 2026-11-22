@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-hints-ah6z
+statement: Verification hints give the reason, prior evidence, test execution details or criteria and implementation files, any build, and the begin and record calls.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/hints
+  quote: '- The reason and the previous verdict with its evidence. - For a programmatic row: the run command and `cwd`. For an `llm` row: the criteria file path and the implementing files. - The build when one exists. - The call that resolves the kind: `begin_verification` with this requirement, then `record_verdict`.'

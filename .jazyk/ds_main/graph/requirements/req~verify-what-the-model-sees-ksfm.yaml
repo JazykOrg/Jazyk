@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-what-the-model-sees-ksfm
+statement: LLM criteria files produced by generation or binding are test artifacts.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/what-the-model-sees
+  quote: The criteria file was written at generation or binding time; it is the requirement's own test artifact ([criteria files](../../consumers/gen.md#criteria-files-for-llm-tests)).

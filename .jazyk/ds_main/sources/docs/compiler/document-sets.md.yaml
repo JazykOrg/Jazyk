@@ -551,10 +551,18 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g311
+  /document-sets/generated-file-navigation:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g312
   /document-sets/matching-and-file-roles:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g305
+  /document-sets/native-request-contexts:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g312
   /document-sets/persistence-and-identity:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.

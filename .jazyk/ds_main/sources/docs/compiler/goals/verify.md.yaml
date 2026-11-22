@@ -258,7 +258,19 @@ coverage:
     state: covered
     note: Verification goal behavior covered by verbatim sources for req:verify-created-when-h9js, req:verify-created-when-yten, req:verify-created-when-7bb0.
     claimedBy: g309
+  /the-verify-goal/gate:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-gate-qv2v, req:verify-gate-e1aw, req:verify-gate-rw4z.
+    claimedBy: g313
+  /the-verify-goal/hints:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-hints-ah6z.
+    claimedBy: g313
   /the-verify-goal/readiness:
     state: covered
     note: Verification goal behavior covered by verbatim sources for req:verify-readiness-3ydj, req:verify-readiness-9vga.
     claimedBy: g309
+  /the-verify-goal/what-the-model-sees:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-what-the-model-sees-xm26, req:verify-what-the-model-sees-twd7, req:verify-what-the-model-sees-ksfm.
+    claimedBy: g313

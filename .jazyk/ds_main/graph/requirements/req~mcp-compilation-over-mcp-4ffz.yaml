@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-4ffz
+statement: The goals response names workers holding open goals, labels the caller as you, and reports the work still claimable by the scheduler.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '`openBy` lists the workers with the goal open; the calling serving''s own open batch reads `you`, and its blocking sentence says the goal is yours to mark and finish, since a session once read its own batch as another worker''s and reported the board as inconsistent. Nothing is hidden or refused for another worker''s open batch. The batches the reply lists are the ones the scheduler would form next, numbered past the ids of open batches, so the batch a session is working on never shares an id with one the board would form now.'

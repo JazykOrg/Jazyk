@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-connecting-to-a-local-jazyk-6vj0
+statement: Automatic discovery checks every default discovery port and remembered custom port through ping without obtaining a token.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: Automatic discovery checks all 32 ports in the default range and remembered custom ports through `/api/ping`. It does not stop after consecutive misses. Servers can stop in any order, leaving unused ports before a running project. The bounded range makes discovery complete for default launches without scanning arbitrary ports. Discovering a project never grants its session token.

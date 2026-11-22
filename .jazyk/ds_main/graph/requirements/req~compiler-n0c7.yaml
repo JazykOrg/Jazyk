@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-n0c7
+statement: Entities, requirements, views, and diagnostics preserve their identities across builds so downstream references stay bound.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: Entities, requirements, views, and diagnostics keep their identity across builds, so everything downstream (generated code, tests, tickets, triage, pictures) stays bound.

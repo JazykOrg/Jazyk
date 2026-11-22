@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-bjym
+statement: Entity loads present identity, attributes, limits, mentions, requirements, relationships, containing views and a state-machine summary where applicable.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For an entity: `name`, `aliases`, `definition`, `scope`, `stereotype`, `parent`, `attributes`, `limits`, its mentions with their quotes, its requirements (statement, entities, edges and transition), its relationships with their contribution groups, the views that include it, and its state machine in summary when it is a subject.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-roots-03we
+statement: Root globs select front-door documents. The graph orders reconciliation by link distance from these roots and reports entities unreachable from them.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/roots
+  quote: 'A set''s `roots` is a glob list (matched like [a set''s `docs`](#glob)) naming the root documents. Roots seed [readiness](./reconciler.md#readiness): `reconcile-section` goals order by document link level from the roots, so the core vocabulary exists before other documents need it. Roots also anchor the reachability [check](./compilation.md#checks): an entity unreachable from a root is flagged `unreachable-entity`.'

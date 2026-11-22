@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-tabp
+statement: Relationships and state machines are regenerated under derived graph as needed. Views stay authored and queries expand only an existing view.
+entities:
+- ent:graph-store
+- ent:diagram
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: Relationships and state machines are rebuilt under `derived/graph/`. Missing derived files are recomputed from current facts. Views remain authored files under `graph/views/`; a query expands only an existing view.

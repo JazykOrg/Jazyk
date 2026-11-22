@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-turn-effects-jk0s
+statement: The chat harness derives receipt entries from the turn’s actual tool results.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: The harness builds the receipt from the turn's own tool results, never from the reply text.

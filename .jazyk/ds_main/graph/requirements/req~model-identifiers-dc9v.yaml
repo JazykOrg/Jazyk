@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-dc9v
+statement: Criterion IDs take the requirement’s stem and hash its ID with the criterion statement.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Criterion: `crit:<stem>-<hash>`, the stem of its requirement (whatever section its own quote sits in, so a requirement''s criteria read as one family), the hash of the requirement id and the statement. E.g. `crit:catalog-search-m3qa`.'

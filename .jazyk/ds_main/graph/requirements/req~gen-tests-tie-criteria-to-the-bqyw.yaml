@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-bqyw
+statement: Tests key by criterion. A requirement row groups its tests and verifies when all current criteria pass. Failing tests identify their criterion and requirement.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Each [criterion](../compiler/model/criterion.md) derives a test, keyed by the criterion
+    id; the requirement it belongs to is the row that groups them, and the requirement
+    verifies when every criterion's test is green. Tests are written during generation
+    or explicit [binding](./bind.md). A failing test names the
+    criterion it verifies and the requirement above it.

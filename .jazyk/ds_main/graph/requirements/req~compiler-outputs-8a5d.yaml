@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-8a5d
+statement: Local set state records build status, hashes, costs, journal, control, worker and lease state and locks.
+entities:
+- ent:document-set
+- ent:build
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`local/`: this checkout''s machine state. `build.yaml` (the generation, the verdict with its counts, costs per goal kind and class, the document content hashes), `journal/` (one entry per generation, the audit trail of every change and the ground truth behind `jazyk ripple`), `control.yaml`, `workers/`, `leases/` (the control plane), and the locks.'

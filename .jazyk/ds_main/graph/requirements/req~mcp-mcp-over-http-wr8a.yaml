@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-wr8a
+statement: Owned HTTP worker task history uses five-row cursor pages. The editor’s task view and retained runtime evidence are unaffected.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: Owned workers use the [compact task view](../compiler/task-runtime.md#results-and-verification). An owned worker's task history uses five-row pages with the existing cursors. The editor's HTTP task view and retained runtime evidence are unchanged.

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-protocol-versions-xsa5
+statement: Initialize negotiates ACP version per connection and role. The proxy uses version-1 delegation with a disk fallback where the IDE cannot write.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/protocol-versions
+  quote: |-
+    The wire version is negotiated per connection in `initialize`, in both roles. Today's
+    agents and IDEs answer version 1; version 2 engages per peer as peers ship it. The
+    one version 1 convenience in use is the upstream file write in
+    [doc edit delegation](#doc-edit-delegation), which degrades to a direct disk write.

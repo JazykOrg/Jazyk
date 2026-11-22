@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-1mzt
+statement: The workflow starts with goals, binding, generation or verification discovery. Empty lists are successful and an empty compile board carries its verdict.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '1. Ask for work: `goals`, `binding_tasks`, `generation_tasks`, or `verification_tasks`. An empty answer is an answer, not an error; the board carries the build verdict when no goal is open.'

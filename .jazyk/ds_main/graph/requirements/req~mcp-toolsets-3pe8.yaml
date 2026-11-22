@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-3pe8
+statement: A refusal is an isError tool result whose JSON text contains an error rule and message. JSON-RPC errors report invalid protocol requests, unavailable tool calls and stopped or suspended runs.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: 'A refusal is a tool result with `isError: true` whose text is `{error: {rule, message}}`, so the agent reads and repairs it like any reply. A gate, a missing or invalid argument, a read-only serving, a busy project, and a project file that does not load all refuse this way. A JSON-RPC error answers only what is not a call the serving can judge: an unknown method, a request without a tool name, a tool the serving does not serve, and a stopped or suspended run.'

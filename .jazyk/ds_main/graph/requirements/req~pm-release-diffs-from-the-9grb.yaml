@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-release-diffs-from-the-9grb
+statement: Release diffs report changed graph facts and their reasoning, resolved goals and justifications, remaining opened work, and the human edits that initiated cascades.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/release-diffs-from-the-journal
+  quote: |-
+    - which entities, requirements, and views changed, with the recorded `reasoning` for each
+      change,
+    - which goals were resolved, with their justifications, so the diff explains why each
+      change happened and not only that it happened,
+    - which goals were opened and still stand (open, blocked, parked, or failed), so the
+      diff names the work a release leaves behind,
+    - which human edits started each cascade (`edit`, `dual-write`, `decree`, `ratify`, and
+      `answer` entries), so the diff separates what people decided from what followed.

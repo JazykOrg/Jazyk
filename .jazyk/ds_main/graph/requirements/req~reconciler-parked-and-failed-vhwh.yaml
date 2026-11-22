@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-parked-and-failed-vhwh
+statement: A failed goal returns when evidence changes or a human retries. For failed abstraction limits, growth must meet the one-fifth threshold.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- A failed goal never re-runs by itself. Its diagnostic carries the hash of the evidence it failed on (the goal''s `change`); when the target changes so that the derivation computes a different `change`, the store resolves the diagnostic at the next commit and the goal derives again. A person can also answer or resolve it, from the board or any diagnostic surface, which is a retry. `jazyk explain <goal>` shows the reason. For an [`abstract-entity`](./goals/abstract-entity.md) goal whose change is a count over a limit, growth alone is not a new change: the diagnostic stands until the count has grown by a fifth over the count at failure (or a person bumps the limit or retries), since a novel lead''s goal once re-fired on every chapter''s new statements and failed three times, at up to fifty calls each, with the same honest reason. The [fan-out](#fan-out) variant''s count is its child count: its coupling candidates move with every requirement on the level and change nothing on their own.'

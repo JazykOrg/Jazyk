@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-xbje
+statement: An absent test must be written to check the observed implementation or capture the acceptance condition for unimplemented work.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '- When a criterion has no test, write one. Both directions get one: - Implementation found: the test pins the observed behavior against the criterion. It should pass. - Implementation absent: the test encodes the criterion and fails by design. The failing tests are the spec, and they are the acceptance gate [generation](./gen.md) later has to clear.'

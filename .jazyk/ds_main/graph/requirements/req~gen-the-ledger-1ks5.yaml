@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-ledger-1ks5
+statement: Ledger changes load and save under a set-local lock. Run tests outside the ledger lock, then apply verdicts against a fresh locked load. Return failed saves to the caller.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    Every path that changes the ledger loads, modifies, and saves it under the ledger lock,
+    `local/.ledger.lock` in the set directory, so two processes writing at once never lose each
+    other's rows. A test command never runs under the lock: its verdicts land on a fresh
+    load taken under the lock after the run. A save that fails is an error of the operation
+    that asked for it, never a recorded result.

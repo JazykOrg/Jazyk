@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-k64m
+statement: A scope root is the set of its parentless entities.
+entities:
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: The top level of a [scope](./scopes.md) is its parentless entities. It is a level with no node above it.

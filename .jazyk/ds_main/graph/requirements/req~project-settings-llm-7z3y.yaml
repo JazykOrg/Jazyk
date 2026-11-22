@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-llm-7z3y
+statement: Resolve LLM fields in CLI, environment, set, project, global, built-in order. Global defaults come from .jazyk/config.toml or .jazyk.toml in the user directory.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: 'The endpoint, model, and credentials describe the machine, not the project, so their recommended home is a global config at `~/.jazyk/config.toml` (or `~/.jazyk.toml`) with the same `[llm]` table. The global config is the machine default; a project `[llm]` overrides it, so a project that names its own model wins. Effective values resolve per field, highest priority first: 1. CLI flag: `--llm-base-url`, `--model`, `--api-key`, `--llm-api`, `--reasoning-summary`. 2. Environment variable: `JAZYK_LLM_BASE_URL`, `JAZYK_MODEL`, `JAZYK_API_KEY`, `JAZYK_LLM_API`, `JAZYK_REASONING_SUMMARY`. 3. Set `[sets.llm]`, then project `[llm]` in `.jazyk/jazyk.toml`. 4. Global config: `~/.jazyk/config.toml` (or `~/.jazyk.toml`). 5. Built-in default.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-z1p4
+statement: Load depth one shows a full target and stub neighbors. Depth two shows full neighbors and stubs one level farther under the budget.
+entities:
+- ent:context-engine
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`depth` defaults to `1`: the target in full, its edges, each neighbor as a stub. `depth: 2` loads the neighbors in full too and their neighbors as stubs, still under the budget.'

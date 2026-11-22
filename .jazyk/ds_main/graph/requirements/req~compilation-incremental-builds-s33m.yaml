@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-s33m
+statement: Ripple traces journal entries and indents each goal under its cause with a justification.
+entities:
+- ent:cli
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The trace a one-sentence edit leaves (`orders.md`: "held orders expire after 21 days" becomes "30 days"), as [`jazyk ripple`](../frontends/cli.md#jazyk-ripple) renders it: ``` edit g87 docs/orders.md#/orders/holds (human) └─ reconcile-section docs/orders.md#/orders/holds g88: req:orders-6 revised (quote, statement, transition guard) │ recomputed at commit: sm:order (held→expired guard), view:sequence/holds ├─ rejudge-pair req:orders-6~req:payment-9 g89: consistent └─ bind req:orders-6 g90: row stale (requirement-changed), test rewritten, no file implements 30 days → unimplemented └─ generate ent:order g91: files rewritten └─ verify req:orders-6 g92: pass gc: no goals derived converged: 4 sessions, 2 recomputes, 29k tokens ``` Every line is a journal entry; every indent is a goal with its cause and justification on record.'

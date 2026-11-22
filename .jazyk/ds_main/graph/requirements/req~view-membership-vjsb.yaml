@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-membership-vjsb
+statement: Only authored views expand structural queries, and matches become curate-view judgments.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/membership
+  quote: Queries expand only an existing authored node. Query matches ask curate-view for judgment.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-05b8
+statement: Verbose compile logs assembled prompts, live goal causes and outcomes, raw payloads, model request and answer metrics, and accepted section references.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '`--verbose`: additionally prints every session''s assembled [prompt](../compiler/sessions.md#the-prompt) (the goals block and the [loaded set](../compiler/context.md#the-loaded-set) as the model receives them), every `goal` event as it fires (opened with its cause, resolved with its justification: the cascade as it happens), the raw payloads, a line per model call for the request (messages, size) and its answer (elapsed, completion tokens), and the section each accepted call names.'

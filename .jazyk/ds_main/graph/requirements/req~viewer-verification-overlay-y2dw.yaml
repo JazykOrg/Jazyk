@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-verification-overlay-y2dw
+statement: Rerunning jazyk test and rendering the viewer again refreshes verification state.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: The overlay is read-only and deterministic. Rerunning `jazyk test` and re-rendering the viewer is the whole refresh loop.

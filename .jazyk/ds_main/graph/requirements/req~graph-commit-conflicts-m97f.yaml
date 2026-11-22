@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-m97f
+statement: Concurrent overwrites produce an informational diagnostic. Affected open work receives notices on later replies and done without losing staged content.
+entities:
+- ent:graph-store
+- ent:diagnostic
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: An informational `concurrent-overwrite` diagnostic makes the overwrite visible to humans. Other open work touching a changed node receives a notice on its next reply and at `done`. Notices never drop staged work.

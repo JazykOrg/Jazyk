@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-order-from-relationships-jt34
+statement: 'Directional relationship contributions establish generation dependencies: parts precede wholes, referenced entities precede referrers, dependencies and interfaces precede consumers or implementations, and parent types precede specializations or instances.'
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/order-from-relationships
+  quote: |-
+    [Relationships](../compiler/model/relationship.md) give structure and order. Each
+    contribution is directional (`a` acts on `b`), and the direction says what generates
+    first:
+
+    - `composition`, `aggregation` → ownership and nesting; the part before the whole.
+    - `association` → references; the referenced entity first.
+    - `dependency` → imports or injection; the dependency first.
+    - `realization` → an implementation of an «interface»; the interface first.
+    - `generalization` → inheritance or specialization; the general entity first.
+    - `instantiation` → fixtures and examples; the type first, the instance after.

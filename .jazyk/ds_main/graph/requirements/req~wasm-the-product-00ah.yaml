@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-product-00ah
+statement: A carried product includes deliverable files, test metadata, ledger in gen, and generated pages under each set's derived/docsgen, served by shared webapi.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: 'A project that carries its product carries it into the tab: the [deliverable](../consumers/gen.md#the-deliverable) folder, the [ledger](../consumers/gen.md#the-ledger) under `.jazyk/<set-id>/gen/`, the criteria files, and generated pages under `.jazyk/<set-id>/derived/docsgen/` are files in that tree. Every read of the product is served from them, through the same `crate::webapi` functions the server answers with, so the [Product](./gui.md#product) lens shows in a tab what it shows on a machine:'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-rp0w
+statement: All-tools exposes a served catalog from startup for clients without list-changed refresh.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: '`--all-tools` lists every served tool from the start, for an MCP client that does not refresh its tool list on `notifications/tools/list_changed` ([`jazyk mcp`](./cli.md#jazyk-mcp-graph), [flags](./mcp.md#mcp-into-acp-sessions)).'

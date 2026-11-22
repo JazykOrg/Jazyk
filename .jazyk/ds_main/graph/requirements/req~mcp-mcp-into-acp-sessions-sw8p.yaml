@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-sw8p
+statement: Injected ACP MCP uses stdio by default. HTTP-only clients receive the same serving over HTTP based on their initialize capabilities.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'The injected serving reaches the agent over one of two transports. Stdio is the default: the `session/new` entry names the `jazyk mcp` command and the agent spawns it. An agent that speaks MCP only over HTTP gets the same serving over [MCP over HTTP](#mcp-over-http) instead; the choice is made per agent from its `initialize` reply ([worker sessions](./acp.md#worker-sessions)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-ekra
+statement: Contract delivery is tracked before mutation and retained in protected MCP checkpoints. Binding-only batches include the binding contract on begin, and standalone servings include full instructions.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: The serving records that delivery when its owned scope opens, before any mutation. The protected MCP checkpoint retains it when board batches change and across restoration. Binding-only batches keep the full binding contract in `begin_binding` and omit the repeated execution contract. Standalone servings keep full instructions.

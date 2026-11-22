@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-eg5t
+statement: The children-per-entity soft threshold creates optional fan-out abstraction, and the hard threshold makes it mandatory. Dropping below soft clears the finding without a session.
+entities:
+- ent:containment-level
+- ent:scheduler
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: A level is bounded by the `children-per-entity` limit ([limits](../graph.md#limits)). Crossing the soft threshold derives an optional [`abstract-entity`](../goals/abstract-entity.md) goal on the node with the `fan-out` change; crossing the hard threshold makes it mandatory ([escalation](../reconciler.md#escalation)). Dropping back under the soft threshold ends the finding without a session.

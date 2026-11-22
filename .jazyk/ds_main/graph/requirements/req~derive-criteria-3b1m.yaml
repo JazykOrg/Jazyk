@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-3b1m
+statement: Derive-criteria fills missing or stale acceptance evidence. First quote existing observable conditions and outcomes, including an eligible requirement quote. Unsupported evidence enters as a derived proposal.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria
+  quote: 'The goal writes the [criteria](../model/criterion.md) of one entity''s requirements: the observable evidence each requirement is met, which [bind](../../consumers/bind.md) turns into tests. Extraction already recorded the criteria the documents state (test cases, examples, thresholds); this goal reads the requirements that still have none, or whose statement changed since their criteria were written, and completes them. It first links existing prose that states the observable condition and outcome, including the requirement''s own quote. Rephrasing that observation as a test does not require a new sentence in the documents. Only criteria with no supporting passage enter as derived facts with proposals.'

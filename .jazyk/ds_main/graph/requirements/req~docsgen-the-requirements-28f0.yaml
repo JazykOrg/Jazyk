@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-28f0
+statement: An entity page links to parent and children, the parent or scope level when present, and its own nonempty level.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: the containment line, the `parent` and the children as links to their pages ([containment](../compiler/model/entity.md#containment)); the level line, a link to the level page of the parent (the scope root's for a parentless entity) when that level has a page, and, for an entity with a level of its own (at least one child), a link to its own [level page](#level-pages);

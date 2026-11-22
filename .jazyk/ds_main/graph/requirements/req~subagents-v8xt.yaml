@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-v8xt
+statement: Parallel agents may pursue overlapping or disjoint work without claims. A later commit rebases after intervening changes or returns a commit conflict.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: 'Nothing is claimed. A sub-agent may do the same work as its parent or a sibling, or different work. Commits are the only synchronization: the first commit wins and a later one rebases or gets a [commit conflict](../compiler/graph.md#commit-conflicts) ([concurrent work](../compiler/control-plane.md#workers-and-open-work)).'

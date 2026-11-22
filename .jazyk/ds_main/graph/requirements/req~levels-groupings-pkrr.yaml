@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-pkrr
+statement: Grouping provenance is derived from exactly its members, with a reason grounded in the domain.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`provenance`: `derived`, with `from` naming exactly its members and `reasoning` saying why the domain would recognize them as one thing.'

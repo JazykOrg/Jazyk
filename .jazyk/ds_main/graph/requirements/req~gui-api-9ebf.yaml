@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-9ebf
+statement: Transcript listing returns up to 200 past runs by descending start time, including metadata, event counts and any recorded outcome.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/trace`: past runs from the transcripts on disk under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs), newest first (by the start the metadata line records), capped at 200: each with its stem, its metadata line, its outcome when the run finished (a missing outcome means it died mid-run), and its event count. The [Runs](#runs) page''s run list.'

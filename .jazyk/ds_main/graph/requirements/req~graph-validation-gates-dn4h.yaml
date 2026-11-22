@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-dn4h
+statement: Derived provenance requires live source nodes and reasoning. Compiler sessions cannot stage decrees.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: A derived provenance names at least one `from` node, every one of them live, and carries `reasoning`. A decree is rejected from a session.

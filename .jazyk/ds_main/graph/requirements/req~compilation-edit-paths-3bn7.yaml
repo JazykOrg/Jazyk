@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-3bn7
+statement: Generation handles ambiguous implementation needs by recording a graded invented-choice diagnostic and measuring unattached work.
+entities:
+- ent:generation
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Anything the deliverable needs that the documents do not state is an ambiguity. Generation does not stall on one: it chooses with best judgment, records the choice as an `invented-choice` diagnostic graded by the scope of the invention (error, warning, suppressible info; [invented choices](../consumers/gen.md#invented-choices)), and the unattached remainder of the deliverable measures the debt ([the unattached remainder](../consumers/gen.md#the-unattached-remainder)).'

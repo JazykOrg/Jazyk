@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-anatomy-8w8m
+statement: A batch groups same-class, same-tier goals by locality. Its generation-index ID identifies the session, registry entry, trace, and worker protocol target.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: '- a batch: one to a handful of goals of one class and one readiness tier, grouped by locality ([batching](./reconciler.md#batching)). The batch id `b<generation>-<n>` (the generation the board derives from and the batch''s index in it) names the session, its registry entry, its trace file, and the `{target}` of the worker protocol line.'

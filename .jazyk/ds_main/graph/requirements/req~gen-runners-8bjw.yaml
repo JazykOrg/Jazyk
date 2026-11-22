@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-runners-8bjw
+statement: Legacy command verification checks for the declared test name, then runs from the deliverable-relative working directory under the timeout. Missing cases derive bind work. Executed rows record the command exit code and output.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    - For a legacy `programmatic` test, `jazyk test` executes `run` in `cwd` under the
+      deliverable within the [command timeout](../compiler/graph.md#budgets-and-thresholds). Exit
+      0 is a pass, anything else is a fail. Before running, the runner greps the artifact for the
+      test `name`; if absent the row is `missing` (reason `artifact-gone`), not `failing`,
+      nothing executes, and the row is bind work. The row records the exit code beside the
+      output, so a verdict can be read back without rerunning it.

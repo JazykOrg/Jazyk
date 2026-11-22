@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-d8mv
+statement: Selection membership recomputes with the board and admits newly created requirements and entities anchored in selected sections.
+entities:
+- ent:build-selection
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: Membership is computed again at every board derivation, so the requirements and entities a session creates in a selected section join the selection, and the goals they open run in the same build.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-9q56
+statement: The store owns committed state, build state, journal and derived graph. The renderer owns diagram output.
+entities:
+- ent:graph-store
+- ent:renderer
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: The store owns the committed state, `local/build.yaml`, `local/journal/`, and `derived/graph/`. `derived/diagrams/` is build output the renderer rewrites after every commit ([output layout](./diagrams.md#output-layout)). The rest belongs to the control plane, the frontends, and the consumers.

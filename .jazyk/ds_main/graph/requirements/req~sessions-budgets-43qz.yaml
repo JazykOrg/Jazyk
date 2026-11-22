@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-43qz
+statement: Above the 90 percent context high-water mark, load and expand require unloading context while reads remain available.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- High-water mark: 0.9 of the context budget. Past it, `load` and `expand` are refused with a `context-full` error naming the unload candidates until something is unloaded; reads still answer ([policy](./context.md#policy)).'

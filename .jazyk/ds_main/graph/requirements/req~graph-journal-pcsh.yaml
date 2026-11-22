@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-pcsh
+statement: Human decrees record author, note, prior value and source where applicable. Dual writes journal prose and graph changes together.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`decree`: a human write with no prose behind it (`edit_fact` alone, a node added by decree, `bump_limit`, `retract_decree`). Carries `author`, `note`, and on a mutation written over a quoted value, the prior value and source. - `dual-write`: a prose replacement and its graph mutation in one changeset.'

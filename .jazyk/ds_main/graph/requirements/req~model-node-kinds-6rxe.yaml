@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-6rxe
+statement: An entity represents a domain concept with a definition, free-form stereotype, single containment parent and attributes.
+entities:
+- ent:semantic-graph
+- ent:entity
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Entity: a domain concept with one living `definition`, a free-form `stereotype`, a `parent` in one containment tree, and `attributes`.'

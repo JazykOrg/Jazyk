@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-34s3
+statement: Cost by document maps sections and nodes to their source document or surviving provenance. A pair splits its share between sides and a target without a document uses a no-document group.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`by document`: per document, the goals that target it, their tokens, their cached tokens, and the unmeasured goals. A goal''s document is its target''s: - a section reference or a document path names it, - a node''s is the document its quote sits in: an entity without a quote of its own takes its first mention''s, a criterion without one takes its requirement''s, a merged node takes its survivor''s, - a pair''s share splits evenly across its two sides, and the goal counts under each side''s document, - a target with no document (a view, a scope, a derived node, a node since deleted) lands under `(no document)`.'

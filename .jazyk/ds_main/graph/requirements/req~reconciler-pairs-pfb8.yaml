@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-pfb8
+statement: Candidates qualify on two shared content tokens, or one token and two shared entities.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- neighbors sharing at least two content tokens qualify, and so do neighbors sharing at least two entities and one content token: a restatement built from the same entities can share every noun and few other words, because the shared names leave the token pool, but two entities alone are what every statement of one page shares (Payment and Order sit together in each payment rule), and a same-entity restatement with no word in common is review-entity''s catch, which reads the entity''s statements whole and deletes the same-document duplicate.'

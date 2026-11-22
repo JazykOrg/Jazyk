@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-x1hf
+statement: JAZYK_TEMPERATURE overrides the configured temperature, defaults to zero, and negative omits it.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_TEMPERATURE`: overrides `temperature` (default 0). A negative value omits the field for models that only accept their default.'

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-74x6
+statement: Embedded ACP prompts use GDK native tool calling with structured results, reasoning, usage and call identities. Workers stop after a successful done, and conversation replies and tool failures remain visible.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/prompt` executes the GDK operation pipeline with native tool calling.
+      Tool results, reasoning, usage and call identities remain structured. Worker
+      turns stop after a successful `done` commit. Conversational turns retain their
+      reply. Failed tool calls remain visible and cannot bypass compiler gates.

@@ -1,0 +1,362 @@
+# Jazyk source: a document as the graph last reflected it, used to spot edits. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/source.json
+sections:
+  /compiler:
+    title: Compiler
+    kind: root
+    order: 0
+    raw: |
+      # Compiler
+
+      A project opens all [document sets](./document-sets.md). Graph operations address one set
+      explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the
+      physical files and report every membership. The document-set contract defines
+      configuration, aggregate reads, management commands, and grouped compilation.
+
+      The compiler maintains a persistent [semantic graph](./model.md) that mirrors the
+      project's documentation. Compiling means reconciling: bring the graph in line with the
+      documents, surface ambiguity and contradictions as [diagnostics](./model/diagnostic.md),
+      draw every [view](./model/view.md) as a [diagram](./diagrams.md), and leave everything
+      queryable for downstream consumers.
+
+      The graph is the build artifact. It is edited in place, never regenerated. Entities,
+      requirements, views, and diagnostics keep their identity across builds, so everything
+      downstream (generated code, tests, tickets, triage, pictures) stays bound. See
+      [identity](./concepts/identity.md). Nothing enters the graph without
+      [provenance](./model.md#provenance).
+
+      Compilation is a goal board. The harness derives goals from the documents and the graph,
+      and one agent resolves them in sessions, one goal batch at a time. A build is converged
+      when no mandatory goal is open or failed. The build reports diagnostics alongside the
+      verdict. A rebuild with no changes derives zero goals and makes zero LLM calls.
+    hash: 7fc0ae85c8179b81
+  /compiler/build-lifecycle:
+    title: Build lifecycle
+    kind: heading
+    order: 2
+    parent: /compiler
+    raw: |
+      ## Build lifecycle
+
+      One build, from `jazyk compile` to the verdict:
+
+      open the store → parse → align → dirty set → derive the board → sessions and commits,
+      re-deriving after each → checks → verdict
+
+      - Open the store and register the build. Upgrade the immediately preceding store version
+        in place. Open newer versions read-only. Archive older versions and start with an empty
+        graph. The first build reconciles against an empty graph.
+      - Parse every document into its section tree ([parsing](./parsing.md)), align the trees
+        across all documents ([alignment](./alignment.md)), and compute the
+        [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an
+        `edit` entry. Exact moves apply mechanically and journal an `align` entry. The rest
+        become proposals for [`place-anchors`](./goals/place-anchors.md).
+      - Derive the board. `jazyk compile` prints the summary first:
+        `compile: N goals (k kind, ...), b blocked`. An empty board skips straight to the
+        checks.
+      - Loop while a goal is ready: the scheduler takes a batch, the harness assembles the
+        [prompt](./sessions.md#the-prompt) (agent contract, skills, project block, goals block,
+        loaded set), the session runs over ACP, and `done` runs the batch gates. The changeset
+        commits: mutations applied, derived data recomputed, diagrams rendered, journal entry
+        written with its resolved and opened goals, the resolved goals' decisions written. The
+        board re-derives. Goals a commit opened join the running session when they fit its locality
+        and budget, or wait for a later one.
+      - As each cone's compile goals settle, its GC goals become ready and run in a burst
+        (`gc burst: <kind> <target> (<count> > <limit>)`). A GC commit can reopen compile
+        goals; the loop runs compile for that cone and comes back, bounded by flip detection
+        and budgets.
+      - When no goal is ready, the deterministic [checks](./compilation.md#checks) run,
+        [docsgen](../consumers/docsgen.md) renders, and the
+        [verdict](./compilation.md#convergence) closes the build: `converged` with its
+        `blocked` and `optional` counts, or `incomplete` with open, failed, blocked, and
+        optional counts. Budget exhaustion parks the leftovers in the build's progress; the
+        next build derives the same work and resumes it.
+
+      [Compilation](./compilation.md#a-build) states the sequence in full, with the
+      [edit paths](./compilation.md#edit-paths) that feed it and the
+      [incremental](./compilation.md#incremental-builds) behavior that makes a no-op rebuild
+      free.
+    hash: 9a926f82c894aff3
+  /compiler/components:
+    title: Components
+    kind: heading
+    order: 1
+    parent: /compiler
+    raw: |
+      ## Components
+
+      Seven components carry a build. Five are the compiler proper. The control plane and the
+      ACP bridge are shared with every frontend.
+    hash: 405298fb20a68daa
+  /compiler/components/the-acp-bridge:
+    title: The ACP bridge
+    kind: heading
+    order: 6
+    parent: /compiler/components
+    raw: |
+      ### The ACP bridge
+
+      Native unscoped builds run worker sessions over the
+      [ACP bridge](../frontends/acp.md#worker-sessions). Jazyk is the ACP client of the
+      configured external agent or [embedded agent](../frontends/acp.md#the-embedded-agent).
+      Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+      in process. The executor is chosen per goal kind or per goal class through
+      [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model
+      while GC judgment runs on the strongest one available. An external agent can also drive
+      compilation itself by claiming goal batches over
+      [MCP](../frontends/mcp.md#compilation-over-mcp), with the same semantics as
+      `jazyk compile`.
+    hash: 7d7158ece560017b
+  /compiler/components/the-control-plane:
+    title: The control plane
+    kind: heading
+    order: 5
+    parent: /compiler/components
+    raw: |
+      ### The control plane
+
+      The [control plane](./control-plane.md) decides whether anyone may act and who is
+      acting: everything in `auto` mode, only released work in `manual`
+      ([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the
+      worker registry are files in the out directory, so every frontend reads the same
+      policy. Builds, sessions, and agents can open the same work concurrently.
+      Commits serialize publication. Later commits replay against the current graph,
+      preserve disjoint fields, and report overwrites
+      ([workers and open work](./control-plane.md#workers-and-open-work)).
+    hash: 449acac74f29fc83
+  /compiler/components/the-goal-board:
+    title: The goal board
+    kind: heading
+    order: 1
+    parent: /compiler/components
+    raw: |
+      ### The goal board
+
+      The board is the set of goals derived from disk: the documents, the graph, its
+      decisions and sources, and the ledger. It is never stored. Any process computes the same board, an
+      interrupted build resumes anywhere, and a no-op rebuild derives an empty board. A goal
+      carries its kind, its class (`compile` or `gc`), whether it is mandatory, its target, the
+      change that is its evidence and its identity, the cause that opened it, its state, and
+      hints. Compile goals bring the graph in line with the documents
+      ([`reconcile-section`](./goals/reconcile-section.md),
+      [`rejudge-pair`](./goals/rejudge-pair.md), [`retrace`](./goals/retrace.md), and the
+      rest). GC goals restructure it ([`split-view`](./goals/split-view.md),
+      [`abstract-entity`](./goals/abstract-entity.md),
+      [`dedupe-candidates`](./goals/dedupe-candidates.md), and the rest). See
+      [goal derivation](./reconciler.md#goal-derivation) and
+      [compile and garbage collection](./compilation.md#compile-and-garbage-collection).
+    hash: 7061112d6e2c2b51
+  /compiler/components/the-renderer:
+    title: The renderer
+    kind: heading
+    order: 4
+    parent: /compiler/components
+    raw: |
+      ### The renderer
+
+      The [renderer](./diagrams.md) evaluates every view on each commit and regenerates
+      changed output. One [emitter](./diagrams.md#the-emitters) per view kind computes
+      PlantUML from the store snapshot and the view. Outputs are
+      `<out>/derived/diagrams/<kind>/<slug>.puml` and `.svg`, with `.png` on request.
+      Diagrams project graph facts. The default renderer uses `plantuml-little` and
+      `resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native
+      PlantUML binary. See [the renderer](./diagrams.md#the-renderer).
+    hash: 006a54084553e62e
+  /compiler/components/the-scheduler:
+    title: The scheduler
+    kind: heading
+    order: 2
+    parent: /compiler/components
+    raw: |
+      ### The scheduler
+
+      The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness),
+      open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
+      neighborhood, one view), filled until the context budget says stop. A GC goal is ready
+      only when no compile goal is open or parked in its target's cone
+      ([GC gating](./reconciler.md#gc-gating)), so restructuring sees settled content and the
+      two classes interleave in bursts. Sessions run concurrently,
+      synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)). Hard thresholds
+      [escalate](./reconciler.md#escalation) optional goals to mandatory. Exhausted budgets
+      [park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.
+      [Flip detection](./reconciler.md#flip-detection) parks oscillation for a human.
+    hash: 3c179c46e0ba337a
+  /compiler/components/the-serving:
+    title: The serving
+    kind: heading
+    order: 3
+    parent: /compiler/components
+    raw: |
+      ### The serving
+
+      The serving is the [tool registry](./tools.md) as one session sees it: served in process
+      to the embedded agent and over stdio to any other agent (`jazyk mcp`), injected into
+      every session, so the tools have one implementation whoever calls them. The serving
+      maintains the [loaded set](./context.md#the-loaded-set) and renders its status into
+      every round, stages mutations and validates them as staged
+      ([staged mutations](./sessions.md#staged-mutations)), previews the goals a mutation will
+      open ([bubbling](./reconciler.md#bubbling)), holds the
+      [repeated-call guard](./sessions.md#repeated-calls), and runs the batch gates at `done`
+      ([commit](./sessions.md#commit)). The [goal tools](./tools.md#goal-tools) are how a
+      session resolves or fails a goal; the serving checks each claim against the kind's gate.
+      [Read tools](./tools.md#read-tools) are the public query surface (`jazyk mcp graph`).
+      [Write tools](./tools.md#write-tools) mutate the graph and are used by sessions, or by an
+      external agent given `--write`.
+    hash: 483bffb1c260b012
+  /compiler/components/the-store:
+    title: The store
+    kind: heading
+    order: 0
+    parent: /compiler/components
+    raw: |
+      ### The store
+
+      The [graph store](./graph.md) is the persistent home of the graph: one YAML file per
+      node under `graph/<kind>/`, the decisions under `graph/decisions/`, section trees and
+      coverage under `sources/`, `store.yaml`, and the local journal. It commits
+      [changesets](./graph.md#changesets) atomically behind the validation gates, recomputes
+      [derived data](./graph.md#derived-data) on every commit, journals every generation, and
+      runs the deterministic sweep half of [garbage collection](./graph.md#garbage-collection).
+      It stores no work: goal derivation computes it
+      ([what needs building](./graph.md#what-needs-building)). The store carries a
+      [version](./graph.md#store-version) in `store.yaml`. An out directory of another
+      version is upgraded in place when it is the one previous version, refused read-only
+      when it is newer than the binary, and otherwise archived under `.jazyk/local/archive/`
+      with the build starting from the empty graph. See
+      [store version](./graph.md#store-version).
+    hash: baee12d575aa6aed
+  /compiler/division-of-labor:
+    title: Division of labor
+    kind: heading
+    order: 0
+    parent: /compiler
+    raw: |
+      ## Division of labor
+
+      The design splits work strictly between deterministic code and the model.
+
+      The harness owns everything that must never be wrong:
+
+      - [parsing](./parsing.md) and [alignment](./alignment.md) (section diffing and anchor
+        relocation),
+      - identity: ids minted once, natural keys, redirects on merge, and the
+        [graph store](./graph.md) with its [validation gates](./graph.md#validation-gates),
+      - dirtiness: the [dirty set](./reconciler.md#dirty-set) and the
+        [change records](./graph.md#change-records) every derivation computes from the
+        documents, the graph, its decisions, and its sources,
+      - [goal derivation](./reconciler.md#goal-derivation),
+        [readiness](./reconciler.md#readiness), and [batching](./reconciler.md#batching):
+        what work exists, in what order, in which session,
+      - [derived data](./graph.md#derived-data): relationships, state machines,
+      - the [loaded set](./context.md#the-loaded-set): what the model sees, under a budget,
+      - [budgets](./sessions.md#budgets) and causality (the [journal](./graph.md#journal),
+        the cause on every goal),
+      - [rendering](./diagrams.md#rendering) and
+        [garbage collection](./graph.md#garbage-collection).
+
+      The model owns everything that requires judgment:
+
+      - extraction: statements, entities, edges, transitions, and attributes from a section,
+      - same-vs-different: whether a concept already exists in the graph (search before
+        create), and merging when it does,
+      - severity of a finding, and the wording of definitions and statements,
+      - abstraction: splitting an entity into a parent and children, splitting a view into
+        sub-views,
+      - view curation: what a flow view or a structural view includes,
+      - justifications: why a goal is done or why it cannot be, and marking sections covered
+        or non-normative.
+    hash: 3d38846faab6f076
+  /compiler/outputs:
+    title: Outputs
+    kind: heading
+    order: 3
+    parent: /compiler
+    raw: |-
+      ## Outputs
+
+      Everything lives in the set's out directory (`.jazyk/<set-id>/`), except logs. Every
+      file is listed in [the .jazyk folder](./jazyk-folder.md).
+
+      - Committed, at the top of the set directory:
+        - `graph/`: the semantic graph, the primary output, one file per node
+          ([node files](./graph.md#node-files)): `entities/`, `requirements/`, `criteria/`,
+          `views/`, `diagnostics/`, `redirects/`, and `decisions/`, the judgments made on
+          purpose so no later build asks again.
+        - `sources/`: section trees and coverage per document, as the graph last reflected
+          them.
+        - `store.yaml`: the store `version`.
+        - `gen/`: generation and verification metadata: the
+          [ledger](../consumers/gen.md#the-ledger) and the criteria files for llm tests. The
+          deliverable itself lives outside the out directory
+          ([generation settings](./project-settings.md#generation)).
+      - `local/`: this checkout's machine state. `build.yaml` (the generation, the verdict
+        with its counts, costs per goal kind and class, the document content hashes),
+        `journal/` (one entry per generation, the audit trail of every change and the ground
+        truth behind `jazyk ripple`), `control.yaml`, `workers/`, `leases/` (the control
+        plane), and the locks.
+      - `derived/`: rebuilt from the committed files. The derived graph kinds
+        (`graph/relationships/`, `graph/state-machines/`),
+        `diagrams/` (one `.puml` and one `.svg` per view under `<kind>/<slug>`, `.png`
+        beside them on request, see [output layout](./diagrams.md#output-layout)), and
+        `docsgen/` (one requirements document per entity, see
+        [documentation generation](../consumers/docsgen.md#the-requirements-document)).
+      - Logs, outside the project ([logs](./jazyk-folder.md#logs)): session transcripts, the
+        ACP session store, `report_feedback` entries, replay snapshots.
+
+      A repository commits the top level of the set directory, the current state of the graph
+      and nothing about how it got there, and ignores `local/` and `derived/`
+      ([committed and local state](./graph.md#committed-and-local-state)). Work to do is
+      computed by every derivation, never stored ([what needs building](./graph.md#what-needs-building)).
+
+      `jazyk check` exits non-zero when open diagnostics of severity `error` exist. See
+      [CLI](../frontends/cli.md#jazyk-check).
+    hash: d8e270262e9f228e
+coverage:
+  /compiler:
+    state: covered
+    note: Quoted requirements capture the section’s stated responsibilities and constraints.
+    claimedBy: g22
+  /compiler/build-lifecycle:
+    state: covered
+    note: Quoted requirements capture the stated responsibilities, lifecycle and output contract for this section.
+    claimedBy: g27
+  /compiler/components:
+    state: covered
+    note: Quoted requirements capture the section’s stated responsibilities and constraints.
+    claimedBy: g22
+  /compiler/components/the-acp-bridge:
+    state: covered
+    note: Quoted requirements req:compiler-the-acp-bridge-p53p, req:compiler-the-acp-bridge-g6hk explain the native ACP and scoped in-process execution paths.
+    claimedBy: g160
+  /compiler/components/the-control-plane:
+    state: covered
+    note: Quoted requirements cover the component responsibilities and behavior described in this section.
+    claimedBy: g25
+  /compiler/components/the-goal-board:
+    state: covered
+    note: Quoted requirements cover the component responsibilities and behavior described in this section.
+    claimedBy: g24
+  /compiler/components/the-renderer:
+    state: covered
+    note: Quoted requirements cover the component responsibilities and behavior described in this section.
+    claimedBy: g25
+  /compiler/components/the-scheduler:
+    state: covered
+    note: Quoted requirements cover the component responsibilities and behavior described in this section.
+    claimedBy: g24
+  /compiler/components/the-serving:
+    state: covered
+    note: Quoted requirements cover the component responsibilities and behavior described in this section.
+    claimedBy: g25
+  /compiler/components/the-store:
+    state: covered
+    note: Quoted requirements cover the component responsibilities and behavior described in this section.
+    claimedBy: g24
+  /compiler/division-of-labor:
+    state: covered
+    note: Quoted requirements capture the section’s stated responsibilities and constraints.
+    claimedBy: g22
+  /compiler/outputs:
+    state: covered
+    note: Quoted requirements capture the stated responsibilities, lifecycle and output contract for this section.
+    claimedBy: g27

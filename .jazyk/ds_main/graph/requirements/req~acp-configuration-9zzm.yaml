@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-configuration-9zzm
+statement: Jazyk resolves ACP profile settings through CLI, environment, project and global configuration, with executor overrides per goal kind or class.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/configuration
+  quote: |-
+    The `[acp]` section of `jazyk.toml`, the global `~/.jazyk/config.toml`, the
+    `JAZYK_ACP_AGENT` environment variable, and the `--agent` flag resolve per field like
+    the [LLM settings](../compiler/project-settings.md#llm) do. The `[executors]`
+    section overrides the profile per goal kind or class ([executors](#executors)). See
+    [project settings](../compiler/project-settings.md#acp).

@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-anchor-relocation-4zdg
+statement: Anchor fuzzy matching scores the longest common token subsequence and reports the closest excerpt, only in matched sections or the original document. Cross-document candidates require a quote hit.
+entities:
+- ent:reconciler
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/anchor-relocation
+  quote: |-
+    otherwise take the best fuzzy window: the candidate section whose tokens hold the
+      longest common subsequence with the quote's tokens, scored as that length over the
+      quote's length, with the matched window recorded as `nearest`. Fuzzy windows are
+      taken over the matched sections and the old section's own document only. In any
+      other document only a quote hit counts: a fuzzy window in an unrelated document is
+      noise, and scoring every section of every document against every anchor is a cost
+      with no signal behind it.

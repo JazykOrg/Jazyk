@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-not-a-criterion-e8kk
+statement: Tests generated for criteria use criterion IDs and are artifacts, including LLM setup files under gen/criteria.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/not-a-criterion
+  quote: 'A test artifact: tests are what criteria become, keyed by criterion id. - The llm test setup file under `gen/criteria/` is a test artifact of that kind, not a criterion ([criteria files for llm tests](../../consumers/gen.md#criteria-files-for-llm-tests)).'

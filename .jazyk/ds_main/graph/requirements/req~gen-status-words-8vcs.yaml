@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-words-8vcs
+statement: Question takes precedence when an open unanswered unsuppressed prompt names the requirement; a failed answer remains unanswered.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    1. `question`: an open, unanswered, unsuppressed diagnostic with a
+       [prompt](../compiler/model/diagnostic.md#prompts) names the requirement as a
+       subject. A failed answer counts as unanswered. A diagnostic with triage
+       `suppressed` does not count.

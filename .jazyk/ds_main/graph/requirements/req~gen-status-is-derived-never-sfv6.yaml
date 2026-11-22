@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-sfv6
+statement: Missing bindings, artifacts, named tests, absent requirements, or files outside selected Source produce distinct reasons. Deleted requirements are not actionable, and internal criteria remain metadata.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    1. No row → `missing` (reason `not-generated`). The test artifact is gone from disk,
+       or a programmatic artifact no longer contains the declared test `name` → `missing`
+       (reason `artifact-gone`): nothing judges the requirement any more, and the repair
+       is a [re-bind](./bind.md#when-binding-runs). A row whose requirement id is absent
+       from the graph is also `missing` (reason `requirement-gone`), but it is never
+       actionable work: see [deletion](#deletion-prunes-the-ledger).
+       A recorded implementing file or deliverable test artifact outside the set's
+       current Source selection also reads `missing` (reason
+       `source-selection-changed`). A file assigned to Documents in any set is outside
+       Source. Re-bind against the current selection. The old ledger row and files
+       remain; rerunning or recording a verdict cannot make the old binding current.
+       Internal criteria under the set's output directory remain test metadata.

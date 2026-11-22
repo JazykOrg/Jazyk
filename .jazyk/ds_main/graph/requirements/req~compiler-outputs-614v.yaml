@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-614v
+statement: Set output state is under .jazyk/<set-id>. Logs live separately.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: Everything lives in the set's out directory (`.jazyk/<set-id>/`), except logs. Every file is listed in [the .jazyk folder](./jazyk-folder.md).

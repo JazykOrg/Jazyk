@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-0nmx
+statement: JAZYK_CALL_TIMEOUT bounds a native call at default 1800 seconds. Host deadlines apply in WASM/hosted execution; session rounds, ACP idle watchdog and lock wait are additional limits.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_CALL_TIMEOUT`: seconds for one whole native LLM call (default 1800). Hosted and browser transports enforce their host''s deadline. Session round budgets, the ACP idle watchdog and the commit lock''s wait provide additional bounds.'

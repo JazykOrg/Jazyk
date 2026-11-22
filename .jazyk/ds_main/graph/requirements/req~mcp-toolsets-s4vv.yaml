@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-s4vv
+statement: Matcher repair authorizes only the matcher change. File path, document and entity ownership restrictions remain, and read-only, graph, verify and runtime modes do not gain matcher writes.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: A source-pattern repair does not authorize a document write, a file outside the project, or a file owned by another entity. Read-only, graph, verification and runtime workers do not gain these matcher writes.

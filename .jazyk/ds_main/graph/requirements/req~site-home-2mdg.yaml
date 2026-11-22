@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-2mdg
+statement: The home pitch presents the documentation-to-tests pipeline and says that every requirement gets a test.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: '- The pitch: a compiler that turns documentation → requirements → acceptance criteria → architecture → design → source code → tests, one test per requirement.'

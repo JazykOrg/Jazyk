@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-relationships-view-57rx
+statement: The generated index opens with scope containment and entity cards. A scope without diagrams still exposes entities and relationships.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/relationships-view
+  quote: The index starts with containment navigation and entity cards for each scope. It lists authored diagrams with kind, purpose, member counts and output links. A scope with no diagrams still lists its entities and relationships.

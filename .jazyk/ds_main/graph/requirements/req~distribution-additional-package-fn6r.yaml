@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-fn6r
+statement: The workflow publishes Cargo packages with CARGO_REGISTRY_TOKEN and retains Homebrew and Scoop manifests as artifacts. Commit stable manifests with the owner signing identity. The first release publishes the compaction crate before Jazyk; prereleases leave stable manifests intact.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: The workflow publishes Cargo packages with `CARGO_REGISTRY_TOKEN` and retains Homebrew and Scoop manifests as an artifact. Commit those manifests to `JazykOrg/homebrew-tap` and `JazykOrg/scoop-bucket` with the owner signing identity. A first release publishes the compaction crate before Jazyk. Prereleases do not update the stable Homebrew or Scoop manifests.

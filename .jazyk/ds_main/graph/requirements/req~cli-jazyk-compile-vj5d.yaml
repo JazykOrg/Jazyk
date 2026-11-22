@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-vj5d
+statement: Executor overrides route selected kinds or classes of goals to a different agent.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '[Executor overrides](../compiler/project-settings.md#executors) per goal kind or class send some sessions to a different agent.'

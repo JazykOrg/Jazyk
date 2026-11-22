@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-skills-yk5c
+statement: Named skill loading renders a payload at most once, with eight rendered skills per session. Active and inactive skills retain their cap slots and context cost.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '- By name: `load_skill({name})` renders the payload in its reply and marks the skill active. The index line under `## Loaded` lists every skill: active ones with their size, the rest as loadable. - Cap: at most eight skills render in one session (the registry constant `skills-per-session`, [budgets](#budgets)). The cap counts the skills rendered this session, active or inactive, because rendered text stays in the conversation. An auto-load past the cap does not fire and the index line says `(cap reached)`; a `load_skill` past the cap is refused naming the cap and the skills already rendered. - Budget: a skill counts against the [context budget](#budgets) from the moment it renders until the session ends. It renders once; a later reference to it re-renders nothing.'

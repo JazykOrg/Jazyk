@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-unclaimed-report-1q4e
+statement: The unclaimed scan selects this set’s Source paths and excludes all sets’ Documents, standard exclusions, and recorded build output or a standalone medium artifact.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: '- The scope is the set''s [`source`](../compiler/project-settings.md#generation) selection minus the files any set claims as documents and the standard exclusions. - A build output is never unclaimed: it is made, not written. That is every path in the [build](./gen.md#the-build)''s `produces`, and the medium''s `artifact` while no build is recorded (a built deck a fixture carries).'

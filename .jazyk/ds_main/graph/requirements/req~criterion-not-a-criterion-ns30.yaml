@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-not-a-criterion-ns30
+statement: Restated requirements do not qualify as criteria.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/not-a-criterion
+  quote: A requirement restated with a different verb.

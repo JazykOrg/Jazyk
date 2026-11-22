@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-w3h1
+statement: The next build reads current saved inputs, derives its board and resumes the ordinary lifecycle.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The next Build reads current saved documents, derives the board, and runs the ordinary lifecycle.

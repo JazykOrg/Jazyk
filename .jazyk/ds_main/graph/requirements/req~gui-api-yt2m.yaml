@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-yt2m
+statement: '`GET /api/views/{id}` returns ordered members, reasoned exclusions, query matches and collapse. Its lifted relationship groups include the underlying edges and contributing requirements.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/views/{id}`: one view resolved for drawing: the members in order, the excluded members with their notes, the query matches, the collapse set, and every relationship among the members with lifting applied (one arrow per direction-and-type group, the concrete edges beneath each lifted arrow, each with its requirements).'

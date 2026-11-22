@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-cvr7
+statement: '`generation_tasks` annotates stale rows, with generation goals returning after `run_tests` re-baselines them. An empty list makes no deliverable existence assertion.'
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: '`generation_tasks` carries a `staleNote` when rows went stale since their last run (a shared test file or implementation file changed under a generation), since their generate goals return only after `run_tests` re-baselines them and a Codex session saw entities appear in the list it had read as complete. An empty generation list does not assert that a deliverable exists.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-pw1m
+statement: Pair scoring stems words by suffix then terminal e. Goal-hint and lookalike tokenization use suffix stripping only.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: One tokenizer and one stemmer serve every token comparison. The tokens are the words of the statement's [normalized form](./graph.md#mutations). The stem drops one suffix (`ing`, `ed`, `s`) from a word that keeps three letters, then a trailing `e` from a stem longer than three letters, so "files" and "filed" both land on `fil`. The goal hints' token lists (the shared tokens of a `rejudge-pair` change, the cohesion groups of `abstract-entity`) and the lookalike name tokens of [`dedupe-candidates`](./goals/dedupe-candidates.md#the-lookalike-score) stop at the suffix stage, because their stems ride in goal changes and remembered lookalike scores,

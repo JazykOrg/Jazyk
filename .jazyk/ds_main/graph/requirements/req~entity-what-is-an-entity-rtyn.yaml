@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-what-is-an-entity-rtyn
+statement: Reject syntax-like entity names and duplicates differing only by generic classifiers. Reuse aliases; a concrete noun can distinguish a concept, and a note can justify coincidental resemblance.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/what-is-an-entity
+  quote: 'The [validation gates](../graph.md#validation-gates) reject names that look like syntax rather than a concept, unless the call carries an explaining `note`. They also reject a name that is a variant of an existing entity''s name ("backend" beside "backend system"): one concept, one node; the wording joins the existing entity''s `aliases` instead. A variant differs from the existing name by generic classifiers alone (system, service, module, component, department, team, tool, layer, platform, app, application, api, process, engine, subsystem); a name that adds a concrete noun is another concept and passes ("Employee Handbook" beside "Employee", "Store Manager" beside "Manager", "Billing Handler" beside "Billing"), since an org corpus once spent five repair rounds on exactly those. A `note` saying how the concepts differ overrides when the resemblance is coincidental.'

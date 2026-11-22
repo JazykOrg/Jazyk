@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-efpw
+statement: Available tools reflect current batch kinds and workflow capabilities. Hidden writes still enforce scope; gate refusals leave repair reads, failure and abandon available.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    An open compiler worker advertises only its goal kinds' tools, the read and goal
+    tools, and the compilation lifecycle. Writable chat keeps authored mutation tools
+    and `edit_graph` visible alongside the batch tools. Hidden writes still pass the same scope checks and
+    are refused outside that batch's toolset. Repair reads, `mark_goal_failed`, and
+    `abandon_goals` remain available after a gate refusal.

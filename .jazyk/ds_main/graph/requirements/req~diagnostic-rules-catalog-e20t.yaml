@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-rules-catalog-e20t
+statement: Pinned fact drift flags absent literal evidence. Unjustified fact flags provenance lacking live quote or backed proposal. Containment mismatch flags a cross-branch composition.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| checks | `pinned-fact-drift` | warning | a literal the docs pin (a path, id, or value in a code span) that the requirement''s bound files never mention | | checks | `unjustified-fact` | error | a fact or rendered element whose provenance walk ends in neither a verbatim quote in a live section nor a `derived` or `decree` fact with live upstream nodes and an open ratification proposal | | checks | `containment-mismatch` | warning | a `composition` edge whose part sits in a different branch of the containment tree than its whole |'

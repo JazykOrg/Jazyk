@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-derivation-65eb
+statement: Emit initial only for exactly one state without incoming transitions. Sort arrows by their minimum requirement ID and contributors by ID.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- `initial` is the state with no incoming transition when exactly one such state exists. With none or several, `initial` is absent. - Arrows are ordered by their lowest requirement id and `requirements` within an arrow by id, so the file diffs cleanly.'

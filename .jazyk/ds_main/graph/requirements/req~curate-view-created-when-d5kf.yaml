@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-created-when-d5kf
+statement: Interaction coverage uses diagram-coverage independently of structural query curation.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/created-when
+  quote: Interaction coverage is reviewed by [diagram-coverage](./diagram-coverage.md).

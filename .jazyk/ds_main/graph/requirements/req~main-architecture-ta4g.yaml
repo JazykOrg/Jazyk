@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-ta4g
+statement: The CLI reads the graph store.
+entities:
+- ent:semantic-graph
+- ent:cli
+edges:
+- a: ent:semantic-graph
+  b: ent:cli
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> CLI;
+- doc: docs/frontends/cli.md
+  section: /cli
+  quote: It runs the build, inspects the [graph store](../compiler/graph.md) and the [goal board](../compiler/reconciler.md#goal-derivation), and hosts the other frontends.

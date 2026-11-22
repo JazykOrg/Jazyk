@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-hosting-7trp
+statement: Site deploy serves HTML and schemas without caching and other assets with a one-week cache, then invalidates CloudFront.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/hosting
+  quote: '- Deploying is `site/deploy.sh`: sync everything but HTML and schemas with a week of cache, the HTML files and the [schemas](#schemas) with no cache, then invalidate the distribution.'

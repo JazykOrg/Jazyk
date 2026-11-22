@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-tt69
+statement: Version six opens authored graph content, dropping untouched default views and preserving authored views when next writable build rewrites under the lock.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: Version 6 loads its authored graph without untouched default views. The next writable build opening rewrites the store under the lock, preserving curated view IDs, provenance and content.
+- doc: docs/compiler/graph.md
+  section: /graph-store/authored-diagram-persistence
+  quote: Store version 7 upgrades version 6 at the next writable opening. Untouched defaults are discarded. Curated views preserve IDs, provenance and content.

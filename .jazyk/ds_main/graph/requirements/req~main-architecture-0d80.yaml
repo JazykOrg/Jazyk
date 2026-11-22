@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-0d80
+statement: The scheduler runs sessions which use either an external or embedded ACP agent.
+entities:
+- ent:session
+- ent:acp-agent
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Agent(["ACP agent<br/>(external or embedded)"]);

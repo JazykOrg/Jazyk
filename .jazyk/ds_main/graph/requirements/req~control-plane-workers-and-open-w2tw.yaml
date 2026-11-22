@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-workers-and-open-w2tw
+statement: Opening a compile, bind, generate or internal session assembles scoped goals, prompt, loaded context and permitted write tools without claiming work. Releases remain approvals.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: 'Opening work (`begin_goals`, `begin_binding`, `begin_generation`, an internal session) builds a scoped package: the goals, the prompt, the loaded context, and write tools limited to those goals. It takes nothing from anyone. Releases still gate it ([modes and releases](#modes-and-releases)): a release is an approval, not a lock.'

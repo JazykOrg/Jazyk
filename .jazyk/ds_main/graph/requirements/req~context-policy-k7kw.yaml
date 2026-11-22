@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-k7kw
+statement: Unload candidates have gone six tool rounds unreferenced and are absent from open goal targets or hints.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Unload suggestions: the status names candidates that are least recently referenced (not named in any tool call''s arguments for 6 rounds) and not named by any open goal in the batch, as target or hint. Suggestions are advice; the model decides.'

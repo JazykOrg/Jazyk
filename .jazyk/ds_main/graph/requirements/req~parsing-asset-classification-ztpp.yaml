@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-asset-classification-ztpp
+statement: Classification precedes format projection. An asset has one opaque section at / regardless of extension, receives no text extraction, and keeps incoming-reference and coverage rules.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    Check the decision before invoking a format handler. An asset has one `blob`
+    section at `/`, even when its extension has a handler. Do not extract PDF text,
+    subsections, or quotes from an asset. Referring prose states its obligations.
+    The existing whole-file coverage and incoming-reference rules apply.

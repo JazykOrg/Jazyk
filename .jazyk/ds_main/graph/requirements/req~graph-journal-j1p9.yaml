@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-j1p9
+statement: Parent-changing operations record the previous parent so flip detection can replay from the journal.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: A mutation that moves an entity's `parent` (`update_entity`, `remove_parent` included, `edit_fact`, `group_entities`, `dissolve_entity`, the sweep's dissolve) records the prior parent in its journal mutation, so the reparent flip replays from the journal alone ([flip detection](./reconciler.md#flip-detection)).

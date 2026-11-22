@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-symlink-file-entries-sfw6
+statement: Project listings describe symlinks and dangling links. Reads resolve target bytes, while deleting a link removes the link itself and preserves the target.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/symlink-file-entries
+  quote: '`GET /api/project/files` includes `entryType: symlink` and `symlinkTarget` for links, including dangling links. File reads resolve target bytes. Deleting a file link removes the link, including a dangling link, and never deletes its target.'

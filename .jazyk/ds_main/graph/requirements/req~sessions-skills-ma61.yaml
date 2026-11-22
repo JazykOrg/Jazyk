@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-skills-ma61
+statement: With no fixed goals, standalone MCP retains loaded context and skills within a ledger unit, clears stale context after graph generations, rebuilds sources and checkpoints the working set.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '- Auto-load: in a session with no fixed goals (a serving), the first node of a kind loaded brings the kind''s skill, once. Standalone MCP calls carry their loaded set and skill activation state between calls in the same ledger unit. Expanding and unloading operate on that retained set. A new graph generation clears the loaded set so its status cannot describe stale facts as current. Already rendered skill bodies remain available without another rendering. Source caches are rebuilt from the current snapshot. The protected MCP checkpoint retains this state; older checkpoints without it start with an empty working set.'

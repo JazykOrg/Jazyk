@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-code-blocks-state-8g56
+statement: Illustrative fences show data, external output, or payload format and support the surrounding text.
+entities:
+- ent:extraction
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/code-blocks-state-obligations
+  quote: A fenced block is an illustration only when it shows sample data, an outside system's output, or a payload format. Then it supports the surrounding sentence instead of stating its own obligations.

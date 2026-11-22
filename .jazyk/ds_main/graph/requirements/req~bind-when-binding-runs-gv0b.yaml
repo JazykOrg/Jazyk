@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-when-binding-runs-gv0b
+statement: Binding executor selection is per goal kind. The embedded agent can perform binding using deliverable file tools; jazyk gen records bindings during generation.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: The executor resolves per goal kind ([executors](../compiler/project-settings.md#executors), [dispatch](../compiler/control-plane.md#dispatch)); a coding agent is the natural choice, because searching a codebase is what its own tools are best at. The embedded agent performs the same goal in-process with file tools served over the deliverable; what separates the executors is model quality, never capability. `jazyk gen` develops source and tests together and records current bindings as part of generation ([command](./gen.md#command)).

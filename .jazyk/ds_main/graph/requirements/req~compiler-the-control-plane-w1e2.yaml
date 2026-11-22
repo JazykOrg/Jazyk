@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-control-plane-w1e2
+statement: The control plane enables all work in auto mode and released work in manual mode, exposing common authorization policy to all frontends.
+entities:
+- ent:compiler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-control-plane
+  quote: 'The [control plane](./control-plane.md) decides whether anyone may act and who is acting: everything in `auto` mode, only released work in `manual` ([modes and releases](./control-plane.md#modes-and-releases)). Modes, releases, and the worker registry are files in the out directory, so every frontend reads the same policy.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-executors-0w3p
+statement: Project executor keys shadow the same global keys. Resolve by goal kind before grouping and share a batch only for one class, tier and executor. Chat, answer and follow sessions use the ACP agent.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/executors
+  quote: The same `[executors]` table in `~/.jazyk/config.toml` is the machine default; a project key overrides a global key of the same name. A batch holds goals of one class and one tier whose kinds all resolve to the same executor; several kinds may share it. The choice is unambiguous because the scheduler resolves the executor per kind before it batches ([executors](./control-plane.md#executors), [batching](./reconciler.md#batching)). Chat sessions, answer sessions, and follow sessions always use the `[acp]` agent.

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-hf2r
+statement: A recorded test command must run in the deliverable directory. Files needed to make the command runnable are shared support files.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A recorded run command must execute from the deliverable directory as recorded. When
+      it needs a build or configuration file no session has written yet (a `package.json`, a
+      `Cargo.toml`), the session returns that file as a support file. Recording a command
+      that cannot run is a generation defect; verification surfaces it as a failing row.

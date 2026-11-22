@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-restructuredtext-section-2xgy
+statement: RST document links feed scheduling and diagnostics and image directives feed asset context. Includes and raw execution are disabled; parser failures retain the previous section tree.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/restructuredtext-section-tree
+  quote: |-
+    Embedded document links and named targets feed document scheduling and missing
+    link checks. Image directives provide context to opaque inputs. Includes, raw
+    HTML execution, and project extensions are disabled. The grammar reads source
+    syntax without loading files or executing directives. Parser failures surface
+    as `parse-error`, retaining the previous section tree.

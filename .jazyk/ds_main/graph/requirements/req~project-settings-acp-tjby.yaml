@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-acp-tjby
+statement: A named ACP profile configures program, arguments, environment and optional file serving for generation sessions. serve_files defaults false.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: '`[acp.agents.<name>]`: one profile per agent. `command` and `args` launch it; `env` adds environment variables; `serve_files` (default `false`) makes jazyk serve the [file and command tools](./goals/generate.md#file-and-command-tools) into the agent''s `generate` sessions, for agents that bring no editor of their own.'

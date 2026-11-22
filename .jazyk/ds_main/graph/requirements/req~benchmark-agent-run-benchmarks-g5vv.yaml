@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-g5vv
+statement: benchmark_report computes tier scores and workflow verdicts, appends machine-wide history and supplies the report with a verdict legend.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`benchmark_report({model})`: after the last case, compute tier scores and workflow verdicts, append the run to the [machine-wide history](#machine-wide-history), and return the report. `model` names the agent honestly (e.g. `claude-sonnet-4.6 (agent)`); the client name from `initialize` is the default. The reply carries a legend for the verdict scale (`not-capable < extraction < review` for compilation, `review` being the highest), so a driver reads the ordering without consulting these docs.'

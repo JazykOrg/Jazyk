@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-4y5h
+statement: An element renders its stereotype as stereotype notation.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: A `stereotype` renders as `<<stereotype>>` on the element that carries it.

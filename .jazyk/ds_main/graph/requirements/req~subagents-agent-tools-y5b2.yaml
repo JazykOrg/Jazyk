@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-agent-tools-y5b2
+statement: Agent rows report ID, title, state, depth, scope and result when returned. At maximum depth the agent cannot use spawn_agent.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: A row carries `agentId`, `title`, `state` (`running`, `idle`, `failed`, or `cancelled`), `depth`, `write`, and, when a call returns it, `result` (`{status, text}`). A sub-agent at `AGENT_MAX_DEPTH` is not offered `spawn_agent`.

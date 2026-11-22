@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gen-9jfz
+statement: Generation derives layout and run commands from prose and decides the medium before the first session. A buildable medium runs its build at the end and reports output or failure.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: The layout and run commands are the generator's choices, derived from the documents; the [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated) is decided once per deliverable, before the first session. When that medium must be built, the run ends by running [the build](../consumers/gen.md#the-build) and says what it produced, or what it said when it failed.

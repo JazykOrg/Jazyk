@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-lifting-and-collapse-xeak
+statement: When multiple types share lifted endpoints and direction, display the strongest type and the count of underlying edges, with no count for one edge.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'When several types land on the same shown pair in the same direction, the arrow shows the strongest type ([ranking](./model/relationship.md#rendering): generalization, realization, composition, aggregation, association, dependency) and carries the count of concrete edges beneath it as its label. A count of one draws no label.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-staged-mutations-h6yt
+statement: Done commits and explicit abandonment discards. Resume requires the work ID and ownership receipt. Expiry unlocks work and adoption fences the old owner.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/staged-mutations
+  quote: Explicit `done` commits, and explicit abandonment discards. A resumed session uses its stable work ID and ownership receipt. Expired work is unlocked and inspectable. Explicit adoption transfers ownership and journals the old and new identities. An obsolete owner cannot continue.

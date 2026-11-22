@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-81pq
+statement: Jazyk supplies the generic agent payload, MCP supplies domain tools and prompts, and IDE editing follows proxy and workspace rules.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    The generic [agent prompt](../compiler/goals/prompts/runtime/embedded-agent.md) remains a
+    Jazyk payload. MCP supplies the domain prompt and tools. IDE-mediated edits still
+    pass through the existing proxy and workspace contract.

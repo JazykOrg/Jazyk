@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-edit-effects-c2vs
+statement: Graph effects report each added, updated or removed node with identity and title, full node on addition/removal, and field deltas on update. Derived links, state machines and authored views participate.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    `graph`: one entry per node that differs after the commit, `{op, kind, id,
+      title}`. `op` is `added`, `updated`, or `removed`. An added or removed node
+      carries `node`, its fields. An updated node carries `changes`, one
+      `{field, before, after}` per changed field. Derived relationships and state
+      machines are included, so an edge change also names the link it moved. Authored
+      views appear when they change.

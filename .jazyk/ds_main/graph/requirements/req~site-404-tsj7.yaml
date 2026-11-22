@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-404-tsj7
+statement: A path without an object renders a 404 page that links back.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/404
+  quote: '- Any path with no object renders `404.html` with status 404 and a link back.'

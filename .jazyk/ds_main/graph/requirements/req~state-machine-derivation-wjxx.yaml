@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-derivation-wjxx
+statement: Normalize state, trigger and guard names by trim, lowercase and whitespace collapse. Keep the first document-order spelling.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- State names compare after trimming, lowercasing, and collapsing whitespace. The stored spelling is the first occurrence in document order. Triggers and guards compare the same way.'

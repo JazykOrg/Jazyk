@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-chat-ny1f
+statement: Updates use subagent session IDs and the agents stream. Agent-tree lists children and an idle child can take prompts. Child results steer a running parent or enter idle history; deleting a parent removes descendants.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: 'Until then the sub-agents'' updates reach the page as `chat.update` events under their own session ids, beside `chat.sessions` and the [`agents`](./gui.md#agents) event. `GET /api/agent-tree` lists the conversations. A sub-agent conversation takes a prompt of its own only while no turn runs, like any conversation. Its result reaches the parent as an input with `source: {agentId}` ([prompting a sub-agent](./subagents.md#prompting-a-sub-agent)). A parent whose turn is running takes it as steering. An idle parent''s history records it for its next turn. Deleting a conversation deletes its sub-agent conversations and their descendants.'

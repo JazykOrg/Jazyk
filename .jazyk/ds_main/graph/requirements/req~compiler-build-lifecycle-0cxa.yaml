@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-0cxa
+statement: The scheduler picks a ready batch and the harness assembles the contract, skills, project, goals, and loaded context for the ACP session.
+entities:
+- ent:build
+- ent:scheduler
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'Loop while a goal is ready: the scheduler takes a batch, the harness assembles the [prompt](./sessions.md#the-prompt) (agent contract, skills, project block, goals block, loaded set), the session runs over ACP'

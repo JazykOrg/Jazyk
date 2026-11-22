@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-e21v
+statement: View loads present kind, title, ordered member stubs, presentation settings, limits and relationships.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a view: `kind`, `title`, the ordered members as stubs, `excluded`, `collapse`, `query`, `limits`, and the relationships among the members with a count.'

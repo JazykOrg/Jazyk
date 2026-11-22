@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-identity-msf4
+statement: Merge unions sources, entities and edges, reparents criteria and redirects the loser. Resolve conflicting transitions first; ledger, views, diagnostics, derived links and decisions follow redirects, but changed hashes invalidate test evidence.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- `merge_requirements` unions sources, entities and edges, reparents criteria, and redirects the loser to the survivor. Conflicting transitions require an explicit reconciliation before merging. Ledger rows, views, diagnostics, derived references, and pair decisions follow redirects. Changed obligation hashes retain no false pass.'

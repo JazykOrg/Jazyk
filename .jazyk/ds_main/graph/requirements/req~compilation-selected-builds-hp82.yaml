@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-hp82
+statement: Selections work in CLI compile, compile and workflow jobs, and the editor board preview.
+entities:
+- ent:build-selection
+- ent:cli
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk-compile), in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and in the selected board the editor reads before it runs one.

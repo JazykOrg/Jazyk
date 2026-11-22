@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-what-statements-do-yz1c
+statement: Record contradictions, duplicates and ambiguity as diagnostics on requirements.
+entities:
+- ent:requirement
+- ent:diagnostic
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: A contradiction, a duplicate, or an ambiguity in a sentence is a [diagnostic](../model/diagnostic.md) filed against the requirement, never a caveat written into the statement.

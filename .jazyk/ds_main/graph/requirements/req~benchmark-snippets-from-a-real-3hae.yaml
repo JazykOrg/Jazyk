@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-snippets-from-a-real-3hae
+statement: Each case writes the complete message transcript to the named trace file in the log directory.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: Every case session writes its full message transcript to `<set-id>/benchmark/trace/<codec>-<case>.json` in the [log directory](../compiler/jazyk-folder.md#logs), so a failed check is diagnosed from what the model actually saw and said, not from the score line.

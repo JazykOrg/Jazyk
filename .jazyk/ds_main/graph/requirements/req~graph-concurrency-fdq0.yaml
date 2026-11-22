@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-fdq0
+statement: A committing marker precedes file writes and is removed after build.yaml. The next commit takes over a leftover marker.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A writer puts down the commit marker `.committing` before its first file and removes it after `build.yaml`. A marker present while no writer holds `.lock` was left by a writer that stopped mid-commit; the next commit replaces it.

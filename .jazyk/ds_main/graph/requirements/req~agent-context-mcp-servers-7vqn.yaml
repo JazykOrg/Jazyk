@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-mcp-servers-7vqn
+statement: Warn and omit a discovered MCP server that fails to start or collides with offered tool names. A client-provided server failure fails session creation.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers
+  quote: '- A discovered server that fails to start is skipped with a warning. Session creation still fails for a client-supplied server, as before. - Tool names stay unique within a session. A discovered server whose tool name collides with one already offered is skipped with a warning.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-vt27
+statement: Injected MCP file tools follow client capability shapes. Ledger completion records a row or manifest, clears its gate, then calls done.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: '- The names and shapes follow the Agent Client Protocol''s client-provided tools (its file-system and terminal methods), served through the injected MCP serving like every other jazyk tool ([MCP into sessions](../frontends/mcp.md#mcp-into-acp-sessions)). - The finish contract is record, then `done`: the session records its row or manifest, marks the goal done with a one-line justification, and ends with `done`. The gate reads the [ledger](../consumers/gen.md#the-ledger), never the model''s word: no current row, no resolution (up to four attempts, then parked), and a row recorded without a mark still resolves the goal at the next derivation.'

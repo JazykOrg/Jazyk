@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-test-cases-state-san8
+statement: A test-case section is normative and a quoted criterion can provide its coverage.
+entities:
+- ent:extraction
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: A test-case section is normative. A quoted criterion can cover the section.
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: A test-case section is covered when its case is a criterion of the requirement under test.

@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-unattached-remainder-8d9q
+statement: The unattached metric counts owned files no requirement claims, significant lines outside anchored site runs, and their ratio. A site starts at its head and runs until the next site or end of file.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    - `files`: owned files no requirement row names in `files`, the per-entity slice of the
+      [unclaimed report](./bind.md#the-unclaimed-report).
+    - `lines`: significant lines (non-blank, non-comment in the medium's comment syntax)
+      that no site's run covers. A site's run starts at its `head` line and ends before the
+      next site in the same file, or at the end of the file; the lines before the first site
+      are unattached.
+    - `ratio`: `lines` over the entity's significant lines.

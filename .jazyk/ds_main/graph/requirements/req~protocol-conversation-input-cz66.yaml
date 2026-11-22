@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-conversation-input-cz66
+statement: A steering-capable backend advertises chatInputs and accepts messageId, text and optional expectedTurnId on the conversation inputs endpoint. IDs are immutable; identical retries return prior admission and changed payloads conflict.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: 'A backend that accepts steering advertises `chatInputs: true`. Clients submit `POST /api/chat/sessions/{id}/inputs` with `messageId`, `text`, and an optional `expectedTurnId`. A message ID is immutable within a conversation. Retrying its same payload returns its existing admission. A changed payload conflicts.'

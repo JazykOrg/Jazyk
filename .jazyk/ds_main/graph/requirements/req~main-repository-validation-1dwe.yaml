@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-1dwe
+statement: Default CI runs formatting, Rust test-profile tests, a standalone WASM check, and Go helper tests.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Its default checks use the formatting check, the Rust test profile, the standalone WASM check, and the Go helper tests.

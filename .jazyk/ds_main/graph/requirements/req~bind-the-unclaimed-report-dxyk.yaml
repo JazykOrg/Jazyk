@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-unclaimed-report-dxyk
+statement: The unclaimed report lists deliverable files named by no binding.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: 'The inverse of coverage. Every binding names its files; the deliverable files named by no binding are unclaimed: behavior the code carries that no requirement describes.'

@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-registration-w153
+statement: Jazyk writes global ACP agent configuration entries for Zed, JetBrains, VS Code and Cursor at their documented keys and paths.
+entities:
+- ent:acp-agent
+- ent:cli
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    The clients jazyk writes config for:
+
+    - `zed`: `~/.config/zed/settings.json`, under `agent_servers`. A custom agent states
+      its kind: `"type": "custom"` alongside `command` and `args`.
+    - `jetbrains`: `~/.jetbrains/acp.json`, under `agent_servers`, with `command` and
+      `args` and no kind.
+    - `vscode`: the user `settings.json`, under `acp.agents`, read by the ACP Client
+      extension (`formulahendry.acp-client`; VS Code hosts no agent of its own).
+    - `cursor`: Cursor's user `settings.json`, under `acp.agents`, read by the same ACP
+      Client extension installed from Open VSX (Cursor hosts no ACP agent of its own).

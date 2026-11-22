@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-staged-mutations-43b7
+statement: Writes stage, validate against committed and previously staged state, and reply with repair details or work preview and condensed context.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/staged-mutations
+  quote: 'Write tools never touch the store directly. They stage mutations into the session''s changeset. Each call is validated the moment it is staged, against the store plus what is already staged, and an invalid call is rejected with a repair message naming the violated rule ([validation gates](./graph.md#validation-gates)). The reply to an accepted mutation carries two more things: the goals the mutation will open at commit ([bubbling](./reconciler.md#bubbling)), and the condensed status block of the loaded set.'

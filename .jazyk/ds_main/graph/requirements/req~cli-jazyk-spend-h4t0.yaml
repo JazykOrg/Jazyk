@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-spend-h4t0
+statement: Spend writes tokens and optional cachedTokens with tokensSource agent. Status costs counts it separately from measured spend.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: 'The entry takes `tokens`, `cachedTokens` when given, and `tokensSource: agent` ([journal](../compiler/graph.md#journal)), so `jazyk status --costs` counts the session as agent-reported, apart from measured spend.'

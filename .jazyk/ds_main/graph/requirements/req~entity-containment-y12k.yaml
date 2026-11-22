@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-containment-y12k
+statement: Direct fan-out 9 soft/15 hard, requirements-per-entity 50/80 and machine-state thresholds open abstraction on the relevant owner. Per-node limits can raise thresholds.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Limits. `children-per-entity` (9 soft, 15 hard) counts a node''s direct children; the scope root counts its parentless entities under the same row. Crossing it opens the [`abstract-entity` goal](../goals/abstract-entity.md) on the node (or on `scope:<scope>`) with the `fan-out` change: the session groups children into [groupings](#groupings) until the count is back under the threshold. See [fan-out](../reconciler.md#fan-out). `requirements-per-entity` (50 soft, 80 hard) opens the same goal on the entity: sub-entities with `parent`, detail moved down, docs proposals staged. The `states-per-state-machine` limit opens it on the machine''s subject. A per-node bump in `limits` raises the threshold. See [limits](../graph.md#limits).'

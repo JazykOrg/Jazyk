@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-prompting-a-sub-agent-k050
+statement: An active parent must handle a waiting person-started result before ending normally. If it ends by stop, error or budget, the result is recorded in the conversation.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: A running parent's turn does not end while such a result waits for it. A turn that ends anyway (a stop, an error, a round limit) records the waiting result in the conversation like an idle parent, so a result waits outside the conversation's history only while its parent's turn runs.

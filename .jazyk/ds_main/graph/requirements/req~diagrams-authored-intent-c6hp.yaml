@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-c6hp
+statement: Presentation groups form an acyclic forest independent of entity containment. Geometry belongs to the renderer, and hints use relative direction and grouping.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Presentation groups form an acyclic forest and never change entity containment. Layout accepts relative direction and grouping hints, never raw renderer syntax or coordinates.

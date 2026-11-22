@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-dbf1
+statement: load expands a node/view/section neighborhood with default depth one, handles bounded frontiers, honors context high water, discounts existing stubs, and refuses uncommitted new node IDs.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `load({target, depth?})`: load a node and its immediate neighborhood into the loaded
+      set. `target` is any node id, a section reference (`docs/orders.md#/orders/holds`),
+      or a view id. `depth` is the hop count along the [axes](./context.md#axes), default
+      `1`. The reply carries the rendered items and the re-rendered status block; whatever
+      the budget cut off arrives as [expansion handles](./context.md#expansion-handles).
+      Loading an already loaded target is a [repeat](./sessions.md#repeated-calls). Past
+      the high-water mark the call is refused until something is unloaded
+      ([policy](./context.md#policy)); the refusal's candidates never name the target
+      itself, and a target held as a stub reloads in place, its stub's chars discounted. A node staged this session and not yet committed
+      is refused with `staged-target`: the loaded set renders the committed snapshot, the
+      staged node is exactly what the write call sent, and it loads after `done`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-snapshots-c3s0
+statement: Recording snapshots captures graph, status and local build metadata at batch opening under the batch’s log directory. Replay can use the snapshot to match the original graph state.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/snapshots
+  quote: 'With `jazyk compile --record`, every batch a session opens leaves a snapshot of the graph as it stood: the node files under `<out>/graph/`, the status, and `local/build.yaml`, copied to `<set-id>/snapshots/<batch id>/` in the [log directory](./jazyk-folder.md#logs) when the batch starts (the build loop at `batchStart`, the MCP serving at `begin_goals`). A snapshot is what makes a session reproducible after the fact: `jazyk replay extract` seeds a [replay](../benchmark/replays.md) from it, so the harness answers the recorded calls against the state the model actually saw, not the state the run ended in.'

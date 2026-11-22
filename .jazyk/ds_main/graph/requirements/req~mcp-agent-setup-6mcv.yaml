@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-6mcv
+statement: Agent setup row `zed` detects Zed's agent through Zed installed and uses project file at `.zed/settings.json` (`context_servers`).
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `zed` | Zed''s agent | Zed installed | project file | `.zed/settings.json` (`context_servers`) |'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-dirty-set-s9kp
+statement: Section-dirty carries the section reference, prior hash and line diff. Section-removed records previous anchors for sweeping.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- `section-dirty`: the subject is the section reference. `detail` carries the hash in `sources/` and the line diff against that body: the counts `added` and `removed` and the lines `addedLines` and `removedLines` ([created when](./goals/reconcile-section.md#created-when)). - `section-removed`: the subject is the reference the section had in `sources/`. `detail` lists the nodes anchored there. It derives no goal of its own; the sweep handles the nodes anchored there.'

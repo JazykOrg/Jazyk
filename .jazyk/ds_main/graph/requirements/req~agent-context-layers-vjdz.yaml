@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-layers-vjdz
+statement: Native discovery excludes the global configuration files of other clients. The hosted profile takes its global context from the host without reading the host filesystem.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/layers
+  quote: '- Jazyk does not read other clients'' global files (`~/.claude`, `~/.codex`). Their formats belong to those products. - The hosted profile never reads the host filesystem. Its global layer is supplied by the host ([hosted context](#hosted-context)).'

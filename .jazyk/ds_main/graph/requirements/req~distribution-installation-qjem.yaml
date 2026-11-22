@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-installation-qjem
+statement: Native archives support macOS ARM64/x64, glibc Linux ARM64/x64, and Windows x64. Linux needs glibc 2.35 or newer and excludes musl.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Targets are macOS ARM64 and x64, glibc Linux ARM64 and x64, and Windows x64. Linux requires glibc 2.35 or newer. Musl is not supported.

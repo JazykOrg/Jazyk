@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-derived-data-c9bc
+statement: The name and alias index is rebuilt on load and commit and used by search and lookalike scoring.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: The name index (name and alias → entity id) is rebuilt on load and after each commit. The [search tool](./tools.md#read-tools) queries it, and lookalike scoring across documents reads it.

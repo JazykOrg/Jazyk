@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-ykga
+statement: The control plane persists one workflow state file and two directories in the output, shared by compiler, GUI, MCP and monitor. The board determines work; the control plane determines authorization and visibility.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane
+  quote: The [goal board](./reconciler.md#goal-derivation) says what work exists. The control plane says whether anyone may act on it and who is acting. It is one file plus two directories in the out directory, so every consumer (the internal loop, the GUI, an agent over MCP, `jazyk monitor`) reads the same intent the same way the board is the same everywhere. Without it, each frontend invents its own policy in process memory and workers fight.

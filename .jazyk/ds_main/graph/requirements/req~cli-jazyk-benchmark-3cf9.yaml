@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-benchmark-3cf9
+statement: A benchmark snippet runs the selected real-project goal in a copy and reports its outcome and transcript, preserving the original. Force bypasses goal blocking for the snippet.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-benchmark
+  quote: '`jazyk benchmark --project <dir> --goal <goal-id>` runs one goal''s session from a copy of a real project, prints the outcome and the transcript path, and touches nothing ([snippets](../benchmark/benchmark.md#snippets-from-a-real-project)); `--force` runs the goal even when the board holds it blocked.'

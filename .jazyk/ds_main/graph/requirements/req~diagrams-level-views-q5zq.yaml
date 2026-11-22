@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-level-views-q5zq
+statement: Containment defines levels. Authored diagrams identify their area and question, and a level can have multiple diagrams.
+entities:
+- ent:diagram
+- ent:containment-level
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/levels/level-views
+  quote: Containment defines levels without requiring diagrams. An authored view names its area and question. Multiple diagrams may explain one level.

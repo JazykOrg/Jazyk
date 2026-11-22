@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-project-discovery-ew4a
+statement: Compile paths select matching document sets after discovery. Check and watch accept no paths, and set state stays in the corresponding .jazyk directory.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/project-discovery
+  quote: 'Paths never skip discovery: the paths `jazyk compile` takes select the document sets that claim them, and `check` and `watch` take no paths. Each set''s state lives in `<root>/.jazyk/<set-id>/`.'

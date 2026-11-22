@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-persisted-open-mz8p
+statement: Open work has a stable ID independent of batch and worker. Native stores manifest and appended events; hosted uses its record store; browser uses memory and needs host persistence to survive exit.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Open work has a stable ID independent of batch and worker IDs. The native registry is `local/open/<work-id>/manifest.yaml` plus an append-only staged event log. Hosted work uses the host record store. Browser work uses its in-memory workspace; process-exit survival requires host persistence.

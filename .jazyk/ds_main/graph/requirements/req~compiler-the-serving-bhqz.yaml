@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-serving-bhqz
+statement: The graph MCP toolset exposes read queries and grants writes with the write flag.
+entities:
+- ent:mcp-server
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: '[Read tools](./tools.md#read-tools) are the public query surface (`jazyk mcp graph`). [Write tools](./tools.md#write-tools) mutate the graph and are used by sessions, or by an external agent given `--write`.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-qd46
+statement: When a near-duplicate name belongs to a peer or another level, qualify the grouping name and preserve level boundaries.
+entities:
+- ent:grouping
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'When the `near-duplicate` gate refuses an area''s name against such a peer, the grouping takes the heading''s name or a qualified one, and the peer stays a member of its own heading''s grouping. A sibling that already holds children is the area and takes the members. A lookalike elsewhere in the tree (a Billing Handler under Request handling while the billing classes sit under the data model) names another level''s concept: the grouping qualifies its name (Billing classes), and never moves the members under it, since that would cross levels.'

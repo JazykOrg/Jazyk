@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-control-plane-over-mcp-xavd
+statement: Writable native and hosted chat expose `release_work` for the selected set and compile or generate stage. Release records approval without changing workflow modes.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: 'Writable native and hosted `chat` servings expose `release_work({stage: "compile" | "generate", setId?})`. The tool records approval for the selected set''s current work and leaves workflow modes unchanged.'

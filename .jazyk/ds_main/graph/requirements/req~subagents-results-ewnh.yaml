@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-results-ewnh
+statement: A result returned synchronously by spawn_agent or wait_agents is recorded as delivered and withheld from duplicate delivery. Each later turn reports once under its own numbered turn ID.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/results
+  quote: 'A result a call returned (`spawn_agent` with `wait: true`, or `wait_agents`) is not delivered again. The operation records it as delivered, hidden from the model. - A sub-agent''s later turn has its own id, `<id>#<n>` for the n-th turn, so each turn reports once.'

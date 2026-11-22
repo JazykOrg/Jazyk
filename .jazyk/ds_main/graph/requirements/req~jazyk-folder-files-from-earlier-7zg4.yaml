@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-files-from-earlier-7zg4
+statement: Legacy trace/session and stamp files are disposable. Hosted records preserve importable old state and migrate conversation receipts to host storage where available.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/files-from-earlier-versions
+  quote: |-
+    Other leftovers are no longer written or read and are safe to delete: `trace/`,
+    `sessions/`, and `agents-md.stamp` at the top of `.jazyk/`. A hosted workspace may
+    hold `local/records/` and `conversations.json` from earlier versions; the engine
+    leaves the first for the host to import and moves the second into the host's record
+    store when it has one ([host records](./hosted-runtime.md#host-records)). Git ignores all of them.

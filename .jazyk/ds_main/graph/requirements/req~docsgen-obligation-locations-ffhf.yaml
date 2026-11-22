@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-obligation-locations-ffhf
+statement: Documentation generation renders a requirement once and enumerates every source location it carries.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/obligation-locations
+  quote: Render each requirement once and list all its source locations.

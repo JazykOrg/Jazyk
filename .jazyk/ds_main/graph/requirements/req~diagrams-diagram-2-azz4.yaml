@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-2-azz4
+statement: The reference component output shows Customer as actor, Order Service and Inventory Service as components, and checkout and stock APIs as interfaces.
+entities:
+- ent:reference-output
+- ent:customer
+- ent:order-service
+- ent:inventory-service
+- ent:checkout-api
+- ent:stock-api
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-2
+  quote: actor Customer component "Order Service" as OS component "Inventory Service" as IS interface "checkout API" as C interface "stock API" as S

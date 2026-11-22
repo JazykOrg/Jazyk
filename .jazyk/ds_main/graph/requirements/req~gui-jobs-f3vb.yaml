@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-f3vb
+statement: Stop cancels the active session and releases live attachments. Recoverable changesets retain durable staged work, while accepted commits stay atomic and late replies cannot commit the cancelled session.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: Stop cancels the active session and releases its live attachments. Durable staged work remains available through [recoverable changesets](./mcp.md#recoverable-changesets). Completed session commits remain. Cancellation prevents late replies and implicit end-of-input finishes from committing the cancelled session. A commit already accepted remains atomic.

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-n405
+statement: An entity whose facts differ from the ledger derives a generation goal. The goal waits for compile work in its cone and resolves through record_generation.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Generation is goal work on the board: a `generate` goal per entity whose facts differ
+    from the ledger, ready at the ledger tier after the entity's compile goals settle, resolved
+    when `record_generation` lands ([the generate goal](../compiler/goals/generate.md)).

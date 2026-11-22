@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-fields-1jkp
+statement: An entity stores a primary name and document aliases. Record a near-name distinction and its reason, and keep its pair verdict from re-opening dedupe-candidates.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `name`: the primary handle. `aliases`: alternate names seen in the documents. - `distinct_from`: the entities a `note` told this one apart from at creation, the lookalike''s id mapped to the note (`ent:payment-method: "a Payment is the settlement itself, a Payment Method is what a Checkout charges"`). The note that let the name through the near-duplicate gate is the separate verdict on that pair, so the lookalike index never opens [`dedupe-candidates`](../goals/dedupe-candidates.md) on it again.'

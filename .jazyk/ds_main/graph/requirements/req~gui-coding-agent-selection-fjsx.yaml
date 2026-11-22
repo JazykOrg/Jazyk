@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-fjsx
+statement: A local binary exchanges a browser-authorized one-time challenge for an inference-only short-lived credential. Account cookies, GitHub tokens and provider keys stay out of the binary.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Cloud inference for a local project runs through the binary. The browser authorizes a one-time challenge with its signed-in account. The binary exchanges its private proof for a short-lived inference credential. It never receives the account cookie, GitHub token, or provider key. The credential expires and is invalid when the issuing browser session expires or signs out. Its only authority is model inference.

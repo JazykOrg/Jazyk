@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-pwxd
+statement: Extraction grades classifying context and roadmap proposals as non-normative without minting nodes.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Restraint: a glossary of outside-world terms and a roadmap of wishes state no obligations; the model marks both sections `non-normative` and mints nothing (no `ent:glossary`, no term extracted as a requirement). See [navigation](./cases/navigation.md).'

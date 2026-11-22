@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-edit-effects-dc61
+statement: Embedded agent, IDE proxy, GUI chat and browser decorate completed tool calls carrying effects with standard ACP fields.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    Every ACP surface decorates a completed tool call update whose output carries
+    `effects`: the embedded agent, the [IDE proxy](#the-ide-proxy) (for any agent's
+    call to a jazyk tool), the GUI chat, and the browser tab. The decoration uses
+    standard tool call fields, so any client renders it:

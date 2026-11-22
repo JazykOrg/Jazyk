@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-7k7y
+statement: The top-level set directory holds the committed version file, node and decision files, sources and ledger.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'Its top level holds committed state only: `store.yaml`, the graph (`graph/entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`, `redirects/`), its decisions (`graph/decisions/`), the sources (`sources/`), and the ledger (`gen/`).'

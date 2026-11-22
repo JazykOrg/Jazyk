@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-8shb
+statement: Diagnostic IDs and human triage survive rebuilds through persistent in-place edits.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic
+  quote: Because diagnostics are nodes, they keep their id across builds and get edited, not regenerated. Human triage survives recompilation by construction.

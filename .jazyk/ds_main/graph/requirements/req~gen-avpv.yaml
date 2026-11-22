@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-avpv
+statement: Generated-file listings use document-relative paths with slash separators across native platforms.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Generated-file listings use document-relative paths with `/` separators on every
+    native platform.

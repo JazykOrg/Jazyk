@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-ezbq
+statement: Selected inference uses a namespaced agent-selection route and advertises agentSelectionProtocol 1. The gateway validates selection before dispatch; cancellation and deterministic reads keep ordinary routes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: 'AI admission through a tab selection uses `/api/agent-selections/<id>/<route>` instead of `/api/<route>`. The gateway validates the selection and dispatches the original API route. This namespace makes an older connector reject the operation instead of ignoring the selection header and using its configured provider. Capabilities advertise `agentSelectionProtocol: 1`. Cancellation and deterministic reads retain their ordinary routes so expired selections cannot prevent Stop.'

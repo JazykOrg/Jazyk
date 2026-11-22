@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-d3hw
+statement: '`GET /api/deliverable` lists selected product files with graph and test bindings and includes recorded medium and build information. Hidden compiler data and dependency/build directories are excluded.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/deliverable`: the generated product as a file listing, each file with the entities and requirements the [ledger](../consumers/gen.md#the-ledger) binds to it, and the test artifacts pointing at it. The reply also carries the recorded `medium` and `build` from the ledger, the [product form](#product) page''s source. The selected `.github` subtree and `.gitignore` files are included. Other hidden entries, `target`, `node_modules`, and `.jazyk*` directories are skipped, so a deliverable at the project root lists the product, not the compiler''s output.'

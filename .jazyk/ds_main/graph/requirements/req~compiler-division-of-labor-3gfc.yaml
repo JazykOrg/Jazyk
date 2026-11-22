@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-3gfc
+statement: The model judges conceptual identity, searches before creating, and merges equivalent concepts.
+entities:
+- ent:entity
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'same-vs-different: whether a concept already exists in the graph (search before create), and merging when it does,'

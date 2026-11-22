@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-db3b
+statement: Chat supplies read, compile, binding, generation and verification work, dual-write and decree tools, diagnostics, answers and project operations.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp chat`: the serving for [chat sessions](./acp.md#chat-sessions): read tools, the [compilation](../compiler/tools.md#compilation-tools), [binding](../compiler/tools.md#binding-tools), [generation](../compiler/tools.md#generation-tools), and [verification](../compiler/tools.md#verification-tools) lifecycles, the [dual-write tools](./acp.md#dual-write-tools), the decree tools `retract_decree` and `bump_limit` ([chat tools](../compiler/tools.md#chat-tools)), `update_diagnostic` and `answer_diagnostic` ([questions in chat](./acp.md#questions-in-chat)), and the [project tools](./acp.md#project-tools).'

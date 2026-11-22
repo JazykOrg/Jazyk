@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-dbms
+statement: Use source values, names and conditions so a requirement is specific.
+entities:
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Specific. The concrete values, names, and conditions the sentence states stay in the statement. "Handles errors well" states nothing checkable; "returns `404` when the order id is unknown" does.

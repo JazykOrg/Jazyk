@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-114t
+statement: Generation supports software and other forms of deliverable specified by requirements.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    The end product is called the deliverable. It is usually code, but the workflow does not
+    assume software: a book, a schematic, a course.

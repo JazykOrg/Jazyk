@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-npm-launcher-3qtd
+statement: JAZYK_DOWNLOAD_BASE overrides the release download base. Unix caches respect XDG_CACHE_HOME; Windows uses LOCALAPPDATA when available.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/npm-launcher
+  quote: '`JAZYK_DOWNLOAD_BASE` overrides the release download base. `XDG_CACHE_HOME` controls the Unix cache root. Windows uses `LOCALAPPDATA` when available.'

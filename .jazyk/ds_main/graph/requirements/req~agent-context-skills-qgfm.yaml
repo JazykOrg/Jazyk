@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-skills-qgfm
+statement: List discovered skills by name and description. The read_skill tool returns the selected body and relative paths to companion files.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/skills
+  quote: '- The session lists each skill''s name and description. The `read_skill` tool returns one skill''s `SKILL.md` body and the relative paths of the other files in its folder.'

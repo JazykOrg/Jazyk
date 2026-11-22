@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-the-prompt-kc7y
+statement: Worker prompts instruct begin_goals when sent before a claim. Standalone MCP responses say the batch is open, and in-process prompts use an already-open protocol without the claim tool.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/the-prompt
+  quote: '6. The protocol line, with `{target}` set to the batch id: [`worker-protocol.md`](./goals/prompts/session/worker-protocol.md.mustache) when the prompt travels ahead of the claim (an ACP session prompt, `jazyk preview`), which tells the agent to call `begin_goals` first; [`serving-protocol.md`](./goals/prompts/session/serving-protocol.md.mustache) when `begin_goals` itself returns the prompt over a standalone MCP serving, which says the batch is open and not to call `begin_goals` again for it. The two lines describe one loop from either side of opening it. A session run in process with its batch already open (a [benchmark](../benchmark/benchmark.md#runs) case, a [snippet](../benchmark/benchmark.md#snippets-from-a-real-project), a [replay](../benchmark/replays.md)) gets [`open-batch-protocol.md`](./goals/prompts/session/open-batch-protocol.md.mustache) instead: its tools hold no `begin_goals`, and every probe of a local model once opened by noting that its instructions named a tool it did not have.'

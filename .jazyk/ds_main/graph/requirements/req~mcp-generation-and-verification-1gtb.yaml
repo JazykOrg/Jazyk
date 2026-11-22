@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-1gtb
+statement: MCP task rows correspond to bind, generate and verify board goals, and resolving a row resolves its goal. Rows carry readiness and blockedBy, and a fully gated list names the release.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'The `bind`, `generate`, and `verify` goals on the board are the same rows these lifecycles claim: resolving a row resolves its goal. Each task row carries the goal''s `ready` flag and, when it is not ready, `blockedBy` with the board''s reason; when every row is gated the list''s `next` names the release that opens them (`jazyk release generate`), since a Codex session read a fully gated list and learned the command only from the refusal that followed;'

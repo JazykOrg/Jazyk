@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-8199
+statement: An entity mention must name the entity or alias. Unnamed concepts require derived provenance.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'An entity created with a `mention` enters with a sentence that names it: the quote carries a word of its name or of an alias (case, a plural ending, words under three letters, and `system` aside). A quote that never names it is refused as `mention-unnamed`; an entity the documents never name enters with `derived` provenance, or not at all.'

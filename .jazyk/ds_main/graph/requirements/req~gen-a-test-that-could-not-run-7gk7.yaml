@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-7gk7
+statement: Audit cannot recreate generation sites or rebaseline statement hashes. An obsolete requirement binding stays stale until rebinding.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Sites are not rebuilt: only generation records them.
+    - The `requirement` hash is never rewritten from the live graph: an artifact carrying
+      an outdated statement hash stays `stale-requirement` until it is re-bound.

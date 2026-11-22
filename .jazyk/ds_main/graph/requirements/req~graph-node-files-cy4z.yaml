@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-cy4z
+statement: Filename encoding is reversible and distinct even on case-insensitive filesystems.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'The encoding is reversible: the load reads each id back from its file name. No two ids share a name, on a case-insensitive file system too.'

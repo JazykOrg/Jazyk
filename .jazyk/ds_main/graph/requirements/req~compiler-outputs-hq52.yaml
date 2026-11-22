@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-hq52
+statement: External project logs hold transcripts, ACP sessions, tool feedback and replay snapshots.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: 'Logs, outside the project ([logs](./jazyk-folder.md#logs)): session transcripts, the ACP session store, `report_feedback` entries, replay snapshots.'

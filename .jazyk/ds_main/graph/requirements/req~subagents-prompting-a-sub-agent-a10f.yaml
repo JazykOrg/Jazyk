@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-prompting-a-sub-agent-a10f
+statement: A person can steer a running sub-agent or start its numbered next turn when idle. The next turn preserves depth, scope and parent; its limit refusal names the limit.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: 'A person can open a sub-agent''s conversation and write to it: - Text to a running sub-agent steers its turn. - A prompt to an idle sub-agent starts its next turn, `<id>#<n>`, with its own depth, write scope, and parent, within the [limits](#limits). A limit refuses the prompt and names the limit.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagram-coverage-evidence-for-hjzc
+statement: Measured criteria on a stateful subject can open optional timing review, including after initial review. The model confirms time relevance; a count alone does not require speculative timing diagrams.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/evidence-for-suggestions
+  quote: Stateful subjects with measured criteria can receive an optional timing review. The model confirms whether the bound concerns time. Criteria may arrive after initial diagram review and open a later optional review. No count requires a speculative timing diagram.

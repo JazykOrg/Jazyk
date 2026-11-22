@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-fhc4
+statement: Parent generation and binding gates read the current source selection. Matcher repairs preserve admitted settings for identity and completed groups, while current settings govern execution and file authorization.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: The parent binding and generation gates also read the current selected set's Source mapping. The command retains its admitted settings for checkpoint identity. Matcher repairs do not restart completed groups, including a forced generation. Current settings still govern execution and file authorization. Existing checkpoints without an admission record use their current unchanged settings.

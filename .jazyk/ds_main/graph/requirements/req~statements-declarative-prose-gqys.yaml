@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-gqys
+statement: Attach a pronoun-led statement to the previously introduced subject entity.
+entities:
+- ent:statement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'The statement''s subject is the sentence''s own subject, and the requirement references that entity. A pronoun subject ("This", "It") resolves to the subject the document already introduced: "This is a script written in javascript" is an obligation on that subject, referencing its existing entity, never a new `Script` entity minted from the predicate noun.'

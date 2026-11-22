@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-document-sets-th99
+statement: Configure version 1 with ordered sets, each with a minted immutable ID, editable label and its own .jazyk/id store. Zero sets are permitted.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Each set has an immutable id, minted from its name when it is created (`My set` → `my-set-ks8mf`, see [persistence and identity](./document-sets.md#persistence-and-identity)), and an editable name. Its store is `.jazyk/<id>/`. The project may contain zero sets.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-5ht2
+statement: CLI compile exits zero for convergence including blocked or optional advice, one for incomplete and two for a usage error.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Exit codes: `0` on `converged` (the blocked and optional counts do not change it), `1` on `incomplete` (an open or failed mandatory goal, parked work, or a failing check), `2` on a usage error (see [help](#help)).'

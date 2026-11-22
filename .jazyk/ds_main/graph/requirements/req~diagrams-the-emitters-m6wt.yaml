@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-m6wt
+statement: The emitter maps generalization, realization, composition, aggregation, association, and dependency to their PlantUML relationship notation. Instantiation names object types.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '| type | arrow | |---|---| | `generalization` | `a --\|> b` | | `realization` | `a ..\|> b` (lollipop `a -- b` toward an «interface» in component views) | | `composition` | `a *-- b` | | `aggregation` | `a o-- b` | | `association` | `a -- b` | | `dependency` | `a ..> b` (socket `a --( b` toward an «interface» in component views) | | `instantiation` | never an arrow; it names the instance''s type in the object view |'

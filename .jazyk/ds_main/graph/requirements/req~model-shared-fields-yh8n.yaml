@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-shared-fields-yh8n
+statement: Judgments can record their reasoning. Node creation and modification generations come from local journal entries and are absent from versioned node files.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/shared-fields
+  quote: '`reasoning`: the recorded why behind a judgment. See [judgment](./concepts/judgment.md). - `created` and `updated`: generation markers, the generation that created the node and the generation of its last mutation. They are read from the local [journal](./graph.md#journal) (the oldest and newest entries whose mutations name the node), never stored in the node file ([node files](./graph.md#node-files)). A node no local entry names has none. `jazyk ripple --back` walks `updated` to the edit that started a cascade.'

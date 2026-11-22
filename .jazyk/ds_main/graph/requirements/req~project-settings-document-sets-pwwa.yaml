@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-document-sets-pwwa
+statement: The bind workflow reports missing source mapping before criteria prerequisites. After setting a scope, reload the board and resolve criteria before binding.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Binding discovery names missing source mapping before criteria prerequisites. After saving the selection, the agent reloads the board and resolves criteria work before binding.

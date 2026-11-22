@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-7j3h
+statement: The control file wakes await_changes and monitor. In manual mode the GUI previews the next prompt before release.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'Every watcher wakes on it: the control file is a watched surface of [`await_changes`](../frontends/mcp.md#the-work-loop) and `jazyk monitor`, so the release a user clicks is the trigger an attached agent acts on. In `manual` mode the GUI shows the next batch''s prompt before the release ([preview](./sessions.md#preview)), so the approval is of what the model will see.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-kd7b
+statement: Deterministic checks lint the whole graph at build end and on jazyk check. Findings become sticky diagnostics and answered questions stay answered.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: The checks are deterministic lint over the whole graph. They run at the end of every build and on [`jazyk check`](../frontends/cli.md#jazyk-check), file their findings as sticky diagnostics ([rules catalog](./model/diagnostic.md#rules-catalog)), and never re-ask a question a person already answered.

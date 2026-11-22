@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-ide-agents-c2df
+statement: A supported external IDE agent installs the LSP adapter, configures Jazyk MCP in its own project settings, and uses its ordinary IDE interface and available extension.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/ide-agents
+  quote: A supported external agent installs the LSP adapter and configures Jazyk MCP in that agent's own project file. VS Code and Cursor install the agent's extension when one is available. The user opens that agent's normal IDE interface.

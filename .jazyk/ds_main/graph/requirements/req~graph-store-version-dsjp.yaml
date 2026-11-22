@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-dsjp
+statement: Future-version commands stop before graph reads with store-newer and exit two. Status reports newer stores and exits one.
+entities:
+- ent:graph-store
+- ent:cli
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: Every command that works on the set (`compile`, `check`, `watch`, `preview`, `explain`, `ripple`, `context`, `query`, `gen`, `test`, `decompile`, `docsgen`, `viewer`, `release`, `answer`, `spend`, `monitor`) stops before it reads the graph, prints `store-newer` (naming both versions and asking for an upgrade of Jazyk), and exits with 2. `jazyk status` reports the set as `store-newer` and exits with 1.

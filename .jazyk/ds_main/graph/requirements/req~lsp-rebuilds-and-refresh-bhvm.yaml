@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-rebuilds-and-refresh-bhvm
+statement: Read hover images from the stable render path at hover time so rebuilt images appear without reloading graph data.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/rebuilds-and-refresh
+  quote: Hover images are read from disk at hover time. A view's file path is stable across builds, so a rebuilt diagram appears at the next hover without a reload.
+- doc: docs/frontends/lsp.md
+  section: /lsp/rebuilds-and-refresh
+  quote: The stdio server also compares these markers every two seconds as a fallback. Hover images are read from disk at hover time. A view's file path is stable across builds, so a rebuilt diagram appears at the next hover without a reload.

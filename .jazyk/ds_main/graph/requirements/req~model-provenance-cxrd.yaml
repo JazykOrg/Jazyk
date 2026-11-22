@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-provenance-cxrd
+statement: A requirement has either nonempty verbatim sources or separate derived or decreed provenance.
+entities:
+- ent:semantic-graph
+- ent:requirement
+sources:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Requirement: non-empty `sources: [{doc, section, quote}]` is the quote form. `provenance` carries the other two kinds. A requirement has exactly one of non-empty `sources` or `provenance`.'
+- doc: docs/compiler/model.md
+  section: /model/requirement-provenance
+  quote: 'A requirement has exactly one of non-empty `sources: [{doc, section, quote}]` or derived/decree `provenance`.'
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `sources`: a non-empty list of `{doc, section, quote}` locations for an obligation extracted from prose. Each quote is verbatim, located by whitespace-insensitive string search, and may span consecutive sentences within its section. - `provenance`: `{derived: {from, reasoning}}` or `{decree: {author, at, note}}` for a requirement with no sentence behind it yet. A requirement has exactly one of non-empty `sources` or `provenance`. See [provenance](../model.md#provenance).'

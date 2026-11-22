@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-1-gsbt
+statement: The reference class diagram shows Shopping Cart composed of one or more Order Items.
+entities:
+- ent:shopping-cart
+- ent:order-item
+edges:
+- a: ent:shopping-cart
+  b: ent:order-item
+  type: composition
+  cardinality: 1..*
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: Cart *-- "1..*" Item

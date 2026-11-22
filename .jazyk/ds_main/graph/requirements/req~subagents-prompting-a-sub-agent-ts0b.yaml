@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-prompting-a-sub-agent-ts0b
+statement: A parent does not wait for a turn started by a person. The result steers an active parent or enters an idle parent’s conversation history for its next turn.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: 'The parent did not request that turn, so it does not wait for it. When the turn ends, its result is delivered to the parent as the same message, with `source: {agentId}`. A running parent receives it as [steering](./acp.md#steering-active-turns). An idle parent''s conversation records it, and the parent''s model reads it at its next turn.'

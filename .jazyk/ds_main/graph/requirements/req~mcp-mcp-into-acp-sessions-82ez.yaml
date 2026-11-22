@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-82ez
+statement: An ephemeral MCP serving omits change waiting and recent-edit tools.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'It does not serve `await_changes` or `recent_edits`: the session exists for one batch, and a long poll is a stall wearing a tool''s name (a weak model was observed idling a build on it instead of calling `done`).'

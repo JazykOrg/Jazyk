@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-steering-active-turns-41rr
+statement: Writable chat accepts _session/steering text; embedded advertises live support with promptRequired for idle sessions. Input buffering is independent of history lock and worker gates stay intact.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/steering-active-turns
+  quote: 'Writable chat sessions accept `_session/steering` with text content blocks. The embedded agent advertises `_meta.steering.supported` and `idleBehavior: promptRequired`. Accepted inputs wait in a queue independent of the history lock. An idle session returns `promptRequired` without consuming input. Worker sessions keep their goal completion contract. Chat sessions are identified by `session/new` metadata `jazyk.purpose: chat`.'

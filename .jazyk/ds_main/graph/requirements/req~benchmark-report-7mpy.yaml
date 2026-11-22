@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-7mpy
+statement: Throughput divides completion tokens by wall time across rounds.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'throughput: a blended token rate (tokens/s), completion tokens over wall time across all rounds.'

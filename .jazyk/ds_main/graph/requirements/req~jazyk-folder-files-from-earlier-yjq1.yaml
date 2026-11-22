@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-files-from-earlier-yjq1
+statement: Legacy project or set runtime state migrates into local only once earlier task runs have ended.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/files-from-earlier-versions
+  quote: |-
+    Earlier versions kept some machine state at the top of `.jazyk/` or of a set directory.
+    Each moved to a `local/` folder; the engine reads the old place once and then removes
+    it:
+
+    - `runtime/` → `local/runtime/`. While a run an earlier version started is still
+      active, the engine keeps using the old folder, so the run's supervisor finds its
+      files. Once none is active, the folder moves.

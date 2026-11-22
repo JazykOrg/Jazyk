@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-resolving-failing-yjtp
+statement: A staged mutation may bubble a goal into the current batch when locality, toolset and remaining budget fit. Limit dismissal instead persists a decreed limit raise.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: 'A goal a staged mutation opens joins the running session when it lies in the batch''s locality, the toolset covers its kind, and the remaining budget fits it; the reply lists it, and the session resolves it like any goal in the batch ([bubbling](./reconciler.md#bubbling)). Dismissing a limit goal is a graph write, not goal state: the node''s own limit is raised with decree provenance ([per-node bumps](./graph.md#per-node-bumps)).'

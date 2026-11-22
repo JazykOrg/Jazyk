@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-explain-qyxs
+statement: CLI explain reads board, changes and graph without model calls or writes.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: '`jazyk explain [goal|target]` is a rendering over derivable state: the board, the change records, and the graph. It makes no LLM call and writes nothing.'

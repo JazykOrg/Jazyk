@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-kygy
+statement: A goal in flight in one build forms no second batch in that build. Batch labels remain distinct.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- A goal this build has in flight forms no other batch. Batch ids skip the ids of the build''s batches in flight, so two sessions never share a label.'

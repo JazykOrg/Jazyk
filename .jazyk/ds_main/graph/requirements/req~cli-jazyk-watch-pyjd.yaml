@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-watch-pyjd
+statement: Watch uses the normal incremental compiler and queues only dirty work. Its terminal trace reports board, goal lifecycle, GC bursts and verdict, with full compile trace in verbose mode.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-watch
+  quote: 'The same loop as `compile`: each change feeds the [dirty set](../compiler/reconciler.md#dirty-set), so unchanged documents are not revisited. See [incremental builds](../compiler/compilation.md#incremental-builds). Terminal output per build is the board summary, then one line per goal, then the verdict. A goal line says what opened (the kind, the target, the cause), what session took it, and how it ended: resolved with its justification, failed with its reason, or parked. `gc burst:` lines print as in `compile`. `--verbose` prints the full `compile` trace instead.'

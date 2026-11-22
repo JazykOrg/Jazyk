@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-8gck
+statement: An entity with requirement references or children cannot be deleted.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`delete_entity` is rejected while any requirement references the entity or any entity names it as `parent`. The error lists them.'

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-multi-source-dual-writes-wm16
+statement: A multisource dual write selects one unambiguous source and preserves other quote locations. Ask for a location before changing ambiguous prose.
+entities:
+- ent:acp-agent
+- ent:requirement
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/multi-source-dual-writes
+  quote: |-
+    Dual-write tools identify the specific source being edited. Preserve other locations.
+    An ambiguous multi-source edit requires a location choice before changing prose.

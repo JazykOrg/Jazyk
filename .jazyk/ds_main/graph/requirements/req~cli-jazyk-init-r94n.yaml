@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-init-r94n
+statement: The init MCP and ACP flags accept known comma-separated names or all or none and bypass their checklists. Noninteractive input bypasses checklists.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: '`--mcp` takes a comma-separated list of agent setup names, `all` (every detected agent), or `none`; `--acp` takes IDE client names, `all` (every installed IDE that hosts the Jazyk agent), or `none`. Either flag skips the checklist for its half. A non-interactive stdin skips the checklist, so scripts never hang.'

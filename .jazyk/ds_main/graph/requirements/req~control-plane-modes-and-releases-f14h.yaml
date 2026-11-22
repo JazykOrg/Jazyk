@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-f14h
+statement: control.yaml persists compile and generate modes. Defaults come from project workflow config, and runtime mode changes survive restart.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`control.yaml` holds the workflow policy and the standing approvals: - `compile` and `generate`: `auto` or `manual` (the default). Defaults come from the project''s [`[workflow]`](./project-settings.md#workflow) section; the file records runtime changes (a GUI toggle, a CLI flag) and survives restarts.'

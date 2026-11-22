@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-wx9z
+statement: Requirement ID headings are the anchors opened by the LSP and GUI action.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: The heading is the anchor the [LSP](../frontends/lsp.md) and the GUI open (`jazyk.openRequirement`), so the id is the heading text, verbatim.

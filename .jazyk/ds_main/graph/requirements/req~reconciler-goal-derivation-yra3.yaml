@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-goal-derivation-yra3
+statement: Goals identify a kind and class, and mandatory goals block convergence.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: '- `kind` names a row of the [catalog](#the-catalog). `class` is `compile` or `gc`. - `mandatory` goals block convergence; optional goals advise.'

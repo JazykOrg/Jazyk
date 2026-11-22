@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-batching-9m3e
+statement: The registry packs goal context under skill and context budgets. Targets load full and supporting items can enter as stubs at the high water mark.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'The skills of the batch''s goal kinds render into the same session context budget (96000 characters, a [registry constant](./graph.md#limits)), so the registry''s `pack` computes the batch''s initially loaded set from the goals'' hints under what the skill payloads leave; a goal whose loads do not fit waits for the next batch. The initial set never passes the high-water mark: a goal''s own target always loads full, and a supporting item that would land the set past the mark enters as a stub instead ([policy](./context.md#policy)).'

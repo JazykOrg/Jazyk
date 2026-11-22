@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-build-s-progress-wa8c
+statement: Build progress is local rather than graph state and uses an ended-run record and independent active-run files.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: What a build is doing (its batches, the goals it parked when a budget ran out, its spend, its reopen counts) is not graph state. A local build keeps it in memory and in two machine-local kinds of file.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-watch-yas6
+statement: Jazyk watch recompiles on matched document changes, debouncing native notifications with a polling fallback. The fingerprint excludes temp files and compiler output writes.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-watch
+  quote: Recompile on file change, using native file events (with a polling fallback when no watcher is available). Event bursts debounce, and a fingerprint over the matched documents decides whether a build actually runs, so editor temp files and the out directory's own writes never trigger one.

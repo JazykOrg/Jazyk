@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-preamble-gjm9
+statement: Jazyk allows developers to define software in natural language.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/main.md
+  section: /jazyk/preamble
+  quote: This project introduces a new higher-level programming language that allows developers to define software in natural language.

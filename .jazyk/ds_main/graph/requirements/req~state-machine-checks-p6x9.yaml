@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-checks-p6x9
+statement: Warn once per overlapping arrow pair from one state on the same trigger. Missing guards overlap all; normalized equal guards overlap each other. Include contributing requirements of both arrows.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: '- `nondeterministic-transition` (warning): two transitions out of one state on the same trigger with overlapping guards. Guards overlap when either transition has none or when both guards are equal after normalization. Two distinct guards are taken as disjoint, because the model wrote them to distinguish the transitions. One diagnostic per pair of arrows, the contributing requirements of both arrows as subjects.'

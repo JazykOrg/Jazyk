@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-ripple-gga8
+statement: A document argument roots the last edit that dirtied it. Backward mode walks updated markers and causes toward the originating human edit.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'For a document path: the cascade rooted at the last `edit` entry that dirtied it. - `--back`: causes instead of consequences. From the root, walk backward through the `updated` markers and the recorded causes to the human edit that started everything.'

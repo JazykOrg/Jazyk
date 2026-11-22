@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-workflow-modes-in-a-tab-s5af
+statement: Browser workflow persists local/control.yaml via shared watch endpoints and keeps mode changes with the project.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/workflow-modes-in-a-tab
+  quote: 'The [workflow modes](./gui.md#workflow-modes) are control-plane state in a tab too: `local/control.yaml` in the tab''s out directory, read and written through `crate::control`, which compiles for both targets. `GET /api/watch` and `PUT /api/watch` answer from `crate::webapi::workers`, the server''s own `watch_value` and `watch_write`, and a mode set in the tab is kept with the project like any other file.'

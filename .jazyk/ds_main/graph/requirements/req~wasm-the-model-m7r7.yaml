@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-model-m7r7
+statement: The host preserves complete native tool calls, reasoning and usage for history and checkpoints. UI deltas stream separately. Tool-driven work requires verified native tool calling.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-model
+  quote: The host preserves native tool calls, reasoning and usage in the completed response. UI deltas may stream separately. The engine receives complete native messages for history and checkpointing. Models without verified native tool calling are unavailable for tool-driven work. There is no text tool fallback.

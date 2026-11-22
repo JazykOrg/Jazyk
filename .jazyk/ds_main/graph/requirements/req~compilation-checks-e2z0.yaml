@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-e2z0
+statement: Checks journal their own generation as checks.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: Every check run journals a `checks` entry under its own generation.

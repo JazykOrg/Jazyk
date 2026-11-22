@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-th1m
+statement: A cardinality may be an asterisk, a nonnegative count, or a range with a numeric or open upper bound.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: The optional `cardinality` is `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.

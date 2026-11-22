@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-prompts-9g3d
+statement: Sessions author prompts through report_diagnostic natural-key upsert. Chat and raw MCP can replace the prompt alone with update_diagnostic; goal sessions cannot.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: 'Who writes prompts: [sessions](../sessions.md) (`rejudge-pair`, `review-entity`, `abstract-entity`, and chat sessions) attach them through `report_diagnostic` ([write tools](../tools.md#write-tools)) and maintain them the same way: re-reporting the finding is a natural-key upsert and carries the new prompt. `update_diagnostic` replaces the question alone; it is served on the chat path and the raw MCP servings ([toolsets](../tools.md#toolsets)), never in a goal session''s toolset.'

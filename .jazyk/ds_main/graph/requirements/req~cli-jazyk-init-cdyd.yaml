@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-init-cdyd
+statement: Unknown init choices fail before filesystem writes. Explicit known MCP or ACP names are configured even when discovery did not detect them. Init distinguishes successful setup, no writes and usage errors by exit status.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: 'A `--mcp`, `--agent`, or `--acp` value that names nothing jazyk knows is a usage error before any file is written. A name in `--mcp` or `--acp` that is known but not detected is set up anyway: naming it is the consent. Exit `0` when something was set up, `1` when nothing was written, `2` on a usage error.'

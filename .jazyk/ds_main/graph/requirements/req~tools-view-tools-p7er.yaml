@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-view-tools-p7er
+statement: View update supports field replacements and membership deltas, but not conflicting forms together. Explicit empty collections or clear_excluded clear prior state.
+entities:
+- ent:mcp-server
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `update_view({id, title?, members?, add_members?, remove_members?, query?,
+      collapse?, exclude?, clear_excluded?, purpose?, description?, area?, relationships?, labels?,
+      notes?, groups?, layout?, fragments?, links?, reasoning})` edits the authored
+      definition. Empty lists clear collections. Replacement and membership deltas
+      cannot be combined. `clear_excluded: true` clears prior exclusions before applying
+      `exclude`, so an empty list can remove all exclusions. Omitted fields remain unchanged.

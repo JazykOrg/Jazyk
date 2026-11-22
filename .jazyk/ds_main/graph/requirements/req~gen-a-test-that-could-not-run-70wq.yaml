@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-70wq
+statement: Audit can recreate missing LLM rows from validated criteria files, and reports discovered programmatic cases as found for binding to record. Reuse the discovered tests.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Lost `llm` rows are recreated from their criteria files: the file carries everything
+      the row needs. A lost programmatic test the scan finds is reported under `found`,
+      never recreated by an audit. A generation or [bind goal](./bind.md#the-bind-goal)
+      records the command that runs it. The requirement stays `missing` until that
+      session finds and records the existing test instead of writing a duplicate.

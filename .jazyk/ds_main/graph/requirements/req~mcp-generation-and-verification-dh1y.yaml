@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-dh1y
+statement: The last successful begin sets the serving’s ownership target within its set. Concurrent workers may open the same target, with conflicting records refused after the first recording.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'The latest successful `begin_generation` or `begin_binding` sets their ownership target within that document set. Another worker may open the same target: the first recording wins, and a later one meets a recorded row and gets a [commit conflict](../compiler/graph.md#commit-conflicts).'

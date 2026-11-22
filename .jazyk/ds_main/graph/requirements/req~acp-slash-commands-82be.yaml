@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-82be
+statement: ACP build commands stream batch and session narration as message chunks and model reasoning as thought chunks.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    A build command streams the work at full fidelity, not just its boundaries:
+
+    - Batch and session boundaries, and jazyk's own narration (the board summary line,
+      `gc burst:` lines, the verdict with its counts), are message text. Narration is
+      not thinking, so it never renders as a thought.
+    - The worker's reasoning (`modelText` trace events) flows as `agent_thought_chunk`,
+      so the minutes inside a session are visible thinking, not silence.

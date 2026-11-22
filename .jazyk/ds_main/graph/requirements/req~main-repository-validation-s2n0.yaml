@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-s2n0
+statement: Hosted CI success requires hosted evidence.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Local validation is not evidence that a hosted run passed.

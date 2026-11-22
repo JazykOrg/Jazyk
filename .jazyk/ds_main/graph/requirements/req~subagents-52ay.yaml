@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-52ay
+statement: External agents’ sub-agents use the same Jazyk MCP connection as their parent. A serving can hold multiple open batches to support parallel work.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: Their sub-agents call the same Jazyk tools over the parent's MCP connection, and a serving holds [several open batches](./mcp.md#the-control-plane-over-mcp), so they work in parallel without help.

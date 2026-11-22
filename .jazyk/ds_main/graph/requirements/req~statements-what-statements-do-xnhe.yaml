@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-what-statements-do-xnhe
+statement: Entities have separate definitions and requirement references.
+entities:
+- ent:requirement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: Entities are separate nodes that requirements reference. A statement never stands in for an entity's `definition`. See [entity](../model/entity.md).

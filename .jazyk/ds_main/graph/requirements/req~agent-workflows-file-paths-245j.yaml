@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-file-paths-245j
+statement: Project file tools use the Jazyk root. Normalize document-relative Markdown paths, remove URL fragments and queries, and honor any tool-specific base. Fragment-only links stay in their document and external routes need URL context.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/file-paths
+  quote: Project file tools such as `read_document` and `inspect_input` take paths from that root. Markdown links resolve from the directory containing the document. Resolve `.` and `..`, remove URL fragments and queries for a file read, and pass the resulting project-relative path. A fragment-only link stays in the same file. External URLs and site routes require their own URL context. Do not treat them as project file paths. A tool that documents another base, such as a deliverable directory, keeps that base.

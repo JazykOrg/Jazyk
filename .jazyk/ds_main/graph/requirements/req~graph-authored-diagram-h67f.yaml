@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-authored-diagram-h67f
+statement: Diagram suppression decisions persist under graph/decisions/diagram-coverage.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/authored-diagram-persistence
+  quote: Diagram suppression decisions live in `graph/decisions/diagram-coverage/`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-provider-reasoning-q7b2
+statement: Provider reasoning summaries use reasoning_summary and a distinct modelText summary flag. Completed provider items persist with inference receipts; partial streams never serve as completed tool-call responses.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/provider-reasoning-summaries
+  quote: 'A provider reasoning summary is distinct from ordinary reasoning and the answer. The model delta field is `reasoning_summary`. A `modelText` trace event can carry `summary: true`. An absent flag retains ordinary reasoning behavior. Completed provider items are checkpointed with the inference receipt. A partial stream never serves as a completed tool-call response.'

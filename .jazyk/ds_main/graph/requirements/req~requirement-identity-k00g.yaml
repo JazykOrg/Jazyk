@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-identity-k00g
+statement: Pair decisions hash normalized requirement text. Ledger requirement evidence and legacy test suggestions hash exact text. Source-only edits preserve those identities, changed statement text stales derived criteria, and review fact hashes include source locations.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- Pair decisions hash the normalized requirement statement. The ledger `hashes.requirement` hashes the exact statement text, and a legacy requirement test name uses the requirement ID and a prefix of that exact hash. Source attachment, removal, relocation, and quote formatting leave these values unchanged when the statement stays the same. A change to the statement text marks its derived criteria stale. Review fact hashes include all source locations.'

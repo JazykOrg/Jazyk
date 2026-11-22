@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-mf58
+statement: Each case reports the fraction of checks passed and the first failure. An aborted session scores zero with its abort reason.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'per-case scores: checks passed over checks total (0 to 1), with the first failing check named. An aborted session scores 0 with the abort reason.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-ratification-proposals-tf6c
+statement: A derived proposal targets the most cited upstream source section, ties nearest the first entity. A decree uses the first entity’s first mention unless replacing a quoted fact.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: '- The target section. For a derived fact, the section quoted by most of its upstream nodes (`from`), nearest the fact''s first entity on a tie; for a decree, the section of the first entity''s first mention.'

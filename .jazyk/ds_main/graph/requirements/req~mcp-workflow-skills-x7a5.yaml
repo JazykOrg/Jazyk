@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-workflow-skills-x7a5
+statement: Except in the dedicated task runtime, the MCP workflow skill catalog and skill reads expose shared built-in workflow instructions without opening work or changing state.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/workflow-skills
+  quote: Every serving except the dedicated task runtime exposes `list_jazyk_skills` and `read_jazyk_skill`. They return the shared built-in workflow instructions without opening a batch or changing state.

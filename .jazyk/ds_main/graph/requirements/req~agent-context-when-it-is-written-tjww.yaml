@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-when-it-is-written-tjww
+statement: Init, setup, working commands including MCP startup, and writable hosted jobs check the project agent instruction section. Project config writes refresh it.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/when-it-is-written
+  quote: '- Create or refresh: [`jazyk init`](./cli.md#jazyk-init), `init_project` over MCP, `/init` in the [IDE proxy](./acp.md#the-ide-proxy), `jazyk setup agents-md`, every command that opens a project to work on it (`compile`, `watch`, `gen`, `test`, `gui`, `acp`, `agent`, `mcp`, `setup`), every jazyk write to `jazyk.toml`, and writable [hosted](../compiler/hosted-runtime.md) jobs.'

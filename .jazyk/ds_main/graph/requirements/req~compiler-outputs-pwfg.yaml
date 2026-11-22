@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-pwfg
+statement: Jazyk check exits nonzero when error diagnostics are open.
+entities:
+- ent:cli
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`jazyk check` exits non-zero when open diagnostics of severity `error` exist.'

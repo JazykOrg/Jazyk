@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-verification-overlay-ak8f
+statement: Entity cards summarize their requirements with green for all verified, red for any failing, amber for any stale and gray for none generated.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: 'Each entity card aggregates its requirements: all verified reads green, any failing reads red, any stale reads amber, none generated reads gray.'

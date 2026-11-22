@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-j5we
+statement: A human diagnostic answer can arrive over LSP, Chat, GUI or CLI and is recorded on the diagnostic with choice, text, state and optional failure reason.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: 'Answering is a human act, through any frontend ([LSP code actions](../../frontends/lsp.md#capabilities), [chat sessions](../../frontends/acp.md#questions-in-chat), the [GUI](../../frontends/gui.md#questions), the terminal''s [`jazyk answer`](../../frontends/cli.md#jazyk-answer)). The response lands on the node: ```yaml answer: choice: 2 # option index, null for a freeform reply text: "The bounds differ on purpose; ..." status: handling # applied | handling | handled | failed error: null # why a failed answer could not be acted on'

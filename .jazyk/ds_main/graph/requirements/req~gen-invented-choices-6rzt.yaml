@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-invented-choices-6rzt
+statement: An invented internal detail raises info, with triage suppression preserved across repeated generation.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: |-
+    - `info`: the invention has no behavioral consequence. A background color, a file name,
+      an internal identifier. A human may suppress it in triage, and a suppressed one stays
+      suppressed across regenerations.

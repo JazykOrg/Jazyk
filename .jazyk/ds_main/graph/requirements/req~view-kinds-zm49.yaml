@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-zm49
+statement: Activity views draw actions in requirement order and branches for transitions from the same state.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `activity` | requirements (ordered) | one action per member in order; a member whose transition leaves a state another member''s transition also leaves draws as a branch | flow |'

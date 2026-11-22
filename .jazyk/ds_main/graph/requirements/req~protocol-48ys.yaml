@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-48ys
+statement: The local HTTP and WASM APIs share an editor protocol with a version independent of the engine package and graph format. The editor and engine can release independently.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol
+  quote: The local HTTP API and the WebAssembly API share an editor protocol. The editor and engine may release independently. The protocol version is independent of the engine package version and the graph storage version.

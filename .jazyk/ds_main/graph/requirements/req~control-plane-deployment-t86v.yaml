@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-deployment-t86v
+statement: Before deployment the embedded runtime checkpoints accepted work. Nonterminal suspension fences old owners on dispatch and save, and automatic reclaim keeps job identity, budgets, receipts and event cursor.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/deployment-suspension
+  quote: The [embedded runtime](./agent-runtime.md#deployment-and-stop) checkpoints accepted work before deployment handoff. Suspension is nonterminal and distinct from Stop. The host fences old owners at dispatch and save boundaries. Automatic reclaim retains job identity, budgets, input receipts and the event cursor.

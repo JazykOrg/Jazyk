@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-open-work-visibility-few7
+statement: The board shows live work ID and owner in openBy without hiding goals or changing readiness. Expired records remain discoverable.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/open-work-visibility
+  quote: Board `openBy` derives from live persisted work and carries its stable work ID and owner identity. It never hides goals or changes readiness. Expired work remains available through open-work discovery.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-wq2b
+statement: Deleting a diagnostic subject can reopen judgment on surviving subjects. The compiler settles an open diagnostic when no subjects survive.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'The hints on an open pair carry the score and, per side, how many of its pairs wait. The cap bounds the open board and orders the judgments by lexical closeness; it never drops a candidate. Deletion propagates the same way: a `node-deleted` finding on a surviving subject of an open judged diagnostic derives a `rejudge-pair` goal for it, and that open diagnostic alone is reason enough. The session sees the deleted subject marked and either resolves the diagnostic or refiles it against the surviving statements. A diagnostic left with no existing subjects at all is resolved by the store at commit, journaled as `settle-diagnostics`; no session is needed to bury it. The sweep is level-triggered: the [checks](./compilation.md#checks) settle every stranded diagnostic the same way, so a store deleted into a stranded state by hand edits heals at the next build.'

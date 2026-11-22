@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-hs7r
+statement: Selection admission returns an opaque process-local ID for an agent profile and optional model settings. Unknown IDs fail and selected API keys stay out of responses and saved configuration.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: '`POST /api/agents/selections` admits a tab''s selection. It returns an opaque id. Subsequent requests carry `X-Jazyk-Agent-Selection`. An unknown id fails instead of falling back. A selection is process-local and contains an agent profile and optional model settings. Keys are never returned or written to project settings.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-limits-heyc
+statement: The spawn tool returns a limit refusal. The caller can wait for a running child or do the work itself.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/limits
+  quote: A spawn over a limit is refused as a tool result naming the limit. The agent waits for a running sub-agent or does the work itself.

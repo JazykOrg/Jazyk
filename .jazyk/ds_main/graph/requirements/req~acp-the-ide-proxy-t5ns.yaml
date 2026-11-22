@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-ide-proxy-t5ns
+statement: Jazyk injects one named, session-scoped chat MCP serving on session/new, replacing a client-supplied server using the same Jazyk name.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    `session/new` gains the injected `jazyk mcp chat` entry in `mcpServers` before it
+      reaches the agent. A client-supplied server named `jazyk` (an IDE that forwards its
+      own MCP servers, e.g. a Zed `context_servers` entry from
+      [agent setup](./mcp.md#agent-setup)) is dropped first, so the session carries one
+      jazyk serving: the proxy's own, scoped to the session. The injected server keeps the
+      name `jazyk`, the name every agent setup entry uses, so an agent that merges session
+      servers over its configured ones by name replaces its configured entry with it.

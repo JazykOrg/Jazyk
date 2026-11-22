@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-eh9f
+statement: 'The architecture example places three ledger diagrams side by side: top-level component, Checkout class, and Checkout sequence.'
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: '- Architecture: three diagrams side by side. The sort utility is one entity, so the diagrams are the ledger example''s, real renderings copied into the site: the top level''s component view, the Checkout level''s class view, and the Checkout sequence view.'

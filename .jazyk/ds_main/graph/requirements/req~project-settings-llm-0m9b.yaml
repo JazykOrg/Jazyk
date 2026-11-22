@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-llm-0m9b
+statement: Configure model and environment-key reference; a literal API key is accepted, with environment references preferred in tracked files. Temperature defaults zero and negative omits it.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: '`model`: the model id. - `api_key_env`: the environment variable holding the API key. A literal `api_key` may be given instead. Prefer `api_key_env` in tracked files. - `temperature`: sampling temperature. Default 0. A negative value omits the field. Some models require their default temperature.'

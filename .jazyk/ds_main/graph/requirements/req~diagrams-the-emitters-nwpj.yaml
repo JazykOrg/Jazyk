@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-nwpj
+statement: The emitter adds a title line for an over-limit note or a timing view’s governing requirement.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'A `title` line is emitted only when the emitter has something to say beyond the view''s title: the [over-limit](#over-limit-views) note, or a timing view''s governing requirement.'

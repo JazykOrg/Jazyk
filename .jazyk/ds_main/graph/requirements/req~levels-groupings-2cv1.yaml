@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-2cv1
+statement: A reparent flip between the same two parents parks the second move.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'Reparents are watched like any other alternation: a child that moves between the same two parents across generations parks the second move.'

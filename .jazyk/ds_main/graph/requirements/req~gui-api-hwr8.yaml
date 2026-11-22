@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-hwr8
+statement: Project file creation is exclusive, validates the target and file package, creates needed folders, uses normal permissions, and limits files to 32 MiB.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`PUT /api/project/file?path=` with `{text}` or `{base64}`: create one new file anywhere under the project directory, inside a document set or not. It never overwrites: an existing path is 409. Missing folders are created. A path that leaves the project directory, crosses a symlink or a nested project, or names a dot-folder (`.jazyk` included), `.git`, `node_modules`, `target`, the out directory, a `.env` file, or a `jazyk.toml` is 400. A DOCX or PDF must be a valid package (422). The limit is 32 MiB (413). The new file gets ordinary permissions. Edits to an existing document go through its document endpoints.'

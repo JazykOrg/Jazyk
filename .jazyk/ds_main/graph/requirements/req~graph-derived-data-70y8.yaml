@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-derived-data-70y8
+statement: Requirement sources contribute deduplicated entity mentions at load without rewriting entity files.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'A committed requirement adds its source as a mention on every entity it references (deduplicated). An entity reused by reference accumulates cross-document presence without an explicit `upsert_entity` call. These mentions are derived: an entity file omits them and a load adds them back ([node files](#node-files)), so a new requirement never rewrites the files of the entities it names.'

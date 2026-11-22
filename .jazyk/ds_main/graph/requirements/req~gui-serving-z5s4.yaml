@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-z5s4
+statement: The editor identifies the open local project using its directory in the tab title and its root in the status bar.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'and names which project it serves. A stale tab is self-evident too: the app titles itself with the project directory and shows the root in the status bar.'

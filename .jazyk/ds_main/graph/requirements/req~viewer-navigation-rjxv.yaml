@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-navigation-rjxv
+statement: Diagnostic severity chips color error red, warning amber, info blue and none gray.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/navigation
+  quote: 'Severity chips color-code diagnostics: red for `error`, amber for `warning`, blue for `info`, grey for `none`.'

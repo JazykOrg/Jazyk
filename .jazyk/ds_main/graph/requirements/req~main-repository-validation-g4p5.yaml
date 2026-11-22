@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-g4p5
+statement: Both CI modes run formatting, WASM, and Go checks.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Both modes retain the formatting, WASM, and Go checks.

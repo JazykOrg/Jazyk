@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-ndwx
+statement: Editing a derived fact or creating a fact without prose can commit a graph-only decree and derive downstream work.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Edit a derived fact, or add a fact with no prose behind it: a decree. The changeset lands graph-only with `decree` provenance (journal entry `decree`). Downstream goals derive normally.'

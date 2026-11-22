@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-xx3m
+statement: An explicit port binds only that port, or asks the operating system for an ephemeral port for --port 0. The connect URL uses the actual port.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: An explicit `--port` binds only that port. A busy port is an error. Explicit `--port 0` asks the operating system for an ephemeral port. The opened connection link carries the actual port.

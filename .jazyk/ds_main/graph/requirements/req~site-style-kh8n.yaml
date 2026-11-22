@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-style-kh8n
+statement: Example diagrams use renders copied as site assets from compiled example output. Site navigation and asset paths stay relative to the site, outside example output directories.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/style
+  quote: '- Example diagram images are real renderings, copied into `site/` as static assets from a built example''s `.jazyk/`. A page never links into an example directory or into an out directory; links between pages and to assets are relative to the site.'

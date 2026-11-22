@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-2c5v
+statement: A use-case view draws one use case and the actors of its ordered requirement members.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `use-case` | requirements (ordered) | one use case for the view; the members'' actors | flow |'

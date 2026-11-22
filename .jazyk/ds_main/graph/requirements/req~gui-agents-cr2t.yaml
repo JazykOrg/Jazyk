@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-cr2t
+statement: '`GET /api/agent-tree` returns build sessions and conversation or sub-agent rows, with running work first and at most 20 recent idle conversations.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: '`GET /api/agent-tree` answers `{"agents": [row]}`: the running build sessions, then the conversations and [sub-agents](./subagents.md). Running rows come first, then the most recent idle conversations, at most 20 of them.'

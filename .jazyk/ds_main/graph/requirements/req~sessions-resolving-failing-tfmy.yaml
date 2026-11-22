@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-resolving-failing-tfmy
+statement: Marking a goal failed records a target diagnostic and reason. Mandatory failure prevents convergence, and change or explicit retry clears the failure.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: '- `mark_goal_failed({goal, reason})` is always accepted. A goal that cannot honestly be accomplished (documents too deeply contradictory, a target that stopped making sense, a repair the tools cannot express) must be failable, or the board fills with dishonestly resolved goals. Failure files a `goal-failed` [diagnostic](./model/diagnostic.md) on the goal''s target with the reason, so the failure surfaces on the thing itself everywhere it renders, and no goal derives on that target while the diagnostic is open. A failed mandatory goal blocks convergence; a failed optional goal is recorded and stands. A change to the target resolves the diagnostic, and so does a person retrying it.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-committed-and-local-state-74ee
+statement: Local run state holds build and control files, workers, leases, locks and a generation-named journal. Workflow defaults come from committed jazyk.toml.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/committed-and-local-state
+  quote: 'Local, per set: `local/` and `derived/`. - `local/build.yaml`, `local/control.yaml`, workers, leases, and locks change on every run, so two branches would conflict on them at every merge. The workflow defaults come from `jazyk.toml`, which is committed ([modes and releases](./control-plane.md#modes-and-releases)). - `local/journal/` is the history of this checkout. Every commit mints `g<generation>.yaml`, so two branches add different files under the same names. See [a fresh checkout](#a-fresh-checkout).'

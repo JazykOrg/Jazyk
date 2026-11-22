@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-open-changeset-4z7q
+statement: Set-local open work retains its manifest, durable accepted staging and separate lifecycle audit; expiry unlocks retained payload and explicit discard leaves a lightweight receipt. These files are excluded from Git and exports.
+entities:
+- ent:graph-store
+- ent:mcp-server
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    `local/open/<work-id>/manifest.yaml` identifies persisted work and its owner epoch,
+    opening generation, heartbeat and expiry. `events.jsonl` records durable staging
+    snapshots. `local/journal/open-work.jsonl` records the lifecycle audit. These records never
+    enter Git or source/delivery exports. Expiry unlocks work and never deletes it.
+    Explicit discard removes staged payload and retains a small lifecycle audit receipt.

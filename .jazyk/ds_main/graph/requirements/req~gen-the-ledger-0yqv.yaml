@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-ledger-0yqv
+statement: Ledger saves atomically replace changed files and remove rows deleted from the ledger.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    Each file is written through a sibling temporary file renamed into place, so a reader
+    or a crash never sees a half-written ledger, the same way the
+    [store](../compiler/graph.md#writes-and-unreadable-files) writes. A save writes the
+    files whose bytes changed and deletes the files of rows that left the ledger.

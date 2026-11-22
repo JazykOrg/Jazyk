@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-limits-5pd1
+statement: A soft limit opens optional work and a hard limit makes it mandatory for convergence. Limit goals run as GC after the target cone settles.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits
+  quote: 'Crossing a soft threshold opens an optional goal; crossing the hard one makes the goal mandatory, and the build cannot report `converged` until the split, merge, or abstraction happens ([escalation](./reconciler.md#escalation)). A limit goal is GC work: it runs once its target''s cone is quiet and sees final counts.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-validation-1922
+statement: Run native tests, the portable build check, a release build, and MCP initialization and skill smoke tests. Separate unrelated failures.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/validation
+  quote: Run local engine tests, the portable check, and a release build. Smoke-test actual MCP initialization and skill calls. Report unrelated failures separately.

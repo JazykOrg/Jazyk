@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-review-and-author-yyb0
+statement: Missing diagrams open review work. Level-shape checks fan-out and invalid grouping.
+entities:
+- ent:diagram
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/review-and-author-diagrams
+  quote: Missing diagrams open review work, not level-shape or flow-placement errors. Level-shape still checks fan-out and invalid groupings.

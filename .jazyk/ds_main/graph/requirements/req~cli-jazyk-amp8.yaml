@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-amp8
+statement: Launcher preferences are project-local and ignored by git. They record a target and IDE-specific agents, excluding credentials and shared project configuration changes.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Preferences are local to the project and machine. `.jazyk/local/launcher.toml` stores the last target and one agent choice per IDE. This file is git ignored. It contains no credentials. The launcher does not write personal choices into `.jazyk/jazyk.toml`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-transcripts-zfc8
+statement: Each MCP serving writes a JSON-lines transcript under the set trace directory. The transcript opens before client identification and uses the launch timestamp and process ID.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/transcripts
+  quote: 'Every serving leaves a transcript: one JSON-lines file under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs) (`<ts>-mcp-cli<pid>.jsonl`; the file opens at server start, before the client introduces itself, so the stem carries the process id, not the client name),'

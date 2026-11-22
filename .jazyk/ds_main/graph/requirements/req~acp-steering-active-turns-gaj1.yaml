@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-steering-active-turns-gaj1
+statement: Steering checks safe boundaries around model requests and tools. History insertion pairs skipped calls and preserves completed tool outcomes. Delivery acknowledges history insertion without declaring task satisfaction.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/steering-active-turns
+  quote: The loop checks input before model calls, after complete responses, between tools, and before completion. It pairs skipped native calls before inserting queued user messages. Started tools retain their real results. Delivery means insertion into history. It does not mean the model completed the request.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-y3pm
+statement: Native Graphviz tries configured and local libraries before the default release download fallback. GRAPHVIZ_ANYWHERE_DIR selects a library and GRAPHVIZ_ANYWHERE_NO_DOWNLOAD disables fetching.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: Native builds try a configured library and local assets before downloading the matching release asset. The fallback is enabled by the dependency by default. `GRAPHVIZ_ANYWHERE_DIR` selects a local library and `GRAPHVIZ_ANYWHERE_NO_DOWNLOAD=1` disables the fallback.

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-3vp1
+statement: Matched files that cannot be read or projected yield parse-error. Unknown formats compile as blobs, and legacy unsupported-format findings resolve.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Input readability, over the files the docs glob matches: `parse-error` for an unreadable input or failed format projection. Unknown formats compile as blobs. Earlier `unsupported-format` findings resolve on the next check.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| [parsing](../parsing.md#format-handlers), filed by the checks | `unsupported-format` | warning | retired, resolves when checks run; opaque inputs compile as blobs | | parsing, filed by the checks | `parse-error` | error | a matched file its format handler cannot read (not valid UTF-8, or unreadable) |'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-rsaw
+statement: Stdio advertises tool-list changes in initialize. HTTP does not advertise server-initiated listChanged notifications.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '`initialize` advertises `capabilities.tools.listChanged: true`. A serving over [HTTP](#mcp-over-http) advertises no `listChanged`: that transport carries no server-to-client messages.'

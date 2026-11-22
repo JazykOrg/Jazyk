@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-requests-and-9z15
+statement: Use reverse-compile to explain existing code and tests as observations. Use compile to reconcile docs through the serving build or goal loop and report convergence and blockers.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. | | Compile or reconcile docs | `compile` | Use the serving''s build path or goal loop. Report convergence and blockers. |'

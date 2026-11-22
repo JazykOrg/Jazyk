@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-answer-6atb
+statement: Jazyk answer exits zero when an answer lands or its session handles it, one when nothing lands, and two for invalid usage.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-answer
+  quote: 'Exit codes: `0` when the answer landed (or the answer session handled it), `1` when nothing was written (no reply given, an unknown or already answered diagnostic, a refused retract with its reason, a failed answer session), `2` on a usage error.'

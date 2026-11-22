@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-what-applies-and-what-t6gh
+statement: A homeless anchor is stale in its existing section. Removed sections lose their anchored facts through the documented sweep and replacement prose is ingested normally.
+entities:
+- ent:reconciler
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    A homeless anchor with no candidate is a stale anchor on its old document while that
+      section still exists; a section that is gone takes its anchors' requirements with it
+      at the commit's sweep ([the sweep](./graph.md#the-sweep)), and the prose that replaced
+      it restates them when it is reconciled. Otherwise it is the same
+      contract as before alignment existed.

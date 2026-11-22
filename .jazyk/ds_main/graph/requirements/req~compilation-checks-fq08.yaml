@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-fq08
+statement: Criteria checks detect a normalized restatement and warn when matching given and when fields have conflicting then values for one entity.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`criterion-restates` for a criterion whose normalized text equals its requirement''s statement; `criteria-conflict` (`warning`) for two criteria about one entity whose `given` and `when` are the same and whose `then` differ: the same situation observed two ways is a contradiction written into the evidence, most often a stated example that disagrees with its rule ([criteria skill](./skills/criteria.md)). The check reads the split fields only, never the free-text statement.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-vqcq
+statement: For each criterion reuse a valid existing test. A descriptor-only test is repaired in place under the same name to drive the actual artifact.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '- Search for an existing test per criterion. Bind to it when found; never write a duplicate beside it. The exception is a test that reads a description of the artifact rather than driving it (it imports a constant, an object literal, or a table naming what the artifact should be): it is rewritten in place under the same name so it drives the artifact.'

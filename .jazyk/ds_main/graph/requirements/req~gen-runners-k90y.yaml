@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-runners-k90y
+statement: The built-in model and external MCP worker use the same LLM verification contract with packaged criteria, loaded requirement and implementing evidence. Both record equivalent ledger rows.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    - `llm`: two harnesses, one contract. `jazyk test` packages the criteria file and the
+      requirement's loaded set in-process and asks the configured model for a verdict
+      ([the verify goal](../compiler/goals/verify.md)). An external agent connected to
+      [`jazyk mcp graph`](../frontends/mcp.md) does the same through the
+      [verification tools](../compiler/tools.md#verification-tools), using its own
+      abilities to inspect or exercise the deliverable. Whichever harness runs, the ledger
+      row comes out the same shape.

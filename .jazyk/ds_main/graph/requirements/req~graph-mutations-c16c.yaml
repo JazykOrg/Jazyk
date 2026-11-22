@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-c16c
+statement: Entity upserts match name and scope, and use a supplied parent. Without a parent, ambiguity asks for one.
+entities:
+- ent:graph-store
+- ent:entity
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Upserts key on a natural key, not an id. For entities the natural key is `name` plus `scope`, and `parent` joins the key when the caller supplies it. An upsert without `parent` matches when exactly one entity with that name and scope exists, whatever its parent; several matches is an error naming the candidates and asking for `parent`. See [the natural key under containment](./concepts/identity.md#the-natural-key-under-containment).
+- doc: docs/compiler/model/entity.md
+  section: /entity/identity
+  quote: '- The natural key is `name` plus `scope`, and `parent` joins the key when the caller supplies it. `upsert_entity` keys on it, so a retried create lands on the existing node instead of duplicating it. An upsert without `parent` matches when exactly one entity with that name and scope exists, whatever its parent. Several matches is an error naming the candidates and asking for `parent`. A wrong merge is the failure to avoid. See [the natural key under containment](../concepts/identity.md#the-natural-key-under-containment) and [mutations](../graph.md#mutations).'

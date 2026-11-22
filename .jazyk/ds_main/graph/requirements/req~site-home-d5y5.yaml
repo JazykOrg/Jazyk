@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-d5y5
+statement: The home pitch describes IDE navigation across docs, requirements, design, code and tests, inline diagnostics, and using the reader’s own coding AI.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: The docs open in an IDE, each sentence linked to its requirement, design, code, and tests, the diagnostics inline. The compiler runs on the reader's own coding AI.

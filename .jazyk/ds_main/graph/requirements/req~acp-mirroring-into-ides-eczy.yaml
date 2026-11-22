@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-mirroring-into-ides-eczy
+statement: Background builds send plan and session info updates to the most recently active Jazyk conversation only. The GUI renders updates outside prompts.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/mirroring-into-ides
+  quote: |-
+    Background builds additionally push the [plan](#plans) and a session info update
+      into the most recently active jazyk session, and only that one. Rendering of
+      updates outside a prompt varies by IDE; the GUI always renders them.

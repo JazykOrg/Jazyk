@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-skills-f84t
+statement: Discover Agent Skills folders by SKILL.md name and description, with native global roots first and .agents project skills overriding .claude and global skills.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/skills
+  quote: 'Skills follow the [Agent Skills](https://agentskills.io) format: a folder holding `SKILL.md` with `name` and `description` in its front matter. - Global: `~/.agents/skills/*/SKILL.md`, then `~/.jazyk/skills/*/SKILL.md` (native only). - Project: `.claude/skills/*/SKILL.md`, then `.agents/skills/*/SKILL.md`. A project skill overrides a global skill of the same name, and `.agents` wins over `.claude`.'

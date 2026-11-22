@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-zdxn
+statement: Derived output includes relationship and state-machine data, diagram files, and per-entity requirements documents.
+entities:
+- ent:semantic-graph
+- ent:diagram
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`derived/`: rebuilt from the committed files. The derived graph kinds (`graph/relationships/`, `graph/state-machines/`), `diagrams/` (one `.puml` and one `.svg` per view under `<kind>/<slug>`, `.png` beside them on request, see [output layout](./diagrams.md#output-layout)), and `docsgen/` (one requirements document per entity, see [documentation generation](../consumers/docsgen.md#the-requirements-document)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-r13m
+statement: The loaded set includes full nodes, stubs, and section bodies. Frontier handles show loadable material with size estimates.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'The set holds items of three depths: a node loaded in full, a stub (one line), and a section body. Each item carries the handles at its frontier, the things that could be loaded next with a size estimate.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-1-qv8s
+statement: The reference class output shows Customer as an actor and tier as a string.
+entities:
+- ent:reference-output
+- ent:customer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: 'class Customer <<actor>> { tier : string }'

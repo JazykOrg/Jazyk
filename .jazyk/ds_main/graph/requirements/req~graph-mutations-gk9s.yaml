@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-gk9s
+statement: Anchor placement updates location and optional quote. Reevaluate invalidates the affected section hash; orphaning leaves stale status. Exact moves are journaled without model work.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: '`place_anchor` rewrites one anchor''s `doc` and `section` (and `quote` when given). An anchor whose quote does not locate in its new section stays stale, and its section reconciles. With `reevaluate`, it drops the target section''s hash in `sources/`, so the section reconciles like an edited one. `orphan_anchor` records nothing; the anchor''s stale state stands. Both are staged only by [`place-anchors`](./goals/place-anchors.md) sessions, which commit them like any changeset; the document''s proposals are computed again at the next derivation and no longer include a placed anchor. Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the store and journals one `align` entry per build.'

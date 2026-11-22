@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-docsgen-vbfe
+statement: The docsgen summary counts every page. It renders diagrams as needed, reusing unchanged PlantUML, and the same render runs after a committed changeset.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-docsgen
+  quote: The summary line counts every page written, all four kinds together. The [diagrams](../compiler/diagrams.md#rendering) render with it, skipped for unchanged `.puml` content, so every image link resolves. The same render runs after every committed changeset.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-qtsa
+statement: Status reports entity depth counts and direct-child fan-out bands around soft and hard limits, including the scope root. Over-hard nodes correspond to level-shape findings and mandatory abstraction work.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the shape line: the entity count per depth of the containment tree (the [scope root](../compiler/concepts/levels.md#the-scope-root) at depth 0, its parentless entities at depth 1, and so on), then the fan-out histogram: how many nodes with children (the scope root included) hold how many direct children, in bands against the `children-per-entity` limit ([limits](../compiler/graph.md#limits)): at or under soft, over soft and at or under hard, over hard. A node over hard is what the `level-shape` check ([checks](../compiler/compilation.md#checks)) reports and what a mandatory `abstract-entity` goal on the board line is open for,'

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-hn91
+statement: '`GET /api/capabilities` reports the capabilities of the backend serving the editor.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/capabilities`: the backend descriptor the app renders against ([backends and capabilities](#backends-and-capabilities)). The server answers with everything it serves; another backend answers with what it can do.'
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/capabilities
+  quote: The existing capability descriptor remains authoritative for supported operations. Its `jobs`, `docs`, `events`, `lsp`, `agent`, `model`, `rendering`, and `persistence` fields describe the active backend.

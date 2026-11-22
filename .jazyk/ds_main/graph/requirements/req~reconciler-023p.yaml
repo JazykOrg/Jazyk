@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-023p
+statement: Reconciliation derives work from current documents, graph decisions and sources, and ledger, allowing interruption and duplicate notifications without persisted pending goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler
+  quote: The loop is level-triggered, not edge-triggered. Nothing about pending work is stored ([what needs building](./graph.md#what-needs-building)). Every derivation reads the current documents, the current graph with its decisions and sources, and the [ledger](../consumers/gen.md#the-ledger), so a missed or duplicated change notification is harmless, any process computes the same board, an interrupted build resumes from any consumer, and a clone or a git merge needs no bookkeeping.

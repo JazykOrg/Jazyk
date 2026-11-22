@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mxbb
+statement: The store assigns identifiers, enforces invariants, recomputes derived data, journals changes, and records typed dirtiness for each commit.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store
+  quote: The graph store is the persistent home of the [semantic graph](./model.md). It owns identifiers, enforces invariants, recomputes derived data, records every change, and writes the typed dirtiness each commit causes.

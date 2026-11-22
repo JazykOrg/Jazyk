@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-control-plane-bvm2
+statement: Modes, releases, and worker registry are files in the set output directory.
+entities:
+- ent:compiler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-control-plane
+  quote: Modes, releases, and the worker registry are files in the out directory, so every frontend reads the same policy.

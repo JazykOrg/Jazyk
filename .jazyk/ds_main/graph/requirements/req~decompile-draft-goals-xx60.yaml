@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-draft-goals-xx60
+statement: Every draft statement identifies its evidence as observed with a test-name citation or inferred with a source-file citation.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    - Every statement carries its evidence class:
+      - observed: a test pins the behavior. The statement cites the test name.
+      - inferred: the code does it, nothing asserts it. The statement cites the file.

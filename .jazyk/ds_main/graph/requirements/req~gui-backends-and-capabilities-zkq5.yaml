@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-zkq5
+statement: Persistence distinguishes direct project disk, mirrored folder, browser-local storage and memory-only tabs, with browser storage surviving a reload.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`persistence`: where a change goes. - `disk`: the server writes the project''s files. - `folder`: a folder on the computer, through its directory handle, mirrored back from the tab ([a folder on disk](./wasm.md#a-folder-on-disk)). - `browser`: the browser''s own storage, on this browser only: a [project started in the browser](./wasm.md#a-project-in-the-browser) or a demo, whose first edit keeps a copy ([browser storage](./wasm.md#browser-storage)). A reload keeps the changes. - `memory`: the tab only. The browser has no storage to offer, and a reload starts from the seed.'

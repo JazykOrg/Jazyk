@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-prompting-a-sub-agent-g0ey
+statement: Stopping a person-started turn stops its descendants and delivers cancellation to the parent.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: Stopping the sub-agent stops that turn and its descendants. The parent receives the `cancelled` result.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-source-independent-tgrv
+statement: Moving a requirement source preserves its statement hash and criteria freshness.
+entities:
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/source-independent-obligation-hashes
+  quote: A source location change alone preserves the owning requirement statement hash and does not stale its criteria.

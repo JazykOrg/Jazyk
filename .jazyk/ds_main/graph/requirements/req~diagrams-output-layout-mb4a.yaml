@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-output-layout-mb4a
+statement: A changed PlantUML output removes the cached PNG and rerasterizes on the next request. Missing views lose their files.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: The directory mirrors the set of views. A commit that deletes a view deletes its files. A `.png` is removed whenever its `.puml` changes and is rasterized again on the next request.

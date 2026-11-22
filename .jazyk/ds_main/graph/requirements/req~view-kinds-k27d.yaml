@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-k27d
+statement: Component views draw components, realized interfaces and dependency sockets, with actor-labeled members drawn as actors.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `component` | entities | members as components; entities the members realize as interfaces (the lollipop); `dependency` toward an interface as the socket; members labeled `actor` as actors | structural, edges |'

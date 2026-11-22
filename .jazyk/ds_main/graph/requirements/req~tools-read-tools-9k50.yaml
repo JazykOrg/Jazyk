@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-9k50
+statement: expand loads a frontier under the context budget, returns a size and unload suggestion on overflow, and recognizes already-closed handles.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `expand({handle})`: load the frontier behind a handle, under the same policy. A
+      frontier that does not fit is refused with its size estimate and an unload
+      suggestion. Expanding a closed handle is a repeat.

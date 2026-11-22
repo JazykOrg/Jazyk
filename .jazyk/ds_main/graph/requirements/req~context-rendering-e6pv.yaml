@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-rendering-e6pv
+statement: Full status lists every item. Mutation replies list changed status lines below the header.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: The full form lists every item; the condensed form, rendered on every mutating reply, keeps the header and lists only the lines that changed since the last rendering (a new stub, a `staged:` note, a freed handle).

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-enumerations-vt9c
+statement: Combine a list of simple values into one requirement quoting the lead-in. Extract each item with its own behavior separately.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'Items share one requirement only when they are plain values with no behavior of their own (accepted formats, supported locales): quote the lead-in line and carry the values in the statement, the same way [test cases](#test-cases-state-obligations) carry concrete values. An item with its own verb or description is its own requirement.'

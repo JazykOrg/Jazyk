@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-layout-g2hb
+statement: Escaped disk IDs encode colon as tilde, slash as plus and other bytes as percent escapes. A pair joins canonical ordered encoded IDs with tilde.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/layout
+  quote: |-
+    `<id>`, `<pair>`, and `<doc path>` are [file ids](./graph.md#node-files): `:` written `~`,
+    `/` written `+`, other bytes `%XX`. A pair is the two ids joined by `~`, smaller first.

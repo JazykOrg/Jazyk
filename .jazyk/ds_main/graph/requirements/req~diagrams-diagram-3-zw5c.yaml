@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-3-zw5c
+statement: The reference Order state changes from placed to held on payment declined.
+entities:
+- ent:reference-output
+- ent:order
+transition:
+  subject: ent:order
+  from: placed
+  to: held
+  trigger: payment declined
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-3
+  quote: 'placed --> held : payment declined'

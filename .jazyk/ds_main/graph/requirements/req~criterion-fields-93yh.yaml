@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-fields-93yh
+statement: A criterion has exactly one quoted source or separate provenance. Derived criteria name their requirement and reasoning and carry a proposal. Human writes may use a decree.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`provenance`: `{derived: {from, reasoning}}` for a criterion a session wrote because the documents state none, `from` naming the requirement, with a ratification proposal toward prose like every derived fact ([provenance](../model.md#provenance)); or `{decree: {...}}` for a human write. Exactly one of `source` or `provenance`.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-edges-vg8c
+statement: A requirement with multiple entities and no edges opens optional declare-edges; judgment supplies edges or notes the nonstructural statement.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/edges
+  quote: A requirement with two or more entities and no edges is the `edges-missing` change and opens the optional [`declare-edges` goal](../goals/declare-edges.md). The session declares the edges or records that the statement is not structural.

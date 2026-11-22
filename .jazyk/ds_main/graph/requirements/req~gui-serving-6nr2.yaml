@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-6nr2
+statement: The local server responds with 404 for unavailable routes and serves no page.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: A request to a path the API does not serve answers `404`. The server serves no page.

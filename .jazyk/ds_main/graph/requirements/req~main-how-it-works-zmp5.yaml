@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-zmp5
+statement: Downstream consumers query one graph entity, requirement, or view at a time.
+entities:
+- ent:jazyk
+- ent:semantic-graph
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Downstream consumers work the same way: they query the graph one entity, one requirement, or one view at a time, staying in the small-prompt regime where LLMs are reliable.'

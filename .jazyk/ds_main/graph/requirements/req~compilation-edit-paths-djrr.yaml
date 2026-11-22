@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-djrr
+statement: A human accepts the proposed sentence replacement before the prose and graph mutation commit atomically as dual-write.
+entities:
+- ent:semantic-graph
+- ent:documentation
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The model proposes the sentence rewrite, the human accepts it, and the prose replacement commits with the graph mutation in one changeset (journal entry `dual-write`).

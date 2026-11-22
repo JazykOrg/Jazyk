@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-finite-task-execution-z3en
+statement: The ACP proxy injects shared task tools before compilation. Each session fences its own child runs; cancellation persists stop intent before notifying downstream. Later prompts and independent sessions keep separate ownership, and observers can import eligible products after disconnect.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/finite-task-execution
+  quote: |-
+    The native IDE proxy injects the shared task tools into its chat serving. Tasks
+    can run before graph compilation. Each session owns a separate cancellation fence.
+    `session/cancel` persists stop intent for its child runs before forwarding the
+    notification to the downstream agent. A later prompt does not revive cancelled runs.
+    Independent runs and other sessions remain separate. Remote observers carry the
+    same ownership and finish importing eligible products after the client disconnects.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-catalog-gqhv
+statement: Tier zero aligns anchors and tier one reconciles section dirtiness, missing anchors and unprocessed coverage.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`place-anchors`](./goals/place-anchors.md) | compile | 0 | M | document | `alignment-pending` | | [`reconcile-section`](./goals/reconcile-section.md) | compile | 1 | M | section | `section-dirty`, `anchor-stale`, `unprocessed` coverage |'

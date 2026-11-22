@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-created-when-f9m8
+statement: A set without source mapping derives no criterion goals; extraction still records stated criteria and criterion-missing is informational.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: 'A set without source mapping derives none: stated criteria still enter through extraction, and the `criterion-missing` check reports the gaps as information ([checks](../compilation.md#checks)).'

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-incremental-regeneration-wwvf
+statement: Generation completes when the monotonic recordSequence advances, or by the saved timestamp rule for older sessions. Missing completion reports the stop reason. Equal-second records count separately.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    counts an entity as generated only when its monotonic `recordSequence` advances during
+    the session. `recordedAt` remains the display timestamp. Records without a sequence
+    start at zero. Saved sessions from before sequence receipts keep their timestamp-based
+    completion check; new sessions save the admitted sequences. Two records in the same
+    clock second remain distinct completions. An entity whose session ended without
+    recording is a failure naming why the
+    session stopped (a rate limit, the round budget, a cancel), never a regeneration, since a
+    run under an exhausted quota once printed "generated" for an entity whose record was the
+    day before's.

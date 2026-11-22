@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-h0qf
+statement: HTTP and stdio MCP use the same tool registry, schemas, worker flags, transcript and batch lifecycle.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'Every request dispatches through the same handler the stdio loop uses: one registry, one set of schemas ([tools](../compiler/tools.md)), the same [bridge flags](#mcp-into-acp-sessions) (`--ephemeral`, `--only`, `--build-token`, `--packaged`, `--serve-files`), the same transcript under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs). The batch lifecycle (`begin_goals`, the write tools, `mark_goal_done`, `done`) behaves identically, because it is the same code.'

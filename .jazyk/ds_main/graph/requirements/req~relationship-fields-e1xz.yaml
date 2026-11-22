@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-fields-e1xz
+statement: Assign group cardinality when all stated values agree. Unspecified values do not erase agreement; a contradiction removes only group cardinality and remains on originating edges for pair review.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/fields
+  quote: '- `cardinality` on a group: present when every contributing edge that states one states the same one. Disagreeing cardinalities leave the group without one. Each requirement''s own edge keeps its value, and [`rejudge-pair`](../goals/rejudge-pair.md) sees the disagreement when either requirement changes.'

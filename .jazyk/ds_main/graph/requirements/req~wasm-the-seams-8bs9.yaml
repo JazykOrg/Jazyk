@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-seams-8bs9
+statement: The sys seam supplies process and clock operations. Browser run_shell reports missing shell capability and sleep returns without blocking; runner executes each goal batch as a session.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams
+  quote: '- `crate::sys` is the process and the clock: `run_shell`, `process_id`, `now_unix`, `now_millis`, `sleep`. A tab has no shell, so `run_shell` answers an error naming what is missing rather than pretending a command failed. `sleep` does nothing: the single thread the backend runs on is the one the page draws with. - `crate::runner` is what runs a goal batch as a session. See [sessions](#sessions).'

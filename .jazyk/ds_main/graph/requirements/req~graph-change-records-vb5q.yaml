@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-vb5q
+statement: A change record names the affected goal kind, subject, and evidence used as the goal change.
+entities:
+- ent:graph-store
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: 'A change record is one finding of that computation: which goal kind it feeds, its subject, and the evidence, which becomes the goal''s `change`. Findings without a'

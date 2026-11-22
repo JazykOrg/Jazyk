@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-ae9t
+statement: Model mutations change graph facts, while the compiler derives goals rather than accepting work enqueue from tools.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    The catalog is deliberately small. Weak models handle few, simple tools better than many
+    clever ones. No tool enqueues work: the model writes graph state, the harness derives the
+    [goals](./reconciler.md#goal-derivation).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-d252
+statement: Redirect files store the surviving ID one hop away, and a merge or dissolve repoints predecessors to the survivor.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'A redirect file holds `id` and `to: <surviving id>`, one hop: a merge or a dissolve that redirects an id to a survivor repoints every redirect into that id at the survivor too.'

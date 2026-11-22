@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-z36b
+statement: View IDs use the normalized kind and title slug with a kind-title hash on collision.
+entities:
+- ent:semantic-graph
+- ent:diagram
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'View: `view:<kind>/<slug>`, the kind segment being the catalog kind with its hyphens removed (`use-case` → `usecase`) and the id slug of the title at creation time. When that id is taken, `-<hash>` of kind and title follows. E.g. `view:sequence/checkout`, `view:usecase/checkout`.'

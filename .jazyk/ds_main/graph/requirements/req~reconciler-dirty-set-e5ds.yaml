@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-dirty-set-e5ds
+statement: Parsing computes per-section content hashes before alignment to the last reflected section tree.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- [Parse](./parsing.md) every matched document into a section tree with per-section content hashes. - [Align](./alignment.md) the trees against the sources, the section trees the graph last reflected ([graph store, `sources/`](./graph.md#storage-layout)), across all documents:'

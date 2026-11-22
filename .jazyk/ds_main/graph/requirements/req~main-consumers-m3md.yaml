@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-consumers-m3md
+statement: Downstream consumers use the semantic graph as input.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/main.md
+  section: /jazyk/consumers
+  quote: Consumers work from the graph to do useful work downstream.

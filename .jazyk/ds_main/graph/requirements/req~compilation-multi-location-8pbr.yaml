@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-multi-location-8pbr
+statement: Duplicate requirements signal consolidation into one obligation node.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: '`duplicate-requirement` is a consolidation signal, never a reason to retain redundant obligation nodes.'

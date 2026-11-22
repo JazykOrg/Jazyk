@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-requests-and-maw0
+statement: Use edit-documentation for scoped version-checked doc edits without implicit compilation. Use change-code for requirements-bound repairs and verification. Authorized behavior changes start with prose, then reconcile, implement and verify.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Edit documentation | `edit-documentation` | Make a targeted, version-checked edit. Do not compile implicitly. | | Repair code within existing requirements | `change-code` | Find requirements and ownership. Repair, record, and verify the affected scope. | | Add or change behavior | `change-code`, `edit-documentation` | Update intended behavior in prose first. Reconcile, implement, and verify within authorization. |'

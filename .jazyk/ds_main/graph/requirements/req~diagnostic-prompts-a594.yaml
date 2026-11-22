@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-prompts-a594
+statement: A prompt asks one human-directed question and has at most four labeled options. Each is either a deterministic edit that replaces located text or appends to the body, or a prefilled reply sent for handling. Optional freeform replies use the handling path.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: '- `question`: one sentence, addressed to a person. - `options`: up to 4 choices. Each has a `label` and exactly one of: - `edit`: a suggested edit, `{doc, section, old_text, new_text, facts?}`, the same shape the [dual-write tools](../../frontends/acp.md#dual-write-tools) use. `old_text` non-empty: `new_text` overwrites it; `old_text` empty: `new_text` is appended to the end of the section''s body. Choosing an `edit` is deterministic: no model runs. - `facts`: optional, the fact changes the rewrite implies for the requirements it touches, each `{id, field, value}`. `id` is a requirement quoted from the edit''s section; `field` is one of `statement`, `entities`, `edges`, `transition`; `value` is the field''s new content in the shape [`edit_fact`](../tools.md#chat-tools) and `update_requirement` take. The model proposing the option fills it when the rewrite changes a structured fact, e.g. a transition''s destination. See [answers](#answers). - `answer`: a prefilled reply. Choosing it hands the reply to the model. - `freeform`: whether a typed reply is accepted (handled like an `answer`).'

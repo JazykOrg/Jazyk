@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-qswr
+statement: Creates fold by natural keys and references follow redirects. Invalid or missing targets still meet integrity gates.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Creates use natural keys and references follow redirects. Missing targets and invalid references retain the integrity gates and return a repair message.

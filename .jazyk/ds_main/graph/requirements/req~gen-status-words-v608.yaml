@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-words-v608
+statement: Reader status maps failing or partial to failing, stale or missing artifacts to stale, verified to verified, and other states to not built.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    2. `failing`: status `failing` or `partial`.
+    3. `stale`: any `stale-*` status, or `missing` with reason `artifact-gone`.
+    4. `verified`: status `verified`.
+    5. `not built`: everything else (`missing` with reason `not-generated`,
+       `unimplemented`, `unverified`, a project with no ledger at all).

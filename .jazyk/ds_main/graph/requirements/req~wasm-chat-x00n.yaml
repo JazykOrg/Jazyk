@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-chat-x00n
+statement: A browser conversation runs the shared loop and MCP serving against the page's model without an agent subprocess.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: 'The [chat column](./gui.md#chat) works in a tab, on the model the page chose. There is no agent process to spawn, so a conversation runs the way a goal batch does in [sessions](#sessions): the generic loop, a serving, and the page''s model, in one module.'

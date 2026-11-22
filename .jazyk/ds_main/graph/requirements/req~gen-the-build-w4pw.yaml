@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-build-w4pw
+statement: Built-medium packages include contents of other generated part files, and the harness checks that the entry point mentions all generated parts. A missing part triggers a corrective retry.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - A session that rewrites the entry sees what it is calling. Under a built medium the
+      package carries the other entities' part files with their content, not just their
+      paths and the statements they hold: an entry is a call site, and a call site needs
+      the name of the thing it calls. Without it a session guesses, and the build dies on a
+      function that does not exist.
+    - The entry is checked against the parts, not trusted: every generated file the parts
+      live in must be named in it. An entry that re-implements a part instead of calling
+      it, or that quietly drops one, gets the same corrective retry a contradicted
+      manifest gets. This is the one composition rule the harness can enforce without
+      knowing the medium: whether the entry mentions the files at all.

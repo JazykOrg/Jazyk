@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-r7nc
+statement: Compilation verdicts are not-capable, extraction, or review. A tier is awarded only if each case scores one. The structure tier reports a score.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'compilation: `not-capable`, `extraction` (can drive [`reconcile-section`](../compiler/goals/reconcile-section.md) sessions), or `review` (can also be trusted with judgment kinds; the graded ones are [`review-entity`](../compiler/goals/review-entity.md), [`rejudge-pair`](../compiler/goals/rejudge-pair.md), [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md), and [`derive-criteria`](../compiler/goals/derive-criteria.md)). A tier is held when every one of its cases scores 1. The `structure` tier (the GC kinds that restructure the graph) reports a score and holds no verdict yet: its cases are young, and a verdict off them waits for measured runs.'

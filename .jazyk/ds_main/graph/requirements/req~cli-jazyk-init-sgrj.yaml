@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-init-sgrj
+statement: '`jazyk init` creates an empty version-1 project configuration and generated ignore file in the current directory without overwriting an existing config or adding starter documents.'
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: 'Writes an empty project file, `.jazyk/jazyk.toml` with `version = 1` and no [document set](../compiler/document-sets.md), and the generated `.jazyk/.gitignore`. When the file already exists there, it warns and leaves it unchanged. When discovery resolved to a parent project before the file was written, the note says so: the nearest `jazyk.toml` wins, so the new file takes over from here down. It creates no starter documents; adding a document set chooses what compiles.'

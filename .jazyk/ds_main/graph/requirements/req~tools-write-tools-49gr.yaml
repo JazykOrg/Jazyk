@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-49gr
+statement: Relationships and state machines derive from requirement edges/transitions on commit; diagram analysis also reads criteria and containment.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    There is no write tool for relationships or state machines. They are
+    [derived data](./graph.md#derived-data), recomputed on every commit from requirement
+    `edges` and `transition`. Diagram analysis also reads criteria and containment.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-when-it-is-written-8b9d
+statement: Create missing AGENTS.md or append a missing managed section. Refresh stale content; deleting the block does not opt out. Read-only commands never write it.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/when-it-is-written
+  quote: '- A missing `AGENTS.md` is created. A file without the markers gets the section appended. An existing section is refreshed only when its text differs. - Working commands check on every start, including MCP server startup. Deleting the file or section does not opt out. The next check restores it. - Read-only commands (`status`, `explain`, `preview`, `query`) never write it.'

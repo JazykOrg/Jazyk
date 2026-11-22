@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-3pzy
+statement: The compiler maintains a persistent semantic graph reflecting project documentation.
+entities:
+- ent:compiler
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: The compiler maintains a persistent [semantic graph](./model.md) that mirrors the project's documentation.

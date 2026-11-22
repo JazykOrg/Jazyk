@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-7r8c
+statement: The default `goals` reply reports board counts, full details of the first six scheduled batches, and id, locality and kind counts for additional batches.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '`goals({full?})` derives [the board](../compiler/reconciler.md#goal-derivation) from disk. The default reply is compact: the counts, the batches the scheduler would form (each with its id, its resolved [executor](./acp.md#executors), and its goals as id, kind, target, `mandatory`), one line per ready goal outside a batch, and the goals that are not ready summarized by kind and by blocking reason with their ids, never their hints. Past the first six batches only the shape travels: `moreBatches` lists the rest as id, locality, and goal counts by kind, and a blocking reason lists eight ids and a count of the rest, since a 41-batch board once answered with ninety thousand characters.'

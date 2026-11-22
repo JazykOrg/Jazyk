@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-rendering-etdn
+statement: The context engine renders compact Markdown with addressable inline node IDs, shared by consumers.
+entities:
+- ent:context-engine
+sources:
+- doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: 'Rendering is part of the engine, not the consumer, so every consumer sees the same shape: compact markdown with node ids inline, so the model can name any id in a follow-up call.'

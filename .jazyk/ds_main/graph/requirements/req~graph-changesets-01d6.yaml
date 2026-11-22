@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-01d6
+statement: Manual saves, mechanical alignment, dual writes, decrees, ratification, triage, answers and checks commit through the same path with their own generations.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: Sessions are not the only writers. A human save that dirties sections, alignment's mechanical moves, a dual write, a decree, a ratification, a triage, an answer, and a check run each commit through the same path and take a generation of their own. The [journal kinds](#journal) name them.

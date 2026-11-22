@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-wx7t
+statement: The opening prompt includes rendered loaded items after the status block.
+entities:
+- ent:loaded-set
+- ent:session
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: In the session prompt the status block is followed by the rendered items themselves, the text `load` would return for each, so the initially loaded set is read, not only listed.

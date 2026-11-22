@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-fpqe
+statement: Containment mismatch detects disagreement between composition edges and parent fields.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Containment consistency: `containment-mismatch` when a `composition` edge and the `parent` field disagree ([containment](./model/entity.md#containment)).'

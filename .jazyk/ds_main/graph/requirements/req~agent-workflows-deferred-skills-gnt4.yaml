@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-deferred-skills-gnt4
+statement: Built-in workflow Markdown skills are embedded with frontmatter capability metadata. The main prompt provides routing and the adjacent JSON defines tool descriptions.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/deferred-skills
+  quote: Built-in workflow skills live in [`skills/agent/`](../compiler/skills/agent/). They are embedded into the compiler. Each skill's YAML front matter holds its name, description, and required capabilities. The main template contains the reviewable routing table. Tool descriptions live in [`agent-skill-tools.json`](../compiler/goals/prompts/conversation/agent-skill-tools.json).

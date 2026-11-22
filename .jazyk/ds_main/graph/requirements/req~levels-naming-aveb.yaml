@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-aveb
+statement: The model names groupings. Names correspond to recognizable concepts from the documents.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'The harness never names a grouping. The model names it under one doctrine, carried by the [abstraction skill](../skills/abstraction.md): - A grouping is a concept a reader of the documents would recognize and name, never a coupling artifact. A cohesive cluster with no name the domain would use is not a grouping yet.'

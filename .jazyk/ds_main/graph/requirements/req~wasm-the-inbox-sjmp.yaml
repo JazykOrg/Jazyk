@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-inbox-sjmp
+statement: Browser diagnostic edit and ratification accept/retract options atomically update prose or provenance and resolve inline.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-inbox
+  quote: '- An `edit` option applies and resolves in the reply, the way it does on a machine: the dual write lands in the tree and the question leaves the list. A ratification proposal''s `Accept` and `Retract` are the same.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-deterministic-grading-eax6
+statement: Verification judges are graded against planted ground truth by code.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/deterministic-grading
+  quote: There is no LLM judge grading answers. A benchmark graded by a model would inherit the weakness it is supposed to measure; the verification tier grades a model's judgment against planted ground truth, which is judgment measured by code.

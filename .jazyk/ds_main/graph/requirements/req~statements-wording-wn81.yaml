@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-wn81
+statement: A testable requirement admits a check that fails when its obligation is unmet.
+entities:
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Testable. A reader can name the check that fails when the obligation is not met. If no such check exists, the sentence is background or navigation, not a statement.

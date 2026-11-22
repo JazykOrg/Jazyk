@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-scoped-test-artifacts-zc2x
+statement: A verify request without a set ID validates all affected sets before running them sequentially in one durable job. It rejects malformed paths and simultaneous nonempty targets.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/scoped-test-artifacts
+  quote: Without `setId`, it validates all affected sets before executing them sequentially in the same durable job. It rejects malformed lists and a combination with nonempty `targets`.

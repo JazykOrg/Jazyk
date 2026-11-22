@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-e576
+statement: The generation fact hash incorporates each input's resolved project path, availability and exact byte SHA-256. Byte or target changes reopen generation. Entities without asset inputs retain their previous fingerprint.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - Every other local non-document reference is an input. Its resolved project-relative
+      path, availability and SHA-256 digest of the exact bytes contribute to the owning
+      entity's `factHash`. A link target change or input byte change reopens generation
+      even when the extracted statement stays the same. Entities with no input references
+      retain their existing fingerprint.

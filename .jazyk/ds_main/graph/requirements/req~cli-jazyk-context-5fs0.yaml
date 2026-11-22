@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-context-5fs0
+statement: CLI context renders the same full target, edge neighbors, loaded-set status and handles as load at the same context budget.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-context
+  quote: '`jazyk context <target> [--depth N] [--expand HANDLE...]` prints what the [`load`](../compiler/context.md#tools) tool renders for a target: the target in full, its edges, each neighbor as a stub, and the [status block](../compiler/context.md#rendering) of the resulting [loaded set](../compiler/context.md#the-loaded-set) with its [handles](../compiler/context.md#policy). This is the debug window into the loaded set: what this command prints is exactly what a session sees after `load({target, depth})`, under the same context budget (a registry constant, see [the limits registry](../compiler/graph.md#limits)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-ycd5
+statement: '`GET /api/journal` pages newest entries first for a generation range and includes resolved goals with justifications and opened goals with causes.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/journal?from=&to=&limit=`: [journal](../compiler/graph.md#journal) entries for a generation range, paginated, newest first. Each entry carries its `resolved_goals` with their justifications and its `opened_goals` with their causes.'

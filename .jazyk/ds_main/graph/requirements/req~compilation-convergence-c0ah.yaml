@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-c0ah
+statement: Jazyk status reports containment depth counts and a direct-child histogram bucketed against soft and hard limits.
+entities:
+- ent:cli
+- ent:entity
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'The shape of the containment tree rides beside the verdict as well. [`jazyk status`](../frontends/cli.md#jazyk-status) prints one shape line: the nodes per depth (the scope root''s parentless entities at depth 1, their children at depth 2, and so on) and the fan-out histogram (how many nodes hold how many direct children, bucketed against the `children-per-entity` soft and hard values). The line is derived from the graph like the board counts.'

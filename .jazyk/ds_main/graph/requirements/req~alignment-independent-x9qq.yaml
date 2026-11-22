@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-independent-x9qq
+statement: Requirement source relocation or orphaning affects only the selected location. A multisentence quote locates as one contiguous whitespace-insensitive passage.
+entities:
+- ent:requirement
+- ent:reconciler
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/independent-requirement-anchors
+  quote: |-
+    Alignment tracks every requirement source separately. Moving or orphaning one
+    location preserves all other locations on the requirement. A multi-sentence quote
+    locates as one contiguous whitespace-insensitive passage within its section.

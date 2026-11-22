@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-2bty
+statement: Components and interfaces are entities. An interface’s provided and required edges are realization and dependency, respectively.
+entities:
+- ent:semantic-graph
+- ent:entity
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: A component is an entity (stereotype `service`, `container`, whatever the model judges the medium calls it), contained through `parent`, with its contracts as relationships. Its requirements attach directly to it. - An interface is an entity (stereotype `interface`). Its operations are requirements on it. Provided is a `realization` toward it.

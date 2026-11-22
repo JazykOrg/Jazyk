@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-diagnostic-locations-139f
+statement: Graph responses expose diagnosticLocations keyed by ID with project-relative path, document or file kind, optional section and quote, and whether the location is related.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/diagnostic-locations
+  quote: '`GET /api/graph` includes `diagnosticLocations`, keyed by diagnostic id. Each location has project-relative `path`, `kind` (`document` or `file`), optional `section` and `quote`, and `related`.'

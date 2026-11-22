@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-kc1v
+statement: Store writers wait at most 30 seconds. Lock holds past 60 seconds are reported.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The commit lock bounds are registry constants too: `STORE_LOCK_WAIT` is 30 seconds, the longest a writer waits for `.lock` before failing `store-busy`, and `STORE_LOCK_HOLD` is 60 seconds, past which a commit holding the lock is reported'

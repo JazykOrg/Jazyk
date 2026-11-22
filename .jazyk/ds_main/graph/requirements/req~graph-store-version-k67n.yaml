@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-k67n
+statement: A future-version store is empty and read-only to an older binary. All writers refuse before files land or sessions run.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'The store reads as empty and read-only, and every writer refuses with `store-newer`: a commit, the ledger, the journal, the control state, workers, leases, and the rendered output under `derived/`. No file lands in the set directory. - A build, a generation, a verification, or a decompile stops at its opening, before it writes any file or runs any session, whichever frontend starts it.'

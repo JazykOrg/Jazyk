@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-unattached-remainder-7ezs
+statement: Record the unattached measure on the entity ledger, show the ratio in invented-choice diagnostics and status, and return it from record_generation as evidence with no threshold action.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    The measure lands on the entity's ledger entry (`unattached`), and the message of every
+    `invented-choice` diagnostic on the entity names the ratio, so the grade and the measure
+    read together. Three words of documentation show up as an enormous remainder; documents
+    written near pseudo-code leave almost none. No threshold fires on the remainder by
+    itself: it is evidence beside the graded diagnostics, shown as a line in
+    [`jazyk status`](../frontends/cli.md#jazyk-status) and returned in the
+    `record_generation` reply.

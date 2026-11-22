@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-rendering-6b7r
+statement: View context lists ordered member stubs and lifted typed relationship lines with counts.
+entities:
+- ent:context-engine
+- ent:diagram
+sources:
+- doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: A view renders its members in order as stubs and the arrows among them as `a → b (type, n)` lines, lifted the same way the [diagram](./diagrams.md#lifting-and-collapse) draws them.

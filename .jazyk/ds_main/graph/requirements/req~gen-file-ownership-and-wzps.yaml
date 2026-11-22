@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-wzps
+statement: Manifest, binding and file-tools paths are relative and confined to the allowed root before file side effects.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Every path a manifest or a binding names is deliverable-relative, and the record
+      confines it before any side effect: an absolute path, or one that climbs out with
+      `..`, is rejected naming the path. Nothing the ledger records, strips markers from,
+      hashes, or removes reaches outside the deliverable (criteria paths resolve under
+      the out directory the same way). The served file tools apply the same rule
+      ([file and command tools](../compiler/goals/generate.md#file-and-command-tools)).

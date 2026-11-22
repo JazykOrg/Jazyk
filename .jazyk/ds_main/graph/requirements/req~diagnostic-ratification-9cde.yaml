@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-ratification-9cde
+statement: Equivalent owner prose can independently ratify a fact through reconciliation. Docsgen and LSP expose proposals while the GUI reports blocked ratification. Unquoted facts need an open proposal.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: The owner may also write the sentence anywhere in their own words. The next build's `reconcile-section` matches it by natural key and refreshes the fact's provenance to `quote` ([requirement identity](./requirement.md#identity), [entity fields](./entity.md#fields)); the proposal resolves and the goal closes. The proposal is a convenience, never the only door. Docsgen renders every open proposal on the subject's page and groups the proposals of one target document together ([docsgen](../../consumers/docsgen.md)); the LSP shows the diagnostic at the target section with `Apply:` and `Answer:` code actions; the GUI board shows the goal blocked with the reason `awaiting ratification`. A `derived` or `decree` fact with no open proposal is `unjustified-fact`.

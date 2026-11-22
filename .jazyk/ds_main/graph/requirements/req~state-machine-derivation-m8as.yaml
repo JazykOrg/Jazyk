@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-derivation-m8as
+statement: Self-transitions handle events without changing the state. Guards are compared as free text and never evaluated.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: A transition with `from` equal to `to` is a handled event that leaves the state as it is. A `guard` is free text the model wrote to distinguish transitions; the harness compares guards as text and never evaluates them.

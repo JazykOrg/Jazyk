@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-graph-to-tracker-items-k1df
+statement: Map a requirement to an acceptance criterion or sub-item with its statement and verbatim quote. Derived or decreed requirements include their ratification proposal until stated in source.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - Each [requirement](../compiler/model/requirement.md) maps to an acceptance criterion on
+      that item, its `statement` with the verbatim quote from the docs, or to a sub-item for
+      large items. A derived or decreed requirement carries its ratification proposal instead
+      of a quote until the documents state it.

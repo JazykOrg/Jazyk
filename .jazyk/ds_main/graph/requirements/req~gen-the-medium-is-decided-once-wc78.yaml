@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-medium-is-decided-once-wc78
+statement: The first generation or binding session chooses one medium for the deliverable and records it in the ledger.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    What the deliverable is made of is one decision for the whole deliverable, not a
+    judgment each session repeats. A per-session decision is where the substitution above
+    creeps in: asked to write "the About slide", a generator writes prose about a slide,
+    because nothing in front of it said the deliverable is a file a tool must produce.
+
+    So the first session that needs the medium decides it first, in its own step, and records
+    it in [the ledger](#the-ledger). Usually that is the first generation run; on a
+    deliverable that is bound before anything is generated, the first
+    [bind goal](./bind.md#the-bind-goal) makes the same decision the same way, because a
+    test is written in the medium's toolchain:

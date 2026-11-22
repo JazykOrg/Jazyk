@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-locations-rc9b
+statement: Resolve redirects before traversing cycle-guarded provenance. Relationships follow contributing requirements, machines follow subjects and transitions, and views follow provenance and members.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/locations
+  quote: '- Derived provenance follows `from` references. Redirects resolve before traversal. Cycles stop at visited nodes. - A relationship follows its contributing requirements. A state machine follows its subject and transition requirements. A view follows its provenance and members.'

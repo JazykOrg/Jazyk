@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-9ssf
+statement: Classify references to documents as document links. Source paths, recorded generated outputs and build products are output references and do not enter input fingerprints.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - A format handled as a document remains a document link. A non-document path in
+      the current set's Source, or a recorded generated file or build output, is an
+      output reference. Output references do not contribute input hashes. This keeps
+      links to generated pages and assets from reopening generation after its own writes.

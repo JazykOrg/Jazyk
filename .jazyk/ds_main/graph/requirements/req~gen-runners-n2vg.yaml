@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-runners-n2vg
+statement: Saved tasks run once and provide JUnit verdicts per test after the build. Missing, skipped, ambiguous or absent reports leave cases unverified. Native runners support mixed saved tasks and legacy commands; hosted runs return legacy cases as pending.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    - A `task:<id>` reference runs through the task runtime. The verification package
+      directs the agent to `run_tests`, not to a shell command named `task:<id>`.
+      Each selected saved task runs once after the build. Its JUnit cases supply separate
+      verdicts by test name; an exit-zero suite can contain failing cases. Skipped,
+      missing, ambiguous, and uncollected cases remain unverified. A selection may mix
+      saved tasks and legacy commands. Native runners execute both; hosted runners
+      return legacy commands as pending. Neither silently drops the other.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-inbox-kph3
+statement: Before its first batch, a tab build runs handling answers in chat serving with diagnostic context. Report handled or failed outcomes and trace events; dual-written prose updates open editors.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-inbox
+  quote: '- The next build runs it. Before its first goal batch, a build in a tab runs one answer session per `handling` answer, on the page''s model, the way [sessions](#sessions) run: the `chat` serving, the prompt carrying the diagnostic, the question, the reply, and the subjects. The status moves to `handled` when the session ends, or `failed` with the error in `answer.error`. The build''s reply lists them under `answers`, and each session''s events reach the trace under the label `answer <diagnostic>`, in the build thread. The prose edits a session makes are dual writes: an open editor takes them in place and marks them "changed by your answer" ([editor](./gui.md#editor)).'

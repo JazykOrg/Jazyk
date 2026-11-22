@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-rendering-nyhh
+statement: When emitted PlantUML matches disk and SVG exists, the SVG render is skipped.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: The renderer is skipped for a view whose emitted `.puml` equals the file already on disk and whose `.svg` exists. Most commits touch few views, so most renders are skipped.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-maxk
+statement: '`GET /api/entities/{id}` returns the entity, containment, attributes, requirements, relationships, view membership, machine when present and verification statuses.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/entities/{id}`: the entity, its parent and children, its attributes, the requirements referencing it, its relationships, the views it belongs to, its derived state machine when one exists, and its verification statuses.'

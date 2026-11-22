@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-version-nnqf
+statement: Version JSON reports build and release information, nullable commits-after-release count, commit ID, store version and protocol.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-version
+  quote: 'A release prints `jazyk 0.2.2` on the first line. `--json` prints one object: `version`, `release` (the last release), `released`, `commitsAfter` (`null` when unknown), `commit` (empty when unknown), `store`, and `protocol`.'

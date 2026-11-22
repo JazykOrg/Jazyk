@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-a0zj
+statement: Plain-text documents pass through Markdown. Native additionally reads profiled DOCX/PDF, while browser projects supported text formats and treats other inputs as opaque.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Plain text (`.txt`) is built in and read by the Markdown handler. Plain prose parses
+      as paragraphs; a line that happens to look like Markdown reads as Markdown.
+    - Native builds also read [DOCX and PDF](./binary-documents.md), within the documented
+      extraction profile. The browser-only engine projects Markdown, AsciiDoc, reStructuredText, and plain text.
+      Other files compile as opaque inputs.

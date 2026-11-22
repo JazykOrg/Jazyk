@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-4cn8
+statement: Selected builds parse and align every document in the set, then limit goal execution.
+entities:
+- ent:build-selection
+- ent:parser
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: The whole set still parses and aligns, and the dirty set lands for every document ([dirty set](./reconciler.md#dirty-set)). Only goal execution narrows.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gen-nzxt
+statement: Generation reports unresolved choices as invented-choice diagnostics. Codegen and testgen only direct callers to gen and exit two.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: A choice the documents do not settle is recorded as an `invented-choice` diagnostic graded by the scope of the invention. `jazyk codegen` and `jazyk testgen` print a pointer to `jazyk gen` and exit `2` without running anything.

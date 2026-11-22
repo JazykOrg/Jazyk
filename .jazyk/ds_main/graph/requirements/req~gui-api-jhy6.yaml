@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-jhy6
+statement: GUI view detail includes ordered flow steps or the derived state machine. Its children list maps a member with a level view to that view ID.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: 'A flow view carries its ordered steps with their participants; a state view carries the derived machine. The `children` list names, for every member that has a [level view](../compiler/diagrams.md#level-views) of its own, the member id and that view''s id: the same list `get_view` answers ([drill-down](../compiler/concepts/levels.md#drill-down)).'

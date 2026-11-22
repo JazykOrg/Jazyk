@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-c208
+statement: One tool registry and schema set serves compiler sessions in process and external MCP callers, sharing implementation.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    The tool registry is the graph's only interface for models. One registry, one set of
+    schemas, served two ways:
+
+    - in-process, to [sessions](./sessions.md) during compilation,
+    - over stdio as an MCP server (`jazyk mcp <toolsets>`), to external agents. See
+      [MCP](../frontends/mcp.md).
+
+    Both servings dispatch the same implementations, so the tools an external agent uses are
+    exactly the tools the compiler uses.

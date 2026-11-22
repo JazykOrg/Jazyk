@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-axes-ce6k
+statement: The members axis shows ordered members, exclusions, and collapse lists, or the views containing the loaded entity or requirement.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`members`: from a view, its members in order, its exclusions, and its collapse list. From an entity or requirement, the views that include it.'

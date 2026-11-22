@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-k974
+statement: A sourced requirement or criterion can support covered prose. Prose without extractable obligations uses non-normative coverage with a note.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: claim is honest. For prose sections, a requirement or criterion sourced from the section can support a `covered` claim. A section with nothing to extract is `non-normative` with a note, never silently `covered`.

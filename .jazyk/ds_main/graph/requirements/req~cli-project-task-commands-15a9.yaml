@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-project-task-commands-15a9
+statement: Run status, log and cancel operate on a run ID. Task commands emit JSON, support help and use exit two for invalid requests.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/project-task-commands
+  quote: '`jazyk run-status <run-id>`, `jazyk run-log <run-id>`, and `jazyk run-cancel <run-id>` inspect, read, and cancel it. They print JSON and follow the [help](#help) rules: `--help` prints their usage, and a missing id, an extra argument, or an unknown option is a usage error with exit `2`.'

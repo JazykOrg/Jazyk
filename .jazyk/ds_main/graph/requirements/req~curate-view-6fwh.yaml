@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-6fwh
+statement: Review query matches in existing authored structural diagrams. Expand membership on commit, keep or exclude each match with cause, and never create a diagram from a query.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal
+  quote: Review an authored structural diagram's query matches. The query already expands membership at commit. The model keeps each matched entity or excludes it with a reason. No query creates a diagram.

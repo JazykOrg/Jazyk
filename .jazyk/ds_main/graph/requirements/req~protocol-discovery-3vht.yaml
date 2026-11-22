@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-discovery-3vht
+statement: Ping returns integer editor protocol 2, app identifying native jazyk-gui versus jazyk-wasm, engine version, and root. Engine package version does not decide editor compatibility.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/discovery
+  quote: '`GET /api/ping` includes an integer `protocol` field. The current version is `2`. The response retains `app`, `version`, and `root`. `app` is `jazyk-gui` for the local HTTP API and `jazyk-wasm` for WebAssembly. `version` is the engine''s [version](./distribution.md#versions), e.g. `0.2.2+31.ge0fff82`. It does not decide editor compatibility.'

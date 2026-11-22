@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-requirement-source-locations-5jj5
+statement: Generation packages carry all sources of a requirement.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/requirement-source-locations
+  quote: |-
+    Generation reads all requirement sources. The ledger hashes the requirement statement
+    text. A suggested requirement test name combines the immutable requirement ID and
+    that statement hash. Moving a source location leaves the ledger hash and suggested
+    test name unchanged.

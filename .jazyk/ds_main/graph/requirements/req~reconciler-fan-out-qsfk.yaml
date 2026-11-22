@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-fan-out-qsfk
+statement: Fan-out waits until its subtree or scope cone has no open or parked compile work.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- The cone is the node''s subtree, the downward walk from the node ([cones](#cones)). The root form''s cone is the whole scope. The goal is ready under the GC rule, when no compile goal is open or parked in the cone ([GC gating](#gc-gating)), so a level is regrouped once, over settled children.'

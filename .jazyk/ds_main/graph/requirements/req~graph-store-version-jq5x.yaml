@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-jq5x
+statement: A store older than six or unversioned is archived whole to the set and version archive path at build start and rebuilt from empty.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: A store of an older version than 6, or with no version (no `store.yaml` and no `status.yaml`), is archived whole to `.jazyk/local/archive/<set-id>-v<N>/` at the start of a build (an existing archive of the same set and version is replaced), and the store starts empty. The next build reconciles from the empty graph, the same way a first build does.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-zmyz
+statement: Quiet compile prints only board summary, GC burst notices and verdict. Record mode writes per-batch graph snapshots for replay extracts.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '`--quiet`: prints the board summary, the `gc burst:` lines, and the verdict only. - `--record`: writes a [graph snapshot](../compiler/sessions.md#snapshots) per batch to the log directory, for `jazyk replay extract`. Without it no snapshot is written.'

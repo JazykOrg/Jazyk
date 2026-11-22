@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-5192
+statement: Persist each derived machine as its own file under derived/graph/state-machines. Its sm ID uses the subject slug and it records subject, states, optional initial state and transition contributions.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine
+  quote: 'Each machine is stored in `derived/graph/state-machines/<id>.yaml`. ```yaml id: sm:order subject: ent:order states: [placed, paid, held] initial: placed transitions: - {from: placed, to: paid, trigger: payment succeeds, requirements: [req:shop-7, req:shop-12]} - {from: placed, to: held, trigger: payment declined, requirements: [req:shop-8]} ``` - `id`: `sm:<entity-slug>`, using the subject''s slug. See [identifiers](../model.md#identifiers). - `subject`: the entity whose lifecycle this is.'

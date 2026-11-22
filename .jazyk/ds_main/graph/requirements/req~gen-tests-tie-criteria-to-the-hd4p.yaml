@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-hd4p
+statement: Built-product tests inspect the produced artifact. Use LLM judgment to assess deliverables no command can inspect.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    When the medium is produced by
+    [the build](#the-build), the test opens what the build produced. When the deliverable
+    cannot be inspected by a command at all, the honest kind is `llm`, not a programmatic
+    test pointed at prose.

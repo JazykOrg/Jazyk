@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-jejb
+statement: The scheduler batches the highest ready tier by locality under the context budget and opens a session per batch.
+entities:
+- ent:build
+- ent:scheduler
+- ent:session
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The [scheduler](./reconciler.md#scheduling) takes the highest ready tier, groups goals by locality, fills one batch under the context budget, and runs one [session](./sessions.md) for it.

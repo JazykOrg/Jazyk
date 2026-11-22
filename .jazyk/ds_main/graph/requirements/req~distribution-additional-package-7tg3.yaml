@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-7tg3
+statement: Cargo uses the default Graphviz prebuilt download when no local library is available. Its executable requires an external PDFium library via JAZYK_PDFIUM only for PDF input. Native archives bundle PDFium.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Graphviz uses the dependency's default prebuilt download when no local library is available. Cargo installs the executable only. For PDF input, install a compatible PDFium library and set `JAZYK_PDFIUM` to its path. Other input formats and diagram rendering do not require PDFium. Native archives include PDFium automatically.

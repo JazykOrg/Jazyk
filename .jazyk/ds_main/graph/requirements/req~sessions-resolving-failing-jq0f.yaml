@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-resolving-failing-jq0f
+statement: Parking lives in build progress, contributes to an incomplete verdict, and resumes on the next build.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: 'Parking is the build''s own progress, never committed: the goal stays in memory, and in the build''s run file while a local build runs ([a build''s progress](./graph.md#a-builds-progress)). A parked goal counts as open in the verdict (`incomplete`), and the next build derives the same work and resumes it. Unfinished work is never silent.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-hosting-0fkx
+statement: The jazyk.org bucket in us-east-1 blocks public access. Its CloudFront origin access control permits reads, and direct bucket requests return 403.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/hosting
+  quote: '- The bucket is `jazyk.org` in us-east-1 with public access blocked. Only the CloudFront distribution reads it, through an origin access control; a direct request to the bucket returns 403.'

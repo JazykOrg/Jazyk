@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-1cvg
+statement: The project menu states the active persistence location using backend and persistence, distinguishing browser-only, folder, temporary demo and local server modes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: 'Where a project''s changes go is said once, in the [project menu](#the-project-menu), from `backend` and `persistence`, in one line: `Saved in this browser only`, `Saved to <folder>` (with the mode), `Demo: edits are saved in this browser`, `Demo: changes stay in this tab` (with `persistence: memory`), or `Saved on this computer by jazyk` for a server.'

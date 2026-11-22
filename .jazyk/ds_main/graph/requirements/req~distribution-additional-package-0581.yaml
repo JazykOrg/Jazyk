@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-0581
+statement: The package workflow validates source packages and generates manifests against the published release. Metadata generation uses the workflow revision and source packaging uses the published commit. It retries independently of npm.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: The `release-packages.yml` workflow validates source packages and generates package-manager metadata. Publication uses the existing published GitHub Release and its exact source commit. Metadata generation uses the workflow revision. Source packaging uses the published source commit. It can be retried independently of npm.

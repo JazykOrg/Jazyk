@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-the-editor-y5g6
+statement: The separate Jazyk Cloud application owns the hosted editor, browser storage, PWA, and deployment. Its local and browser use relies on this repository’s native or WASM engine.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/the-editor
+  quote: '[jazyk.dev](https://jazyk.dev) is the Jazyk Cloud application. Its complete editor, PWA, browser storage, and deployment live in the separate private [Jazyk Cloud repository](https://github.com/JazykOrg/jazyk-cloud). The application preserves accountless local and browser use alongside future hosted projects. It uses this repository''s native or WASM compiler engine.'

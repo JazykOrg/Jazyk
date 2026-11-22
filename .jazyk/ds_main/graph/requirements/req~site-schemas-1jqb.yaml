@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-schemas-1jqb
+statement: The site publishes graph, tool request, project settings, and benchmark case schema documents.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/schemas
+  quote: '- `https://jazyk.org/schemas/graph.json`: [`graph.schema.yaml`](compiler/graph.schema.yaml), the graph store''s files. - `https://jazyk.org/schemas/tools.json`: [`tools.schema.yaml`](compiler/tools.schema.yaml), the tool requests. - `https://jazyk.org/schemas/project-settings.json`: [`project-settings.schema.yaml`](compiler/project-settings.schema.yaml), `jazyk.toml`. - `https://jazyk.org/schemas/case.json`: [`case.schema.yaml`](benchmark/case.schema.yaml), the benchmark cases.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-recoverable-changesets-9p0f
+statement: Initialize accepts optional conversation identity fields for attribution in durable work records without granting permissions.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: Clients may identify the conversation in initialize `_meta.jazyk` with `conversationId`, `sessionName`, and `parentAgentId`. Persisted work carries this identity alongside worker/client and available host/PID information. These fields are attribution data and grant no permissions.

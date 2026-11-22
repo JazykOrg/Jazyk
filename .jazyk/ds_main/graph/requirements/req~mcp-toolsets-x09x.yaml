@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-x09x
+statement: edit_graph commits a related transaction independently of open compile work, requires a distinct user request during active work, and can stale the open batch. Worker scope continues to apply.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`edit_graph` groups related edits into an independent atomic transaction without claiming goals or releasing compilation. It remains available for a separate user request while a batch is open; a committed change makes that batch stale. Scoped workers keep their goal restrictions.'

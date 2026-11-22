@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-d2g3
+statement: Hosted CI evidence records the run URL, conclusion, inputs, and exact commit SHA.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Record the run URL, conclusion, inputs, and exact commit SHA when using hosted evidence.

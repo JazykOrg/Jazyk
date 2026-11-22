@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-explain-53te
+statement: Explaining a target walks stored references and derivations to report the affected goal cone and data recomputed at commit.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'For a target (a node id, a section reference, a document path): the cone of goals a change to it would open, walking the stored references and the computed derivations from it, each with the kind, the target, and the edge it is reached through, plus the [derived data](../compiler/graph.md#derived-data) a commit would recompute.'

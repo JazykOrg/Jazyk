@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-reaching-each-agent-fxpy
+statement: 'The setup summary directs `copilot` to Chat in Agent mode: jazyk in the tools picker.'
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `copilot` | Chat in Agent mode: jazyk in the tools picker |'

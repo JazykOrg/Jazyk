@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-expansion-handles-ayp8
+statement: A context handle identifies an omitted frontier and its size and encodes target, axis, and optional offset parsed from the right.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy/expansion-handles
+  quote: 'Whatever the budget cut off is represented by a handle: a stable token naming the omitted frontier and its size. The shape is `h:<target>:<axis>[:<start>]`, parsed from the right, where `start` is the offset into the frontier when an earlier `expand` took the first slice.'

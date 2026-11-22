@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-chat-input-admission-zfc6
+statement: A late chat input queues another turn. Stop cancels pending input. Restored running turns remain interrupted until explicitly resumed.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: A late input queues a next turn. Stop cancels pending inputs. Restored running turns are interrupted until explicitly resumed.

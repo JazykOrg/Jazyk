@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-change-records-zhwe
+statement: Change records identify the propagation route through references, node edits, derived computations or prompt creation.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: '`via` names how dirtiness reached the subject. The set is closed here, and every goal page draws its values from it: - a stored reference: `section` (a requirement created from, or a `sources/` entry on, that section), `quote` (a source quote that moved, changed, or stopped locating), `mentions`, `entities`, `edges`, `parent`, `members`, `collapse`, `excluded` (the list of a curated view a dead node sat in), `from`, `subjects` (a surviving diagnostic subject), `requirements` (a retracted requirement left the entity''s set), `attributes` (an instance reached through its type''s attributes); - a change on the node itself: `fields` (an entity''s or requirement''s own fields changed, a transition or an attribute among them, or the node was created or deleted by a commit), `merge` (another entity was merged into it), `provenance` (a derived or decreed fact landed); - a computation: `alignment`, `ledger`, `limits`, `lookalike`, `query`, `flow-placement`, `flip-detection` (the check that parks a flipping pair or child), `sweep` (a node the sweep deleted), `decision` (a decision lapsed because what it judged changed), or the rule name of the check that found it; - the path that filed the prompt behind a `prompt-unanswered` finding: `report_diagnostic`, `update_diagnostic`, `ratification` (the store filing a ratification proposal on a derived or decreed fact), or the rule name of a check that files a prompt.'

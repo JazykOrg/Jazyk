@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-jazyk-toml-n82q
+statement: Committed project configuration defines sets, input globs, roots, models and workflow defaults, authored manually or through setup.
+entities:
+- ent:graph-store
+- ent:document-set
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/jazyk-toml
+  quote: |-
+    The project configuration: document sets, globs, models, workflow defaults
+    ([project settings](./project-settings.md)). Written by a person or `jazyk setup`.
+    Committed.
+
+    ```toml
+    version = 1
+    [[sets]]
+    id = "my-set-ks8mf"
+    name = "My set"
+    docs = ["docs/**/*.md"]
+    roots = ["docs/main.md"]
+    ```

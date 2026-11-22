@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-provenance-071y
+statement: Justification closure requires a live exact quote, or live derived or decreed provenance with its proposed ratification. Otherwise the graph records unjustified-fact.
+entities:
+- ent:semantic-graph
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Justification closure is a check: walking provenance upward from any fact or rendered element ends in a verbatim quote in a live section, or in a `derived` or `decree` fact with live upstream nodes and an open ratification proposal. Anything else is `unjustified-fact`.'

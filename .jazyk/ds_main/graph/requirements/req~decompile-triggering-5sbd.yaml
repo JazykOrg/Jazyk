@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-triggering-5sbd
+statement: The decompile CLI or GUI records a scope release and runs or dispatches the configured worker. With no CLI scope, selection covers the whole unclaimed set.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    - `jazyk decompile [path...]` records the release for the named scope (default: the
+      whole unclaimed set) and runs or dispatches the goals
+      ([CLI](../frontends/cli.md#jazyk-decompile)).
+    - The GUI's decompile action records the same release and dispatches by the executor
+      preference, like compile and generate
+      ([workflow modes](../frontends/gui.md#workflow-modes)).

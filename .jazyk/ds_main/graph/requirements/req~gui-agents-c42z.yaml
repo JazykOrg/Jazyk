@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-agents-c42z
+statement: Prompting an idle sub-agent starts its next turn and prompting a running one steers it. Native input follows the ACP sub-agent update path.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: A prompt to an idle sub-agent's session starts its next turn ([prompting a sub-agent](./subagents.md#prompting-a-sub-agent)), and input to a running one steers it. In the native server both travel through [sub-agent updates](./acp.md#sub-agent-updates).

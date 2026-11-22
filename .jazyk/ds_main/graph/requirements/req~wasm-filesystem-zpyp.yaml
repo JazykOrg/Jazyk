@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-filesystem-zpyp
+statement: Boot adopts seeded bytes and defaults when jazyk.toml is absent so setup can save configuration.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: '- `boot(root)` adopts the seeded tree and returns the resolved project. A tree without `jazyk.toml` boots with defaults so setup can save its configuration.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-1n1w
+statement: Journal reads are file-based and bounded. Latest-value lookups stop at the first hit. Builds read session generations and the full journal for flip detection at the tail.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: 'The journal is read as files, never indexed, and every reader bounds what it parses: - A lookup that wants the latest entry reads newest first and stops at the first hit: the prior a decree recorded (`retract_decree` restores it), the last parent move of a child and the create of a parent that no longer exists (the [reparent flip](./reconciler.md#flip-detection) the commit records compares against them). An id is minted once, so the first create found is the only one. - A build reads only the entries a session wrote (the generations between the session''s start and its commit) to record the goals it resolved and the ones it opened, and the whole journal once at the build''s tail for [flip detection](./reconciler.md#flip-detection), parsed once and shared by the cross-class and reparent replays.'

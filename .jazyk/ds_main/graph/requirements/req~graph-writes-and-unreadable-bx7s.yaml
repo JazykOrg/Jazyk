@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-writes-and-unreadable-bx7s
+statement: The store caches value fingerprints and file identity. A matching fingerprint and identity skips serialization, while another writer’s replacement triggers comparison.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: A process remembers, per node file and doc record, a fingerprint of the value it last wrote or found there and the file's identity then (length, modification time, inode). A node whose fingerprint and file identity both still match is not serialized again; any other writer's replacement of the file changes its identity, so that file is compared byte for byte as before.

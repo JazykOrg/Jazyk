@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-fields-95ks
+statement: Requirements carry optional confidence, reasoning and in-memory generation markers. Persisted node YAML stores the ID under id and omits generation markers.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `confidence` and `reasoning`. - `created` and `updated`: generation markers in the in-memory graph. [Persisted requirement files](../graph.md#node-files) store the ID under `id` and omit these markers. This example shows one entry in the in-memory requirement map.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-8t7t
+statement: Apply explicit fact edits after quote reanchoring and run normal gates. A refused fact change rolls back the entire answer without marking it answered.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- The rewrite carries its fact changes in the same changeset. Each of the option''s `facts` applies after the re-anchoring as an `update_requirement` on its one field, through the gates that tool runs ([prompts](#prompts)). The changeset is all or nothing: a fact change the gates refuse fails the whole answer with the reason, the document and the graph stay as they were, and no answer is recorded, so the diagnostic stays answerable (`update_diagnostic` can re-author the option).'

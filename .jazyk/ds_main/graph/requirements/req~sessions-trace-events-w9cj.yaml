@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-trace-events-w9cj
+statement: Tool trace events record each tool call, result, or error in condensed form.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `toolCall`, `toolResult`, `toolError`: one row per tool call, condensed.'

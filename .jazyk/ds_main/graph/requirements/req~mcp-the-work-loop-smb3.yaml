@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-smb3
+statement: Compilation stages graph mutations and goal outcomes with reasons. Binding searches the deliverable for test evidence, generation edits delivery files, and verification runs or judges tests.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '3. Do the work: a goal batch stages graph writes and marks each goal `mark_goal_done` with a one-line justification (or `mark_goal_failed` with a reason); binding searches the deliverable and writes the missing test; generation edits deliverable files with the agent''s own tools; verification runs or judges tests.'

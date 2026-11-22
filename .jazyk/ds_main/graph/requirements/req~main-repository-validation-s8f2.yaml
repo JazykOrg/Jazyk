@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-s8f2
+statement: Run locked Cargo tests in bootstrap for engine changes.
+entities:
+- ent:repository-validation
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Run `cargo test --locked` in `bootstrap/` for engine changes and `go test ./...` in `runtime-worker/` for helper changes.

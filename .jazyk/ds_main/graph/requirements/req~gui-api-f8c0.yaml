@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-f8c0
+statement: '`GET /api/context` renders a target and its expansion handles through the loaded-set model.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/context?target=&depth=`: what [`load`](../compiler/context.md#tools) renders for the target: the loaded set of that one load, with its expansion handles.'

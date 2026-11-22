@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-preview-m0bv
+statement: Preview deterministically renders the next or requested goal batch without a model call or write. The same render is used in manual GUI preview.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/preview
+  quote: Every session prompt is assembled deterministically, so it can be shown before it is spent. [`jazyk preview`](../frontends/cli.md#jazyk-preview) renders the next session's prompt exactly as the model would receive it; `jazyk preview <goal|target>` renders the batch that goal would join, or the batch of the first ready goal on that target. The [GUI](../frontends/gui.md#editor-specification) shows the same pane before a release in `manual` mode, and from a board card. The rendering is the same code that runs the session, it makes no LLM call, and it writes nothing.

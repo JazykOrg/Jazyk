@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-doc-edit-delegation-rsd6
+statement: Edit delegation uses Unix-domain sockets on macOS/Linux and uds_windows on Windows 10 v1803 or newer, with identical JSON-lines message, acknowledgment and disk fallback semantics.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/doc-edit-delegation
+  quote: |-
+    The edit transport uses local Unix-domain sockets on macOS and Linux, and the
+    `uds_windows` crate on Windows. Windows requires Windows 10 version 1803 or newer.
+    The message and acknowledgement remain JSON lines on both platforms. The platform
+    adapter does not change the fallback to a direct disk write.

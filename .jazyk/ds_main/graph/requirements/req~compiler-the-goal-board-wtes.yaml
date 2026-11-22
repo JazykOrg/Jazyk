@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-goal-board-wtes
+statement: Compile goals reconcile the graph with documents.
+entities:
+- ent:compile-goal
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: Compile goals bring the graph in line with the documents ([`reconcile-section`](./goals/reconcile-section.md), [`rejudge-pair`](./goals/rejudge-pair.md), [`retrace`](./goals/retrace.md), and the rest).

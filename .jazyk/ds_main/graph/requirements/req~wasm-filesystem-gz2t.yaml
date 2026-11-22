@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-filesystem-gz2t
+statement: Portable tree mutations bump a change counter. Reuse unchanged per-set store and board values under the same settings, except boards with time-sensitive open batches.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: 'The tree changes only through the backend''s own calls, so it keeps a change count, raised by every write, removal, rename, copy, seed, and reset. Reads of an unchanged tree reuse their last answer: - Loading a set''s store returns a copy of the last load of that out directory while the count holds still. - Computing a set''s [board](../compiler/reconciler.md#goal-derivation) returns a copy of the last board for the same out directory and resolved project settings while the count holds still. A board that lists open batches is never reused: a worker''s entry ages out with time, not with a write.'

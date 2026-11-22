@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-derivation-6jcs
+statement: Each requirement with the entity as transition subject contributes one transition. Gates require the subject to exist and belong to the requirement's entities.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- Every requirement whose `transition.subject` is the entity contributes one transition. The gates guarantee the subject is listed in the requirement''s `entities` and exists.'

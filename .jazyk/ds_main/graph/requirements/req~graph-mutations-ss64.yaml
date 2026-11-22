@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-ss64
+statement: Sessions stage graph mutations using graph and view write tools.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: A mutation is one operation on the graph. Sessions stage operations through the [write tools](./tools.md#write-tools) and [view tools](./tools.md#view-tools).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-n9gq
+statement: In level flows choose the first edge with different lifted endpoints. When all collapse, a separately lifted actor takes precedence over the self-message.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: In a [level's](../concepts/levels.md#levels) flow view the ends lift to the level's members, and the message follows the first such edge whose lifted ends differ; when every edge collapses into one member and an `actor` among the statement's entities lifts elsewhere, the actor initiates the message toward that member (the Operator running the Admin CLI draws as Operator to Orderly at the top level, not Orderly to itself); otherwise the self-message stays.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-adoption-6jp5
+statement: Mixed existing and new functionality can coexist without annotations. An adopted entity with all rows verified opens no generation.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/adoption
+  quote: A document mixing existing and new functionality needs no annotation saying which is which; the code is the arbiter, requirement by requirement. An adopted entity whose rows all read `verified` derives no `generate` goal.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-reads-and-locking-97te
+statement: MCP graph reads load persisted graph state from the configured out directory. With no graph, compile serves the unprocessed board and other toolsets give setup guidance.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/reads-and-locking
+  quote: Reads load the persisted graph from the out directory (see [storage layout](../compiler/graph.md#storage-layout)). The server never compiles on its own. If no graph exists yet, the compile toolset offers the board (a first build is a board where every section is unprocessed); the other toolsets answer with guidance to compile first.

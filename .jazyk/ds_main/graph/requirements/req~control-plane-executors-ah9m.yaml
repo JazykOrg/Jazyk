@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-executors-ah9m
+statement: Resolve executor by flag, environment, project kind, global kind, project class, global class, then ACP agent fallback.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/executors
+  quote: 'Resolution for one goal kind, first match wins: the `--agent` flag, `JAZYK_ACP_AGENT`, the project then global `[executors].<kind>`, the project then global `[executors].<class>`, and the [ACP agent fallback](./project-settings.md#acp).'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/executors
+  quote: 'The executor for one batch resolves in this order, first match wins: 1. CLI flag: `--agent`, one profile for every session of the run. 2. Environment variable: `JAZYK_ACP_AGENT`. 3. `[executors].<kind>` for each goal kind in the batch, the project table over the global config''s. 4. `[executors].<class>` for the batch''s goal class, the project table over the global config''s. 5. The `[acp]` agent, resolved as [above](#acp).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-commit-j0gx
+statement: Completion without a checkpoint requires resolved or failed goals and covered extracted sections. Repairs exceeding the session rounds leave work recoverable.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'An explicit `done` holds the model to its claims: a session that extracts requirements from a section and never marks it is sent back to set the mark, not committed around, and a `done` without `checkpoint: true` that leaves a goal open is rejected naming the goal. A batch that cannot be repaired within its rounds remains persisted for resume or adoption.'

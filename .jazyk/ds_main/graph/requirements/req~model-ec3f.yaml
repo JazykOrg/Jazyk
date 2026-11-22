@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-ec3f
+statement: The semantic graph persists in the graph store, is read through the loaded set, and is changed through session write tools.
+entities:
+- ent:semantic-graph
+- ent:graph-store
+sources:
+- doc: docs/compiler/model.md
+  section: /model
+  quote: It is stored in the [graph store](./graph.md), read through the [loaded set](./context.md#the-loaded-set), and modified only through [write tools](./tools.md#write-tools) during [sessions](./sessions.md).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-payload-files-k5mf
+statement: A table test verifies every fragment placeholder resolves and each goal kind has a gate line.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: 'A table test names every section with its placeholders: each renders with all of them filled and none left over, and every goal kind has its gate line.'

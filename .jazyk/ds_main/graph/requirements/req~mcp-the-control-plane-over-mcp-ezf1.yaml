@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-control-plane-over-mcp-ezf1
+statement: MCP initialization registers the serving as a named agent worker, heartbeats while its process lives, and removes registration on exit.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: '`initialize` registers the serving in the [worker registry](../compiler/control-plane.md#workers-and-open-work) under the client''s name (kind `agent`), heartbeats while the process lives, and deregisters on exit.'

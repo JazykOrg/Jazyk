@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-ptt7
+statement: A service can run projects through the isolated hosted runtime and owns project scheduling and snapshot persistence.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane
+  quote: A service can run projects through the isolated [hosted runtime](./hosted-runtime.md). The service owns project scheduling and snapshot persistence.

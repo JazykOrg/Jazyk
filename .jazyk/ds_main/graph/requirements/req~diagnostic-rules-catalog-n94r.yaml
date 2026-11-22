@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-rules-catalog-n94r
+statement: Warn on section size over 6000 chars, document size over 40 sections, empty matched files and missing relative Markdown targets. Ignore links escaping the project root.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| checks | `section-too-large` | warning | a section body over 6000 chars; split it | | checks | `doc-too-large` | warning | a document over 40 sections; split it | | checks | `empty-file` | warning | a matched file with no content | | checks | `broken-link` | warning | a relative `.md` or `.markdown` link whose target file does not exist; subjects are the source document and normalized target, with current source locations in the message; links that escape the project root are ignored |'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-transition-xcxg
+statement: Requirement transitions supply lifecycle evidence for authored diagrams and derived machines whose checks run after recompute.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/transition
+  quote: 'Transitions are the source of the derived [state machine](./state-machine.md): the store recomputes the subject''s machine on every commit, and the machine checks run on it. A transition supplies lifecycle and interaction evidence for authored diagrams.'

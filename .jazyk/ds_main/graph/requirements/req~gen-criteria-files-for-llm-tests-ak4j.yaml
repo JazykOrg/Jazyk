@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-criteria-files-for-llm-tests-ak4j
+statement: Built-in LLM criteria files use gen/criteria under the set output; external workers can use deliverable paths. Artifact resolution checks the output first, then deliverable. Identical records preserve current verdicts.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/criteria-files-for-llm-tests
+  quote: |-
+    The built-in worker writes it to `gen/criteria/crit-<slug>.md` in the out directory
+    (metadata, not deliverable). An external worker has no reason to know the out
+    directory and writes it where it writes everything else, under the deliverable. The
+    recorded artifact path resolves against both homes, the out directory first, so
+    neither reads as a gone artifact. Recording an identical manifest keeps existing
+    verdicts; only changed hashes reset a row.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-1yzz
+statement: The emitter wraps each diagram in start and end PlantUML markers.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: The file opens with `@startuml` and closes with `@enduml`.

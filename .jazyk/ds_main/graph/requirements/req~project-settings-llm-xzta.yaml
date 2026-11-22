@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-llm-xzta
+statement: The embedded agent calls an OpenAI-compatible Chat Completions or Responses API.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: The [embedded agent](../frontends/acp.md#the-embedded-agent) calls an OpenAI-compatible Chat Completions or Responses endpoint.

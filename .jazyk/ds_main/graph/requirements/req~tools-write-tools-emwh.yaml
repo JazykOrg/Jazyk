@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-emwh
+statement: Requirement edges are directional and limited to named entities, with optional type and multiplicity. Transition subject must be one of those entities.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `edges` are `[{a, b, type?, cardinality?}]`,
+      directional, both ends among `entities`, `cardinality` the multiplicity at `b` (how
+      many `b` per `a`) ([edges](./model/requirement.md#edges)).
+      `transition` is `{subject, from, to, trigger?, guard?}` with `subject` among
+      `entities` ([transition](./model/requirement.md#transition)). Real revisions go through
+      `update_requirement`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-kp10
+statement: Full `goals` replies provide identity, change evidence, cause, state, hints, readiness, release gating, open workers and any parked reason for each goal.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '`full: true` returns every goal whole: kind, class, `mandatory`, target, `change`, `cause`, state, hints, [readiness](../compiler/reconciler.md#readiness) (`ready`, or the blocking reason as a sentence), `gated`, `openBy`, and for a parked goal `parkedReason`.'

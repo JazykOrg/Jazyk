@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-types-49rb
+statement: Association records a lasting reference and dependency records temporary use. An untyped edge contributes dependency, the weakest ranked type.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/types
+  quote: '- `association`: a lasting connection, one holds a reference to the other (a Student and a Course). - `dependency`: temporary use (a CreditCard depends on FraudDetection). Requires is a `dependency` toward an interface entity. An edge with no declared `type` contributes `dependency`, the weakest structural claim.'

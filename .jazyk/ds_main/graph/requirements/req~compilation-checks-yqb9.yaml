@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-yqb9
+statement: An unedited decompilation draft carries an informational unratified diagnostic that an edit clears.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`unratified`: a [decompiled](../consumers/decompile.md#ratification) draft no human has edited since the draft landed (`info`). An edit to the document clears it.'

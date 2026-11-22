@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-deliverable-zyj9
+statement: Source patterns delimit deliverable paths, and the gen worker setting selects execution mode. Requirements supply the product definition to the generator through graph context.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: |-
+    `source` is the only setting that says where things go.
+    [`[gen] worker`](../compiler/project-settings.md#generation) picks the built-in
+    worker's mode and says nothing about the product either. What the deliverable is (a Rust
+    crate, a web app, a book, a schematic) is a fact the documents state, so it reaches the
+    generator through the graph and the loaded set like every other fact. The project file
+    never says what to build; there are no hints.

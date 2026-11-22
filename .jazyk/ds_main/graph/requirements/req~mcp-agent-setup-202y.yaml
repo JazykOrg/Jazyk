@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-202y
+statement: Checklist setup writes an agent-specific file when necessary and keeps the managed AGENTS section current. The launcher writes only the selected agent’s configuration and applicable approval. Setup can list and remove managed entries.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: Claude Code, VS Code, and Jazyk's [agent context](./agent-context.md#mcp-servers) read that file. A selected row adds its own file when the agent needs one. Setup also keeps the [Jazyk section of `AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) current. The [launcher](./cli.md#coding-agents) configures the selected coding agent's file and any approval it needs. Each agent has a setup name, and `jazyk setup` lists and removes the managed entries.

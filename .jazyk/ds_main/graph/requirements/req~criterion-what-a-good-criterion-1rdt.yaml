@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-what-a-good-criterion-1rdt
+statement: A criterion expresses one condition and observable outcome from outside the system.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: One condition, one outcome, written from outside the system. "When a submitted Order holds an out-of-stock Product, the Shop sends no confirmation email."

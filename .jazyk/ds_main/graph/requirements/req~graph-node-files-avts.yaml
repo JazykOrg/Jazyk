@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-avts
+statement: Creation and update generations stay out of node files and are read from the journal by explain and ripple.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: When the node was created and last changed. The [journal](#journal) records every commit's mutations, and `jazyk explain` and `jazyk ripple --back` read a node's history from it ([generation markers](./model.md#shared-fields)).

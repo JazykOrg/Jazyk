@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-navigation-dhhw
+statement: One case-insensitive filter matches card IDs, names and text throughout the viewer.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/navigation
+  quote: One text filter narrows every card at once. Matching is case-insensitive over ids, names, and text.

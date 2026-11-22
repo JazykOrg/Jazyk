@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-lifecycle-j9zs
+statement: Requirement deletion removes its criteria, while statement edits mark derived criteria stale and leave quoted criteria anchored to their source.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: A requirement statement change marks its derived criteria stale and leaves quoted criteria anchored to their own quotes. Deleting a requirement deletes its criteria in [the sweep](../graph.md#the-sweep).

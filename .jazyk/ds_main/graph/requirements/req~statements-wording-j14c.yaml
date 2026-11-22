@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-j14c
+statement: The wording has no prescribed syntax. Gates require a locating quote, at least one entity, and edges among referenced entities. Benchmarking grades wording quality.
+entities:
+- ent:statement
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: 'No syntax is prescribed. "Shall" is neither required nor forbidden; a plain declarative sentence is the usual form. No gate checks the shape of a statement: the [validation gates](../graph.md#validation-gates) check that the quote locates, that the requirement references at least one entity, and that its edges run among the entities it references. Wording quality is the extractor''s judgment, carried by the `extraction` skill and graded by benchmarking.'

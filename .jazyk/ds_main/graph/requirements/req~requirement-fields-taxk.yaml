@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-fields-taxk
+statement: A requirement stores one free-form obligation statement and at least one entity ID. Its optional plural edges and transition describe relationships and state changes.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `statement`: the obligation, free-form text. One statement, one obligation. See [granularity](../concepts/statements.md#granularity). - `entities`: the entity ids the statement is about. At least one. Multi-entity statements are encouraged: they are what makes the graph a graph. - `edges`: `[{a, b, type?, cardinality?}]`, the relationships this statement causes. See [edges](#edges). - `transition`: `{subject, from, to, trigger?, guard?}`, present when the statement describes a state change. See [transition](#transition).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-lifecycle-8x2w
+statement: The derive-criteria goal supplies remaining criteria as proposed derived facts for binding.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: '[`derive-criteria`](../goals/derive-criteria.md) writes the rest for the requirements generation will bind, as derived facts with proposals.'

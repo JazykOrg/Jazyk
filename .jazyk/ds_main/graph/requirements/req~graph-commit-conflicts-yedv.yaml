@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-yedv
+statement: The commit mutex protects field replay against the current graph. Disjoint fields survive and later writes win overlapping fields.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Commits apply staged field patches to the current graph under the commit mutex. Disjoint fields survive. The later writer wins overlapping fields.

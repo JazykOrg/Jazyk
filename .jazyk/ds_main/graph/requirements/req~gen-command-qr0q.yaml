@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-command-qr0q
+statement: Binding and generation stop after five consecutive failures with no token spend or one rate-limit failure and report the skipped work.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    - The run stops early the way a build does ([escalation](../compiler/reconciler.md#escalation)):
+      five sessions failing in a row without spending a token, or one naming a rate
+      limit, stop the binding or the generation with the reason (`stopped` in the
+      report, a line in the trace naming what was not tried), so an agent answering
+      only errors (a spent quota, a model it does not know) is not run once per
+      requirement. A novel gen once ran fifty such sessions in a row.

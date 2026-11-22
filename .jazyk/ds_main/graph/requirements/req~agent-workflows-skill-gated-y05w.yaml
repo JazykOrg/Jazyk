@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-y05w
+statement: Writable chat without a batch starts with the core catalog and unlocks tools by skill. Reader, worker and open-batch catalogs use their own scopes.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: 'A writable chat serving starts with a small tool catalog and adds a workflow''s tools when the agent reads its skill. Every tool definition travels with every model request, and a catalog of about 90 tools costs a model both context and accuracy. - Scope: every writable chat serving without an open batch. That is the embedded agent, the hosted and browser conversation, and an external agent connected with `jazyk mcp chat` or `jazyk mcp all` (what [agent setup](./mcp.md#agent-setup) installs). A reader serving, a worker serving and an open batch keep their own catalogs.'

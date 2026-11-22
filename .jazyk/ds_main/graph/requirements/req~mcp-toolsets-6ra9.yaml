@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-6ra9
+statement: Conversational dual writes update prose and graph together. Browser MCP chat omits binding, generation and verification lifecycles that require file and shell tools.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: A conversational edit uses the dual-write tools, moving prose and graph together. In a browser tab the serving leaves out the binding, generation, and verification lifecycles, which need a shell ([chat in a tab](./wasm.md#chat)).

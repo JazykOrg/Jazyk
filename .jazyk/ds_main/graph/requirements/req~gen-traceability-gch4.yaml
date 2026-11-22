@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-traceability-gch4
+statement: Suggested test names use the requirement or criterion ID and eight hexadecimal statement-hash characters. The ledger records the actual test selector and detects stale bindings by comparing statement hashes.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    - The suggested test name embeds the requirement or criterion ID and the first eight
+      hexadecimal characters of its statement hash. E.g. `req_catalog_3_a1b2c3d4`.
+      The ledger records the actual test name and selector and compares the stored
+      statement hash with the current statement to detect stale bindings.

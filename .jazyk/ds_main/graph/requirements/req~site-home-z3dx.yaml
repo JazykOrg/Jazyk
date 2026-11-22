@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-home-z3dx
+statement: The home hero shows Jazyk, its pronunciation, and its English-as-a-programming-language subtitle.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/pages/home
+  quote: '- Hero: "Jazyk", pronunciation "/ˈjazɪk/", subtitle "English as a programming language".'

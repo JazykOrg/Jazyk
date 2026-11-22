@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-m03c
+statement: Flip detection and budgets bound compile and GC alternation. Compile has priority when the budget is tight.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: '[Flip detection](./reconciler.md#flip-detection) and the budgets bound the alternation; compile outranks GC when the build budget is tight.'

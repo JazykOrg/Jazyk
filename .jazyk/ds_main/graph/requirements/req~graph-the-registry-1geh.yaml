@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-registry-1geh
+statement: Goal limits count listed members while rendering limits apply to drawn members and edges. Over-limit rendering marks any structural collapse explicitly.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: 'A violation never truncates a rendering silently: the view renders meanwhile with collapse applied to the largest subtrees, marked as such ([over-limit views](./diagrams.md#over-limit-views)). The two counts differ on purpose: the goal derives from the listed members, the store''s truth, while the renderer judges the members and edges it draws after collapse, so a well-collapsed view can render cleanly while the goal stays open.'

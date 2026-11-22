@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-zvzf
+statement: Each derived or decreed fact has a proposal for a sentence to add to the documentation.
+entities:
+- ent:jazyk
+- ent:semantic-graph
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A derived or decreed fact carries a proposal for the sentence the documents should gain, so the graph converges toward fully quoted.

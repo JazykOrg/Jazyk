@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-ffsz
+statement: Pair derivation shares a single set of precomputed scoring inputs over requirements and their entity incidence.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: The scorer's inputs over the whole graph (the hub, each entity's statement count and token counts, the requirements naming each entity, each requirement's content tokens) are computed in one walk of the requirements and shared by every requirement the pass scores, once per goal derivation. A requirement's candidates are then the requirements naming one of its entities, so a pass over `n` requirements costs `n` candidate sets, not `n` walks of every requirement and its tokens.

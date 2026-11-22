@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-ayq8
+statement: Root fan-out uses children-per-entity and opens a scope-targeted goal whose cone covers the scope.
+entities:
+- ent:containment-level
+- ent:scheduler
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: The scope root counts its parentless entities under `children-per-entity`, the same row as any node. Crossing it derives the `fan-out` goal on `scope:<scope>`, and the goal's cone is the whole scope.

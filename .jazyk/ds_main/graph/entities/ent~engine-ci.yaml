@@ -1,0 +1,5 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:engine-ci
+name: Engine CI
+parent: ent:repository-validation

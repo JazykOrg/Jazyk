@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-rendering-bx9v
+statement: Rendering is part of the build. Failure preserves PlantUML, deletes stale SVG and emits a trace note without filing a documentation finding.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: 'Rendering is part of the build. There is no degraded mode: the renderer is always present. An error from the renderer is a harness defect, not a documentation finding: the `.puml` stays on disk, the stale `.svg` is removed, the trace carries the error as a `note` event, and no diagnostic is filed.'

@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-deliverable-is-the-abbp
+statement: A requirement for specific content, medium or format is satisfied by the actual artifact. Testing descriptive prose does not verify the artifact.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-deliverable-is-the-artifact-never-a-description-of-it
+  quote: |-
+    A requirement naming a format, a medium, or a piece of content is an obligation to
+    produce that thing. Writing a document that says the thing will be produced satisfies
+    nothing, and a test asserting that such a document mentions the format verifies nothing:
+    both sides are prose, and the artifact does not exist.
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    A test inspects the artifact the requirement is about, never a document that describes
+    it. Asserting that a manifest names a format, that a plan lists a feature, or that a
+    comment restates the statement is circular: both sides are the generator's own prose,
+    and the test passes whether or not the artifact exists.

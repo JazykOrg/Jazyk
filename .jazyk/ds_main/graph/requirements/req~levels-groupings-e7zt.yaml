@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-e7zt
+statement: Grouped members must share the old parent, which becomes the new grouping’s parent.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`parent`: the members'' former parent. A grouping never crosses levels: its members share one current parent, and the grouping takes that parent.'

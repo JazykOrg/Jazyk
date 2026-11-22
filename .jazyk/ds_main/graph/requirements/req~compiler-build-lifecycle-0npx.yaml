@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-0npx
+statement: The build parses and aligns every document and computes the dirty set.
+entities:
+- ent:build
+- ent:parser
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: Parse every document into its section tree ([parsing](./parsing.md)), align the trees across all documents ([alignment](./alignment.md)), and compute the [dirty set](./reconciler.md#dirty-set).

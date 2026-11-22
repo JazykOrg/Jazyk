@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-d02r
+statement: Each goal batch uses one LLM session with a bounded loaded set of graph context.
+entities:
+- ent:jazyk
+- ent:session
+- ent:semantic-graph
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A [session](./compiler/sessions.md), one LLM session per goal batch over a bounded [loaded set](./compiler/context.md) of the graph, resolves them with tools and justifies each resolution.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-fragmentation-reports-dngb
+statement: The fragmentation report ranks entities by documents and sections mentioned, descending. It reports each entity’s counts and touched documents.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/fragmentation-reports
+  quote: An entity whose mentions span many documents may deserve its own page. The report, `<out>/derived/docsgen/fragmentation.md`, ranks entities by mention spread (documents touched, then sections touched), most spread first, one line per entity with the counts and the documents, so an owner can decide what to consolidate.

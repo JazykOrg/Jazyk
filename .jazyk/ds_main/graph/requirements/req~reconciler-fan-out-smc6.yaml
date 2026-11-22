@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-fan-out-smc6
+statement: Fan-out hints show cohesion, member type labels, source locations and existing groups.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- Hints: the fan-out count, the candidate partitions with their cohesion scores, the members'' stereotypes, the section of the node''s own document that lists each member and the document each member is mentioned in most (documents and headings are strong naming hints, see [naming](./concepts/levels.md#naming)), and any existing grouping under the node ([groupings](./concepts/levels.md#groupings)).'

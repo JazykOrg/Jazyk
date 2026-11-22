@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-glob-648p
+statement: The hosting project excludes prompt and skill payloads from documentation input because they instruct models.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'Prompt and skill payloads are excluded from the glob by the project that hosts them: they are instructions to a model, not prose about the subject ([the prompt](./sessions.md#the-prompt)).'

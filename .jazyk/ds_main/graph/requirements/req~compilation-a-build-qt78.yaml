@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-qt78
+statement: A first build starts with an empty graph and dirty sections.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The first build and every rebuild run the same lifecycle. The first build starts from an empty graph, so every section is dirty.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler
+  quote: 'Initial compilation is not a special case: it is reconciliation against an empty graph.'

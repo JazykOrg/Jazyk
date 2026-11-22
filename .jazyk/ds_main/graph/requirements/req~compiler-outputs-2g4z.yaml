@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-2g4z
+statement: Goals are computed by derivation and never stored as work.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: Work to do is computed by every derivation, never stored ([what needs building](./graph.md#what-needs-building)).

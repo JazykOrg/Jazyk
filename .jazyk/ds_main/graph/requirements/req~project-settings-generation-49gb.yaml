@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-generation-49gb
+statement: Select built-in gen worker agentic (default) to run tool-based sessions, or pipeline for fixed file replies.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '`worker`: the built-in generation worker. `agentic` (default) runs each [`generate`](./goals/generate.md) goal as a session with file and command tools; `pipeline` keeps the fixed file-reply sequence, for models too weak to drive tools.'

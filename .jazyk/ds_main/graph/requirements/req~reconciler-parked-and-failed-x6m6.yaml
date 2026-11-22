@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-parked-and-failed-x6m6
+statement: Four fresh attempts without resolution park the goal. The build-wide cap parks all remaining open goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- Parked means "ran out of road": a session that exhausted its rounds without meeting the gate gets up to four attempts, each with a fresh session, then its goals park; a build that hits its cap (8 × the distinct goals derived so far in the build + 64 sessions, the count cumulative over every board of the build) parks every open goal.'

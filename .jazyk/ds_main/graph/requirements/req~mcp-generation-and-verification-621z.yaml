@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-621z
+statement: Deliverable edits invalidate the verification rows whose tracked file hashes changed. Ripple shows the resulting journal entries.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'A fix-fail-reverify cycle is self-terminating: editing a deliverable file re-stales exactly the rows whose files hash moved, and the pending list shrinks monotonically once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the whole cascade afterward, one line per journal entry.'

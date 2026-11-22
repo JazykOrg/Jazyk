@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-ssdy
+statement: Prose format handlers project Markdown, reStructuredText and AsciiDoc. reStructuredText uses first-seen heading adornment order and AsciiDoc uses its own syntax. Format suffixes are case-independent.
+entities:
+- ent:parser
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    A handler claims a file by its format and produces the section tree.
+    - Markdown (`.md`, `.markdown`) is built in.
+    - reStructuredText (`.rst`, `.rest`) is built in on native and browser builds.
+      Its syntax parser preserves source text and derives section nesting from the
+      first-seen order of heading adornment styles.
+    - AsciiDoc (`.adoc`, `.asciidoc`, `.asc`) is built in on native and browser builds.
+      Extensions are case-insensitive. Its parser reads AsciiDoc syntax, not Markdown.

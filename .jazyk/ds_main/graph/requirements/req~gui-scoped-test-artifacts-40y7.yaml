@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-scoped-test-artifacts-40y7
+statement: Scoped verification uses ordinary durable job, cancellation, trace, model selection and evidence handling. Editors only send the selector if the capability is advertised.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/scoped-test-artifacts
+  quote: It uses the normal durable job, cancellation, trace, model selection, and evidence paths. Older engines do not advertise the capability, so an editor must not submit this selector to them.

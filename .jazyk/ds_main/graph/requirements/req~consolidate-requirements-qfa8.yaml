@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:consolidate-requirements-qfa8
+statement: Consolidation groups near-identical requirements by a connected duplicate signal, an optional GC goal at the soft threshold and mandatory at hard. Ready only after compile work clears the cluster cone.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '`consolidate-requirements` consolidates clusters of near-identical obligations. - Class: GC. Optional at the soft limit and mandatory at the hard limit. - Unit: one connected cluster from the mechanical duplicate-requirement signal. - Limits live in `limits.rs`. - Ready only when no open compile goal remains in the cluster''s cone.'

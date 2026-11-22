@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-build-s-progress-fv8m
+statement: The run file updates on session start and end and is deleted at build end after parked goals are retained. Stale runs are swept, and status lists active builds.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: The build rewrites its file whenever a session starts or ends and deletes it when it ends; its parked goals then join `run.yaml`. A file whose build has no live open `build` entry is stale and swept by the next reader. `jazyk status` and `GET /api/status` list every running build from these files.

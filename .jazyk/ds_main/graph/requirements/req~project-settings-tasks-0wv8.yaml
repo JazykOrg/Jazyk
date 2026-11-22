@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-tasks-0wv8
+statement: The project task list declares bounded command execution under task-runtime fields, file globs and host limits.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/tasks
+  quote: The project-level `[[tasks]]` list defines finite command execution. See [task execution](task-runtime.md) for fields, file globs, and host limits.

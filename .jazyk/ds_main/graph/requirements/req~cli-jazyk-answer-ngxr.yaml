@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-answer-ngxr
+statement: Answer without an option or text shows the numbered prompt and freeform availability without writing and exits one. Supplying both or a noninteger selection is a usage error.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-answer
+  quote: 'Without `--option` or `--text`: print the question, its options numbered from 0 (`edit` options with their document and replacement text, `answer` options with their label), and whether freeform is accepted, then exit 1. Nothing is written. Both together, or an `--option` that is not a whole number, is a usage error.'

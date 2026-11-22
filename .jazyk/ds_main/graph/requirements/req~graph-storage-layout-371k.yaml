@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-371k
+statement: Store format version is 7 in store.yaml.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`store.yaml`: `version`, the store version, `7`.'
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: '`store.yaml` carries `version: 7`. The current layout keeps graph, decisions, sources, and ledger committed; machine state remains local.'

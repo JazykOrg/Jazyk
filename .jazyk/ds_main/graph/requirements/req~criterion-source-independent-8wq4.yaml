@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-source-independent-8wq4
+statement: Merging requirements reparents criteria to the survivor and invalidates evidence only when the obligation statement changes.
+entities:
+- ent:criterion
+- ent:requirement
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/source-independent-obligation-hashes
+  quote: A merged requirement reparents criteria to the survivor and invalidates evidence only when the obligation statement changes.

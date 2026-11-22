@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-1nef
+statement: A set store defaults to .jazyk/<set-id>, and the out option relocates its output.
+entities:
+- ent:graph-store
+- ent:document-set
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: The store lives in the set's directory (`.jazyk/<set-id>/`, beside `jazyk.toml`; `--out DIR` moves it).

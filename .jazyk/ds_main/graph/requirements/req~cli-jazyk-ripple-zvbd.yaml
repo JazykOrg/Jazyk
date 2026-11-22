@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-ripple-zvbd
+statement: A node target roots Ripple at the last cascade touching it, using an entry carrying goals and skipping standalone check entries.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'For a target (a node id): the last cascade that touched it, from the human edit at its root through the generations that followed. A cascade is rooted at an entry that carries goals (a session, an edit, a decree); an entry that only records a check run names the node without explaining it, so it is skipped when choosing the root.'

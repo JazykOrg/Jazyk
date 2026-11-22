@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-trust-0zkp
+statement: An MCP server entry is trusted by its hash. Editing it requires renewed trust; setup --remove trust revokes project trust.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: '- Each server is trusted by a hash of its entry. An edited entry is untrusted again until the next `jazyk setup trust`. - `jazyk setup --remove trust` revokes the project''s trust.'

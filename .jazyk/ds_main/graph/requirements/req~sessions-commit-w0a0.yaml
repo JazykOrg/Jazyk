@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-commit-w0a0
+statement: An unresolved stale anchor on a claimed reconciliation blocks commit while preserving staged mutations.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'One thing the harness never commits around: an untouched stale anchor. Stale anchors are a contract only the model can honor. A `reconcile-section` goal whose section carries a stale anchor the session neither re-anchored, revised, nor deleted refuses completion. Staged mutations remain available for repair.'

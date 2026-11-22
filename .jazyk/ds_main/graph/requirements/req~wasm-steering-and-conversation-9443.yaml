@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-steering-and-conversation-9443
+statement: One asynchronous conversation drains ordered bounded text at model and tool boundaries and before completion. Keep completed results, skip unstarted stale calls, emit delivery after inserting history and stop without another turn.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery
+  quote: A running conversation accepts ordered text inputs without a second model loop. The page bounds each input and sends it to the worker through an independent message. The worker drains it before model requests, between tool calls, and before turn completion. A completed tool keeps its real result. Unstarted stale calls receive skipped results before the follow-up enters history. Delivery is emitted only after history insertion. Stop cancels pending work and does not start another turn.

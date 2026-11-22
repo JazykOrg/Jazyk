@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-es1m
+statement: A project is detected by its .jazyk/jazyk.toml. The CLI walks upwards to the nearest configuration and resolves paths from the project folder. The project settings schema documents the format.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings
+  quote: A project is a folder with `.jazyk/jazyk.toml`. Paths resolve from that folder, not from `.jazyk`. The CLI discovers the nearest config while walking upward. The schema is [`project-settings.schema.yaml`](./project-settings.schema.yaml).

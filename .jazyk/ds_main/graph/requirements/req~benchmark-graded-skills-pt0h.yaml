@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-pt0h
+statement: Extraction grades typed directional relationships derived from subsystem lists.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Edge declaration: a sub-system list becomes typed, directional edges, not just prose. See [edges](./cases/edges.md).'

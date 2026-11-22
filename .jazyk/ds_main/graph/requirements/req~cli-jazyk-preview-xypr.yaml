@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-preview-xypr
+statement: CLI preview deterministically renders the exact session prompt, including policy, skills, project and goal blocks, loaded context and worker protocol.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: '`jazyk preview [goal|target|batch]` renders the next session''s prompt exactly as the model would receive it: the agent contract, the active skills, the project block, the goals block for the batch, the loaded set with its handles, and the worker protocol line (see [the prompt](../compiler/sessions.md#the-prompt)).'

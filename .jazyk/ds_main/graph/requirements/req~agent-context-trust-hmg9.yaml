@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-trust-hmg9
+statement: Native project MCP servers and skills activate after trust. Jazyk setup trust lists them and saves trust for the project root.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: 'A repository''s configuration is untrusted until the user trusts it. Project servers (from project files or `jazyk.toml`) and project skills activate only when trusted: - `jazyk setup trust` lists the project''s servers and skills and records them as trusted in `~/.jazyk/trust.toml`, keyed by the project root.'

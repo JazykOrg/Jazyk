@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-8wd5
+statement: Binding and generation keep supported project file and matcher tools; verify retains file reads and listing. The access checks apply to both catalog and calls.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: File reads and the current-set matcher repair tools remain available during a Bind or Generate batch when that serving supports them. Verify retains file reads and listing without gaining file writes or matcher repair. The same capability checks guard discovery and calls. The server's write gates remain authoritative even when a client caches schemas.

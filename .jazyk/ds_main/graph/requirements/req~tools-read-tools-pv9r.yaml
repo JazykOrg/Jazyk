@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-read-tools-pv9r
+statement: read_section reads root from bare path or specific section with children, paging after 400 lines or 16 KiB and truncating overlong lines at a UTF-8 boundary.
+entities:
+- ent:mcp-server
+- ent:parser
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `read_section({ref, line?})`: one section's raw body and its child titles. A bare
+      document name (`orders.md`, or `orders.md#`) reads the document's root section, the
+      way a reader opens a file to see what it is about. The body is capped at 400 lines and
+      16 KiB from `line` (default `1`); when more remains the reply carries `truncated:
+      true`, `totalLines`, and `nextLine`. A single longer line returns a UTF-8-safe prefix.

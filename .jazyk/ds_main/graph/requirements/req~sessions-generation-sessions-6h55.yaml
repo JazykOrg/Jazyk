@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-6h55
+statement: Malformed tool JSON does not execute or get rewritten. The worker receives the parser error with location, argument size and bounded excerpt, distinguished from the provider finish reason.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Malformed JSON tool arguments retain the parser's exact error, line and column in the model's repair feedback. The feedback includes the complete argument length and a bounded excerpt near the error. A shortened diagnostic excerpt does not mean the provider cut off its output. The provider's actual finish reason is reported separately. The rejected call does not execute. The model repairs its proposal in its next ordinary inference. The adapter does not rewrite the proposed arguments.

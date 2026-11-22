@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-ceyr
+statement: JAZYK_PLANTUML selects the official native cross-check renderer, with PlantUML on stdin and SVG on stdout. Failed commands and timeouts produce RenderError.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'The official PlantUML native binary (a GraalVM build per platform, no Java runtime) is the authorized swap behind the seam: `JAZYK_PLANTUML=<path to native binary>` selects it for the process. The binary runs once per diagram with `-tsvg -pipe`, the `.puml` on stdin and the SVG on stdout; a non-zero exit is a `RenderError`. It runs under the command timeout ([budgets](./graph.md#budgets-and-thresholds)): a binary still running at the deadline is killed, and the kill is a `RenderError`.'

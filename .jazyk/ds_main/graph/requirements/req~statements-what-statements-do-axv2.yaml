@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-what-statements-do-axv2
+statement: Relationships derive from requirement edges. Structural statements missing an edge may open declare-edges.
+entities:
+- ent:requirement
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: Relationships derive from the `edges` a requirement declares, never from the statement text. A sentence that names two entities without declaring an edge contributes no arrow; when the sentence is structural, the `declare-edges` goal asks for the edge. See [relationship types](../model/relationship.md#types) and [derived data](../graph.md#derived-data).

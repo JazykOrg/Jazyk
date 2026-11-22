@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-registry-jmdm
+statement: The scope root counts its parentless entities against the same fan-out thresholds as direct children. Soft excess opens abstraction, hard excess escalates it, and reducing the count clears the finding.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '`children-per-entity` counts one node''s direct children, its [level](./concepts/levels.md#levels). The scope root (the parentless entities of a scope) counts under the same row, its record written on `scope:<scope>` ([the scope root](./concepts/levels.md#the-scope-root)). Crossing soft derives an optional `abstract-entity` goal on the node or the scope with the fan-out change; hard escalates it to mandatory; a count back under soft clears the record without a session ([fan-out](./reconciler.md#fan-out)).'

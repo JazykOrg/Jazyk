@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-ide-proxy-j2av
+statement: The IDE spawns Jazyk ACP over stdio, Jazyk drives a configured downstream agent, and initialization captures upstream file capabilities for delegation.
+entities:
+- ent:acp-agent
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    `jazyk acp` is the process an IDE registers as its "Jazyk" agent. Upstream it serves
+    the protocol on stdio; downstream it drives the configured agent. In between:
+
+    - `initialize` passes through, recording the IDE's capabilities (file system support
+      decides whether [doc edit delegation](#doc-edit-delegation) is available).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-adg6
+statement: '`GET /api/docs` reports document hashes, graph staleness, each applicable unsuppressed diagnostic by severity and goals by kind.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/docs`: the matched documents with their content hashes, whether each is stale against the graph (on-disk hash differs from the reconciled hash), its open diagnostics counted by severity, and its open goals counted by kind. A diagnostic counts toward each document returned by the shared [diagnostic location resolver](../compiler/model/diagnostic.md#locations). Suppressed diagnostics never count.'

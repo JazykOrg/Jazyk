@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-replay-h3he
+statement: Replay extract writes one named session’s trace as a replay on stdout, using its recorded outcomes as expectations.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-replay
+  quote: '`jazyk replay extract <trace.jsonl> <label>` writes a replay for one session of a trace to stdout, the recorded outcomes as its expectations, for the author to trim and correct.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-tz69
+statement: Decompile scopes are approved outside the board by an explicit command or GUI action, and the submitted draft consumes that scope’s approval.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: Decompile drafts stay outside the board and are gated until `released.decompile` names their scope. `jazyk decompile` and the GUI's decompile action record it; a submitted draft covering a scope consumes it ([decompilation](../consumers/decompile.md#triggering)).

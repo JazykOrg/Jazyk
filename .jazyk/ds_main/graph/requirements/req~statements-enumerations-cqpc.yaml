@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-enumerations-cqpc
+statement: Preserve literal identifiers and backticks in statements so binding can find the named operation or value.
+entities:
+- ent:requirement
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: When a statement names an operation, command, field, or value by a literal identifier, the statement keeps that identifier verbatim, backticks included. Downstream binding searches code by the statement text, so a paraphrase that drops the name ("adds a new product") breaks the link to the code.
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Literal identifiers. Operations, commands, fields, flags, and values named by an identifier keep it verbatim, backticks included.

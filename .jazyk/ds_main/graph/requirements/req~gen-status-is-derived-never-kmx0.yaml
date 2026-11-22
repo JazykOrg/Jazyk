@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-kmx0
+statement: Status surfaces list reasons and an applicable repair for each actionable row.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    Every row a status surface lists carries its `reason` beside the status and a
+    `repair`: one sentence naming the command or goal that clears it (`jazyk gen <entity>`
+    for a re-bind and regeneration, `jazyk test <requirement>` for a rerun, nothing for a
+    `failing` row, which is a finding). `jazyk test --list` prints both.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-skills-ss8q
+statement: Fixed goal, binding and generation batches load reference nodes without activating their skills. Without fixed goals, sections and views activate corresponding extraction or diagram skills.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: 'A binding or generation claim loads document and view nodes as reference, just like a fixed goal batch. It does not auto-load extraction or view curation skills. Those skills remain available explicitly by name. A fixed goal batch never auto-loads skills from reference nodes, even when none of its goal kinds assigns a skill. A section brings `extraction`; a flow view (`use-case`, `activity`, `sequence`, `communication`, `timing`, `overview`) brings `flow-views`; a structural view (`class`, `object`, `package`, `component`, `composite`, `deployment`, `state`) brings `structural-views`. Entities and requirements bring no skill by themselves; `judgment`, `abstraction`, and `conformance` come from the goal kind or by name. A batch works under its goal kinds'' skills: a section or view it loads is reference (a fan-out goal reading a document for the names it uses), and another skill comes by name when the work needs one, never as a side effect of a load that would spend half the budget.'

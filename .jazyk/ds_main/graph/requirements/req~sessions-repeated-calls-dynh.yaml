@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-dynh
+statement: Repeat refusal does not add an invalid mutation. The embedded agent stops at twenty consecutive failed transitions and preserves staged work. Successful calls reset the count.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: 'A refusal is not an invalid mutation: the call was well-formed, the model is stuck. The serving does not add it to its invalid-mutation count. The [embedded agent](../frontends/acp.md#the-embedded-agent) has a separate failure counter with a limit of twenty. Failed calls, including refusals, increment it at most once per model transition. A successful call resets it. The guard refuses repeated calls. The harness stops a stuck session at its failed-call bound and retains staged work without committing.'

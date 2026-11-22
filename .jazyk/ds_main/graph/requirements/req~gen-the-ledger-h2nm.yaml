@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-ledger-h2nm
+statement: Generation and verification state live under gen in the set output directory. Shared keys use ledger.yaml and entities and requirements use separate ID-keyed row files.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    The ledger is the generation and verification metadata under `gen/` in the out
+    directory, one file per row so two branches that generate or verify different entities
+    write different files:
+
+    - `gen/ledger.yaml`: the deliverable-wide keys below (`support`, `medium`, `build`,
+      `contradicted`, `tasks`).
+    - `gen/entities/<entity slug>.yaml`: one `entities` row, starting with its `id`.
+    - `gen/requirements/<requirement file id>.yaml`: one `requirements` row, starting with
+      its `id`. File ids are those of [node files](../compiler/graph.md#node-files).

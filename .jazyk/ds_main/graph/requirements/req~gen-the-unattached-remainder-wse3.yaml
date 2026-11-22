@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-unattached-remainder-wse3
+statement: Without traceability markers the measure reports markerless and the raw line ratio is uninformative.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices/the-unattached-remainder
+  quote: |-
+    - `markerless`: no site anchors any line of the owned files. The medium carries no
+      traceability markers (a Markdown handbook, a slide deck), so every line reads as
+      unattached and the ratio says nothing; the `record_generation` reply's note says so
+      instead of reporting an invented remainder of one.

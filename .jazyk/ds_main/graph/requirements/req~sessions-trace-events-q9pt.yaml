@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-trace-events-q9pt
+statement: Full tool payload retention preserves original JSON and never truncates into unparsable partial JSON.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: Tool calls and results retain their original serialized JSON in `full` when the condensed line omits detail. Payloads larger than 8,000 bytes stay complete and parseable. Trace retention never cuts a tool payload into partial JSON.

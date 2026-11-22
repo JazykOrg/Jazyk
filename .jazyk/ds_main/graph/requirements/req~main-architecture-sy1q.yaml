@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-sy1q
+statement: The reconciler feeds its goal board to the scheduler.
+entities:
+- ent:reconciler
+- ent:scheduler
+edges:
+- a: ent:reconciler
+  b: ent:scheduler
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Board --> Scheduler;

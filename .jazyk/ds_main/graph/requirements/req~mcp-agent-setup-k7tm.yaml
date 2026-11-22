@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-k7tm
+statement: Agent setup row `gemini` detects Gemini CLI, Gemini Code Assist through `gemini` on `PATH`, the `google.geminicodeassist` extension and uses project file at `.gemini/settings.json` (`mcpServers`).
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `gemini` | Gemini CLI, Gemini Code Assist | `gemini` on `PATH`, the `google.geminicodeassist` extension | project file | `.gemini/settings.json` (`mcpServers`) |'

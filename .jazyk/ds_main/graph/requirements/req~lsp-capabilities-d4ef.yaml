@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-d4ef
+statement: Changed sections get a heading code lens that opens the last build projection. New sections count as changed and pre-heading text lenses on line one.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Changed since last build: on the heading line of each section of the open document whose current text hashes differently from its stored section (the comparison the [dirty set](../compiler/reconciler.md#dirty-set) makes), one code lens `Changed since last build`. A section new since the last build counts as changed. The text before the first heading lenses on its first line. Clicking runs `jazyk.showLastBuild` (see [commands](#commands)).'

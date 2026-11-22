@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-f4tr
+statement: JAZYK_MAX_COMPLETION_TOKENS sets max_tokens on each response at default 65536. Native responses are capped at 16 MiB; no codec switches or inflated retries.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_MAX_COMPLETION_TOKENS`: cap on one response''s completion, sent as `max_tokens` on every request (default 65536). The runtime does not switch codecs, remove the cap, or boost a later response. Native responses are bounded to 16 MiB.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-level-pages-261n
+statement: Generated level pages cover every nonempty containment level, including single-child levels, and show breadcrumb, definition and child links without a diagram.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/level-pages
+  quote: Every nonempty containment level has a page, including one-child levels. Its breadcrumb, definition and direct child links remain useful with no diagram.

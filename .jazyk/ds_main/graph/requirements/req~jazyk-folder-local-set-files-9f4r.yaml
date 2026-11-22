@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-local-set-files-9f4r
+statement: When a socket path exceeds platform length, use the per-user runtime or temporary directory.
+entities:
+- ent:graph-store
+- ent:acp-agent
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/local-set-files-jazyk-set-id-local
+  quote: |-
+    A socket path longer than the operating system allows (about 100 bytes) moves to the
+    user's runtime directory (`XDG_RUNTIME_DIR`) or temporary directory instead, under the
+    same name.

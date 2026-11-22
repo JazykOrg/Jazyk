@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-d7n3
+statement: The committed graph keeps per-node YAML for entities, requirements, criteria, views, diagnostics, redirects and decisions.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`graph/`: the semantic graph, the primary output, one file per node ([node files](./graph.md#node-files)): `entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`, `redirects/`, and `decisions/`, the judgments made on purpose so no later build asks again.'

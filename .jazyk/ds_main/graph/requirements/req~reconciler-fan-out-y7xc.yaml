@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-fan-out-y7xc
+statement: Grouping breaks equal-weight merges by sorted IDs, orders output by internal weight, and caps suggestions by soft count and 12 IDs per cluster.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- Ties break by id: among merges of equal weight, the pair whose ids sort first. - Output: each cluster as an ordered id list with its internal weight, largest first, capped at the soft threshold of clusters and at 12 ids per cluster (the rest summarized as a count).'

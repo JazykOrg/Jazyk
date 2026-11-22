@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-etns
+statement: The built-in Claude ACP profile launches the pinned claude-agent-acp 0.99.0 adapter with an empty CLAUDECODE environment variable.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    Claude Code runs as an ACP agent through the `claude-agent-acp` adapter. The
+    built-in `claude` profile is equivalent to:
+
+    ```toml
+    [acp.agents.claude]
+    command = "npx"
+    args = ["--yes", "@agentclientprotocol/claude-agent-acp@0.99.0"]
+
+    [acp.agents.claude.env]
+    CLAUDECODE = ""
+    ```

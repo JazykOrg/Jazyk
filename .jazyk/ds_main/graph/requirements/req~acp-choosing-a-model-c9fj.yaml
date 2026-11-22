@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-choosing-a-model-c9fj
+statement: The standalone embedded agent exposes its configured endpoint models. Workers use compiler LLM settings, and chat selection uses private machine provider configuration without editing jazyk.toml.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/choosing-a-model
+  quote: |-
+    The standalone embedded agent exposes only its endpoint models. Worker sessions
+    use compiler LLM settings; human chat uses machine chat-provider credentials.
+    Changing the human chat choice never edits `jazyk.toml`.

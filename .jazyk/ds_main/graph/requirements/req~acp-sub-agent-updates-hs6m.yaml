@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-hs6m
+statement: Sub-agent results reach their parent as user_message_chunk with source agent identity and parent ancestry metadata for a sub-agent parent.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A result delivered to a parent is a `user_message_chunk` with
+      `_meta.jazyk.input` carrying `source: {agentId}`, like any
+      [delivered input](#steering-active-turns). A result delivered to an idle parent
+      is sent between prompts. When the parent is a sub-agent, the update also carries
+      the parent's `_meta.jazyk.agent`.

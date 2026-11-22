@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-project-integration-context-sx7j
+statement: Native project context reads local Git without contacting a remote, runs each query with a five-second bound and skips optional locks and configured filesystem monitors. Timeouts leave null values.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: A local serving reads local Git metadata without contacting a remote. Each Git query has a five-second limit, takes no optional locks, and never runs a configured filesystem monitor. A query past its limit leaves its value null.

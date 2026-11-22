@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-9ktq
+statement: Stereotypes are free-form judgment. Entity attributes are unique by name and require provenance.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`stereotype` is free-form. No gate enumerates the allowed values; a stereotype is judgment recorded like any fact. - `parent` must resolve to an existing entity, and the parent tree stays acyclic: an entity is never its own ancestor. Any such parent is accepted (invented structure carries derived provenance). No gate compares `parent` with committed `composition` edges: composition consistency is the `containment-mismatch` check, which asks that the part''s `parent` and the whole be comparable (one contains the other, or they are the same node). See [containment](./model/entity.md#containment) and [checks](./compilation.md#checks). - Attributes are named, unique by name within the entity, and each carries a provenance (or takes the call''s quote).'

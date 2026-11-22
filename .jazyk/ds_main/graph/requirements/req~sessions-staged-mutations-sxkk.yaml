@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-staged-mutations-sxkk
+statement: A staging success is durable. Crash, disconnect, timeout, model failure or stop preserves the changeset and fences late replies.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/staged-mutations
+  quote: Every accepted staging call persists before success. A crash, disconnect, timeout, model failure, or user stop preserves the changeset and stops its heartbeat. Late replies remain fenced.

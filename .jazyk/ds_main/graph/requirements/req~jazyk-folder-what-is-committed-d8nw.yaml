@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-what-is-committed-d8nw
+statement: The tracked set contains current semantic nodes, hash-invalidated decisions, matched source trees and deliverable binding/verification ledger rows.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/what-is-committed
+  quote: |-
+    A repository commits the current state of the graph, never how it got there:
+
+    - The graph: the nodes the documents state (entities, requirements, criteria, views,
+      diagnostics, redirects).
+    - The decisions: judgments made on purpose so a later build does not ask again (two
+      similar entities kept apart, a pair of requirements judged consistent, an entity
+      reviewed). Each decision names what it judged, so it lapses by itself when that
+      changes.
+    - The sources: each document's sections as the graph last reflected them. They are what
+      tells a build which sections changed since.
+    - The ledger: which deliverable files implement which requirement, and their last
+      verdict.

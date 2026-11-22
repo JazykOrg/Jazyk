@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-executors-qntd
+statement: Executor values name a supported built-in or configured ACP profile. An unknown name reports available profiles.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/executors
+  quote: '- A value names a built-in profile (`embedded`, `claude`, `codex`, or `opencode`) or a profile from `[acp.agents.<name>]`. An unknown name is a settings error naming the available profiles.'

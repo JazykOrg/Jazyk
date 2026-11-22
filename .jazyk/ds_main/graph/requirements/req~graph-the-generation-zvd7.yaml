@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-generation-zvd7
+statement: Committed node files, IDs and record identities carry no checkout generation counters.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/the-generation
+  quote: 'No committed file names a generation: no node marker, no record cause, no verdict. The journal that the generation numbers is local too, so two checkouts can count the same numbers without ever meeting. No node id and no record identity carries a counter ([identifiers](./model.md#identifiers)), so two branches never mint one id for two different things.'

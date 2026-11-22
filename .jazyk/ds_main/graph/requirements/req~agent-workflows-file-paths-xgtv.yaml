@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-file-paths-xgtv
+statement: Initialization identifies a local or virtual Jazyk project root, independent of the external agent’s shell directory.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/file-paths
+  quote: Initialization context names the project filesystem root used by Jazyk. It can be a local directory or a virtual root in a hosted or browser workspace. It does not establish an external agent's shell working directory.

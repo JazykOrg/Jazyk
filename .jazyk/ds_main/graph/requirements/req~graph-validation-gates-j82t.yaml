@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-j82t
+statement: Goal completion claims are validated against the corresponding goal kind gate and refused with the gate named if it does not hold.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Every other kind's gate is on its page under `goals/`; `mark_goal_done` is validated against the kind's gate and a false claim is rejected with the gate named ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).

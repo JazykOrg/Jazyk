@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-jjda
+statement: With no explicit port, the GUI tries 4680 through 4711 in order, moving on only when a port is in use and reporting an error when the range is exhausted.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: Without `--port`, the server tries ports `4680` through `4711`, inclusive, in ascending order. It takes the first available port and prints the actual URL. Only an address-in-use error advances to the next port. Other bind errors stop startup. When all 32 ports are busy, startup asks the user to stop an existing server or choose an explicit `--port N`. There is no ephemeral fallback.

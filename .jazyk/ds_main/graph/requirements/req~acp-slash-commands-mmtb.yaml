@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-mmtb
+statement: IDE proxy and GUI share the core slash command catalog. The GUI starts applicable work through its job queue.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The catalog is one list, served identically by the IDE proxy and the
+    [GUI pane](./gui.md): a command means the same thing in both, and neither invents its
+    own. What differs is only how the work is started, because the GUI already has a job
+    queue and the proxy does not.

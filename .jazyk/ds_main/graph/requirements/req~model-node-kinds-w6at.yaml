@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-w6at
+statement: Requirements record atomic statements on one or more entities and their stated edges or transitions.
+entities:
+- ent:semantic-graph
+- ent:requirement
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Requirement: one atomic obligation, a free-form `statement` about one or more entities, carrying the `edges` and optional `transition` the statement states.'
+- doc: docs/compiler/model/requirement.md
+  section: /requirement
+  quote: 'A requirement is one atomic obligation about one or more [entities](./entity.md), written as a free-form `statement`. Requirements are the primary semantic content of the graph: entities exist because requirements need them, [relationships](./relationship.md) derive from requirement `edges`, [state machines](./state-machine.md) derive from requirement transitions, and flow [views](./view.md) are ordered sets of requirements.'

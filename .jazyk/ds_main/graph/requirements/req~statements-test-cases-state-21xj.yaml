@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-test-cases-state-21xj
+statement: The criterion quotes the test case lead-in and retains its concrete values.
+entities:
+- ent:requirement
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: The criterion quotes the case's lead-in line and carries the concrete values.

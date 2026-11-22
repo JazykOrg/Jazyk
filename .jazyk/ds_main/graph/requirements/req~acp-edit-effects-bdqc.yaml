@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-edit-effects-bdqc
+statement: Each changed file hunk includes path, absolute path, kind, one-based line, created flag and changed before/after text only.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    `files`: one entry per changed hunk, `{path, abs, kind, line, created, oldText,
+      newText}`. `kind` is `doc`, `config`, `source`, or `test`. `line` is the 1-based
+      line the hunk starts at in the new text. `oldText` and `newText` hold only the
+      changed lines, so the model's context stays small.

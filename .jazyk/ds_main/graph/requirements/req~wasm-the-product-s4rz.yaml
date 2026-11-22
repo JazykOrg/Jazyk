@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-product-s4rz
+statement: Deliverable endpoints return file tree and ledger bindings, file text with relocated sites, the prior baseline when present, and an overview of authored or built product structure.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- `GET /api/deliverable`: the product files with the entities, requirements, and tests the ledger binds to each, and the recorded medium and build (the Files tree, the product form). - `GET /api/deliverable/file`: one file''s text with its resolved [sites](../consumers/gen.md#traceability), the code lenses of the product file viewer. `GET /api/deliverable/baseline` answers the file as it stood before the last generation, when the project carries that snapshot. - `GET /api/product/overview`: the product as the [overview](./gui.md#overview) shows it, a written product''s parts in reading order, a built product''s artifacts, or a program''s README and run commands.'

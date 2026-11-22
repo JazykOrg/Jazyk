@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-readme-md-gbhj
+statement: The generated committed project metadata README documents tracked, local and disposable files.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/readme-md
+  quote: |-
+    Generated. This layout in brief: what is committed, what is local, what is safe to
+    delete. Committed.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-what-a-good-criterion-61ja
+statement: A criterion that repeats any requirement statement is rejected as criterion-restates. Criteria avoid naming implementation functions, tables or files.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: 'Never restates the requirement or any other requirement of the graph (`criterion-restates`): a criterion that reads as another requirement''s statement is that requirement, not evidence for this one. A local model once gave `req:catalog-3` a negative that was `req:catalog-4` word for word. It never names a function, a table, or a file: the deliverable''s shape is generation''s business.'

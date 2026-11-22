@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-batching-x33a
+statement: Criteria batches have a four-goal cap. Pair context charges each distinct requirement once.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'Criteria goals pack at most four to a batch (`CRITERIA_GOALS_PER_BATCH`, a [registry constant](./graph.md#limits)), since each lists several requirements with their source sections and grows the changeset''s mutation budget. A pair batch charges each requirement once: a statement that sits in several of the batch''s pairs loads once, so each further pair adds only its other side. Charging both sides per pair counted one changed requirement''s six pairs as twelve statements and cut pair sessions at five to seven pairs where twelve fit. A corpus of hundreds of small pair judgments therefore runs as a few full sessions, never one session per shared entity.'

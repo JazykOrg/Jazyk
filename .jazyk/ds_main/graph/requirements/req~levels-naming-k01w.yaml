@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-k01w
+statement: A split with no support in the documents is reasoned as a choice and goes to the owner for ratification.
+entities:
+- ent:grouping
+- ent:documentation
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'A split the documents do not suggest is a choice. A model, view, controller split is an example: the documents may never mention it. The model states it as a choice in its reasoning, and the ratification proposal carries the choice to the owner, who writes it into the documents or declines it.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-staleness-reports-kdr0
+statement: Docsgen staleness report groups open diagnostics by anchored section and rule, using requirement sources and entity mentions, and orders the most affected sections first.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/staleness-reports
+  quote: 'Open [diagnostics](../compiler/model/diagnostic.md) grouped by section give a staleness map of the docs: `<out>/derived/docsgen/staleness.md` lists, per section that any open diagnostic''s subjects anchor in (a requirement through its source, an entity through its first mention), the count per rule, most burdened first, so a reader sees which pages accumulate contradictions, stale anchors, and low-confidence facts.'

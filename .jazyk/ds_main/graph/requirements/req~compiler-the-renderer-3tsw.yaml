@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-renderer-3tsw
+statement: The renderer evaluates every view on commits and regenerates changed output.
+entities:
+- ent:renderer
+- ent:diagram
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: The [renderer](./diagrams.md) evaluates every view on each commit and regenerates changed output.

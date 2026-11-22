@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-incremental-regeneration-ncbf
+statement: Generation snapshots prior contents once per run before rewriting or deleting a deliverable file. Frontends use the baseline to show diffs; newly created files have no prior version.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    Before a run rewrites or removes a deliverable file, the previous content is
+    snapshotted to `<out>/local/deliverable-baseline/` under the file's relative path, once per
+    run per file. The snapshot is the diff baseline for frontends: the
+    [GUI](../frontends/gui.md#editor-specification) shows what the last generation changed
+    against it. A file the run creates fresh has no baseline.

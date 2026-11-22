@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-3n40
+statement: The CLI prints the initial board summary and an empty board goes straight to checks.
+entities:
+- ent:build
+- ent:cli
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'Derive the board. `jazyk compile` prints the summary first: `compile: N goals (k kind, ...), b blocked`. An empty board skips straight to the checks.'

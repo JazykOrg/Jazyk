@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-sms2
+statement: Typed command runs carry a build token across sessions and bypass release gates within their scope, but must satisfy readiness. Gen renews release after binding.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A typed command approval covers the command''s own work: its sessions carry the run''s build token, and a release gate never refuses a session holding one, only real readiness does; `jazyk gen` also stamps the release again after its bind phase.'

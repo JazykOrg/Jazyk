@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-m75s
+statement: Write and record operations prevent overwriting another group's exclusive implementation files, and report the owner. Cross-group references are allowed. Row artifacts and criteria files are separate from entity ownership.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A session never overwrites an exclusive file an entity outside its group records: the harness
+      rejects the path at `write_text_file` and at `record_generation`, naming the owner,
+      and asks the worker for another path (one corrective retry, then the goal fails).
+      Using another group's files goes through references (imports, includes, links),
+      never through rewriting them. Test artifacts and criteria files are the rows', not
+      an entity's: listing one is never an ownership conflict.

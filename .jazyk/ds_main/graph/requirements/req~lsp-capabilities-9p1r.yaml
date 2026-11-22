@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-9p1r
+statement: Publish open diagnostics and checker findings inline using their located quotes. Publish each finding and located range once.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Diagnostics: open [diagnostics](../compiler/model.md#node-kinds) are published inline, anchored by locating each `quote` in the open document (see [shared fields](../compiler/model.md#shared-fields)). Quotes survive unrelated edits, so anchors stay put while typing. Findings of the [checks](../compiler/compilation.md#checks) publish the same way when their subject carries a quote: a `contradiction` diagnostic sits on the sentence that supports its subject.'

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-registration-rp15
+statement: ACP Paseo install registers the current Jazyk executable in the selected Paseo home, reloads the existing daemon, and verifies provider enablement. jazyk paseo also allows an explicit home.
+entities:
+- ent:acp-agent
+- ent:cli
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    For Paseo, `jazyk acp install --ide paseo` registers the Jazyk provider in the
+      selected Paseo home using the current binary's absolute path. It reloads the
+      existing daemon and verifies that the provider is enabled. The
+      [`jazyk paseo` command](#paseo-client-setup) also accepts an explicit home.

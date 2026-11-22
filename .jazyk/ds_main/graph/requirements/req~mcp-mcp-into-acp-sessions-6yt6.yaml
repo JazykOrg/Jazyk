@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-6yt6
+statement: Invalid project configuration leaves initialize, ping and tool-list calls available but refuses project-dependent calls with the same diagnostic.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: A `jazyk.toml` that does not load leaves `initialize`, `ping`, and `tools/list` answering, so the agent can still connect and repair the file. The instructions name the error, and every tool call that needs the project is refused with it.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-installation-v2yg
+statement: Direct GitHub archives require checksum verification and complete extraction with lib beside the executable. They require neither Node nor Rust.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Download an archive from GitHub Releases. Verify its SHA-256 against `SHA256SUMS`, extract the complete directory, and put it on `PATH`. Keep `lib/` beside the executable. Direct downloads need neither Node nor Rust.

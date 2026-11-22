@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-x5jc
+statement: Programmatic verification runs its recorded command and journals the verdict without using a model session.
+entities:
+- ent:build
+- ent:session
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The verify line is a journal entry without a session: a programmatic row runs its command and records the verdict, and only the four goals that needed a model cost tokens.'

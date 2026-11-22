@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-fqvj
+statement: '`jazyk setup` checks, adds and removes IDE or detected-agent integration. An IDE argument limits setup to rows for that IDE.'
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`jazyk setup [ide] [--list] [--remove NAMES]` checks, adds, and removes [agent setup](./mcp.md#agent-setup). With an IDE (any launcher IDE name, e.g. `idea`) it covers that IDE''s rows, as in [IDE agents](#ide-agents); without one, every installed IDE and every detected agent, as in [`jazyk init`](#jazyk-init).'

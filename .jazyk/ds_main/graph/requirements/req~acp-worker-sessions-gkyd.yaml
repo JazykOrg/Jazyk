@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-worker-sessions-gkyd
+statement: ACP worker outcomes come from committed store and journal evidence, not reply prose. Retry opens a fresh session for uncompleted goals.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Reads success from the store, never from the agent's word: the commit happened
+       inside the MCP serving under its own gates, so the runner attributes the journal
+       entries between the session's start and end generations to the batch, and every
+       goal in the batch must have been resolved (`mark_goal_done` accepted at commit)
+       or failed with a reason. A goal the session neither resolved nor failed parks
+       ([resolving, failing, parking](../compiler/sessions.md#resolving-failing-parking)).
+       A session whose batch did not land is a failed session, whatever the agent said.
+       A retry is a fresh session; its claim on the same batch is re-entrant, so its own
+       earlier attempt never blocks it.

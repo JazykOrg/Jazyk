@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-inventory-b2jx
+statement: Inventory entries provide a path, test flag, and bounded excerpt when available. Case-insensitive test or spec matches flag paths for priority ordering.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/inventory
+  quote: |-
+    their top-level directory, with `.` for root-level files. Each inventory entry
+    shows the path, a test flag, and a bounded content excerpt when available. Paths
+    containing `test` or `spec`, ignoring case, receive the flag and sort first.

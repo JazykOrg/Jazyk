@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-the-place-anchors-goal-bpm3
+statement: Orphaning keeps a stale old anchor. Placement handles provenance while reconciliation handles fact creation, revision and deletion, and review goals handle judgment.
+entities:
+- ent:reconciler
+- ent:compile-goal
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-place-anchors-goal
+  quote: |-
+    `orphan_anchor`: the statement is no longer made anywhere. The anchor stays a stale
+      anchor on its old document.
+
+    The session only places anchors and sets their state. Extraction, revision, and deletion
+    stay with `reconcile-section`; judgment stays with the review goals. The page
+    [place-anchors](./goals/place-anchors.md) states exactly what the model sees.

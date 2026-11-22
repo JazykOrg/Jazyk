@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-gaph
+statement: A compatible browser engine host supplies files, persistence, events and model responses. The engine's protocol version evolves independently of releases.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend
+  quote: The engine has no dependency on that private application. A compatible host supplies files, persistence, events, and model responses. The [protocol version](./protocol.md) is independent of compiler and application releases.

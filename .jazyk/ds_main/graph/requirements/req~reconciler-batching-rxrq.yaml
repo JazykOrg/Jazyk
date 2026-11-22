@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-batching-rxrq
+statement: Document locality batches adjacent sections of one document. Node locality groups goals whose targets share graph neighbors.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: '- document locality: `place-anchors` is one goal for the document; `reconcile-section` goals of one document batch in document order, adjacent sections together. - node locality: `rejudge-pair`, `review-entity`, `retrace`, and `conform-instance` goals of the same kind whose targets share an entity, a requirement, or a view batch together, so a judgment sees the merges and diagnostics of its neighbors. Entities that share requirements or relationships form one group.'

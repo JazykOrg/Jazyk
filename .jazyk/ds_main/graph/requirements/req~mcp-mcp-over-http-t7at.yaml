@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-t7at
+statement: The per-session MCP HTTP endpoint refuses GET and DELETE with 405 and uses neither server-initiated streams nor a session ID header.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: '`GET` and `DELETE` on the endpoint answer `405`: the serving opens no server-initiated stream and issues no `Mcp-Session-Id`, because one server is one session.'

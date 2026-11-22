@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-axdg
+statement: A handler or read failure raises parse-error, retains the last stored section tree when available and blocks downstream readiness. Reading again or leaving selection resolves it.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    A handler failure or unreadable input yields `parse-error`. A previously stored
+      input keeps its last section tree while unreadable. A new unreadable input
+      contributes no sections. Neither may pass downstream readiness. The diagnostic
+      resolves when the input is readable again or leaves the selection.

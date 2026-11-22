@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-x9dq
+statement: Raw project file preview returns bytes with content type on a server, or a base64 JSON envelope in a browser tab. It uses the project file read restrictions.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/project/raw?path=`: one file under the project directory as its bytes, text or not, for a preview (an image shown, other binary as bytes). A server sends the bytes as the body with their content type. A tab''s envelope carries JSON, so there the body is `{ "path", "size", "contentType", "base64" }`, the bytes base64-encoded. The path rules are those of `GET /api/project/file`.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-t5q2
+statement: The document-set contract controls independent stores, matching, management and execution without legacy config conversion. A no-config folder can be browsed without creating files.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings
+  quote: The [document-set contract](./document-sets.md) defines discovery, independent stores, matching, management, and execution. The runtime has no legacy config conversion. A folder without config remains browsable without creating files.

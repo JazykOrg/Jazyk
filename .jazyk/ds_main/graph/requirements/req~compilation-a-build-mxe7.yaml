@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-mxe7
+statement: A rebuild with unchanged inputs derives zero goals and makes no LLM calls.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: A rebuild with no changes derives zero goals and makes zero LLM calls.

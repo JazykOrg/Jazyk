@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-when-binding-runs-ycmx
+statement: An unbound criterion or changed criterion statement hash opens binding.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: '- `criterion-unbound`: the requirement has a criterion without a recorded test. - `criterion-changed`: a criterion''s statement hash differs from the hash saved with its test.'

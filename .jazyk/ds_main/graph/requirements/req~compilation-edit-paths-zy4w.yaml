@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-zy4w
+statement: Accepting ratification inserts the sentence, replaces decree provenance with quote, resolves the diagnostic, and closes the ratify goal atomically.
+entities:
+- ent:semantic-graph
+- ent:documentation
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Accepting the proposal is one changeset (journal entry `ratify`): the sentence lands in the document, the fact''s provenance flips to `quote` on that sentence, the diagnostic resolves, and the `ratify` goal is gone.'

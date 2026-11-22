@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-workflow-jobs-1m78
+statement: A GUI workflow job uses the common job trace, history and cancellation interfaces. The workflow capability advertises the step-based contract.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/workflow-jobs
+  quote: The job uses the existing trace, history, and cancellation endpoints. The capability `workflow` means this contract is available; an older engine cannot emulate it by calling its combined Build command.

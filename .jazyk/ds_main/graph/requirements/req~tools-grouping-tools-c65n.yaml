@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-grouping-tools-c65n
+statement: Dissolve a derived grouping with no own mentions by moving children up and redirecting it. For unsaved staging, withdraw its create and dependent moves and repoints. Single moves use update_entity.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools/grouping-tools
+  quote: |-
+    `dissolve_entity({id, reason})`: the inverse, for a grouping with derived provenance
+      and no mentions. Its children reparent to its parent (they become parentless when
+      the grouping was at the scope root), and the entity tombstones with a redirect to
+      its parent. Refused on an entity a document states (`stated-entity`): revise the
+      documents instead. The deterministic sweep applies the same operation to a derived
+      grouping left with fewer than two children ([the sweep](./graph.md#the-sweep)). On
+      an entity this session staged and has not committed, the call withdraws it from the
+      changeset instead: the create, every move under it, and every requirement re-pointed
+      to it drop, so a sub-entity created and then found empty leaves nothing behind. The
+      reply names what dropped (`withdrawn`).
+
+    `update_entity`'s `parent` stays the single-move path: one child under one new parent,
+    under the same gates.

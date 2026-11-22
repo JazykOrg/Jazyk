@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-hosted-context-6spz
+statement: The host provides remote MCP tool catalogs and a dispatch function to hosted sessions. The engine makes no remote MCP network connection.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- `mcp`: remote MCP servers the host already connected, each with its name, instructions, and tool catalog, plus one call function. The engine never opens a network connection for them.'

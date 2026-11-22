@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-entity-is-the-unit-of-10mm
+statement: Generation implements the entity and develops tests for current criteria. Reuse existing tests when they verify current obligations, preserve required assertions during correction, and explain any changes. New or stale obligations require current tests.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation
+  quote: |-
+    The goal produces the entity's part of the deliverable and its missing tests. The
+    package carries existing bindings and the current criteria. Inspect each existing
+    test against the documented obligation. Reuse valid checks. Correct assumptions
+    about implementation that the documents do not require, such as requiring
+    CloudFormation JSON when the documents require only CloudFront and S3. Preserve
+    assertions of required behavior. Explain each correction and the obligation it
+    still checks in the session summary. Never weaken a required check to force a pass.
+    A stale statement or criterion takes a test for the current obligation. A requirement with no current test takes a new test. Source and
+    tests may be written in either order and refined within the session.

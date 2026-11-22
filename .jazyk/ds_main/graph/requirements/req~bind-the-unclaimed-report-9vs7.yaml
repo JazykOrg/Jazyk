@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-unclaimed-report-9vs7
+statement: Status, GUI, whole-build reports, monitor and await_changes expose unclaimed paths. Decompilation consumes this report.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: '- The report surfaces in `jazyk status`, in the [GUI](../frontends/gui.md), in the whole-build report, and in `monitor` and `await_changes` payloads. - It is the worklist [decompilation](./decompile.md) consumes: unclaimed territory is exactly what has no docs yet.'

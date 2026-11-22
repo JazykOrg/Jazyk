@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-1xzg
+statement: Referenced IDs resolve to live or earlier staged nodes, with unambiguous prefix, case, spacing, name and alias accommodations. Missing or ambiguous IDs report candidates.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'Every referenced id must exist in the graph or earlier in the same changeset. Resolution is lenient toward intent: an id missing its `ent:` prefix, a case or spacing variant of an existing id, or an entity named by its exact name or alias, resolves to the unique matching node. Only genuine absence or ambiguity is an error, and the error names the nearest candidates.'

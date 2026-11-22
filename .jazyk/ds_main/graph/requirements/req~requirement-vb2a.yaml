@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-vb2a
+statement: Statement wording is chosen for clarity, testability and entity grounding without a prescribed syntax.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement
+  quote: The model writes the statement in whatever wording carries it best. The guidance points at clarity (specific, testable, entity-anchored, one obligation per statement) without prescribing a syntax. See [statements](../concepts/statements.md).

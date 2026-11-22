@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-xr8z
+statement: JAZYK_COMMAND_TIMEOUT defaults to 1800 seconds for a recorded shell test/build. The harness kills expired commands and records status 124.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_COMMAND_TIMEOUT`: seconds one shell command may run (default 1800): a recorded build or test under `jazyk test`. Past it the harness kills the command and records exit `124` ([a test that could not run says nothing](../consumers/gen.md#a-test-that-could-not-run-says-nothing)).'

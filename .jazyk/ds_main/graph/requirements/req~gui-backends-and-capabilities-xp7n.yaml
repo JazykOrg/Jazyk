@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-xp7n
+statement: The editor chooses a server, demo, or browser backend when opening the project and renders against one capability descriptor.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: 'One app, three backends, chosen when a project opens, never at build time. The [server](#serving) (`jazyk gui`, reached from the page over [a connection](#connecting-to-a-local-jazyk)) serves everything; the demo runs a bundled example in the tab; the [browser backend](./wasm.md) runs the compiler in the tab over a folder on the computer or browser storage. The backends do not change the layout. They change what the backend can do, so the app reads one descriptor and renders against it:'

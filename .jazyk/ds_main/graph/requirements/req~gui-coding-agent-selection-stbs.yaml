@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-stbs
+statement: New jobs and conversations bind the current selection. Existing or queued work retains its selection and worker goal overrides remain effective.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: New conversations and jobs bind that selection. Existing conversations and queued jobs retain theirs. Executor overrides remain in effect for worker goals. Changing a selection does not rewrite the CLI configuration.

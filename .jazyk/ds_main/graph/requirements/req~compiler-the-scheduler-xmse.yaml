@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-scheduler-xmse
+statement: Budget exhaustion parks goals for a future build.
+entities:
+- ent:scheduler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: Exhausted budgets [park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.

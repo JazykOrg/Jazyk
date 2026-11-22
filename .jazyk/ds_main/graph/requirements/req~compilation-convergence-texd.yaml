@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-texd
+statement: The build verdict stores state and open, failed, blocked, and optional counts in local/build.yaml.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'The verdict in `local/build.yaml` is `verdict: {state, open, failed, blocked, optional}`:'

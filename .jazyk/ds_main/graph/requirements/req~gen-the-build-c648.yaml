@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-build-c648
+statement: The first session that needs a build records it for all later sessions in the same deliverable.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - The build is per deliverable, not per entity. The first session that needs one records
+      it; every later session receives it in its package and reuses it, the same way run
+      commands establish one toolchain.

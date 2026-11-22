@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-lifecycle-and-triage-04fp
+statement: Harness-owned goal-failed, ratification and unstable rules are visible as harness-owned but unavailable to session resolution and review hints.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: '- Some rules are the build''s own bookkeeping, settled by the harness or a person and never a session''s to judge: `goal-failed` (see below), `ratification-pending` (accept or retract), and `unstable-derivation` with every other `unstable-` rule (a human''s ruling). The `diagnostics` read marks them `owner: harness`, `resolve_diagnostic` refuses them naming the owner, and the review hints leave them out of the open diagnostics a review judges ([review-entity](../goals/review-entity.md#hints)).'

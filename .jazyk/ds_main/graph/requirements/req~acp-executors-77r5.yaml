@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-executors-77r5
+statement: Native ACP workers use the default ACP agent profile unless the executors table assigns the goal kind or class another profile.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    The `[acp]` profile is the executor for every session unless an override names
+    another. The [`[executors]` settings](../compiler/project-settings.md#executors) map
+    a goal kind or a goal class to a profile, so extraction can run on a cheap agent
+    while GC judgment runs on the strongest one available. E.g.:
+
+    ```toml
+    [acp]
+    agent = "embedded"
+
+    [executors]
+    gc = "claude"                    # every GC goal kind
+    reconcile-section = "embedded"   # one compile goal kind
+    ```

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-ab9h
+statement: Requirement writes create, update, delete, merge and attach or remove source locations.
+entities:
+- ent:graph-store
+- ent:requirement
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Requirement tools create, update, delete and merge obligations. `add_requirement_source` and `remove_requirement_source` manage source locations.

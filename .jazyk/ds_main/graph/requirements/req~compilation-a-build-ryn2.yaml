@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-ryn2
+statement: The journal records resolved goals and justifications plus newly opened goals and causes.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: the journal entry records resolved goals with their justifications and opened goals with their causes ([journal](./graph.md#journal)),

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-context-9g3n
+statement: CLI context accepts node and section targets and can expand named handles before printing.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-context
+  quote: '`--expand` follows the named handles before printing, as `expand` would. `<target>` is any node id (entity, requirement, view) or a section reference.'

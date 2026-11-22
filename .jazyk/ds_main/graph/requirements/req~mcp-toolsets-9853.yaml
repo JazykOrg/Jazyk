@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-9853
+statement: The compile toolset supports goal batch selection, staged graph and view writes, and goal resolution.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp compile`: the [compilation lifecycle](../compiler/tools.md#compilation-tools), the [write tools](../compiler/tools.md#write-tools), the [view tools](../compiler/tools.md#view-tools), and the [goal tools](../compiler/tools.md#goal-tools). The agent claims goal batches from [the board](../compiler/compiler.md#components) and resolves them.'

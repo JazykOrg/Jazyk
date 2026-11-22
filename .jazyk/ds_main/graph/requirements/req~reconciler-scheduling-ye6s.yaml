@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-ye6s
+statement: Open work registers before the session starts and refreshes through session completion. A scoped serving opens the assigned goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Before a session starts, the build registers its batch as open work under the build''s worker id, with the batch''s goals ([workers and open work](./control-plane.md#workers-and-open-work)). The session''s scoped serving opens exactly those goals under that id ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)), whatever a board derived after another session''s commit numbers them. The build refreshes the entry while the session runs and removes it when the session ends.'

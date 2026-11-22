@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-division-of-labor-h5tq
+statement: The model extracts statements, entities, edges, transitions, and attributes from sections.
+entities:
+- ent:compiler
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'extraction: statements, entities, edges, transitions, and attributes from a section,'

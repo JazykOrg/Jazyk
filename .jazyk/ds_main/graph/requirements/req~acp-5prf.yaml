@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-5prf
+statement: The MCP serving supplies tools to ACP sessions and to agents that directly connect.
+entities:
+- ent:mcp-server
+- ent:acp-agent
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp
+  quote: '[MCP](./mcp.md) supplies session tools and serves agents that connect directly.'

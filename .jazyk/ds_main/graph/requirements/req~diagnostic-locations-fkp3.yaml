@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-locations-fkp3
+statement: Resolve document and section subjects directly. Proposed edits add target and old text. Ledger ownership provides related implementation and test locations without claiming measurement on those lines.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/locations
+  quote: '- Document and section subjects resolve directly. A proposed edit contributes its target and `old_text`, even when another subject already has a location. - Ledger ownership adds implementing files, anchored sites, and test artifacts for affected entities, requirements, and criteria. These are related locations, not claims that the diagnostic was measured on a particular code line.'

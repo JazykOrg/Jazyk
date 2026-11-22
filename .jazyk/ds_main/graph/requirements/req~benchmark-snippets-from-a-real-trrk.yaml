@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-snippets-from-a-real-trrk
+statement: A benchmark tier without graded cases displays a dash for score and verdict.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: A tier with no graded case prints `-` for its score and verdict instead of claiming a result it never measured.

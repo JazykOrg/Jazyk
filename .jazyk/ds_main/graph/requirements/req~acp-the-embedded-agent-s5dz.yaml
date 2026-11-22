@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-embedded-agent-s5dz
+statement: An embedded ACP provider error gives an actionable prompt refusal while preserving the connection and unrelated sessions. The host contains panics and offers no fallback text tool codec or automatic native-tool downgrade.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    Provider errors end the prompt with a refusal and an actionable message. They do
+    not close the ACP connection or unrelated sessions. Panics are contained at the
+    host boundary. There is no text tool codec or automatic native-tool downgrade.

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-diagnostics-as-a-review-queue-ea9p
+statement: The review queue shows open contradictions, ambiguities, invented choices, and coverage gaps, ordered by severity with persistent triage state.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/diagnostics-as-a-review-queue
+  quote: |-
+    Open [diagnostics](../compiler/model/diagnostic.md) form a review queue of
+    contradictions, ambiguities, invented choices, and coverage gaps. The queue orders
+    findings by severity and shows their triage state. Diagnostic triage persists across
+    rebuilds.

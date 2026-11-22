@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-5brs
+statement: Extraction grades obligations stated without shall.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Declarative extraction: the model recognizes obligations stated without `shall` and restates them as statements ([declarative prose states obligations](../compiler/concepts/statements.md#declarative-prose-states-obligations)). See [declarative](./cases/declarative.md).'

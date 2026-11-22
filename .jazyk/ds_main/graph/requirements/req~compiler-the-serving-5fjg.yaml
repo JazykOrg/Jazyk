@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-serving-5fjg
+statement: Compiler sessions share one tool registry implementation. Embedded agents use it in process and external agents call it using stdio MCP.
+entities:
+- ent:compiler
+- ent:mcp-server
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: 'The serving is the [tool registry](./tools.md) as one session sees it: served in process to the embedded agent and over stdio to any other agent (`jazyk mcp`), injected into every session, so the tools have one implementation whoever calls them.'

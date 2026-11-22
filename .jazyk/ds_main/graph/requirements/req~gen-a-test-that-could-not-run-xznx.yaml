@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-a-test-that-could-not-run-xznx
+statement: Audit refreshes recorded test and implementing file hashes only for artifacts matching the live statement. Changed hash evidence resets verdicts without running tests.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    `jazyk test --audit` rebuilds the ledger from the artifacts, without running anything:
+
+    - Existing rows whose artifact still carries the test name derived from the live
+      statement (for an `llm` row, the criteria file's front matter with the requirement
+      id and the full statement hash) refresh their `test` and `files` hashes. A refresh
+      that moves either hash drops the verdict to `none`: the old verdict judged other
+      bytes, and an audit never turns a hand edit into a `verified` row nothing reran. The
+      row reads `unverified` and reruns.

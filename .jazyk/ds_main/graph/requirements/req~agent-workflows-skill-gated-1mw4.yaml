@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-1mw4
+statement: Checkpoint unlocked skills for catalog restoration, and reapply a hosted conversation’s historical skills when reopening.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: The read skills are part of the serving's checkpoint, so a restored execution keeps its catalog. A hosted conversation also reapplies the skills its history read when it reopens its serving.

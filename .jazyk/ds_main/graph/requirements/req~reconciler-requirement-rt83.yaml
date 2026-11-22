@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-requirement-rt83
+statement: The consolidation goal handles near-identical requirement clusters after their compile cone settles.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/requirement-consolidation
+  quote: The [consolidate-requirements](./goals/consolidate-requirements.md) GC goal handles near-identical clusters after their compile cone settles.

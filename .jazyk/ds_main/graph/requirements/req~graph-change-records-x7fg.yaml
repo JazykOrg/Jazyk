@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-x7fg
+statement: A change subject identifies a node, section, pair, or scope. Via names the reference or computation that carried the finding.
+entities:
+- ent:graph-store
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '`subject` is a node id, a full section reference `doc.md#/ref`, a pair `a~b`, or `scope:<scope>` (the scope root''s `threshold-crossed` finding, see [fan-out](./reconciler.md#fan-out)). `via` names the reference or computation that carried it (`section`, `entities`, `members`, `parent`, `from`, `ledger`, and the rest of the closed list in [change records](./reconciler.md#change-records)).'

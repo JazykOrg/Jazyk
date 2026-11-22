@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-available-authored-tbg8
+statement: Entity diagram associations include membership, flow participation, state-machine subject, collapsed ancestors, own area, and immediate parent context.
+entities:
+- ent:context-engine
+- ent:diagram
+sources:
+- doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Associations include membership, flow participation, machine subject, collapsed ancestor, own area and immediate parent context.

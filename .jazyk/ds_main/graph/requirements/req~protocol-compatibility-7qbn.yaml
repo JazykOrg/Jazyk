@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-compatibility-7qbn
+statement: The editor supports version 2 and requires explicit document-set addresses. Missing version is legacy 1; missing, malformed and unsupported versions are refused. A 404 from a legacy capability endpoint retains its capability fallback.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: The editor supports protocol `2`. It requires explicit document-set addressing. An absent `protocol` field denotes legacy version `1`, which is incompatible. An explicit unsupported integer or a malformed field is incompatible. It never falls back to the legacy version. A legacy native API that has no capability route keeps the existing capability fallback on HTTP `404`.

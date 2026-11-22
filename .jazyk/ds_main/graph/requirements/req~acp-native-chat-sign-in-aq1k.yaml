@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-native-chat-sign-in-aq1k
+statement: Browser setup opens the local chat agent chooser to complete Cloud authentication or endpoint selection. Credentials go into an owner-only machine chat provider file, separate per provider. Cloud grants are expiry-bound and inference-only.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/native-chat-sign-in
+  quote: |-
+    These commands open the existing local Jazyk Web connection and its agent chooser
+    in a browser. `/login` asks the user to sign in and choose Cloud; `/setup` asks for
+    an endpoint and model there. No API key is entered in chat. This setup connection
+    saves the selected source and separate Cloud and endpoint credentials in
+    `~/.jazyk/chat-provider.json`, with owner-only permissions. It never changes shared project configuration. Cloud
+    credentials are inference-only grants with an expiry, not browser session cookies.

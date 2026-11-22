@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-ej07
+statement: When a selection cannot steer an existing job it queues separately. A running job uses the documents from its start.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: Otherwise the request queues as a new job, as before. A running build reads the documents as they were when it started, so a document saved later needs its own build.

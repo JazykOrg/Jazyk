@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-project-integration-context-brzg
+statement: Integration context contains project and repository identity, branch and base commit information, local changes and available actions. Unknown fields are null.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Context identifies the project, repository URL, selected branch, default branch, base commit, local changes, and available integration actions. Unknown values remain null.

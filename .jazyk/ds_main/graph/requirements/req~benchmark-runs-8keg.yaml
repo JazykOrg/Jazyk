@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-8keg
+statement: Benchmark cases do not modify the active project graph.
+entities:
+- ent:benchmark
+- ent:semantic-graph
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Cases never touch the project graph.

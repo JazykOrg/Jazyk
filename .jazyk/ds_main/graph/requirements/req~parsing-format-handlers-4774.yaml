@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-4774
+statement: Section raw hashes and inventory byte hashes have distinct identities. UTF-8 uses SipHash; binary documents use package SHA-256, and blob envelope hashes include reference context. Empty prose is diagnosed, empty blob needs coverage.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Text projection hashes remain section hashes. Whole-file inventory hashes
+      identify original bytes. UTF-8 prose retains its existing SipHash identity. DOCX and PDF use SHA-256 of their original package
+      bytes, including formatting changes. Blob inventory revisions hash their envelope
+      so referring context also invalidates compilation. `sha256` in that envelope
+      identifies the exact original bytes. An empty prose document yields `empty-file`;
+      an empty blob still requires a decision.

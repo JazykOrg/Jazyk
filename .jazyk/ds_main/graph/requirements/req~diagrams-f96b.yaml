@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-f96b
+statement: Diagrams consist of graph facts, authored views, and disposable render files. Requirements and entities supply facts, while relationships and machines are computed.
+entities:
+- ent:diagram
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams
+  quote: A diagram has semantic facts, an authored view, and disposable rendering files. Entities and requirements supply facts. Relationships and machines are computed from them.
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams
+  quote: Relationships and state machines remain computed facts. No default view is created at commit. Rendering files are disposable output.

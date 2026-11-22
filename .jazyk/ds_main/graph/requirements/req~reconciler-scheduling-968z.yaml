@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-968z
+statement: GC may run in bursts after a cone settles. The loop stops on exhaustion or budget and runs the deterministic checks, rendering, docsgen and verdict tail.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Re-derive the board. GC goals whose cone the commit quieted are ready; they run next, in a burst, before the loop returns to the compile tiers, unless the build budget is tight, in which case compile outranks GC. - Repeat until no goal is ready or a budget is spent. Then the deterministic tail runs: [checks](./compilation.md#checks), rendering, docsgen, the verdict. The tail needs no model, so whichever consumer emptied the board runs it.'

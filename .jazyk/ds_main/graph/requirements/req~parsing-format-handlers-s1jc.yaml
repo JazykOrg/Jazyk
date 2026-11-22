@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-format-handlers-s1jc
+statement: Inventory identifies original bytes. A selected input without a handler yields one opaque blob at / regardless of whether bytes are UTF-8.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Every selected file is a whole-file input. The inventory hashes its original
+      bytes. A handler may project those bytes into sections. A file without a handler
+      compiles as one opaque `blob` section at `/`, including formats that happen to be
+      valid UTF-8. Its contents are never decoded as prose.

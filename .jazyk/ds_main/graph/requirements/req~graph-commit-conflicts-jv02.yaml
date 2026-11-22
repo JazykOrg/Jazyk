@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-commit-conflicts-jv02
+statement: Open work manifests record worker and batch identity, goals, opening generation, ownership epoch, heartbeat and expiry.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: The manifest identifies the worker, client, conversation/session, host and PID where available, batch, goals, opening generation, ownership epoch, heartbeat and expiry.

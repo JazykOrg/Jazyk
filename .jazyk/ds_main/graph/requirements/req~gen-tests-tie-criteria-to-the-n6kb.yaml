@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-n6kb
+statement: Programmatic tests cover mechanically observable behavior. A suggested criteriaPath does not choose test kind. A missing runner requires setup with fresh reports.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Command output, exit status, API responses, and automatically inspectable artifact
+    contents use programmatic tests. A suggested `criteriaPath` supplies a path for
+    judgment; it does not select the test kind. A missing runner is setup work. Define
+    or reuse a task with fresh JUnit reports instead of writing a passing verdict.

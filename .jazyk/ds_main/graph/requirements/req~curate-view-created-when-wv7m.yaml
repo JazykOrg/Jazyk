@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-created-when-wv7m
+statement: Derive one curation goal per affected view when query-match records add candidates absent from its curation decision. Completion records all current matches so only later matches reopen it.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/created-when
+  quote: A `query-match` change names matches not recorded by the view's `graph/decisions/curation/` decision. Each view has one goal covering its matches. Completion records all current query matches, so only later matches ask again.

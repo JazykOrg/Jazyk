@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-qq2v
+statement: Same-document introduction and later section can qualify on one entity and one content token, with a one-point bonus.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- an intro-versus-steps restatement (both sourced in one document, one in its opening section, the other in a later section) qualifies with one shared entity and one shared content token, typically the verb stem, and scores one more: an opening paragraph summarizes the steps below it (`expenses-5` against `expenses-6` share `expense claim` and `file` and nothing else).'

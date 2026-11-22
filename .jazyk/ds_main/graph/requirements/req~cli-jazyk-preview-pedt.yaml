@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-preview-pedt
+statement: Preview selects the batch of a goal, the first ready goal on a target, a named batch or the next scheduled batch when no selector is supplied.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: With a goal id, it renders the batch that goal would join; with a target (a node id, a section reference, a document path, whose goals sit on its sections), the batch of the first ready goal on that target; with a batch id (`b<generation>-<n>`, as the [board](../compiler/reconciler.md#batching) lists them), that batch's prompt; without an argument, the batch the scheduler would claim next.

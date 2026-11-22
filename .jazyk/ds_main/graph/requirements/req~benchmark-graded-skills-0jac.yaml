@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-0jac
+statement: Generation grades actual files, manifest existence and anchored marker locations.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Product and manifest honesty: the session writes real files with the file tools, records the manifest, and every recorded file exists with its marker sites anchored. See [gen-basic](./cases/gen-basic.md).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-be7g
+statement: An entity is keyed by name, scope and supplied parent. Quoted requirements key by scopes and normalized statement, criteria by requirement and statement, and views by kind and title.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: '| `ent:<slug>` | [entity](./model/entity.md) | authored | `name` + `scope` (+ `parent` when supplied) | | `req:<stem>-<hash>` | [requirement](./model/requirement.md) | authored | entity scopes + normalized statement | | `crit:<stem>-<hash>` | [criterion](./model/criterion.md) | authored | owning requirement + statement | | `view:<kind>/<slug>` | [view](./model/view.md) | authored | `kind` + `title` |'

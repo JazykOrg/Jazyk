@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-kqmn
+statement: An in-memory reader runs on the writer thread and sees no simultaneous commit; an existing marker is leftover state.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A store in an in-memory workspace is read and written by one thread, so a reader never meets a commit in progress there and a marker in it is always a leftover.

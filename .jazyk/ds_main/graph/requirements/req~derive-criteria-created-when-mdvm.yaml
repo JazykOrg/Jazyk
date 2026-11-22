@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-created-when-mdvm
+statement: The goal change identifies none and revised requirements. Cause is the newest available local journal change. Batch at most four entities and increase mutation allowance by three per requirement.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: The `change` carries two id lists, `none` (no criterion yet) and `revised` (a derived criterion gone stale); the `cause` is the newest local journal entry that changed one of those statements, when this machine's journal holds it. Up to four goals share a batch ([batching](../reconciler.md#batching)), within the context budget, and the changeset's mutation budget grows by three per listed requirement ([budgets](../sessions.md#budgets)).

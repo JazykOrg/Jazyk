@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-conversational-harness-sqk4
+statement: The current serving contract is a system message replaced each turn. The persisted conversation retains message roles, reasoning and native call-result identities.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/conversational-harness-context
+  quote: A conversational turn supplies its current serving contract through system-message assembly. The contract is replaced on the next turn. It is not appended to the persisted human-message history. Human messages, tool results, provider reasoning fields, and call-result pairs retain their own identities and contents.

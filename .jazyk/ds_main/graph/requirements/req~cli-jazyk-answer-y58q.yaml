@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-answer-y58q
+statement: An answer edit option commits its prose and graph changes together, resolves the diagnostic, and reports changed facts and transitions left for review. Accepting a ratification proposal changes its provenance to quote.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-answer
+  quote: '`--option N`: choose one option. An `edit` option applies as a dual write, with the fact changes its rewrite implies ([answers](../compiler/model/diagnostic.md#answers)), and resolves the diagnostic in one changeset, printing each fact it changed and each transition it left to review; on a ratification proposal it is the accept ([the human path](../compiler/goals/ratify.md#the-human-path)) and the fact''s provenance flips to `quote`.'

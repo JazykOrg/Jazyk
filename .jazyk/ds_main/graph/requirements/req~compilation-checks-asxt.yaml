@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-asxt
+statement: The failing-binding check reports failed executable evidence for existing implementation, implementation contradicting the statement, and criterion failures after current generation.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`failing-binding`: a ledger row whose implementing files exist and whose tests fail, the deliverable contradicting the statement, or whose criterion tests stay red after a generation over the current facts ([what the verdict means](../consumers/bind.md#what-the-verdict-means)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-redirect-1cjg
+statement: Project settings accept .jazyk/jazyk.toml, with project-relative document paths. Root jazyk.toml no longer redirects.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/redirect
+  quote: Root `jazyk.toml` redirects are no longer read. Define the document paths relative to the containing project in `.jazyk/jazyk.toml`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-wxs4
+statement: The chat core includes project context and initialization where applicable, skill discovery, graph reads, file tools, document tools, set listing, recent edits and feedback.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: 'The core catalog is always listed: `project_context`, `init_project` (served only where no project exists), `list_jazyk_skills`, `read_jazyk_skill`, the [read tools](../compiler/tools.md#read-tools), the [file tools](../compiler/goals/generate.md#file-and-command-tools) (`read_text_file`, `write_text_file`, `list_files`, `search_files`), `read_document`, `write_document`, `list_document_sets`, `recent_edits`, and `report_feedback`.'

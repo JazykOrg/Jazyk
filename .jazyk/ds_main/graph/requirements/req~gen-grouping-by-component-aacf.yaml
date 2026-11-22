@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-grouping-by-component-aacf
+statement: Generation batches ready goals by component group, splits over-budget groups by dependency order and includes previously generated parts as context.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    - The `generate` goal stays per entity. The scheduler batches the ready goals of one
+      group into one session under the session budget
+      ([batching](../compiler/reconciler.md#batching)); the session's loaded set is the
+      group. A group that does not fit one session splits in topological order over its
+      members' relationships, and each later session receives the earlier parts as files
+      with what they hold. Members whose facts match the ledger are not regenerated: their
+      files ride in the package as context, the way other entities' parts do.

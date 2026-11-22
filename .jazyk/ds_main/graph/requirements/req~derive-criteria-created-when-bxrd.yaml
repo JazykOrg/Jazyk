@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-created-when-bxrd
+statement: Derivation computes work afresh. A requirement lacking criteria waits when an open invented choice or prompted contradiction, decision, or ambiguity names it. Reopen after the question closes.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)): both conditions are read from the graph at every derivation. A requirement with no criterion that waits on an open question is not listed: an open `invented-choice`, or an open `contradiction`, `decision`, or `ambiguity` with a prompt, names it (the condition the [`open-question`](#gate) verdict stands on). It keeps no criterion until the answer, and the goal derives for it again once the question closes.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-watching-edits-apq1
+statement: Each file fingerprint change records ordered path and removal information regardless of the tool that changed it. Changes wake await_changes, with edited sources listed among changedDocs.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: 'Every fingerprint change appends one edit with the next sequence number: the path and whether it was removed. An agent''s edit tool, an editor, a formatter, and `git checkout` all count the same way. - `await_changes` wakes on a recorded edit instead of waiting for its next poll, and lists edited `source` files in `changedDocs` beside the documents.'

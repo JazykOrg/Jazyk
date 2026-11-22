@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-1f98
+statement: A slug is lowercase ASCII transliteration with hyphen separators, a word-boundary maximum of 32 characters, and x for empty.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'The slug part of an id is the id slug of a text: the text transliterated to ASCII, lowercased, every run of characters other than letters and digits written as one `-`, leading and trailing `-` dropped, and cut to at most 32 characters at the last `-` that fits (a single word longer than 32 is cut at 32). An empty slug is `x`.'

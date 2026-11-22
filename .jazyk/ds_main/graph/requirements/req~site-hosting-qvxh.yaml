@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-hosting-qvxh
+statement: The distribution serves jazyk.org and www.jazyk.org with a DNS-validated renewing ACM certificate, HTTPS redirect, and compression.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/hosting
+  quote: '- The distribution answers for `jazyk.org` and `www.jazyk.org` with an ACM certificate (us-east-1, DNS-validated, auto-renewing), redirects HTTP to HTTPS, and compresses.'

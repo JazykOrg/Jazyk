@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-requirement-source-selection-88d6
+statement: An accepted source edit revalidates and changes only that prose anchor, preserving other attached locations. A graph-only decree is an explicit separate operation.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/requirement-source-selection
+  quote: Acceptance revalidates the selected source and changes only its prose anchor. Other locations remain attached. A graph-only decree remains an explicit separate choice.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-4tsd
+statement: '`GET /api/project` reports the project, output and deliverable paths, docs glob, roots, executors and public LLM configuration. It omits the API key.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/project`: project root, out directory, docs glob, roots, deliverable directory, the [executors](../compiler/project-settings.md#executors), and the LLM model and base URL. The API key is never served.'

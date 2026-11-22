@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-3wc2
+statement: Deleting a requirement can leave dangling references that derive retrace.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: A deletion leaves dangling references as usual, and `retrace` derives on them.

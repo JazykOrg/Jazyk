@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-0xdq
+statement: Cost summary reports the journal range, measured, agent-reported and unmeasured sessions, total measured spend and any reported cached token share. Missing cachedTokens contributes zero cached.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`cost`: the journal''s generation range, the session entries (measured, and agent-reported when any entry carries `tokensSource: agent`, see [spend](#jazyk-spend), and unmeasured), the tokens of both, and, when any entry carries `cachedTokens`, the cached input tokens with their share of the spend ([budgets](../compiler/sessions.md#budgets)). An entry without `cachedTokens` contributes no cached tokens: older entries and endpoints that report no cache read count as 0 cached, never as unmeasured.'

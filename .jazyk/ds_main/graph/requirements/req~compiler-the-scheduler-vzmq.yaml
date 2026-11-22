@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-scheduler-vzmq
+statement: Flip detection parks oscillating work for human resolution.
+entities:
+- ent:scheduler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: '[Flip detection](./reconciler.md#flip-detection) parks oscillation for a human.'

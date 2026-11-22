@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-x33h
+statement: Verification cases supply the statement, quote, and implementation paths. The agent submits its verdict through finish_case.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: A verification case's package carries the statement, the quote, and the implementing file paths; the agent judges and passes its verdict to `finish_case`.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-sjdj
+statement: By default a build or test command times out after 1800 seconds and returns 124. JAZYK_COMMAND_TIMEOUT overrides the timeout.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'So is the command timeout: one shell command (a recorded build or test) runs 1800 seconds at most before the harness kills it and records exit `124`; `JAZYK_COMMAND_TIMEOUT` overrides it per run'

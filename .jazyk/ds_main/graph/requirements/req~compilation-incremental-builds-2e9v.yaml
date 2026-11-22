@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-2e9v
+statement: Binding reruns tests and opens generation only for an unimplemented failure with no implementing file.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The `bind` line shows the cascade''s rule: the re-bind reruns the test, and only an `unimplemented` row (a `fail` with no implementing file) opens `generate`.'

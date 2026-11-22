@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-capabilities-sjq3
+statement: The browser adds the engine protocol from the WASM ping to its capability descriptor before activating its backend.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/capabilities
+  quote: The browser adapter adds the protocol to its capability descriptor. It obtains the engine protocol from the WebAssembly ping before activating the backend.

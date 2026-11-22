@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-agent-run-benchmarks-0edn
+statement: benchmark_cases returns one line per case with its name, tier, task, state, and overall run progress.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`benchmark_cases()`: the case list, one line per case (its name, tier, task, and state: pending, scored, open), and the run''s progress.'

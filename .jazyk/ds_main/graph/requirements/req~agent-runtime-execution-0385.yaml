@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-execution-0385
+statement: Session and host boundaries are asynchronous while deterministic compiler work is synchronous. A native wrapper can block on the owner thread; browser yields for JS promises without blocking the same worker.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: The session and host boundaries are asynchronous. Deterministic compiler work remains synchronous. Native entry points may drive a session through a blocking wrapper on its owner thread. Browser execution yields to JavaScript promises; it must not block that worker while waiting for a promise on the same worker.

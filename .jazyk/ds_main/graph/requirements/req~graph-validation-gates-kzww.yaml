@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-kzww
+statement: View titles are nonempty, kinds come from the catalog, all referenced nodes exist, membership matches the view kind, and a query parent resolves to an entity.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'A view''s `kind` is from the [catalog](./model/view.md#kinds), its `title` is non-empty, and every id in `members`, `excluded`, and `collapse` exists. Members follow the kind''s row in the catalog: entities for structural kinds (`composite` exactly one), requirements for flow kinds, one entity for `state`, one entity plus requirements for `timing`. `query.parent` resolves to an entity. See [membership](./model/view.md#membership).'

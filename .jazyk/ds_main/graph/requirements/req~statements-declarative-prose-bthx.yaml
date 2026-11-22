@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-bthx
+statement: Attach statements about a named part to that part and reference the other entities the statement names.
+entities:
+- ent:requirement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'Never substitute a broader system for a named part: "The inventory system manages products" is a requirement on the inventory system, not on the application that contains it. The requirement also references every other entity the statement names, which is what ties those concepts into the graph.'

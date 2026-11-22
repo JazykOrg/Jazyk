@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-rasq
+statement: Coding agent MCP registration uses the `jazyk` server entry serving `jazyk mcp all` directly. Checklist setup through init and setup writes the canonical .mcp.json entry.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Every coding agent that reads MCP configuration can run jazyk''s tools without the [IDE proxy](./acp.md#the-ide-proxy): its config gets one server entry named `jazyk` serving `jazyk mcp all`. Project checklist setup through [`jazyk init`](./cli.md#jazyk-init) and [`jazyk setup`](./cli.md#jazyk-setup) writes the canonical `.mcp.json` entry. Claude Code, VS Code, and Jazyk''s [agent context](./agent-context.md#mcp-servers) read that file.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-gncq
+statement: Requirement deletions recompute relationships, machines and queries. Missing view members and lost derivation sources open retrace while preserving the authored or derived node for judgment.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'A deleted requirement takes its edges and its transition with it: relationships and state machines recompute; authored queries re-match. An authored view keeps its member list, and a `view-member-gone` record opens [`retrace`](./goals/retrace.md) on it. A derived node whose `from` names the dead node gets a `node-deleted` record and a `retrace` of its own. Apart from the dissolve rule, the sweep never deletes derived or decreed nodes: their fate is judgment.'

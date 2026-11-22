@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-v7bq
+statement: Judgments persist keyed decisions and their relevant hashes, scores, or reviewed members, so matching findings no longer recur.
+entities:
+- ent:graph-store
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: 'What a session judged becomes a decision in the graph, so the finding stops: a `rejudge-pair` resolved writes `pairs/<a~b>` with both statement hashes, a `review-entity` writes `reviews/<entity>` with the entity''s fact hash, a `conform-instance` writes `conformance/<instance>`, a `declare-edges` judged not structural writes `structure/<requirement>`, a `curate-view` resolved writes `curation/<view>` with the nodes its query matches, a `dedupe-candidates` kept apart writes `lookalikes/<a~b>` with its score.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-requests-and-zfck
+statement: Generate deliverables and record tests against requirements. Bind existing code through observed evidence. Verify authorized tests or criteria separately from judging results.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Generate implementation | `generate` | Follow requirements and criteria. Record the actual deliverable and tests. | | Bind existing implementation | `bind` | Inspect the code and evidence. Record observed bindings. | | Run tests or judge criteria | `verify` | Run authorized checks. Separate execution from judgment and record evidence. |'

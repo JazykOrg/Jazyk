@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-control-plane-over-mcp-4rpb
+statement: Opening compilation or ledger work does not exclude another worker from the same target. Graph commits merge fields, report overwrites, and ledger writes retain their evidence guards.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: '`begin_goals` opens a batch; `begin_binding` and `begin_generation` open a ledger row. Opening claims nothing and refuses nothing for another worker''s sake: two workers may open the same goals and later commits merge fields ([workers and open work](../compiler/control-plane.md#workers-and-open-work)). The later `done` reports [field overwrites](../compiler/graph.md#commit-conflicts). Ledger `record_*` retains its evidence guards.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-69t4
+statement: Views store purpose, area, ordered membership and relationship selection. Labels are presentation-only and notes cite graph sources.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Views store purpose, area, ordered members and relationship selection. Labels change display text only. Notes cite graph sources.

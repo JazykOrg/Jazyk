@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-pxpm
+statement: Engine tests use temporary or in-memory projects and leave the source checkout unchanged.
+entities:
+- ent:repository-validation
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Tests never change the source checkout. They work on temporary or in-memory projects, so a full `cargo test` leaves `git status` as it found it.

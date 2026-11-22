@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-5mn9
+statement: A worker receives general server instructions, specific begin-batch prompt or ledger package, and tool-level guidance, with the most specific guidance taking precedence.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'The prompting lives in three places, most specific wins: server instructions carry the loop, each `begin_*` reply carries the batch''s own assembled prompt (or the package, for binding and generation), and each tool description names what to call next.'

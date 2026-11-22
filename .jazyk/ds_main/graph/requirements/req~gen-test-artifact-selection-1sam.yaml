@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-test-artifact-selection-1sam
+statement: Validate all selected set prerequisites before tests. A durable input fingerprint captures facts, bindings, tasks' shared receipts and current files across suspension. Recheck inputs before and after each observation and final reporting; changed or unknown input evidence requires a new explicit run.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    All affected sets' build prerequisites finish after validation, before verification. A shared
+    receipt is usable only while its test, requirement, criterion, and implementing
+    hashes remain current. After the builds, the job retains an input fingerprint for
+    all selected tests. It covers their bindings, criterion and requirement facts,
+    judgment context, implementing and support file bytes, test artifact bytes, and
+    project configuration. The durable
+    cursor keeps that fingerprint across suspension. A restored result without an
+    input fingerprint fails closed. The job checks every selected input before each
+    observation, after execution before recording evidence, and before returning its
+    report. A later test command or task product cannot refresh an earlier observation.
+    Changed inputs fail visibly and require another explicit run. Normal build
+    prerequisites remain unchanged.

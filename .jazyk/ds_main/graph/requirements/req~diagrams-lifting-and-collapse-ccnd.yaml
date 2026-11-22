@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-lifting-and-collapse-ccnd
+statement: Collapsed nodes link to the entity card and Inside level. Overview references may link to sequence renderings.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: Views nest. A collapsed node carries the same PlantUML link every rendered entity carries, the link to its card (`[[../../docsgen/entities/<slug>.md]]`, [drill-down](#drill-down)); the card's `Inside` section is the level the collapse hid. A view carries no link to another rendering, the `overview` kind's `:ref:` steps to the sequence views they reference being the one exception.

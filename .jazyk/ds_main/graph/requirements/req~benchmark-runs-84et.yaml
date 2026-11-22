@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-84et
+statement: Benchmark task discovery, edits, and container snapshots use the sandbox project without falling back to the active project.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Task discovery, task edits, and container snapshots use this sandbox project. They cannot fall back to the project running the benchmark.

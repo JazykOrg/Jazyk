@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-jsg0
+statement: Goal completion and failure get rows with justifications or reasons. settle_pairs uses one counted row with per-pair results and distinct goal events.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:build
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    A `mark_goal_done` call flows as a row titled by the goal (`resolved
+      g:reconcile-section:docs/orders.md#/orders/holds`) with the justification as its
+      output; `mark_goal_failed` the same, titled `failed`, with the reason. A
+      `settle_pairs` call is one row titled by its count (`settled 6 pairs`) with the
+      per-entry results as its output; the `goal` events behind it stay one per pair.

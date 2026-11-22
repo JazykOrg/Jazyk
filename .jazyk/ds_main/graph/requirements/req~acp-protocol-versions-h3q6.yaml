@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-protocol-versions-h3q6
+statement: ACP tool delivery uses injected MCP; progress consumes notifications rather than pending prompt responses, and repeated call IDs upsert. Unknown enumerated values are tolerated.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/protocol-versions
+  quote: |-
+    The internals are modeled on protocol version 2 even while the wire speaks version 1:
+
+    - Tools reach agents only through injected MCP servers. Jazyk never relies on the
+      protocol's file system or terminal methods toward agents; version 2 removes them.
+    - Progress is consumed from the update stream, not from the pending `session/prompt`
+      response.
+    - Tool calls are treated as upserts by id, and unknown enum values are tolerated.

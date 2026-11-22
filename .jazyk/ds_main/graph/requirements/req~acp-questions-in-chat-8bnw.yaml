@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-questions-in-chat-8bnw
+statement: Freeform and answer-option replies are journaled. The agent acts on the returned handling contract and resolves or refines the diagnostic.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    an `answer` option or freeform text is recorded on the node, and the tool's
+        reply hands the handling contract to the same agent: act on the reply with the
+        session's tools, then `resolve_diagnostic` (or `update_diagnostic` to refine the
+        question and leave it open). The commit journals an `answer` entry.

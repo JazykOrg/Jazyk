@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-nq2m
+statement: Without an accepted prose rewrite a fact edit takes the decree path.
+entities:
+- ent:semantic-graph
+- ent:documentation
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'When no proposed rewrite is accepted, the edit falls through to the decree path: the compiler never rewrites a source document without an accepted proposal.'

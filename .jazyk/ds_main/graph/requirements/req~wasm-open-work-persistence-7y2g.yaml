@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-open-work-persistence-7y2g
+statement: Application persistence provides tab-close and crash durability. Open-work events refresh board and workers without advancing committed generation.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/open-work-persistence
+  quote: Tab-close and process-crash survival require the application's persistence adapter; an in-memory engine alone does not promise disk durability. Open-work events refresh Board and worker visibility without advancing graph generation.

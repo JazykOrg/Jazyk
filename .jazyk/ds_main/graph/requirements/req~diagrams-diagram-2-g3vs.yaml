@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-2-g3vs
+statement: The reference component diagram shows Order Service using Stock API.
+entities:
+- ent:order-service
+- ent:stock-api
+edges:
+- a: ent:order-service
+  b: ent:stock-api
+  type: dependency
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-2
+  quote: 'OS --( S : use'

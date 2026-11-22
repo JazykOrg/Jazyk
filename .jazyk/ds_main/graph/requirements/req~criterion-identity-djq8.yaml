@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-identity-djq8
+statement: A criterion ID uses its owning requirement’s document stem or x for no document, independent of the criterion’s source section. It hashes the requirement ID and statement.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/identity
+  quote: '`crit:<stem>-<hash>`, the stem of the owning requirement whatever section the criterion''s own quote sits in, so a requirement''s criteria read as one family (a session once found `crit:expenses-24` between `crit:policies-10` and `-11`); stem `x` only when the requirement has no document either. The hash is of the requirement id and the statement ([identifiers](../model.md#identifiers)).'

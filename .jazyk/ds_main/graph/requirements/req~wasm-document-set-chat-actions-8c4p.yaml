@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-document-set-chat-actions-8c4p
+statement: Project chat lists every document set. Writers can preview/save selection and call compile_document_sets using explicit IDs or all dirty sets. Readers retain read-only tools.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/document-set-chat-actions
+  quote: A project chat lists all document sets. A writer can preview and save their selections and call `compile_document_sets`, which the `compile` skill lists ([skill-gated tools](./agent-workflows.md#skill-gated-tools)). Reader sessions keep read-only tools. The compile action accepts explicit set IDs or all dirty sets.

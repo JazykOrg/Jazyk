@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-8ebr
+statement: A Jazyk sub-agent runs its own conversation on its parent’s task alongside the parent, delivers its final reply to the parent and can have children within limits.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: Jazyk's own agents can start sub-agents. A sub-agent is another agent run with its own conversation. It works on a task its parent gives it, beside its parent, and its final reply is delivered back to the parent. A sub-agent can start sub-agents of its own, within the [limits](#limits).

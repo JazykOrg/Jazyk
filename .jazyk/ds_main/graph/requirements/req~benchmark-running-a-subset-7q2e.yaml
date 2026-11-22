@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-running-a-subset-7q2e
+statement: Passing case names to jazyk benchmark restricts grading to those cases.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/running-a-subset
+  quote: '`jazyk benchmark [case...]` grades only the named cases (e.g. `jazyk benchmark density reuse`), for iterating on one failure without paying for the full set.'

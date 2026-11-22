@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-watching-edits-7m2m
+statement: When native events are absent, edit detection compares fingerprints between calls and await_changes polls every two seconds.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: 'Without native file events (`watching: false`, e.g. a hosted in-memory workspace), `recent_edits` still finds edits by comparing fingerprints between calls, and `await_changes` falls back to its 2 second poll.'

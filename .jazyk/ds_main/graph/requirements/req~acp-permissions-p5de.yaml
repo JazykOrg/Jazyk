@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-permissions-p5de
+statement: ACP chat forwards permission requests to the requesting GUI or IDE user. Prompt cancellation cancels unanswered permission requests.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:gui
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/permissions
+  quote: |-
+    Chat sessions forward permission requests to the user: the GUI shows them in the
+      pane, the proxy passes them through to the IDE. An unanswered request cancels with
+      the prompt.

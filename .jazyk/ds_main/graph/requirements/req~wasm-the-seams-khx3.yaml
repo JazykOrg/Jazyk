@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-seams-khx3
+statement: Portable modules preserve shared signatures and io::Result while VFS delegates to the native filesystem or one in-memory tree per browser module. Use VPathExt for portable path checks.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams
+  quote: Three modules carry everything the two targets do not share. Each mirrors the `std` surface the crate actually uses, with the same signatures and the same `io::Result`, so a call site reads the same on both targets. - `crate::vfs` is the filesystem. Natively it delegates to `std::fs`. In a tab it is an in-memory tree, one per module instance. `Path::exists`, `is_dir`, and `is_file` are inherent methods and cannot be intercepted, so they travel as `VPathExt::vexists`, `vis_dir`, and `vis_file`.

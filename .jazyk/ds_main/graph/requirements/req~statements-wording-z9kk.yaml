@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-z9kk
+statement: State-changing responses carry transitions whose states come from documents. The creation event names the initial state.
+entities:
+- ent:requirement
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: When the response is a state change, the requirement also carries a `transition`; its states come from the documents, never invented, and the event that creates the subject names its initial state. See [transition](../model/requirement.md#transition).

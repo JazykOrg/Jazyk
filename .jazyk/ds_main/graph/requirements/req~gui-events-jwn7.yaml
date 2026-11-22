@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-jwn7
+statement: Each journal opened goal emits goal.opened with cause and originating batch, and each resolved goal emits goal.resolved with generation and justification. Failures and parking travel with board changes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`goal.opened`: one goal joined the board. Carries the goal, its cause (generation, mutation, `via`), and the batch that opened it when a session did. One event per entry in a committed changeset''s `opened_goals`. - `goal.resolved`: one goal left the board resolved. Carries the goal, the generation, and the justification. One event per entry in `resolved_goals`. Failures and parkings are state changes on the card and travel as `board.changed`.'

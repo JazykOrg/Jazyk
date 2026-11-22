@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-scfy
+statement: Editing a quote-provenanced fact via diagram, inspector, or chat uses the requirement and fact dual-write tools.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Edit a quote-provenanced fact through a diagram, the GUI inspector, or chat. The fact''s provenance names the sentence, so the edit is a dual write ([dual-write tools](../frontends/acp.md#dual-write-tools): `revise_requirement`, `add_requirement`, `retract_requirement`, `edit_fact`).'
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    A fact with quote provenance lives in the prose; the graph carries its compiled form
+    and the verbatim quote. A chat edit must move both or neither. The four tools are the
+    chat form of the [edit paths](../compiler/compilation.md#edit-paths):

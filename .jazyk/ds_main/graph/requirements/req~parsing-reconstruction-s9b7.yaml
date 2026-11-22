@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-reconstruction-s9b7
+statement: Stored raw reconstructs clean text faithfully and lossy formats approximately.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/reconstruction
+  quote: |-
+    `raw` is stored verbatim so documents can be rebuilt from the graph. Clean text formats
+    reconstruct byte-faithfully. Lossy formats (e.g. PDF) reconstruct approximately. This
+    keeps the graph a faithful mirror of the sources, not a summary of them.

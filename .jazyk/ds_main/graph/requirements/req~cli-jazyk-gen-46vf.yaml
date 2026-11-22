@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gen-46vf
+statement: CLI gen develops implementation and tests together using the agent’s chosen order and existing bindings, writes within selected deliverable sources and records a ledger manifest.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: 'It runs `generate` goals without an exhaustive binding phase first: each entity''s source and tests develop together in one bounded session. The coding agent chooses their order and reuses existing bindings. Implementation is written into the [deliverable](../compiler/project-settings.md#generation), within the set''s `source`, and recorded as a manifest in the [ledger](../consumers/gen.md#the-ledger).'

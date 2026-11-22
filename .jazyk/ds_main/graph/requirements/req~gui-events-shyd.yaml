@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-events-shyd
+statement: Pending-change events represent verification and unclaimed-file counts. Bind and generate counts travel with board changes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`pending.changed`: the verification worklist or the [unclaimed report](../consumers/bind.md#the-unclaimed-report) changed size. Bind and generate work sits on the board, so its counts travel as `board.changed`.'

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-cascade-wh65
+statement: Deliverable edits make rows with changed implementing file hashes stale-code. A rerun records current verification evidence.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/the-cascade
+  quote: |-
+    Hand edits to the deliverable flip exactly the rows whose `files` hash moved
+    to `stale-code`. Reruns update verdicts; when the test passes, the requirement is
+    `verified`.

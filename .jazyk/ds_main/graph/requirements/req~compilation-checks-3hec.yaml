@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-3hec
+statement: Mechanical instance conformance flags undeclared attribute names, while value and link conformance are judgment.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Conformance, the mechanical part: `nonconformant-instance` when an instance carries an attribute name its type does not declare. Value and link conformance is [`conform-instance`](./goals/conform-instance.md)''s judgment.'

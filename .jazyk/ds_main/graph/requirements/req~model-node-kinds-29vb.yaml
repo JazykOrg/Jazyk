@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-29vb
+statement: Views are authored and store diagram membership. Commit recomputation does not create diagrams.
+entities:
+- ent:semantic-graph
+- ent:diagram
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'View: the stored half of a diagram: which nodes one diagram includes, never how it looks. All views are authored. Commit recomputation never creates a diagram.'
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams
+  quote: A view is an explicitly authored diagram node. Only a model session or a human creates it. Relationships and state machines remain computed facts. No default view is created at commit.

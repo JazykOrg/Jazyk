@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-what-is-an-entity-sppf
+statement: Model domain concepts with a free-form stereotype. Syntax tokens, placeholder phrases, function names and implementation technologies belong in requirement wording rather than standalone entities.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/what-is-an-entity
+  quote: 'Entities are domain concepts: a system, a service, an interface, a type, a field, a product, an actor, a character, a department. What kind of concept an entity is lives in its free-form `stereotype`, so one node kind carries what would otherwise be a kind per concept. Entities are not syntax artifacts: - not file paths or directory names, - not CLI flags or option names, - not markdown constructs (a heading, a table, a link), - not generic fragments ("the system", "the input"), - not operation or function names (`createUser`, `addProduct`): what the system does is a requirement on the entity that does it, never an entity of its own, - not technologies, languages, or third-party tools the system is built with (React, Go, PostgreSQL). Those belong in the requirement''s statement text: "The gateway is built with Go" references the entity `gateway` only.'

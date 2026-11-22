@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-obligations-and-70e3
+statement: A single obligation can span consecutive sentences or recur across documents. One requirement retains every supporting source location.
+entities:
+- ent:requirement
+- ent:extraction
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/obligations-and-locations
+  quote: One obligation may be stated across consecutive sentences or repeated in several sections and documents. Store one requirement with every supporting source location.

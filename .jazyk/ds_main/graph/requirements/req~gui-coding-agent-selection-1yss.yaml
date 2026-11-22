@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-1yss
+statement: Agent discovery lists embedded and configured ACP options, checks executable presence, and reports readiness and setup without inference, downloads or login changes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: '`GET /api/agents` lists the embedded agent and configured ACP profiles. Discovery checks executable presence without starting inference, downloading adapters, or changing login. Installed does not mean authenticated. Each entry states its readiness and setup action.'

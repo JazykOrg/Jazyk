@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-2fte
+statement: A diagnostic edit answer records its pair judgment. A waiting or deleted pair writes no decision, and substantial revisions invalidate earlier hashes.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: An `edit` option's answer on a pair's diagnostic is that pair's judgment and writes the decision the same way ([answers](./model/diagnostic.md#answers)). A goal that leaves the board without a resolution (a pair waiting under the cap below, a side deleted by another goal) writes no decision. A requirement revised in substance again no longer matches any of its decisions, so every candidate derives again.

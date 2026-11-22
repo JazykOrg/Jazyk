@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-frontends-1rn5
+statement: Jazyk frontends embed the compiler.
+entities:
+- ent:jazyk
+- ent:compiler
+sources:
+- doc: docs/main.md
+  section: /jazyk/frontends
+  quote: Frontends embed the compiler and expose the graph to different consumers.

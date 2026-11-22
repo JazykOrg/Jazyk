@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-file-management-yhq2
+statement: File moves leave absolute URLs, code, prose, external documents and binary links untouched. The response lists changed files and deletion leaves references in place.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/file-management
+  quote: Absolute web URLs, code examples and prose mentions are unchanged. Documents outside the project and binary document links cannot be rewritten. The response lists updated files and these limits are shown before a move. Deleting a file does not delete references to it.

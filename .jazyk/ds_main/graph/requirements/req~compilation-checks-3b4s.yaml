@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-3b4s
+statement: Coverage checks flag suspicious non-normative sections and leave unprocessed sections as pending work.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Coverage: `suspicious-non-normative` for a `non-normative` section whose text still looks normative ([coverage](#coverage)). Unprocessed sections are pending compiler work, not document diagnostics.'

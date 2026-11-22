@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-asset-classification-v26q
+statement: Classification clears section coverage and changes the section tree after other staged provenance edits. Quoted facts must relocate or be explicitly retracted, and requirement-derived mentions follow surviving requirements.
+entities:
+- ent:parser
+- ent:graph-store
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    Classification replaces the section tree and clears its coverage. The replacement
+    sections need reconciliation. Before changing a document to an asset, relocate or
+    retract every fact quoting that document. These mutations can share the
+    classification changeset. Requirement-derived entity mentions follow the live
+    requirements. A retracted or relocated requirement leaves no cached quote that
+    blocks classification. The commit applies classification after the fact
+    mutations and rejects a change that would strand quoted provenance. Classification never deletes facts implicitly.

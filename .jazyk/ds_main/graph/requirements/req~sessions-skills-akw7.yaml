@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-skills-akw7
+statement: Unloading the last node of a kind deactivates its skill. Reloading reactivates the same payload; open goal-kind skills stay active.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '- Inactive: unloading the last loaded node of a kind marks the kind''s skill inactive. The text already in context stands, the index line shows `(inactive)`, and the skill keeps its chars and its cap slot. Loading a node of that kind again re-activates the skill without re-rendering it. A goal kind''s skill never goes inactive while its goal is open.'

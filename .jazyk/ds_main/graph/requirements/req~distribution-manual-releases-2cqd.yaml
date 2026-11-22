@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-2cqd
+statement: A first npm publication credential requires publish permissions for all six packages including creation, and can be a short-lived token with two-factor bypass. Account authentication alone is insufficient. EOTP requires credential correction or interactive authentication.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Initial publication requires npm permission for every package name. `NPM_TOKEN` can hold a short-lived publishing credential. Enable `Bypass two-factor authentication` when creating it. Grant `Read and write (publish and stage)` access to all six package names, including permission to create them on initial publication. Successful account authentication does not confirm publishing permission. `EOTP` requires correcting the credential or interactive authentication.

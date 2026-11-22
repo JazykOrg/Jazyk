@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-entity-cards-1yr3
+statement: Cards preserve children, level links and relationship summaries without an authored diagram. A card marks a leaf only when the entity lacks children.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/entity-cards
+  quote: Context and inside diagrams are optional. A node with children and no diagram says that no authored diagram is available and retains child and level links. Only a node with no children is a leaf. Relationship summaries remain available without a picture.

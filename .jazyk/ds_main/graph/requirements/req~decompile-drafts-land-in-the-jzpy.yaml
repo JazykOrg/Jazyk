@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-drafts-land-in-the-jzpy
+statement: Submitting a draft writes Markdown selected by the docs glob. The draft path stays project-relative without traversal, and its content has one H1 and no em dash. Normal section reconciliation compiles it.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/drafts-land-in-the-docs-tree
+  quote: |-
+    There is no shadow tree and no second pipeline. `submit_draft` validates the draft
+    (exactly one H1, no em dash, a project-relative path with no `..` that the docs glob
+    includes) and writes it as a normal file under the docs glob. The compiler picks it
+    up like any hand-written document: sections, dirty set, `reconcile-section` sessions,
+    the graph.

@@ -1,0 +1,9 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:build
+name: Build
+parent: ent:jazyk
+mentions:
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: A build brings the [graph](./model.md) in line with the documents

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-agent-setup-ke6z
+statement: The registration uses jazyk on PATH when it resolves to this binary and an absolute path otherwise, warning that relocation invalidates the entry.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'The command in every entry follows the [registration rule](./acp.md#registration): `jazyk` when that name on `PATH` is this binary, the absolute path otherwise, with a warning that the entry breaks when the binary moves.'

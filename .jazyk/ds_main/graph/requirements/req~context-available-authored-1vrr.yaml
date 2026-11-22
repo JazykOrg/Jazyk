@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-available-authored-1vrr
+statement: Entity loads include diagram summaries and explicit view loads read full definitions within budget.
+entities:
+- ent:context-engine
+- ent:diagram
+sources:
+- doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Default entity loading includes summaries, not full diagram definitions. Explicit view loading reads a definition within the existing budget.

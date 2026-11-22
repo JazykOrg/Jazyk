@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-goal-board-t6n5
+statement: The board derives goals from documents, the graph, decisions, sources, and the ledger without storing the board.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: 'The board is the set of goals derived from disk: the documents, the graph, its decisions and sources, and the ledger. It is never stored.'

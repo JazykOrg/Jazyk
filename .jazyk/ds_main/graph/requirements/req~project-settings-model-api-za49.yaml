@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-model-api-za49
+statement: Shared GDK formats requests and parses responses. Preserve opaque provider items outside visible text, reasoning and summaries. Summary is display data rather than continuation evidence.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: The shared GDK formats requests and parses complete responses. The harness retains provider output separately from visible text because the GDK projection can omit opaque fields. Text, reasoning, and provider summaries have separate event channels. Summaries are display data, never a substitute for continuation items.

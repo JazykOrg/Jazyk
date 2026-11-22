@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-3wd9
+statement: The GUI accesses the graph store.
+entities:
+- ent:semantic-graph
+- ent:gui
+edges:
+- a: ent:semantic-graph
+  b: ent:gui
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> GUI;
+- doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: starts a loopback HTTP API over the [graph store](../compiler/graph.md), a live event stream, and the [language server](./lsp.md) over WebSocket.

@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-view-tools-e80y
+statement: View reads are bounded by filters and paging. Suppressions require a reason and current area hash, never waive sourced obligations, and can be removed explicitly.
+entities:
+- ent:mcp-server
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `list_views({entity?, area?, kind?, offset?, limit?})` returns bounded summaries
+      and definitions. Entity matching includes participation and area context.
+    - `list_diagram_suppressions({})` reads active or expired decisions and measures.
+    - `suppress_diagram_coverage({id, reason, expectedAreaHash})` stages a reasoned
+      decision for a heuristic finding. Source-backed obligations cannot be waived.
+    - `unsuppress_diagram_coverage({id, reason})` removes the decision.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-g1kb
+statement: Source files store section title, kind, order, parent, raw text and hash plus a coverage map.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'Each source file under `sources/` holds: - `sections`: map of internal reference → `title`, `kind`, `order`, `parent`, `raw`, `hash`. - `coverage`: map of internal reference → `state`, `note`, `claimedBy`. See [coverage](./compilation.md#coverage).'

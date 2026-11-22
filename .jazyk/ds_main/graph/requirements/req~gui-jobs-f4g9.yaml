@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-f4g9
+statement: CLI compile, check, gen and test use the same transcript format with source cli instead of a job identifier.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Every build leaves a transcript, whichever frontend ran it: the CLI `compile`, `check`, `gen`, and `test` commands persist the same file (the metadata line carries `source: cli` and no job id), so the activity panel also lists builds that ran outside the GUI. See [CLI](./cli.md).'

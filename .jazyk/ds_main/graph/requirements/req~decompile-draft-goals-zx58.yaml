@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-draft-goals-zx58
+statement: Drafts use project documentation style and extractable statements of objectively observable code behavior.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    - Write prose sections stating the obligations the code observably carries, in the
+      project's documentation voice. Statements must be extractable: the draft is compiler
+      input like any other document ([statements](../compiler/concepts/statements.md)).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-r3w1
+statement: The bind package carries the contract, statement, quote, reason, test suggestion, medium, build, entity file references and recorded test execution conventions.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'The contract rides the `begin_binding` reply as `instructions`, with the package: the statement, the quote, the reason, the suggested test name, the decided medium and build when they exist, the entity''s recorded files, the ledger''s recorded conventions (the run commands, the files other rows name: the toolchain and command style to reuse, never an assertion style, and a `testConventionsNote` says so, since an earlier row''s test that read a descriptive object literal once read as the convention to follow),'

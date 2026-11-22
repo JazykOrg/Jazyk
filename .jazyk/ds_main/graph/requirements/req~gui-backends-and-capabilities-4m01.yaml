@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-4m01
+statement: The capabilities API publishes project-opening mode, document access mode, and whether events stream, are pushed, or require a refresh.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`projects`: `list` (the server''s recent projects and a path input), `bundled` (the demo''s examples), `folder-picker` (the browser backend''s File System Access flow). - `docs`: `read` or `write`. - `events`: `stream` (the [event stream](#events)), `pushed` (trace events and chat events posted from work running in the page), `refetch` (no stream; the app refetches after every write).'

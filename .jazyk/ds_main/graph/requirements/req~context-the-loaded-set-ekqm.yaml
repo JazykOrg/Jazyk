@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-ekqm
+statement: Alignment loads one budgeted item with section operations, identities, previous anchors and ranked candidates. A body handle handles truncation and load can recover it after compaction.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: '`alignment:<document>` loads the pending alignment block as one budgeted item. It carries section operations, anchor identities and statements, previous locations and quotes, and ranked candidates with their excerpts. A truncated block exposes a `body` handle. `load` can reload the block after compaction.'

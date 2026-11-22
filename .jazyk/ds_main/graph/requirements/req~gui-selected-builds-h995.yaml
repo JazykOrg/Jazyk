@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-h995
+statement: A new selected request merges into a queued job with the same kind, set and steps. An unselected request widens it to the whole set.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: A queued job of the same kind, set, and steps takes the new items into its selection. A request without a selection widens it to the whole set.

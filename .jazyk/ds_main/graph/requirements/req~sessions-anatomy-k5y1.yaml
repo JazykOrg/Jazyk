@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-anatomy-k5y1
+statement: A new session starts with fresh context. Preview shows the rendered prompt and tools provide the rest of the model evidence.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: A session starts with fresh context. Nothing carries over from an earlier session except the graph itself, so a retry is a clean run, and what the model saw is exactly what the prompt and the tool replies rendered ([preview](#preview)).

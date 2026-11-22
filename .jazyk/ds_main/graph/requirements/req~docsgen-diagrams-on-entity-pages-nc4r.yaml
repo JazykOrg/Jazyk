@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-diagrams-on-entity-pages-nc4r
+statement: Entity pages embed relevant authored diagrams and show view identity, purpose, members and sources in captions.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagrams-on-entity-pages
+  quote: Entity pages embed relevant authored diagrams only. Captions name the view ID, kind, purpose, members and sources.

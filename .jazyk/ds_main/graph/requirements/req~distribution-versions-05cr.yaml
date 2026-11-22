@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-versions-05cr
+statement: One version string is reported by the CLI, API ping, MCP/LSP serverInfo and Cloud.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/versions
+  quote: Every build names its version in one string. `jazyk --version`, `jazyk version` ([cli](./cli.md#jazyk-version)), `GET /api/ping`, the MCP and LSP `serverInfo`, and Jazyk Cloud report the same string.

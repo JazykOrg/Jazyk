@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-xwzk
+statement: Build spend is added to the current disk value under the store lock.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`spent`: `{sessions, rounds, tokens}`, the budgets the builds used. A build adds its spend to the value on disk under the store lock, never to an earlier copy.'

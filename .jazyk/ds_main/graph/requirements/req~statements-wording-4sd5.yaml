@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-wording-4sd5
+statement: Reword an existing requirement through update_requirement with its ID. Deleting and recreating a key triggers instability detection.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Rewording an existing requirement is `update_requirement` on its id, never a second upsert. A key deleted and recreated across builds is `unstable-extraction`; see [flip detection](../reconciler.md#flip-detection).

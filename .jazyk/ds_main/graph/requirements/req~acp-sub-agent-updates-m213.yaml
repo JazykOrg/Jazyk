@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-m213
+statement: A sub-agent turn ends with a usage_update containing stop and status/text result, using the defined stop values.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A turn ends with a `usage_update` carrying `_meta.jazyk.agent.turnEnd`:
+      `{stop, result: {status, text}}`. `stop` is `end_turn`, `cancelled`,
+      `max_turn_requests`, or `error`.

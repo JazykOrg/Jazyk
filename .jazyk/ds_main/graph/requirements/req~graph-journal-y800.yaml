@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-y800
+statement: Unreadable journal entries are skipped with a per-process warning, and do not make the store read-only.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: 'An entry that does not parse is skipped with one warning naming the file (`[jazyk] warning: journal entry ... skipped`), once per process. The journal is the trail, not the graph: a torn entry makes nothing read-only ([writes and unreadable files](#writes-and-unreadable-files)), but it is never silent, since a missing generation hides a cause from `jazyk ripple` and a spend from the cost report.'

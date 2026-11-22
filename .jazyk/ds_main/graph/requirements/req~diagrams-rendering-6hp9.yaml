@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-rendering-6hp9
+statement: PNG is generated from SVG on demand and capped at 8192 pixels on the longer side.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: '`.png` is rasterized from the `.svg` only when a surface asks for one (at most 8192 pixels on the longer side, scaled down past that), and is written beside it.'

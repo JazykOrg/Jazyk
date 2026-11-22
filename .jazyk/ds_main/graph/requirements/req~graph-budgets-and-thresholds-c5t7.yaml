@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-c5t7
+statement: The build cap is eight times distinct goals plus 64 sessions. Document quality thresholds are 6000 characters per section and 40 sections per document.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: the build cap (8 × the distinct goals derived so far in the build + 64 sessions), the document quality thresholds (6000 characters per section, 40 sections per document),

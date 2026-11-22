@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-ces7
+statement: The terminal prints the board summary before sessions start.
+entities:
+- ent:build
+- ent:cli
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Derive the board. The terminal prints the summary first ([`jazyk compile`](../frontends/cli.md#jazyk-compile)).

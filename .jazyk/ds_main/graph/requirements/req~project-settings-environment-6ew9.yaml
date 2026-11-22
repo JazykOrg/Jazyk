@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-6ew9
+statement: Nonempty, nonzero JAZYK_VERBOSE records verbose trace events with full loaded sets and raw payloads.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_VERBOSE`: when set to a non-empty value other than `0`, emit verbose [trace events](./sessions.md#trace-events) including full loaded sets and raw payloads.'

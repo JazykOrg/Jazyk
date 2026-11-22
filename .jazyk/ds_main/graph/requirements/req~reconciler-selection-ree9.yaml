@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-selection-ree9
+statement: A selected build derives readiness, link levels, alignment and GC cones from its selection. Unselected goals retain state and do not form batches or consume retry limits.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/selection
+  quote: 'A [selected build](./compilation.md#selected-builds) computes readiness over its selected goals alone. Tier counts, link levels, alignment, and GC cones count only goals in the selection, so a dirty section outside it holds no selected goal. A goal outside the selection is never ready: its readiness reads `outside the selection` and it forms no batch. Its state does not change, so it is neither parked nor failed by the build. A session cap that parks the remaining work parks only selected goals.'

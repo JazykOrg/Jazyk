@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-mwcc
+statement: A genuinely flat level may fail the abstraction goal with a concrete reason.
+entities:
+- ent:containment-level
+- ent:scheduler
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: Declining is honest work. A level that is genuinely flat (nine peers with no cohesion) fails the goal with that reason rather than inventing tiers.

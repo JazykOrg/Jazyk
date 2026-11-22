@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-ajew
+statement: The renderer reads the graph store.
+entities:
+- ent:semantic-graph
+- ent:renderer
+edges:
+- a: ent:semantic-graph
+  b: ent:renderer
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> Renderer;

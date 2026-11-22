@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-yxcx
+statement: The commit sweep dissolves a derived grouping with fewer than two children, reparents its children to its parent, and leaves a tombstone redirect.
+entities:
+- ent:grouping
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'The dissolve rule: a derived grouping with fewer than two children dissolves in the deterministic sweep at commit. Its children reparent to the grandparent and a tombstone redirect stays, so anything holding the old id still resolves.'
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- Dissolve. A derived grouping with fewer than two children dissolves: its children reparent to its parent (the grandparent) and the entity tombstones with a redirect to its parent. Below two there is nothing to judge. The deterministic sweep applies this rule at every commit, journaled as a sweep mutation; a session applies it early with `dissolve_entity`, which refuses a stated entity (`stated-entity`: revise the documents instead). See [the sweep](../graph.md#the-sweep).'

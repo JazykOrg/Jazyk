@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-obsolete-requirement-jy72
+statement: The loader ignores old requirement facets and the next save omits them without bumping store version.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/obsolete-requirement-fields
+  quote: Requirement files may carry an obsolete `facets` field. The loader ignores it. The next save omits it. No store version changes for this removal. Store version 7 still upgrades only version 6; earlier stores retain the archive policy.

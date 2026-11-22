@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-provenance-4sys
+statement: Derived and decreed entities, requirements, and attributes open human-blocked ratification goals.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: Ratification pressure pushes every fact toward `quote`. A `derived` or `decree` fact on an entity, a requirement, or an attribute opens a blocked [`ratify` goal](./goals/ratify.md) and rides in the verdict's `blocked` count.

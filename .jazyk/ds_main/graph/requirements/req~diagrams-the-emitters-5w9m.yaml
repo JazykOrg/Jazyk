@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-5w9m
+statement: Display names are entity names. PlantUML aliases use distinct stable encodings of entity IDs.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'Display names are entity `name`s. Where PlantUML needs an identifier beside a quoted name, the emitter derives an alias from the entity id, stable across builds. Distinct ids never share an alias: `ent:a-b` and `ent:a_b` are two elements.'

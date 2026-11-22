@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-lifting-and-collapse-ag5e
+statement: Lifting is recomputed over parent chains at render time, and the inspector exposes concrete edges with their requirement quotes.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'Lifting stores nothing. It is render-time aggregation over `parent` chains, so it cannot drift. The lifted arrow''s justification is the set of concrete edges beneath it: the GUI inspector lists them on click, each walking to its requirement and quote.'

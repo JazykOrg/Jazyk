@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-6e4y
+statement: Prose rewrites stage atomically with graph mutations and skip when old text no longer matches. Successful edits absorb new hashes and preserve line endings.
+entities:
+- ent:graph-store
+- ent:documentation
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: '`edit_doc_prose` rewrites one text run in one document section. It is never staged alone: the [dual-write tools](../frontends/acp.md#dual-write-tools) pair it with the graph mutation it carries, so the prose and the graph move in one changeset. At apply time the old text must still be present, or the pair skips with a report: a document edited underneath loses the edit, never its consistency. The applied edit re-parses the document and absorbs the new content hash and section hashes into the same commit, so the edit does not dirty the document it just reconciled. Any other anchor in the section whose quote stops locating goes stale the normal way; the safety net is ordinary dirty-section work. An `old_text` of empty inserts `new_text` after the section''s last sentence, which is how a ratification proposal lands. The edit keeps the document''s line endings: in a CRLF document the section locates the same way and the inserted text takes CRLF.'

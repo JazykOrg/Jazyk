@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-g1d5
+statement: Composite views use the first member as the boundary, its children as parts and relevant relationships as connectors.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `composite` | one entity (the boundary) | the first member as the boundary, its children as parts, connectors from relationships among the parts and crossing the boundary | structural, edges |'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-9h2k
+statement: The finish tool commits validated graph changes or records binding, generation or verification evidence and names the next ready work.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '4. Finish: `done` runs the batch gates and commits the changeset, `record_binding` records the row, `record_generation` records the manifest, `run_tests` and `record_verdict` record verdicts. The reply names the next ready batch or row, so the loop chains without re-listing.'

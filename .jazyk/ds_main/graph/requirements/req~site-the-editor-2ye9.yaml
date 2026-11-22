@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-the-editor-2ye9
+statement: The public site deploy script and workflow publish jazyk.org. Editor deploy ownership belongs to Jazyk Cloud.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/the-editor
+  quote: The private repository owns [editor deployment](https://github.com/JazykOrg/jazyk-cloud/blob/master/docs/editor/deployment.md). Its local extraction is reviewed before a live-site handoff. This repository's `site/deploy.sh` and site workflow own jazyk.org only.

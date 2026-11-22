@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-checkpoints-p757
+statement: Suspension stops each running turn at its next durable boundary without reporting a result. Parent and child turns suspend together.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: A suspension stops every running turn at its next durable boundary. The parent and its sub-agents suspend together. A suspended turn reports no result.

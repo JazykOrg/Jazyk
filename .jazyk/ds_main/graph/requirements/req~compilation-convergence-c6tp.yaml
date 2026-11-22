@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-c6tp
+statement: A refused verdict write reports unsaved with its reason and cannot report successful convergence.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'A build whose verdict write is refused ([concurrency](./graph.md#concurrency)) reports `unsaved` with the reason and is not converged, whatever its verdict: the verdict never reached `local/build.yaml`. Printed as `converged (not saved: store-moved: ...)`.'

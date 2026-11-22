@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-1yw7
+statement: Changing a requirement statement marks its derived criteria stale. Ledger staleness compares current requirement and criterion statement hashes with the hashes at recording.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    criterion it verifies and the requirement above it. A changed requirement statement
+    marks its derived criteria [stale](../compiler/model/criterion.md#fields). The ledger
+    compares the current requirement and criterion statements with the recorded hashes.

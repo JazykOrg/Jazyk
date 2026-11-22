@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-drill-down-w9bh
+statement: Containment supports navigation independently of authored diagrams. A missing view does not make an entity a leaf.
+entities:
+- ent:containment-level
+- ent:diagram
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/drill-down
+  quote: Containment supplies navigation regardless of authored diagrams. Cards and level pages list children, parent, siblings, relationships, and relevant authored views. A missing view never makes an entity a leaf.

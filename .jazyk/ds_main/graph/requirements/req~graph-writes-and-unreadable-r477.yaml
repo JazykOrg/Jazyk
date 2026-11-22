@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-writes-and-unreadable-r477
+statement: Store writes atomically replace destination files from flushed sibling temporary files. Directory sync precedes and follows the build status commit point.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: Every file the store writes (a node file, a decision, a source, a journal entry, `local/build.yaml`) lands through a sibling temporary file renamed into place, so a reader or a crash never sees a half-written file. The temporary file is flushed to disk (`fsync`) before the rename, and the directories the renames landed in are flushed before and after `local/build.yaml` is written, so a crash never leaves an empty file or a commit point ahead of the files it covers.

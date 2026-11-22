@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-cwc0
+statement: Eligible scaffolding and ignore files follow the normal source, ownership and path boundaries, while the shared file role policy excludes other hidden paths.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Project scaffolding under `.github` and `.gitignore` files can be implementation
+      or support files. They follow the same source selection, ownership, and path
+      boundaries as other deliverable files. Other hidden paths remain excluded by
+      the shared [file-role policy](../compiler/document-sets.md#matching-and-file-roles).

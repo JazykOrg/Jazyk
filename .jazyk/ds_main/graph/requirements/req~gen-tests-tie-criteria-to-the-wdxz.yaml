@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tests-tie-criteria-to-the-wdxz
+statement: Binding waits for the derive-criteria goal when a requirement has no criterion.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    When a requirement has no criterion, `bind`
+    waits on `derive-criteria` ([tiers](../compiler/reconciler.md#tiers)).

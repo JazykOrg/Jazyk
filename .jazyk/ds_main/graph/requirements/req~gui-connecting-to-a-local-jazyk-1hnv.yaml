@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-connecting-to-a-local-jazyk-1hnv
+statement: The GUI local backend provides jobs, LSP, agent execution, rendering and access to disk alongside standalone browser modes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: 'The page works without a server: the demos, browser projects, and folders need none. The server adds what a tab cannot do: every job kind, the language server, an agent, rendering, and the disk.'

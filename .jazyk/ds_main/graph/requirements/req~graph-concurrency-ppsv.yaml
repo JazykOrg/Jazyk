@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-concurrency-ppsv
+statement: A store-level write rejects a later committed generation with store-moved, while a changeset rebases or reports a conflict.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A writer commits against the generation it loaded. Under the lock it re-reads the generation ([the generation](#the-generation)). A store-level write (a verdict, a status write, a sweep) refuses with `store-moved` when another writer landed first, so a store held in memory never overwrites commits it has not seen; the caller reloads and retries. A changeset instead rebases onto the newer generation, or reports a [commit conflict](#commit-conflicts).

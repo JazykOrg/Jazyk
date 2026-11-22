@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-xm79
+statement: Decree retraction restores prior field facts or removes the decreed node, repairs affected references and closes pending ratification.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: '`retract_decree` undoes one decree. A node created by decree is deleted, journaled with the retraction as reason; quoted requirements that referenced a retracted entity re-point to its parent, and an entity that holds children dissolves as `dissolve_entity` would, the entry carrying the `dissolve_entity` mutation with the children moved ([retract](./goals/ratify.md#retract)). A field decreed over a quoted fact returns to the prior value and source recorded in the decree''s journal entry. The open `ratify` goal closes with the record it stood on.'

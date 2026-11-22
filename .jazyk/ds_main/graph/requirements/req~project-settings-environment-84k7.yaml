@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-environment-84k7
+statement: JAZYK_ACP_MCP selects stdio or HTTP. Unset or auto uses the peer’s advertised HTTP capability, with stdio fallback.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_ACP_MCP`: the transport of the serving injected into [worker sessions](../frontends/acp.md#worker-sessions), `stdio` or `http`. Unset (or `auto`), the choice follows the agent''s `initialize` reply: HTTP when it advertises `mcpCapabilities.http`, stdio otherwise ([MCP over HTTP](../frontends/mcp.md#mcp-over-http)).'

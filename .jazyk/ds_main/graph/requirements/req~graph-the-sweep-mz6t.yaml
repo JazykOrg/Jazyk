@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-mz6t
+statement: The sweep prunes mentions without a live locating quote and attributes whose quoted sections are gone.
+entities:
+- ent:graph-store
+- ent:entity
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: An entity mention is pruned when its section is gone or its quote no longer locates in it (a stale mention leaks statements the documents no longer make into later loaded sets). Quoted attributes pointing at removed sections are pruned.

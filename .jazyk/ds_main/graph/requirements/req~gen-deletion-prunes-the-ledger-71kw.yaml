@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-deletion-prunes-the-ledger-71kw
+statement: Recording generation prunes every ledger row whose requirement is absent, regardless of which entity the call records.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/deletion-prunes-the-ledger
+  quote: |-
+    - `record_generation` prunes every row whose requirement id is absent from the graph,
+      whatever entity the call records. The manifest never needs to name a dead
+      requirement to bury it; absence from the graph is the signal.

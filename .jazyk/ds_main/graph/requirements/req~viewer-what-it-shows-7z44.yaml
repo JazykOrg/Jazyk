@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-what-it-shows-7z44
+statement: Requirement and relationship cards expose stored IDs, statements, provenance, structural details and contributing requirements.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Requirements: id, the `statement`, the entities it references, the provenance (the `source` quote, or the `derived` or `decree` record), its `edges` when declared, and its `transition` when present. - Relationships: id, members, and each contribution group (direction, `type`, cardinality, the contributing requirement ids). Derived nodes, shown as stored. See [derived data](../compiler/graph.md#derived-data).'

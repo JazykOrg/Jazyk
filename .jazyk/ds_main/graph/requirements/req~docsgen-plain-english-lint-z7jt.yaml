@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-plain-english-lint-z7jt
+statement: Project settings declare prose lint rules for terminology and writing style.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/plain-english-lint
+  quote: 'Projects declare lint rules in prose in [project settings](../compiler/project-settings.md#docs). E.g.: - terminology bans: never call it a `basket`, the term is `shopping cart`, - style rules: a requirement names its actor, no passive voice.'

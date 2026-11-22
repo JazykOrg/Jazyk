@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-bxk4
+statement: Selected line ranges are one-based and inclusive and include overlapping full sections. A fenced block range selects its containing section.
+entities:
+- ent:build-selection
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: 'A document path with `lines` (`[first, last]`, one-based, inclusive) selects the sections whose lines overlap the range. A heading section covers its heading line up to the next heading. A range inside a fenced block selects the section that holds the block. Selecting part of a section selects the whole section: the section is the unit a session reconciles.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-s33v
+statement: Entity type-definition opens its generated card at line zero, while definition opens the prose mention.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Go to type definition on an entity: the entity''s card at `<out>/derived/docsgen/entities/<slug>.md`, at line 0. Definition stays the defining mention in the prose; the type definition is the walk. From the card the reader clicks through levels and diagrams in the editor''s markdown preview, every link relative under the out directory.'

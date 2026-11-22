@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-b64k
+statement: Mark a section non-normative only after confirming sentence by sentence that it contains no obligation.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'Non-normative is the exception, not the default. A section is non-normative only when no sentence in it passes the test above: navigation pages that only link elsewhere, glossaries defining outside-world terms, changelogs, roadmap wish lists. A glossary entry that states what a part does is a requirement wearing a glossary''s clothes; extract it. The counterweight: an entry that only fixes vocabulary ("X is the term for Y") states no obligation and mints no entity, and a section that declares itself non-authoritative and defers to the pages that own its facts is non-normative; definitions the owning pages already state are not extracted twice. Lists of operations, properties, or rules are never non-normative; see [enumerations](#enumerations). Before marking a section non-normative, re-read it sentence by sentence; if any sentence is about the subject, the section is not non-normative. Coverage states'

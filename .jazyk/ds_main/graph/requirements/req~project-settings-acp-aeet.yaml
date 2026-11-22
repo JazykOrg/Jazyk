@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-acp-aeet
+statement: The default downstream ACP profile is embedded. Its built-in launch is jazyk agent with file serving enabled; claude, codex and opencode are also built in.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: '`agent`: the name of the profile to use. `embedded` is built in: it runs `jazyk agent` with `serve_files = true` and needs no profile. `claude`, `codex`, and `opencode` are built in too ([agents](../frontends/acp.md#agents)).'

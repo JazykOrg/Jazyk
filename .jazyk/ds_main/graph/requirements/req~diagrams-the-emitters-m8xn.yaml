@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-m8xn
+statement: An authored state view selects a subject machine, then renders its initial state and lines for transitions and their labels.
+entities:
+- ent:renderer
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`state`: the derived state machine of the view''s subject entity: `[*] -->` the initial state, one `from --> to : trigger [guard]` line per transition. An authored state view selects the entity whose machine it shows ([derivation](./model/state-machine.md#derivation)). E.g.:'

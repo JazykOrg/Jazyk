@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-b547
+statement: Unreadable control YAML uses defaults without releases. Before updating it, preserve the old content under control.yaml.bad and warn naming both paths.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A `control.yaml` that does not parse reads as the project defaults with no releases, and it is never overwritten: the next write (a release, a mode change) first moves it aside to `control.yaml.bad`, replacing an older one, and warns naming both files, so the human''s text survives for repair.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-serving-1v5a
+statement: Goal tools resolve or fail goals by their gates.
+entities:
+- ent:mcp-server
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: The [goal tools](./tools.md#goal-tools) are how a session resolves or fails a goal; the serving checks each claim against the kind's gate.

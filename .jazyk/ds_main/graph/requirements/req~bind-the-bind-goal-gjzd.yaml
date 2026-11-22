@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-gjzd
+statement: Binding uses a falsifiable programmatic assertion where possible, or an llm criteria file where it cannot.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: When no falsifiable programmatic assertion exists, the kind is `llm` and the artifact is a [criteria file](./gen.md#criteria-files-for-llm-tests).

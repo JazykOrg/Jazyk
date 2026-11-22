@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-declarative-prose-rrgg
+statement: Store separate composition and technology obligations that can fail independently with the same verbatim source when appropriate.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Statements of composition and technology choice are obligations too, and one sentence often carries several that can fail independently. Record one requirement per obligation, all sharing the same verbatim quote (see [granularity](#granularity)).

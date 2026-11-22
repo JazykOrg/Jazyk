@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-dhqy
+statement: Static site publication triggers independently when site files change.
+entities:
+- ent:repository-validation
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: The [static site](./site.md#hosting) publishes independently when its own files change.

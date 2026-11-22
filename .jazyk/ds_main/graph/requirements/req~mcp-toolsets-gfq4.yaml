@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-gfq4
+statement: The benchmark toolset runs agent benchmark cases in sandbox stores and applies the deterministic grader, writing its result to machine-wide history.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp benchmark`: the agent under test performs the [benchmark cases](../benchmark/benchmark.md#agent-run-benchmarks) against sandbox stores and is graded by the same deterministic checks as an endpoint run. Built to hand a subagent: the serving is self-contained and touches no project state beyond the machine-wide history its report appends.'

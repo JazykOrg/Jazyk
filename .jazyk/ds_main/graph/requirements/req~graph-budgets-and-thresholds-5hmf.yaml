@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-budgets-and-thresholds-5hmf
+statement: Subagent limits allow depth three, four active children per conversation, and eight running subagents per process or engine. A wait defaults to 60000 ms and caps at 300000 ms.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The sub-agent limits are registry constants too: `AGENT_MAX_DEPTH` is 3, `AGENT_MAX_CHILDREN` is 4 running sub-agents per conversation, `AGENT_MAX_RUNNING` is 8 running sub-agents per agent process or engine, and `AGENT_WAIT_DEFAULT_MS` (60000) and `AGENT_WAIT_MAX_MS` (300000) bound a wait for sub-agents ([limits](../frontends/subagents.md#limits)).'
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/limits
+  quote: '`AGENT_MAX_DEPTH`: 3. A sub-agent at depth 3 has no `spawn_agent`. - `AGENT_MAX_CHILDREN`: 4 running sub-agents per conversation. - `AGENT_MAX_RUNNING`: 8 running sub-agents per agent process or engine. - `AGENT_WAIT_DEFAULT_MS`: 60000. `AGENT_WAIT_MAX_MS`: 300000.'

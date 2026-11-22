@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-111v
+statement: MCP HTTP closure first closes the ACP session, then stops the listener, retains staged work and finishes the transcript.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: The server stops when the session closes. Jazyk closes the session first (the agent tears its client down), then stops the listener and retains staged work, as end of input does on a stdio serving. The transcript finishes.

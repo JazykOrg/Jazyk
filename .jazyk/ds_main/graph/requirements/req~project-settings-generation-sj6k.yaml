@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-generation-sj6k
+statement: Legacy gen.deliverable is accepted and ignored. Tools use project root and source patterns without writing that setting.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '`deliverable`: accepted and ignored. An older file may still carry it, but no tool writes it, and generation always uses the project root and the set''s `source`.'

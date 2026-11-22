@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-fj1h
+statement: Done runs gates before commit, which applies mutations, updates projections, records decisions and journals resolved and opened goals.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'and `done` runs the batch gates. The changeset commits: mutations applied, derived data recomputed, diagrams rendered, journal entry written with its resolved and opened goals, the resolved goals'' decisions written.'

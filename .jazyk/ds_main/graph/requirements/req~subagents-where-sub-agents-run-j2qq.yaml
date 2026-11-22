@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-where-sub-agents-run-j2qq
+statement: A sub-agent runs the shared runtime in process with its own conversation, serving and open batches.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/where-sub-agents-run
+  quote: Sub-agents run in process. Each runs the shared [agent runtime](../compiler/agent-runtime.md#sub-agents) with its own conversation, its own serving, and so its own [open batches](../compiler/control-plane.md#workers-and-open-work).

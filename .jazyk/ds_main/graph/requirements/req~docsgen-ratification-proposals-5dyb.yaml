@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-ratification-proposals-5dyb
+statement: A commit records ratification-pending and provenance-pending for a derived or decreed fact and opens its human-blocked ratify goal. The diagnostic prompt holds its proposed sentence and target.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: 'A fact with `derived` or `decree` provenance is invented until the documents state it ([provenance](../compiler/model.md#provenance)). The commit that lands such a fact files one `ratification-pending` diagnostic on it and writes the `provenance-pending` change record the blocked [`ratify` goal](../compiler/goals/ratify.md) derives from ([ratification proposals](../compiler/model/diagnostic.md#ratification-proposals)). The diagnostic''s `prompt` is the proposal: the sentence the documents should gain, and where it goes. Docsgen owns the composition, run in the same commit, by these rules:'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gui-5ttk
+statement: CLI gui starts the loopback API, events and LSP over WebSocket and opens the external editor with the server port and session token. No-open prints the address.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gui
+  quote: '`jazyk gui [--port N] [--no-open] [--watch] [--gui-url URL] [--no-token] [--dev]` starts the [GUI](./gui.md)''s server: the JSON API, the event stream, and the language server over WebSocket, then opens the editor page at [jazyk.dev](../site.md#the-editor) with the port and the token in the address, so the page connects to this server ([connecting to a local jazyk](./gui.md#connecting-to-a-local-jazyk)). The binary carries no page. `--no-open` prints the address instead of opening the browser.'

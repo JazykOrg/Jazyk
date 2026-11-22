@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-d3te
+statement: Unpinned pairs are admitted by descending score with target-order ties. Waiting candidates retain findings and can replace lower-scoring pairs after a commit.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- The rest follow by score, highest first, ties by target. The score is the neighbor score above, the same from either side. A pair whose side already holds `pairs-per-requirement` open pairs waits; it is no goal until a slot frees, and its finding stands. - A re-derivation after a commit opens the best waiting pairs into the slots the resolved ones freed. A commit that brings higher-scoring candidates to a saturated side can send an open pair back to waiting; nothing is lost, its finding stands, and the loop treats the vanished goal as unresolved.'

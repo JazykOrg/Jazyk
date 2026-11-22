@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-diagrams-on-entity-pages-gzam
+statement: Docsgen selects diagrams from authored nodes without inferring their IDs from entity names or scopes.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagrams-on-entity-pages
+  quote: The output does not infer a diagram ID from an entity name or scope.

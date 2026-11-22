@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-gzbv
+statement: Readiness considers only selected goals. Outside work retains its state and counts in the verdict.
+entities:
+- ent:build-selection
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: '[Readiness](./reconciler.md#selection) is computed over the selected goals alone. Goals outside the selection keep their state and stay on the board with the readiness `outside the selection`. They count in the verdict as usual, so a selected build that empties its selection reports `incomplete` while other work stays open.'

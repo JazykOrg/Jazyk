@@ -1,0 +1,9 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:compile-goal
+name: Compile goal
+parent: ent:jazyk
+mentions:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Compile goals

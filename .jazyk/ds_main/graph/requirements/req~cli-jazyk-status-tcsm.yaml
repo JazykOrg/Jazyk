@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-tcsm
+statement: Status warns when ledger medium disagrees with recorded test commands.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: the medium warning, when the ledger's medium and the recorded run commands disagree ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)),

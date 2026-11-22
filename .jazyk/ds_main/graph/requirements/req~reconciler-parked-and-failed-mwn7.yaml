@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-parked-and-failed-mwn7
+statement: Park reasons distinguish caps, retries, endpoint failure, reopen loops and flips across status and trace surfaces. A cancellation parks nothing further.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: 'The park `reason` says which road ran out, in the words the trace uses: the retry (`left open after 4 attempts in session b12-3`), the build cap or the `--sessions` limit, the dead-endpoint breaker with the last error, a reopen cycle (`reopened-after-resolve: ...`), or a flip (`cross-class flip: ...`, `reparent flip: ...`). A cancelled build keeps the goals it parked before the stop and parks nothing for the stop itself. The reason rides wherever a parked goal is shown while its build lives: `jazyk explain` (a `parked:` line), the whole-build report of `jazyk ripple`, the board''s goal payload (`parkedReason`), and the `parked` list of `GET /api/status`.'

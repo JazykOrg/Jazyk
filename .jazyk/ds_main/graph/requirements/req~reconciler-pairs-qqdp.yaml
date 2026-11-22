@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-pairs-qqdp
+statement: Transitions of one subject with different endpoints stay out of the pair pool. Identical endpoints and subject qualify with a score bonus of two.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- two transitions of one subject with different `from` or `to` never pair: they are siblings of one state machine, distinct by construction, and the machine''s checks (`nondeterministic-transition`) judge their conflicts; six transition bullets of a hiring page once opened twenty-eight pairs, every one consistent. - a pair whose requirements both carry a `transition` with the same subject and the same `from` and `to` qualifies on its own and scores two more: a restated transition is the likeliest duplicate (`expenses-1` against `expenses-15`, one sentence in the opening paragraph and one in the steps).'

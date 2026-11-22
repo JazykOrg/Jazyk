@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-input-processing-decisions-qhmd
+statement: Input mode survives byte changes. The stored hash guards classification, while the current hash reopens reconciliation when bytes change.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/input-processing-decisions
+  quote: Unlike content judgments, the processing mode survives byte changes. `sha256` records the bytes at classification and guards the write. The input inventory's current byte hash reopens reconciliation when those bytes change. The decision's old hash never makes current bytes look reconciled.

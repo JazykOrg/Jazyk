@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-7h6d
+statement: A docsgen run writes one requirements page per live entity under derived/docsgen. Missing and merged entity pages are pruned; redirects identify surviving entities.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: A docsgen run renders one human-readable document per entity into `<out>/derived/docsgen/<entity-slug>.md`. `jazyk docsgen` renders the same pages on demand ([CLI](../frontends/cli.md#jazyk-docsgen)). A page whose entity is absent from the graph is pruned, so a link never lands on a dead page; a merged entity's page is pruned with it and the redirect names the survivor ([mutations](../compiler/graph.md#mutations)).

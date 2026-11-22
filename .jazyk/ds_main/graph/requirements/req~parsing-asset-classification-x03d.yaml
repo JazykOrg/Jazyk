@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-asset-classification-x03d
+statement: Reconcile can classify its document or a linked selected input and stage until done. Standalone chat can commit immediately. Both check byte hash; parser failures do not prevent external classification.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    A reconciliation session can classify its own document or a selected input linked
+    from its document. Conversational graph writes can classify selected inputs too.
+    Outside an open batch, chat commits the classification immediately without
+    `begin_goals` or a compile release. Inside a batch, classification stays staged
+    until that batch commits. The tool checks the current byte hash in both paths.
+    A parsing failure does not prevent
+    classification through referring prose or conversational tools.

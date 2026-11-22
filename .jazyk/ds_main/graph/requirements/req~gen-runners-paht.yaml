@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-runners-paht
+statement: Each LLM criterion receives its own judgment. Mixed rows preserve independent programmatic results, and headline evidence never transfers to a different criterion.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    Every bound LLM criterion receives its own verdict. The verification package
+      includes all criteria files. The agent records an explicit list when there are
+      multiple LLM criteria; the built-in runner judges them separately. A mixed row
+      retains independent programmatic report evidence. Neither path copies a headline
+      verdict onto a different criterion.

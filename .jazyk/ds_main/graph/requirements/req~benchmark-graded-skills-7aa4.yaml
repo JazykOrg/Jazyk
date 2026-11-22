@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-7aa4
+statement: Pair judgment grades reporting contradictions and cross-document duplicates with both requirements retained.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: '- Pair judgment (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): two statements that cannot both hold are filed as `contradiction` naming both, and one obligation stated in two documents is filed as `duplicate-requirement` with both requirements kept, never deleted. See [rejudge-pair](./cases/rejudge-pair.md).'

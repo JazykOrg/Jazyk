@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-hints-rcys
+statement: Load the authored diagram and matched entities; use existing relationships and source references as evidence and guidance for the target view kind.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/hints
+  quote: Load the authored diagram and each query match. Existing relationships and source references provide the evidence. Diagram guidance follows the target's kind.

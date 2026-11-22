@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-chat-sessions-z1z9
+statement: Chat supplies read, workflow, dual-write, diagnostic, and project tools. Conversational edits use dual writes and compiler mutation requires an open batch, its message scope, gates and atomic commit.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions
+  quote: |-
+    A chat session is an open conversation with the agent about the project. The injected
+    `chat` serving carries the read tools, the compilation, binding, generation, and
+    verification lifecycles, the [dual-write tools](#dual-write-tools),
+    `update_diagnostic`, `answer_diagnostic`, and the [project tools](#project-tools),
+    and compiler write tools guarded by an open goal batch. Conversational edits use
+    the dual-write tools. Explicit compilation resolves the scheduled batches with
+    their write tools, goal gates, and atomic commit.

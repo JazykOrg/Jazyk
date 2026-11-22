@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-nsam
+statement: Next lines name the command for first build, human decisions, ready graph or ledger work, release-gated work and failure explanation, or report current sync and waiting work.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`next:` lines, one per owed action, naming the command that moves the board: the first build when none has run, the goals blocked on a human with the `answer` command for the first of them, the ready goals with the command that runs them (`compile` for graph goals, `gen` and `test` for ledger goals), the gated goals with the `release` that approves them, the failed goals with the `explain` that shows the reason. With nothing owed the line says the graph reflects the docs, or points at `explain` when open goals all wait on something.'

@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-session-store-yrd4
+statement: Load restores stable proxy conversation ID, chat choice and available transcript. The proxy creates a distinct downstream session and carries completed history on the next human prompt. A missing transcript starts fresh with a note.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    The proxy restores its stable conversation ID and recorded chat selection. It
+      creates a fresh downstream session, replays the store to the client, and carries
+      completed conversation context on the next human prompt. It never forwards the
+      proxy's ID as an agent's native session ID. A missing transcript still loads,
+      with a note saying it starts fresh.

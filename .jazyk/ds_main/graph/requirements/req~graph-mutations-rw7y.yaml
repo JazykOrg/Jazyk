@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-rw7y
+statement: Relationships and state machines derive from graph facts.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'Relationships, state machines have no mutation at all: they are [derived data](#derived-data).'

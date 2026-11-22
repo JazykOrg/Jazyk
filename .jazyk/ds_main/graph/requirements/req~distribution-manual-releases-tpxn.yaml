@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-tpxn
+statement: Find drafts before tag publication and require existing versions to match prepared bytes. Published content is immutable; retries reuse retained artifacts.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: Drafts are located through the release list before their tag is published. Existing versions must match the prepared bytes. Published content is never replaced. Rerun failed jobs to reuse retained artifacts after partial publication.

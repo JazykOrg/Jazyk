@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-review-and-author-06g8
+statement: Diagram review uses explicit authored views and existing semantic facts.
+entities:
+- ent:diagram
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/review-and-author-diagrams
+  quote: Diagram review uses explicit authored nodes and existing semantic facts.

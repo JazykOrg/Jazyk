@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-the-ide-proxy-p16z
+statement: The proxy forwards downstream updates and namespaces its own added tool call IDs.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    Updates pass through verbatim. Jazyk decorates where it has something to add, and
+      its own additions use namespaced tool call ids so they never collide with the
+      agent's.

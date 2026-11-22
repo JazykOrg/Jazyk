@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-repeated-calls-875s
+statement: Completion and ledger recording tools are exempt from repeat limits. Current file hashes, ownership and evidence still govern recording.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: '`done`, `mark_goal_done`, `mark_goal_failed`, `record_generation`, and `record_binding` are exempt. Repairing files after a rejected record legitimately repeats the same manifest or binding, even after several earlier refusals. Recording still checks the current files, hashes, ownership, and evidence. The embedded agent''s failed-call bound still stops consecutive failures.'

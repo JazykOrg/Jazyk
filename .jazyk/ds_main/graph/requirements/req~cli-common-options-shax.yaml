@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-common-options-shax
+statement: The out option selects the set output directory and requires a set selector. It refuses project metadata or another set’s store.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/common-options
+  quote: '`--out DIR`: the out directory (default `.jazyk/<set-id>/`). It requires `--set` and never names project metadata or another set''s store.'

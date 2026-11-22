@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-monitor-w9vm
+statement: Watch acts on the same trigger through the internal build loop. Monitor explains release gating and wakes again when the release lands.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: '`watch` is the same trigger wired to the internal loop instead; the notice an agent reads is the goal batch the internal loop would run. In `manual` [mode](../compiler/control-plane.md#modes-and-releases), gated goals print as "awaiting release" instead of prompting the agent to begin, and the notice fires again when the release lands. `--once` waits for a goal that is actually claimable, so a released click is what makes it exit.'

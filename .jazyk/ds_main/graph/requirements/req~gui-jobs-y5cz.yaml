@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-y5cz
+statement: A job panic produces a failed result containing the panic message and the worker continues to the next job.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'A job whose run panics ends `failed` with the panic message as its result, and the worker goes on to the next job: nothing stays `running`.'

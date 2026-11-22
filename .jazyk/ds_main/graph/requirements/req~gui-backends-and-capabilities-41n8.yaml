@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-41n8
+statement: Capabilities describe whether the backend offers an embedded, external, or absent agent. The editor offers a model chooser when its browser worker lacks an in-page model.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`agent`: `embedded`, `external`, or `none`. Without an agent the chat column shows build threads only and says why. In a tab, `embedded` is the [chat loop in the worker](./wasm.md#chat) on the page''s model. It holds whether or not that model is ready; `model` says which, and while it is not `in-page` the chat column offers the model chooser in place of the prompt box.'

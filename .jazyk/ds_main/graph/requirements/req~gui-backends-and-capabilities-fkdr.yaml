@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-fkdr
+statement: Capabilities specify LSP and selection support, and advertise the offered job kinds including workflow and build. The editor derives decorations from graph mentions and quotes when LSP is unavailable.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`lsp`: whether `GET /lsp` exists. Without it the editor derives the same decorations from the graph''s mentions and quotes on the client. - `jobs`: the job kinds the backend advertises, from `workflow`, `build`, `compile`, `gen`, `verify`, `audit`, `decompile`, and `benchmark`. - `selection`: whether compile and workflow jobs take a [selection](#selected-builds).'

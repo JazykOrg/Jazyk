@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-wn24
+statement: The unauthenticated `GET /api/ping` endpoint returns the application name, binary version, editor protocol version and project root. Port discovery identifies the occupying project when it can.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: '`GET /api/ping` answers without a token. The response contains the app name, version, editor protocol version, and project root. A server per project is normal, so when the default port is busy the startup line probes the occupant and names which project it serves.'

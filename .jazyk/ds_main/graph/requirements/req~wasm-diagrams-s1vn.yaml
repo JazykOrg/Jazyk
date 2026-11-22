@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-diagrams-s1vn
+statement: Native-only SVG/PNG conversion shares PlantUML emission and preparation across targets. View reads always carry current PlantUML and reuse seeded SVG only if the adjacent source matches exactly.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/diagrams
+  quote: The compiler's SVG and PNG converters stay native. Its PlantUML emission, lifting, collapse, over-limit handling and renderer preparation run on both targets. `GET /api/views/{id}` always carries the current PlantUML. It reuses a seeded SVG only when its adjacent PlantUML exactly matches current emission.

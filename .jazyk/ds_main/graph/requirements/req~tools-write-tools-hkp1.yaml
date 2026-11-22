@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-hkp1
+statement: Deleting a requirement permits dangling view or derivation references, which derive retrace. The sweep removes unsupported mentions.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `delete_requirement({id, reason})`: allowed while views or `from` lists reference the
+      requirement; the references left dangling derive `retrace`. The sweep
+      prunes the mentions the requirement carried
+      ([garbage collection](./graph.md#garbage-collection)).

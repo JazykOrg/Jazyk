@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-chat-input-admission-eyrv
+statement: Chat input admission takes messageId, expectedTurnId and text. Snapshots and transcript events retain identity, sequence, state and delivery mode, and conflicting reuse of a message ID fails.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: '`POST /api/chat/sessions/{id}/inputs` accepts `messageId`, `expectedTurnId`, and `text`. Inputs retain their identity, sequence, state, and delivery mode in snapshots and transcript events. An ID reused with different content fails.'

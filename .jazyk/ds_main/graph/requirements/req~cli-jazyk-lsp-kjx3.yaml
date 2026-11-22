@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-lsp-kjx3
+statement: The LSP stdio option is accepted for client compatibility and does not alter transport.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-lsp
+  quote: '`--stdio` is accepted and changes nothing: LSP clients append it to name the transport (the VS Code client library does), and a server that refused it would crash on every start.'

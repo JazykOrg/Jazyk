@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-acp-kd56
+statement: A profile without a command only overrides session count, inheriting the first launching project/global table or same-named built-in. Refuse a name without any matching launch.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: 'A table without `command` launches nothing of its own: the profile launches as the first table of that name with a `command` (project, then global) or as the built-in profile of that name. Only its `max_sessions` applies. A name with neither has no command and is refused.'

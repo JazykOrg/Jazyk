@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-brc2
+statement: The compiler files diagnostics against a decree it cannot overwrite. GC-derived facts use the ratification path too.
+entities:
+- ent:semantic-graph
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The compiler never overwrites a decree; it files diagnostics against it. Derived facts a GC session creates (`abstract-entity`'s new parents) take the same path.

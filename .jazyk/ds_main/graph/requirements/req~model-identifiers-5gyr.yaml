@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-5gyr
+statement: Entity IDs use their creation-time name slug and a name-seeded hash suffix on collision. Rename preserves the ID.
+entities:
+- ent:semantic-graph
+- ent:entity
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Entity: `ent:<slug>`, the id slug of the name at creation time. When that id is taken, `ent:<slug>-<hash>`, with a hash seeded by the name. E.g. `ent:shopping-cart`, `ent:shopping-cart-4f7a`. A rename keeps the id, so the slug can go stale. That is expected.'

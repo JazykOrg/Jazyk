@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-scheduling-5a5y
+statement: Commits recompute facts, record decisions and journal resolved and opened goals with evidence. Input scanning uses current classifications.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Commit the changeset: derived data recomputes, the decisions the resolved goals asked for land, the journal entry records `resolved_goals` with their justifications and `opened_goals` with their causes ([commit](./sessions.md#commit)). - Scan inputs using the current persisted processing decisions. A classification can replace document sections with a blob or change its envelope. Never restore the build opening''s parsed snapshot over committed state.'

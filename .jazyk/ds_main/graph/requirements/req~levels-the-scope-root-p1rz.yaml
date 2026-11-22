@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-p1rz
+statement: A scope root uses the corresponding per-scope class or component view.
+entities:
+- ent:containment-level
+- ent:diagram
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: 'The scope root''s level view is the per-scope view: `view:component/<scope>` or `view:class/<scope>` by the kind rule in [level views](../diagrams.md#level-views).'

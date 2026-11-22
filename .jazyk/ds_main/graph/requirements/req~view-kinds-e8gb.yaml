@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-e8gb
+statement: Object views draw each instance and its type, include values, and omit instantiation from relationship links.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `object` | entities (instances) | one object per member, named `instance : Type` through its `instantiation` group, with its attribute values; links from every relationship group among the members except `instantiation` | `instances-per-object-view`, edges |'

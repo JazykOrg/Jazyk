@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-680s
+statement: Requirements reference at least one entity. An edge has distinct directional endpoints drawn from the requirement’s entities and an optional relationship type and cardinality.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: A requirement must reference at least one entity. - `edges` are directional (`a` acts on `b`), `a` and `b` are distinct, and both are among the requirement's own `entities`. `type`, when given, is a [relationship type](./model/relationship.md#types). The optional `cardinality` is `*`, a nonnegative count, or a range such as `0..1`, `2..3`, or `1..*`.

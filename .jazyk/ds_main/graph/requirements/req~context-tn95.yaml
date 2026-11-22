@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tn95
+statement: Loading is deterministic graph computation without model calls.
+entities:
+- ent:context-engine
+sources:
+- doc: docs/compiler/context.md
+  section: /context
+  quote: Loading is pure computation over the graph store. No LLM runs in the loading path, so loading is fast, deterministic, and cacheable.

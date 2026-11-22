@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-over-http-vhmw
+statement: Failure to bind the worker HTTP listener prevents session start and records a retryable or failed session. Successful setup records the HTTP address in trace. Client connection failures appear in agent updates.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'A server that cannot start fails the session before it is created: the trace carries `sessionFailed` with `session: mcp http serving: cannot bind 127.0.0.1: <error>`, and the batch retries or fails as any session failure does. A session that started over HTTP says so in its trace with one `note`, `mcp serving: http on 127.0.0.1:<port>`. An agent that cannot reach the serving reports the failure through its own update stream, so it reads as tool rows carrying the agent''s error, never as silence.'

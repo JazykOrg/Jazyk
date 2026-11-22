@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-em63
+statement: A set with a newer store reports store-newer and its refusal. Status exits one; scoped output shows that set’s refusal line.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: A set whose store is newer than this Jazyk is one line with its `store-newer` refusal instead (its state is `store-newer` in the sets summary, with the refusal in `error`), and `jazyk status` exits with 1 ([store version](../compiler/graph.md#store-version)). With `--set` on such a set it prints that line alone and exits with 1.

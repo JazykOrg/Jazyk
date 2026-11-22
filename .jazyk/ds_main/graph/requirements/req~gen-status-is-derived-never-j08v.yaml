@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-j08v
+statement: Mixed criterion evidence derives partial and opens generation work. After generation over current facts, remaining red tests produce a failing finding instead of rescheduling generation.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    5. Implementing files present and the criterion tests split, some passing and some
+       failing → `partial` (reason `criteria-failing`): the requirement is implemented in
+       part and the failing criteria are generation work, like an `unimplemented` row,
+       never a contradiction. A requirement whose criteria go past what the code enforces
+       (a Product with a name and a price that no constructor refuses without them) is the
+       common case. Generation gets one turn per set of facts: when the entity's ledger
+       entry records a generation over the current facts (its `factHash` equals the live
+       one and its implementing files remain in Source) and a criterion test is still
+       red after it, the row reads `failing` (reason
+       `criteria-failing-after-generation`), a finding for the author, not more generation
+       work. Without the rule a criterion that contradicts its neighbors (sort's example
+       that lists unsorted output) regenerated its entity on every build.

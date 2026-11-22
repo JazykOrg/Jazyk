@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-running-a-subset-abkt
+statement: A filtered benchmark prints verdicts and skips both capability grading and the history entry.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/running-a-subset
+  quote: Verdicts still print but a filtered run is never a capability grade; the history entry is skipped.

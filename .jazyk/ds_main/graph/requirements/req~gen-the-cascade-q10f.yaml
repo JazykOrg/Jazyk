@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-cascade-q10f
+statement: Generation can proceed despite missing or stale bindings without forcing a separate bind pass. Reuse valid tests; record reasons and fresh evidence when repairing unsupported implementation assumptions.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/the-cascade
+  quote: |-
+    Explicit
+    [binding](./bind.md) can inspect and re-anchor the row separately. Missing or stale
+    bindings open generation work without forcing that separate pass. Valid bound tests
+    are reused. Unsupported implementation assumptions are corrected with an explanation
+    and fresh evidence.

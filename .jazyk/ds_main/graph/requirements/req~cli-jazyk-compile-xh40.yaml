@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-xh40
+statement: The compile terminal output starts with the board summary, including counts by goal kind and the number of blocked goals.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Terminal output, in order: - The board summary first, once the documents are parsed and the board is derived: the goal count, the count per kind, and the blocked count.'

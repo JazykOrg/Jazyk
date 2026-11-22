@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-0txx
+statement: Derived state machines and sequence views recompute after requirements change without a session.
+entities:
+- ent:semantic-graph
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The recompute line is the payoff of derived data: the state machine and the sequence view followed the requirement without a session.'

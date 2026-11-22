@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-kb73
+statement: Raw deliverable reads return confined product bytes with the extension’s content type. Download links can authenticate with the token query parameter.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/deliverable/raw?path=`: one product file as its bytes, with the content type its extension names (the out directory''s types below, plus `image/jpeg`, `image/gif`, `image/webp`, `application/pdf`, and the Office types for `.pptx`, `.docx`, and `.xlsx`). This is what the [overview](#overview) renders a built artifact from and what its `Download` saves. The same confinement as the file read. A download link carries no bearer header, so the `token` query parameter authorizes it.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-dirty-set-pnt5
+statement: An anchor becomes stale if its quote is missing from the disk section. Dirty sections map to graph nodes through mentions and requirement sources.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- Anchors whose quote fails to locate in their section on disk join the stale anchors of their document. - Map dirty sections to affected graph nodes through mentions and requirement sources.'

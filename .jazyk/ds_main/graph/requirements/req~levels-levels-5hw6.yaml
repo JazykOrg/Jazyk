@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-5hw6
+statement: A scope’s top level consists of its parentless entities.
+entities:
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: The top level of a scope is its parentless entities.
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/levels
+  quote: the scope root (the parentless entities of a scope) is the top level

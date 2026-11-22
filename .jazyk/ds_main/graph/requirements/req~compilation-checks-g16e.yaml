@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-g16e
+statement: Unfinished work is counted in the verdict without creating a diagnostic.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Unfinished work files no diagnostic: it is open work, and the verdict counts it.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: 'Unfinished work files no diagnostic: a goal a build parked is open work the verdict counts ([convergence](../compilation.md#convergence)).'

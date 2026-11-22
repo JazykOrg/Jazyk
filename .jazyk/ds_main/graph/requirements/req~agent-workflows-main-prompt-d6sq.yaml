@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-main-prompt-d6sq
+statement: Render one Mustache policy using current document sets and use it for both managed AGENTS text and MCP initialize instructions. Capability and integration context follow without introducing another policy.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: '[`agent-main.mustache`](../compiler/goals/prompts/conversation/agent-main.md.mustache) is the single main policy template. The Mustache renderer fills in the current document sets. The rendered policy is identical in the managed `AGENTS.md` section and MCP `initialize.instructions` for the same project configuration. Serving capabilities and integration metadata follow it as separate context. They describe available operations and do not introduce a second policy.'

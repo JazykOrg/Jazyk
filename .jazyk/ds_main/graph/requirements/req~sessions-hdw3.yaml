@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-hdw3
+statement: One focused session runs one scheduler-selected batch against its resolved ACP executor.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: A session is one focused agent run over one goal batch. It is the only place a model touches the compilation process. The [scheduler](./compiler.md#the-scheduler) forms the batch from the [board](./reconciler.md#goal-derivation); the session executes as an [ACP worker session](../frontends/acp.md#worker-sessions) against the [executor](../frontends/acp.md#executors) the batch resolves to.

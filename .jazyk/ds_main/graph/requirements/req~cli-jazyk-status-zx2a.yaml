@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-zx2a
+statement: Measured session spend includes billed input and output tokens. It splits across resolved goals or across the batch if none were resolved.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'A `session` entry''s `tokens` is its measured spend: the tokens the endpoint billed, input and output of every round ([budgets](../compiler/sessions.md#budgets)), so the per goal, per requirement, and per criterion figures are costs, not output alone. The spend splits evenly across the goals the entry resolved (the goals of its `batch` when it resolved none).'

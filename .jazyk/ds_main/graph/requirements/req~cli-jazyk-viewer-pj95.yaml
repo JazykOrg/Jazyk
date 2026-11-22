@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-viewer-pj95
+statement: CLI viewer renders standalone HTML, default derived graph.html. An --out ending .html names the report and other values select the store output directory.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-viewer
+  quote: '`jazyk viewer [--out FILE]` renders the graph into one self-contained HTML file (default `<out>/derived/graph.html`). An `--out` value ending in `.html` names the report file. Other values select the store output directory. See [viewer](./viewer.md).'

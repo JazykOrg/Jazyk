@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-snippets-from-a-real-ksfc
+statement: A snippet reports the outcome, staged mutations, newly opened goals, sandbox path, and transcript path.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: The run prints the goal's outcome (resolved, failed with the model's reason, or aborted), the mutations staged, the goals the commit opened, the sandbox path, and the transcript path under the sandbox's `benchmark/trace/`.

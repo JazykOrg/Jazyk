@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-grouping-by-component-1c3b
+statement: Generation derives component groups from containment at batch time.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    Where the graph carries containment structure, the session is wider than the goal: a
+    component and its subtree generate as one group, in one session, so the parts of one
+    component are written together under one set of conventions. The group is derived from
+    the graph at batch time, never stored:

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-mutations-9154
+statement: The store mints IDs from natural keys. Mutations reference existing IDs and do not assign new IDs.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'The store mints ids from natural keys: `ent:<slug>`, `req:<stem>-<hash>`, `crit:<stem>-<hash>`, `view:<kind>/<slug>`, `diag:<rule>-<hash>`. No id carries a counter, so two branches that create different nodes never mint the same id, and two branches that extract the same statement mint the same one. A mutation never supplies a new id, only references existing ones. See [identifiers](./model.md#identifiers).'

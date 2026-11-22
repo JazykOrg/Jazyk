@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-4t6x
+statement: Decompilation work derives from the unclaimed report and an explicit release outside the compile goal board and its convergence verdict.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation
+  quote: |-
+    Decompilation stays outside the goal board: its work derives from the unclaimed report
+    and a release, never from the dirty set, and it never counts toward convergence.

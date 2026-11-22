@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-4meq
+statement: '`GET /api/docs/content` returns raw text, hash and compiler-independent broken-link diagnostics with zero-based UTF-16 positions for every occurrence.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/docs/content?path=`: the raw document text, its hash, and `linkDiagnostics` from the current text and project files. Each finding contains `rule: "broken-link"`, `severity: "warning"`, `target`, `href`, `message`, and `range` with zero-based `{line, character}` start and end positions in UTF-16. Every missing link occurrence has a range. These read-only findings need no compiled graph or model call and disappear when the target file exists.'

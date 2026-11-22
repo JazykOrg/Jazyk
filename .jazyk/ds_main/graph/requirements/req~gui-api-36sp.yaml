@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-36sp
+statement: Project-wide find reads UTF-8 project files up to 512 KB per file and 16 MB total. Input documents are searched by section, and compiled output is searched as graph nodes.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`file`: a project file, by its path (`path`), and by its text (`path` and `line`). Only UTF-8 files of at most 512 KB are read, at most 16 MB in all; document set inputs are left to their sections. Under `.jazyk/` only the project''s own files (`.jazyk/jazyk.toml`, `.jazyk/.gitignore`) are searched: the compiled state is searched through its nodes.'

@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-draft-goals-sj9t
+statement: Each inventory scope derives one draft-document goal. Its package contains unclaimed paths, excerpts, lint rules and the embedded drafting contract.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    Each inventory scope has one `draft-document` goal. Its package carries the
+    unclaimed paths, inventory excerpts, the project's
+    [lint rules](../compiler/project-settings.md#linting), and the embedded drafting
+    contract in `compiler/goals/prompts/decompile/decompile-contract.md`.

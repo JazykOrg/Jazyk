@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-rendering-08nq
+statement: Render one directed UML arrow per ranked contribution group with optional cardinality. Object views use instantiation for type names without drawing arrows.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/rendering
+  quote: 'Rendering happens in the emitters, never in the store. A view renders its members plus every relationship among them: - One arrow per ranked contribution group, drawn from `a` to `b` in the type''s UML notation, labeled with the cardinality when the group carries one. An `instantiation` group draws no arrow; the object view names the instance''s type from it.'

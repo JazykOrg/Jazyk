@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-pp6s
+statement: A sub-agent turn starts with its prompt in a user_message_chunk marked with the started turn metadata.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A turn starts with a `user_message_chunk` carrying the turn's prompt and
+      `_meta.jazyk.agent.turn: "started"`.

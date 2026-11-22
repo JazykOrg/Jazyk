@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-wc2d
+statement: Sweep deletions and dissolutions journal a GC generation, and diagnostic settlement journals a separate generation. Idle sweeps write nothing and the commit reply lists actions.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: What it did lands as entries of its own (`gc` for deletions and dissolutions, `settle-diagnostics` for the settles below), each a generation; a sweep with nothing to do writes nothing. The commit's reply lists the sweep's actions, so a serving or a frontend can say what a commit swept.

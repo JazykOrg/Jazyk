@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-89h3
+statement: The MCP scheduler uses the internal GC ordering when a ready GC batch matches the locality just committed.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'GC goals become ready as their cones settle ([compile and garbage collection](../compiler/compilation.md#compile-and-garbage-collection)). The board offers them in the same order the internal scheduler would, so an external agent runs the same bursts: a GC goal whose locality matches the batch just committed is the next batch.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-toolsets-agp3
+statement: A matcher repair applies to subsequent file, ledger and board calls. Checkpoints track the new hash and recover owned repairs while rejecting unrelated configuration changes.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: The same worker uses the updated selections on its next file, ledger or board call. Recovery checkpoints record that configuration hash. Resuming after an owned matcher repair accepts the saved configuration and preserves the session's work. An unrelated configuration change still refuses restoration.

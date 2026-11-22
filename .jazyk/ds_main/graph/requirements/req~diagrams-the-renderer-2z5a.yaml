@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-2z5a
+statement: The catalog’s default in-process PlantUML implementation uses plantuml-little 1.2026.2-4. Native builds use Graphviz through the transitive graphviz-anywhere 0.2.6 lockfile entry.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: '`plantuml-little = "=1.2026.2-4"`: a pure-Rust reimplementation of PlantUML with byte-exact SVG parity against the Java release, verified by its reference suite, covering every kind in the catalog. Native rendering uses the transitive `graphviz-anywhere` dependency, locked at `0.2.6` in `bootstrap/Cargo.lock`.'

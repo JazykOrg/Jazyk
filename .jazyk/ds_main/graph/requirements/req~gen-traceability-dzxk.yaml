@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-traceability-dzxk
+statement: A worker marks implementation sites using one marker comment with requirement ID and statement hash. Recording strips valid markers, records file, line and head, normalizes doubled prefixes and reports malformed markers left in the file.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    - Anchored sites in [the ledger](#the-ledger). While writing, a worker puts a
+      single-line marker comment directly above each implementing site: `req:catalog-3
+      hash:a1b2c3d4` in the medium's comment syntax, nothing else on the line. The marker
+      is a wire format, not part of the product: `record_generation` strips every marker
+      line from the written files and records each as a site on the requirement's row: the
+      file, the line, and `head`, the verbatim next significant line. A doubled prefix
+      (`req:req:catalog-3`) normalizes to one on strip; a marker-like line the strip
+      cannot parse (trailing text after the hash, a mangled id) stays in the file, anchors
+      nothing, and the record reply names it under `markerWarnings`. The deliverable
+      carries no Jazyk metadata; the binding lives in the out directory.

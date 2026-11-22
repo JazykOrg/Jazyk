@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-recompute-g298
+statement: Loaded related context traverses every relationship including instantiation. Generation sorts entities topologically by type direction and project management maps containment and blocking groups.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/recompute
+  quote: '- The `related` axis of the loaded set walks relationships, `instantiation` included. See [axes](../context.md#axes). - Consumers read the groups. Generation orders entities topologically over the contributions, each type with its own direction rule. Project management maps `composition` and `aggregation` to parent-child and `dependency` and `realization` to blocking links. See [generation](../../consumers/gen.md#order-from-relationships) and [project management](../../consumers/pm.md#graph-to-tracker-items).'

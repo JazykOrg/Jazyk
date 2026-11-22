@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-fields-7377
+statement: A criterion statement describes one concrete condition and outcome. Optional given, when, and then fields split that observation.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`statement`: one condition and its observable outcome, concrete values kept. Never a restatement of the requirement and never an implementation detail. - `given`, `when`, `then`: optional. The same condition split the way acceptance tests are written; `statement` stays the one line that carries it.'

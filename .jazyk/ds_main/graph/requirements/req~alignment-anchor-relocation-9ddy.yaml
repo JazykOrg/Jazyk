@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:alignment-anchor-relocation-9ddy
+statement: Anchor candidates with scores at least 0.3 are ranked, capped at three, and carry relocation data or homeless status.
+entities:
+- ent:reconciler
+- ent:graph-store
+sources:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/anchor-relocation
+  quote: |-
+    A candidate scoring under `0.3` is discarded. Candidates are ordered by descending
+    similarity and capped at three per anchor (`alignment-candidates`), the ones the
+    session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`,
+    `quoteLocates`, `similarity`, `nearest`) or `homeless`.

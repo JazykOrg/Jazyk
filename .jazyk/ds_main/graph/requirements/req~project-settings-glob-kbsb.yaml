@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-glob-kbsb
+statement: An implicit deliverable exclusion runs before configured patterns. Later matches can whitelist source docs; the default keeps docs/** even when the deliverable is project root.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'The [deliverable directory](#generation) is excluded too, but through the glob rather than unconditionally: an implicit `!<deliverable>/**` pattern runs before the configured patterns, so a later inclusion whitelists paths back in. With the defaults (deliverable `.`, glob `docs/**/*.md`) the whole project is excluded as generated product and the `docs/` tree is included again as source.'

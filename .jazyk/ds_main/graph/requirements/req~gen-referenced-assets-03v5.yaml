@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-03v5
+statement: Assign quoted output paths to Source using scoped matchers and reload the generation package after reclassification. Supplied original assets remain inputs.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    When a quote requires creating a linked output, such as `Home` linking to `index.html`,
+    declare its intended project path in Source with the existing scoped matcher tools
+    before recording generation. Then it is an output reference. Reload `begin_generation`
+    after changing roles to obtain the current package and `factHash`. Supplied input
+    assets stay inputs. Never reclassify one as Source to bypass a missing or unsafe input.

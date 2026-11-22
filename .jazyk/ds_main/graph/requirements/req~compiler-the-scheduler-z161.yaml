@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-scheduler-z161
+statement: A GC goal requires no open or parked compile goal in its cone. Compile and GC interleave in bursts.
+entities:
+- ent:scheduler
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: A GC goal is ready only when no compile goal is open or parked in its target's cone ([GC gating](./reconciler.md#gc-gating)), so restructuring sees settled content and the two classes interleave in bursts.

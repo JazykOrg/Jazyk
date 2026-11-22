@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-questions-in-chat-smsz
+statement: Open prompted diagnostics become blocked answer or ratify goals and count in verdict until resolved.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    Open diagnostics that carry a [prompt](../compiler/model/diagnostic.md#prompts) are
+    the project's standing questions, and a chat session is where they get asked. Each
+    one is a blocked goal on the board (an [`answer`](../compiler/goals/answer.md) goal,
+    or a [`ratify`](../compiler/goals/ratify.md) goal for a ratification proposal), so
+    the build's verdict counts them until they are answered:

@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-58tg
+statement: Entity edits preserve ID, support alias repairs and parent removal, and apply per-name attribute upserts. Containment gate checks parent validity; the deterministic check judges composition consistency.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?})`:
+      a rename keeps the id. `add_aliases` records a wording; `remove_aliases` takes one
+      back, so a session repairs an alias it judged unsupported instead of leaving an
+      invented wording in the graph. `remove_parent: true` takes the entity out of the
+      containment tree: the judgment skill keeps a generic rule-carrier (Department beside
+      Operations, Sales, Finance) parentless, and a session that had set one could not
+      undo it, since the contract forbids an empty string as a value. `attributes` upserts by name; attributes not named
+      stand.
+      `parent` obeys the same gates as on create. No gate compares `parent` with committed
+      `composition` edges: composition consistency is the `containment-mismatch`
+      [check](./compilation.md#checks).

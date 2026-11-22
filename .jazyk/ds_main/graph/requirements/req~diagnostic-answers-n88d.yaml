@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-n88d
+statement: Infer transition changes only from unambiguous word-run replacements in the anchored quote when no explicit fact change sets it. Preserve untouched states and triggers, splice equivalent replacement runs, and surface ambiguous revisions for review.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- A re-anchored requirement whose `transition` no listed fact sets follows the rewrite mechanically (a ratification proposal''s edit excepted: the accepted fact already holds its value). The harness diffs the requirement''s old quote against its new quote word by word (case-insensitive; a word is a run of letters, digits, apostrophes, and hyphens) into replaced runs, each removing some old words and inserting some new ones: - `from` and `to`: a state whose words no replaced run touches stays. When the state''s words occur once in the old quote and one replaced run removes exactly them and inserts at least one word, the state becomes the inserted words. - `trigger`: a trigger whose words no replaced run touches stays. When its words occur once in the old quote and every run touching them lies inside them and replaces words with words, each run is spliced into the trigger. - A state or trigger the old quote does not name stays. - Anything else is ambiguous (a state removed with nothing in its place, a run wider than the state, a state named twice): the transition stays as it was, the `review-entity` goals the revised requirement opens on its entities re-read it, and the answer''s reply names the requirement.'

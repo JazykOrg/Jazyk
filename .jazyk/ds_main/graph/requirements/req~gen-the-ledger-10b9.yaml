@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-ledger-10b9
+statement: Ledger loads assemble per-entity generation facts and per-requirement bindings, implementing sites, and tests keyed by criterion. Record operations and runs update the associated rows.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    A load reads all three into one ledger with two maps:
+
+    - `entities`: generation state. What was generated for each entity, against which facts.
+      Drives incremental regeneration.
+    - `requirements`: the [bindings](./bind.md). How each requirement ties to the
+      deliverable and how it is verified: the implementing files and sites on the
+      requirement, one test per criterion under `tests`, keyed by criterion id. Rows are
+      born by `record_binding` and updated by `record_generation` and test runs.

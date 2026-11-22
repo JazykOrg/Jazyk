@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-shef
+statement: Settled compile cones allow GC bursts. Later GC changes can reopen compile work, bounded by flip checks and budgets.
+entities:
+- ent:build
+- ent:garbage-collection-goal
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'As each cone''s compile goals settle, its GC goals become ready and run in a burst (`gc burst: <kind> <target> (<count> > <limit>)`). A GC commit can reopen compile goals; the loop runs compile for that cone and comes back, bounded by flip detection and budgets.'

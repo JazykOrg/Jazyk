@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-generation-sessions-fpj0
+statement: Compaction retains authoritative package exchanges for unfinished targets and the latest complete tool exchange. Successful recording closes a package; another successful begin replaces it.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: Runtime compaction preserves the worker's opening contract, latest successful authoritative package exchange per unfinished target (`begin_generation`, `begin_binding` or `begin_verification`), and latest completed tool exchange verbatim. A successful recording closes its package. A later successful begin replaces the older package for that target. A later file read or write does not displace the active package's exact paths, hashes and bindings.

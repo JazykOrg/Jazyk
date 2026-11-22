@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-renderer-gtjx
+statement: View output contains PlantUML and SVG in the set’s derived diagram tree, plus PNG on request.
+entities:
+- ent:renderer
+- ent:diagram
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: PlantUML from the store snapshot and the view. Outputs are `<out>/derived/diagrams/<kind>/<slug>.puml` and `.svg`, with `.png` on request.

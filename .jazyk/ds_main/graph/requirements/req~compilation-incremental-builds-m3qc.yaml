@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-m3qc
+statement: Incremental builds reuse the graph, decisions, and sources through idempotence and convergence.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: Idempotence and convergence replace per-stage caching. The graph, its decisions, and its sources are the cache.

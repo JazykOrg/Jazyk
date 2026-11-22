@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-5mpa
+statement: The header lists attribute values and provenance. A derived or decreed entity identifies its provenance and proposal.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: the `attributes` (name, type, value, each with its provenance). An entity whose provenance is `derived` or `decree` says so last in the header and links to its proposal.

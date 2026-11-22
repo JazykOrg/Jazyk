@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-qrw6
+statement: MCP initialization explains served workflows and the precedence of active tool instructions.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: The `initialize` reply carries server instructions describing the work loop for the toolsets served, so an agent that reads nothing else still knows the entry point, the order of calls, and that a tool error names its own repair. They also say that the [jazyk section of `AGENTS.md`](./agent-context.md#the-jazyk-section-of-agentsmd) is orientation and that these instructions and tool replies take precedence over it.

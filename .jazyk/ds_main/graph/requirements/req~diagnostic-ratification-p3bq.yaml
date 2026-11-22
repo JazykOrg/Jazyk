@@ -1,0 +1,31 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-ratification-p3bq
+statement: Ratification diagnostics identify the fact, carry info severity and provenance reasoning, and present one edit, one retract and optional freeform. Count pending proposals separately from regular findings.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: '- `subjects`: the fact''s node. For an attribute, the entity, the `message` naming the attribute. - `severity`: `info`. A proposal is a question for the author, not a fault in the documents, and the counts that ride beside a verdict leave proposals out: an org handbook once showed "diagnostics: 264" of which 238 were proposals, burying one error and four findings. `jazyk status` counts them on their own line. - `reasoning`: for a derived fact, the session''s reasoning and its `from`; for a decree, the author, the time, and the note. - `prompt`: the question, one `edit` option that inserts the proposed sentence, and one `answer` option labeled retract, with `freeform: true`. A freeform reply instructs an answer session, as for other questions. The reply is never inserted as document text.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: |-
+    diag:ratification-pending-2:
+      rule: ratification-pending
+      severity: info
+      subjects: [ent:order-pricing]
+      message: "ent:order-pricing is derived and no document states it."
+      reasoning: "abstract-entity, g420: req:orders-3 and req:orders-9 share one concern, pricing, separable from the order itself."
+      lifecycle: open
+      prompt:
+        question: "Should docs/orders.md state the pricing module?"
+        options:
+          - label: "Insert into docs/orders.md /orders/service"
+            edit: {doc: docs/orders.md, section: /orders/service, old_text: "",
+                   new_text: "The order service contains a pricing module that computes totals and applies discounts."}
+          - label: "Retract"
+            answer: "retract"
+        freeform: true
+      created: g420
+      updated: g420

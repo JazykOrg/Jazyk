@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-answers-36ff
+statement: Record reply answers as handling and dispatch context to the conversation or a standalone answer session. Record handled or failure, and keep deterministic retract separate. A refused retract records no answer.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- Choosing an `answer` option or replying freeform records the text (`status: handling`) and applies it in an answer session over [ACP](../../frontends/acp.md#answer-sessions) (journal entry `answer`): in a chat session the session''s own agent acts on it with its tools; elsewhere jazyk spawns an answer session. The answer session resolves the diagnostic (or updates its prompt and leaves it open); `status` moves to `handled`, or `failed` with the error in `error`. The retract option of a ratification proposal is the exception: it is deterministic, and no model runs; a retract the store refuses records no answer ([retract](../goals/ratify.md#retract)).'

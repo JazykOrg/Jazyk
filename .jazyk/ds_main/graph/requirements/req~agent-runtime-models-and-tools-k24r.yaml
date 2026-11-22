@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-models-and-tools-k24r
+statement: Use configured native inference, host-admitted hosted transport, and browser model host. Public GDK wire helpers preserve tool, reasoning and usage metadata; credentials remain host capabilities.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: The native provider uses the configured LocalRouter endpoint and existing configuration precedence. Hosted inference uses the host's admitted transport. Browser inference uses its model host. Public GDK wire helpers preserve tool call, reasoning and usage metadata. Provider credentials remain host capabilities.

@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-cwvh
+statement: Chat revision replaces the quoted prose, optionally updates its compiled statement, and commits both with the matching content hash. Downstream goals depend on the graph mutation.
+entities:
+- ent:acp-agent
+- ent:requirement
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    `revise_requirement({id, new_text, statement?})`: locates the requirement's quote
+      in the document, stages the prose replacement and the requirement update
+      (`statement` when given, the new sentence as the quote) as one changeset, and
+      commits them atomically. The document's stored content hash updates in the same
+      commit, so the edit does not dirty the document it just reconciled; downstream
+      goals (`rejudge-pair`, `bind`) derive from the graph change instead.

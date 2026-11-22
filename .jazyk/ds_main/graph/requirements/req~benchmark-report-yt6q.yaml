@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-report-yt6q
+statement: 'Each run grades one runtime and keys the report by codec: native for endpoint runs, agent for agent runs.'
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'Each run grades one runtime, its report keyed by codec name: `native` for an endpoint run, `agent` for an [agent run](#agent-run-benchmarks).'

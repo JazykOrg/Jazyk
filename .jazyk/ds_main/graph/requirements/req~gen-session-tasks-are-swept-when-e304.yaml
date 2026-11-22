@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-session-tasks-are-swept-when-e304
+statement: The sweep atomically removes unused session tasks with the configuration revision gate, clears ownership records, lists retiredTasks, and stops if any ledger is unreadable. Retained run history survives task removal.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    The sweep removes each session-owned task that no ledger uses. It edits the task list
+    through the same configuration lock and revision check as `update_tasks`, so a
+    concurrent edit is never overwritten. It then drops the ownership records of the
+    tasks it removed, so an author who restores one owns it. Only sets with no session at
+    work own a removed task, so no session's ledger write races that update. The build
+    report lists the removed task ids under `retiredTasks`. An unreadable ledger
+    stops the sweep: its references are unknown, so no task is provably unused. A removed
+    task that a later session needs is added again. Retained runs of a removed task stay
+    readable.

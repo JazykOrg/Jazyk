@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-runners-3c73
+statement: Verification runs a recorded build once before testing. A failed build or absent promised output stops verification and reports the build's evidence.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    `jazyk test` runs [the build](#the-build) first, once, when the ledger records one. A
+    non-zero exit, or a path in `produces` that the command did not create, stops the run
+    before any row is judged and reports the build's own output. A row cannot say anything
+    true about an artifact that was never produced, so reporting failures per requirement
+    would name the wrong culprit.

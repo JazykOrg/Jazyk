@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-b8ea
+statement: The manifest classifies written files as entity-owned or shared support. Explicit support paths and the build entry point are shared.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Which of those extra files belongs to the entity is decided by the manifest, not by
+      the order they arrived in. A file the manifest lists in `supportFiles`, or names as
+      the build's entry point, belongs to the deliverable; everything else the session wrote
+      belongs to the entity that wrote it. Classifying by arrival would make a second test
+      file deliverable-wide, unowned, and rewritable by any later session.

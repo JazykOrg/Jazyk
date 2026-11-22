@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-skills-v3r0
+statement: Skill scripts run only through the agent's own permissioned tools. Skip malformed skill frontmatter with a warning.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/skills
+  quote: '- A skill''s scripts are never run by jazyk. The agent can only run them with its own tools, under its own permissions. - A `SKILL.md` without `name` or `description` is skipped with a warning.'

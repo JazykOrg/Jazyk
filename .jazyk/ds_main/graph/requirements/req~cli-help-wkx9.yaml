@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-help-wkx9
+statement: CLI help writes to stdout and returns zero. An unknown command names it and points to help, returning two. Bare jazyk invokes the launcher.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/help
+  quote: Help prints to stdout and exits `0`. Bare `jazyk` is the [launcher](#jazyk), never the help; an unknown command (with or without `--help`, or after `help`) prints one line naming it and pointing at `jazyk --help`, and exits `2`.

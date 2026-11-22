@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-hksd
+statement: The deterministic tail checks, regenerates requirements documents, and stores the verdict when readiness or budget ends the build.
+entities:
+- ent:build
+- ent:documentation-generation
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: When no goal is ready or a budget is spent, the [checks](#checks) run, the [requirements documents](../consumers/docsgen.md) regenerate, and the [verdict](#convergence) lands in `local/build.yaml`. The tail needs no model.

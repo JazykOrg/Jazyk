@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-local-tnjy
+statement: Project-local ignored lock files coordinate project operations, configuration edits and document imports.
+entities:
+- ent:graph-store
+- ent:document-set
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/local
+  quote: |-
+    Project machine state. Never committed.
+
+    | File | What it is | Format |
+    |---|---|---|
+    | `project.lock`, `config.lock`, `documents.lock` | Coordinate project operations, configuration writes, and binary document imports across processes. | empty, advisory lock |

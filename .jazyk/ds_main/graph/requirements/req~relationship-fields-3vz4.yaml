@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-fields-3vz4
+statement: A relationship ID uses the lexical order of entity slugs and is stored in its own derived relationship file. Members follow the same relation ID order.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/fields
+  quote: '- `id`: `rel:<a>~<b>`, with the two member entity slugs in lexical order. E.g. `rel:order-item~shopping-cart`. Each relationship has one file under `derived/graph/relationships/`. - `members: [a, b]`: the two entity ids, in the id''s order.'
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/fields
+  quote: |-
+    id: rel:order-item~shopping-cart
+    members: [ent:order-item, ent:shopping-cart]
+    contributions:
+      - {a: ent:shopping-cart, b: ent:order-item, type: composition, cardinality: "1..*",
+         requirements: [req:shop-6]}

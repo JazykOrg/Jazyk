@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-0j77
+statement: Budget exhaustion preserves open and parked work for the next build, and a session ending without passing its gate leaves its work open.
+entities:
+- ent:build
+- ent:session
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'Work still open when the cap runs out stays open: the verdict counts it, the build''s run file keeps what it parked, and the next build derives the same work and resumes it ([a build''s progress](./graph.md#a-builds-progress)). A session that exhausts its round budget without meeting its gate leaves its goals open, so the verdict counts them; a build that stopped halfway is never reported as converged.'

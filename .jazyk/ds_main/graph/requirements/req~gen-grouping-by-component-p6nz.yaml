@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-grouping-by-component-p6nz
+statement: The system generates its own requirements separately. A parentless entity without children also generates separately.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    - Every other entity generates alone: the system itself, for the requirements that name
+      it directly, and a parentless entity without children.

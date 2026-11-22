@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:consolidate-requirements-z778
+statement: Every candidate must merge or remain distinguished from other survivors. Record distinct evidence as a and b with a reason; store distinct verdicts with statement hashes.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '- Keep genuinely distinct obligations and record why they are distinct. - Completion requires each candidate to be merged or explicitly distinguished. Completion evidence lists `distinct: [{a, b, reason}]` for each surviving pair. The store remembers `distinct` pair verdicts with statement hashes.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-pdr2
+statement: The engine file layer fails tests that write into the checkout outside the crate’s target build directories.
+entities:
+- ent:repository-validation
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: A test build refuses, and fails the test, on any write through the engine's file layer into the checkout outside the crate's `target*` build directories, managed files such as `AGENTS.md` included.

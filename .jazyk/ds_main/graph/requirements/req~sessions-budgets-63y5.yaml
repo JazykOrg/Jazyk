@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-63y5
+statement: Staging is capped at 1024 mutations plus a requirement-count supplement for abstraction or three per listed requirement for derive-criteria.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Staged mutations per session: 1024, raised for a session holding an [`abstract-entity`](./goals/abstract-entity.md) goal over a requirement count to 1024 plus that count: a split stages one move per grouped statement. A [`derive-criteria`](./goals/derive-criteria.md) goal raises it by three per listed requirement, the density the criteria skill asks for. Enforced by the tool serving.'

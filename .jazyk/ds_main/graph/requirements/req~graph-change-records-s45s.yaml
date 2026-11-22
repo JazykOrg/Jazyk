@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-s45s
+statement: Findings without a local cause are rederived in memory. Open changes with a local commit cause persist in local/run.yaml.
+entities:
+- ent:graph-store
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: subject, and the evidence, which becomes the goal's `change`. Findings without a local commit cause are re-derived in memory. Open records caused by local commits persist in `local/run.yaml`.

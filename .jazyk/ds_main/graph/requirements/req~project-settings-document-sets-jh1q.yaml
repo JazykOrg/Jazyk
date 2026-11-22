@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-document-sets-jh1q
+statement: A set’s docs, roots and source are ordered patterns. A missing or empty source means no mapping. Set tables override project LLM, ACP, executors, workflow and generation defaults.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: '`docs`, `roots`, and `source` are ordered pattern lists. `source` is optional. Empty means no source mapping. Project settings are defaults; `[sets.llm]`, `[sets.acp]`, `[sets.executors]`, `[sets.workflow]`, and `[sets.gen]` override them for one set.'

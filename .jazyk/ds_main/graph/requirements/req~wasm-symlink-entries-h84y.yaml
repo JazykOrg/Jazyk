@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-symlink-entries-h84y
+statement: Unsupported native symlink creation remains a pending browser folder write. Native connections retain symlinks. Standalone delivery and task exports resolve permitted asset links to bytes.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/symlink-entries
+  quote: A browser folder connection retains a symlink write as a pending change when its folder API cannot create native links. It must not replace the link with a copy. Native connections write actual filesystem symlinks. Standalone delivery and task exports resolve allowed asset links into regular file bytes.

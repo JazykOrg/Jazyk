@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-available-authored-v7s9
+statement: Diagram goal targets load in full, coverage reviews start from summaries, and read operations create no views.
+entities:
+- ent:context-engine
+- ent:diagram
+sources:
+- doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Diagram goal targets load full; coverage review begins with summaries. No read creates a diagram.

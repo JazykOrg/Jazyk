@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-node-files-qzdn
+statement: File IDs beyond 180 bytes are shortened to a safe 160-byte prefix plus a suffix containing the FNV-1a hash. Load obtains the full ID from file content.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'A file id longer than 180 bytes is shortened: its first 160 bytes (cut before an escape it would split), then `%~`, then the 16 lowercase hex digits of the 64-bit FNV-1a hash of the whole id. E.g.: `ent~a-very-long-name…%~3f2a9c0d1e4b5a67.yaml`. The load reads the full id from the file. The plain form never writes `%~`, so a shortened name never meets a plain one; two shortened ids meet only when both their prefixes and their hashes agree.'

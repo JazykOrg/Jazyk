@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-containment-vapz
+statement: Rendering lifts edges from hidden descendants to the nearest visible ancestor without persisting extra graph facts.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Lifting. Containment is what lets a coarse view stay true. When a view shows an ancestor and hides its descendants, every relationship touching a hidden descendant lifts to the nearest shown ancestor at render time. Lifting stores nothing. See [rendering](./relationship.md#rendering) and [lifting and collapse](../diagrams.md#lifting-and-collapse).'

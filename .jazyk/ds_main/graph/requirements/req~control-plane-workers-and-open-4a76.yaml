@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-workers-and-open-4a76
+statement: Graph publication serializes on local/.lock. Native persisted open-work receipt checks and updates use the separate local/.open.lock.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '- The store''s commit lock (`local/.lock`) serializes graph changeset publication ([concurrency](./graph.md#concurrency)). Native `local/.open.lock` separately serializes persisted open-work receipt checks and updates.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-editor-adapters-njkw
+statement: Editor adapter versions are independent of the binary. The launcher uses the build-time adapter release version. Published release assets are immutable.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/editor-adapters
+  quote: Adapter versions are independent of the native binary. The launcher uses the editor release version embedded at build time. Published assets are immutable; corrections require a new version.

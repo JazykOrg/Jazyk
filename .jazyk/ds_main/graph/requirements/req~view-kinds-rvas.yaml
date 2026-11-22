@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-rvas
+statement: Deployment views group member artifacts into shared nodes by valued attributes, leaving artifacts without placements bare.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `deployment` | entities | each member as an artifact; every attribute with a `value` on a member is a placement, the artifact inside a node labeled `<value> <name>` (`region = EU` → `node "EU region"`), members sharing a placement share the node; a member without valued attributes is a bare artifact; nothing synthesizes topology | structural, edges |'

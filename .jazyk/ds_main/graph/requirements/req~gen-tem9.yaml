@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-tem9
+statement: Generation builds the deliverable and its tests using requirements retrieved through graph context and read tools. Its package includes paths and digests for quoted references to local assets.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Generation makes the semantic graph into the end product and the tests that hold it to
+    its spec, in one workflow. It reads the graph through the
+    [loaded set](../compiler/context.md#the-loaded-set) and the
+    [read tools](../compiler/tools.md#read-tools), never the raw source files. The graph, not
+    the prose, is the spec. Local assets named by quoted facts are generation inputs.
+    The worker receives their paths and digests with the graph.

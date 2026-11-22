@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-hosted-context-gh3n
+statement: The host validates the remote MCP URL and resolved addresses for every connection, refuses nonpublic and owned hosts, connects to the validated address and disallows redirects.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- The address is checked by `agent_context::check_remote_url` before every connection: loopback, private, link-local, shared, unique local, multicast, and metadata addresses are refused, and so is any host the service owns (`jazyk.dev`, `jazyk.org`, their subdomains, and the configured own hosts). DNS is resolved once and the connection uses that address. Redirects are not followed.'

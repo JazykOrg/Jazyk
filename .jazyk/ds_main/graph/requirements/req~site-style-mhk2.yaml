@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-style-mhk2
+statement: The public site uses static, hand-editable HTML pages styled with Tailwind via CDN. It serves without a framework, build step or bundler.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/style
+  quote: '- Static HTML, one hand-editable file per page, styled with Tailwind classes from its CDN script. No build step, no framework, no bundler.'

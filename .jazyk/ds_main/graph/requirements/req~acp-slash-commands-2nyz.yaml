@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-2nyz
+statement: Jazyk advertises ACP slash commands, intercepts matched prompt text before model dispatch, invokes command behavior and streams progress. Other user prompts reach the agent.
+entities:
+- ent:acp-agent
+- ent:session
+- ent:cli
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    Chat sessions advertise commands through `available_commands_update`. ACP has no
+    invoke method for commands; they arrive as prompt text. Jazyk matches the prefix
+    before the prompt reaches the agent: a matched command runs the real work (the same
+    path as the CLI command of that name) and streams its progress into the open prompt,
+    then ends it. Unmatched prompts go to the agent as conversation.

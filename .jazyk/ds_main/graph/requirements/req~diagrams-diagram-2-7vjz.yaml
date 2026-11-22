@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-2-7vjz
+statement: The reference component diagram shows Order Service providing Checkout API.
+entities:
+- ent:order-service
+- ent:checkout-api
+edges:
+- a: ent:order-service
+  b: ent:checkout-api
+  type: realization
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-2
+  quote: OS -- C

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-14m8
+statement: The Claude adapter advertises MCP HTTP and SSE, so its workers default to HTTP serving. JAZYK_ACP_MCP=stdio selects stdio.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    Its `initialize` reply advertises `mcpCapabilities: {http: true, sse: true}`, so
+      worker sessions on this profile get the serving over
+      [MCP over HTTP](./mcp.md#mcp-over-http). With the variable cleared the adapter
+      creates sessions over either transport; `JAZYK_ACP_MCP=stdio` pins the other.

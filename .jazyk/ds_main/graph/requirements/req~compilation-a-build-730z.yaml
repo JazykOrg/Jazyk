@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-730z
+statement: Initial dirtiness is computed in memory as change records.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The [dirty set](./reconciler.md#dirty-set) is computed as change records in memory ([what needs building](./graph.md#what-needs-building)); nothing about it is written.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-lifecycle-qd9g
+statement: A criterion content change invalidates the ledger test recorded against its earlier hash.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: A criterion whose content differs from the hash its ledger test was written against invalidates that test ([the ledger](../../consumers/gen.md#the-ledger)).

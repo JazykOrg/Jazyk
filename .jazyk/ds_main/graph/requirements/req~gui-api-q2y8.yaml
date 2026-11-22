@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-q2y8
+statement: Question listing returns open unsuppressed prompted diagnostics and any answers.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/questions`: the standing questions the [questions list](#questions) renders: every open, unsuppressed diagnostic carrying a [prompt](../compiler/model/diagnostic.md#prompts), each with its prompt and any recorded answer.'

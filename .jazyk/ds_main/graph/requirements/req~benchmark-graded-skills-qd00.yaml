@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-qd00
+statement: Structure grades fan-out reduction, member-based grouping provenance and reuse of namesake groups.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Fan-out grouping (the fan-out variant of [`abstract-entity`](../compiler/goals/abstract-entity.md#the-fan-out-variant)): a top level of twelve children from three documents ends under nine, every grouping derived from exactly its members and named along the documents, and a stated entity headed like its document takes that document''s entities instead of gaining a twin. See [abstract-entity](./cases/abstract-entity.md).'

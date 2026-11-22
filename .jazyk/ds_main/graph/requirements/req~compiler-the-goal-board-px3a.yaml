@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-goal-board-px3a
+statement: Processes derive the same board from the same inputs. Interruptions can resume and unchanged builds derive an empty board.
+entities:
+- ent:reconciler
+- ent:build
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: Any process computes the same board, an interrupted build resumes anywhere, and a no-op rebuild derives an empty board.

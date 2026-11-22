@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-jdp2
+statement: The browser serves selected board previews, rejects selected compile jobs with 501 and omits the selection capability.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: 'The [browser backend](./wasm.md) serves the selected board. It runs no selected build: a compile request with a selection answers `501`, and its descriptor does not advertise `selection`.'

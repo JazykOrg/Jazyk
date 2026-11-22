@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-traceability-dq0h
+statement: Quoted requirements keep verbatim supporting prose. Derived and decreed requirements record their source or author and may carry a ratification proposal.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    Every quote-provenanced requirement carries a verbatim `quote`
+    ([shared fields](../compiler/model.md#shared-fields)); a derived or decreed one carries
+    its upstream nodes or its author, and a ratification proposal toward a quote
+    ([provenance](../compiler/model.md#provenance)). The trail from deliverable to prose has

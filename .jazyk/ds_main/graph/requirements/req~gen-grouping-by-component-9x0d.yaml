@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-grouping-by-component-9x0d
+statement: Flat graphs generate one entity at a time. Containment in the graph determines grouping.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    A flat graph (no `parent` anywhere) has no groups, and the entity is the unit
+    throughout. Nothing configures this; the containment the documents state, or an
+    `abstract-entity` goal introduced and the owner ratified, is what activates it.

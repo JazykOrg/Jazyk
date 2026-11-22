@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-vcvw
+statement: Session entries record batch, mutations, rounds, tokens, and model reasoning when supplied. Measured cost is stamped across session entries after the turn.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`session`: a goal batch''s changeset. Carries `batch`, `mutations`, `rounds`, `tokens` (the tokens the endpoint billed for the turn, input and output of every round), and the model''s `reasoning` where a mutation gave one. The entry commits inside the serving, before the turn''s cost is known, so `tokens` is stamped afterwards by the build that measured it, split across the `session` entries that turn wrote (a `checks` or `settle-diagnostics` entry between them takes no share, so the parts sum to the spend).'

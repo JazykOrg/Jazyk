@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-44we
+statement: When a required decision is missing from the documents, generation records the chosen behavior and raises it as an ambiguity.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Anything the deliverable needs that the documents do not state is an ambiguity; generation
+    chooses, records the choice, and raises it ([invented choices](#invented-choices)).

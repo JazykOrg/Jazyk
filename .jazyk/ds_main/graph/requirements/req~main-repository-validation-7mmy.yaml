@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-repository-validation-7mmy
+statement: Manual dispatch with release_validation enabled replaces the Rust test-profile run with a release build and release-profile tests.
+entities:
+- ent:engine-ci
+sources:
+- doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: A manual dispatch with `release_validation=true` replaces Rust test-profile validation with a release build and release-profile tests.

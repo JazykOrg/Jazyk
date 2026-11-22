@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-identity-azj0
+statement: A view ID uses a kind with hyphens removed and a title slug minted once. Retitling preserves the ID.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/identity
+  quote: '- The ID is `view:<kind>/<slug>`, with hyphens removed from the kind segment. The slug comes from the title once. Retitling keeps the ID.'

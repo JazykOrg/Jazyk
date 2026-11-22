@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-the-requirements-gtw6
+statement: Entity pages surface parked or failed goals for the entity, its requirements, and its view membership with state reason and cause. Open and blocked goals appear on the board.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Goals`: the parked and failed goals whose target is the entity, one of its requirements, or a view the entity is a member of: the kind, the state with its reason, and the cause. Open and blocked goals live on the board surfaces; the page shows what a build left behind.'

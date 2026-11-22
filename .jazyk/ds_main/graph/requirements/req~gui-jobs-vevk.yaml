@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-vevk
+statement: A duplicate queued compile submission returns the queued job ID. A selection can widen a queued or active compile.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: Submitting a `compile` while one is already queued returns the queued job's id. A request with a selection can instead widen a queued or running job ([selected builds](#selected-builds)).

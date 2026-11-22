@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-fresh-checkout-86s6
+statement: A changed document is compared by section hashes with committed sources. Identical sections remain clean even without a local document hash.
+entities:
+- ent:graph-store
+- ent:documentation
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: A document edited outside Jazyk (on GitHub, in another editor) holds sections that hash differently from its committed record under `sources/`. The next sync marks those sections dirty, and only they reconcile ([dirty set](./reconciler.md#dirty-set)). A document without a local content hash is compared section by section; one whose sections all match dirties nothing.

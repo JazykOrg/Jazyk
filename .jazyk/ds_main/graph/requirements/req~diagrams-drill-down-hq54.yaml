@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-drill-down-hq54
+statement: The GUI renders graph facts, shows containment and breadcrumbs, and follows child metadata when clicking a member.
+entities:
+- ent:gui
+- ent:containment-level
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: The [GUI](../frontends/gui.md#map) draws from the graph, not from the files. It shows the containment tree beside the diagram panel and a breadcrumb over it, and follows `children` to open the level below a clicked member.

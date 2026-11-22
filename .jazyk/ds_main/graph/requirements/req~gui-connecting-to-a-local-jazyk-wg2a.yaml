@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-connecting-to-a-local-jazyk-wg2a
+statement: A stopped server shows a lost-connection banner and a restarted server asks for its new token.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: A server that stops surfaces as the lost-connection banner, as before; a server that restarted surfaces as the token prompt.

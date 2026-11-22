@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-mhf8
+statement: A rebuild for an existing release must match its hashes. Npm failure leaves archives available and a failed workflow, and corrections require a new version.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: A new build of an existing release must match its hashes. An npm failure leaves usable direct downloads and a failed workflow. Corrections require a new version.

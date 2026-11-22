@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-resolving-failing-p511
+statement: A successful claim records goal outcome and justification in the journal and traces acceptance. Pair-settlement entries share the same validation.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: 'The journal records the resolution with its justification (`resolved_goals`), [`jazyk ripple`](../frontends/cli.md#jazyk-ripple) shows it beside each step, and the [board](../frontends/gui.md#editor-specification) shows it on the card. An accepted claim emits a `goal` trace event. A `rejudge-pair` batch also sees `settle_pairs`, one claim for several pairs: each entry is validated like a `mark_goal_done` claim and records one resolution with its own justification ([goal tools](./tools.md#goal-tools)).'

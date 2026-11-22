@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-psk8
+statement: Project text reads return path, text and hash for UTF-8 files. Text replacement checks the base hash and preserves permissions, keeping secrets and settings out of the generic editor.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/project/text?path=`: one existing project file as `{path, text, hash}`, for editing. A file that is not UTF-8 text is 415. `PUT /api/project/text?path=` with `{text, baseHash}` replaces it when `baseHash` still names the file on disk (else 409), keeping its permissions. Every project file can be edited this way, inside a document set or not, under the rules of the next item, except that dot-folders other than `.jazyk` and `.git` are allowed. A `.env` file or a `jazyk.toml` cannot be written this way (400): the settings file is edited through `/api/settings`, which never serves the key.'

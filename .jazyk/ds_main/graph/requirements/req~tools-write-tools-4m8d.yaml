@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-4m8d
+statement: Staging validates mutations, previews newly derived goals, and refreshes context status. A refused write leaves no partial operations.
+entities:
+- ent:mcp-server
+- ent:compiler
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    Write tools stage [mutations](./graph.md#mutations) into the open changeset. Every
+    staged mutation passes the [validation gates](./graph.md#validation-gates) when staged;
+    a mutating reply previews the goals the mutation will open
+    ([bubbling](./reconciler.md#bubbling)) and re-renders the condensed status block.
+    A write call is all or nothing: a refused call stages nothing and leaves no trace in
+    what later calls see as staged (a `group_entities` that hits the mutation budget
+    midway stages neither the grouping nor any reparent).

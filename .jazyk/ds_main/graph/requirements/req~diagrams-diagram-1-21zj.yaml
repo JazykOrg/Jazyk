@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-diagram-1-21zj
+statement: The reference class output shows Shopping Cart and Order Item as classes.
+entities:
+- ent:reference-output
+- ent:shopping-cart
+- ent:order-item
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: class "Shopping Cart" as Cart class Order { total currency } class "Order Item" as Item

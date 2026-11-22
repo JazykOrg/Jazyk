@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-choosing-a-model-f5cc
+statement: The IDE proxy gets endpoint choices from the configured chat provider models list with the configured model as fallback. Agent choices use actual reported model IDs. Discovery sends no prompts and keeps other configuration in the owning agent.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/choosing-a-model
+  quote: |-
+    The IDE proxy offers the unified [chat choices](#switching-agents). Endpoint models
+    come from that explicitly configured chat endpoint's `/models` listing, with the
+    configured model as fallback. ACP agent models appear after selecting that agent,
+    using the actual model IDs it reports. Discovery sends no prompts. Other options,
+    including permission modes, remain owned by the current downstream agent.

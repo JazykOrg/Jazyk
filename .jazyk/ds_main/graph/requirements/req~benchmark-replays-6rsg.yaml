@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-replays-6rsg
+statement: A replay is a scripted case that grades the harness using the recorded scenario.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/replays
+  quote: 'A [replay](./replays.md) is a case whose tool calls are scripted: it grades the harness, not a model, and verifies a fix against the recorded scenario that exposed it in seconds.'

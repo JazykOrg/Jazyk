@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-change-records-gvke
+statement: Changed or unreviewed entity facts derive entity review. A changed instance or type hash derives conformance.
+entities:
+- ent:graph-store
+- ent:reconciler
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `entity-changed` | an entity whose fact hash differs from its `reviews/` decision, or that has none. The fact hash covers the entity''s name, aliases, definition, stereotype, parent, attributes, the mentions its file states, its children, the requirements naming it, and their edges touching it, all order-insensitive | `review-entity` | | `instance-changed` | an instance whose own and type''s fact hash differ from its `conformance/` decision | `conform-instance` |'

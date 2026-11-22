@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-m305
+statement: Initial publication requires bootstrap npm credentials before release builds. The workflow verifies npm account identity up front and publication permissions when submitting packages.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: A first publication requires the bootstrap npm credential before any release builds start. The workflow checks its npm account identity up front. Package publish permission is checked during publication.

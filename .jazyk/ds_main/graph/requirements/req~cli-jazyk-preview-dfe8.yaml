@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-preview-dfe8
+statement: Human-blocked answer and ratify goals produce answer instructions instead of a prompt. Preview exits zero for rendered prompts and one for no prompt, printing the reason.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: '`ratify` and `answer` goals have no session; for those `preview` prints what the human owes instead of a prompt, closing with the `jazyk answer` command that lists the options. Exit codes: `0` when a prompt was rendered, `1` when nothing rendered (an empty board, an unknown goal, a target with no goal, a blocked-on-human goal); the reason prints.'

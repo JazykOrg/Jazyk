@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-storage-layout-gqz0
+statement: Store load reads committed files and local build status. Unchanged graph facts write identical versioned bytes.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: A load reads the committed files and `local/build.yaml`. Two branches that built without changing the graph commit the same bytes.

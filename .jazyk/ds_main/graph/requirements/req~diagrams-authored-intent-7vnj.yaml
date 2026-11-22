@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-7vnj
+statement: Presentation packages are supported by class, component, and object views. Other kinds retain their own frames and reject unsupported group and together hints.
+entities:
+- ent:diagram
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Presentation packages are supported for class, component and object diagrams. Other kinds retain their own semantic frames. Unsupported group and `together` hints are refused. Direction hints remain relative, with renderer-owned geometry.

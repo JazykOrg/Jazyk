@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:section-fields-ez78
+statement: Store each reflected document's section tree at sources/<doc path>.yaml.
+entities:
+- ent:section
+sources:
+- doc: docs/compiler/model/section.md
+  section: /section/fields
+  quote: The graph's last reflected section tree for each document is stored under `sources/<doc path>.yaml`. See [storage layout](../graph.md#storage-layout).

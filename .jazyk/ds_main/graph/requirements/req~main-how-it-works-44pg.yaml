@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-44pg
+statement: An unchanged rebuild derives zero goals and makes zero LLM calls.
+entities:
+- ent:jazyk
+- ent:reconciler
+- ent:session
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A rebuild with no changes derives zero goals and makes zero LLM calls.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler
+  quote: A rebuild with nothing changed derives zero goals and makes zero LLM calls.
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'An immediately repeated `jazyk compile` prints `compile: 0 goals` and the verdict, and makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-builds)).'

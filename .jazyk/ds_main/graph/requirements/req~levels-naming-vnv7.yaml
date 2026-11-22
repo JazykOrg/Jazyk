@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-vnv7
+statement: Grouping names prefer documents and headings. Fan-out hints surface listing sections and most-mentioned documents.
+entities:
+- ent:grouping
+- ent:documentation
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: Documents and headings are the strongest naming hints. A `payment.md` suggests a Payments grouping; a `## Fulfillment` heading suggests Fulfillment. The model prefers a name the documents already use for the area. The fan-out hints name the section of the node's own document that lists each member and the document each member is mentioned in most for this reason.

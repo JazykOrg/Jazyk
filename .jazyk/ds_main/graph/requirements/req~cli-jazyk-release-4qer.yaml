@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-release-4qer
+statement: Explicit compile and gen authorize their own stages. Generate approval also covers binding and journals pending document updates. Decompile uses its own command.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: 'An explicit `jazyk compile` or `jazyk gen` is itself a release for its stage: a typed command is an approval. The generate stage covers [binding](../consumers/bind.md#when-binding-runs) too, and it journals any pending document edit before approving the generation, so an edit saved since the last build does not re-gate the release one command later; decompilation releases through [`jazyk decompile`](#jazyk-decompile), never through `release`.'

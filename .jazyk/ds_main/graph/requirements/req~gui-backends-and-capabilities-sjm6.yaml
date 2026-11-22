@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-backends-and-capabilities-sjm6
+statement: Unserved backend routes return 501 with a reason, which the editor explains rather than rendering an empty panel. Missing capabilities hide their actions and explain what is needed.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: A route the backend does not serve answers `501` with a reason (the browser backend's rule). A panel whose read answers `501` hides behind that reason; it never renders empty or errors. - A missing capability hides its action and explains it in the empty state ("Build needs a model. Add one in Settings."). Nothing fails for want of a capability.

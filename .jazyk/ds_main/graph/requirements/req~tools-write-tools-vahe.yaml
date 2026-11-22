@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-vahe
+statement: Requirement creation mints IDs, requires one quote or derivation, and resolves its natural key using normalized wording and provenance scope across committed and staged facts.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `upsert_requirement({statement, entities, section?, quote?, provenance?, edges?, transition?})`:
+      the store mints the id; any id supplied is ignored. Exactly one of `section` plus
+      `quote` (the source) or `provenance: {derived: {from, reasoning}}` is required.
+      Idempotency comes from the natural key (the source section plus the
+      punctuation-insensitive `statement`; a derived requirement keys on the statement
+      within its `from` set), resolved the moment the call is staged, against the store and
+      the session's own staged statements alike
+      ([identity](./model/requirement.md#identity)).

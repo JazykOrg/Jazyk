@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-5q02
+statement: Requirements stay on the entities stated in prose. Higher-level entities summarize lower-level ones.
+entities:
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: Requirements stay on the entities the documents state. Those entities summarize into higher-level entities, and those into higher still.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-sqzx
+statement: The context engine maintains an explicit budgeted set of loaded graph nodes and renders its state each round.
+entities:
+- ent:context-engine
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context
+  quote: 'The context engine maintains the loaded set: an explicit working set of graph nodes, bounded by a budget, with a rendered status the model reads on every round.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-llm-gm70
+statement: Embedded agent uses Jazyk LLM settings. External ACP agents use their own model settings.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: These settings feed the [embedded agent](../frontends/acp.md#the-embedded-agent). An external [ACP agent](../frontends/acp.md#agents) brings its own model and ignores them.

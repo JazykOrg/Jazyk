@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-tqnp
+statement: A requirement stores its statement and verbatim supporting passages in sources.
+entities:
+- ent:requirement
+- ent:statement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: The requirement stores it in its `statement` field and keeps each supporting passage verbatim in its `sources` (see [fields](../model/requirement.md#fields)).

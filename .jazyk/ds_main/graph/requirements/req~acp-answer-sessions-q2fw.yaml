@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-answer-sessions-q2fw
+statement: An answer goal settles once the handling session lands. A browser tab runs the handling session in its next build.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/answer-sessions
+  quote: |-
+    The `answer` goal resolves when the session lands. A
+    browser tab spawns nothing: its next build runs the session
+    ([the Inbox in a tab](./wasm.md#the-inbox)).

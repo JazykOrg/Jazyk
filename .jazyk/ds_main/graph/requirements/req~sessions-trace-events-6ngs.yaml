@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-trace-events-6ngs
+statement: Selection widening records the additions and whole selection. GC burst identifies settled target, kind and limit count.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `selection`: a [selected build](./compilation.md#selected-builds) widened. Carries the items added and the whole selection now in force. The label is `build`. The next board derivation applies it. - `gcBurst`: a GC burst starts on a settled cone. Carries the kind, the target, and the count against the limit (`gc burst: abstract-entity ent:order (54 > 50)` on the terminal).'

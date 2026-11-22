@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-llm-ccch
+statement: Native requests stream answer, reasoning and summary separately. Only complete responses yield executable calls; the chosen API remains fixed after submission.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: '`base_url`: the base URL of the selected API. Native requests use streaming. Answer, reasoning, and summary deltas remain separate. Only a complete response supplies executable tool calls. The client never changes APIs after submission.'

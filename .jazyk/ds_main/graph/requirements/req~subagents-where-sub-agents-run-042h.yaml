@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-where-sub-agents-run-042h
+statement: The browser and hosted engine interleave sub-agent async tasks on one workspace thread and serialize commits. Each child owns a chat serving.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/where-sub-agents-run
+  quote: The browser engine and the hosted runtime run sub-agents as asynchronous tasks on the workspace's one thread, interleaved with the parent. They mostly await the model, so they progress together, and their commits are serial by construction. Each sub-agent is a conversation of the engine, with its own `chat` serving.

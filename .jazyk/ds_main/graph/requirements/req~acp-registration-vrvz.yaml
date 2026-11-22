@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-registration-vrvz
+statement: Jazyk supplies setup snippets for Neovim, Emacs, Obsidian and marimo.
+entities:
+- ent:acp-agent
+- ent:cli
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: Jazyk prints setup snippets for `neovim`, `emacs`, `obsidian`, and `marimo`.

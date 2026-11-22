@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-the-subject-is-zrfg
+statement: The system is a placeholder. A statement can keep it or name the real subject, and the requirement references the actual entity.
+entities:
+- ent:requirement
+- ent:entity
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: '"The system" is a placeholder, never an entity. When the documents themselves say "the system", the statement keeps the phrase or names the real subject, and the requirement references the entity the documents mean. Minting `System`, `Order System`, or any name built from the placeholder invents a component the documents do not describe.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-init-xchf
+statement: Initialization chooses an embedded or built-in external agent and records it in the project ACP configuration. The --agent override bypasses the prompt and noninteractive input keeps the default.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: 'Asks which [agent](./acp.md#agents) does the AI work: the `embedded` one, or a built-in external agent (`claude`, `codex`, `opencode`). The name lands in the project''s `[acp] agent`; a built-in agent needs no profile. `--agent NAME` (or `none`) skips the prompt, and a non-interactive stdin keeps the default.'

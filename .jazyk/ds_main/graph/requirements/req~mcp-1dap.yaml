@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-1dap
+statement: Jazyk serves MCP over stdio as line-delimited JSON-RPC and dispatches its existing session tool implementations.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: '`jazyk mcp <toolsets>` serves the [tool registry](../compiler/tools.md) over stdio as an MCP server: line-delimited JSON-RPC per the Model Context Protocol. It dispatches the same tool implementations the compiler''s own [sessions](../compiler/sessions.md) use.'

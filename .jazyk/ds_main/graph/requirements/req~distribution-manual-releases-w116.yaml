@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-w116
+statement: With publishing enabled, GitHub release creates the version tag at the validated commit and publishes archives, checksums, npm tarballs and the manifest.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: 'With `publish` enabled it calls two reusable workflows: - `release-github.yml` creates `v<version>` at the validated commit and publishes archives, checksums, npm tarballs and the manifest as release assets.'

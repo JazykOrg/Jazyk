@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-3amf
+statement: Loading a scope root presents its top-level entities as stubs.
+entities:
+- ent:containment-level
+- ent:session
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: Loading `scope:<scope>` renders the top level as stubs.

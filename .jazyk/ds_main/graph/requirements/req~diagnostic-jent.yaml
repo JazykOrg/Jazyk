@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-jent
+statement: Report and resolve judged diagnostic rules through mutation tools. Other findings come from deterministic checks, provenance commits, generation and decompilation.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic
+  quote: 'Diagnostics enter the graph through the `report_diagnostic` and `resolve_diagnostic` [write tools](../tools.md#write-tools). Sessions file the judged rules (`contradiction`, `duplicate-entity`, `duplicate-requirement`, `missing-link`, `ambiguity`, `lint`, `decision`, `nonconformant-instance`) and no others. The harness files the rest: the deterministic [checks](../compilation.md#checks), the commit that lands a `derived` or `decree` fact, generation, and decompilation.'

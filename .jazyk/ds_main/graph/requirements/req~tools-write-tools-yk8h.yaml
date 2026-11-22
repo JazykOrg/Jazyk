@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-write-tools-yk8h
+statement: Orphaning retains stale provenance where its original section exists, while removed sections trigger documented sweep behavior.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
+      on its old document while that section still exists, for the
+      [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
+      delete. An anchor whose section is gone has nothing to stay on: the
+      [sweep](./graph.md#the-sweep) behind the commit deletes a requirement anchor
+      (`requirement-deleted`, journaled) and prunes a mention anchor. Same `id` rule.

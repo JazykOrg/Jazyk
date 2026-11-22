@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-goal-derivation-ea7k
+statement: The goal ID combines kind and target. Targets can be graph IDs, sections, documents, ordered requirement pairs, and scope roots.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: '- `target` is a node id, a section reference (`doc.md#/ref`), a document path, a pair (`req:a~req:b`, smaller id first), or `scope:<scope>` (the top level of a scope, its parentless entities; `scope:public` for the default scope, see [the scope root](./concepts/levels.md#the-scope-root)). The goal id is `g:<kind>:<target>`.'

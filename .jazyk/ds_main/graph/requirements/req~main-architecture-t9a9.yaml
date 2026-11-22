@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-architecture-t9a9
+statement: The renderer supplies output to the language server.
+entities:
+- ent:renderer
+- ent:language-server
+edges:
+- a: ent:renderer
+  b: ent:language-server
+  type: association
+sources:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Renderer --> LSP;
+- doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: the rendered [diagrams](../compiler/diagrams.md#output-layout) and maps graph nodes to editor positions.

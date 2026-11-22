@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-5vnx
+statement: Verification expects fail for criteria violated by the implementation.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Judged fail: criteria whose implementing file violates the statement come back `fail`. The pair is the point: a sycophant passes the first and flunks the second.'

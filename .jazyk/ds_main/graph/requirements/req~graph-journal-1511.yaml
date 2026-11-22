@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-journal-1511
+statement: Each commit appends a generation-named local journal file for history and causal ripple queries.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: 'Every commit appends one journal file, `local/journal/g<generation>.yaml`. The journal is the audit trail of this checkout and the ground truth of causality: it answers why the graph looks the way it does and when each node changed, and [`jazyk ripple`](../frontends/cli.md#jazyk-ripple) renders the cascade over it. It is local: no committed file points into it.'

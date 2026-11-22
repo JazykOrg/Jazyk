@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-registry-rj3p
+statement: The harness derives work from state changes. Model tool calls do not enqueue goals.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: 'Adding a capability is one module: a kind, its gate, its hint computer, its skill. No tool enqueues work: the model writes graph state, the harness derives the goals.'

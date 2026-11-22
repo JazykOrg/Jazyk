@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-test-cases-state-q569
+statement: Record a documented test case as a criterion on its requirement, including concrete inputs and expected outputs. Create the underlying requirement first when it is missing.
+entities:
+- ent:extraction
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: A documented test case supplies a criterion for the requirement it exercises. Record the concrete input and expected output in the criterion's statement. If the case implies a rule that has no requirement, record the rule first.

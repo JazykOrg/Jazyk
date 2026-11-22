@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-ekk4
+statement: '`POST /api/board` previews a selected build with selected readiness and batches, omitted-goal count and resolved document/section echoes. It starts no work.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/board` with `{setId, selection}`: the board of a [selected build](#selected-builds). Only goals in the selection are listed, with readiness computed over them alone, and the batches are the ones the selected build would form. `outside` counts the goals left out. `selection` echoes the items with the documents and the number of sections each resolved to. A read: it starts nothing and makes no model call.'

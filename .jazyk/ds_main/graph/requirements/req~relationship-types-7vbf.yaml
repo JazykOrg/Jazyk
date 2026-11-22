@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-types-7vbf
+statement: Rank generalization, realization, composition, aggregation, association and dependency from strongest to weakest for collapsed arrows.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/types
+  quote: 'The UML set, seven types. Six of them rank, strongest first, and the rank decides what a collapsed arrow shows: generalization → realization → composition → aggregation → association → dependency'

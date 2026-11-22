@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-gvgy
+statement: Process-local selected credentials expire with the connector. A restored conversation using one requires a new conversation and selected agent.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Selected credentials live only for the connector process. A restored conversation that depended on a process-local selection requires a new conversation after the user chooses its agent again. It never resumes through the default provider.

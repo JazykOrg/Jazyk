@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-4z1n
+statement: Homebrew and Scoop install the complete GitHub distribution with lib and PDFium notices beside the executable. Homebrew wraps the libexec binary; Scoop supplies a shim.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Homebrew and Scoop install the complete GitHub Release distribution, including PDFium and notices. Homebrew keeps it in `libexec`. A wrapper in `bin` executes the real binary so PDFium resolves beside it on macOS and Linux. Scoop creates a shim for the executable. Both retain `lib/` beside it.

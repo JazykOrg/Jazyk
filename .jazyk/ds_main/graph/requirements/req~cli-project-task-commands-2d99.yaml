@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-project-task-commands-2d99
+statement: CLI tasks lists definitions and runtime availability, runs reports run history, and run submits finite work with a durable run ID.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/project-task-commands
+  quote: '`jazyk tasks` lists task definitions and runtime availability. `jazyk runs` includes the recent run history. `jazyk run <task-id>` submits a finite task and returns its durable run ID.'

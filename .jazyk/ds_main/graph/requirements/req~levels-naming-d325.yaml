@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-naming-d325
+statement: A level grouping follows headings in the owning document before considering individual member document names at the next level.
+entities:
+- ent:grouping
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'Headings first. When the node''s own document lists the level''s members under headings (`## Data model` with fourteen classes, `## Request handling` with four handlers, `## Rendering` with three renderers), those headings are the partition: one grouping per heading, named by the heading. The names of the documents the members come from (`identity.md`, `billing.md`) name the level below such a grouping, not this one; they wait for the fan-out on it.'

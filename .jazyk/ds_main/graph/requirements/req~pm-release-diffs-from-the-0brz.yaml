@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-release-diffs-from-the-0brz
+statement: Use the release diff to focus review and regression scope. Jazyk ripple renders one generation's causal cascade and cost.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/release-diffs-from-the-journal
+  quote: |-
+    That scopes release notes, review effort, and regression testing to what actually
+    moved. `jazyk ripple <generation>` renders the same entries as the causal tree of one
+    build, cost beside it ([CLI](../frontends/cli.md#jazyk-ripple)).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-t4b2
+statement: At 90 percent of budget load and expand return context-full with unload candidates. Subject reads still return budgeted stubs.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'High-water mark: at 90 percent of the budget, `load` and `expand` are refused with a `context-full` error naming the unload candidates, until something is unloaded. Reads still answer; their stubs are one line each and count like any item.'

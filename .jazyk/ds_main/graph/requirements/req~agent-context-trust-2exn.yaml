@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-trust-2exn
+statement: Emit context-discovery warnings to stderr and include them in the agent session.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: Warnings go to the agent's standard error and enter the session as context, so the model can tell the user what was skipped.

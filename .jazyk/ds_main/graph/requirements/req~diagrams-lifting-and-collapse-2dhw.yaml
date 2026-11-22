@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-lifting-and-collapse-2dhw
+statement: Cardinality is displayed only for a single direct edge connecting the shown nodes. Lifted arrows drop original cardinality.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'A cardinality is drawn only when the arrow''s one concrete edge joins the two shown nodes themselves: a lifted arrow speaks for a hidden pair (`Order o-- "1..*" Product` lifts to `Order o-- Catalog` when Product hides under Catalog), and a count that belonged to the leaf would be false on the ancestor, so the lifted arrow drops it.'

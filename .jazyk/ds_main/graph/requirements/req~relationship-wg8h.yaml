@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-wg8h
+statement: Derive one relationship per unordered entity pair at every commit from requirement edges. Relationships expose no direct write tool.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship
+  quote: 'A relationship is a derived node: the typed connections between two [entities](./entity.md), one node per unordered pair. It is never written directly, and there is no write tool for it. On every commit the store recomputes relationships from [requirement](./requirement.md) `edges`. See [derived data](../graph.md#derived-data).'

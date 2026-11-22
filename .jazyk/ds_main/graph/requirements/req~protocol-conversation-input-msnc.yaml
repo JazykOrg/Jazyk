@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:protocol-conversation-input-msnc
+statement: Input admission states are queued, delivered, failed, cancelled or delivery_unknown, with delivery mode steer or next_turn.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: Input states are `queued`, `delivered`, `failed`, `cancelled`, or `delivery_unknown`. `deliveryMode` is `steer` or `next_turn`.

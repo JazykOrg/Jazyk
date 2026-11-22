@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-199r
+statement: The only flag restricts begin_goals to the named batch or goal and uses the registered still-open goals when the build recorded them.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--only <batch|goal>`: `begin_goals` accepts only the named batch (`b<generation>-<n>`), or the batch the named goal (`g:...`) belongs to. When a live open entry names that batch with its goals (a concurrent build registers each batch it opens), `begin_goals` opens exactly those goals, the ones still open, under that id: a board re-derived after another session''s commit numbers its batches anew, and the session must work the batch its build opened.'

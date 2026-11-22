@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-fields-f9rc
+statement: Criterion kinds are positive, negative, boundary, and quality. A quality criterion states its measured bound.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`kind`: `positive` (the requirement holds on the stated input), `negative` (the stated handling of the failure path), `boundary` (a value at the edge of a bound), `quality` (a measured threshold, with `measure`). - `measure`: for `quality`, the bound as stated (`under 200 ms`, `2,000 to 3,500 words`).'

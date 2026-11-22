@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-gc-gating-vxx7
+statement: A split-view for a level waits for that level’s pending abstraction. Entity abstraction does not wait on view splitting.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/gc-gating
+  quote: 'One GC goal yields to another: a [`split-view`](./goals/split-view.md) goal on a level view or on a lifted flow view of a level is blocked while an [`abstract-entity`](./goals/abstract-entity.md) goal on that level is open or parked, its readiness reason naming the fan-out goal (`fan-out first: g:abstract-entity:<target>`). Grouping the level is the structural answer to a picture over its limit (the flow lifts to the groupings and draws with fewer participants); splitting the picture is the last resort, so it is never batched before the fan-out. The rule is one-directional: a fan-out goal never waits for a view goal.'

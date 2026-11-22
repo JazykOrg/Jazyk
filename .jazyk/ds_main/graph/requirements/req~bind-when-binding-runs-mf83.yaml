@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-when-binding-runs-mf83
+statement: A missing artifact or removed declared programmatic test name reopens binding and requires test discovery.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: '- `artifact-gone`: the test artifact is gone from disk, or a programmatic artifact no longer contains the declared test name (the test was renamed or deleted by hand). Nothing judges the requirement, so the session searches for the test again.'

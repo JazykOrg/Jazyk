@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-renderer-cbcr
+statement: Native targets accept the official PlantUML binary through JAZYK_PLANTUML.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: '`resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native PlantUML binary. See [the renderer](./diagrams.md#the-renderer).'

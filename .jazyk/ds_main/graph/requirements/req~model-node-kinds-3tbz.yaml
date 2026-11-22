@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-node-kinds-3tbz
+statement: A section is a structural unit stored per document outside graph node files.
+entities:
+- ent:semantic-graph
+- ent:documentation
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Section: a unit of document structure. Sections carry no semantic meaning and are stored per document, not in `graph/`.'

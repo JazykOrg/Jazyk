@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-machine-wide-history-trn1
+statement: Measured unfiltered embedded benchmarks and MCP agent reports append machine-wide history entries.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: A measured, unfiltered embedded benchmark or an MCP agent report appends one entry to `~/.jazyk/benchmarks/history.yaml`. Entries are append-only and contain the model, endpoint, `gradedAt`, `caseSetHash`, and the per-codec report.

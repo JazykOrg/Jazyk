@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-0vc6
+statement: The LSP WebSocket has one language server thread per connection and a 1024-frame bounded queue. A full queue drops the frame and logs once per connection.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: The editor's WebSocket (`/lsp`) feeds one language server thread per connection through a bounded queue of 1024 frames. A frame arriving at a full queue is dropped, and the server logs the drop once per connection; the editor's next full text sync restores the state. A build notification that finds the queue full is dropped too, since the next one repaints the same documents.

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-referenced-assets-tjvk
+statement: A scope-valid asset link places original bytes at a Source path without editing the original. The entity manifest records that destination, and record generation uses the current referenced asset hashes.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    Generation may use `link_asset` to expose an original asset at a Source path.
+    Record that destination in the existing entity file manifest. Reading or hashing
+    it resolves the target bytes. Editing the link never edits the asset. Use
+    `inspect_asset_link` and `remove_asset_link` to inspect or remove a link before
+    replacing it. Record generation only against current referenced asset hashes.

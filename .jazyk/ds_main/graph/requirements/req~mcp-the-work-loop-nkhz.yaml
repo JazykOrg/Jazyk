@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-nkhz
+statement: Task list queries can select an entity. Unknown IDs fail, and board-backed replies include readyCount and explain remaining prerequisites when no row is ready.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: Task queries accept an optional `entity` ID to inspect only that entity's rows. Unknown IDs are errors, not empty successful results. The reply includes `readyCount` for board-backed task queries. When no row is ready, its `next` guidance describes the outstanding prerequisites instead of claiming a begin operation can proceed. Release approval and compile prerequisites remain distinct.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-handlers-djf5
+statement: Project format handlers declare file matcher and implementation path. Check custom handlers before built-ins and dispatch to the first match.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/handlers
+  quote: Custom [format handlers](./parsing.md#format-handlers) are registered per project. A handler has a `matcher` (which files it claims) and a `path` (the implementation). Custom handlers are tried before built-in ones; the first handler to claim a file wins.

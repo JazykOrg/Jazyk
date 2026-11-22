@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-37kz
+statement: Timing uses measured criteria and derived machines to mark an initial state and the first resulting state at the measured bound. Lanes without measures have no marks.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`timing`: measured criteria of the member requirements or the subject''s requirements, and the member entities that have a derived machine. The `title` is the first such requirement''s statement and id. Each entity is a `robust` lane: `@0` its initial state, `@<measure>` the state after the machine''s first transition out of the initial state. The lane shows only what the measure governs. A timing view is always curated; over a subject with no time measure the lane draws with no marks.'

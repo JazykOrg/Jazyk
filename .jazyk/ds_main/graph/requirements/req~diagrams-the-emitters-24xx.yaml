@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-24xx
+statement: Relationships group by direction and type with cardinality on the target; associations collapse both directions into one undirected line.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'A relationship among the drawn members renders as one arrow per direction-and-type group, cardinality at the `b` end. An `association` is the exception: its line carries no arrowhead, so both directions of a pair draw as one line (a `Customer -- Shipment` and a `Shipment -- Customer` contribution are one association, count two), never two parallel lines.'

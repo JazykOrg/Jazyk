@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-9nf9
+statement: Composite uses a member boundary, child parts and relationship connectors to parts or external members.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`composite`: one member entity as the boundary, its children among the members as parts (`[Part]`, a bracket in a part''s name rendered as a parenthesis) inside `component "Name" { }`, connectors from the relationships among the parts and from parts to members outside the boundary.'

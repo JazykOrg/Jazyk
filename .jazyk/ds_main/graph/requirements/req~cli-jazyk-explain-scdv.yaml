@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-explain-scdv
+statement: Explain without a target lists the full board ordered ready, waiting, blocked, parked and failed. Unknown references exit one.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-explain
+  quote: 'Without an argument: the whole board, one line per goal (id, class, mandatory or optional, state, readiness), ready goals first, then waiting, blocked, parked, failed. Exit codes: `0`; `1` when the goal or target is unknown.'

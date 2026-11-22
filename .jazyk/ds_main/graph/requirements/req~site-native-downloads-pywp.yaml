@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-native-downloads-pywp
+statement: The public site shows npm run-once and global installation commands, native platform archives, checksums, and all releases.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/native-downloads
+  quote: The site shows `npx -y jazyk` and `npm install -g jazyk`. It links each supported platform archive through GitHub latest-release URLs, with checksums and all releases beside them.

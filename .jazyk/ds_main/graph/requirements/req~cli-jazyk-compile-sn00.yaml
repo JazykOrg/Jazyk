@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-sn00
+statement: CLI compile derives the goal board from documentation, graph, ledger and change records, batches ready goals, and runs sessions until convergence.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '[reconciler](../compiler/reconciler.md) derives the goal board from the documents, the graph, the ledger, and the [change records](../compiler/graph.md#change-records); the scheduler [batches](../compiler/reconciler.md#batching) ready goals; and [sessions](../compiler/sessions.md) resolve them until the board [converges](../compiler/compilation.md#convergence).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-relationships-view-j3cw
+statement: The index lists only authored diagram nodes with kind, purpose, membership counts and output links.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/relationships-view
+  quote: It lists authored diagrams with kind, purpose, member counts and output links. A scope with no diagrams still lists its entities and relationships. Counts and links come from stored view nodes, never from default ID conventions.

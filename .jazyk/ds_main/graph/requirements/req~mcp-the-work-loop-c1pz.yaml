@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-work-loop-c1pz
+statement: The MCP tool catalog exposes its lifecycle before a claim and the applicable batch toolset afterward. Native, ACP and browser runners refresh it before model steps, and external clients can refresh it after batch changes.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '`tools/list` reflects the active batch. Before a claim, it retains the serving catalog so clients can discover its lifecycle. After `begin_goals`, it advertises the batch''s toolset. Embedded native, ACP and browser runners refresh this list before each model step. External clients can list again after a batch change.'

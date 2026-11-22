@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-gswn
+statement: The first generation session establishes a deliverable's toolchain. Later sessions reuse its recorded commands and conventions.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - One toolchain per deliverable. The first session establishes it (the language, the test
+      runner, the build files); every later session reuses it. The goal package carries the
+      run commands already recorded in the ledger, so a worker sees the established
+      conventions and never introduces a second test runner.

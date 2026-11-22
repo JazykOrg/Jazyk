@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-kinds-4q8h
+statement: Class views draw typed attributes on each member class and lift grouped relationships into arrows.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `class` | entities | one class per member with its typed attributes; one arrow per relationship group among the members, lifted | structural, edges |'

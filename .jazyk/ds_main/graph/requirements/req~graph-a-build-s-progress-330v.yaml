@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-build-s-progress-330v
+statement: An active run file records command, PID and times, session count and tokens, in-flight batch details and parked work with reasons.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: '`run`, `command` (e.g. `compile`), `pid`, `startedAt`, and `updatedAt`; - `sessions` (the sessions the build started) and `tokens` (their spend); - `inFlight`: each batch the build has a session open on, with its id, goals, executor, class, tier, and `startedAt`; - `parked`: the goals this build parked so far, each with its `reason`.'

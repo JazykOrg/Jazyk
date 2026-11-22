@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-7d61
+statement: '`GET /api/projects` lists recent projects with root, document/product shape and status.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/projects`: the projects this server has opened, newest first, each with its root, its shape (documents only, documents and product, product only), and its status summary ([home](#home)).'

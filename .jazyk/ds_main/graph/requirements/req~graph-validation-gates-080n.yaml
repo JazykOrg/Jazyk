@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-080n
+statement: Fact edits accept only editable fields. A limit bump names a registry limit applicable to the node and uses a positive value.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`edit_fact` names an editable field. Ids, `created`, `updated`, `mentions`, and provenance itself are never edited directly. - `bump_limit` names a limit from the [registry](#the-registry) that applies to the node''s kind, with a positive value.'

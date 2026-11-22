@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-symlink-entries-6t37
+statement: Validate begin_goals success before model execution, report refusals without inference, and read the active catalog after claim or restore.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/symlink-entries
+  quote: An in-process runner validates the `begin_goals` reply before model execution. A refused claim returns its actual error without a model call. The tool catalog is read after a successful claim or recovery restore, so it matches the active batch.

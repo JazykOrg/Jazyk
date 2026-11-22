@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-coverage-hd53
+statement: For coverage, a heading section body excludes its heading line, while a preamble includes its complete text, even when it is one line.
+entities:
+- ent:semantic-graph
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: 'A section owes a mark when it has a body of its own: a heading section''s body is its text after the heading line, a `preamble`''s body is its whole text ([section tree](./parsing.md#section-tree)), so a one-line preamble owes its mark.'

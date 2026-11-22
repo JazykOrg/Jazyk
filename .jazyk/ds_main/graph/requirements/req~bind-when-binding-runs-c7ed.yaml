@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-when-binding-runs-c7ed
+statement: A changed Source selection invalidates a current binding that names now-disallowed files. Prior records stay until replacement.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: '- `source-selection-changed`: a recorded implementing file or deliverable test artifact left this set''s current Source selection, including a file assigned to Documents by another set. Re-bind to allowed files or record no implementation. The previous files and row remain until the binding is replaced.'

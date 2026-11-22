@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-axes-vm3q
+statement: The mentions axis connects entities with quoting sections.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`mentions`: entity ↔ section. From an entity, the sections that mention it, each with its quote. From a section, the entities it mentions.'

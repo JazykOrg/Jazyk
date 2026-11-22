@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-incremental-regeneration-2z78
+statement: Entity merges follow redirects and combine absorbed files. Rename or reparent preserves entity ID and file ownership. A deleted requirement is journaled and its row pruned on the next record.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/incremental-regeneration
+  quote: |-
+    Entity ids are stable
+    ([identifiers](../compiler/model.md#identifiers)):
+
+    - A merged entity leaves a redirect ([mutations](../compiler/graph.md#mutations)); the
+      generator follows it and folds the absorbed files into the survivor's.
+    - An entity whose name changes keeps its id, so its files migrate in place.
+    - An entity that gains a `parent` (containment the documents state, or an
+      `abstract-entity` split the owner ratified) keeps its id and its files; only its group
+      changes, and the next session of that group sees the files as parts.
+    - A deleted requirement's row is [pruned at the next record](#deletion-prunes-the-ledger);
+      the journal holds the deletion, so removals are never silent.

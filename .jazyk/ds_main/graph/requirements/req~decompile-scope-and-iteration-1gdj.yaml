@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-scope-and-iteration-1gdj
+statement: Decompilation chooses unclaimed source scope. New documentation binds to observed files and reduces the report's unclaimed set.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/scope-and-iteration
+  quote: |-
+    The [unclaimed report](./bind.md#the-unclaimed-report) drives decompilation: files no
+    binding names are the territory without docs. Decompiling a subset is not a mode;
+    a draft goal simply takes a scope, its statements bind to their files, and the report
+    shrinks.

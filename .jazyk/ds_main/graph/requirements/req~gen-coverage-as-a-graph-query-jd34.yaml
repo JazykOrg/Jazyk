@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-coverage-as-a-graph-query-jd34
+statement: The graph coverage query lists unbound requirements as counted bind goals.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/coverage-as-a-graph-query
+  quote: |-
+    Coverage is a query over the graph, not over the deliverable:
+
+    - requirements with no [binding](./bind.md): each is a `bind` goal on the board, counted
+      in the verdict, never a silent gap,

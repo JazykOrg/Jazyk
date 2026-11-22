@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-vqa9
+statement: Codex and Claude availability requires both executable and adapter launcher. Custom profiles retain their configured commands.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Codex and Claude require their executable as well as an ACP adapter launcher. Custom profiles retain their configured command.

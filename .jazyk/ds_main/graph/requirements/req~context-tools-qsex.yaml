@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-tools-qsex
+statement: An absent alignment target distinguishes no pending proposals from a missing document.
+entities:
+- ent:context-engine
+sources:
+- doc: docs/compiler/context.md
+  section: /context/tools
+  quote: An absent alignment target distinguishes an existing document without pending proposals from a missing document.

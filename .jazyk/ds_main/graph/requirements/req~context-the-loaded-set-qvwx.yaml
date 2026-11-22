@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-the-loaded-set-qvwx
+statement: The prompt shows the loaded status, mutations re-render condensed updates, graph_status renders it fully, and transcripts record the renderings.
+entities:
+- ent:loaded-set
+- ent:session
+sources:
+- doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: The status block renders in the [session prompt](./sessions.md#the-prompt) as the `## Loaded` block, condensed on a mutating tool reply when the set changed since the last reply (one line saying it is unchanged otherwise, since twenty-six updates echoing the same two thousand characters is repetition, not information), and in full on `graph_status`. The transcript records each rendering, so what the model saw is on record.

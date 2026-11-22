@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-the-prompt-kjd0
+statement: The session prompt is assembled deterministically from disk state.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/the-prompt
+  quote: 'The prompt is assembled, never authored per goal. The same disk state renders the same prompt, so it can be shown before it is spent. The parts, in order:'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-requests-and-erj3
+statement: Answer a general question directly. For project explanation, review or status, use inspect-project and report intended and observed evidence without editing or building.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| General question | None | Answer directly. No project discovery or write. | | Explain this project, code, or document | `inspect-project` | Read relevant evidence. Separate intended and observed behavior. | | Review a change or assess status | `inspect-project` | Report findings without editing or running a build. |'

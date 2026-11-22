@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-one-api-two-transports-dy8t
+statement: Unsupported browser routes refuse with 501 and a reason. Browser project reads identify backend wasm for capability-based rendering.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/one-api-two-transports
+  quote: 'A route the browser backend does not serve answers `501` naming what it is, so the app degrades one panel at a time instead of failing whole. `GET /api/project` carries `backend: "wasm"` when the browser is serving, which is how the app knows to hide what a tab cannot do.'

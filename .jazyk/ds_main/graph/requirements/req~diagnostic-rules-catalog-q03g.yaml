@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-rules-catalog-q03g
+statement: Warn for suspicious-non-normative when a section marked non-normative still expresses obligations.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| [coverage](../compilation.md#coverage) | `suspicious-non-normative` | warning | a `non-normative` section whose text still looks normative |'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-prompts-f2wv
+statement: Deterministic findings may attach enumerable prompts. Provenance commits attach ratification proposals. An unanswered prompt opens a blocked answer goal except on informational observations other than decisions.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: The deterministic [checks](../compilation.md#checks) attach them mechanically where the resolution is enumerable (`pinned-fact-drift`, `unstable-derivation`); the commit that lands a `derived` or `decree` fact attaches the [ratification proposal](#ratification-proposals). A prompt is optional; most diagnostics carry none. A diagnostic with an unanswered prompt is the `prompt-unanswered` change and opens the blocked [`answer` goal](../goals/answer.md), which rides in the verdict's `blocked` count; an info-severity diagnostic whose rule is not `decision` derives no goal from its prompt (an observation's prompt is advice, not a standing question).

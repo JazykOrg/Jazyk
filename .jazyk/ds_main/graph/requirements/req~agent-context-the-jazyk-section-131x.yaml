@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-the-jazyk-section-131x
+statement: The managed agent section identifies Jazyk and its config opt-out, then renders the shared policy with configured document sets. MCP, ACP and Cloud share the policy; on-demand skills and active packages supply scoped procedures and evidence gates.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md
+  quote: Immediately after the opening marker, a Markdown comment identifies Jazyk as the writer and names the config opt-out. The remaining text is the shared [main policy template](../compiler/goals/prompts/conversation/agent-main.md.mustache), rendered with the project's document sets. MCP, ACP, and Cloud use the same policy. [Workflow skills](./agent-workflows.md) carry procedures loaded on demand. Active `begin_*` packages and tool gates supply the current scope and evidence.

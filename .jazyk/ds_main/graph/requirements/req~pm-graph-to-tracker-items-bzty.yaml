@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-graph-to-tracker-items-bzty
+statement: Composition and aggregation form tracker parent-child links where containment does not already define one. Dependency and realization map to blocking links.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - [Relationships](../compiler/model/relationship.md) map to structure: `composition` and
+      `aggregation` become parent and child items where `parent` does not already say so,
+      `dependency` and `realization` become blocking links.

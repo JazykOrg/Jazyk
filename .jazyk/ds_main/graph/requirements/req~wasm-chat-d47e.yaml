@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-chat-d47e
+statement: Create browser chat with persistent worker history, loaded context and numbered updates across turns. Reader tier exposes graph inspection and skill readers but no mutation tools.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- `POST /api/chat/sessions` opens a conversation in the worker. It holds an `McpServer` in `chat` mode (ephemeral, like the serving a native chat session gets), the running history, and the numbered updates. The serving lives as long as the conversation, so the loaded set carries from one prompt to the next. A `reader`-tier model ([model sources](#model-sources)) gets the `graph` serving instead: the read tools alone (`search`, `load`, `expand`, `read_section`, `get_entity`, `get_view`, `diagnostics`), workflow skill readers, and the shared main policy with explicit read-only capabilities. Workflow procedures are deferred to skills. The model is not offered mutation tools. The page passes the tier when it opens the conversation (`{"tier": "reader"}` in the body).'

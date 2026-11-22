@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-navigation-8mzj
+statement: The visitor can jump between node cards and level sections using in-file anchors, including links from inline diagrams.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/navigation
+  quote: 'Every node id links to its card. Clicking an id anywhere jumps to it. - The walk of the docsgen pages runs inside the one file: a card''s sections link to the cards one level away in every direction, a view card links to the cards of what it draws and to the views around it, a level section links down to its members and up along its breadcrumb, and a click on an entity drawn in an inline diagram lands on its card. Every link is an anchor (`#n-<id>` for a node''s card, `#l-<target>` for a level section), so the file works from disk with no server behind it.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-lifecycle-dtgx
+statement: Extraction records available evidence from test-case lead-ins, examples and threshold bullets as owned criteria.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: 'Extraction records stated criteria beside the requirements they exercise ([reconcile-section](../goals/reconcile-section.md)): a test case''s lead-in with its values, an example sentence, a threshold bullet. A test-case section is covered when its case is a criterion of the requirement under test.'

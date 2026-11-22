@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-trace-events-k7sy
+statement: The section event identifies newly touched sections, document and tool, and suppresses consecutive duplicates.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `section`: the session moved to a section. Emitted when an accepted tool call names a section (`set_coverage`, `upsert_requirement`, an entity mention, `read_section`, `load`) that differs from the last one, so the sequence of these events is the session''s path through the document. Carries `doc`, `section`, and the `tool` that named it.'

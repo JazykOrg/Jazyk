@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-rebuilds-and-refresh-khh7
+statement: The ACP proxy carries pending-goal information to IDE chat; the LSP does not carry it.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/rebuilds-and-refresh
+  quote: The server compiles only when a person runs the [`jazyk.compile`](#commands) command; otherwise builds run when the owner triggers them elsewhere (`jazyk compile`, `jazyk watch`, the GUI, or `/compile` in an IDE chat). What the LSP knows about pending goals reaches the IDE's chat surface through the [proxy](./acp.md#lsp-and-the-proxy), not through the LSP itself.

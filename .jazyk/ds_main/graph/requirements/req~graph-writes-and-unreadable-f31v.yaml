@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-writes-and-unreadable-f31v
+statement: Unreadable files leave a partial read-only store and writers report store-unreadable until repair.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: A file that exists but does not parse makes the store read-only. The load reports the file and the parse error, reads continue with what did parse, and every writer (`apply`, the sweep, a verdict write, a persisting alignment) refuses with `store-unreadable` naming the file until it is repaired or removed.

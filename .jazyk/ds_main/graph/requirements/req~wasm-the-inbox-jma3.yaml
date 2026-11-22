@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-inbox-jma3
+statement: Browser Inbox uses shared worker endpoints for counts, questions, triage and diagnostic answers under the same persisted store rules.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-inbox
+  quote: 'The [Inbox](./gui.md#inbox) works in a tab. Its reads and writes are the server''s own, from `crate::webapi::inbox`: - `GET /api/inbox`: the rollup. The top bar''s count, the navigator''s section counts, and the Inbox''s lists all read it. - `GET /api/questions`: the standing questions. - `POST /api/diagnostics/{id}/triage`: Seen, Won''t fix, Hide, and Undo, committed through the store as a `triage` entry. - `POST /api/questions/{id}/answer`: an answer, through `crate::answer`, the engine every frontend calls ([answers](../compiler/model/diagnostic.md#answers)).'

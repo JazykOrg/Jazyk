@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-view-tools-ajvg
+statement: Each diagram workflow advertises its authorized mutation slice. Common reads and skill load never grant write authority. The gated human API exposes direct edits without inference.
+entities:
+- ent:mcp-server
+- ent:diagram
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    Diagram review receives view mutations and suppression tools for its area.
+    Curation, splitting and retrace retain their view mutation slices. Diagram reads
+    are available in every read surface and never expand mutation authority. Loading
+    `diagrams` supplies selection guidance, not permission to edit.
+
+    The editor exposes these same gated operations through the explicit human
+    [`POST /api/diagrams/edit`](../frontends/gui.md#api) endpoint. It does not call a model.

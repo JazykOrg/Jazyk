@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-fqb2
+statement: '`GET /api/coverage` reports each document’s section tree and coverage.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/coverage`: per document, the section tree and the [coverage](../compiler/compilation.md#coverage) map.'

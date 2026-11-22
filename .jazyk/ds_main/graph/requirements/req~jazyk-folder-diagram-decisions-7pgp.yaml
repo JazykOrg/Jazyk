@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-diagram-decisions-7pgp
+statement: Store 7 keeps authored views and no generated defaults. Diagram coverage decisions keep reasoned suppression evidence until affected area disappears and renderings stay derived.
+entities:
+- ent:graph-store
+- ent:diagram
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/diagram-decisions
+  quote: |-
+    `graph/views/` holds authored diagram definitions. Version 7 writes no default-view
+    files. `graph/decisions/diagram-coverage/` holds reasoned suppressions with baseline
+    measures, identities, hashes and provenance. Expired decisions remain inspectable
+    until their area disappears. Rendering files remain under derived output.

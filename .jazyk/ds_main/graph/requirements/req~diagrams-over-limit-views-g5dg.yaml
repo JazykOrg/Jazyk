@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-over-limit-views-g5dg
+statement: Rendering limits use drawn counts after authored collapse or bumped view limits. Split-view derives from listed membership.
+entities:
+- ent:renderer
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/over-limit-views
+  quote: 'A view is over a limit, for rendering, when its drawn count (the members and edges left after the authored collapse) exceeds the hard value, or the hard threshold its own bump sets (`limits: {<limit>: n}` on the view, decree provenance, [per-node bumps](./graph.md#per-node-bumps)). From there the renderer intervenes until the goal resolves. The goal counts the other way: `split-view` derives from the listed members ([limits](./graph.md#limits)), so a well-collapsed view can render cleanly while the goal stands.'

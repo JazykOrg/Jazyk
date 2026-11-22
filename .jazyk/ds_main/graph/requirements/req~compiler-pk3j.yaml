@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-pk3j
+statement: A build converges when no mandatory goal remains open or failed. Diagnostic counts accompany the verdict.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: A build is converged when no mandatory goal is open or failed. The build reports diagnostics alongside the verdict.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-ide-agents-3n0k
+statement: The launcher asks for one agent per IDE and remembers it. Jazyk Web uses its own in-app agent chooser.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/ide-agents
+  quote: After selecting an IDE, the launcher asks for one agent. It remembers the answer for that IDE. Jazyk Web uses its own agent chooser inside the web app.

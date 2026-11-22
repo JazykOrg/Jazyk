@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-5r6e
+statement: '`--serve-files` exposes generation file tools to coding agents. Writable native and hosted chat serve them by default.'
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: A coding agent can bring its own file tools. With `--serve-files`, the serving exposes the [generation file tools](../compiler/goals/generate.md#file-and-command-tools).

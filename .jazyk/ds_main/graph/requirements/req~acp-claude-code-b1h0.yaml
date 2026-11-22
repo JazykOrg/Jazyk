@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-b1h0
+statement: Clear inherited CLAUDECODE when launching the Claude adapter from a nested session. Custom profiles use the env subtable to configure this value.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    Claude Code refuses to start inside another Claude Code session. Every process a
+      Claude Code session spawns carries `CLAUDECODE=1`, jazyk included when an agent
+      drives it, and the adapter's Claude Code inherits it. The refusal reaches jazyk as
+      `session/new` answering `Query closed before response received`; the reason is
+      on the adapter's stderr (`Claude Code cannot be launched inside another Claude
+      Code session`), which the session failure quotes. The profile clears the
+      variable, which is what Claude Code itself says to do. A profile written by hand
+      takes `env` as a subtable, as above; an inline table on the `env` key is not read.

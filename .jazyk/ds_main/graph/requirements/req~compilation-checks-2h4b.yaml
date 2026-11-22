@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-2h4b
+statement: State machine checks report unreachable states, dead ends, nondeterministic transitions and unhandled events.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'State machine checks, wherever transitions exist: `unreachable-state`, `dead-end-state`, `nondeterministic-transition`, `unhandled-event` ([state machine](./model/state-machine.md#checks)).'

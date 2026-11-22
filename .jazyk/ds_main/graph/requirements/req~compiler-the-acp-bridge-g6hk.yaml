@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-the-acp-bridge-g6hk
+statement: Browser and scoped-workspace builds run the embedded agent runtime in process.
+entities:
+- ent:build
+- ent:session
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: |-
+    Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+    in process.
+- doc: docs/frontends/acp.md
+  section: /acp
+  quote: |-
+    Browser and scoped-workspace workflows run the
+    [embedded agent runtime](../compiler/agent-runtime.md) in process.

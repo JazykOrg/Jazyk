@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:section-references-mm4n
+statement: 'Join a document path and internal section path using #. The internal reference follows heading slugs and child blocks append a kind-and-number suffix.'
+entities:
+- ent:section
+sources:
+- doc: docs/compiler/model/section.md
+  section: /section/references
+  quote: A section reference joins the document path and the internal reference with `#`. The internal reference is the section's path inside the document, derived from heading slugs; a block's is its parent's followed by `/<kind>-<n>`. E.g. `docs/cli.md#/cli/commands/compile`, `docs/cli.md#/cli/commands/diagram-1`. See [references](../parsing.md#references).

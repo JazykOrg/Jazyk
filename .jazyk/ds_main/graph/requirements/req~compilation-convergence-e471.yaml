@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-e471
+statement: The verdict is converged when no mandatory goal of either class remains open or failed. Blocked work and optional advice appear in their own counts.
+entities:
+- ent:build
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: '`converged` when no open or failed mandatory goal of either class remains. The counts ride with it: `blocked` (goals waiting on a human: unanswered prompts, ratification proposals, gated releases) and `optional` (standing advice). Printed as `converged, 2 blocked, 1 optional advised`.'

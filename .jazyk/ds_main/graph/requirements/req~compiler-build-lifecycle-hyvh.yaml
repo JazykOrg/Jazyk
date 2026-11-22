@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-build-lifecycle-hyvh
+statement: Human saves journal edit records. Exact moves journal align records and other moves become place-anchors proposals.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: A human save that dirtied sections journals an `edit` entry. Exact moves apply mechanically and journal an `align` entry. The rest become proposals for [`place-anchors`](./goals/place-anchors.md).

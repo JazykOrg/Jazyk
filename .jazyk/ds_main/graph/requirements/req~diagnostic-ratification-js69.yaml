@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagnostic-ratification-js69
+statement: Retract deterministically removes added facts or restores a prior value and quote from its journal. Deleting an entity reparents requirements and mentions before normal downstream derivation.
+entities:
+- ent:diagnostic
+sources:
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/ratification-proposals
+  quote: '- Retract. Choosing the retract option runs `retract_decree` ([mutations](../graph.md#mutations)) with reason `retracted`, journaled as `ratify`, deterministically. A node created by derivation or decree is deleted. A field decreed over a quoted fact returns to the prior value and source recorded in the decree''s journal entry, so its provenance is `quote` again. A deletion''s cone opens the usual goals (`retrace` on the views and instances that referenced it, `review-entity` on the entities whose facts moved). A deleted entity''s requirements and mentions move to its `parent` first, so nothing is orphaned. See [the human path](../goals/ratify.md#the-human-path).'

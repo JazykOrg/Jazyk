@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-serving-n6gw
+statement: Jazyk launches the external editor with the local port and session token. --gui-url or JAZYK_GUI_URL sets the admitted editor origin, with both supported loopback names for local development.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: The server serves the API alone. The app is the page at [jazyk.dev](../site.md#the-editor), and `jazyk gui` opens it at `https://jazyk.dev/#/connect?port=<port>&token=<token>`, so the page connects to the server on this computer ([connecting to a local jazyk](#connecting-to-a-local-jazyk)). Nothing of the app ships in the binary. `--gui-url URL` (or `JAZYK_GUI_URL`) opens another copy of the page instead (a `vite` dev server, a fork), and that origin is the one the server admits (a dev server named by `localhost` or `127.0.0.1` is admitted under both names, since a browser reaches it by either).

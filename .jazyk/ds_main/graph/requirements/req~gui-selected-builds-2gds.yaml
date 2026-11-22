@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-selected-builds-2gds
+statement: Compile and workflow jobs can advertise selection support and accept a nonempty list of document paths or one-based line intervals with an explicit setId.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: 'The capability descriptor advertises `selection: true` when compile and workflow jobs take a selection. `POST /api/jobs` with `kind: compile` or `kind: workflow` accepts `selection`, a nonempty list of items (`{path}` or `{path, lines: [first, last]}`, see [selected builds](../compiler/compilation.md#selected-builds)), with an explicit `setId`. Every path must be a document of that set or a folder holding one; lines are one-based and `first <= last`.'

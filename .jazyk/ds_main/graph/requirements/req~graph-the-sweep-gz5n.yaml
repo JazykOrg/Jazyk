@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-gz5n
+statement: A derived unmentioned grouping with fewer than two children dissolves, reparents children, and tombstones to its parent. Groups stated by prose are exempt.
+entities:
+- ent:graph-store
+- ent:grouping
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'A derived grouping (derived provenance, no mentions, [groupings](./concepts/levels.md#groupings)) with fewer than two children dissolves: its children reparent to its parent (parentless when the grouping was top-level), and the entity tombstones with a redirect to its parent, exactly as `dissolve_entity` would ([write tools](./tools.md#write-tools)). The dissolution is journaled as a sweep mutation in the `gc` entry. Below two children there is nothing to judge. An entity a document states holds children in role, not in provenance, and the rule never touches it.'

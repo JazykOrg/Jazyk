@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-edit-effects-390z
+statement: ACP effects use edit kind, diff content for reconstructed full files or available hunks, graph change markdown, zero-based file locations and the complete _meta.jazyk.effects record.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    `kind` is `edit`.
+    - `content` holds one `diff` block per file (`path` absolute, `oldText` omitted for
+      a new file): the whole file before and after, rebuilt from the file as it stands
+      when the hunk still sits at its line, the changed lines alone otherwise. Then one
+      text block with the graph changes as markdown,
+      one line per node (`**+ New requirement** `req:…`: statement`, then one line per
+      changed field, `before → after`).
+    - `locations` lists each file with its 0-based line, so a client that follows the
+      agent opens the change.
+    - `_meta.jazyk.effects` holds the record itself. A client that reads it renders
+      its own forms (the jazyk.dev editor); one that does not loses nothing.

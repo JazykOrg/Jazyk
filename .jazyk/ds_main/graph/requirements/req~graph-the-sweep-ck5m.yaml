@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-sweep-ck5m
+statement: Revising a requirement marks its derived criteria revised. Pending alignment anchors are exempt until placement.
+entities:
+- ent:graph-store
+- ent:requirement
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'A requirement whose `statement` changed marks its derived criteria revised (`criterion-revised`, via `requirement`): the evidence was written against the old text. An anchor named by a pending [alignment proposal](./alignment.md#what-applies-and-what-is-proposed) is exempt until the `place-anchors` session decides it.'

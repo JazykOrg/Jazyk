@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-session-store-fn6a
+statement: After loading a conversation the proxy re-advertises commands and continues appending to the existing transcript.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    After any load, the proxy re-advertises the [slash commands](#slash-commands) and
+      the store keeps appending to the same conversation file, so a reopened session
+      behaves like the one it continues.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-tiers-84wr
+statement: Verification waits for generation. Ratification and answers require human action, and mode gates block on release.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '`verify` waits until the row''s entity is generated. `ratify` and `answer` are never ready for a session: they are `blocked {on: human}` and resolve through the human paths their pages describe. - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders as `blocked {on: release}`.'

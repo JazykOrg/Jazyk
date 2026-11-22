@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-0pjt
+statement: Document sets own their .jazyk set directory. Physical file operations are shared and report every membership.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.

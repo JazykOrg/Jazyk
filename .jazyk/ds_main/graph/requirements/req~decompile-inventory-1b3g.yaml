@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decompile-inventory-1b3g
+statement: Decompilation inventory deterministically groups unclaimed files by top-level directory, with dot for root files.
+entities:
+- ent:decompilation
+sources:
+- doc: docs/consumers/decompile.md
+  section: /decompilation/inventory
+  quote: |-
+    The harness builds the inventory deterministically. It groups unclaimed files by
+    their top-level directory, with `.` for root-level files.

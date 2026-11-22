@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:entity-identity-h97c
+statement: Repeated reallocation of a natural key opens unstable-extraction. A GC split and compile merge flip opens unstable-derivation and parks pending human decision.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/model/entity.md
+  section: /entity/identity
+  quote: '- A natural key deleted and recreated across builds is `unstable-extraction`. A key that a GC split and a compile merge flip back and forth is `unstable-derivation`: the pair parks, blocked on a human. See [flip detection](../reconciler.md#flip-detection).'

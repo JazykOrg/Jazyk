@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-what-a-good-criterion-ewem
+statement: A criterion keeps stated values, state and actor. A missing value is raised as an invented-choice question without guessing a number.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: 'Concrete: the values, the state, the actor. A criterion without a value the documents give is a question for the author, filed as an `invented-choice` prompt, never a number the session picked.'

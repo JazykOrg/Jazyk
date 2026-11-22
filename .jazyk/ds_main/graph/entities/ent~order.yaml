@@ -1,0 +1,22 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:order
+name: Order
+parent: ent:reference-output
+attributes:
+- name: total
+  provenance:
+    quote:
+      doc: docs/compiler/diagrams.md
+      section: /diagrams/the-emitters/diagram-1
+      quote: total
+- name: currency
+  provenance:
+    quote:
+      doc: docs/compiler/diagrams.md
+      section: /diagrams/the-emitters/diagram-1
+      quote: currency
+mentions:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-1
+  quote: class Order {

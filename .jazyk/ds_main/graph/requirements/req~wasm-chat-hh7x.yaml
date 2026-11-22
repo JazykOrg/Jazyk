@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-chat-hh7x
+statement: A chat prompt runs one turn on the page model with serving instructions and tools; an overlapping prompt conflicts. The final prose reply ends the turn while other corrective nudges remain available.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- `POST /api/chat/sessions/{id}/prompt` runs one turn: `crate::harness::run_loop_with_instructions` with the serving''s tools and a dispatch closure that calls `tools/call` on it, against the page''s model through [the bridge](#the-model). The first turn opens with the serving''s instructions, so the model knows which project it is in and which tools move the prose. A prompt sent while a turn runs is answered `409` by the page, since the worker is inside the turn and runs one at a time. - The loop runs as a conversation: a prose reply after tool calls is the answer and ends the turn. The finish nudge a worker session gets ([the embedded agent](./acp.md#the-embedded-agent)) would hold the answer back and ask for a one-line summary in its place. The other nudges (an announced action, an empty reply, a cut call) still apply.'

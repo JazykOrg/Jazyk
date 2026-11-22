@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-s1a1
+statement: The sweep deletes facts left without provenance, retains tombstone redirects, and leaves affected references to retrace.
+entities:
+- ent:semantic-graph
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The sweep at commit deletes what is left without provenance and leaves tombstone redirects; the live nodes that referenced the dead ones are `node-deleted` and `view-member-gone` findings at the next derivation, and they derive [`retrace`](./goals/retrace.md) goals on the views, instances, and derived facts that depended on them.

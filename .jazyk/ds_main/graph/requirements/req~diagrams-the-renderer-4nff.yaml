@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-renderer-4nff
+statement: CI compares SVG renderings from both implementations on the reference and fixture views.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'It is the cross-check, not the default: CI renders the reference graph and the fixture views (`bootstrap/example/f1`, `f2`) through both implementations and diffs the SVGs, so a gap in the crate is measured before a reader meets it.'

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-18tq
+statement: The manifest must match tests present in the artifact. One retry corrects mismatches; unresolved rows fall back to LLM verification with criteria files.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The manifest must agree with the artifacts. The harness scans the tests artifact for
+      the suggested test names and hands the found list to the manifest step. A manifest
+      that contradicts the artifact (a declared programmatic test whose name is absent
+      from it, or a present test left undeclared) gets one corrective retry; rows still
+      wrong after the retry fall back to `llm` with a criteria file.

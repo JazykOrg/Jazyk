@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-setup-p036
+statement: Removing a setup entry preserves unrelated data, removes empty managed files and project folders, and removes Claude Code approval with its entry. IDE agent registration is global; its client extension remains.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: Removing an entry deletes the `jazyk` server (or the `Jazyk` agent) from its file and leaves everything else in the file as it was. A file left holding nothing else is deleted, and so is a folder inside the project that this leaves empty. The Claude Code approval in `.claude/settings.local.json` goes with its entry. The Jazyk agent's registration is global, so removing it removes it from that IDE for every project; the ACP Client extension stays installed.

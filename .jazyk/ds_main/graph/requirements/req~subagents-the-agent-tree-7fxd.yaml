@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-the-agent-tree-7fxd
+statement: Conversation tree metadata records parentId, rootId, depth, task and write scope. A person-opened conversation has no parent; a top-level conversation is its own root at depth zero.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/the-agent-tree
+  quote: 'Every conversation is a node of one tree per top-level conversation: - `parentId`: the conversation that started it. None for a conversation a person opened. - `rootId`: the top-level conversation of its tree. A top-level conversation is its own root. - `depth`: 0 for a top-level conversation, the parent''s depth plus 1 otherwise. - `task`: the task text the parent gave. None for a top-level conversation. - `write`: what the sub-agent may change ([write scope](#write-scope)).'

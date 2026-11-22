@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:curate-view-mrqz
+statement: Curate-view is optional GC scoped to one view and ready only when its compile cone has no open or parked work.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal
+  quote: '- Kind: `curate-view`. Class: GC. Optional. - Unit: one view. ID: `g:curate-view:<view id>`. - Ready when its compile cone has no open or parked work.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-x3tr
+statement: Edit-sink delegates prose and settings writes to a listening parent process, with ordinary disk writes when no listener is available.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--edit-sink <path>`: delegate document and settings writes to the spawning process ([doc edit delegation](./acp.md#doc-edit-delegation)). Absent, or with nothing listening, writes land on disk directly.'

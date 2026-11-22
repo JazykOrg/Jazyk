@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-the-prompt-0t0h
+statement: The agent contract states the goal, invariants, working rules and completion protocol. Feedback reports tool friction while diagnostics report problems in prose.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/the-prompt
+  quote: 1. The agent contract, [`goals/prompts/session/agent-contract.md`](./goals/prompts/session/agent-contract.md.mustache), with [`feedback-note.md`](./goals/prompts/session/feedback-note.md) filled into its `{feedback}` slot, the second paragraph. The contract states the job (resolve the listed goals with the tools over the loaded graph, finish with `done`), the graph invariants, the loading rules, the staging rules, the review asymmetry, and the finish contract. The feedback note says that a confusing instruction, tool, argument, or error message goes to [`report_feedback`](./tools.md#feedback-tool) and the session continues on best judgment; a problem in the documents is a diagnostic, not feedback.

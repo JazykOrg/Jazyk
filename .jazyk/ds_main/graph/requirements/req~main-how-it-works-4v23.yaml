@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-4v23
+statement: A requirement stores a free-form statement with its verbatim source quote.
+entities:
+- ent:jazyk
+- ent:semantic-graph
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), each with a verbatim quote as its provenance), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'

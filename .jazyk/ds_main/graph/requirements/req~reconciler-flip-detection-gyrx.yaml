@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-flip-detection-gyrx
+statement: A child returning between the same parent natural keys across generations parks the responsible goal and offers the competing placements for human ruling.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/flip-detection
+  quote: '- A reparent flip is a child that moves between the same two parents across generations of this machine''s journal: `ent:cache` moves from `ent:backend` under `ent:storage` in one generation (a `group_entities`, a `dissolve_entity`, an `update_entity` or `edit_fact` on `parent`, or the sweep''s dissolve) and back in a later one. The check replays every journaled `parent` change, each mutation carrying the prior parent ([journal](./graph.md#journal)), into a per-child event list keyed on the child''s natural key with the two parents matched by natural key too, so a grouping dissolved and re-minted under a new id counts as the same parent. The second move stops like a cross-class flip: the goal behind it parks for the rest of the build, and one diagnostic is filed on the child with both justifications side by side and a [prompt](./model/diagnostic.md#prompts): keep it under the first parent, keep it under the second, or a freeform ruling. The goal is blocked on that answer the same way in every build, never batched (a novel''s `conform-instance` goal behind a reparent flip was once batched, resolved, and re-derived six times in one build with no mutation between; the reopen cycle count in [parked and failed](#parked-and-failed) parks such a goal at its second cycle). Answering it records the ruling and the next build resumes the chosen direction.'

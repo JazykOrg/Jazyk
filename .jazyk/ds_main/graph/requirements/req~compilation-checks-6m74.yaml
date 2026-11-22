@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-checks-6m74
+statement: Provider checks flag an interface with a dependent and zero realizations or more than one realization.
+entities:
+- ent:build
+- ent:diagnostic
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Provider check, wherever «interface»-like entities exist: `provider-missing` for an «interface» some entity depends on with no `realization` toward it, `provider-ambiguous` for one with more than one.'

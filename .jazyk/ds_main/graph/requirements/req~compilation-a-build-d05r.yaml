@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-d05r
+statement: Builds parse document section trees, apply exact anchor moves and propose other alignments.
+entities:
+- ent:build
+- ent:parser
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Parse and align. [Parsing](./parsing.md) produces section trees; [alignment](./alignment.md) applies exact moves mechanically and proposes the rest.

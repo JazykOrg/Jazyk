@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-anatomy-xcfn
+statement: The session receives the assembled contract, skills, project block, goals and initially loaded context together with the goal-kind tool union and budgets.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/anatomy
+  quote: '- the assembled [prompt](#the-prompt): the agent contract, the active [skills](#skills), the project block, one block per goal, and the initially [loaded set](./context.md#the-loaded-set) for the batch''s locality. - a [toolset](#toolsets): the union of what the batch''s goal kinds need. - [budgets](#budgets): rounds, staged mutations, context size.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-843b
+statement: Activity emits members in order and groups consecutive transitions sharing subject and source state into branches.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`activity`: the same use case view. Each member in order is an action. A run of consecutive members whose `transition` fields share `subject` and `from` renders as one decision: the condition is the first member''s `trigger` with `?`, the first member''s action on the `yes` branch, the rest on the `no` branch. `start` and `stop` frame the flow.'

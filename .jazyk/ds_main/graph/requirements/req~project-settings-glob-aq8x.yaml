@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-glob-aq8x
+statement: The output directory, Jazyk legacy and current output folders, hidden directories, target and node_modules are excluded from doc input regardless of configured globs.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'Some paths are never doc input, regardless of the glob: - The resolved [output directory](../frontends/cli.md) (default `.jazyk`, or the `--out` override). The compiler never reads its own output as source. - Any directory whose name starts with `.jazyk` (an older Jazyk left `.jazyk.bak` archives beside the out directory) or with `jazyk-out` (the out directory''s old name, left where it is). - Hidden directories (name starting with `.`), `target`, and `node_modules`.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-staleness-reports-6j79
+statement: Sections marked non-normative with fewer than twenty characters of justification appear for re-review. The index links the report.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/staleness-reports
+  quote: Below it, sections marked `non-normative` whose `note` is empty or under twenty characters are listed for re-review. See [coverage](../compiler/compilation.md#coverage). The index links it.

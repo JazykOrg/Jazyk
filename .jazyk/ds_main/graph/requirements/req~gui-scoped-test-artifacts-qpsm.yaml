@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-scoped-test-artifacts-qpsm
+statement: The testPaths capability advertises exact artifact selection. Verify jobs accept nonempty relative test paths and can target an explicit set.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/scoped-test-artifacts
+  quote: 'The capability descriptor advertises `testPaths: true` when verify jobs support exact artifact selection. `POST /api/jobs` with `kind: verify` accepts nonempty `testPaths`, a list of project-relative test filenames, and an explicit `setId` to restrict the run to one set.'

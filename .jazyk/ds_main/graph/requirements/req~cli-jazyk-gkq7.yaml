@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-gkq7
+statement: Off-terminal bare jazyk prints the catalog without prompting or starting a program. Explicit IDE commands use their remembered agent or Jazyk.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Off a terminal, bare `jazyk` prints the catalog without starting a program or asking questions; explicit IDE commands use their remembered agent or Jazyk.

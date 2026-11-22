@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-selected-builds-qgfb
+statement: A selected folder includes set documents beneath it at path boundaries.
+entities:
+- ent:build-selection
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: A folder path selects every document of the set under it, at path boundaries.

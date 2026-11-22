@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-sdjw
+statement: Extraction grades one requirement per fenced pseudocode behavior step.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Code-block extraction: a fenced pseudo-code block yields one requirement per behavioral step. Prose skill does not predict this one; the sort fixture failed at 0% under a model the prose cases scored at 0.93. See [steps](./cases/steps.md).'

@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:main-how-it-works-3x7m
+statement: Goals are classified as compile or garbage collection goals.
+entities:
+- ent:jazyk
+- ent:compile-goal
+- ent:garbage-collection-goal
+sources:
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Goals come in two classes. Compile goals bring the graph in line with the documents. Garbage collection (GC) goals restructure it (splitting dense entities and views, declaring edges, merging lookalikes) once the neighborhood they target has settled.

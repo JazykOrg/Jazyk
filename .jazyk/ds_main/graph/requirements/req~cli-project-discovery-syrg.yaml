@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-project-discovery-syrg
+statement: CLI discovery walks upward from the working directory to the nearest jazyk.toml. An ancestor redirect stops discovery and uses the current directory ad hoc.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/project-discovery
+  quote: 'The CLI walks up from the working directory to the nearest `jazyk.toml` and treats that directory as the project root. A [redirect](../compiler/project-settings.md#redirect) found above the working directory is a boundary, not a capture: discovery stops there and the command runs ad hoc at the working directory.'

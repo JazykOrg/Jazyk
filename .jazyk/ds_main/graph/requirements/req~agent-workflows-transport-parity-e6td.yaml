@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-transport-parity-e6td
+statement: Agents block false disables managed-file writes without turning off the built-in policy or gates.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: The project settings file is `.jazyk/jazyk.toml`. `[agents] block = false` disables managed-file writes. It does not disable the compiler's built-in policy or gates.

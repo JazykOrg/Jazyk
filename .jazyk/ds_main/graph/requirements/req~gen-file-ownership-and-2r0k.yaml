@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-2r0k
+statement: A deliverable has one entry point recorded as shared support. Sessions extend it while preserving existing composition.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - One entry point per deliverable: the file the manifest's `main` or `scripts.start`
+      names. It is a support file, like the entry point a build runs, so a session that
+      needs it extends it rather than writing a second one beside it. A second file that
+      repeats the first's role (two servers, each requiring the framework and opening the
+      database) is a defect the session repairs by keeping one. The harness cannot tell a
+      duplicate from a module, so the rule lives in the contract and the benchmark case
+      counts the modules that are not tests.

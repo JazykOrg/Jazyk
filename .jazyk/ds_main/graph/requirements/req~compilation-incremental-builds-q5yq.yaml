@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-incremental-builds-q5yq
+statement: Anchor placement handles moved, split, or merged sections. Reconciliation judges facts whose quotes no longer locate.
+entities:
+- ent:build
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: A section moved, split, or merged → a `place-anchors` session decides its anchors, then `reconcile-section` re-judges only the ones whose quotes no longer locate.

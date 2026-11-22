@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-e15f
+statement: Generation grades pinned dependencies, owner naming and one product entry module.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Deliverable conventions: the dependency manifest pins every version (never `latest` or `*`), the package is named for the entity that owns it, and exactly one module that is not a test exists, the entry point the manifest names. Graded over the files, since every test was green on the generation that broke all three. See [gen-node](./cases/gen-node.md).'

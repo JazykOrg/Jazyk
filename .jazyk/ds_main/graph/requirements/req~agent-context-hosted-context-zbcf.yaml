@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-hosted-context-zbcf
+statement: The host supplies server-scoped secrets and caps time, response size and per-tenant rate for remote MCP calls. Audit logs exclude secrets.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- Credentials come from the host''s secret store and are sent only to their own server. - Calls have a timeout, a response size cap, and a per-tenant rate limit, and are recorded in an audit log without secrets.'

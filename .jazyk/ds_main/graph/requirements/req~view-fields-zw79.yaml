@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:view-fields-zw79
+statement: Diagram child navigation is computed, with zero or more diagrams for each member.
+entities:
+- ent:diagram
+sources:
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `children` is computed navigation, never authored. A member can have children with zero, one, or multiple diagrams.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-when-binding-runs-f18a
+statement: The board derives bind from an absent or stale ledger row and carries a reason in ledger-stale evidence.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: 'The board derives a `bind` goal from a `ledger-stale` change whose `detail.goal` is `bind`, computed at derivation (never stored) whenever the ledger and the graph disagree about a requirement ([goal derivation](../compiler/reconciler.md#goal-derivation)). Nothing invokes binding by name; the board notices the gap, with the reason in the finding''s `detail`:'

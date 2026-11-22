@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-znea
+statement: The level-shape check flags hard fan-out and derived groups with fewer than two children.
+entities:
+- ent:containment-level
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: 'A `level-shape` check closes every build: no node is over the hard fan-out threshold, and no derived grouping has fewer than two children.'

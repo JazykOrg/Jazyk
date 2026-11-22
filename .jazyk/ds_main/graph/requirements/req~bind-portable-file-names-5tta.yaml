@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-portable-file-names-5tta
+statement: Test candidate file paths are relative to the deliverable and serialize with slash separators across native platforms.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/portable-file-names
+  quote: Test candidates use deliverable-relative paths with `/` separators on every native platform. Native filesystem separators do not enter their serialized file names.

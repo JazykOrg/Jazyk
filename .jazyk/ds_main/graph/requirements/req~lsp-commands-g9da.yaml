@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-commands-g9da
+statement: Advertise Jazyk commands in executeCommandProvider and run each only on an explicit workspace/executeCommand call.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: The server declares these commands under `executeCommandProvider`. Each runs only when a client sends `workspace/executeCommand`, never as a side effect of another request.

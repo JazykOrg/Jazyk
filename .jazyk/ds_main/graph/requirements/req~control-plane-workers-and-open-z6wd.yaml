@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-workers-and-open-z6wd
+statement: Any number of workers can open the same goals. Changesets serialize publication and replay field updates, reporting overwrites.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: Nothing claims work. Any number of workers (the internal loop, an MCP agent, a chat conversation, a sub-agent, a second `jazyk compile`) may open the same goals at once. Commits serialize publication. Later commits merge fields and report overwrites ([commit conflicts](./graph.md#commit-conflicts)).

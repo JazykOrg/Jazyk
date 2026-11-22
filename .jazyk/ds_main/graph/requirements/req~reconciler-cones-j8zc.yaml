@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-cones-j8zc
+statement: A compile goal reaches a cone through target nodes, pair membership, or section and document anchoring.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/cones
+  quote: A compile goal is in the cone when its target is a node in the cone, when its target is a pair with a member in the cone, when its target section anchors a node in the cone (a requirement `source` or an entity mention points into that section), or when its target document contains such a section.

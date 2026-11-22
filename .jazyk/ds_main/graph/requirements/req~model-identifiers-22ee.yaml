@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:model-identifiers-22ee
+statement: A quoted requirement ID uses a document and section stem and hashes its scopes and normalized statement. Derived or decreed IDs use stem x with normalized statement and sorted derivation IDs where present.
+entities:
+- ent:semantic-graph
+- ent:requirement
+sources:
+- doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Requirement: `req:<stem>-<hash>`. The stem is the id slug of the source document''s file stem and the last segment of its section reference (the segment dropped when the section is the document''s root or preamble). For a quoted requirement, the hash uses the entity scopes and normalized statement. E.g. `req:catalog-search-9k2d` for a statement in `docs/catalog.md#/catalog/search`. A derived or decreed requirement uses stem `x` and hashes the normalized statement with sorted derivation sources when present.'

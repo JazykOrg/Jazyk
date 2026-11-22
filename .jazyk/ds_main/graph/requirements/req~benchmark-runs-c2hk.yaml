@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-runs-c2hk
+statement: Runnable fixtures keep their project settings and input documents on disk.
+entities:
+- ent:benchmark
+- ent:documentation
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Each runnable fixture has project settings and its input documents on disk.

@@ -1,0 +1,24 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-edit-effects-sev8
+statement: Structured graph effects include at most 40 entries and report an omitted count.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    More than 40 graph entries are cut; `truncated` counts the rest.
+
+    E.g.:
+
+    ```json
+    {"committed": true, "effects": {
+      "files": [{"path": "docs/orders.md", "kind": "doc", "line": 12,
+                 "oldText": "Orders ship in two days.\n", "newText": "Orders ship in one day.\n"}],
+      "graph": [{"op": "updated", "kind": "requirement", "id": "req:orders-ship-1a2b",
+                 "title": "Orders ship in one day.",
+                 "changes": [{"field": "statement", "before": "Orders ship in two days.",
+                              "after": "Orders ship in one day."}]}]}}
+    ```

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-granularity-60xj
+statement: Use independently failing tests to judge useful requirement granularity.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'Neither direction is a goal in itself. Never shred one behavior into fragments to raise the count, and never fuse independent obligations to lower it. When unsure, ask what the failing test would be called: one honest test name per requirement is the right density. No count is graded; usefulness is.'

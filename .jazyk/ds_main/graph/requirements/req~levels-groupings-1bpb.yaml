@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-groupings-1bpb
+statement: A grouping is an authored entity with a stable minted ID, holding a containment level, and a threshold can reopen it.
+entities:
+- ent:grouping
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'A grouping is an entity that exists to hold a level. It is authored, with a minted id, never derived data recomputed at commit. It persists across rebuilds; only a crossed limit reopens it. Its fields:'

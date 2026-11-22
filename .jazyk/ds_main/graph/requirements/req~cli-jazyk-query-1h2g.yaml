@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-query-1h2g
+statement: CLI query uses the graph search implementation and prints one human-readable result or JSON object per line. It exits zero for matches and one for no matches.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-query
+  quote: '`jazyk query <text> [--json]` runs the [search tool](../compiler/tools.md#read-tools) and prints the matches, one `id (name): definition` line each; `--json` prints one `{"id", "name", "definition"}` object per line instead. Exit `0` when something matched, `1` when nothing did (the text form says so on stderr).'

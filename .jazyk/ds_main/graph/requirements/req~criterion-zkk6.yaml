@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:criterion-zkk6
+statement: A criterion states observable evidence for one requirement, including concrete inputs and outcomes, failure cases, boundaries or measured thresholds.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/model/criterion.md
+  section: /criterion
+  quote: 'A criterion is the observable evidence that one [requirement](./requirement.md) is met: a concrete input and its outcome, a boundary, the failure path, a measured threshold.'

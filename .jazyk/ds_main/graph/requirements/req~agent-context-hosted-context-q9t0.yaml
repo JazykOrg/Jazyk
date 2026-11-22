@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-hosted-context-q9t0
+statement: Hosted remote MCP servers use HTTPS. A project can propose a server; the administrator must enable it, and editing disables it again.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- HTTPS only. Stdio entries in a project file are listed as unavailable. - A project file only proposes a server. An administrator enables it, and an edited entry is disabled again.'

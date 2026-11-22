@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-edit-paths-1vnx
+statement: A removed section triggers alignment and reconciliation of displaced facts.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'A removed section leaves its anchors homeless: `place-anchors` and `reconcile-section` decide what the facts anchored there become (re-recorded elsewhere, revised, or deleted).'

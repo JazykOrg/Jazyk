@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-inbox-fehc
+statement: Without a model, a recorded answer remains handling. Chat can record a relayed human answer and act during the same turn.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-inbox
+  quote: '- A build needs a model, so without one the answer waits with `handling`. - A [chat](#chat) answers the same way a native chat session does: the agent records a reply relayed in conversation with `answer_diagnostic` and acts on it in the same turn ([questions in chat](./acp.md#questions-in-chat)).'

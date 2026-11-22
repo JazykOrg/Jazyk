@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-0sn1
+statement: Memory retains active jobs and the 50 most recent finished ones. Older finished jobs are served from transcripts or return 404 if their transcript was removed.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'Retention in memory is bounded: the server holds the queued and running jobs and the 50 most recent finished jobs, events included. An older finished job leaves memory: `GET /api/jobs` no longer lists it, and `GET /api/jobs/{id}` answers from its transcript file, which holds every event already, so the job reads the same either way (state, result, and the numbered events, elided like the stream). A job whose transcript was removed is `404`.'

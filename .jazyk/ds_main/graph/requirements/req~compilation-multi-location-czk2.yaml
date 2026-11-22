@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-multi-location-czk2
+statement: Any source attached to a requirement can cover its own section, including a source added to an existing requirement.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: Coverage accepts any requirement source in the section, including an attached source on an existing requirement.

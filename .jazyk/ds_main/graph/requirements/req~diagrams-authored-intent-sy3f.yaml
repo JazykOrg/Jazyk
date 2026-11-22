@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-authored-intent-sy3f
+statement: All catalog kinds use the same authoring tools. Generated text remains inert and output deterministic on identical snapshots.
+entities:
+- ent:diagram
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: All catalog kinds are authored through the same tools. Text remains inert through the existing escaping pipeline. The same snapshot produces the same PlantUML.

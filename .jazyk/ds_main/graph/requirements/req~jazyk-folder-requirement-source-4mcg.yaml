@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-requirement-source-4mcg
+statement: Store 7 records a nonempty requirement source list. Only version 6 upgrades in place, preserving IDs and bindings; earlier versions archive and rebuild.
+entities:
+- ent:graph-store
+- ent:requirement
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/requirement-source-storage
+  quote: |-
+    Version 7 stores requirement `sources` as a non-empty list. Only version 6
+    upgrades in place. Earlier stores archive and rebuild.
+    An in-place upgrade preserves requirement IDs and ledger bindings.

@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:parsing-asset-classification-c0hp
+statement: For supported UTF-8 assets record local links in assetLinks without text projection. A quoted asset reference transitively selects dependencies with original referrer, intermediate paths and byte hashes. Cycles deduplicate and unsafe paths stay blocked. Asset changes invalidate generation without new quotable text.
+entities:
+- ent:parser
+- ent:compiler
+sources:
+- doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    For UTF-8 text assets with a supported prose format, inventory their local links
+    without projecting sections or extracting requirements. Record these links in
+    `assetLinks` in the whole-file envelope. A quoted requirement selecting an asset
+    also selects its linked input dependencies transitively. Each dependency inherits
+    the original referring prose and records the intermediate asset paths and byte
+    hashes. Cycles terminate without duplicate references. Unsafe paths remain blocked.
+    Changing a linked asset invalidates the selecting generation through its byte hash.
+    The asset text and its envelope never become quotable provenance.

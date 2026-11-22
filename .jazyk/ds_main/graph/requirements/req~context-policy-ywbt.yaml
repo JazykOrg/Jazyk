@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-policy-ywbt
+statement: Section loads show raw body, coverage, requirements and mentioned entities. Dirty sections show added and removed lines.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a section: the body (`raw`), the coverage state, the requirements sourced from it, and the entities it mentions; a dirty section renders with the diff its `section-dirty` records carry marked: each added line prefixed `+ `, the removed lines listed under the body.'

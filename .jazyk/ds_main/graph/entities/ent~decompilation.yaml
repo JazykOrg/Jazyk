@@ -1,0 +1,9 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:decompilation
+name: Decompilation
+parent: ent:jazyk
+mentions:
+- doc: docs/consumers/decompile.md
+  section: /decompilation
+  quote: 'Decompilation goes from code to prose:'

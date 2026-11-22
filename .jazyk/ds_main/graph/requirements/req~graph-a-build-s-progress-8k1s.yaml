@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-a-build-s-progress-8k1s
+statement: Local records remain until their work resolves. Findings are recomputed, and the generation cannot trail a retained record.
+entities:
+- ent:graph-store
+- ent:build
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: 'A record stays until its work resolves, so an interrupted `jazyk compile` resumes where it stopped. A finding computed from the committed files is never written there: the next load computes it again. The generation never falls below one a record in the file names.'

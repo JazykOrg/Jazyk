@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-main-prompt-ye1d
+statement: Task packages embed the same execute-task skill body. Runtime, worker and begin replies retain scope, gates and evidence without duplicating the general policy.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Task execution instructions live in the `execute-task` skill. The task runtime and worker packages embed that same skill body when it is needed. Runtime mechanics remain in the embedded agent contract. Worker contracts and `begin_*` replies retain batch-specific scope, gates, and evidence. They do not replace the conversational policy with a separate copy.

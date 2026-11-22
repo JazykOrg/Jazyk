@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-multiple-anchors-of-one-p60y
+statement: Requirement hover highlights the located source under the cursor and lists all source links, including later anchors in the same file. Product site definitions return all live source ranges.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/multiple-anchors-of-one-obligation
+  quote: A requirement hover highlights the source under the cursor, including a later anchor in the same document. Its card lists every source link. Definition requests from recorded product sites return all live source ranges.

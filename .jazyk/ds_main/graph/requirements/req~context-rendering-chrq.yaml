@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-rendering-chrq
+statement: Loaded status uses one line per item with depth, counts and sized handles, then skill and unload hints and a used/total budget header.
+entities:
+- ent:loaded-set
+sources:
+- doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: 'The status block is one line per item: the id, what is loaded (`full`, `stub`, `section body`) with its counts, and the handles in brackets with their sizes. Under the items, the skill index line, then the unload suggestion when there is one. The header carries the used and total budget.'

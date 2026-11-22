@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:state-machine-rendering-r4jz
+statement: Render authored state views as the derived machine, emitting a pseudo-start arrow only with an initial state and labelled from/to arrows for triggers and bracketed guards.
+entities:
+- ent:state-machine
+sources:
+- doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: '- The `state` view kind renders the machine: `[*] --> <initial>` when the machine has an initial state, then one arrow per transition from `from` to `to`, labeled with the trigger and the guard in brackets. A machine with no initial state draws no `[*]` arrow. An authored `state` view selects the machine to render. See [authored diagrams](./view.md#membership).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-batching-q1re
+statement: View locality follows view members, level locality follows immediate children, and ledger locality follows component groups.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: '- view locality: goals of the same kind batch through the view''s members. - level locality: an `abstract-entity` goal on a node or on `scope:<scope>` has node locality through the level''s members, the direct children or the scope''s parentless entities ([fan-out](#fan-out)). - ledger locality: `bind`, `generate`, and `verify` goals join through their entity''s component group root, so the ready goals of one component subtree form one batch ([grouping by component](../consumers/gen.md#grouping-by-component)). A flat graph has no groups, and the ledger goals batch per entity.'

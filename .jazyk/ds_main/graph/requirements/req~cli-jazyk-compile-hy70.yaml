@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-compile-hy70
+statement: The sessions flag caps started sessions and reports incomplete when work remains. A value of zero derives the board, parks ready work and makes no model call. Invalid values produce usage errors.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '`--sessions N` runs at most N sessions and stops with an honest `incomplete`, so a project advances one batch at a time and any moment can be copied for a [snippet](../benchmark/benchmark.md#snippets-from-a-real-project). `--sessions 0` derives the board, parks every ready goal with the limit as the reason, and makes no LLM call. A value that is not a whole number is a usage error, never an unlimited run.'

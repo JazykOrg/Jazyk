@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-a-build-w7j0
+statement: Write tools stage changes. Done validates batch gates and commits changes atomically.
+entities:
+- ent:build
+- ent:session
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: Write tools stage mutations; `done` runs the batch gates; the changeset commits atomically ([changesets](./graph.md#changesets)).

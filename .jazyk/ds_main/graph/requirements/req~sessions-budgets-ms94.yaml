@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-budgets-ms94
+statement: Ending without done or refusing completion leaves recoverable staging. Rejection reports repair without discarding coverage or partially committing.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: A session ending without `done` retains its staged work for resume or adoption. It does not commit implicitly. Repair attempts and spend remain recorded. A rejected completion retains staged work and reports its repair. It does not drop coverage marks or commit a partial changeset implicitly.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-bhmx
+statement: Without a batch or named goals, `begin_goals` selects the next ready scheduled batch. Named goal IDs select the scheduled batch containing all of them, including its other goals.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '- `begin_goals({batch?, goals?, full?})` opens the named batch or the scheduled batch containing all named goals, including the other goals packed into that batch. With neither argument, it opens the next ready batch from the highest ready tier, using one locality and the available context budget ([batching](../compiler/reconciler.md#batching)). A `batch` the current board does not hold is refused, and the reply carries the current batches so the agent picks again without a second `goals` call.'

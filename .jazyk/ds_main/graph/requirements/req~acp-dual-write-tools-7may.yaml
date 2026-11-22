@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-7may
+statement: The ACP client receives a file write and tool-call diff for prose edits, so the IDE can show changes in its buffer and review UI.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    The prose edit surfaces to the ACP client as a file write plus a diff on the tool
+      call, so an IDE shows it in the buffer and the review UI. See
+      [doc edit delegation](#doc-edit-delegation) and [edit effects](#edit-effects).

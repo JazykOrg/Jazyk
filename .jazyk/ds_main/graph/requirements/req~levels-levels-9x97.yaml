@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-9x97
+statement: A level consists of a node’s direct children. Branch depths can vary.
+entities:
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: 'A level is a node''s set of direct children. It is never a global horizontal slice. The tree is the structure, and uneven depths are fine: one branch may stop at a service while another goes down to classes.'
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/levels
+  quote: A node's level is its set of direct children, and the scope root (the parentless entities of a scope) is the top level

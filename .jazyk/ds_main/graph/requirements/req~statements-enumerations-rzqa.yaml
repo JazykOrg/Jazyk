@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-enumerations-rzqa
+statement: A listed part’s own description gets a separate quoted requirement, and a linked item can state membership.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/enumerations
+  quote: 'An item''s own description ("Operations, which runs the warehouse and the stores") is that part''s own statement, quoting the item. An item that is a link still counts: under "The sub-systems are:", the item `[User Management](./user.md)` states that the parent includes the User Management sub-system. The link is navigation; the item''s text is a fact.'

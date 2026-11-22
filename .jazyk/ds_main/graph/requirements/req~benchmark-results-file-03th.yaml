@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-results-file-03th
+statement: Results are keyed by model. Filtered runs can update a result. Unmeasured runs preserve it.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: Entries are keyed by model. Filtered runs can update an entry. Unmeasured runs leave it intact.

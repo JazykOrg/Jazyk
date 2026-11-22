@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-models-and-tools-ce1g
+statement: Require native tool calling. Explicitly reject a provider refusal with no text codec or fallback, while retaining historical result readability.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: Models must support native tool calling. A rejected native tool request produces an explicit capability error. There is no text tool codec, toolshim or automatic tool downgrade. Historical transcripts and benchmark results remain readable.

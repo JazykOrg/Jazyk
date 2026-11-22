@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-bgfe
+statement: Requirement verification status is derived in precedence order from the row, live graph, selected Source and current files.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    A requirement's verification status is a pure function of the row, the live graph,
+    the current Source selection, and the files on disk, recomputed at every read.
+    First match wins:

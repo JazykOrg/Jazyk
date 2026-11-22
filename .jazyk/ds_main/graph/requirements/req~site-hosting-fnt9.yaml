@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:site-hosting-fnt9
+statement: Viewer requests to extensionless paths map to their index.html. Missing origin objects render 404.html with HTTP 404.
+entities:
+- ent:public-site
+sources:
+- doc: docs/site.md
+  section: /site/hosting
+  quote: '- A CloudFront function on the viewer request maps `/` and any path without a file extension to its `index.html`. - A missing object (S3 answers 403 through the origin access control) renders `404.html` with status 404.'

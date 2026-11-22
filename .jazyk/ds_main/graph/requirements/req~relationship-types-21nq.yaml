@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-types-21nq
+statement: Instantiation is a separate unranked group from instance to type, independent of other groups. Object views name its instance type without drawing an arrow.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/types
+  quote: 'The seventh, `instantiation`, stands outside the ranking: is-an-instance-of (Ana is a customer). `a` is the instance, `b` the type. The instance''s values live on its `attributes`. An `instantiation` group never promotes with the others: a pair that carries one keeps it as a separate group, whatever else the pair carries. It is never drawn as an arrow: the object view reads it to name the instance''s type (`ana : Customer`).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-he9g
+statement: A project opens all configured document sets.
+entities:
+- ent:document-set
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: A project opens all [document sets](./document-sets.md).

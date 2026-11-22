@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-the-bind-goal-n5xv
+statement: The binder reuses the existing runner and ordinary suite when possible, runs the relevant tests and records evidence, files, tests, and verdicts.
+entities:
+- ent:binding
+sources:
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: '- Inspect `task_context` and the existing runner before defining execution. Reuse an ordinary project task, such as `test` or `test-unit`, and extend its suite. One requirement per bind goal does not mean one task, test file or container per requirement. Separate suites are useful when their toolchain or isolation differs. - Run the useful suite and record the binding with `record_binding`: the files, the test row, the verdict, the evidence.'

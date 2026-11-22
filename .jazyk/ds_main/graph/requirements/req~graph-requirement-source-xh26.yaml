@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-requirement-source-xh26
+statement: Each requirement source participates individually in alignment, stale-anchor checks, change derivation, and sweep. Statement hashes exclude sources and review fact hashes include them.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/requirement-source-mutations
+  quote: Every source participates independently in alignment, stale-anchor checks, change records, and the sweep. A missing section removes only its sources. Statement hashes exclude sources; review fact hashes include them.

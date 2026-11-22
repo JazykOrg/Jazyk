@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:lsp-capabilities-65qa
+statement: A requirement hover highlights its complete located quote and shows identity, statement, status, source links, criteria and recorded test verdicts. The smallest authored flow view containing the requirement supplies its image.
+entities:
+- ent:language-server
+sources:
+- doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Hover inside a requirement''s located quote: the requirement card, three parts, each part linked. The hover range is the located quote, so the whole statement highlights. - The requirement: the ID, `statement`, [status word](../consumers/gen.md#status-words), located source links, and acceptance criteria. The card links each recorded criterion test and shows its verdict. A link opens the requirement''s heading in its entity''s requirements document at `<out>/derived/docsgen/<slug>.md`. When a flow view lists the requirement as a member, the image of the smallest such view sits above the card by the same rule as for entities, so the step shows in its flow.'

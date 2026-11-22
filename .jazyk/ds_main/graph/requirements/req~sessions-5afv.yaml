@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-5afv
+statement: Jazyk controls the batch, prompt, tools, gates and commit. The agent controls the model and assistant loop.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: Jazyk owns the batch, the prompt, the tools, the gates, and the commit; the agent owns the model and the loop that drives it.

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-compile-and-garbage-95bt
+statement: GC changes can reopen compile reviews and pair judgments by changing entity facts and requirement neighbors.
+entities:
+- ent:garbage-collection-goal
+- ent:compile-goal
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: 'GC mutations can reopen compile goals: a split entity changes the facts of the new parents and children, so their reviews lapse, and the statements it moved meet new neighbors without a pair decision, so the next derivation finds compile work in that cone and the loop returns to it.'

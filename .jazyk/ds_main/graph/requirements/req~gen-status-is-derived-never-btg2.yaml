@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-status-is-derived-never-btg2
+statement: A changed requirement statement invalidates the binding and refuses execution until re-bound. Generation follows if the new binding has no implementation.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    2. The live `statement` hash differs from `hashes.requirement` → `stale-requirement`.
+       The test verifies a sentence the graph does not hold. The repair is a re-bind, then
+       generation if the re-bind reads `unimplemented` ([the cascade](#the-cascade));
+       `jazyk test` refuses to run the row and says so.

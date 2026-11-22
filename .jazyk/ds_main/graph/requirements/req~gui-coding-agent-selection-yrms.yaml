@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-coding-agent-selection-yrms
+statement: Browser inference requires native tool calls and the full project prompt. Local bridges authenticate requests, fail on timeout or browser closure, and retain the selected provider.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: A browser model requires native tool calls and the complete project prompt. Basic Prompt API presence is insufficient. A local project using browser inference routes model requests through an authenticated bridge. A missing browser reply fails within a deadline. It never switches to another provider. Browser closure aborts its requests. Inference and tool execution remain separate.

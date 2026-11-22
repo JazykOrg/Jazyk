@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-jobs-qh5w
+statement: Job reads list jobs and expose one job’s state, result and full numbered event history. The cancel endpoint requests cancellation.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: '`GET /api/jobs` lists jobs, `GET /api/jobs/{id}` returns one job with its state, result, and its whole trace: the server keeps every event a job emitted, numbered per job, so a reloaded page shows the same history the live stream showed. `POST /api/jobs/{id}/cancel` requests cancellation.'

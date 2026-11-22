@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-dual-write-tools-0p6e
+statement: Writable chat can update authored graph facts independently of a compile release or batch. edit_graph commits related edits atomically, while compile workers remain goal-scoped.
+entities:
+- ent:acp-agent
+- ent:mcp-server
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    Direct authored graph writes are available in writable chat without a compiler
+      batch or release. `edit_graph` groups related edits in one independent atomic
+      transaction. Compiler workers retain their goal scope. See
+      [conversational graph edits](../compiler/tools.md#conversational-graph-edits).

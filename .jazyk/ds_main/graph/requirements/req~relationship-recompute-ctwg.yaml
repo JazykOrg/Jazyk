@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-recompute-ctwg
+statement: Remove groups without edges and relationships without groups. Rewrite absorbed entity endpoints before derivation; no cleanup or retracing goal applies to derived records.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/recompute
+  quote: '- A group whose last contributing edge disappears (requirement deleted, edges changed, entity merged) is removed. A relationship with no group is removed. A merge redirects the absorbed entity''s edges to the survivor before the recompute. No cleanup goal runs for it, and nothing retraces derived data.'

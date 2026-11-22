@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pm-stable-ids-are-the-mcfh
+statement: Use the stable graph node ID as the key shared between the tracker item, graph facts, implementing files and test evidence.
+entities:
+- ent:project-management
+sources:
+- doc: docs/consumers/pm.md
+  section: /project-management/stable-ids-are-the-traceability-key
+  quote: |-
+    Tracker items are keyed by node id ([identifiers](../compiler/model.md#identifiers)). The
+    same id binds the spec (the graph node), the implementing files and the tests
+    ([generation](./gen.md)), and the ticket.

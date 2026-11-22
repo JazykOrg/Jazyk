@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-questions-in-chat-7w0g
+statement: Chat initialization summarizes open prompted diagnostics and /questions lists them again.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    On session start, when open prompted diagnostics exist, jazyk sends one summary
+      message into the session (count and the top questions with their options), so
+      opening a project with existing errors and warnings re-surfaces them without any
+      request. `/questions` lists them again at any time.

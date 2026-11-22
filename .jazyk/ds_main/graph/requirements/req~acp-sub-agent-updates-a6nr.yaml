@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-sub-agent-updates-a6nr
+statement: Sub-agent updates travel through the root session with id, parentId, depth, title, task and write metadata, including updates from user-started turns between root prompts.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    Every `session/update` of a sub-agent is sent on the root session with
+      `_meta.jazyk.agent`: `{id, parentId, depth, title, task, write}`. `id` is the
+      sub-agent's id in the agent process. `parentId` is the root session's id or a
+      parent sub-agent's id. A turn its parent started ends inside the parent's turn,
+      so its updates arrive while the root session's prompt is active. A turn a person
+      started ([prompting a sub-agent](./subagents.md#prompting-a-sub-agent)) can run
+      while the root session has no prompt, and its updates arrive between prompts. A
+      client reads the root session's updates between prompts too.

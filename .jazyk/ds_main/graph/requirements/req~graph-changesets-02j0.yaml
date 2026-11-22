@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-changesets-02j0
+statement: Commits serialize on the lock. Staged creates matching a newly committed natural key fold into an update, unioning mentions.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: 'Commits serialize on `.lock`. At commit time the store reconciles staged creates against nodes committed since the session''s snapshot (a dual write, a decree, another session): a staged create whose natural key matches an existing node becomes an update on that node, with mentions unioned.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:relationship-types-18s9
+statement: Generalization points from specific to general; realization from fulfilling entity to contract. Composition points from owner to part and implies containment. Aggregation points from whole to a shared independent part.
+entities:
+- ent:relationship
+sources:
+- doc: docs/compiler/model/relationship.md
+  section: /relationship/types
+  quote: '- `generalization`: is-a (a Dog is an Animal). `a` is the specific, `b` the general. - `realization`: fulfills a contract without inheriting implementation (an ArrayList realizes a List). `a` is the realizer, `b` the contract. Provides is a `realization` toward an interface entity. - `composition`: an owned part (a House is composed of Rooms). `a` is the whole, `b` the part. Containment follows it. See [containment](./entity.md#containment). - `aggregation`: a shared part, independent of the whole (a Driver in a Car). `a` is the whole.'

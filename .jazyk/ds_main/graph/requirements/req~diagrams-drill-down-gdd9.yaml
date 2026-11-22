@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-drill-down-gdd9
+statement: Docsgen creates entity cards, diagram and level pages, and a diagram legend that links every rendered entity.
+entities:
+- ent:documentation-generation
+- ent:diagram
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: '[Docsgen](../consumers/docsgen.md) renders a card per entity and a page per diagram beside the level pages: a reader lands on a card, sees the level it sits in and the level below it, and moves up, down, or sideways one link at a time. A diagram page carries a legend, one link per drawn entity, because an image embedded in a markdown preview does not click; the `.svg` anchors work wherever the file itself is opened.'

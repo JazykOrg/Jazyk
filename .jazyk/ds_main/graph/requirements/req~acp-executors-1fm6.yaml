@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-executors-1fm6
+statement: Executor selection takes CLI agent flag, JAZYK_ACP_AGENT, goal-kind override, goal-class override, ACP profile and embedded default in that order.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    Resolution per goal kind, first match wins: the `--agent` flag, `JAZYK_ACP_AGENT`,
+    `[executors].<kind>`, `[executors].<class>` (`compile` or `gc`), `[acp] agent`, the
+    built-in default (`embedded`). The flag and the variable name one agent for the whole
+    run and outrank the table, so a one-off run on another agent needs no settings edit.
+    The [control plane](../compiler/control-plane.md#executors) owns the resolution. The
+    rules it obeys:

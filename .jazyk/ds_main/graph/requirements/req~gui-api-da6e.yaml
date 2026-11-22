@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-da6e
+statement: '`GET /api/verify/matrix` returns derived ledger status and rollups, criteria test metadata and verdicts, implementation files and traceability sites. Optional CSV or Markdown formats download the same rows.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/verify/matrix`: every ledger row with its [derived status](../consumers/gen.md#status-is-derived-never-stored), plus rollup counts. A row carries its criteria''s tests (`criteria`, by criterion id: the test''s name, artifact, and kind, its verdict, and its last run), its implementing `files`, and its anchored `sites` (file and line), as the [ledger](../consumers/gen.md#the-ledger) records them. `?format=csv` or `?format=md` answers the same rows as a file for download ([trace matrix](#trace-matrix)).'

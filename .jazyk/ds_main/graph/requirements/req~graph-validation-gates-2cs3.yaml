@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-validation-gates-2cs3
+statement: Entity parents must resolve and form no cycles. The containment check handles composition consistency separately.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`parent` must resolve to an existing entity, and the parent tree stays acyclic: an entity is never its own ancestor. Any such parent is accepted (invented structure carries derived provenance). No gate compares `parent` with committed `composition` edges: composition consistency is the `containment-mismatch` check, which asks that the part''s `parent` and the whole be comparable (one contains the other, or they are the same node). See [containment](./model/entity.md#containment) and [checks](./compilation.md#checks).'

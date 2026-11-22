@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-ratification-proposals-6rqq
+statement: Ratification offers a scoped edit and retract response. Free-form replies direct an answer session and are not inserted into prose.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: '- The options. One `edit` option that inserts the sentence at the end of the target section (`{doc, section, old_text, new_text}`, `old_text` empty for an insertion), and one `answer` option, `retract`. Freeform replies instruct an answer session. They are never inserted as document text.'

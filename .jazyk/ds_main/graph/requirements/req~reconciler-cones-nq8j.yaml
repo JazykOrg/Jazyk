@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-cones-nq8j
+statement: The upward walk follows referents and the downward walk follows referrers. Walks do not switch direction at intermediate nodes.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/cones
+  quote: '- Upward, transitively: every referent of the target, then every referent of those. For an entity that is its `parent` chain, its `mentions` sections and their `parents` chains, the sections its quoted attributes point at, and its `from` nodes. For a requirement it is its `entities`, the endpoints of its `edges`, its `transition` subject, their parents, its `source` section and that section''s `parents` chain, and its `from` nodes. For a view it is its `members`, `collapse`, and `excluded` nodes and its `from` nodes. For a section it is its `parents` chain and its document. - Downward, transitively: every referrer of the target, then every referrer of those. For an entity that is its descendants over `parent`, the requirements naming it or any descendant in `entities`, `edges`, or `transition`, the views listing any of them in `members` or `collapse`, and every node whose `from` names any of them. - Never sideways: a node reached upward contributes no referrers, and a node reached downward contributes no referents. Without this rule the cone of one entity would be its whole connected component.'

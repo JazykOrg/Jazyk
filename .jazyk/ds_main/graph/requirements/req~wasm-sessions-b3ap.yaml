@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-sessions-b3ap
+statement: The browser GDK runner opens the same MCP serving and batches as native and shares gates and atomic staged commit. Journal entries identify actual committed results.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/sessions
+  quote: The browser uses the shared [GDK runtime](../compiler/agent-runtime.md). Its in-process runner opens the same MCP serving and goal batch as native execution. The gates, staged changeset and atomic commit are shared. What landed is read from the journal, never inferred from the model's final text.

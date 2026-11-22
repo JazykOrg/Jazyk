@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-store-version-a5nx
+statement: A failed archive blocks the build and names the directory.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/store-version
+  quote: 'When the archive itself fails (the archive cannot be replaced, the rename is refused), the build does not proceed over the old directory: the store is read-only and the error names the directory.'

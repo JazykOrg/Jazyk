@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-jazyk-status-7e0s
+statement: Scoped status reports coverage, open diagnostics by severity, and a separate pending-ratification count.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '[coverage](../compiler/compilation.md#coverage) percentage, - open diagnostics by severity, ratification proposals excluded, - the ratification proposals awaiting an answer, as one count, when any stand ([ratification proposals](../compiler/model/diagnostic.md#ratification-proposals)),'

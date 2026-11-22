@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-slash-commands-fsd5
+statement: ACP graph commands require a set. A single set is automatic and compile can process dirty sets; other ambiguous multisets get a scoped CLI command to select one. Graph commands never target the shared Jazyk directory.
+entities:
+- ent:acp-agent
+- ent:document-set
+- ent:cli
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The graph commands (`/status`, `/board`, `/preview`, `/explain`, `/ripple`,
+    `/questions`, `/compile`, `/generate`, `/verify`, `/release`) address one
+    [document set](../compiler/document-sets.md), like the CLI. A project with exactly
+    one set uses it. In a project with several sets, `/compile` compiles every dirty set,
+    like bare `jazyk compile`, and the other graph commands refuse with a message to
+    choose a document set and name the CLI command that takes `--set`. A command never
+    runs on the project's shared `.jazyk/` directory.

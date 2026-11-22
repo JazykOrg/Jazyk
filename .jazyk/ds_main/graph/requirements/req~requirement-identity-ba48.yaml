@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:requirement-identity-ba48
+statement: Remove a named source only. Reconcile obsolete anchors within the owned section. Removing its last quote deletes requirement and criteria; unquoted provenance has no quote sources.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- `remove_requirement_source` removes exactly the named location. Reconciliation of section A removes only A''s obsolete anchors. Removing the last source deletes the requirement and its criteria. Derived and decreed facts have no quote sources.'

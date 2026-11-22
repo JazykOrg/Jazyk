@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:project-settings-model-api-yh5b
+statement: Select transport before request submission without replaying failure via another API. Responses uses local history and store false, retaining complete outputs including encrypted reasoning over tool rounds and recovery.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: 'The transport is selected before submission. A protocol failure does not submit a second request through another API. Chat Completions remains supported. Responses uses locally owned history and `store: false`. Complete provider output items, including encrypted reasoning, survive tool rounds and recovery.'

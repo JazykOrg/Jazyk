@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-nm12
+statement: Transcript reading returns metadata, outcome and elided events, with a separate endpoint for an unelided single event.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/trace/{stem}`: one whole transcript: the metadata, the outcome, and every event, elided the same way the live stream is ([jobs](#jobs)).'

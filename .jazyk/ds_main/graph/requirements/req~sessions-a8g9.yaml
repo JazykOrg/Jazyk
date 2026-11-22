@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-a8g9
+statement: The embedded GDK agent requires native tool calling and checkpoints its state beside the open MCP batch on durable hosts. Suspension resumes that session while a new batch starts fresh.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: The embedded agent uses the shared [GDK runtime](./agent-runtime.md). Native tool calling is required. Its state and the open MCP batch are checkpointed together when the host provides durable execution. Deployment suspension resumes that same session; a normal new batch still starts with fresh context.

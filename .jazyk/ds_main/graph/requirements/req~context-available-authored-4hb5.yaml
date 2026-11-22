@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:context-available-authored-4hb5
+statement: Entity diagrams are deduplicated and paged with the list_views entity filter.
+entities:
+- ent:context-engine
+- ent:diagram
+sources:
+- doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Deduplicate results and page them through `list_views` with the entity filter.

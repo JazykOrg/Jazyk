@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-fs96
+statement: '`GET /api/entities/{id}/card` renders the shared entity card as JSON with identity, provenance, containment, views, relationships, flows, requirement count and pending proposal.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/entities/{id}/card`: the entity''s [card](../consumers/docsgen.md#entity-cards) as JSON, from the shared model: `id`, `name`, `stereotype`, `definition`, `provenance` (`quote`, `derived`, or `decree`), `breadcrumb` (the chain from the scope root, id and name each), `context` (the parent level''s structural view id), `inside` (the entity''s own level view id, or null), `insideFlows` (the flow view ids of its level), `relationships` (`{other, type, direction, count}`), `flows` (the flow view ids at the parent''s level it takes part in), `siblings` and `children` (`{id, name, childCount}`), `requirementCount`, and `proposal` (the pending ratification diagnostic id, or null).'

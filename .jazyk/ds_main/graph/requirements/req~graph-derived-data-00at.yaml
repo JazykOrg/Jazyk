@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-derived-data-00at
+statement: Each transition subject has one derived machine containing the union of states and source requirements. One state without incoming edges supplies the initial state.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'State machines derive from requirement `transition` fields. One node `sm:<entity-slug>` per entity any transition names as subject: `states` is the union of named states, `initial` is the one state no transition reaches (absent when there are none or several), and each transition carries its requirement. See [derivation](./model/state-machine.md#derivation).'

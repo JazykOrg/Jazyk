@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-np3j
+statement: The editor checks protocol compatibility before adopting a connection.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: The [protocol version](./protocol.md) allows editor and engine releases to evolve independently. The client checks compatibility before adopting a connection.

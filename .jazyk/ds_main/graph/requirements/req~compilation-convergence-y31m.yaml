@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compilation-convergence-y31m
+statement: An unchanged conclusion uses an idempotent upsert and opens no new cascade.
+entities:
+- ent:build
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: Idempotent upserts leave unchanged conclusions in place without opening another cascade.

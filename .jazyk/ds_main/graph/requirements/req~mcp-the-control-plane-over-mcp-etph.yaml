@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-the-control-plane-over-mcp-etph
+statement: Manual mode rejects starting gated batches with `awaiting-release` and names the relevant release. The board exposes gating and open workers before a claim.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: 'In `manual` mode a gated batch is refused with `awaiting-release`: the reply names the release that opens it (`jazyk release compile`, or the GUI). The board carries `gated` and `openBy` per goal, so an agent sees the whole board before opening work.'

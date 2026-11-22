@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-the-scope-root-vqqp
+statement: A new grouping at the scope root remains parentless and ratifies through the front-door document.
+entities:
+- ent:grouping
+- ent:containment-level
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: A grouping minted at the root has no parent, so it becomes a new parentless entity, and its ratification proposal targets the front door.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-trust-cm01
+statement: Skip untrusted project servers and skills with actionable warnings. Instruction files and user global entries do not require trust.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: '- An untrusted server or skill set is skipped with a warning naming `jazyk setup trust`. Instruction files need no trust: they are text the agent reads, like any other project file. - Global entries are the user''s own and need no trust.'

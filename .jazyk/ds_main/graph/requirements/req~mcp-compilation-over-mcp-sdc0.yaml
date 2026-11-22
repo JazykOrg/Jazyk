@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-sdc0
+statement: The `place-anchors` package includes alignment proposals. A section waits while alignment is pending, and a batch serves the union of its kinds’ tools.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A [`place-anchors`](../compiler/goals/place-anchors.md) goal carries the document's alignment proposals in its loaded set; a [`reconcile-section`](../compiler/goals/reconcile-section.md) goal stays blocked while its document has pending alignment. The serving's toolset for the batch is the union of its goal kinds' [toolsets](../compiler/sessions.md#toolsets).

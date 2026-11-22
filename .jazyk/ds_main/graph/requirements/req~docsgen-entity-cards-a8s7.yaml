@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:docsgen-entity-cards-a8s7
+statement: Entity cards list related authored view references with rationale from purpose and without synthesizing a primary view.
+entities:
+- ent:documentation-generation
+sources:
+- doc: docs/consumers/docsgen.md
+  section: /documentation-generation/entity-cards
+  quote: The card lists related authored diagram references with their purpose, not a synthesized primary view.

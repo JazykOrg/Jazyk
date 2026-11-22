@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:subagents-write-scope-g67k
+statement: A default read-only sub-agent can use read-only tools, agent tools and workflow skills. A path-scoped sub-agent can additionally use operations whose path arguments all fall inside scope; argumentless writes are refused. All inherits the parent’s tools.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents/write-scope
+  quote: 'A sub-agent is read-only unless its parent grants more: - `none`: the [read-only tools](../compiler/agent-runtime.md#models-and-tools), the agent tools, and the workflow skills. Other tools are not listed. - A list of paths: also the tools whose path arguments (`path`, `paths`, `doc`, `file`) all fall under a listed file or directory. A tool with no path argument that is not read-only is refused. - `all`: the parent''s own tools.'

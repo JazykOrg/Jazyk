@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-requirement-source-selection-nxny
+statement: Requirement reads expose all sources. A quoted fact edit can select one source by document, section and quote. With multiple sources and no selection, the endpoint returns candidates without committing.
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/requirement-source-selection
+  quote: 'Requirement reads expose every source location. A fact-edit request for a quoted requirement accepts `source: {doc, section, quote}`. When several sources exist and none is selected, the endpoint returns `sources` and commits nothing.'

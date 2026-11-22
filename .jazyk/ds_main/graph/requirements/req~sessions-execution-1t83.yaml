@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-execution-1t83
+statement: The ACP runner opens the resolved agent executor with one injected MCP serving scoped to the batch toolset.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- The runner resolves the batch''s executor and creates a session on that agent whose tools are one injected MCP serving, scoped to the batch''s toolset ([MCP into sessions](../frontends/mcp.md#mcp-into-acp-sessions)).'

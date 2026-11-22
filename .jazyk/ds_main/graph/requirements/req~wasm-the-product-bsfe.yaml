@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:wasm-the-product-bsfe
+statement: Browser raw product and project file responses carry path, size, contentType and base64 so hosts reconstruct original bytes.
+entities:
+- ent:browser-backend
+sources:
+- doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- `GET /api/deliverable/raw`: one product file''s bytes, a built artifact the overview renders or downloads. The tab''s envelope carries JSON, so the body is `{ "path", "size", "contentType", "base64" }`, the bytes base64-encoded, and the page decodes it into the same bytes the server sends. - `GET /api/project/raw`: one project file''s bytes, text or not, for a preview, in the same `{ "path", "size", "contentType", "base64" }` body as `GET /api/deliverable/raw`.'

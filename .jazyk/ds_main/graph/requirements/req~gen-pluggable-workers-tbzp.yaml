@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-pluggable-workers-tbzp
+statement: Generation recording reports the unattached remainder as informational evidence alongside the accepted result.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/pluggable-workers
+  quote: |-
+    The `record_generation` reply carries the measure under `unattached` with an
+    `unattachedNote` saying it is informational: the generation is accepted, and a large
+    ratio suggests the deliverable states behavior the documents do not.

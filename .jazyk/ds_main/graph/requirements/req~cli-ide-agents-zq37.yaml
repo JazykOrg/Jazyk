@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cli-ide-agents-zq37
+statement: IDE LSP and ACP setup are independent and the menu previews both paths. Native external agents are reselected through jazyk --setup.
+entities:
+- ent:cli
+sources:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/ide-agents
+  quote: Editor [LSP settings](./lsp.md#editor-setup) and ACP registration are independent. The bottom preview names both files when needed. `jazyk --setup` selects again; `/agent` is not advertised as a way to switch a native external agent.

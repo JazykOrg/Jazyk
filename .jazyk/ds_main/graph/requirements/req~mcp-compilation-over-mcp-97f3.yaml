@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-97f3
+statement: If the initial response would exceed 45k characters, the prompt uses `load_skill` pointers. A full `begin_goals` reply repeats context.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'When that first reply would pass 45k characters, the skills ship as `load_skill` pointers instead of bodies and the reply opens with a line saying to load them, since a client once spilled a 58k reply to a file and spent four calls reading it back. A skill shipped as a pointer is not rendered: `load_skill` returns its text, since a session once heard that a skill it had never seen "already stands in the conversation". `begin_goals` with `full: true` repeats everything for a client that lost its context.'

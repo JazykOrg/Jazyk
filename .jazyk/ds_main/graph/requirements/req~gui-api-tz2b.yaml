@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gui-api-tz2b
+statement: '`GET /api/diff` reconstructs node values between two generations from the journal. It clamps a future to value, rejecting from below one or above to with 400.'
+entities:
+- ent:gui
+sources:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/diff?from=&to=`: per-node before and after between two generations, reconstructed by replaying the journal. `to` past the current generation is clamped to it; `from` below 1 or above `to` is `400`.'

@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:levels-levels-hkvy
+statement: Higher groupings have definitions and ratification proposals and leave requirements on their subjects. Lifting supplies edges and flows.
+entities:
+- ent:containment-level
+- ent:grouping
+sources:
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: Higher levels carry no requirements of their own. Lifting covers edges and flows. A grouping gets a definition and a ratification proposal, nothing more. Derived summary statements stay out until a diagram needs one.

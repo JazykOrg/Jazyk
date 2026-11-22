@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-verification-overlay-t4ta
+statement: The verification summary counts verified, failing, stale, unverified and not-generated requirements.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: 'The header gains a verification summary: verified, failing, stale, and unverified counts, plus not-generated requirements.'

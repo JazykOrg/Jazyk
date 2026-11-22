@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-resolving-failing-kp2f
+statement: The build parks a goal that remains open after four counted attempts. Cancellation and zero-spend endpoint failures do not count.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: '- Parking is neither. A goal that a session leaves unresolved and unfailed stays open for another session in the same build. The build parks it after four counted attempts. Cancellation and endpoint failures that spent nothing do not count.'

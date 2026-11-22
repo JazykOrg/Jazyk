@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-editor-adapters-1s0d
+statement: Editor adapter releases exclude the Jazyk runtime and require manual publication.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/editor-adapters
+  quote: The release contains no Jazyk runtime. It is not published by a normal master push.

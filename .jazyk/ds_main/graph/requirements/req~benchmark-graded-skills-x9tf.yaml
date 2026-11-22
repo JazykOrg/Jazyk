@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:benchmark-graded-skills-x9tf
+statement: Extraction grades recall of planted requirements and entities and absence of junk nodes.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Extraction sanity: the model finds the planted requirements and entities and creates no junk nodes. See [extract](./cases/extract.md).'

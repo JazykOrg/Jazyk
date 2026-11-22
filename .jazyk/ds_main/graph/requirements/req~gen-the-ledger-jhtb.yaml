@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-the-ledger-jhtb
+statement: The ledger includes shared support paths, the medium decision, a build for produced media, recorded diagnostics by disputed requirement, and tasks created by ledger sessions.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    Five more keys sit beside them: `support`, the deliverable-wide files any session may
+    rewrite; `medium`, the deliverable's
+    [decided form](#the-medium-is-decided-once-before-anything-is-generated), written by
+    the first run; `build`, present only when that medium must be produced by a tool
+    ([the build](#the-build)); `contradicted`, the rows recorded over an open error
+    diagnostic ([rows recorded over an open contradiction](#rows-recorded-over-an-open-contradiction));
+    and `tasks`, the project tasks a ledger session created
+    ([session tasks are swept when unused](#session-tasks-are-swept-when-unused)).

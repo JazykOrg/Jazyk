@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:diagrams-the-emitters-fzf2
+statement: Object shows instances with types and attribute values. Instance relationships supply links.
+entities:
+- ent:renderer
+sources:
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`object`: the member instances. An instance is an entity with an `instantiation` edge toward its type (`a` the instance, `b` the type). Each renders as `object "<name> : <Type>"` with its attribute values as `name = value`; links come from the relationships among the instances. An object view selects known instances of the type.'

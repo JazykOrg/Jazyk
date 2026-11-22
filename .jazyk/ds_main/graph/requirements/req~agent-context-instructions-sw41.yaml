@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-context-instructions-sw41
+statement: Read each instruction file once even when symlinks or imports reach it more than once. Concatenate root first, with native global AGENTS.md first.
+entities:
+- ent:agent-context
+sources:
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- A file already read is not read again, whether it is reached through a link (a `CLAUDE.md` linked to `AGENTS.md`) or through an import (the `@AGENTS.md` import in `CLAUDE.md`). - Files are concatenated root first, `AGENTS.md` before `CLAUDE.md` within a directory, after `~/.jazyk/AGENTS.md` (native only).'

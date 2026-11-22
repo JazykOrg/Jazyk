@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:statements-granularity-an16
+statement: Record requirements at the granularity needed to implement correctly and verify independently.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'Granularity is a judgment call, not arithmetic. The graph exists to build and verify the deliverable: record a requirement where a builder needs it to build the right thing and a tester can check it on its own. Two tests decide where to split:'

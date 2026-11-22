@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:compiler-outputs-7gyq
+statement: Version control records current graph and metadata while excluding derived and local state.
+entities:
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: A repository commits the top level of the set directory, the current state of the graph and nothing about how it got there, and ignores `local/` and `derived/` ([committed and local state](./graph.md#committed-and-local-state)).

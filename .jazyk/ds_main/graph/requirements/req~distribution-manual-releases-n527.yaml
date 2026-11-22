@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-manual-releases-n527
+statement: The main release workflow dispatches manually on master only, requires input version to match bootstrap Cargo.toml, and defaults to validation without publishing.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: '`.github/workflows/release.yml` accepts `workflow_dispatch` only, on `master`. Branch pushes and tag pushes do not publish. The version input must match `bootstrap/Cargo.toml`. The default run validates without publishing.'

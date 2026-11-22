@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:viewer-what-it-shows-g70d
+statement: View cards show kind, title, ordered members, render link and the level breadcrumb or diagram subject.
+entities:
+- ent:viewer
+sources:
+- doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Views: id, `kind`, `title`, ordered members, a link to the rendered `.svg` under `<out>/derived/diagrams/` when it exists, and the sections of the [diagram page](../consumers/docsgen.md#diagram-pages), in the file: - `level`: for a level view or a lifted flow view, the breadcrumb of the level it belongs to, each ancestor a link to its card, ending in a link to the level section. A view with no level (a curated view, an object or state view) says which entity or machine it belongs to instead.'

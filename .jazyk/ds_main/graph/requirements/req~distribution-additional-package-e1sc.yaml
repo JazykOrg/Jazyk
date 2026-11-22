@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:distribution-additional-package-e1sc
+statement: Homebrew and Scoop install from their published Jazyk tap and bucket. Cargo installation uses a locked build with Rust 1.99.1 or newer and platform native compiler tools.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: 'Homebrew: `brew install jazykorg/tap/jazyk`. - Scoop: `scoop bucket add jazyk https://github.com/JazykOrg/scoop-bucket`, then `scoop install jazyk/jazyk`. - Cargo: `cargo install --locked jazyk` with Rust 1.99.1 or newer and the native compiler tools for the platform.'

@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:gen-file-ownership-and-e1e6
+statement: Programmatic run commands invoke the test artifact and select the intended test. Invalid commands get one correctable attempt before LLM fallback.
+entities:
+- ent:generation
+sources:
+- doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A programmatic run command must invoke the tests artifact and select the test: a
+      command that names neither the tests artifact nor the test name runs the product,
+      not the test, and is invalid. Same corrective retry, same `llm` fallback.

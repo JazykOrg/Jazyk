@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-workflows-skill-gated-vk9m
+statement: Skill frontmatter names its tools. Reading a skill lists them for the conversation and returns unlocked names with refresh guidance. The catalog shows each skill’s tools and signals list changes; the embedded agent refreshes before each request.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: Each skill's front matter lists the tools its procedure uses under `tools`. `read_jazyk_skill` adds them to the serving's catalog for the rest of the conversation. Its reply names the newly listed tools under `unlocked`, with a note for a client that does not refresh. `list_jazyk_skills` shows each skill's tools. The serving announces the change with `notifications/tools/list_changed`; the embedded agent refreshes its catalog before every model request.

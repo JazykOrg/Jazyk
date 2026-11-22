@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:sessions-execution-g16h
+statement: The runner issues a completion reminder on an unfinished normal turn, translates updates into trace events and waits for teardown so staged work is retained.
+entities:
+- ent:session
+sources:
+- doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- The runner reminds once when the prompt ends in prose without the batch landing, then translates the agent''s update stream into [trace events](#trace-events), closes the session, and waits for the teardown so a session that ended with staged work still retains it for explicit completion.'

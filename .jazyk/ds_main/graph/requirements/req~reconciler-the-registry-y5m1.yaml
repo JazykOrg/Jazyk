@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-registry-y5m1
+statement: Goal kinds provide batch gates and their compile-time prompt contract.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `gates(changeset)`: the batch gate `mark_goal_done` and `done` validate, on top of the store''s [per-mutation gates](./graph.md#validation-gates). - `prompt`: the contract paragraph, a payload file under `goals/prompts/` embedded at compile time ([the prompt](./sessions.md#the-prompt)).'

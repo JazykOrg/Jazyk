@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-questions-in-chat-1b6g
+statement: The agent creates or updates diagnostic prompts, using decision for open design choices. The same prompt is visible in chat and LSP.
+entities:
+- ent:acp-agent
+- ent:session
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    The agent can also author and edit questions: `report_diagnostic` accepts a
+      `prompt` (the `decision` rule is the shape for a design choice the documents leave
+      open), and `update_diagnostic` sets a new one on an existing finding. A question the
+      agent sharpens in chat is the same question the LSP shows inline in the file.

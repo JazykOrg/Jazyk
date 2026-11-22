@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-mcp-into-acp-sessions-4y97
+statement: Jazyk supplies each ACP worker with one MCP server configured for its batch’s toolsets. Worker flags use the run or batch context, and all-tools is available standalone.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: 'When jazyk creates an [ACP session](./acp.md#worker-sessions), it injects one MCP server into it: `jazyk mcp` with the batch''s toolsets and flags. Worker-specific flags use the surrounding run or batch context. Standalone servings can also use `--all-tools`.'
+- doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    The automated path. For each goal batch the runner:
+
+    1. Resolves the batch's [executor](#executors) and creates a session on that agent
+       whose `mcpServers` list one entry: `jazyk mcp` with the batch's toolsets and the
+       spawning flags (`--only <batch>`, `--packaged`, `--ephemeral`, `--build-token`;
+       see [MCP into sessions](./mcp.md#mcp-into-acp-sessions)). The batch id
+       (`b<generation>-<n>`) names the session, its registry entry, and its trace label. The
+       toolset is the union of what the batch's goal kinds need
+       ([toolsets](../compiler/sessions.md#toolsets)).

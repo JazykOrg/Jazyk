@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconciler-the-catalog-6402
+statement: Compile goals reconcile prose while GC goals restructure the graph. A goal kind derives only on its required inputs.
+entities:
+- ent:reconciler
+sources:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: Compile goals bring the graph in line with the documents. GC goals restructure and tidy. `M` mandatory, `O` optional, `O→M` optional until the hard threshold, `B` blocked on a human. A kind derives only when its input exists in the graph; nothing enumerates features. Each kind's page states its gate, its hints, its contract paragraph, and its tools.

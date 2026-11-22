@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:graph-the-registry-rgg1
+statement: The `instances-per-object-view` limit has soft threshold 15, hard threshold 25, and derives `split-view`.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `instances-per-object-view` | 15 | 25 | `split-view` |'

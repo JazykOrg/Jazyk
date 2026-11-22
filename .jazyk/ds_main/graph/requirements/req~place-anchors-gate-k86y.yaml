@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-gate-k86y
+statement: The completion gate requires every proposal to have a decision; quotes locate in destination and grouped entity mentions move together.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    Every proposal computed for the document is decided, by a `place_anchor` or
+    `orphan_anchor` staged in the session or already committed:
+
+    - `mark_goal_done({goal, justification})` is validated against the block plus what the
+      session has staged. While one proposal is undecided the claim is rejected with
+      `undecided-proposal`, naming each one.
+    - `done` runs the same gate over every goal in the batch
+      ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
+      a `place_anchor` quote must locate whitespace-insensitively in the target section,
+      and an entity with several proposed mentions is decided by one call.

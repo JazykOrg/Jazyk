@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-created-when-nch5
+statement: Derive entity-changed for an absent or stale review decision. Compute from definition, aliases, stereotype, scope, attributes, relevant requirement text and transition, composition, children and mentions.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). The goal derives for an entity whose fact hash differs from its [`reviews/` decision](../jazyk-folder.md#graphdecisionskindidyaml), or that has none: a new entity, or one whose facts changed since its last review. The finding is an `entity-changed` [change record](../graph.md#change-records), computed per derivation, `via` naming what differs. The fact hash covers what a review judges, and nothing else: - The entity''s own `definition`, `aliases`, `stereotype`, `scope`, and `attributes` (`via: fields`). - The requirements naming it in `entities`, each with its statement hash, and its `transition`s (`via: entities`, `transition`). A requirement that adds or drops the entity changes it; one already naming it whose other entities change does not. - Its `composition` edges, as whole or part (`via: edges`): the part may need its `parent` set. Other edge types are declare-edges'' and the review''s own output, and re-reviewing every entity of a statement for them made a quarter of a run''s batches empty re-reviews. - Its children (`via: parent`). A move is the parents'' business: it changes the parent it leaves and the one it joins, never the child, so a grouping of twelve children opens one review, the grouping''s own, not thirteen. - Its mentions (`via: mentions`), and what a merge brought into it (`via: merge`).'

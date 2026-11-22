@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-jv9e
+statement: Failure and cancellation halt later steps. Failed checks are not delivery evidence and selected completion does not mean convergence. A source-selection-changed skip fails test and preserves row/files until rebinding.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Failure or cancellation stops subsequent actions. A failed check never counts as successful publication evidence. Unselected mandatory goals remain visible on the board. Finishing a selected workflow does not imply whole-project convergence. A test skipped because its binding left current Source (`source-selection-changed`) fails the test action and stops subsequent actions. Re-bind before testing again. The skipped row and its files remain unchanged.

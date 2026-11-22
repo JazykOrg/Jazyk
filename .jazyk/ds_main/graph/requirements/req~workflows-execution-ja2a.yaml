@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-ja2a
+statement: Delivery publication requires explicit destination and confirmation after preparation. It is never selected by default or repeated on reload. Downloads are explicit artifact actions.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Publication remains a managed delivery operation. A workflow can prepare the candidate, then the editor offers the selected deliveries with their destination and existing confirmation. Publication is never selected by default. Reloading must not silently repeat a publication. Downloads are explicit artifact actions.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-actions-n3zp
+statement: Binding/generation may run focused checks without implying final build or full test; editor shows this permission and CLI gen shares it. Test/review do not rebuild and fail on missing needed artifacts. Existing files are tested with ledger freshness rules.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: Binding and generation may run focused checks while constructing their output. They do not imply the final artifact build or a full test run. The editor states this execution permission beside generation. `jazyk gen` uses the same adaptive development contract. Workflow actions use the explicit boundaries above. Tests and reviews do not implicitly rebuild artifacts. Select `build` first when required. Missing artifacts block a check. A standalone test run uses existing files and retains the requirement freshness rules of the verification ledger.

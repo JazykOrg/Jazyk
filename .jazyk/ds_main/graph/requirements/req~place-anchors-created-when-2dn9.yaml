@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-created-when-2dn9
+statement: Pending alignment observations create place-anchors from anchored section changes, candidate rankings and homeless sources. Recompute them from source and graph.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/created-when
+  quote: |-
+    Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
+    The goal derives from an `alignment-pending` [change record](../graph.md#change-records)
+    on the document, computed per derivation: [alignment](../alignment.md) of the document's
+    [`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml) against the document on disk
+    leaves at least one proposal it cannot apply alone: an anchor whose section was edited,
+    split, merged, or deleted, with candidates ranked by similarity, or with no candidate at
+    all (`homeless`). The proposals are computed again by every derivation, the same while
+    the document and the graph stand; the finding's `detail` counts them, and the goal's
+    `change` is the document's proposals.

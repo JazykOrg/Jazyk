@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-created-when-q54n
+statement: Write the final fact hash after review repairs. Human dual writes and accepted ratifications record touched review decisions, while statement revisions still invalidate pair hashes and retract changes entity fact hashes.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/created-when
+  quote: '`detail` lists the requirements and fields that differ from the review. Resolving the goal writes the entity''s decision, `graph/decisions/reviews/<entity>.yaml`, with the fact hash the commit leaves, so the session''s own repairs do not reopen it: ```yaml # Jazyk decision: an entity reviewed against its requirements. Written by jazyk. # yaml-language-server: $schema=https://jazyk.org/schemas/review.json id: ent:order facts: 554cea9f27e74ea7 ``` Mutations on other entities (a neighbor added to a statement''s `entities`) change their own hashes as usual.'

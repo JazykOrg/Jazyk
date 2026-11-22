@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-created-when-hzp3
+statement: Alignment goal cause comes from the first observed edit journal. Resolving the document rewrites its aligned source tree so ingest can reconcile changed text.
+entities:
+- ent:compile-goal
+- ent:graph-store
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/created-when
+  quote: |-
+    `cause` is the build's `edit` journal entry that first saw the document change, when
+    this machine's journal holds one ([goal derivation](../reconciler.md#goal-derivation)).
+    The document edit behind it is one of the [edit paths](../compilation.md#edit-paths).
+    One goal per document, whatever the proposal count: the proposals of one document are
+    decided together because the section changes block that explains them is one
+    computation. The commit that resolves the goal rewrites the document's tree in
+    `sources/` to its new shape, each section under its new reference with its old text,
+    so no proposal remains and the edits inside the sections still derive
+    [`reconcile-section`](./reconcile-section.md). A document that gains proposals again on
+    a later edit derives the goal again.

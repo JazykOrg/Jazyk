@@ -74,10 +74,11 @@ Every proposal computed for the document is decided, by a `place_anchor` or
   ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
   a `place_anchor` quote must locate whitespace-insensitively in the target section,
   and an entity with several proposed mentions is decided by one call.
-- An implicit `done` (the session ended with mutations staged and no `done`) commits
-  the decided proposals, and the goal stays open on the rest: a placement is never
-  discarded over a missing call, and an undecided proposal is never decided by the
-  harness ([commit](../sessions.md#commit)).
+- Ending an MCP session without `done` leaves accepted placements staged for
+  [recovery](../../frontends/mcp.md#recoverable-changesets). Use
+  `done({checkpoint: true})` to save valid partial work while unclaimed goals remain
+  open. An undecided proposal still prevents claiming the goal
+  ([commit](../sessions.md#commit)).
 - `mark_goal_failed({goal, reason})` is for a document whose candidates make no sense
   together (the text was replaced wholesale). A failed goal becomes a `goal-failed`
   [diagnostic](../model/diagnostic.md) on the document; the anchors stay where they were, their quotes do not
@@ -88,8 +89,8 @@ At commit the document's tree in `sources/` takes its new shape, so no proposal
 remains. A placement whose stored quote does not locate in its new section is an
 `anchor-stale` finding on the target section, so that section's `reconcile-section` goal
 lists the anchor as stale ([created when](./reconcile-section.md#created-when)). A
-`reevaluate: true` placement drops the target section's hash in `sources/`, so the
-section derives `reconcile-section` like an edited one; nothing else records it. An
+`reevaluate: true` placement records pending reevaluation. The target section
+derives `reconcile-section` even when the replacement quote locates. An
 orphaned anchor is stale on the nearest surviving ancestor of its old section, the
 document's root section at worst, so the fact is re-recorded or deleted by a session
 that reads the document.
@@ -173,9 +174,8 @@ The `place-anchors` toolset ([toolsets](../tools.md#toolsets)):
 - `place_anchor({id, section, quote?, reevaluate})`: moves the anchor to `section`. A
   `quote` must locate there and becomes the stored quote; without one the stored quote
   stays. An entity listed with several mentions is decided once; all of them move.
-  `reevaluate: true` drops the target section's hash in `sources/`, so its
-  `reconcile-section` goal derives and re-reads the anchor; a stored quote that does not
-  locate in the new section makes the anchor stale whatever the flag says.
+  `reevaluate: true` records pending reevaluation so the target `reconcile-section`
+  goal re-reads the anchor. An unlocatable stored quote also makes the anchor stale.
 - `orphan_anchor({id})`: no home. The anchor stays where it was, listed as stale for the
   document, and the `reconcile-section` goal that sees it re-records or deletes the
   fact.

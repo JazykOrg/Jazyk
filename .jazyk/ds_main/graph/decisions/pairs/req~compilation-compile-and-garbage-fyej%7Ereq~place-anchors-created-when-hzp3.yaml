@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-fyej~req:place-anchors-created-when-hzp3
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-fyej: 3a5dab1d1fae05ee
+  req:place-anchors-created-when-hzp3: 72a23f435fae57f1

@@ -439,3 +439,16 @@ sections:
       skills: judgment (active); extraction, flow-views, structural-views, abstraction, conformance (load_skill)
       ```
     hash: a7229269e72852bd
+coverage:
+  /the-review-entity-goal:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-jvje, req:review-entity-dpqe.
+    claimedBy: g350
+  /the-review-entity-goal/created-when:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-created-when-nch5, req:review-entity-created-when-q54n, req:review-entity-created-when-8ehw.
+    claimedBy: g350
+  /the-review-entity-goal/readiness:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-readiness-4y22, req:review-entity-readiness-nzk4.
+    claimedBy: g350

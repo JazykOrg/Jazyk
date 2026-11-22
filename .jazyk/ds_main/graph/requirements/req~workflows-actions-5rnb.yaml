@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-actions-5rnb
+statement: Task actions execute saved stable task IDs in selection order. A workflow can include multiple tasks.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`task`: execute one saved project task by its stable ID. Multiple tasks are allowed. Their selection order is their execution order.'

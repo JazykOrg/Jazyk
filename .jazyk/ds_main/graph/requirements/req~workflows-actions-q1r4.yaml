@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-actions-q1r4
+statement: Bind explicitly updates evidence for existing source. Generate creates source and tests together in a useful order and fills missing bindings, reusing checks and running focused tests when useful.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`bind`: inspect existing source and create or update requirement bindings. This is an explicit action, not a prerequisite for generation. - `generate`: develop product source and its tests together. The coding agent chooses their order, reuses existing checks, and runs checks when they can guide implementation. Missing bindings are completed in this action.'

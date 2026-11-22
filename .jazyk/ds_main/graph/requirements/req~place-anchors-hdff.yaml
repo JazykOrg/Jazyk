@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-hdff
+statement: Place-anchors individually decides uncertain provenance placements, optionally marks reevaluation, or leaves a source homeless. Its scope is placement rather than extraction.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal
+  quote: |-
+    `place-anchors` decides where the anchors that [alignment](../alignment.md#anchor-relocation)
+    could not place with certainty belong in one document. An anchor is a requirement's
+    `source` quote or an entity mention. The deterministic pass applies exact moves by
+    itself and leaves the rest as proposals
+    ([what applies and what is proposed](../alignment.md#what-applies-and-what-is-proposed));
+    this goal spends judgment on exactly those. For each proposal the session compares the
+    anchor's previous location and wording with the candidate sections and either places
+    the anchor as it stands, places it and marks it for re-evaluation, or leaves it
+    homeless. The session writes no entities, no requirements, no coverage, and no
+    diagnostics: it moves provenance and sets a flag, and the
+    [`reconcile-section`](./reconcile-section.md) goals that follow do the rest.

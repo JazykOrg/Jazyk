@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-ynx8
+statement: Place-anchors is mandatory compile tier zero with one goal per document and its own contract.
+entities:
+- ent:compile-goal
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal
+  quote: |-
+    Class: compile. Mandatory. Readiness tier 0.
+    - Unit: one document. Goal id `g:place-anchors:<doc path>`, e.g.
+      `g:place-anchors:docs/orders.md`.
+    - Skill: none. The contract paragraph carries the whole rule.

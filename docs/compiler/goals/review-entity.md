@@ -5,8 +5,8 @@ in full and reads its requirements, gathered across all documents, as a whole. I
 refreshes the `definition` when it drifted (and `stereotype` and `parent` the same way,
 only when the statements as a whole support the change), merges lookalike entities that
 are one concept, adds missing entity references, declares the edges structural
-statements imply, deletes same-document duplicate requirements, files
-[diagnostics](../model/diagnostic.md) (`contradiction`, `duplicate-entity`,
+statements imply, merges confirmed equivalent requirements while retaining their sources,
+files [diagnostics](../model/diagnostic.md) (`contradiction`, `duplicate-entity`,
 `duplicate-requirement`, `ambiguity`, `missing-link`, `lint`, `decision`), and settles
 open diagnostics that lapsed. It sees the entity's whole statement set, which makes it
 the net for conflicts the [pairwise judgment](./rejudge-pair.md) cannot pair lexically.
@@ -231,8 +231,9 @@ whole; refresh the definition, stereotype, and parent only when the statements s
 it; set the part's `parent` where a stated composition leaves it unset; judge every
 listed lookalike, merging name variants and synonyms and keeping
 fields, parts, states, roles, thresholds, instances, and child concepts apart; add a
-missing reference with `update_requirement` passing only `id` and `entities`; delete a
-same-document duplicate and file a cross-document one; report only what the author can
+missing reference with `update_requirement` passing only `id` and `entities`. Merge
+confirmed equivalents and retain all their sources. Keep genuinely distinct requirements.
+Keep uncertain pairs and record the unresolved distinction. Only report what the author can
 act on, with severity `error` only when two statements cannot both hold; add missing
 edges with `update_requirement` passing only `id` and `edges`; resolve lapsed
 diagnostics and refile those naming a dead subject; when in doubt keep both and file;
@@ -300,7 +301,8 @@ The `review-entity` toolset ([toolsets](../tools.md#toolsets)):
   requirements, attributes, children, and edges follow; a redirect remains.
 - `update_requirement({id, entities?, edges?})`: a missing reference or a missing edge,
   passing only `id` and the one field.
-- `delete_requirement({id, reason})`: the worse-sourced same-document duplicate.
+- `delete_requirement({id, reason})`: remove a fact that independently fails to state
+  a valid obligation. Use `merge_requirements` for equivalent obligations to retain their sources.
 - `report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})`, rules
   `contradiction`, `duplicate-entity`, `duplicate-requirement`, `ambiguity`,
   `missing-link`, `lint`, `decision`.

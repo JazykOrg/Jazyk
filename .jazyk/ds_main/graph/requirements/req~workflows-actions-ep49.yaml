@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-actions-ep49
+statement: Default workflow is compile, generate, build, test and review. Implementation and test development can start on either side and must produce current evidence. Reuse shared tasks for related checks.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: The default product workflow is `compile` → `generate` → `build` → `test` → `review`. It does not create and run every requirement test before source exists. The coding agent can start from source, a test, or a small working slice. Its completion gate still requires implementation and current requirement evidence. Related checks share a saved suite task and container run where practical.

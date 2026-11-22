@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:workflows-execution-qawn
+statement: A workflow has 1–100 ordered known actions. Reject repeated actions or task IDs. Record each sequential action result, name and state. Checkpoint frozen tasks and finished steps, resume current without repeating finished, and suspend without failure.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A request includes an ordered, nonempty `steps` array, with at most 100 actions. Unknown actions and duplicate actions or task IDs are refused. Actions run sequentially. Each action records its name, result, and state in the job result. The execution checkpoint retains the frozen task definitions, current action and completed results. Restoration resumes the active action before selecting another one. Completed actions retain their results and do not execute again. Deployment suspension retains the current action and does not record a failed result.

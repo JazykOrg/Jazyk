@@ -285,3 +285,28 @@ sections:
       Skills: none active; extraction, judgment, flow-views, structural-views, abstraction, conformance (load_skill)
       ```
     hash: ded4fca2967f4053
+coverage:
+  /the-place-anchors-goal:
+    state: covered
+    note: Quoted requirements req:place-anchors-hdff, req:place-anchors-ynx8 cover the section’s stated behavior.
+    claimedBy: g348
+  /the-place-anchors-goal/created-when:
+    state: covered
+    note: Quoted requirements req:place-anchors-created-when-2dn9, req:place-anchors-created-when-hzp3 cover the section’s stated behavior.
+    claimedBy: g348
+  /the-place-anchors-goal/gate:
+    state: covered
+    note: Quoted requirements req:place-anchors-gate-k86y, req:place-anchors-gate-s8vz, req:place-anchors-gate-xgad, req:place-anchors-gate-h9vc cover the section’s stated behavior.
+    claimedBy: g349
+  /the-place-anchors-goal/hints:
+    state: covered
+    note: Quoted requirements req:place-anchors-hints-swnh cover the section’s stated behavior.
+    claimedBy: g349
+  /the-place-anchors-goal/readiness:
+    state: covered
+    note: Quoted requirements req:place-anchors-readiness-pe19 cover the section’s stated behavior.
+    claimedBy: g348
+  /the-place-anchors-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements req:place-anchors-what-the-model-74p9, req:place-anchors-what-the-model-2yrb cover the section’s stated behavior.
+    claimedBy: g349

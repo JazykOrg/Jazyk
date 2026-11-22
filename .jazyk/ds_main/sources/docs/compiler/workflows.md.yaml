@@ -121,3 +121,16 @@ sections:
       and existing confirmation. Publication is never selected by default. Reloading
       must not silently repeat a publication. Downloads are explicit artifact actions.
     hash: 2febd438905323f5
+coverage:
+  /selected-workflows:
+    state: covered
+    note: Quoted requirements capture the documented selected workflow behavior this section defines.
+    claimedBy: g347
+  /selected-workflows/actions:
+    state: covered
+    note: Quoted requirements capture the documented selected workflow behavior this section defines.
+    claimedBy: g347
+  /selected-workflows/execution:
+    state: covered
+    note: Quoted requirements capture the documented selected workflow behavior this section defines.
+    claimedBy: g347

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-workspace-m2m6
+statement: Workspace validates imports, synchronously handles API requests and exports snapshots. Replies contain status, MIME type and bytes, preserving JSON shape and binary files.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: '`Workspace::new` validates a snapshot. `Workspace::request` handles the shared editor API synchronously. `Workspace::snapshot` exports the current snapshot. Replies contain an HTTP status, content type, and bytes. JSON routes retain the editor API response shape. File routes can return binary data.'

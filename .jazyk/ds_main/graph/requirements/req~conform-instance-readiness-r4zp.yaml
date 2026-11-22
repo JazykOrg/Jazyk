@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:conform-instance-readiness-r4zp
+statement: Pack instances with the same type and its open entity review, using one finding for a shared pattern. Retrace handles instances that lost their instantiation link before conformance.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/readiness
+  quote: '- Locality is the node neighborhood ([batching](../reconciler.md#batching)): the instances of one type batch together, and with the type''s `review-entity` goal when it is open. A pattern across siblings is then one finding on the type, not one per instance. - A `retrace` on the instance (its `instantiation` requirement deleted) runs in the same tier; an instance with no type is repaired or deleted there, not conformed.'

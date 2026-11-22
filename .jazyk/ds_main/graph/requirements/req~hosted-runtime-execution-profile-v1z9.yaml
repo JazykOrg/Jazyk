@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-v1z9
+statement: Hosted chat uses in-process MCP and explicit release_work. History and numbered events are host records. Reopen graph context and reload handles per request; chat IDs belong to workspace and use ordinary events.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: Hosted conversations use the existing in-process chat loop and MCP chat tools, including guarded project file tools and the scoped `release_work` action for explicitly requested compilation or generation. Their history and numbered updates are [host records](#host-records), never part of the snapshot. Each new request reopens the loaded graph context and instructs the model to reload handles. Conversation ids belong to the workspace. Chat events use the editor's `chat.sessions` and `chat.update` shapes.

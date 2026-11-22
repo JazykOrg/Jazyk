@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-source-and-akf4
+statement: Delivery files add existing ledger-owned implementation, support, test artifacts and current committed state to authored files. Built/unrecorded outputs and local state remain only in full snapshot. Delivery separately needs approval and CI evidence matched to criteria and generation.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/source-and-delivery-projections
+  quote: '`files` adds existing ledger-recorded implementation files, support files, and programmatic test artifacts to `source`. It also adds each set''s committed compiler state: the files the generated `.jazyk/.gitignore` keeps ([committed and local state](./graph.md#committed-and-local-state)), the LLM judgment criteria under `gen/` among them. A repository that receives `files` can be checked out and compiled incrementally. Built artifacts and local compiler state (logs, diagrams, derived kinds, the journal, the control plane) stay in the full snapshot. Unrecorded output does not enter a delivery merely because it exists. A ledger record identifies ownership, not a current verification verdict. Delivery still requires its own approval and CI evidence against `criteria` and `graph_generation`.'

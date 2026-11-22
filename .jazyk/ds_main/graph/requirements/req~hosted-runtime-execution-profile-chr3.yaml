@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-chr3
+statement: Hosted profile reads no host filesystem/global config/render settings and starts no lease heartbeat threads. Render diagrams in process without preprocessor; refuse image markup and directives. SVG is available, PNG is unavailable. Host owns running lifetime.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The hosted profile does not read the host filesystem, global configuration, or external renderer configuration. Diagram rendering stays in process. It uses the renderer's parser, layout, and SVG stages directly, with no filesystem preprocessor. Image markup and preprocessor directives are refused. SVG export is available; PNG rasterization is unavailable in the hosted profile because its font and image loader uses the host filesystem. It starts no lease heartbeat threads. The host owns the lifetime of a running operation.

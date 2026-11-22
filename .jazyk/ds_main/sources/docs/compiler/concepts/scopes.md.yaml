@@ -81,6 +81,10 @@ coverage:
     state: covered
     note: Quoted requirements req:scopes-5w7f cover the section’s stated behavior.
     claimedBy: g336
+  /scopes/authoring:
+    state: covered
+    note: Quoted requirements req:scopes-authoring-nv18 cover the section’s stated behavior.
+    claimedBy: g341
   /scopes/scope-and-containment:
     state: covered
     note: Quoted requirements req:scopes-scope-and-containment-4he3, req:scopes-scope-and-containment-8kh5 cover the section’s stated behavior.

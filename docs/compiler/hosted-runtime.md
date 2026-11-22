@@ -8,7 +8,7 @@ The service is separate from the engine. A local installation needs no service.
 ## Workspace snapshots
 
 A workspace is a map from project-relative file paths to bytes. It contains source
-documents, `jazyk.toml`, the graph, human decisions, generation ledger, and other
+documents, `.jazyk/jazyk.toml`, the graph, human decisions, generation ledger, and other
 project files. Paths must be normalized relative paths. Absolute paths, parent
 traversal, backslashes, colons, null bytes, and empty path components are rejected.
 
@@ -30,8 +30,7 @@ changes still pass the existing commit gates before they enter a snapshot.
 
 A hosted workspace keeps no per-batch replay state. A batch writes no
 [graph snapshot](./sessions.md#snapshots) and no trace transcript into the snapshot. A
-version 4 workspace's `snapshots/` directories are removed when its store is upgraded
-([store version](./graph.md#store-version)).
+hosted request removes legacy `snapshots/` directories from its resolved set stores.
 
 ## Source and delivery projections
 
@@ -43,8 +42,8 @@ host. Native filesystem separators do not enter snapshot or delivery keys.
 operation is read-only and uses the same project, graph, and generation ledger
 loaders as compilation.
 
-`source` keeps authored files that still exist, plus the resolved `jazyk.toml`
-files and documentation inputs. Deleted files disappear. Graph state, conversations,
+`source` keeps authored files that still exist, plus the resolved `.jazyk/jazyk.toml`
+configuration and documentation inputs. Deleted files disappear. Graph state, conversations,
 compiler backups, Git internals, and ledger-owned generated files are excluded.
 The host records new authored membership when a person imports or creates a file.
 

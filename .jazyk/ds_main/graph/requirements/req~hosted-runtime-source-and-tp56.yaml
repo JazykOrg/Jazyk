@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-source-and-tp56
+statement: Source projection keeps existing authored paths, canonical Jazyk project config and docs, excluding hidden compiler or Git state, conversations and ledger-owned generated artifacts. Host records deliberate authored membership.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/source-and-delivery-projections
+  quote: '`source` keeps authored files that still exist, plus the resolved `.jazyk/jazyk.toml` configuration and documentation inputs. Deleted files disappear. Graph state, conversations, compiler backups, Git internals, and ledger-owned generated files are excluded. The host records new authored membership when a person imports or creates a file.'

@@ -223,9 +223,10 @@ The `conform-instance` toolset ([toolsets](../tools.md#toolsets)):
   condition lapsed.
 - [`report_feedback`](../tools.md#feedback-tool).
 
-No creation or delete tools, no coverage, and no view tools: an object view derives
-from the `instantiation` edges ([authored views](../model/view.md#membership)), and
-its curation is [GC](../graph.md#garbage-collection). An example that proves to be a
+This goal has no creation, deletion, coverage, or view write tools. The object
+emitter uses `instantiation` edges to name instance types in an existing
+[authored view](../model/view.md#membership). View curation is
+[GC](../graph.md#garbage-collection). An example that proves to be a
 type, or two instances that are one example, is not a conformance finding: the session
 files `duplicate-entity` or `ambiguity` with `report_diagnostic` naming the entities,
 and the type's next [`review-entity`](./review-entity.md) goal judges it with the

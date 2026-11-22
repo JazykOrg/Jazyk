@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:scopes-authoring-nv18
+statement: Reconciliation reads scope from explicit prose. Public references can resolve to one concept. Review or dedupe merges real duplicates and preserves absorbed IDs with redirects.
+entities:
+- ent:compiler
+- ent:graph-store
+sources:
+- doc: docs/compiler/concepts/scopes.md
+  section: /scopes/authoring
+  quote: |-
+    To keep same-named concepts apart, state the scope in the prose. E.g. "this `Order` is
+      internal to the billing service." The model captures it during a
+      [`reconcile-section`](../goals/reconcile-section.md) session.
+    - To make two mentions one concept, leave them public and let the documents agree. A
+      duplicate that slips through under two names is repaired with `merge_entities`: by a
+      [`review-entity`](../goals/review-entity.md) goal when the entity's own neighborhood
+      shows a lookalike, by a [`dedupe-candidates`](../goals/dedupe-candidates.md) goal
+      when a cross-document lookalike scores high. Both leave a redirect from the absorbed
+      id. See [identity](./identity.md#operations-preserve-identity).

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:conform-instance-created-when-7ncz
+statement: A type revision can reopen all instances, grouped in one neighborhood. Completion persists the committed instance and type hashes so the repair does not reopen itself.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/created-when
+  quote: '`detail` names the type and what differs. A change on a type changes the hash every one of its instances checks against, so a type with many worked examples fans out to that many goals, batched together. Resolving the goal writes `graph/decisions/conformance/<instance>.yaml` with both hashes the commit leaves, so the session''s own repairs do not reopen it:'

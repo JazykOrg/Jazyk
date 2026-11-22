@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-workspace-22ga
+statement: Workspace snapshots map normalized project-relative names to bytes, including .jazyk/jazyk.toml and project compiler state. Reject absolute, traversal, backslash, colon, NUL and empty components.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: A workspace is a map from project-relative file paths to bytes. It contains source documents, `.jazyk/jazyk.toml`, the graph, human decisions, generation ledger, and other project files. Paths must be normalized relative paths. Absolute paths, parent traversal, backslashes, colons, null bytes, and empty path components are rejected.

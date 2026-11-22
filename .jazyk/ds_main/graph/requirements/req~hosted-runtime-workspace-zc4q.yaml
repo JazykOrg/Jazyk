@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-workspace-zc4q
+statement: Hosted batches do not store graph snapshots or trace transcripts in project bytes. Hosted requests remove legacy snapshots directories in resolved set stores.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: A hosted workspace keeps no per-batch replay state. A batch writes no [graph snapshot](./sessions.md#snapshots) and no trace transcript into the snapshot. A hosted request removes legacy `snapshots/` directories from its resolved set stores.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:hosted-runtime-execution-profile-vgbz
+statement: Native CLI, ACP, LSP and GUI retain ordinary filesystem and process behavior outside hosted profile, and browser retains memory VFS and model bridge.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The native CLI, ACP, LSP, and local GUI retain their normal filesystem and process behavior outside this profile. The browser retains its existing memory filesystem and model bridge. See [the filesystem seam](../frontends/wasm.md#filesystem) and [editor protocol](../frontends/protocol.md).

@@ -80,9 +80,7 @@ overrides when the resemblance is coincidental.
   on the label: an entity is interface-like because something realizes it, a container
   because it has children. Two labels are conventions the renderer and the provider check
   recognize: `actor` draws as an actor, and `interface` counts as interface-like before
-  anything realizes it. Five labels count as structural for the kind of a
-  [level view](./view.md#level-views): `system`, `component`, `service`, `interface`,
-  `actor`. Every other label is drawn as text. The stereotype is a judgment,
+  anything realizes it. The stereotype is a judgment,
   recorded with `reasoning` and backed by the entity's mentions like every other fact on
   the node.
 - `parent`: the containing entity. One tree, unlimited depth. See
@@ -182,11 +180,12 @@ ent:ana:
   nearest shown ancestor at render time. Lifting stores nothing. See
   [rendering](./relationship.md#rendering) and
   [lifting and collapse](../diagrams.md#lifting-and-collapse).
-- Consumers read the tree. Generation groups by container where containment exists;
-  package, component, and composite views draw it. Every node with two or more children
-  gets a [level view](./view.md#level-views) of its level, and a rendered member with a
-  level view links down to it. See [generation](../../consumers/gen.md),
-  [view kinds](./view.md#kinds), and [drill-down](../concepts/levels.md#drill-down).
+- Consumers read the tree. Generation groups by container where containment exists.
+  Authored package, component, and composite views draw containment. Generated
+  [level pages](../../consumers/docsgen.md#level-pages) cover every node with children.
+  Diagram navigation links to entity cards, which list level links and relevant authored
+  diagrams. See [generation](../../consumers/gen.md), [view kinds](./view.md#kinds),
+  and [drill-down](../concepts/levels.md#drill-down).
 
 ## Groupings
 
@@ -205,8 +204,8 @@ of the tree. See [groupings](../concepts/levels.md#groupings).
   parent, and the grouping takes that parent. The members then move under the grouping.
   `group_entities` stages the entity and the moves as one changeset and refuses members
   under different parents. See [write tools](../tools.md#write-tools).
-- No requirements of its own. Lifting carries the members' edges and flows up to the
-  grouping in the [level views](./view.md#level-views) above it. See
+- A grouping carries no requirements of its own. Lifting carries members' edges and
+  flows into [authored views](./view.md) that show the grouping. See
   [lifting and collapse](../diagrams.md#lifting-and-collapse).
 - Ratification. The grouping's [ratification proposal](./diagnostic.md#ratification-proposals)
   phrases it as prose for the document that owns its parent, or for the front door when

@@ -75,6 +75,7 @@
 - Completed ACP at generation 214 and WASM at 218, clearing the first document link level. The next readiness audit returned 391 ready sections and 10108 total goals.
 - Completed state-machine at 226, Distribution at 228, Parsing at 229, Protocol at 233, and Relationship at 236. The state-rendering example is an exact quoted criterion with an existing emitter test candidate. Relationship YAML now describes one derived node file per ID.
 - Completed Alignment at generation 241, all configured frontend prose at 243, and Requirement at 244. Alignment records explicit source reevaluation. Requirement differentiates normalized pair hashes from exact ledger text hashes, and labels the in-memory record example separately from the per-node file.
+- Completed Section at generation 249 and Entity at 259. Section files store the graph’s last reflected prose tree under `sources/`. Containment navigation remains available without an authored view. Control-plane completed at 255, then reopened its opaque-input hash requirement for a focused same-ID correction.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:replays-where-replays-come-from-er4c
+statement: Replay extraction reads trace toolCall and toolResult arguments and replies for the named batch or ledger goal. It writes a fixture and ordered calls with expected successes or refusal rules to stdout.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/replays.md
+  section: /replays/where-replays-come-from
+  quote: 'Every session leaves a [trace](../compiler/sessions.md#trace-events) whose `toolCall` and `toolResult` events carry each call''s full arguments and reply. `jazyk replay extract <trace.jsonl> <label>` turns one session of a trace (its batch label, `b24-1`, or its goal id for a ledger session) into a replay file on stdout: the goal, the project''s documents as the fixture, the calls in order, and each call''s recorded outcome as its expectation (`ok`, or the `rule` the harness refused with).'

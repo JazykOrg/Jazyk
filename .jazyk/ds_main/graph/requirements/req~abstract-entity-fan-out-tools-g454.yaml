@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-fan-out-tools-g454
+statement: Fan-out sessions expose requirement source tools and inspection of authored views and diagram suppressions.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-tools
+  quote: 'Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`. `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

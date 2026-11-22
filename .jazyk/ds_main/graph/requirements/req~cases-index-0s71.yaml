@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-index-0s71
+statement: The benchmark accepts a subset by case YAML name. Multiple YAML blocks in one file may name distinct cases.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/index
+  quote: |-
+    A case name is the `name` field of its `yaml` block, usually the file stem. A file
+    holding a pair adds suffixed names: [review](./cases/review.md) holds `review` and
+    `review-clean`, [verify-judge](./cases/verify-judge.md) holds `verify-judge-pass` and
+    `verify-judge-fail`, [rejudge-pair](./cases/rejudge-pair.md) holds
+    `rejudge-pair-contradiction` and `rejudge-pair-duplicate`. `jazyk benchmark
+    [case...]` takes these names as written.

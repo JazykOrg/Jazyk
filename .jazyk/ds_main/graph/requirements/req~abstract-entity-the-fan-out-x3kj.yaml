@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-the-fan-out-x3kj
+statement: Load the node or scope level, child and view stubs, existing groupings and relationships. Load individual requirement statements via expand when a boundary needs more evidence.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt
+  quote: 'The initially [loaded set](../context.md#the-loaded-set) holds, per goal: - The node in full, or the scope''s top level as stubs for the root form. - Each child as a stub with its stereotype, requirement count, child count, and the document it is mentioned in most. - The derived relationships among the children ([relationship](../model/relationship.md)), the material of the candidates. - The level''s views as stubs ([level views](../diagrams.md#level-views)). - The existing groupings under the node with their children. Requirements are not loaded up front: the level is judged by its members and their relationships, and `expand` reaches a member''s statements when a boundary needs them.'

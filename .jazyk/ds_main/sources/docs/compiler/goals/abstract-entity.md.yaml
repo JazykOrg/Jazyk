@@ -812,10 +812,34 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-bvsy.
     claimedBy: g394
+  /the-abstract-entity-goal/the-fan-out-variant/declining:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-declining-csv3.
+    claimedBy: g397
+  /the-abstract-entity-goal/the-fan-out-variant/fan-out-hints:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-fan-out-hints-p9pc, req:abstract-entity-fan-out-hints-k6zf.
+    claimedBy: g397
+  /the-abstract-entity-goal/the-fan-out-variant/fan-out-tools:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-fan-out-tools-dvgw, req:abstract-entity-fan-out-tools-g3g6, req:abstract-entity-fan-out-tools-g454.
+    claimedBy: g398
+  /the-abstract-entity-goal/the-fan-out-variant/grouping:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-grouping-js64, req:abstract-entity-grouping-e6n8.
+    claimedBy: g398
   /the-abstract-entity-goal/the-fan-out-variant/the-change:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-change-sex8.
     claimedBy: g394
+  /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-gate:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-gate-dfws, req:abstract-entity-the-fan-out-gate-v5hs, req:abstract-entity-the-fan-out-gate-x0aq.
+    claimedBy: g397
+  /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-3qc8, req:abstract-entity-the-fan-out-x3kj.
+    claimedBy: g398
   /the-abstract-entity-goal/the-fan-out-variant/when-it-derives:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-when-it-derives-935d, req:abstract-entity-when-it-derives-0b14.

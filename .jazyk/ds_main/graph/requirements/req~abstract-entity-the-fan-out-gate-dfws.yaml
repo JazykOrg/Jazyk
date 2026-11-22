@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-the-fan-out-gate-dfws
+statement: A fan-out split lowers the target count within the hard boundary if mandatory or the effective soft boundary if optional. Each grouping has at least two members, definition, exact member provenance and shared former parent.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-gate
+  quote: 'At `mark_goal_done` the harness checks over the staged state: - The node''s direct children count is at or under the hard threshold when the goal is mandatory, or at or under the soft threshold (or the node''s bump) when it is optional. - Every grouping the session created has at least two children, a non-empty `definition`, derived provenance whose `from` names exactly its members, and the node as its `parent` ([provenance](../model.md#provenance)). A grouping never crosses levels: its members share one current parent, and it takes that parent.'

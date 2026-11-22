@@ -102,6 +102,7 @@
 - Completed Live preview at generation 387. Signed repair `860455f4`, merged locally in `8ba880f8`, clears a provisional preview when it encounters a requirement merge, source add/remove, or mention retraction it cannot replay. Focused and full native tests, formatting, Clippy, WASM, and a release build passed in the isolated worktree. The running MCP artifact remains pinned to the separately validated performance build.
 - Benchmark Cases audit found that assembled and derived case runs ignore the commit report before grading. A seed-only assertion can pass even if staged output was skipped. Inspect skipped operations before grading. Snippet replay similarly clears intended resolutions without checking the apply report and needs separate coverage.
 - Completed all 11 Split View sections at generation 395. Benchmark Cases’ execution contract is covered at generation 392 and distinguishes normal goal sessions from disposable verification judges. Abstract entity’s first fan-out sections committed at generation 394.
+- Completed all six Benchmark Cases sections at generation 396 and all 21 Abstract entity sections at 398. Benchmark Replays’ first three sections committed at generation 399. Pair judgment preparation identified remaining stale same-document deletion guidance in the Judgment skill and sent it to the Feedback agent.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

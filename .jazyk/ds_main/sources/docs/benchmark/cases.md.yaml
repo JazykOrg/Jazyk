@@ -383,3 +383,11 @@ coverage:
     state: covered
     note: Quoted requirements req:cases-execution-56fx, req:cases-execution-z0g8, req:cases-execution-7rck cover the section’s stated behavior.
     claimedBy: g392
+  /cases/execution/derived-goals:
+    state: covered
+    note: Quoted requirements req:cases-derived-goals-twy1, req:cases-derived-goals-7rjj, req:cases-derived-goals-m98p cover the section’s stated behavior.
+    claimedBy: g396
+  /cases/index:
+    state: covered
+    note: Quoted requirements req:cases-index-0s71 cover the section’s stated behavior.
+    claimedBy: g396

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:replays-replay-format-4bvq
+statement: Optional goals name other kind/target pairs derived within the same fixture and batch, allowing outcome recording for each.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: '`goals` (optional): the batch''s other goals, each `{kind, target}`, derived from the same fixture and held in the same session, since a recorded batch holds several (a review batch on f2 held four entities) and a session marks each of them.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-fan-out-tools-g3g6
+statement: Dissolve derived mention-free groupings by reparenting children and redirecting the dissolved entity. Reject stated entities. Single moves use update_entity parent.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-tools
+  quote: '- `dissolve_entity({id, reason})`: the inverse, for a grouping with derived provenance and no mentions: children reparent to its parent, and the entity tombstones with a redirect to its parent. Refused on an entity a document states (`stated-entity`: revise the documents instead). `update_entity` `parent` stays the single-move path. The read tools, the goal tools, the view tools, and `report_feedback` apply as in [tools](#tools). No `delete_entity` and no `merge_entities`.'

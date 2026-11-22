@@ -136,7 +136,7 @@ requirement quoted from the edit's section and an editable field, and its `value
 passes the same gates `update_requirement` runs on that field (a transition's subject
 among the requirement's entities, edge ends among them,
 entities that exist); facts apply in order, so a `transition` after an `entities`
-change is judged against the new list. A `contradiction` or a
+change is judged against the new list.
 A [criterion](./criterion.md) is a subject like any node: a test case that contradicts
 the rule it exercises is a `contradiction` with the requirement and the criterion as
 its two subjects. `duplicate-requirement` names both sides in `subjects`; one subject is refused, since
@@ -287,7 +287,7 @@ answer:
 | checks | `provider-missing` | warning | an interface-like entity something depends on with no `realization` toward it |
 | checks | `provider-ambiguous` | warning | an interface-like entity with more than one realizer |
 | [sessions](../sessions.md#resolving-failing-parking) | `goal-failed` | warning | a goal a session marked failed, with its reason; no goal of that kind derives on its target until its computed change differs or a person resolves it |
-| the store | `ratification-pending` | warning | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
+| the store | `ratification-pending` | info | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
 | [generation](../../consumers/gen.md), [`derive-criteria`](../goals/derive-criteria.md) sessions | `invented-choice` | error, warning, or info | a choice generation made that the documents leave open, graded by the scope of the invention: error when the invention is the product, warning for an unspecified behavior, suppressible info for an unspecified detail |
 | [decompilation](../../consumers/decompile.md#ratification) | `unratified` | info | a drafted document no human has edited since the draft landed |
 | [project settings](../project-settings.md) | lint rules | configurable | project-specific lint over the graph |
@@ -327,7 +327,7 @@ E.g.:
 ```yaml
 diag:ratification-pending-2:
   rule: ratification-pending
-  severity: warning
+  severity: info
   subjects: [ent:order-pricing]
   message: "ent:order-pricing is derived and no document states it."
   reasoning: "abstract-entity, g420: req:orders-3 and req:orders-9 share one concern, pricing, separable from the order itself."

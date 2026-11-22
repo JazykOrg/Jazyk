@@ -450,8 +450,8 @@ tokens: 4100
 
 ## Derived set files: `.jazyk/<set-id>/derived/`
 
-Rewritten from the committed files. Delete the folder at any time: a load recomputes the
-derived graph kinds, and the next build's tail rewrites the rest.
+Derived outputs are disposable. A load recomputes the derived graph kinds. Builds,
+editor commands, and preview operations write their own projections.
 
 | Path | What it is | Format |
 |---|---|---|
@@ -459,7 +459,7 @@ derived graph kinds, and the next build's tail rewrites the rest.
 | `graph/state-machines/<id>.yaml` | One entity's states and transitions, from requirement `transition`s ([state machine](./model/state-machine.md)). | YAML |
 | `diagrams/<kind>/<slug>.puml`, `.svg`, `.png` | One rendering per view ([output layout](./diagrams.md#output-layout)). | PlantUML, SVG, PNG |
 | `docsgen/` | Generated requirements documentation ([docsgen](../consumers/docsgen.md)). | Markdown |
-| `last-build/<doc path>` | Each document as the last build stored it, for the editor's diff ([commands](../frontends/lsp.md#commands)). | the document's format |
+| `last-build/<doc path>` | Text reconstructed from the stored sections by `jazyk.showLastBuild` for the editor diff ([commands](../frontends/lsp.md#commands)). | UTF-8 text |
 | `preview/<hash>.json` | Live graph previews ([live preview](./live-preview.md)). | JSON |
 
 ```yaml
@@ -585,8 +585,8 @@ until their area disappears. Rendering files remain under derived output.
 ## Open changeset records
 
 `local/open/<work-id>/manifest.yaml` identifies persisted work and its owner epoch,
-opening generation, heartbeat and expiry. `events.jsonl` appends accepted staged
-calls and lifecycle events. Runtime snapshots remain local. These records never
+opening generation, heartbeat and expiry. `events.jsonl` records durable staging
+snapshots. `local/journal/open-work.jsonl` records the lifecycle audit. These records never
 enter Git or source/delivery exports. Expiry unlocks work and never deletes it.
 Explicit discard removes staged payload and retains a small lifecycle audit receipt.
 

@@ -76,6 +76,8 @@
 - Completed state-machine at 226, Distribution at 228, Parsing at 229, Protocol at 233, and Relationship at 236. The state-rendering example is an exact quoted criterion with an existing emitter test candidate. Relationship YAML now describes one derived node file per ID.
 - Completed Alignment at generation 241, all configured frontend prose at 243, and Requirement at 244. Alignment records explicit source reevaluation. Requirement differentiates normalized pair hashes from exact ledger text hashes, and labels the in-memory record example separately from the per-node file.
 - Completed Section at generation 249 and Entity at 259. Section files store the graph’s last reflected prose tree under `sources/`. Containment navigation remains available without an authored view. Control-plane completed at 255, then reopened its opaque-input hash requirement for a focused same-ID correction.
+- Reconciled the Folder configuration, project-local state, and store layout through generation 260. Corrected the distinction between open-work event snapshots and lifecycle journal records and documented the UTF-8 projection used for last-build source text.
+- Released the Diagnostic corrections at generation 262. The prose and example now agree with the store’s `info` severity for `ratification-pending`.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

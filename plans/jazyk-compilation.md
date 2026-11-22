@@ -74,6 +74,7 @@
 - By generation 213, ACP covered 33 of 36 sections, including verified Paseo registration, worker recovery, authored view effects and native sign-in. WASM covered the browser API, portable seams, persistence, workflow modes, Chat and trace. Corrected browser boot defaults, docsgen output path, chat history and cancellation behavior.
 - Completed ACP at generation 214 and WASM at 218, clearing the first document link level. The next readiness audit returned 391 ready sections and 10108 total goals.
 - Completed state-machine at 226, Distribution at 228, Parsing at 229, Protocol at 233, and Relationship at 236. The state-rendering example is an exact quoted criterion with an existing emitter test candidate. Relationship YAML now describes one derived node file per ID.
+- Completed Alignment at generation 241, all configured frontend prose at 243, and Requirement at 244. Alignment records explicit source reevaluation. Requirement differentiates normalized pair hashes from exact ledger text hashes, and labels the in-memory record example separately from the per-node file.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -107,3 +108,18 @@
 - At generation 144, MCP intro staging succeeded but took up to 158 seconds per four-write array. Live samples pinned the work to warning-path event history reads and commit admission, with peers waiting on the metadata lock. Committed the largest staged batch first, compacting about 371 MiB to one 2703-byte receipt. Engine and docsgen then saved without overwrites. Mac host load exceeded 400 during the measurements, so wall times should not be compared directly.
 - A physical changed line in the compiler bridge combined new prose with an unchanged quoted sentence. The gate required a staged quote spanning the whole line. Preserved both obligations and expanded the adjacent existing quote to include the physical line, then sent the exact example to the Feedback agent.
 - The LSP refresh checkpoint reproduced a changed-line gate rejection even though two adjacent exact quotes were both staged and jointly covered the whole line. Added a contiguous source without merging the two obligations, then saved the checkpoint at 194. Sent the exact spans and uncovered-gap regression case to the Feedback agent.
+
+## Existing test evidence
+
+These matches are candidates for binding when the ledger goals become ready. Evidence
+must be checked against each criterion before recording a binding.
+
+- `crit:state-machine-rendering-6a6h`: the exact documented output asserted by
+  `state_emitter_matches_the_showcase` in `bootstrap/src/render/tests/emitters.rs`.
+- `req:gui-serving-wn24` and native portions of `req:protocol-discovery-3vht` and
+  `req:protocol-discovery-c1k4`: `protocol_discovery_is_read_only_and_capabilities_stay_guarded`.
+- `req:gui-chat-input-admission-zfc6`: `inputs_queue_while_a_turn_runs_and_cancel_clears_them`.
+- `req:subagents-cancellation-26he` and `req:subagents-cancellation-2gn7`:
+  parent-stop and individual-cancel cases in `bootstrap/src/harness/agents_tests.rs`.
+- `req:agent-workflows-main-prompt-d6sq`:
+  `workflow_policy_and_skills_match_agents_mcp_acp_and_restricted_servings`.

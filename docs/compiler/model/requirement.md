@@ -35,9 +35,11 @@ prescribing a syntax. See [statements](../concepts/statements.md).
   requirement with no sentence behind it yet. A requirement has exactly one of non-empty `sources` or
   `provenance`. See [provenance](../model.md#provenance).
 - `confidence` and `reasoning`.
-- `created` and `updated`: generation markers.
+- `created` and `updated`: generation markers in the in-memory graph.
+  [Persisted requirement files](../graph.md#node-files) store the ID under `id`
+  and omit these markers.
 
-E.g.:
+This example shows one entry in the in-memory requirement map.
 
 ```yaml
 req:shop-3:
@@ -122,10 +124,12 @@ interaction evidence without classifying the statement.
 - Derived requirements key on the normalized statement within their sorted `from` set.
   Decreed requirements key on the normalized statement. Ratification preserves the id
   and replaces provenance with non-empty sources.
-- Statement hashes depend only on normalized obligation text. Source attachment,
-  removal, relocation, and quote formatting do not invalidate pair decisions,
-  criterion `statement_hash`, ledger `hashes.requirement`, or test names. Changing
-  the obligation invalidates them. Review fact hashes include all source locations.
+- Pair decisions hash the normalized requirement statement. The ledger
+  `hashes.requirement` hashes the exact statement text, and a legacy requirement
+  test name uses the requirement ID and a prefix of that exact hash. Source
+  attachment, removal, relocation, and quote formatting leave these values
+  unchanged when the statement stays the same. A change to the statement text
+  marks its derived criteria stale. Review fact hashes include all source locations.
 - `remove_requirement_source` removes exactly the named location. Reconciliation of
   section A removes only A's obsolete anchors. Removing the last source deletes the
   requirement and its criteria. Derived and decreed facts have no quote sources.

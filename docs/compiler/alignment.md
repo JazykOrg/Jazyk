@@ -149,12 +149,11 @@ One `place-anchors` goal per document holding proposals. The model sees each anc
 previous location and wording, its new candidates and their wording, and decides per
 anchor:
 
-- `place_anchor`: the statement is made in the new place. The anchor moves. Whether it
-  must be re-judged follows from its new section, never from a stored flag: when the
-  section's text differs from `sources/`, its `reconcile-section` session sees the moved
-  statement with the rest and re-records, revises, or deletes it under the usual
-  [gate](./goals/reconcile-section.md#gate); a quote that no longer locates is a stale
-  anchor on that goal.
+- `place_anchor` moves the source to the section that states it. An explicit
+  `reevaluate: true` or a quote that no longer locates records pending
+  reevaluation. The `reconcile-section` goal reads that anchor as stale and
+  re-records, revises, or deletes the fact under its
+  [gate](./goals/reconcile-section.md#gate).
 - `orphan_anchor`: the statement is no longer made anywhere. The anchor stays a stale
   anchor on its old document.
 

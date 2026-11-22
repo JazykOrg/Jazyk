@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-deployment-and-zfd4
+statement: Replay retained chat events before closing with partial text once in its original position. Discard only stopped execution’s open batches, preserve earlier commits and others’ work, and discard own open state even after checkpoint error.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: It replays retained job chat events after the saved cursor before closing the conversation. Published partial text keeps its original position and appears once. Stop discards the stopped execution's open batches and ends its run. Earlier commits remain. Open batches of another execution remain. Cancellation discards an open changeset before returning, including after a checkpoint error.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-checkpoints-n8ne
+statement: Do not serialize locks, futures, credentials or thread scopes. Restore handles under a valid lease and recorded revision, resume active batch before new work, and use completed receipts to prevent repeated parent execution.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Runtime locks, futures, credentials and thread-local scopes are not serialized. Restoration reconstructs handles under a fresh valid lease and validates the recorded workspace revision. The compiler resumes its active batch before choosing new work. A completed batch receipt prevents duplicate parent execution.

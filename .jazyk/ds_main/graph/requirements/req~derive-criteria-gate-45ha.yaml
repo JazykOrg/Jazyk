@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-gate-45ha
+statement: Complete and stated-only require at least one current criterion, with no staged restatement of the requirement. Stated-only records existing document evidence without adding criteria.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '- `complete`: at least one criterion is staged or recorded on the requirement (`criterion-missing` otherwise), and no staged criterion has the same normalized text as the requirement''s statement (`criterion-restates` otherwise). - `stated-only`: the documents'' own criteria cover the requirement and the session added none; at least one criterion exists (`criterion-missing` otherwise).'

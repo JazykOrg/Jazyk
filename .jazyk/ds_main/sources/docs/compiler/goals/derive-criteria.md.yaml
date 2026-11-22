@@ -172,7 +172,19 @@ coverage:
     state: covered
     note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-created-when-zp2x, req:derive-criteria-created-when-bxrd, req:derive-criteria-created-when-mdvm, req:derive-criteria-created-when-f9m8.
     claimedBy: g290
+  /derive-criteria/gate:
+    state: covered
+    note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-gate-kbbt, req:derive-criteria-gate-45ha, req:derive-criteria-gate-a4g9, req:derive-criteria-gate-edzg, req:derive-criteria-gate-1s4s.
+    claimedBy: g294
+  /derive-criteria/hints:
+    state: covered
+    note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-hints-fdte.
+    claimedBy: g294
   /derive-criteria/readiness:
     state: covered
     note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-readiness-v6f7.
     claimedBy: g290
+  /derive-criteria/what-the-model-sees:
+    state: covered
+    note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-what-the-model-w66v.
+    claimedBy: g294

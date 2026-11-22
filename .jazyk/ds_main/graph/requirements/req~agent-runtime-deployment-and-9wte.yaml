@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-deployment-and-9wte
+statement: A replacement worker validates compatibility, leases and reconciles operations; expiry follows same flow. Release only matching saved control claims. Reclaim batch and ledger IDs while refusing foreign claims.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: A replacement worker validates compatibility, claims a new lease, reconciles pending operations and continues automatically. Expired ownership follows the same recovery path. A resumed execution releases only its matching saved control claims before build admission. Restored MCP sessions reclaim their batch and ledger claims under the replacement worker. A foreign claim still refuses admission.

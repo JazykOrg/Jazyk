@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-deployment-and-a5c4
+statement: Stopping a suspended hosted job saves already committed workspace under a fresh fence, closes conversations without model use and discards staged changes. Record owed child results or cancellation.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: 'Stopping a suspended job retains its already committed workspace changes. The host publishes those saved bytes under a fresh ownership fence, closes its running conversations and discards the staged MCP changeset without running the model. A closed parent records each sub-agent turn it still waited for: the turn''s recorded result, or `cancelled`.'

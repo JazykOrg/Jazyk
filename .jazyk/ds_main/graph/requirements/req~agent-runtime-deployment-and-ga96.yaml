@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-deployment-and-ga96
+statement: User Stop is terminal and wins over reclaim. Suspension preserves original limits, deadlines, billing and consumed inputs. Recover streamed prefix from events after the saved cursor without duplication.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: Stop is final. It wins over reclaim and does not auto-resume. Suspension does not reset limits, extend task deadlines, create a new billed turn or redeliver input. Partial model text is provisional and restored from stable message identities. Recovery reconciles retained job chat events after the saved workspace cursor. Their already published model prefix is added to the active request receipt, so replaying a saved complete response does not append that prefix again.

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-checkpoints-8tjd
+statement: Save exact model request before admission and reuse identity/body on restoration without adding a round. New prompt/catalog affects only new inference; dispatch still uses restored authorization. Transition-local requests and responses expire after insertion in history.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: The exact model request is saved before admission. Restoration uses that saved body and identity, including when a complete response already exists. A newer catalog or prompt affects only a new inference identity. Reformatting a saved inference does not replace its original request. Replaying that already counted inference does not consume another round or exceed the original round budget. Tool dispatch still uses the restored session's current authorization gates. A checkpoint keeps the saved requests and responses of the current transition only. Once a transition ends, its responses are in the conversation and no later inference reuses their identities, so they leave the checkpoint.

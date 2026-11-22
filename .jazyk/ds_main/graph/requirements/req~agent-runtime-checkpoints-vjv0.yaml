@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-checkpoints-vjv0
+statement: Persist capsule plus workspace atomically. Replay local unreceipted tools from pre-effect state; uncertain remote submissions or cancellation pause for receipt reconciliation.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: The capsule and workspace are one atomic host write. A local tool without a saved receipt can restart against that saved pre-effect workspace. Remote task submission or cancellation without a destination receipt pauses for reconciliation.

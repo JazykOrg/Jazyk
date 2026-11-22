@@ -292,10 +292,18 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented embedded agent runtime obligations this section defines.
     claimedBy: g289
+  /embedded-agent-runtime/checkpoints:
+    state: covered
+    note: Quoted requirements capture the documented embedded agent runtime obligations this section defines.
+    claimedBy: g293
   /embedded-agent-runtime/compaction:
     state: covered
     note: Quoted requirements capture the documented embedded agent runtime obligations this section defines.
     claimedBy: g292
+  /embedded-agent-runtime/deployment-and-stop:
+    state: covered
+    note: Quoted requirements capture the documented embedded agent runtime obligations this section defines.
+    claimedBy: g293
   /embedded-agent-runtime/execution:
     state: covered
     note: Quoted requirements capture the documented embedded agent runtime obligations this section defines.

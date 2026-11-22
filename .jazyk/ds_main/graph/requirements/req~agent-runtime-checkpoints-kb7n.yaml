@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-checkpoints-kb7n
+statement: Checkpoint logical job, command, inputs, conversation, GDK and operation state, current batch, continuation, responses, tool intentions and receipts, staged MCP, loaded handles, goal outcomes, usage, budgets, revision and cursor.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: It records the logical job and command, conversation and accepted inputs, native GDK state, operation identities, current batch and parent continuation, complete model responses, tool intentions and receipts, staged MCP state, loaded handles, goal outcomes, usage, remaining budgets, revision and event cursor.

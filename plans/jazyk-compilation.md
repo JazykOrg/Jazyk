@@ -65,6 +65,8 @@
 - At generations 145 through 147, covered the MCP overview, toolsets and ACP transport, plus decompile scope and round-trip contracts, and docsgen overview, requirements and diagram-page rendering. The focused authored-state-view link test passed in isolation; full repair validation is pending.
 - Completed all ten decompile sections at generation 148, all 17 MCP sections at 155, and all five PM sections at 156. PM review uses diagnostic severity and triage, while tracker mapping remains an external-consumer contract.
 - Corrected native ACP versus embedded execution and CLI viewer output/toolset behavior. The compiler bridge anchor moved at 159 and the same requirement ID received its narrowed native obligation at 160. The revised bridge passed while preserving the prior executor and direct MCP obligations.
+- Completed all 14 docsgen sections at generation 163. The authored-state-view link repair passed the focused regression, full native suite, WASM, Clippy and isolated release build. Signed repair `621e0de3` removes links to invented state-view IDs while retaining the derived state machine.
+- Through generation 182, reconciled CLI launcher, setup, compile, status, and inspection scopes, native ACP execution and worker recovery, and agent-context discovery and managed instructions. The ACP docs now distinguish `done` from closing or cancelling a worker, preserving recoverable staging.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

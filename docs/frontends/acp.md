@@ -68,7 +68,7 @@ whose table shadows it.
 
 The Jazyk proxy owns a stable client conversation ID. The model picker selects
 its chat provider and model through standard ACP session configuration. Choices
-include `setup` (Setup / Add provider), `cloud` (Jazyk Cloud), available ACP agents
+include `setup` (shown as `[Configure]`), `cloud` (Jazyk Cloud), available ACP agents
 such as `claude` and `codex`, and configured endpoint models. Actual model IDs
 reported by an ACP agent appear as `<agent>/<model>`. Names are never invented.
 
@@ -87,8 +87,8 @@ late updates from a replaced session are ignored. Permission and filesystem
 requests retain the client's existing approval path.
 
 Chat provider setup is separate from compiler `[llm]` defaults. A fresh chat with
-no explicitly configured chat provider selects Setup. It does not expose the
-compiler's Ollama or LocalRouter models as chat choices. Setup only supports
+no explicitly configured chat provider selects `[Configure]`. It does not expose the
+compiler's Ollama or LocalRouter models as chat choices. This choice only supports
 provider configuration and picker changes; it cannot run project commands or
 forward work to a model.
 
@@ -157,7 +157,7 @@ while GC judgment runs on the strongest one available. E.g.:
 agent = "embedded"
 
 [executors]
-gc = "claude-code"               # every GC goal kind
+gc = "claude"                    # every GC goal kind
 reconcile-section = "embedded"   # one compile goal kind
 ```
 
@@ -395,10 +395,9 @@ The automated path. For each goal batch the runner:
    `mark_goal_failed` calls become `goal` events carrying the justification or the
    reason. The trace, the transcript, and the GUI panels do not care which agent ran
    the session.
-5. Closes the session and waits for the teardown, so an agent that ended its prompt
-   with staged work but no finishing call still lands it: the serving's implicit
-   finish runs on the teardown, under the same gates the
-   [budget path](../compiler/sessions.md#budgets) uses.
+5. Closes the session and waits for teardown. A successful `done` commits the
+   changeset. Session close or cancellation retains accepted staged mutations for
+   [explicit recovery](./mcp.md#recoverable-changesets).
 6. Reads success from the store, never from the agent's word: the commit happened
    inside the MCP serving under its own gates, so the runner attributes the journal
    entries between the session's start and end generations to the batch, and every
@@ -411,8 +410,9 @@ The automated path. For each goal batch the runner:
 
 A session that goes silent is cancelled after an idle timeout (`JAZYK_ACP_IDLE_TIMEOUT`,
 default 1800 seconds). Cancellation follows the protocol: pending permission requests
-are answered `cancelled`, then `session/cancel` goes out. A dead agent holds nothing: work is
-never claimed. The same timeout bounds the calls the host waits on
+are answered `cancelled`, then `session/cancel` goes out. The stop fence releases the
+live attachment and retains staged work. A lost agent's heartbeat expires so retained
+work can be recovered. The same timeout bounds the calls the host waits on
 synchronously: an agent that does not answer `initialize`, `session/new`, or
 `session/close` within it fails that call with a message naming the wait, instead of
 holding the build. The session's own task on the host waits for the `session/close`
@@ -479,9 +479,7 @@ chat form of the [edit paths](../compiler/compilation.md#edit-paths):
   inference never implicitly becomes a human decree. A
   [ratification proposal](../compiler/model/diagnostic.md#ratification-proposals)
   follows. The compiler never rewrites a source document without an accepted
-  sentence. An `edit_fact` that names a default view makes it curated: the view
-  stops being default and survives recomputes
-  ([default views](../compiler/model/view.md#membership)).
+  sentence.
 - The prose edit surfaces to the ACP client as a file write plus a diff on the tool
   call, so an IDE shows it in the buffer and the review UI. See
   [doc edit delegation](#doc-edit-delegation) and [edit effects](#edit-effects).
@@ -507,8 +505,8 @@ changed, in one structured record. The dual-write tools, `edit_fact`, and
   title}`. `op` is `added`, `updated`, or `removed`. An added or removed node
   carries `node`, its fields. An updated node carries `changes`, one
   `{field, before, after}` per changed field. Derived relationships and state
-  machines are included, so an edge change also names the link it moved. Default
-  views are left out.
+  machines are included, so an edge change also names the link it moved. Authored
+  views appear when they change.
 - More than 40 graph entries are cut; `truncated` counts the rest.
 
 E.g.:

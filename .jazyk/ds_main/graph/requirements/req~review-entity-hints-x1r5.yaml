@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-hints-x1r5
+statement: Suggest at most six unreferenced word-bounded entity or alias matches outside code spans, excluding already referenced compound names. Also show structural multi-entity statements lacking edges.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/hints
+  quote: '- Statements whose prose names this entity or an alias (word-bounded, code spans stripped) without referencing it, minus matches that belong to a referenced compound name, capped at six, with the note that they are word matches, not judgments. A missing reference is what strands an entity unreachable from the roots (`unreachable-entity`, [checks](../compilation.md#checks)). - Multi-entity requirements on this entity that declare no `edges`, when the statements are structural (the `declare-edges` GC goal advises the same; the review may settle it while the statements are loaded).'

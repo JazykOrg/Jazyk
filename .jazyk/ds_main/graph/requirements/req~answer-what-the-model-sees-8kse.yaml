@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-what-the-model-sees-8kse
+statement: No goal batch claims answer. Loaded nodes show diagnostic rule, severity, message and awaiting status; Project counts human blocks. Sessions can refine existing prompts or resolve lapsed conditions, never answer or duplicate them.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/what-the-model-sees
+  quote: 'No session claims an `answer` goal, and no contract paragraph exists for it. A session sees the diagnostic like any open diagnostic on a node it loads: the [loaded set](../context.md#the-loaded-set) lists open diagnostics on a loaded node with their rule, severity, and message, and marks one that awaits an answer. The `## Project` block counts the goals blocked on human answers, so a session knows the question exists and is not its to answer. A session never answers a prompt, and it never files a second one for the same condition: it may sharpen the question with `update_diagnostic`, or resolve the diagnostic when the quotes show the condition has lapsed.'

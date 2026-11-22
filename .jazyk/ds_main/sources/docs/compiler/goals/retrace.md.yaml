@@ -356,3 +356,16 @@ sections:
       skills: flow-views (active); extraction, judgment, structural-views, abstraction, conformance (load_skill)
       ```
     hash: d6700a6a7e70f19a
+coverage:
+  /the-retrace-goal:
+    state: covered
+    note: Quoted requirements req:retrace-fw0c, req:retrace-2sd1 cover the section’s stated behavior.
+    claimedBy: g355
+  /the-retrace-goal/created-when:
+    state: covered
+    note: Quoted requirements req:retrace-created-when-agc2, req:retrace-created-when-3teb, req:retrace-created-when-ta5x cover the section’s stated behavior.
+    claimedBy: g355
+  /the-retrace-goal/readiness:
+    state: covered
+    note: Quoted requirements req:retrace-readiness-tc82 cover the section’s stated behavior.
+    claimedBy: g355

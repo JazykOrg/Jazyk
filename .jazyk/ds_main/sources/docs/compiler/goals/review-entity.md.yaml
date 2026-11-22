@@ -448,7 +448,23 @@ coverage:
     state: covered
     note: Entity review behavior covered by verbatim sources for req:review-entity-created-when-nch5, req:review-entity-created-when-q54n, req:review-entity-created-when-8ehw.
     claimedBy: g350
+  /the-review-entity-goal/gate:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-gate-xkrb, req:review-entity-gate-mns9, req:review-entity-gate-tmx9, req:review-entity-gate-9rc4, req:review-entity-gate-5edh, req:review-entity-gate-yk8m, req:review-entity-gate-27ty.
+    claimedBy: g354
+  /the-review-entity-goal/hints:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-hints-5dy0, req:review-entity-hints-x1r5, req:review-entity-hints-t6pe, req:review-entity-hints-2r2c.
+    claimedBy: g354
   /the-review-entity-goal/readiness:
     state: covered
     note: Entity review behavior covered by verbatim sources for req:review-entity-readiness-4y22, req:review-entity-readiness-nzk4.
     claimedBy: g350
+  /the-review-entity-goal/tools:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-tools-kg0d, req:review-entity-tools-htea, req:review-entity-tools-g9by, req:review-entity-tools-wq3n.
+    claimedBy: g357
+  /the-review-entity-goal/what-the-model-sees:
+    state: covered
+    note: Entity review behavior covered by verbatim sources for req:review-entity-what-the-model-gtzg, req:review-entity-what-the-model-tmc7.
+    claimedBy: g354

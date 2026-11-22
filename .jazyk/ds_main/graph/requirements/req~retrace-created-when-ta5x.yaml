@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:retrace-created-when-ta5x
+statement: All broken references on one node share one retrace; completing repair or deleting the target retires the finding.
+entities:
+- ent:compile-goal
+sources:
+- doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/created-when
+  quote: |-
+    Several dead references on one target fold into one goal
+    ([change records](../reconciler.md#change-records)). The commit that resolves the goal
+    removes every dead reference the session did not re-point, so the finding ends; deleting
+    the target ends it too.

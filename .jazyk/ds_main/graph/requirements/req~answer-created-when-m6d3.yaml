@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-created-when-m6d3
+statement: Exclude ratification, previously answered diagnostics, suppressed/wontfix triage, unprompted findings and info other than decision prompts.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/created-when
+  quote: 'What derives no goal of this kind: - A `ratification-pending` prompt. A proposal about the prose behind a derived or decreed fact is the [`ratify`](./ratify.md) goal; the two human seams stay distinct and both count as `blocked`. - A diagnostic that already carries an `answer`. A re-detected condition on a node that carries one is not re-asked, so no goal derives; a rejected suggestion stays rejected across rebuilds. - A prompt on a diagnostic whose `triage` is `suppressed` or `wontfix`: the owner declined the question (below). - A prompt on an info-severity diagnostic whose rule is not `decision`. An observation''s prompt is advice riding on the node, not a standing question; only `decision` prompts and warning or error severities open the goal. - A diagnostic without a prompt. A finding with no enumerable resolution is triage work in the [diagnostics queue](../model/diagnostic.md#lifecycle-and-triage), not a goal; the board carries questions, not every warning.'

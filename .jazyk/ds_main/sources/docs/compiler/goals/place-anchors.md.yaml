@@ -306,6 +306,14 @@ coverage:
     state: covered
     note: Quoted requirements req:place-anchors-readiness-pe19 cover the section’s stated behavior.
     claimedBy: g348
+  /the-place-anchors-goal/source-identity:
+    state: covered
+    note: Quoted requirements req:place-anchors-source-identity-47e4, req:place-anchors-source-identity-ctga cover the section’s stated behavior.
+    claimedBy: g352
+  /the-place-anchors-goal/tools:
+    state: covered
+    note: Quoted requirements req:place-anchors-tools-kqa5, req:place-anchors-tools-d2bd cover the section’s stated behavior.
+    claimedBy: g352
   /the-place-anchors-goal/what-the-model-sees:
     state: covered
     note: Quoted requirements req:place-anchors-what-the-model-74p9, req:place-anchors-what-the-model-2yrb cover the section’s stated behavior.

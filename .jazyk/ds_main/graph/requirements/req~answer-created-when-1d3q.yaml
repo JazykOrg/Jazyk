@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-created-when-1d3q
+statement: One diagnostic and goal represent a persistent condition by rule and subjects. Upsert/refine prompts in place and refresh change evidence. Closing, settling or condition disappearance removes the goal; if no answer was given a returning condition can ask again.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/created-when
+  quote: 'One goal per diagnostic. A session that finds the same condition again on subjects already carrying an open prompt does not file a second: `report_diagnostic` on the same rule and subjects resolves to the existing node, and `update_diagnostic` rewrites its prompt in place. A rewritten prompt on an unanswered diagnostic refreshes the goal''s `change` without opening a second goal. The goal exists exactly while the diagnostic is `open`, carries a prompt, has no answer, and is not declined. The condition lapsing clears it as much as an answer does: a later session resolves the diagnostic, the check that filed it finds it clear, or its subjects die and the store settles it (`settle-diagnostics`). Nothing records an answer in that case, so a condition that returns asks again.'

@@ -128,7 +128,7 @@ Computed by the harness and rendered under the goal block:
 - The dead node: id, kind, its last `statement` or title from the journal, deleted in
   `g<N>` with the reason and the mutation, and the `jazyk ripple <target> --back`
   pointer ([`jazyk ripple`](../../frontends/cli.md#jazyk-ripple)).
-- Whether the dead id resolves through `redirects.yaml` to a survivor (a merge target)
+- Whether a stored redirect resolves the dead ID to a survivor (a merge target)
   or is a tombstone.
 - The dangling references on the target, computed: `members[3]`, `collapse`,
   `attributes.tier.provenance`, `from[0]`.

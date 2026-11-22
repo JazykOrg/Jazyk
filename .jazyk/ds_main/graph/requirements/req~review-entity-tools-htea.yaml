@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-tools-htea
+statement: Delete only independently invalid obligation facts. Use source-preserving merges for equivalent obligations. Report and resolve review diagnostics and provide feedback.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/tools
+  quote: '- `delete_requirement({id, reason})`: remove a fact that independently fails to state a valid obligation. Use `merge_requirements` for equivalent obligations to retain their sources. - `report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})`, rules `contradiction`, `duplicate-entity`, `duplicate-requirement`, `ambiguity`, `missing-link`, `lint`, `decision`. - `resolve_diagnostic({id, reason})`. - [`report_feedback`](../tools.md#feedback-tool).'

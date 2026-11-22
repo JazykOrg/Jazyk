@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-source-identity-47e4
+statement: Each anchor identifies a source by document, section and quote. Pass from to disambiguate several proposals. Moving one location preserves all others.
+entities:
+- ent:requirement
+- ent:compile-goal
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/source-identity
+  quote: |-
+    An anchor names one requirement source, including its document, section, and quote.
+    Placement or orphaning changes only that source and preserves the other locations.
+
+    `place_anchor` and `orphan_anchor` accept `from: {doc, section, quote}` to
+    select one source. A requirement with several proposals requires this selector.
+    Completion and proposal retirement identify each source by its quote as well as
+    its document and section.

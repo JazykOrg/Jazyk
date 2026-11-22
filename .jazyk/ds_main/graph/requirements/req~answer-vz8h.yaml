@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-vz8h
+statement: A standing answer goal represents an unresolved prompted diagnostic with up to four options or freeform. It is human-only, stays blocked in convergence counts and uses one ID per diagnostic without a session skill.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal
+  quote: '`answer` is where a question the compiler cannot settle waits for a person. A diagnostic that carries a [prompt](../model/diagnostic.md#prompts) (one question, up to four options, freeform allowed or not) is a standing question about the documents: which of two bounds holds, whether a lookalike is one concept, whether a generated choice is what the owner meant. The goal stands while the question is open and unanswered, and nothing but a human closes it. No session runs it. It keeps the report honest: a build with open questions is `converged, 2 blocked`, never silently done. See [answers](../model/diagnostic.md#answers). - Class: compile. Blocked on a human: it never blocks convergence and rides in the verdict as a count. - Unit: one diagnostic. Goal id `g:answer:diag:<rule>-<hash>`. - Skill: none. No contract paragraph: `prompts/` carries no `answer.md`.'

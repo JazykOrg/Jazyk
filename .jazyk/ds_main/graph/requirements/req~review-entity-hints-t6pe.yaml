@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-hints-t6pe
+statement: Show composition parts needing parent or edge attention. A parent under the stated whole already satisfies the composition. Show direction to reveal reversed edges.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/hints
+  quote: '- Composition edges on the entity''s requirements whose part has no `parent`, or whose part''s `parent` disagrees with the stated whole, with the note that `update_entity` on the part sets it. A part whose `parent` sits under the stated whole (a scene under a chapter under the manuscript) satisfies the composition and is not listed, since two sessions once reparented the same entities back and forth between nested wholes. The line names the direction (`whole -> part`), since a reversed edge once read as a stale hint.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-created-when-ry38
+statement: Derive unanswered prompt records per open eligible diagnostic and retain its filing cause. Judgment sessions file prompt-bearing contradiction, ambiguity, duplicate or design decisions.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). The goal derives from a `prompt-unanswered` [change record](../graph.md#change-records), computed per derivation for every diagnostic that carries a prompt and no answer and is not triaged `suppressed` or `wontfix`. `via` names what filed the prompt: the tool (`report_diagnostic`, `update_diagnostic`, `record_generation`) or the check. The writers of prompts: - Judgment sessions. [`rejudge-pair`](./rejudge-pair.md) attaches a prompt to a `contradiction` whose repair is enumerable: one `edit` option per side, rewriting the other document''s sentence to agree. [`review-entity`](./review-entity.md) and [`dedupe-candidates`](./dedupe-candidates.md) attach one to an `ambiguity` or a `duplicate-entity` the model cannot settle from the quotes. A session that must hand a choice to the owner files a `decision` diagnostic whose prompt carries the question and the options ([`abstract-entity`](./abstract-entity.md) proposing component structure where the documents state none).'

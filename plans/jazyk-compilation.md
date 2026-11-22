@@ -94,6 +94,7 @@
 - Preserved the document-private scope contract while reconciling Scopes. The implementation uses normalized name, literal scope and parent for natural-key lookup and replay. Two parentless `private` entities with the same name in different source documents can therefore resolve to one ID. A repair must namespace new lookup and replay by source document while preserving existing IDs and deciding how to handle records already shared across documents.
 - Proposed private-scope repair uses a canonical owner document as a separate persisted field. Existing single-document entities can retain their IDs. Ambiguous legacy records need a diagnostic and explicit ownership or split decision. Matching, replay, dedupe, and derived identity must use the same effective scope, so this is a schema-aware change.
 - Completed all five Concepts documents at generation 341, all nine Hosted Runtime sections at 345, and all seven Conform-instance contract sections at 346. Conform-instance states how authored object views use instantiation edges. No hosted service or Cloud repository was compiled.
+- Completed Workflows at generation 347, Place-anchors at 352, and Review-entity at 357. Updated Review-entity to merge confirmed equivalent requirements with their source evidence. Forwarded the stale review and pair-judgment prompt guidance to the Feedback agent. Answer’s first six sections and Retrace’s first three are reconciled by generation 358.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

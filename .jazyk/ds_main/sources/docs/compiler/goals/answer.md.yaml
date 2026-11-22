@@ -257,9 +257,9 @@ sections:
         [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker
         session, the `chat` serving injected, the prompt carrying the diagnostic, the
         question, the reply, and the subjects in the loaded set, with the contract to act on
-        the reply and then resolve or re-prompt. It is not a goal batch: it runs between
-        build sessions under the store lock ([concurrency](../graph.md#concurrency)), carries
-        no goal tools, and the recorded answer is its cause.
+        the reply and then resolve or re-prompt. It runs without a goal batch or goal
+        tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+        The recorded answer is its cause.
       - In a browser tab nothing runs in the background: the reply waits with `handling`,
         and the next build runs the answer session before its first batch
         ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)).
@@ -268,7 +268,7 @@ sections:
         its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade
         at the human's reply.
       - `answer.status` moves to `handled` when the session lands, or `failed` with the
-        error after one retry. Every frontend shows the same progress from the store.
+        session error. Every frontend shows the same progress from the store.
       - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
         `answer` goal derives for it.
 
@@ -280,7 +280,7 @@ sections:
         with the ruling, and the requirement's row is the deliverable's debt; the bound test
         encodes the pinned value, and the row's verdict says whether the code caught up
         ([the cascade](../../consumers/gen.md#the-cascade)).
-    hash: 368df5603b870965
+    hash: 6eb7e56cb21a2dcb
   /the-answer-goal/tools:
     title: Tools
     kind: heading
@@ -321,3 +321,28 @@ sections:
       `update_diagnostic`, or resolve the diagnostic when the quotes show the condition has
       lapsed.
     hash: edaa20dad2ef6ac0
+coverage:
+  /the-answer-goal:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g353
+  /the-answer-goal/created-when:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g353
+  /the-answer-goal/gate:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g353
+  /the-answer-goal/hints:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g358
+  /the-answer-goal/the-human-path:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g358
+  /the-answer-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
+    claimedBy: g358

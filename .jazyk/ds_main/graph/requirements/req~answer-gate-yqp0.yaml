@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:answer-gate-yqp0
+statement: A recorded human option or freeform reply resolves the answer goal and journals its label or first line as justification. No goal session can mark it done and answer_diagnostic is chat-only.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: 'A human answer lands on the diagnostic: an option chosen, or freeform text ([answers](../model/diagnostic.md#answers)). The `answer` journal entry ([journal](../graph.md#journal)) records the goal under `resolved_goals` with the chosen option''s label, or the first line of the freeform reply, as its justification. The diagnostic now carries an answer, so the goal is gone. Nothing a session does closes it: `mark_goal_done` is never accepted for this kind, because no batch ever carries it, and `answer_diagnostic` is a chat tool absent from every goal toolset.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-gate-27ty
+statement: Validate staged provenance, containment, scope and lint against normal gates. No-op review is valid when coherent. Leave uncertain candidates and report; unresolvable entity identity may fail convergence.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/gate
+  quote: '`done` runs the same gate over every goal in the batch and the per-mutation gates on what was staged ([validation gates](../graph.md#validation-gates)): `parent` stays acyclic and consistent with a stated `composition` ([containment](../model/entity.md#containment)); a merge across named scopes is refused ([the natural key under containment](../concepts/identity.md#the-natural-key-under-containment)); an `update_requirement` that passes `section` or `quote` re-anchors provenance and its quote must locate; a `delete_requirement` carries a reason; a `lint` diagnostic names a rule the project declares ([linting](../project-settings.md#linting)). Staging nothing is a correct outcome when everything is coherent: `evidence` with `definition: current` and every lookalike `separate`. The error asymmetry is stated in the skill and enforced by nothing but judgment: a wrong merge or delete destroys information, a missed duplicate only leaves a finding for the next build; when in doubt, keep both and file a diagnostic. `mark_goal_failed({goal, reason})` is for an entity whose statement set is too contradictory to say what the entity is. A failed goal becomes a `goal-failed` [diagnostic](../model/diagnostic.md) on the entity; no review derives on it while that is open, and it blocks convergence.'

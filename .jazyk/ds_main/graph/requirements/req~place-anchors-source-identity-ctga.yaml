@@ -1,0 +1,11 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:place-anchors-source-identity-ctga
+statement: Diagram read tools expose existing authored views and suppression decisions.
+entities:
+- ent:diagram
+- ent:mcp-server
+sources:
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/source-identity
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

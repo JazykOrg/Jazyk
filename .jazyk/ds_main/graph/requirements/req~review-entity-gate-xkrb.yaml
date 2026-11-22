@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-gate-xkrb
+statement: Review evidence covers definition and every hinted lookalike, diagnostic, missing parent part, unreferenced match and lint rule. Empty lists are omitted.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/gate
+  quote: '`mark_goal_done({goal, justification, evidence})` carries `evidence` with the state of the definition and one verdict per item the hints list: each lookalike, each open diagnostic, each part a stated composition leaves outside its whole, each unreferenced statement, and each project lint rule. A list the hints leave empty is omitted:'

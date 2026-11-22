@@ -181,9 +181,9 @@ Choosing an `answer` option or replying freeform records the text on the node wi
   [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker
   session, the `chat` serving injected, the prompt carrying the diagnostic, the
   question, the reply, and the subjects in the loaded set, with the contract to act on
-  the reply and then resolve or re-prompt. It is not a goal batch: it runs between
-  build sessions under the store lock ([concurrency](../graph.md#concurrency)), carries
-  no goal tools, and the recorded answer is its cause.
+  the reply and then resolve or re-prompt. It runs without a goal batch or goal
+  tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+  The recorded answer is its cause.
 - In a browser tab nothing runs in the background: the reply waits with `handling`,
   and the next build runs the answer session before its first batch
   ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)).
@@ -192,7 +192,7 @@ Choosing an `answer` option or replying freeform records the text on the node wi
   its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade
   at the human's reply.
 - `answer.status` moves to `handled` when the session lands, or `failed` with the
-  error after one retry. Every frontend shows the same progress from the store.
+  session error. Every frontend shows the same progress from the store.
 - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
   `answer` goal derives for it.
 

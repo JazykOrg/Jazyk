@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:review-entity-hints-2r2c
+statement: Surface actionable diagnostics with dead subject markers; omit harness-owned findings. Give structural view IDs, project lint rules, requirement limits, and tools per finding.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/hints
+  quote: '- Open diagnostics naming the entity''s requirements, with `(deleted)` markers; those naming the entity itself ride in the loaded set. Harness-owned rules (`goal-failed`, `ratification-pending`, `criterion-missing`, `unstable-*`) are left out: a review can neither add a criterion nor clear the check that refiles it, and listing them once made every review recite seven "stands" entries and write a three-sentence justification the gate refused. The build settles them, and a review never resolves them ([lifecycle](../model/diagnostic.md#lifecycle-and-triage)). - `level views: <view id> (this entity), <view id> (the level above)`: the structural level view of the entity when it has children and of the level it sits in, so a review reads the drawing without guessing view ids ([level views](../model/view.md#membership)). - The project''s lint rules, numbered, with their severities, on the `## Project` block''s `lint` line; the evidence takes one entry per number ([the prompt](../sessions.md#the-prompt), [linting](../project-settings.md#linting)). - The requirement count against `requirements-per-entity` when past the soft limit, as information only: splitting is [`abstract-entity`](./abstract-entity.md) work, ready once this review resolves ([the limits registry](../graph.md#limits)). - `load ent:<slug>` in full, `skill judgment`, and the tools per finding.'

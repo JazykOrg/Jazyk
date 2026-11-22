@@ -79,6 +79,7 @@
 - Reconciled the Folder configuration, project-local state, and store layout through generation 260. Corrected the distinction between open-work event snapshots and lifecycle journal records and documented the UTF-8 projection used for last-build source text.
 - Released the Diagnostic corrections at generation 262. The prose and example now agree with the store’s `info` severity for `ratification-pending`.
 - Verified the Control-plane correction at generation 263 under the original requirement ID. Opaque matched files participate in release hashes even without a semantic section tree.
+- Completed all nine Diagnostic sections at generation 268. The staged rules included the exact updated severity table and example. Project Settings root, Document sets, and Redirect committed at generation 266.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

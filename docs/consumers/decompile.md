@@ -20,19 +20,20 @@ and a release, never from the dirty set, and it never counts toward convergence.
 
 ## Inventory
 
-A deterministic pass, no model. It maps the scope before any drafting: the file tree,
-the module boundaries, the public surface, the entry points, and the test files. Tests
-are listed per module and marked as the primary evidence: an existing test is already
-an executable requirement, and a test name with its assertions decompiles into a
-statement far more reliably than implementation code, where intent and accident look
-alike.
+The harness builds the inventory deterministically. It groups unclaimed files by
+their top-level directory, with `.` for root-level files. Each inventory entry
+shows the path, a test flag, and a bounded content excerpt when available. Paths
+containing `test` or `spec`, ignoring case, receive the flag and sort first.
+The drafting session inspects the inventory and source files for module boundaries,
+public interfaces, and entry points. Test names and their assertions supply the
+primary evidence of observed behavior.
 
 ## Draft goals
 
-One `draft-document` goal per scope (a module, a directory, a subsystem). The goal's
-package carries the inventory slice, the test list with their assertions, the project's
-[lint rules](../compiler/project-settings.md#docs), and the drafting contract
-(`decompile-contract.md` under `compiler/goals/prompts/`, embedded into the binary):
+Each inventory scope has one `draft-document` goal. Its package carries the
+unclaimed paths, inventory excerpts, the project's
+[lint rules](../compiler/project-settings.md#linting), and the embedded drafting
+contract in `compiler/goals/prompts/decompile/decompile-contract.md`.
 
 - Write prose sections stating the obligations the code observably carries, in the
   project's documentation voice. Statements must be extractable: the draft is compiler

@@ -6,7 +6,7 @@ The public site for the project is hosted at [jazyk.org](https://jazyk.org).
 
 - Static HTML, one hand-editable file per page, styled with Tailwind classes from its
   CDN script. No build step, no framework, no bundler.
-- Every image the site shows is a real rendering, copied into `site/` as a static asset
+- Example diagram images are real renderings, copied into `site/` as static assets
   from a built example's `.jazyk/`. A page never links into an example directory or
   into an out directory; links between pages and to assets are relative to the site.
 - Code blocks are real output: trace events, shard YAML, cards, and terminal lines are
@@ -32,8 +32,9 @@ same way, with the differences listed there.
 - Deploying is `site/deploy.sh`: sync everything but HTML and schemas with a week of
   cache, the HTML files and the [schemas](#schemas) with no cache, then invalidate the
   distribution. The GitHub Actions workflow
-  runs the same script on every push to `master` that touches `site/`, assuming an IAM
-  role through OpenID Connect; no long-lived key is stored in GitHub.
+  runs the same script on pushes to `master` that touch `site/` or the workflow file,
+  and on manual dispatch. It assumes an IAM role through OpenID Connect; no long-lived
+  key is stored in GitHub.
 
 ## Pages
 
@@ -43,7 +44,7 @@ One page.
 
 - Hero: "Jazyk", pronunciation "/ˈjazɪk/", subtitle "English as a programming
   language".
-- The pitch, in a paragraph: a compiler that turns documentation → requirements →
+- The pitch: a compiler that turns documentation → requirements →
   acceptance criteria → architecture → design → source code → tests, one test per
   requirement. A change to the docs trickles down to the code, including migration,
   deployment, rollback. A problem downstream trickles up to the docs as a warning or

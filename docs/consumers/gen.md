@@ -1365,6 +1365,8 @@ The inverse query, deliverable files no binding names, is the
 
 ## Requirement source locations
 
-Generation reads all requirement sources. Ledger requirement hashes and test names
-depend on the immutable id and normalized obligation statement, not source locations.
+Generation reads all requirement sources. The ledger hashes the requirement statement
+text. A suggested requirement test name combines the immutable requirement ID and
+that statement hash. Moving a source location leaves the ledger hash and suggested
+test name unchanged.
 A merge follows redirects and preserves only evidence matching the surviving obligation.

@@ -379,3 +379,19 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
     claimedBy: g378
+  /the-dedupe-candidates-goal/hints:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g381
+  /the-dedupe-candidates-goal/tools:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g384
+  /the-dedupe-candidates-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g381
+  /the-dedupe-candidates-goal/what-the-model-sees/verdicts:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g381

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-wwtt
+statement: Abstract-entity is GC. It is optional above soft and mandatory above hard. The unit is one entity or a fan-out scope root. It waits for compile work in the target cone.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal
+  quote: '- Kind: `abstract-entity`. Class: GC. Optional past the soft threshold, mandatory past the hard one ([escalation](../reconciler.md#escalation)). - Unit: one entity. Id: `g:abstract-entity:<ent>`; under the fan-out variant the target may be a scope root, `g:abstract-entity:scope:<scope>` ([the scope root](../concepts/levels.md#the-scope-root)). - Ready when no compile goal is open or parked in the entity''s [cone](../reconciler.md#cones): everything under it in the containment tree, its requirements, the views that show it, and the sections anchoring them ([readiness](../reconciler.md#readiness)). The cone of a top-level «system» is most of the graph, which is correct: abstracting the top of the tree waits for everything under it. The session therefore sees final counts, and an entity that doubled its requirements this build is abstracted once, holistically.'

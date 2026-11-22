@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-docs-proposals-ycpp
+statement: Make one proposal per derived fact. An optional whole-part requirement can use parent and children as sources and explicitly declare composition edges.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/docs-proposals
+  quote: '- One proposal per fact. A parent that gains three parts is three definitions, or one derived requirement naming the three. The session may stage that requirement: `upsert_requirement` with `provenance: {derived: {from, reasoning}}` in place of `section` and `quote`, `from` the target and the parts, `reasoning` the cohesion the split follows, `statement` the whole-part sentence ("The order service consists of the cart module, the pricing module, and the fulfillment module."), `entities` the target and the parts, one `composition` edge from the target to each part ([write tools](../tools.md#write-tools)). Accepted, it becomes the quoted sentence that states the containment, and `parent` agrees with a stated composition from then on ([containment](../model/entity.md#containment)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-docs-proposals-r3mn
+statement: Write a derived definition in domain language. The harness selects the parent definition section or a neighboring subdocument, with the model citing an intended section in reasoning.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/docs-proposals
+  quote: '- The sentence is the sub-entity''s `definition`, written in the documents'' vocabulary as prose the author would keep: "The order service contains a pricing module that computes totals and applies discounts." Never graph jargon. - The harness picks the target section ([the proposal](./ratify.md#the-proposal)): the section that defines the parent, or a new sub-document beside it when that section is over its size threshold. The session''s `reasoning` names the section it has in mind, for the reviewer.'

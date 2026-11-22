@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-verdicts-afp1
+statement: Merge only one concept, keeping stronger ID and preserving absorbed aliases and facts. Separate roles, parts, states, instances, distinct parents and named scopes supported by documents. Do not invent scope or containment.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/what-the-model-sees/verdicts
+  quote: 'Same concept: a name variant ("backend", "backend system"), a synonym, or two documents describing one thing under two wordings. Merge, keeping the id with more statements or the earlier mention; the absorbed name survives as an alias, and its requirements, attributes, children, and edges follow. - Separate: a field, part, state, role, threshold, instance, or child concept is its own entity when statements are directly about it. "Product price" is not a variant of "Product". Two same-named children of two parents are two entities ([the natural key under containment](../concepts/identity.md#the-natural-key-under-containment)). One name for two concepts in two named contexts stays two entities kept apart by `scope`; the session never invents a scope, a parent, or a stereotype to keep them apart or to join them.'

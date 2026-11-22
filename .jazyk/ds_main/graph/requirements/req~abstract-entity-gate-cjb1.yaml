@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-gate-cjb1
+statement: Create contained sub-entities with derived provenance naming the target and moved facts, reasoning and a definition in the target scope. Each new child carries relevant detail; withdraw an empty provisional child by dissolving it.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate
+  quote: '- Every entity staged with `parent` under the target (directly, or under an intermediate parent staged in the same session) carries derived provenance: `from` naming the target and the requirements or children moved under it, `reasoning` the cohesion it follows, and a non-empty `definition` written as the sentence the documents should gain ([provenance](../model.md#provenance)). Its `scope` is the target''s: a split never crosses a scope ([scope and containment](../concepts/scopes.md#scope-and-containment)). - Detail moved: each staged sub-entity has at least one requirement re-pointed to it (`update_requirement` passing only `id` and `entities`) or at least one child re-parented to it (`update_entity` `parent`). A sub-entity with nothing under it is invented structure and is named in the rejection; `dissolve_entity` on it withdraws it from the changeset ([grouping tools](../tools.md#grouping-tools)).'

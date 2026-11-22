@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-tools-vjxf
+statement: Inspect input identity and processing decision without parsing.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/tools
+  quote: '`inspect_input` reads a selected file''s byte identity and processing decision without parsing it.'

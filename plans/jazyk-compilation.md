@@ -67,6 +67,8 @@
 - Corrected native ACP versus embedded execution and CLI viewer output/toolset behavior. The compiler bridge anchor moved at 159 and the same requirement ID received its narrowed native obligation at 160. The revised bridge passed while preserving the prior executor and direct MCP obligations.
 - Completed all 14 docsgen sections at generation 163. The authored-state-view link repair passed the focused regression, full native suite, WASM, Clippy and isolated release build. Signed repair `621e0de3` removes links to invented state-view IDs while retaining the derived state machine.
 - Through generation 182, reconciled CLI launcher, setup, compile, status, and inspection scopes, native ACP execution and worker recovery, and agent-context discovery and managed instructions. The ACP docs now distinguish `done` from closing or cancelling a worker, preserving recoverable staging.
+- Completed all 13 agent-context sections at generation 186. Preserved the reserved native MCP naming contract and logged that native discovery does not uniformly enforce the reservation when a client omits the reserved entry.
+- Corrected the LSP generation watcher for per-set `local/build.yaml`, preserving legacy watchers and stdio polling. The signed adapter repair `8a86f785` passed offline TypeScript compilation. Running-editor event delivery remains unverified. External commit journal mirroring remains an implementation gap.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

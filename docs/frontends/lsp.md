@@ -291,16 +291,15 @@ otherwise builds run when the owner triggers them elsewhere (`jazyk compile`,
 `jazyk watch`, the GUI, or `/compile` in an IDE chat). What the LSP knows about
 pending goals reaches the IDE's chat surface through the
 [proxy](./acp.md#lsp-and-the-proxy), not through the LSP itself. Refresh is
-event-driven the LSP way: file watching belongs to the client, so the editor watches the
-store's `store.yaml` and `local/build.yaml` with its native file events and notifies the server
-(`workspace/didChangeWatchedFiles`); on any notification the server compares the
-generation counter, reloads, and republishes every open document (see
-[concurrency](../compiler/graph.md#concurrency)). The comparison is cheap: one line
-of each set's `local/build.yaml` plus the configuration hash, read on every message. The
-graph reloads only when one of them moved, so typing costs no reload. For clients
-without file watchers the server keeps a slow background poll as a fallback (the
-same comparison every 2 seconds), so a committed build always repaints eventually. Hover images are read from disk at hover time and a view's file path is
-stable across builds, so a rebuilt diagram shows at the next hover without a reload.
+event-driven when clients send `workspace/didChangeWatchedFiles` for each set's
+`local/build.yaml` generation marker or for `.jazyk/jazyk.toml`. VS Code and Cursor
+also watch legacy flat `status.yaml` and `build.yaml` markers. The server compares
+the generation counters and configuration hash on each request. It reloads the
+graph only when they change and republishes diagnostics for open documents (see
+[concurrency](../compiler/graph.md#concurrency)). The stdio server also compares
+these markers every two seconds as a fallback. Hover images are read from disk
+at hover time. A view's file path is stable across builds, so a rebuilt diagram
+appears at the next hover without a reload.
 
 ## Build activity in the log
 

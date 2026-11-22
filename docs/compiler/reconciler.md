@@ -699,7 +699,7 @@ counted one changed requirement's six pairs as twelve statements and cut pair se
 at five to seven pairs where twelve fit. A corpus of hundreds
 of small pair judgments therefore runs as a few full sessions, never one session per
 shared entity. The skills of the batch's goal kinds render
-into the same session context budget (24000 chars, a
+into the same session context budget (96000 characters, a
 [registry constant](./graph.md#limits)), so the registry's `pack` computes the batch's
 initially loaded set from the goals' hints under what the skill payloads leave; a goal
 whose loads do not fit waits for the next batch. The initial set never passes the

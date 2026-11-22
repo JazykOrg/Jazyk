@@ -49,6 +49,8 @@
 - Confirmed a relationship derivation defect: if the first edge omits cardinality and a later edge specifies one, the group can lose the specified value. Kept the documented consensus contract for a focused implementation repair.
 - Through generation 93, reconciled readiness and link levels, the GUI local API overview and connection setup, session payload files and toolsets, and deliverable medium, build and entity generation. All four checkpoints replayed disjoint changes without overwrites.
 - Finished reconciler readiness at generation 95. Corrected the MCP lifecycle documentation to describe one changeset per batch and the mandatory outcome gate, then reconciled the updated section with an explicit checkpoint at 96. Its two unfinished sibling goals stayed open.
+- Reconciled session execution and repeated calls at generation 97, deliverable grouping and ownership at 98, and reconciler batching, bubbling and escalation at 100. Updated the batching context budget to the implemented 96000 characters and corrected the criterion test ledger example. The ledger section still needs reconciliation.
+- The relationship consensus repair preserves the first specified cardinality after unspecified edges and retains a disagreement after later agreement. The focused regression, full native suite (1385 passing, four ignored), WASM, Clippy and isolated release build passed. The signed repair commit is `e4bd7ff0`.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

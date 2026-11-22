@@ -784,23 +784,24 @@ requirements:
       cwd: .
     tests:                                # one per criterion, keyed by criterion id
       crit:catalog-2:
-        kind: programmatic                # programmatic | llm
-        label: unit                       # freeform, the generator's own words
-        artifact: tests/catalog.rs        # deliverable-relative; for llm, criteria/crit-catalog-2.md under gen/
-        name: crit_catalog_2_a1b2c3d4     # embeds criterion id + hash prefix
-        run: cargo test crit_catalog_2_a1b2c3d4    # for llm, jazyk test crit:catalog-2
-        cwd: .                            # deliverable-relative working dir for run
-        criterionHash: <criterion statement hash>   # written at binding, never by a run
-        testHash: <hash of test artifact bytes>
-        verdict: none                     # none | pass | fail (last run outcome)
-        lastRun: 2026-07-03T18:40:00Z
-        exitCode: 0                       # programmatic runs only; absent for llm rows
-        evidence: "cargo test: 1 passed"  # or the llm verdict reasoning, short
+        test:
+          kind: programmatic
+          label: unit
+          artifact: tests/catalog.rs
+          name: crit_catalog_2_a1b2c3d4
+          run: cargo test crit_catalog_2_a1b2c3d4
+          cwd: .
+        criterion_hash: <criterion statement hash>
+        test_hash: <hash of test artifact bytes>
+        verdict: pass
+        last_run: 2026-07-03T18:40:00Z
+        exit_code: 0
+        evidence: "cargo test: 1 passed"
     hashes:
       requirement: <full statement hash>  # written at generation and binding, never by a run
       test: <hash of the headline test artifact bytes>
       files: <hash over the manifest files, sorted, concatenated>
-    verdict: none                         # the headline's outcome; fail when any criterion test fails
+    verdict: pass                         # the headline's outcome; fail when any criterion test fails
 ```
 
 ### Status is derived, never stored

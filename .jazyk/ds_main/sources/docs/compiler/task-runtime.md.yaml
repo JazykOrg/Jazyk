@@ -429,7 +429,19 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g317
+  /task-execution/cancellation-and-limits:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g321
+  /task-execution/runs:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g321
   /task-execution/settings:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g317
+  /task-execution/tools-and-access:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g321

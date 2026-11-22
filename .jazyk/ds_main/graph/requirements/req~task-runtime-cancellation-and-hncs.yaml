@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-cancellation-and-hncs
+statement: Bound setup, command, collection and shutdown independently. Local Docker has separate watchdog beyond supervisor lifetime. Bound logs and transfers.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: Setup, command, collection, and shutdown have separate bounds. Allocation and cleanup have independent host supervision. Local Docker has a separate deadline watchdog process. It removes overdue containers even if the run supervisor exits. Logs and transfers have size limits.

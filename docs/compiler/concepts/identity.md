@@ -93,5 +93,5 @@ Downstream consumers (generated code, tests, tickets) bind to ids and stay bound
 function generated for `ent:shopping-cart` still traces to the same entity after renames,
 merges, re-parenting, and any number of rebuilds; the [ledger](../../consumers/gen.md#the-ledger)
 keys on the same ids. Redirects cover the one case where an id retires: a consumer
-holding an absorbed id follows `redirects.yaml` to the survivor. See
+holding an absorbed id follows its stored redirect to the survivor. See
 [storage layout](../graph.md#storage-layout).

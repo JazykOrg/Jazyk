@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-tools-and-access-agp1
+statement: A missing runtime reports unavailable without breaking discovery. Cloud/local MCP and ACP share task and retained history tools independent of native files or compiled graph. Reader clients cannot change or execute tasks and historical reads are bounded and never allocate runtime.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/tools-and-access
+  quote: A host without an attached runtime reports execution unavailable. Discovery does not panic when a portable workspace has no execution adapter. Cloud, local MCP, and ACP use `task_context`, `update_tasks`, `run_task`, `inspect_run`, `wait_run`, `cancel_run`, `read_run_log`, `search_run_log`, and `read_run_changes`. Tool availability does not depend on native file-tool support. Task definitions and execution do not require a compiled graph or a selected document set. Read-only clients cannot edit or execute. Client transport does not choose the execution location. All reads are bounded and historical reads allocate no runtime.

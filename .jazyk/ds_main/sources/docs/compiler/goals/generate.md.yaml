@@ -511,3 +511,28 @@ sections:
       corrective retry per complaint, and records. The pipeline resolves the same goal
       through the same ledger.
     hash: c01d3b023891104b
+coverage:
+  /the-generate-goal:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-ys95, req:generate-8h6r.
+    claimedBy: g319
+  /the-generate-goal/created-when:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-created-when-791a, req:generate-created-when-dk4z, req:generate-created-when-aepa, req:generate-created-when-agxf, req:generate-created-when-4z96.
+    claimedBy: g319
+  /the-generate-goal/gate:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-gate-v5f0, req:generate-gate-tcym, req:generate-gate-bs7t, req:generate-gate-tavn, req:generate-gate-1rvx, req:generate-gate-mfvc.
+    claimedBy: g322
+  /the-generate-goal/hints:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-hints-cpz1.
+    claimedBy: g322
+  /the-generate-goal/readiness:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-readiness-7p4t, req:generate-readiness-kskh, req:generate-readiness-r6cq.
+    claimedBy: g319
+  /the-generate-goal/what-the-model-sees:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-what-the-model-sees-drsf.
+    claimedBy: g322

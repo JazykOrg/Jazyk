@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-runs-eh0h
+statement: Run through /bin/sh -c with arguments and environment passed as data. Freeze current eligible writes, including before generation recording. Inspect actual input digest/evidence before inferring omissions from source_revision.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: The command runs through `/bin/sh -c`. Arguments and environment are passed as data. Concurrent source edits do not change the input snapshot. The input includes current eligible workspace writes, including writes made before `record_generation`. A run's `source_revision` alone does not establish that it omitted those writes. Inspect its input digest and retained evidence before diagnosing a stale snapshot.

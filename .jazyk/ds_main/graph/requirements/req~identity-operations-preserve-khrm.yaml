@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-operations-preserve-khrm
+statement: Ratification and dual writes change provenance and quote on the existing ID, preserving downstream identity.
+entities:
+- ent:graph-store
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/operations-preserve-identity
+  quote: |-
+    A provenance change keeps the id. A ratified fact flips from `derived` or `decree` to
+      `quote` in place, and a dual write rewrites the sentence and the fact under the same
+      id. See [provenance](../model.md#provenance) and
+      [edit paths](../compilation.md#edit-paths).

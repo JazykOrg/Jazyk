@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-hints-cpz1
+statement: Generation hints include change reason, changed requirement IDs, bound checks, commands, owned and referenced files, build failures, part count, parent context and the resolving tool sequence.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/hints
+  quote: 'Computed by the harness and rendered under the goal block: - The reason and `changed`: the requirement ids added, removed, or reworded. - The bound tests the product must make pass and the run commands already recorded: one toolchain per deliverable. - The other entities'' files and what each holds: a group member''s are shared, any other entity''s are referenced, never written. - The build when one exists, and its last failure while it stands, with the files of this entity the failure names (`build.lastRun`). - The part count for a dense entity. - `load ent:<parent>` when the entity has a parent not in the loaded set. - The call that resolves the kind: `begin_generation` with this entity, then `record_generation`, then `run_tests`.'

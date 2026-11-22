@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-gate-mfvc
+statement: Keep a bound test when implementation cannot pass it without changing the judge. Report the conflict and leave the repair to human review. Mark the goal failed for unavailable toolchains or builds.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '- A bound test the session cannot make pass without changing it is left untouched. The session records what it wrote and says so in its justification; the row reads `failing`, and the repair is a human decision (re-bind, or fix the docs), never a quiet rewrite of the judge ([generation makes bound tests pass](../../consumers/bind.md#generation-makes-bound-tests-pass)). - `mark_goal_failed({goal, reason})` when the medium cannot be produced (no toolchain available, a build that cannot run). A failed mandatory goal blocks convergence and surfaces on the entity.'

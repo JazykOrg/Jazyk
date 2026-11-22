@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-cancellation-and-6a0z
+statement: Missing cache rebuilds and oversized cache is omitted. Products outrank cache, input changes stay reviewable, failing or cancelled tasks save no cache, and partial results cannot replace successful products.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: Missing cache causes rebuilding. Oversized cache is omitted without making product collection incomplete. Changed input files remain reviewable even if a cache glob also matches their paths. Retained output has priority over disposable cache. Failed and cancelled commands save no new cache. Partial results remain attached to the run and cannot replace a successful product.

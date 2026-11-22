@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-8h6r
+statement: Per-entity generation is mandatory compile work in tier four. The contract appears in the worker opening or standalone package.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 4. - Unit: one entity. Goal id `g:generate:ent:<slug>`. - Skill: none. The contract rides the opening prompt, or the package on a standalone serving (below).'

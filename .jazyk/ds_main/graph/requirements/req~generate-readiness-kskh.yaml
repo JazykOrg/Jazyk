@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-readiness-kskh
+statement: Order generation topologically by derived dependencies and wait on generate release in manual mode.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/readiness
+  quote: '- Within the tier, goals order topologically over the derived relationships ([order from relationships](../../consumers/gen.md#order-from-relationships)): leaf entities first, then the entities that compose or depend on them. - In `manual` mode the goal is `blocked {on: generate release}` until the generate [release](../control-plane.md#modes-and-releases) lands.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-runs-dc95
+statement: Supply the independent static Go Linux helper via an initialization container. Customer images need no provider SDK or additional runtimes; the helper image builds locally.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: The runtime helper is an independent static Linux executable. An initialization container supplies it to the selected image; customer images need no Python, curl, or provider SDK. The helper is built from `runtime-worker/` with the Go toolchain. Its container image can be built locally without a Cloud account.

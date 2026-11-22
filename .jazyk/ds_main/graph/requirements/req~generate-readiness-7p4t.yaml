@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-readiness-7p4t
+statement: Tier-four generation waits for open or parked work in tiers zero through two, applicable mandatory diagram review and the entity's criterion derivation. Missing binding alone does not block implementation. MCP refuses not-ready generation with its reason.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/readiness
+  quote: '- Tier 4 waits for open or parked work in tiers 0, 1, and 2, the entity''s `derive-criteria` work, and mandatory diagram review for its area ([readiness](../reconciler.md#readiness)). Missing bindings do not delay implementation. The requirements and criteria define the outcome; the coding agent chooses source, tests, and their development order. Over MCP, `begin_generation` refuses an entity whose goal is not ready with the reason (`not-ready`). Existing bindings remain available for reuse.'

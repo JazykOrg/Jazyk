@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-readiness-r6cq
+statement: Batch by entity or a ready related component when budget permits. Dense generation uses parts of 20 requirements and resolves through the executor profile.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/readiness
+  quote: '- Batches group by locality ([batching](../reconciler.md#batching)): one entity per session by default; where [containment](../model/entity.md#containment) exists, a component subtree (a parent and the children whose goals are ready) batches into one session when the budget allows, so one session composes the whole part. A dense entity generates in parts of `{GROUP}` (20) requirements ([dense entities](../../consumers/gen.md#dense-entities-generate-in-parts)). - The executor resolves through [`[executors]`](../project-settings.md#executors).'

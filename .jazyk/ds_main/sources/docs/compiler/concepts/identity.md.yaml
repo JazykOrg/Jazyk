@@ -23,9 +23,9 @@ sections:
       function generated for `ent:shopping-cart` still traces to the same entity after renames,
       merges, re-parenting, and any number of rebuilds; the [ledger](../../consumers/gen.md#the-ledger)
       keys on the same ids. Redirects cover the one case where an id retires: a consumer
-      holding an absorbed id follows `redirects.yaml` to the survivor. See
+      holding an absorbed id follows its stored redirect to the survivor. See
       [storage layout](../graph.md#storage-layout).
-    hash: c11a1cafcc707c00
+    hash: ce9e9dba3dbee910
   /identity/identity-of-derived-data-and-goals:
     title: Identity of derived data and goals
     kind: heading
@@ -134,3 +134,16 @@ sections:
       mode. The graph carries its identity forward; the model only proposes changes to nodes
       that already have one.
     hash: 3d92dad8028ac359
+coverage:
+  /identity:
+    state: covered
+    note: Quoted requirements req:identity-m5e1 cover the section’s stated behavior.
+    claimedBy: g320
+  /identity/operations-preserve-identity:
+    state: covered
+    note: Quoted requirements req:identity-operations-preserve-t740, req:identity-operations-preserve-0yvb, req:identity-operations-preserve-khrm, req:identity-operations-preserve-cdfa cover the section’s stated behavior.
+    claimedBy: g320
+  /identity/why-identity-is-state:
+    state: covered
+    note: Quoted requirements req:identity-why-identity-is-state-tmax cover the section’s stated behavior.
+    claimedBy: g320

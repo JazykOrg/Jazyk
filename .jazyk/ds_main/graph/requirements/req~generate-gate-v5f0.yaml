@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-gate-v5f0
+statement: Completion requires a landed generation record with current fact hash and tests run afterward. Track all written files, applicable tests and required built-medium build evidence.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/gate
+  quote: '`record_generation` landed for the entity with a `factHash` equal to the live graph''s, and `run_tests` ran afterwards. The manifest names every file the session wrote, one test row per requirement (`{requirement, kind, label, artifact, name, run, cwd}`), and the build when the medium is `built`. The harness checks the ledger, not the model''s word:'

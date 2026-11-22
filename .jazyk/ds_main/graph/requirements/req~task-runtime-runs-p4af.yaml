@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-runs-p4af
+statement: Snapshot docs, source, tests, assets and redacted settings, excluding credentials, history, Git internals and nested projects. Private Jazyk paths stay excluded except owning redacted config and generated ignore. Symlink aliases cannot reach other project files.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Inputs include documentation, source, tests, assets, and project settings with credential fields removed. They exclude credentials, Git internals, runtime history, conversations, and other projects. A nested `.jazyk/jazyk.toml` stops the input walk. Private `.jazyk` paths at any depth stay excluded, except the owning project's redacted configuration and generated ignore file. Symlink aliases cannot expose another project.

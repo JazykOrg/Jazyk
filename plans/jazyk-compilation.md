@@ -80,6 +80,9 @@
 - Released the Diagnostic corrections at generation 262. The prose and example now agree with the store’s `info` severity for `ratification-pending`.
 - Verified the Control-plane correction at generation 263 under the original requirement ID. Opaque matched files participate in release hashes even without a semantic section tree.
 - Completed all nine Diagnostic sections at generation 268. The staged rules included the exact updated severity table and example. Project Settings root, Document sets, and Redirect committed at generation 266.
+- Completed the Consolidation goal contract at generation 274 and verified that merging preserves sources. The documented tool list now matches the batch scope. Project Settings LLM, ACP, and Executors committed at generation 275, including the documented built-in profile names.
+- Completed Folder at generation 276 with 25 covered sections and one non-normative introduction. Two empty headings serve as navigation. Verified the current UTF-8 source projection and the separate lifecycle audit and open-work records.
+- Checkpointed the Tools introduction and read tools at generation 280. The partial checkpoint closed the original batch and left the untouched Write goal ready for a new claim. Completed the five sections of the diagram-coverage contract at generation 281. Source diagram review goals remain pending.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

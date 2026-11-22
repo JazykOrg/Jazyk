@@ -224,10 +224,9 @@ midway stages neither the grouping nor any reparent).
   anchor stale, and the target section's
   [`reconcile-section`](./goals/reconcile-section.md) goal lists it; a target section
   whose text differs from `sources/` reconciles anyway, moved statements included.
-  `reevaluate: true` drops the target section's hash in `sources/`, so its
-  `reconcile-section` goal derives and re-reads the anchor even when the quote locates;
-  nothing else records it. The `id` must be one of
-  the batch's proposals (`unknown-anchor` otherwise).
+  `reevaluate: true` records pending reevaluation. The target
+  `reconcile-section` goal re-reads the anchor even when the quote locates.
+  The `id` must be one of the batch's proposals (`unknown-anchor` otherwise).
 - `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
   on its old document while that section still exists, for the
   [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
@@ -270,12 +269,12 @@ midway stages neither the grouping nor any reparent).
   statement contradict each other, and the statement is the evidence. The rejection
   names the statements and asks for `covered`. A repeated call for the same section
   within one session replaces the earlier mark: a changeset carries at most one
-  coverage mark per section. A `covered` claim requires a requirement sourced from
-  that section; the `done` gate enforces it ([coverage](./compilation.md#coverage)).
-  A section reference naming a fenced block (`docs/steps.md#/steps/code-block-1`)
-  resolves to the section holding the block, in this tool and in every other: a block
-  owns no mark and derives no goal, its parent keeps the whole body, so the step
-  quotes anchor there and the parent's one mark covers the block
+  coverage mark per section. For prose, a `covered` claim requires a requirement
+  or criterion sourced from that section. The `done` gate enforces it
+  ([coverage](./compilation.md#coverage)).
+  A `code-block` reference (`docs/steps.md#/steps/code-block-1`) resolves to the
+  containing section. Its parent's one mark covers the block. A source diagram
+  keeps its own section reference and goal
   ([section tree](./parsing.md#section-tree)).
 
 There is no write tool for relationships or state machines. They are
@@ -427,11 +426,9 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   pair's verdict and does what the single calls it stands for would do, under the
   same gates:
   - `consistent`: stages nothing, marks the goal done with the justification.
-  - `duplicate`: stages a `duplicate-requirement` diagnostic on the pair (severity
-    `info`, `message` when given, else a line saying both are kept), then marks. The
-    same-document delete stays on `delete_requirement` plus `mark_goal_done`: a
-    delete deserves its own call and reason, and a `duplicate` entry whose two sides
-    quote one document is refused (`same-document-duplicate`) naming that route.
+  - `duplicate`: stages a requirement merge and marks the goal. The first side
+    survives; the merge preserves source locations from both sides. The same rule
+    applies to pairs from one document or several documents.
   - `contradiction`: stages a `contradiction` diagnostic on the pair with the entry's
     `severity` (`error` or `warning`, required), `message` (required), `reasoning`,
     and `prompt`, then marks; when an open `contradiction` already names both sides
@@ -444,7 +441,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
     resolve is a `report_diagnostic` call.
 
   The reply lists one result per entry, in order: the goal, the verdict, and the
-  diagnostic id it staged or resolved, or the violated rule and the repair. An entry
+  diagnostic ID it staged or resolved, the surviving requirement ID for a merge,
+  or the violated rule and the repair. An entry
   the gate refuses stops nothing: the other entries land, and a refused entry leaves
   nothing staged. Nothing outside the batch's own goals is accepted, and a goal of
   another kind is refused (`wrong-kind`). Each accepted entry records one resolution
@@ -520,7 +518,7 @@ so a chat edit moves the prose and the graph together, or not at all:
 - `retract_requirement({id, reason})`: remove the requirement's sentence from the prose
   and delete the requirement, one changeset. `retrace` derives where a view or instance
   referenced it.
-- `edit_fact({id, field, value, note?, source?})`: set one authored field on one node
+- `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: set one authored field on one node
   (`statement`, `edges`, `transition`, `definition`, `stereotype`, `parent`,
   an attribute's `type` or `value` as `attributes.<name>.type` or
   `attributes.<name>.value`, a view's `members`). When the fact is
@@ -528,12 +526,12 @@ so a chat edit moves the prose and the graph together, or not at all:
   call carries the accepted sentence as `note`: the serving locates the quote and
   commits the prose replacement with the graph mutation as one dual write. A
   requirement with several sources requires the exact `source: {doc, section, quote}`.
-  The rewrite replaces only that source. Other sources remain attached. Without an
-  accepted sentence, or on a derived or decreed fact, the edit lands graph-only with
-  `decree` provenance (`note` becomes the decree's note), the decreed fact is a
-  `provenance-pending` finding, and the blocked [`ratify`](./goals/ratify.md) goal derives
-  with its [ratification proposal](./model/diagnostic.md#ratification-proposals). The
-  compiler never rewrites a source document without an accepted sentence. Ids,
+  The rewrite replaces only that source. Other sources remain attached. A graph-only
+  edit requires exactly one of derived `provenance` or an explicit human `decision`.
+  Model judgment uses derived provenance. A human decision records a decree.
+  The edit carries a [ratification proposal](./model/diagnostic.md#ratification-proposals)
+  and derives the blocked [`ratify`](./goals/ratify.md) goal. The compiler rewrites
+  prose only after the person accepts the sentence. Ids,
   `created`, `updated`, `mentions`, and provenance itself are never edited directly.
 - `retract_decree({id, reason})`: undo one decree. A node created by decree is deleted;
   a field decreed over a quoted fact returns to the prior value and source the decree's
@@ -645,8 +643,9 @@ Compilation over MCP is goal-based: the agent claims goal batches from
 changeset exactly as an in-process session does. Several batches may be open per
 serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 
-- `goals({})`: the board: every goal with its kind, class (`compile` or `gc`),
-  `mandatory`, target, unit, `change`, `cause`, state, hints, and
+- `goals({full?})` returns the board. The default compact reply summarizes counts,
+  ready batches, and blocked goals. `full: true` lists every goal with its kind,
+  class (`compile` or `gc`), `mandatory`, target, unit, `change`, `cause`, state, hints, and
   [readiness](./reconciler.md#readiness) (`ready`, or the blocking reason as a
   sentence), plus `gated` and `openBy` from the
   [control plane](./control-plane.md). The reply groups the ready goals into the
@@ -656,10 +655,10 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   id from an earlier generation names nothing. When no goal is open the reply carries
   the build [verdict](./compilation.md#convergence) with its counts instead; nothing
   to do is an answer.
-- `begin_goals({batch?, goals?, full?})`: claim the named batch (`batch`, an id from
-  the `goals` reply), or the named goals as one batch (`goals`, when they share a
-  locality and their kinds' executors agree), or with neither the next ready batch
-  (the highest ready tier, one locality, filled to the context budget:
+- `begin_goals({batch?, goals?, full?})` claims the named batch (`batch`, an ID from
+  the `goals` reply) or the scheduled batch containing all named `goals`. The reply
+  includes every goal in that batch. With neither selector it takes the next ready
+  batch (the highest ready tier, one locality, filled to the context budget:
   [batching](./reconciler.md#batching)). A `batch` the current board does not hold is
   refused, and the reply carries the current batches so the agent picks again without
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
@@ -1113,11 +1112,13 @@ commit saves none of the transaction's graph mutations.
 
 Ordinary calls in an open compiler batch keep staging under its scope and gates.
 `edit_graph` is an explicit independent chat transaction, even when a batch is
-open. It does not claim or resolve that batch's goals. A successful independent
-commit reports that the batch snapshot is stale. The batch must reload and
-restage before committing. The same stale-generation check applies when another
-chat or worker commits to the set. A scoped compiler worker cannot use `edit_graph` to
-escape its goal assignment. Read-only servings cannot mutate through either path.
+open. It leaves that batch's goals and staged mutations intact. A successful
+independent commit reports that the batch will rebase. On `done`, the batch
+replays against the latest generation and reports any overwritten fields.
+The usual integrity and completion gates can refuse the replay and name what
+needs repair. The same rules apply when another chat or worker commits to the
+set. A scoped compiler worker remains within its goal assignment. Read-only
+servings permit only reads.
 
 Document parsing for a chat edit is local and uses no model. Source alignment and
 its journal entries persist only with a successful graph transaction, so quotes

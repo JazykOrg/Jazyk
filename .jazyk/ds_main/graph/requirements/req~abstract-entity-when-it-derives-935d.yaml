@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-when-it-derives-935d
+statement: Fan-out counts children or scope roots against soft nine and hard fifteen. Derive optional and mandatory work accordingly, with stable scope root targeting and no unsettled local compile work.
+entities:
+- ent:grouping
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
+  quote: '- The limit: `children-per-entity`, soft 9, hard 15, counting the entities whose `parent` is the node; the scope root counts its parentless entities under the same row ([the registry](../graph.md#the-registry)). - Crossing soft derives the goal optional; hard escalates it to mandatory; dropping back under soft ends it without a session, the level-triggered rule of [created when](#created-when). The reconciler''s [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form. - Target: the node whose children are over the limit, or `scope:<scope>` for the top level (`g:abstract-entity:scope:public` for the default scope). The cone is the node''s subtree, the whole scope for the root form; the goal is ready when no compile goal is open in it, the existing GC rule ([GC gating](../reconciler.md#gc-gating)). Leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review after.'

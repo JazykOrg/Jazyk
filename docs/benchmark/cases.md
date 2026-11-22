@@ -201,16 +201,19 @@ point), which no test the model writes grades:
 
 - Each case runs in a fresh sandbox store seeded from `given`. The project graph is
   never touched.
-- The harness runs exactly one session holding one goal: `goal.kind` on
-  `goal.target`, with the kind's [toolset](../compiler/tools.md#toolsets), the
-  session [budgets](../compiler/sessions.md#budgets), and the
-  [validation gates](../compiler/graph.md#validation-gates). The session prompt is
-  the one a build assembles ([the prompt](../compiler/sessions.md#the-prompt)); the
-  goal's gate runs at `mark_goal_done` and at `done` exactly as in a build
+- For a regular benchmark turn the harness runs one session for `goal.kind` on
+  `goal.target`. It assembles the build's
+  [prompt](../compiler/sessions.md#the-prompt),
+  [toolset](../compiler/tools.md#toolsets) and
+  [budgets](../compiler/sessions.md#budgets). The
+  [goal gate](../compiler/graph.md#validation-gates) runs at `mark_goal_done` and
+  `done` as in a build
   ([resolving, failing, parking](../compiler/sessions.md#resolving-failing-parking)).
-- Checks run after the session commits. An aborted session fails the case with the
-  abort reason; its checks are skipped and count as failed. A goal marked failed fails
-  the case the same way, with the model's reason. See [runs](./benchmark.md#runs).
+  A `verify` benchmark runs the LLM judge against a planted ledger row.
+- Checks run after accepted execution and after any staged graph mutations have
+  committed. An aborted session fails the case with the abort reason. A goal
+  marked failed fails the case with the model's reason. In both outcomes the
+  checks are skipped and count as failed. See [runs](./benchmark.md#runs).
 
 ### Derived goals
 

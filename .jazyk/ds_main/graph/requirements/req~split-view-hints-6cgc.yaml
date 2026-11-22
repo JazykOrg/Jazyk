@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-hints-6cgc
+statement: Hints carry full view, crossing counts, weighted collapse opportunities or document break-before hints, sequence participants, linked views, appropriate skill and write tools.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/hints
+  quote: 'The hint computer emits, per goal: - `load <view>`: the view in full. - `<count> > <limit> (<limit name>, soft <s>, hard <h>)`: the change. - `collapse <ent> (<n> descendants hidden, <m> arrows lifted)`: for a structural view, the members with the largest subtrees, best first, with the effect on both counts. - `break before <req> (<sentence>)`: for a flow view, the members at which the documents break the flow (the first member of a new section, a "then", a change of initiator), in order; a session once read `break after` as naming the last member before the boundary where it named the first after it. - `participants: <n> (<names>)`: for a sequence or communication view. - `linked <view>`: the sub-views already linked to this view. - `skill structural-views` or `skill flow-views`, per kind. - `update_view`, `upsert_view`: the tools that resolve the kind.'

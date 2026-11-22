@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-deferred-cases-bdxd~req:cases-case-format-a590
+verdict: consistent
+statements:
+  req:benchmark-deferred-cases-bdxd: 7c9930f4e67ccf8c
+  req:cases-case-format-a590: 27862f15c10feb95

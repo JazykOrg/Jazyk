@@ -350,3 +350,48 @@ sections:
         looks wrong: read the contributing requirements (the arrow's justification) and leave
         the finding to the statement's judgment goals.
     hash: a7a4e607dd0aa1d7
+coverage:
+  /the-split-view-goal:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g386
+  /the-split-view-goal/created-when:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g386
+  /the-split-view-goal/created-when/batching:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g388
+  /the-split-view-goal/created-when/escalation-and-dismissal:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g386
+  /the-split-view-goal/gate:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g388
+  /the-split-view-goal/gate/linking-sub-views:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g388
+  /the-split-view-goal/gate/what-the-gate-does-not-check:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g393
+  /the-split-view-goal/hints:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g393
+  /the-split-view-goal/tools:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g395
+  /the-split-view-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g393
+  /the-split-view-goal/what-the-model-sees/resolving-in-order:
+    state: covered
+    note: Quoted requirements capture the documented split-view goal contract this section defines.
+    claimedBy: g395

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-4p7n
+statement: The benchmark catalog has cases for twelve goal kinds. The deferred cases list identifies remaining goal kinds.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases
+  quote: |-
+    Cases exist for twelve goal kinds: the four the landing graded first
+    (`reconcile-section`, `review-entity`, `generate`, `verify`) and eight added after it
+    (`rejudge-pair`, `declare-edges`, `derive-criteria`, `dedupe-candidates`,
+    `curate-view`, `split-view`, `abstract-entity`, `bind`). The kinds still without a case are listed under
+    [deferred cases](./benchmark.md#deferred-cases).

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-how-it-works-cc1f~req:split-view-created-when-791y
+verdict: consistent
+statements:
+  req:main-how-it-works-cc1f: df6f0fa0bc971d23
+  req:split-view-created-when-791y: a17e1e1a1ef3399a

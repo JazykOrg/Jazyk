@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-splitting-cpcb
+statement: For oversized state machines, move transition entities and subjects into documented phase concepts without merging states. Preserve the original entity, its whole-level obligations, and established review decisions about failed splits.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/what-the-model-sees/splitting
+  quote: '- Over the state limit, the subject conflates phases or concepts. Split it into a sub-entity per phase whose states are that phase''s, and re-point each transition statement''s `entities` and `transition.subject` to the phase whose states it uses. Never merge states to lower the count. - The target keeps the statements about the whole and its definition; refresh the definition to name the parts when the documents'' wording does. Never delete the target, never move a statement about the whole, never re-split what a review merged back.'

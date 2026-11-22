@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-what-the-model-4qdc
+statement: The abstraction skill governs splits, scope, containment, source proposals and stability. Load entity detail, children, the relevant state machine, defining prose and affected view stubs.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/what-the-model-sees
+  quote: 'The [abstraction skill](../skills/abstraction.md) is active from the first round ([skills](../sessions.md#skills)): splitting by cohesion, respecting scopes and stated containment, building the tree, moving the detail, writing the proposals, the docs split versus graph split line, stability. The initially [loaded set](../context.md#the-loaded-set) holds, per goal: - The entity in full ([entity](../model/entity.md#fields)): `definition`, `aliases`, `scope`, `stereotype`, `parent` with its chain, `attributes`, mentions with one parent chain each, and every requirement referencing it with statement, quote, transition, and edges, grouped by source section. Over-budget groups become handles ([policy](../context.md#policy)), and the hints say which to expand first. - The existing children as stubs, with their requirement counts. - For the state limit: the derived machine, states and transitions each with its requirement ([state machine](../model/state-machine.md)). - The section that defines the entity, as its body, and the size diagnostics on it. - The views that show the entity, as stubs with member counts, so the session knows where to collapse.'

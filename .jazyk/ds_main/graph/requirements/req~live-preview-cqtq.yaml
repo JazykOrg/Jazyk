@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:live-preview-cqtq
+statement: Preview derives only from the session snapshot and accepted operations, without retrying gates, mutating provenance or changing authority.
+entities:
+- ent:session
+- ent:semantic-graph
+sources:
+- doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Preview construction reads the session snapshot and staged operations. It does
+      not call the store commit path, change identities, run gates again, or write
+      model decisions. A preview cannot grant a write capability.

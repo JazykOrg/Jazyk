@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-after-the-split-zabr
+statement: Lift relationships to a collapsed target in coarse views. Curate a separate detail view when warranted and surface proposals and views through docsgen.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/after-the-split
+  quote: '- Lifting keeps the coarse views true: a relationship touching a sub-entity lifts to the target wherever a view shows the target collapsed ([lifting and collapse](../diagrams.md#lifting-and-collapse)). The session collapses the target in the coarse views that do not need the internals with `update_view` `collapse`, and gives the internals a sub-view when they earn one. - The docsgen page of the target carries the proposals and the new pictures ([ratification proposals](../../consumers/docsgen.md#ratification-proposals)).'

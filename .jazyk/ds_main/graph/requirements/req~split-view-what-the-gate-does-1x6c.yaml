@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-what-the-gate-does-1x6c
+statement: Done enforces ordinary view validity and delete reason, recomputes touched counts, renders views and derives any over-limit subview goals.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/gate/what-the-gate-does-not-check
+  quote: 'At `done`, the per-mutation gates hold ([validation gates](../graph.md#validation-gates)): view members exist and match the kind, `query.parent` resolves, `delete_view` needs a reason. A clean batch commits ([commit](../sessions.md#commit)). The commit recomputes the counts of every touched view, renders them ([diagrams](../diagrams.md)), and previews the goals the split opens: a sub-view over its own limit is a `split-view` goal of its own ([bubbling](../reconciler.md#bubbling)).'

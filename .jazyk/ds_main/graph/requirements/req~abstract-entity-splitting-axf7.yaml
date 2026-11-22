@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-splitting-axf7
+statement: Move existing related children under the appropriate part and stage substantive detail with each provisional entity. Crossing fan-out instead uses grouping.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/what-the-model-sees/splitting
+  quote: '- The target''s existing children that are the members of a part (the handlers of request handling, the renderers of rendering) re-parent under it with `update_entity` `parent`, so the level under the target does not grow: a split that leaves them beside the new parts pushes the level over `children-per-entity`, and the staging previews say so. - Create a sub-entity and move its statements in the same reply, so an empty sub-entity never waits on a later round; the session''s mutation budget grows with the crossed count ([budgets](../sessions.md#budgets)), one move per grouped statement. - Over the children limit, the goal derives with the fan-out change instead, and the level is grouped rather than the node split ([the fan-out variant](#the-fan-out-variant)).'

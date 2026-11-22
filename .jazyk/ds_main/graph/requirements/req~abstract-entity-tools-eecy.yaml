@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-tools-eecy
+statement: Group children through the fan-out tools and dissolve a staged empty provisional child to withdraw its creation and associated moves.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/tools
+  quote: The toolset also carries `group_entities` and `dissolve_entity`, the tools of the [fan-out variant](#fan-out-tools); under this variant `dissolve_entity` on a sub-entity staged this session withdraws it from the changeset, the create and every move onto it dropped.

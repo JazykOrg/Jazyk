@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-tools-k61c
+statement: Inspect input identity without parsing, and list authored views and diagram suppressions through read tools.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/tools
+  quote: '`inspect_input` reads a selected file''s byte identity and processing decision without parsing it.'

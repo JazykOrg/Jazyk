@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-tools-2cff
+statement: List authored views and suppressions independently of their writes.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/tools
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

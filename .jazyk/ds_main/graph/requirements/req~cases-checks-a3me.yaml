@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-checks-a3me
+statement: A deterministic case check has exactly one key and uses case-insensitive regex patterns. Invalid patterns fail. Entities resolve by exact name, alias or ID; views and requirements by ID.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Every check is one object with one key. An entity is named by id or by exact name or
+    alias; a view or requirement by id. Patterns are regular expressions matched
+    case-insensitively; an invalid pattern fails the check.

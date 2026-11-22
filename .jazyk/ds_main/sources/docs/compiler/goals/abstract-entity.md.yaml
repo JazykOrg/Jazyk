@@ -792,7 +792,43 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-gate-bwax, req:abstract-entity-gate-cjb1, req:abstract-entity-gate-6ng1, req:abstract-entity-gate-qj6b, req:abstract-entity-gate-tf6s, req:abstract-entity-gate-rp8p.
     claimedBy: g383
+  /the-abstract-entity-goal/gate/after-the-split:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-after-the-split-ghxk, req:abstract-entity-after-the-split-zabr.
+    claimedBy: g385
   /the-abstract-entity-goal/gate/docs-proposals:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-docs-proposals-r3mn, req:abstract-entity-docs-proposals-ycpp, req:abstract-entity-docs-proposals-sq0a.
     claimedBy: g383
+  /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-decision-at-9nbr, req:abstract-entity-the-decision-at-88pf.
+    claimedBy: g385
+  /the-abstract-entity-goal/hints:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-hints-mbb4, req:abstract-entity-hints-7egq.
+    claimedBy: g385
+  /the-abstract-entity-goal/the-fan-out-variant:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-bvsy.
+    claimedBy: g394
+  /the-abstract-entity-goal/the-fan-out-variant/the-change:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-change-sex8.
+    claimedBy: g394
+  /the-abstract-entity-goal/the-fan-out-variant/when-it-derives:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-when-it-derives-935d, req:abstract-entity-when-it-derives-0b14.
+    claimedBy: g394
+  /the-abstract-entity-goal/tools:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-tools-90bt, req:abstract-entity-tools-eecy.
+    claimedBy: g390
+  /the-abstract-entity-goal/what-the-model-sees:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-what-the-model-exev, req:abstract-entity-what-the-model-4qdc.
+    claimedBy: g390
+  /the-abstract-entity-goal/what-the-model-sees/splitting:
+    state: covered
+    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-splitting-bx6x, req:abstract-entity-splitting-axf7, req:abstract-entity-splitting-cpcb.
+    claimedBy: g390

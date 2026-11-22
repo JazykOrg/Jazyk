@@ -1,0 +1,28 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-checks-qtfb
+statement: View checks observe kind and title, excluded IDs, membership and order, meaningful exclusion notes and recomputed soft limits. Split accounting preserves each original member across the original, exclusions, collapsed groups or successor views.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    View checks:
+
+    - `viewExists {kind?, titlePattern?, excluding?}`: a view of the kind whose title
+      matches the pattern exists, leaving out the view id under `excluding` (the original
+      a split had to leave behind).
+    - `viewMember {view, member}`: the id is in the view's `members` and not in its
+      `excluded`.
+    - `viewExcludes {view, member}`: the view's `excluded` lists the id with a note that
+      is not a placeholder.
+    - `viewMemberOrder {view, before, after}`: both are members and `before` precedes
+      `after`.
+    - `viewWithinLimit {view, limit}`: the view's count for the named
+      [limit](../compiler/graph.md#limits) is at or under its soft threshold, recomputed
+      the way the commit counts it.
+    - `membersAccounted {view, members}`: every listed id is still in the view's
+      `members`, or in its `excluded` with a note, or hidden under an entity the view
+      collapses, or a member of another view. The split-view gate's no-member-lost rule,
+      checked from the fixture's original membership.

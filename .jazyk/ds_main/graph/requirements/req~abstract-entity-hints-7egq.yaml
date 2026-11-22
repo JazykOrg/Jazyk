@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-hints-7egq
+statement: Show existing children, the most relevant defining section and size issues, and the root condition requiring a decision. Load the abstraction skill and scoped mutation tools.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/hints
+  quote: '- `child <ent> (<n> requirements)`: existing children as stubs, so a noun that already is an entity is re-parented, never minted twice. - `load <section>`: the section that defines the entity (the proposal''s target): the root section of the document headed with the entity''s name when one exists, else the section among its mentions quoting the most of the entity''s requirements, else its first mention (a list item on a front door names the entity without defining it), with `section-too-large` noted when the check filed it. - `root: no parent, no composition stated`: when the target is at the top of the tree, so the session knows the `decision` prompt is owed. - `skill abstraction`. - `upsert_entity`, `update_requirement`, `update_entity`: the tools that resolve the kind.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:split-view-batching-bgcq
+statement: Batch related authored views by locality and reuse documented phase breaks. Never create twins automatically. Member reviews can reduce pressure.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/created-when/batching
+  quote: Authored diagrams of the same area batch by locality. A model can split related flow diagrams along the same phases when the facts support it. No twin diagram is created automatically. A structural review on a member can reduce the same counts. See [batching](../reconciler.md#batching).

@@ -44,3 +44,8 @@ sections:
       The [session trace](./sessions.md#trace-events) transports the preview. The
       [graph store](./graph.md) remains the authority for durable state.
     hash: 7d7a31c0f30bc507
+coverage:
+  /live-compilation-preview:
+    state: covered
+    note: Quoted requirements req:live-preview-1j5x, req:live-preview-y4ce, req:live-preview-cqtq, req:live-preview-q823, req:live-preview-dd9t, req:live-preview-2a81, req:live-preview-yezq, req:live-preview-zdw3, req:live-preview-k9vs cover the section’s stated behavior.
+    claimedBy: g387

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:abstract-entity-splitting-bx6x
+statement: Choose a sub-entity only when the documents name that concept. Re-point its obligations, retain unrelated references and facts, and move attributes with their concept. Keep external actor statements and whole-entity behavior on the whole.
+entities:
+- ent:entity
+sources:
+- doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/what-the-model-sees/splitting
+  quote: '- Group by what the statements are about: a sub-concept, a phase, a role, an interface, a lifecycle stage, a recurring noun. A group is a sub-entity when the documents already have a noun for it (a section title, a repeated phrase, a list item) and its statements are about that noun directly. A group with no noun in the documents is not a sub-entity. - Re-point each grouped requirement with `update_requirement`, passing only `id` and `entities`: the sub-entity in place of the target when the statement is about the part, the target kept when the statement is about the whole. Every other entity the statement names stays in the list, `transition.subject` and every edge end among them. Attributes move with their concept through `update_entity` on the sub-entity. - A statement whose subject is another entity acting on the target (a deployer starting it, a monitor checking its health, a client posting to it, a database accepting its connections) is about the whole: it stays on the target, and its actor is never a sub-entity. A sub-entity named after an entity elsewhere in the tree (a Deployment under the API Server beside the stated Deployment) is a twin the documents do not state.'

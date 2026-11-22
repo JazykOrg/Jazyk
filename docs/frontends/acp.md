@@ -802,12 +802,14 @@ The clients jazyk writes config for:
 - `cursor`: Cursor's user `settings.json`, under `acp.agents`, read by the same ACP
   Client extension installed from Open VSX (Cursor hosts no ACP agent of its own).
 
-The clients jazyk prints a snippet for, because their config is a program (Neovim's
-Lua, Emacs' Lisp) or another application's private state (the Obsidian plugin's vault
-data), and rewriting either is not jazyk's business: `neovim`, `emacs`, `obsidian`,
-`paseo`, `marimo`.
+- For Paseo, `jazyk acp install --ide paseo` registers the Jazyk provider in the
+  selected Paseo home using the current binary's absolute path. It reloads the
+  existing daemon and verifies that the provider is enabled. The
+  [`jazyk paseo` command](#paseo-client-setup) also accepts an explicit home.
 
-Two rules hold for every written config:
+Jazyk prints setup snippets for `neovim`, `emacs`, `obsidian`, and `marimo`.
+
+The Zed, JetBrains, VS Code, and Cursor entries follow two rules.
 
 - The command is the name the user runs, `jazyk`, whenever that name resolves to this
   same binary on `PATH`; the absolute path only when it does not. A registration

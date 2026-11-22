@@ -70,6 +70,8 @@
 - Completed all 13 agent-context sections at generation 186. Preserved the reserved native MCP naming contract and logged that native discovery does not uniformly enforce the reservation when a client omits the reserved entry.
 - Corrected the LSP generation watcher for per-set `local/build.yaml`, preserving legacy watchers and stdio polling. The signed adapter repair `8a86f785` passed offline TypeScript compilation. Running-editor event delivery remains unverified. External commit journal mirroring remains an implementation gap.
 - Completed all nine LSP sections at generation 195. The hover specification now describes the containment-level fallback and the fields the requirement card prints. Rendering requirement edges and transitions in hover remains a separate gap.
+- Completed all 37 CLI sections at generation 201 and all 11 Sub-agents sections at 210. The CLI preserves current viewer output-path behavior and dedicated runtime MCP toolset. Collected candidate existing harness tests for sub-agent scope, results and cancellation.
+- By generation 213, ACP covered 33 of 36 sections, including verified Paseo registration, worker recovery, authored view effects and native sign-in. WASM covered the browser API, portable seams, persistence, workflow modes, Chat and trace. Corrected browser boot defaults, docsgen output path, chat history and cancellation behavior.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

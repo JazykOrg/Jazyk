@@ -65,8 +65,8 @@ Three modules carry everything the two targets do not share. Each mirrors the
   [sessions](#sessions).
 
 Modules that need a process, a socket, a terminal, or file watching are gated off the
-wasm build in `src/lib.rs`: `acp`, `cli`, `gui`, `lsp`, `viewer`, `benchmark`,
-`answer`, `parallel`, `jsonrpc`, `launcher`, `replay`.
+wasm build in `src/lib.rs`, including `acp`, `cli`, `gui`, `lsp`, `viewer`,
+`benchmark`, `jsonrpc`, `launcher`, and `replay`. The answer engine is shared.
 
 ### Filesystem
 
@@ -82,8 +82,8 @@ before the backend boots:
 - `reset()` empties the tree. The host calls it before seeding another project, so
   a second demo opened in the tab does not inherit the first one's files.
 - `seed_file(path, bytes)` writes one file.
-- `boot(root)` adopts the tree as the project and answers the resolved project, or an
-  error naming what the tree is missing.
+- `boot(root)` adopts the seeded tree and returns the resolved project. A tree
+  without `jazyk.toml` boots with defaults so setup can save its configuration.
 - `list_files()` answers every path, and `read_file(path)` one file's bytes, for a
   host that wants to persist or download what the session produced.
 - `enable_fs_sink()` posts every later mutation to the page (below).
@@ -114,8 +114,8 @@ never reuses a load.
 A project that carries its product carries it into the tab: the
 [deliverable](../consumers/gen.md#the-deliverable) folder, the
 [ledger](../consumers/gen.md#the-ledger) under `.jazyk/<set-id>/gen/`, the criteria
-files, and the generated pages under `.jazyk/<set-id>/docsgen/` are files in the tree like any
-other. Every read of the product is served from them, through the same
+files, and generated pages under `.jazyk/<set-id>/derived/docsgen/` are files in
+that tree. Every read of the product is served from them, through the same
 `crate::webapi` functions the server answers with, so the [Product](./gui.md#product)
 lens shows in a tab what it shows on a machine:
 
@@ -314,9 +314,8 @@ module.
   records it for its next turn. Deleting a conversation deletes its sub-agent
   conversations and their descendants.
 - `POST /api/chat/sessions/{id}/cancel` is answered by the page, since the worker is
-  inside the turn. The page sets a cancel flag in the shared control buffer and fails
-  the model call in flight, so the turn ends at once as `cancelled`. A reply that
-  arrives after the cancel is dropped.
+  inside the turn. The browser bridge records cancellation and rejects pending
+  model promises. A late reply is discarded, and the turn stops as `cancelled`.
 
 What the serving does in a tab:
 
@@ -331,13 +330,13 @@ What the serving does in a tab:
 - No [slash commands](./acp.md#slash-commands): the catalog lives in `acp`, which is
   gated off the wasm build. The list answers empty, and a prompt that starts with
   `/` reaches the model as text.
-- The chat does not start a build. The tab's chat instructions, the `graph`
-  serving's short block included, say that builds run from the Build button at the
-  top of the page, so a model asked to build points there instead of asking for
-  prose to build from.
+- A conversational turn does not start a build automatically. A person can use
+  the Build button or ask a writable conversation to run `compile_document_sets`.
+  The reader serving exposes no compile tool.
 - No permission requests: the loop never asks.
-- A conversation lives in the worker for the life of the tab. Nothing is written to
-  the [session store](./acp.md#session-store), so a reload starts with none.
+- The running conversation lives in the worker. The host can save and restore
+  its history through the [conversation recovery routes](#steering-and-conversation-recovery).
+  Restoring a running turn marks it interrupted.
 
 The model:
 

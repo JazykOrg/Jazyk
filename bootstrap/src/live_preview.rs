@@ -30,6 +30,15 @@ pub fn authored(graph: &Graph) -> Value {
 pub fn staged(graph: &Graph, ops: &[Op]) -> Option<Value> {
     let mut result = authored(graph);
     for op in ops {
+        if matches!(
+            op,
+            Op::MergeRequirements { .. }
+                | Op::AddRequirementSource { .. }
+                | Op::RemoveRequirementSource { .. }
+                | Op::RetractEntityMention { .. }
+        ) {
+            return None;
+        }
         let value = serde_json::to_value(op).ok()?;
         let name = value["op"].as_str()?;
         let id = value["id"].as_str().unwrap_or_default();
@@ -298,7 +307,7 @@ pub fn activity(name: &str, args: &Value, result: Option<&Value>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::{Entity, Requirement};
+    use crate::model::{Entity, Requirement, SourceRef};
     #[test]
     fn accepted_facts_are_provisional_and_do_not_mutate_the_base() {
         let graph = Graph::default();
@@ -336,6 +345,46 @@ mod tests {
             }]
         )
         .is_none());
+    }
+    #[test]
+    fn requirement_and_mention_source_edits_clear_partial_preview() {
+        let graph = Graph::default();
+        let create = Op::CreateEntity {
+            id: "ent:person".into(),
+            entity: Entity {
+                name: "Person".into(),
+                ..Default::default()
+            },
+        };
+        let source = SourceRef {
+            doc: "people.md".into(),
+            section: "sign-in".into(),
+            quote: "A person signs in.".into(),
+        };
+        assert!(staged(&graph, std::slice::from_ref(&create)).is_some());
+        for op in [
+            Op::MergeRequirements {
+                keep: "req:1".into(),
+                absorb: "req:2".into(),
+                reason: "Same obligation".into(),
+            },
+            Op::AddRequirementSource {
+                id: "req:1".into(),
+                source: source.clone(),
+            },
+            Op::RemoveRequirementSource {
+                id: "req:1".into(),
+                source: source.clone(),
+                reason: "Obsolete source".into(),
+            },
+            Op::RetractEntityMention {
+                id: "ent:person".into(),
+                source,
+                reason: "Obsolete mention".into(),
+            },
+        ] {
+            assert!(staged(&graph, &[create.clone(), op]).is_none());
+        }
     }
     #[test]
     fn successful_wording_requires_structured_result() {

@@ -105,6 +105,10 @@ coverage:
     state: covered
     note: Quoted requirements req:judgment-wytq, req:judgment-5f69 cover the section’s stated behavior.
     claimedBy: g326
+  /judgment/calibration:
+    state: covered
+    note: Quoted requirements req:judgment-calibration-7867, req:judgment-calibration-qspt cover the section’s stated behavior.
+    claimedBy: g328
   /judgment/disposition-of-an-ambiguity:
     state: covered
     note: Quoted requirements req:judgment-disposition-of-an-q951, req:judgment-disposition-of-an-xf94 cover the section’s stated behavior.

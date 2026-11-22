@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-invented-choices-c951
+statement: Record unstated implementation choices with scope, affected requirements and reasoning. Grade product, behavior and detail inventions error, warning and info respectively. Offer human ratification or retain the unstated choice. Re-recording settles omitted choices and keeps unattached mass.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/invented-choices
+  quote: 'Anything the deliverable needs that the documents do not state is an ambiguity. The session does not stall on one: it chooses with best judgment and names the choice in the `choices` argument of `record_generation`, beside the manifest (`choices: [{choice, scope, reasoning, requirements?}]`: the choice in one sentence, `scope` one of `product`, `behavior`, `detail`, the model''s reasoning, and the requirements the choice fills in). `record_generation` files one `invented-choice` diagnostic per choice, its subjects the entity and the requirements the choice fills in when any exist, graded by the scope of the invention: `product` grades `error` (the invention is the product itself), `behavior` grades `warning` (an unspecified behavior), `detail` grades a suppressible `info` (cosmetic detail). The diagnostic carries a prompt in the shape of a ratification proposal (an `edit` option with the sentence the docs should gain, an `answer` option to keep the choice unstated), so it surfaces as an [`answer`](./answer.md) goal; accepting the edit writes the choice into the documents, and the next build extracts it as a requirement. Re-recording the entity overwrites its invented set: a choice the new record omits resolves. Generated mass attached to no requirement, the unattached remainder, measures the same debt and lands on the entity''s ledger entry. See [invented choices](../../consumers/gen.md#invented-choices).'

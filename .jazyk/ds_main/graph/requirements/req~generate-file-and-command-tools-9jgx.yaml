@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-file-and-command-tools-9jgx
+statement: File reads do not require a graph; writes still enforce Source and ownership. Finite task runs expose logs and evidence. Verification has read and execution tools without text-file writes.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: '- The file tools need no graph: a serving answers them before the project''s first compile, so an agent explores and edits project files as a coding agent does. A write still passes the Source, ownership and protected-path gates. - The [task tools](../tools.md#task-runtime-tools) execute saved commands in finite isolated runs. The session inspects status, logs, retained changes, and test reports, then repairs its source and submits another run when needed. - `run_tests({requirements?})` and `record_generation({...})`: the same tools the generation toolset serves over MCP. The names and shapes track the Agent Client Protocol''s file-system and terminal methods; the tools ride the injected MCP serving like every other jazyk tool. Paths that escape the deliverable are rejected. Command execution during generation is the same trust decision as `jazyk test` running recorded commands, made at generation time. A [`verify`](./verify.md) session is served the read-only subset (`read_text_file`, `list_files`, `search_files`) and the task tools, with no `write_text_file`.'

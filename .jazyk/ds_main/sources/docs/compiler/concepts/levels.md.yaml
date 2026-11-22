@@ -185,11 +185,12 @@ sections:
         goal's cone is the whole scope.
       - A grouping minted at the root has no parent, so it becomes a new parentless entity,
         and its ratification proposal targets the front door.
-      - The scope root's level view is the per-scope view: `view:component/<scope>` or
-        `view:class/<scope>` by the kind rule in [level views](../diagrams.md#level-views).
+      - An authored structural view can use `scope:<scope>` as its area or query parent.
+        The scope root stays navigable before a view is authored.
+        See [level views](../diagrams.md#level-views).
       - Loading `scope:<scope>` renders the top level as stubs. See
         [the loaded set](../context.md#the-loaded-set).
-    hash: a3a04307d7322d7f
+    hash: ac510963e11edbab
 coverage:
   /levels:
     state: covered
@@ -213,5 +214,5 @@ coverage:
     claimedBy: g29
   /levels/the-scope-root:
     state: covered
-    note: Quoted requirements cover the section’s containment, grouping, or level behavior. Illustrations explain the general rules.
-    claimedBy: g29
+    note: The revised requirement keeps its ID and quotes the authored structural view and independent scope navigation.
+    claimedBy: g332

@@ -528,6 +528,10 @@ coverage:
     state: covered
     note: Generation goal behavior covered by verbatim sources for req:generate-hints-cpz1.
     claimedBy: g322
+  /the-generate-goal/invented-choices:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-invented-choices-c951.
+    claimedBy: g327
   /the-generate-goal/readiness:
     state: covered
     note: Generation goal behavior covered by verbatim sources for req:generate-readiness-7p4t, req:generate-readiness-kskh, req:generate-readiness-r6cq.
@@ -536,6 +540,14 @@ coverage:
     state: covered
     note: Generation goal behavior covered by verbatim sources for req:generate-the-medium-decision-nphq.
     claimedBy: g324
+  /the-generate-goal/tools:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-tools-6r5n.
+    claimedBy: g327
+  /the-generate-goal/tools/file-and-command-tools:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-file-and-command-tools-eq9n, req:generate-file-and-command-tools-v79k, req:generate-file-and-command-tools-2x6v, req:generate-file-and-command-tools-xcnw, req:generate-file-and-command-tools-13fv, req:generate-file-and-command-tools-53ws, req:generate-file-and-command-tools-9jgx.
+    claimedBy: g327
   /the-generate-goal/what-the-model-sees:
     state: covered
     note: Generation goal behavior covered by verbatim sources for req:generate-what-the-model-sees-drsf.

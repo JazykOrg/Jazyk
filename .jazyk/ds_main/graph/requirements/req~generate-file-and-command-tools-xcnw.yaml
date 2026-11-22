@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-file-and-command-tools-xcnw
+statement: Serialize accepted file writes, atomically rename complete bytes, preserve permissions, and report file hash, bytes and replacement count. Validate Source, ownership, protected paths and normalized deliverable prefixes in all write modes.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/file-and-command-tools
+  quote: Hash comparison and commit run synchronously in the workspace's serialized execution. This does not lock out writes by unrelated external programs. Each accepted write commits complete bytes through a sibling temporary file renamed into place. Native writes preserve existing file permissions. Replies include `hash` for the complete resulting file, `fileBytes`, and `replaced` for a literal edit. Prefer a localized edit over rewriting unchanged sections. New files and complete rewrites still use `content`; append is available when a file genuinely needs several complete calls. A path recorded for an entity outside the session's component group is rejected with the owner named. The same Source, protected-path and ownership gates apply to every write mode. During a `bind` goal, a path the ledger records as any entity's implementing file is rejected the same way. A path that restates the deliverable directory's name is normalized under the root, here and in `read_text_file`, `list_files` and `search_files`, and the reply's `note` says so ([file ownership](../../consumers/gen.md#file-ownership-and-conventions)).

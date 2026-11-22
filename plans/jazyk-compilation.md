@@ -78,6 +78,7 @@
 - Completed Section at generation 249 and Entity at 259. Section files store the graph’s last reflected prose tree under `sources/`. Containment navigation remains available without an authored view. Control-plane completed at 255, then reopened its opaque-input hash requirement for a focused same-ID correction.
 - Reconciled the Folder configuration, project-local state, and store layout through generation 260. Corrected the distinction between open-work event snapshots and lifecycle journal records and documented the UTF-8 projection used for last-build source text.
 - Released the Diagnostic corrections at generation 262. The prose and example now agree with the store’s `info` severity for `ratification-pending`.
+- Verified the Control-plane correction at generation 263 under the original requirement ID. Opaque matched files participate in release hashes even without a semantic section tree.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

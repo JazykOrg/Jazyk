@@ -32,9 +32,9 @@ The service owns project scheduling and snapshot persistence.
   scopes approved for [decompilation](../consumers/decompile.md#triggering).
 
 The document hash inventory follows the parser's
-[format handlers](./parsing.md#format-handlers). Unsupported matched files are not
-documents. Supported files that cannot be read carry an unreadable marker instead
-of a content hash, so a release cannot make their stored content current.
+[format handlers](./parsing.md#format-handlers) and includes matched opaque inputs.
+Files that cannot be read carry an unreadable marker instead of a content hash,
+so a release cannot make their stored content current.
 
 In `auto` mode nothing is gated. In `manual` mode a change still updates the board
 (dirty sets are hashing, no model runs), but its goals carry `blocked {on: release}`
@@ -127,8 +127,9 @@ Commits serialize publication. Later commits merge fields and report overwrites
   write tools limited to those goals. It takes nothing from anyone. Releases still
   gate it ([modes and releases](#modes-and-releases)): a release is an approval, not
   a lock.
-- The store's commit lock (`.lock`) is the one mutual exclusion. It is held only while
-  one changeset applies ([concurrency](./graph.md#concurrency)).
+- The store's commit lock (`local/.lock`) serializes graph changeset publication
+  ([concurrency](./graph.md#concurrency)). Native `local/.open.lock` separately
+  serializes persisted open-work receipt checks and updates.
 
 ## Concurrent work
 
@@ -155,14 +156,15 @@ run cheap while GC judgment runs on the strongest model available. E.g.:
 agent = "embedded"
 
 [executors]
-gc = "claude-code"
+gc = "claude"
 reconcile-section = "embedded"
 ```
 
 Resolution for one goal kind, first match wins: the `--agent` flag, `JAZYK_ACP_AGENT`,
-`[executors].<kind>`, `[executors].<class>` for the kind's class, `[acp] agent`, the
-built-in default. The scheduler resolves the executor per kind before it batches, and
-goals whose kinds resolve to different executors never share a batch
+the project then global `[executors].<kind>`, the project then global
+`[executors].<class>`, and the [ACP agent fallback](./project-settings.md#acp).
+The scheduler resolves the executor per kind before it batches. Goals whose kinds
+resolve to different executors never share a batch
 ([batching](./reconciler.md#batching)), so every batch has exactly one executor. The
 resolved profile is recorded on the session's trace and its worker file, and per-kind
 cost accounting in `build.yaml` (`costs.by_kind`, `costs.by_class`) is what makes the

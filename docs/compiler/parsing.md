@@ -17,7 +17,7 @@ including whole-file envelopes for opaque inputs.
 - Plain text (`.txt`) is built in and read by the Markdown handler. Plain prose parses
   as paragraphs; a line that happens to look like Markdown reads as Markdown.
 - Native builds also read [DOCX and PDF](./binary-documents.md), within the documented
-  extraction profile. The browser-only engine projects Markdown, AsciiDoc, and plain text.
+  extraction profile. The browser-only engine projects Markdown, AsciiDoc, reStructuredText, and plain text.
   Other files compile as opaque inputs.
 - Custom handlers per project are planned. The
   configuration format is specified in

@@ -41,6 +41,9 @@
 - Reconciled the criterion specification through generation 74. Updated the prose to describe the persisted stale flag and its lifecycle, as implemented by the store and consumed by the criterion derivation goal.
 - Reconciled authored diagram fields, renderer kinds, membership and identity at generations 75 and 76. Reused existing requirements for view authorship, computed facts, provenance, and per-view limits.
 - Corrected the state-machine spec to describe one derived file per machine and the persistence of authored views after their machine disappears. Graph reconciliation of those sections is pending.
+- Reconciled the overview, dirty-set rules and goal derivation at generation 78, then the registry, change records and pair judgments at 81. Corrected the registry signature and clarified which change records persist.
+- Reconciled fan-out, the catalog and scheduling at generation 84. Corrected the criterion trigger and added the existing requirement-consolidation goal to the registry table. The graph checkpoint replayed the generation 82 changeset with zero overwrites.
+- Corrected the browser parser list to include reStructuredText, matching the format handler available to the browser. Parsing reconciliation is pending its link level.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback
@@ -63,3 +66,5 @@
 - The owner reported about 20 seconds to open setup and roughly two minutes for Jazyk Web to connect while the graph was compiling. Sent the setup store-busy error, measured local listener response and slow commit profile to the Feedback agent. The Web boot path is still under investigation.
 - Sampled the local GUI process after the page connected. The trace recorded 899 samples in pair-neighbor computation under store finding derivation. Shared it with the Feedback agent to trace the caller and establish how much of the connection delay it explains.
 - The GUI trace showed full store loads in worker polling and a scoped HTTP request. The Feedback agent is investigating both paths. A generation 74 checkpoint profile also showed pair tokenization during a full store load after the checkpoint had written.
+- Started four parallel compilation scopes with separate MCP children and one shared graph. Dispatched by stable goal IDs after checking link-level readiness. Workers reported the cost of reading a 7.5 MB full board, ambiguous blocked-goal errors, empty explicit selection falling back to automatic selection, and a failed open leaving an empty local batch. Sent call sequences and lock profiles to the Feedback agent.
+- Four simultaneous stacks showed one serving recomputing notices under the open-work lock while three peers waited. Two batches lost live ownership under contention and resumed with their same owner receipts. Limited simultaneous writes during recovery while workers continued reviewing their areas. The verified 465349210e62 artifact removes routine graph reloads for notices and is being adopted through receipt-preserving restarts.

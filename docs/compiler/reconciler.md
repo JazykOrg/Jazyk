@@ -136,8 +136,8 @@ trace, and control plane are generic underneath it:
 - `kind`: the name. `class`: compile or GC. `unit`: what one target is (document,
   section, pair, entity, node, requirement, ledger row, view), so the board and the GUI
   can render it.
-- `derive_goals(store, findings) -> Vec<Goal>`: this kind's goals from the store and
-  the derivation's computed change records. Deterministic, idempotent, cheap.
+- `derive_goals(store, gen) -> Vec<Goal>`: this kind's goals from the store, including
+  its findings, and the generation settings. Derivation is deterministic and idempotent.
 - `ready(goal, board) -> Ready | Blocked(reason)`: the [readiness](#readiness) rule,
   the reason rendered as a sentence because every surface shows it.
 - `pack(store, batch)`: a batch's initially [loaded set](./context.md#the-loaded-set).
@@ -155,11 +155,10 @@ tool enqueues work: the model writes graph state, the harness derives the goals.
 Current graph state alone cannot say "revised since last judged". The decisions can: a
 judgment made on purpose is stored in the graph with a hash of what it judged
 ([decisions](./graph.md#what-needs-building)), and a derivation compares the hash with the
-graph now. Every derivation computes its change records in memory
-([change records](./graph.md#change-records)) from the documents and the sources (the
-dirty set), the graph and its decisions, the counts and the name index, the ledger
-comparison, and the [checks](./compilation.md#checks). Nothing writes a record, so
-nothing clears one.
+graph now. Derivation computes findings in memory from the documents, sources,
+graph decisions, counts, name index, ledger comparison, and
+[checks](./compilation.md#checks). Open [change records](./graph.md#change-records)
+caused by local commits persist in `local/run.yaml` and carry the local cause.
 
 - One finding per kind and subject. Several findings on one target with the same goal
   kind fold into one goal whose `change` merges their details.
@@ -455,7 +454,7 @@ tools.
 | [`retrace`](./goals/retrace.md) | compile | 2 | M | node | `view-member-gone`, `node-deleted` |
 | [`conform-instance`](./goals/conform-instance.md) | compile | 2 | M | instance | `instance-changed` |
 | [`diagram-coverage`](./goals/diagram-coverage.md) | compile | 3 | O→M | area | unanswered diagram questions and source obligations |
-| [`derive-criteria`](./goals/derive-criteria.md) | compile | 4 | M | entity | a requirement with no criterion, or whose statement no longer matches the statement hash its derived criteria record, in a set with a nonempty `source` |
+| [`derive-criteria`](./goals/derive-criteria.md) | compile | 4 | M | entity | a requirement with stale criteria or with no criterion and no pending answer, in a set with a nonempty `source` |
 | [`bind`](./goals/bind.md) | compile | 4 | M | requirement | `ledger-stale` (`goal: bind`: no current row) |
 | [`generate`](./goals/generate.md) | compile | 4 | M | entity | `ledger-stale` (`goal: generate`: facts differ from the ledger, `unimplemented` rows) |
 | [`verify`](./goals/verify.md) | compile | 4 | M | ledger row | `ledger-stale` (`goal: verify`: the derived status says action) |
@@ -463,6 +462,7 @@ tools.
 | [`answer`](./goals/answer.md) | compile | 4 | B | diagnostic | `prompt-unanswered` |
 | [`declare-edges`](./goals/declare-edges.md) | gc | | O | requirement | `edges-missing` |
 | [`dedupe-candidates`](./goals/dedupe-candidates.md) | gc | | O | entity pair | `lookalike` |
+| [`consolidate-requirements`](./goals/consolidate-requirements.md) | gc | | O→M | requirement cluster | a near-identical requirement cluster meeting the size threshold |
 | [`curate-view`](./goals/curate-view.md) | gc | | O | view | `query-match` |
 | [`split-view`](./goals/split-view.md) | gc | | O→M | view | `threshold-crossed` (view limits) |
 | [`abstract-entity`](./goals/abstract-entity.md) | gc | | O→M | entity | `threshold-crossed` (entity limits, state limit; the [fan-out](#fan-out) form on a node or on `scope:<scope>`) |

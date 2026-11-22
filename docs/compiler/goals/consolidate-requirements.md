@@ -15,11 +15,12 @@
 Completion evidence lists `distinct: [{a, b, reason}]` for each surviving pair.
 The store remembers `distinct` pair verdicts with statement hashes.
 
-Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
+`merge_requirements` preserves the union of source locations and redirects absorbed IDs.
+The goal also serves `update_requirement` and `report_diagnostic`.
 
-Tools: `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`,
-`get_entity`, `get_view`, `diagnostics`, `inspect_input`, `mark_goal_done`,
-`mark_goal_failed`, `load_skill`, `done`, `report_feedback`, `update_requirement`,
-`report_diagnostic`.
+Read with `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`,
+`get_entity`, `get_view`, `diagnostics`, and `inspect_input`. Complete or fail the
+batch with `mark_goal_done`, `mark_goal_failed`, and `done`. The session also serves
+`load_skill`, `report_feedback`, and `report_spend`.
 
 Read authored diagrams with `list_views` and decisions with `list_diagram_suppressions`.

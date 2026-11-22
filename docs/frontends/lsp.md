@@ -120,11 +120,11 @@ the CLI and ACP chat.
   for a parentless entity), embedded as a markdown image whose source is the `file://`
   URI of the rendered `.svg` at `<out>/derived/diagrams/<kind>/<slug>.svg`
   ([output layout](../compiler/diagrams.md#output-layout)), captioned with the view id;
-  under it, when the entity has a level of its own, the link to its inside view's
-  [diagram page](../consumers/docsgen.md#diagram-pages) with the child count, never a
-  second image; then one line of links: the card, the requirements document with its
-  requirement count, the level page of the parent's level (present when the parent has
-  a level, the same condition as the image). A derived or decreed entity's last line
+  under it, when the entity has children, a link with the child count. It opens the
+  authored inside view's [diagram page](../consumers/docsgen.md#diagram-pages) when
+  present and the entity's containment level page otherwise. The hover embeds at
+  most one image. Then one line links the card, the requirements document with its
+  requirement count, and the parent's level page when the entity has a parent. A derived or decreed entity's last line
   says so and names the pending proposal. Blocks are separated by blank lines, so every
   markdown renderer keeps them apart. Editors render markdown images in hovers. E.g.:
 
@@ -157,10 +157,10 @@ the CLI and ACP chat.
   under the out directory.
 - Hover inside a requirement's located quote: the requirement card, three parts, each part
   linked. The hover range is the located quote, so the whole statement highlights.
-  - The requirement: the id, the `statement`, its edges and transition when
-    it has them, its [status word](../consumers/gen.md#status-words), and a link to the
-    requirement's heading in its entity's requirements document at
-    `<out>/derived/docsgen/<slug>.md`. When a flow view lists the requirement as a member, the
+  - The requirement: the ID, `statement`, [status word](../consumers/gen.md#status-words),
+    located source links, and acceptance criteria. The card links each recorded
+    criterion test and shows its verdict. A link opens the requirement's heading
+    in its entity's requirements document at `<out>/derived/docsgen/<slug>.md`. When a flow view lists the requirement as a member, the
     image of the smallest such view sits above the card by the same rule as for
     entities, so the step shows in its flow.
   - The code: the requirement's implementing

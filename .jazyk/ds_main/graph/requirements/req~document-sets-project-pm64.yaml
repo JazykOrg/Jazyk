@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-pm64
+statement: Shared typed config editing uses maintained TOML tools and expected config hash. Preserve comments, order and unrelated settings, refuse stale edits with current revision, and save atomically.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: Use maintained TOML parsing and editing crates. Typed edits preserve unrelated settings, comments, and ordering. Do not extend the current handwritten TOML subset. Every management edit supplies the config hash it read; a stale hash returns a conflict with the current revision. Parsing, validation, preview, and commit use one shared service across transports. Saves use atomic replacement.

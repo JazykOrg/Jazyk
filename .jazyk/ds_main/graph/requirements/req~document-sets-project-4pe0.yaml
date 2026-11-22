@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-4pe0
+statement: Set source scopes selected paths under project root. Empty source disables bind/generate/verify, and selection does not release generation. Source replaces legacy deliverable/code paths but worker remains. Select supporting artifacts explicitly.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: The example uses the minimum keys. The schema must also retain existing generation, lint, handler, executor, and workflow capabilities under a resolved set. For this release the deliverable root is the project folder; `source` selects its allowed paths. An empty source selection disables bind/generate/verify work. Choosing source does not release generation. Existing manual workflow gates still apply. The old `[gen] deliverable` and `code` path settings are replaced by `source`. `[gen] worker` remains. Required manifests or support files outside selected paths need an explicit source selection before generation may write them.

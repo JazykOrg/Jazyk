@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-7vcp
+statement: Optional roots patterns select entry documents and warn on unmatched positives. Without roots schedule in path order. An empty source has no mapping; source folder picks become explicit globs.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`roots` is an optional ordered list of entry-point globs over that set''s effective documents. Report unmatched positive patterns. Omission retains the current no-roots behavior, including document scheduling in path order. - `source` is an optional ordered pattern list, empty by default. Empty means no source mapping, not the whole project. A directory selected in the UI becomes explicit globs; it does not impose a folder layout.'

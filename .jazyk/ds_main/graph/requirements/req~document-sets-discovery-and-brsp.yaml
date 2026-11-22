@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-discovery-and-brsp
+statement: Native, WASM and hosted set-dependent requests return 409/no-document-set if none is configured and direct the person to add one. Browsing remains usable.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: 'A request that needs a document set, asked of a project that has none (a new folder, or a project still carrying only a root `jazyk.toml` from before document sets), answers `409` with `no-document-set: this project has no document set yet` and says to add one under Document sets. It is a state of the project, never a server failure: every backend (native, WASM, hosted) answers it the same way, and file browsing keeps working.'

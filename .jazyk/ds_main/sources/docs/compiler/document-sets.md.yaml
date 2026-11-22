@@ -526,3 +526,16 @@ sections:
       conflict with the current revision. Parsing, validation, preview, and commit use
       one shared service across transports. Saves use atomic replacement.
     hash: 64a2ea53293d84ce
+coverage:
+  /document-sets:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g303
+  /document-sets/discovery-and-opening:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g303
+  /document-sets/project-configuration:
+    state: covered
+    note: Quoted requirements capture the documented document-set behavior this section defines.
+    claimedBy: g303

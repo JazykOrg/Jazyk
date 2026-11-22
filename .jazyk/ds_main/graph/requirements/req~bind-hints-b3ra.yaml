@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-hints-b3ra
+statement: Hints include the bind reason, prior recorded test, owner and files to search.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/hints
+  quote: 'Computed by the harness and rendered under the goal block: - The reason (`unbound`, `requirement-changed`, `artifact-gone`) and, for a changed requirement, the test name the previous row recorded. - `load ent:<owner>` when the owning entity is not in the loaded set. - The entity''s recorded files (`entityFiles`): start the search there.'

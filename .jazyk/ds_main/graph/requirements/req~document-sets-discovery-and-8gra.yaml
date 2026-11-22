@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-discovery-and-8gra
+statement: When modern config is absent, read legacy paths only as Add document set suggestions. Persist only a deliberate typed save, never use root config as runtime configuration.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: 'A project with no `.jazyk/jazyk.toml` whose root `jazyk.toml` still carries the paths from before document sets (`[docs] glob`, and `[roots] files`) gets them back as a suggestion: the `/api/sets` summary carries `suggested: {name, docs, roots}`, and Add document set opens prefilled with it. Nothing is written until the person saves the set; the root file is never read as configuration.'

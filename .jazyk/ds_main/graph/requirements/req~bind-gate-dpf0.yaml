@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:bind-gate-dpf0
+statement: A current recorded binding can settle without explicit completion. Missing or stale evidence rejects the claim. Unfinished binding retries with fresh sessions up to four times then parks; a declared failure blocks convergence.
+entities:
+- ent:binding
+sources:
+- doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/gate
+  quote: '- `mark_goal_done({goal, justification})` is validated against the row. A claim with no row, or a stale one, is rejected naming the gate. - A session that recorded the row and ended without marking the goal still resolves it: the next derivation finds the row current, and the journal records the `record_binding` as the resolution. - A session that ends without a row has not resolved the goal. A compiler build gives it up to four attempts with fresh sessions, then parks it ([resolving, failing, parking](../sessions.md#resolving-failing-parking)). - `mark_goal_failed({goal, reason})` when the deliverable cannot be searched or no test can be written in the medium''s toolchain. A failed mandatory goal blocks convergence and surfaces on the requirement.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-ypkp
+statement: Document rules are ordered and may select zero. Reject exclusion-only lists. Warn on unmatched positive rules without expanding scope.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`docs` is an ordered pattern list. It can be empty (a set with no documents yet, the first one added later) or temporarily match zero files, e.g. a newly selected empty folder. A list of exclusions alone is rejected. A warning names every positive pattern that currently matches nothing. It does not silently expand the selection.'

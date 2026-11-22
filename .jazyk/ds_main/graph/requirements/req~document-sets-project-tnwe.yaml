@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:document-sets-project-tnwe
+statement: Only [[sets]] declares document sets, including single-set projects. Empty lists are valid. Set IDs are unique and immutable; normalized names are required and unique and may contain spaces or Unicode.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`[[sets]]` is the only document-set form, including projects with one set. An empty set list is a configured project with no documents assigned. - `id` is immutable and unique. `name` is required and unique within the project after trimming and case folding. Names can contain spaces and Unicode.'

@@ -52,6 +52,8 @@
 - Reconciled session execution and repeated calls at generation 97, deliverable grouping and ownership at 98, and reconciler batching, bubbling and escalation at 100. Updated the batching context budget to the implemented 96000 characters and corrected the criterion test ledger example. The ledger section still needs reconciliation.
 - The relationship consensus repair preserves the first specified cardinality after unspecified edges and retains a disagreement after later agreement. The focused regression, full native suite (1385 passing, four ignored), WASM, Clippy and isolated release build passed. The signed repair commit is `e4bd7ff0`.
 - Reconciled MCP control and generation sections at generation 101, corrected session staging and parking at 102, and test and traceability clauses at 103. At generation 105, reconciled the GUI API response contract. The corrected GUI Stop section remains open for the next frontend batch.
+- Completed all 23 reconciler prose sections at generation 109. Generations 106 and 109 resolved parking, flip detection, consolidation, diagram review, and open-work visibility. The coordinator now assigns and reviews remaining batches while subagents perform extraction.
+- Compiled session budgets, snapshots and trace events at generation 107 and deliverable assets, ledger and verification status at 108.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

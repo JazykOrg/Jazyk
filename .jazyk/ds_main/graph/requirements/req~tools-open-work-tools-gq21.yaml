@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-open-work-tools-gq21
+statement: Overlap permits staging with warnings and remains subject to graph integrity. done states overwritten fields and notices rather than requiring an override or opening a separate review goal.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/open-work-tools
+  quote: |-
+    Accepted writes return overlap warnings with foreign identity and staged changes.
+    Warnings explicitly describe conflicts the second committer will see. No override
+    is required. `done` reports committed field overwrites and pending notices; overlap
+    alone never refuses a commit or opens a mandatory review goal. Existing integrity
+    and completion gates remain in force.

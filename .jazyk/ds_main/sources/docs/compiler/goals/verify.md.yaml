@@ -270,7 +270,15 @@ coverage:
     state: covered
     note: Verification goal behavior covered by verbatim sources for req:verify-readiness-3ydj, req:verify-readiness-9vga.
     claimedBy: g309
+  /the-verify-goal/tools:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-tools-0xj7, req:verify-tools-pnhk, req:verify-tools-n9e5.
+    claimedBy: g315
   /the-verify-goal/what-the-model-sees:
     state: covered
     note: Verification goal behavior covered by verbatim sources for req:verify-what-the-model-sees-xm26, req:verify-what-the-model-sees-twd7, req:verify-what-the-model-sees-ksfm.
     claimedBy: g313
+  /the-verify-goal/what-the-model-sees/the-one-shot-form:
+    state: covered
+    note: Verification goal behavior covered by verbatim sources for req:verify-the-one-shot-form-gz5k, req:verify-the-one-shot-form-kf55.
+    claimedBy: g315

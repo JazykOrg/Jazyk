@@ -88,6 +88,7 @@
 - Completed all six Curate-view contract sections at generation 287 and all seven Agent Runtime sections at generation 293. The Derive-criteria contract now identifies the stale flag and tier-four readiness, including applicable diagram coverage. Six sections of that contract were reconciled by generation 294.
 - Completed all six Binary Documents sections at generation 297 and all seven Derive-criteria sections at generation 298. The document proof hashed projected text in its prototype. The integrated reader hashes original bytes. Preserve the proof as historical evidence and use the Binary Documents contract for current behavior.
 - Completed the Bind goal contract at generation 307 and Document Sets at generation 312. Existing test binding and actual verification remain pending. Verify gate, hints, and model sections are reconciled at generation 313.
+- Completed all eight Verify contract sections at generation 315 and all 26 Tools sections at generation 316. Tools now records how named selection expands to the scheduled batch, how partial checkpoints end that batch, and how independent edits interact with replay.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-settings-bkqe
+statement: Refuse protected state, secrets, unsafe paths, symlinks, device files and duplicate or conflicting pattern classes. Cache cannot overwrite input. Use dot for root cwd and report validation errors with task, fields and pattern.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Protected compiler state, secrets, unsafe symlinks, traversal paths, device files, and conflicting classifications are refused. Cache never overwrites input. Use `cwd = "."` for the project root. An identical pattern cannot appear twice, including across `products`, `cache`, and `reports`. Put test report patterns in `reports`. Validation errors name the offending task, field, and pattern, including both fields when a pattern is repeated.

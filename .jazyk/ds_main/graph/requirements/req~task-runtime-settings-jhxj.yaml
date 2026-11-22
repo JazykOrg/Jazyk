@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-settings-jhxj
+statement: Classify project-relative globs as retained products, disposable successful cache, or JUnit reports. Empty defaults, log retention and existing changed files are independent. New unmatched outputs are transient.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: File globs are project-relative. `products` retain generated outputs. `cache` marks disposable files restored before execution and saved only after command success. `reports` identifies JUnit results. These fields default to empty. Logs and changes to existing eligible project files are retained independently. New unmatched files are transient.

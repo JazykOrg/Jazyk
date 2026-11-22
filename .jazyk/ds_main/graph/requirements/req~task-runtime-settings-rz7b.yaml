@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-settings-rz7b
+statement: Task edits preserve settings and compare expected config hash again under the shared configuration lock. Commit by atomic replacement; frozen submitted runs cannot change.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Edits preserve unrelated settings and compare the configuration hash. Task and document-set edits share the short configuration lock and atomic replacement. The hash is checked again while that lock is held, so a concurrent edit cannot replace a newer matcher or task list. A task edit cannot change a submitted run.

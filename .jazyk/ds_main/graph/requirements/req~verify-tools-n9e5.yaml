@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:verify-tools-n9e5
+statement: External MCP and internal harness produce the same ledger row. Per-row trace reports start, done, stale and error. Authored view and suppression reads remain available.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/tools
+  quote: An external agent on the same serving runs the goal through `verification_tasks`, `begin_verification`, and `record_verdict`, with `run_tests` covering the programmatic rows ([over MCP](../../frontends/mcp.md#generation-and-verification-over-mcp)). Whichever harness runs, the row comes out the same shape. The trace carries the worker's own events per row (`verifyRowStart`, `verifyRowDone`, `verifyRowStale`, `verifyRowError`, [trace events](../sessions.md#trace-events)). `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-open-work-tools-mmxv~req:view-fields-s35p
+verdict: consistent
+statements:
+  req:tools-open-work-tools-mmxv: 50c27cb7c97aa816
+  req:view-fields-s35p: 65cff33c67c4f82b

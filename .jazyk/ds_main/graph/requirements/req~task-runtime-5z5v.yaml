@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-5z5v
+statement: Use reusable test suite tasks, independent of the number of requirements or criteria. Case bindings select report entries. Split suites only at useful execution or isolation boundaries.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: A test task is a reusable project operation, such as `test`, `test-unit` or `test-browser`. A requirement or criterion identifies a test case, not a task or container. Related checks extend the existing suite and use its ordinary runner. Different toolchains, isolation needs or independently useful suites can justify separate tasks. The agent chooses the useful execution boundary.

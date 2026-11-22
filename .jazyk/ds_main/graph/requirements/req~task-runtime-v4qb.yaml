@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-v4qb
+statement: Projects store zero or more tasks by stable ID, name, description and shell command. Build, test and delivery specify purpose. Agents select a saved operation from its name and description.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: A project defines zero or more `[[tasks]]` in `.jazyk/jazyk.toml`. Each has a stable `id`, `name`, `description`, and shell `command`. Build, test, and delivery are purposes, not task types. The agent chooses by name and description. A command can invoke a script but does not require a script file.

@@ -1409,6 +1409,14 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-agent-tools-q7ar cover the section’s stated behavior.
     claimedBy: g295
+  /tools/asset-links:
+    state: covered
+    note: Quoted requirements req:tools-asset-links-5bsn, req:tools-asset-links-yhg7, req:tools-asset-links-pg2h cover the section’s stated behavior.
+    claimedBy: g314
+  /tools/authored-diagram-operations:
+    state: covered
+    note: Quoted requirements req:tools-authored-diagram-q067, req:tools-authored-diagram-n6ez cover the section’s stated behavior.
+    claimedBy: g314
   /tools/binding-tools:
     state: covered
     note: Quoted requirements req:tools-binding-tools-bkzy, req:tools-binding-tools-9r59, req:tools-binding-tools-zjrm cover the section’s stated behavior.
@@ -1453,10 +1461,18 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-input-classification-9k6d, req:tools-input-classification-sg33 cover the section’s stated behavior.
     claimedBy: g310
+  /tools/open-work-tools:
+    state: covered
+    note: Quoted requirements req:tools-open-work-tools-adba, req:tools-open-work-tools-bdd5, req:tools-open-work-tools-gq21, req:tools-open-work-tools-mmxv cover the section’s stated behavior.
+    claimedBy: g316
   /tools/read-tools:
     state: covered
     note: Quoted requirements req:tools-read-tools-qtad, req:tools-read-tools-dbf1, req:tools-read-tools-9k50, req:tools-read-tools-xf6n, req:tools-read-tools-we63, req:tools-read-tools-pv9r, req:tools-read-tools-dv94, req:tools-read-tools-p4jj, req:tools-read-tools-sjja cover the section’s stated behavior.
     claimedBy: g280
+  /tools/requirement-source-tools:
+    state: covered
+    note: Quoted requirements req:tools-requirement-source-tools-cdtv cover the section’s stated behavior.
+    claimedBy: g314
   /tools/spend-tool:
     state: covered
     note: Quoted requirements req:tools-spend-tool-hp7s, req:tools-spend-tool-k6s0 cover the section’s stated behavior.

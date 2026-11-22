@@ -424,3 +424,12 @@ sections:
       never removed. See
       [session tasks are swept when unused](../consumers/gen.md#session-tasks-are-swept-when-unused).
     hash: 19258c1a7f256dfb
+coverage:
+  /task-execution:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g317
+  /task-execution/settings:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g317

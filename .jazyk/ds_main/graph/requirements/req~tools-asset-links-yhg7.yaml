@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-asset-links-yhg7
+statement: Read asset-link target, resolution and fingerprint. Removing the exact target link preserves target bytes; text writes refuse symlinks or paths into inputs.
+entities:
+- ent:mcp-server
+- ent:parser
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/asset-links
+  quote: |-
+    `inspect_asset_link` returns the stored relative target, resolved project path,
+    current byte hash, and availability. `remove_asset_link` removes only the link,
+    with `expectedTarget` guarding the stored relative target. It never deletes the
+    asset. Text writes refuse a symlink or a path resolving into input documents.

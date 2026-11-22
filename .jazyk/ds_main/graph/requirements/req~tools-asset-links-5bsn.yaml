@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-asset-links-5bsn
+statement: link_asset creates one relative source symlink to a selected asset protected by its byte hash. It enforces ownership, containment and non-overwriting destination.
+entities:
+- ent:mcp-server
+- ent:parser
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/asset-links
+  quote: |-
+    `link_asset` creates a relative file symlink at a Source `path` to an asset `target`.
+    Both arguments are project-relative. `sha256` guards the target bytes. The target
+    must be a selected, classified or opaque asset in this set. Source selection,
+    entity ownership, protected-path, and project-boundary gates apply. A destination
+    must not exist. The tool never overwrites an existing file or link.

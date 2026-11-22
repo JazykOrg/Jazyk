@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-settings-fvh0
+statement: A project permits 100 tasks with unique IDs of at most 60 ASCII letters, digits, underscores or hyphens. Bound metadata and environment values and reject unknown fields.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: IDs contain up to 60 ASCII letters, digits, underscores, and hyphens. A project supports 100 tasks. Names, descriptions, commands, and environment values are bounded. Unknown fields and duplicate IDs are rejected.

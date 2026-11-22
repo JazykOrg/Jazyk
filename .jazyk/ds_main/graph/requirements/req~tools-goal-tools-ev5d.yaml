@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-goal-tools-ev5d
+statement: mark_goal_failed records a concrete reason and target diagnostic. Placeholders fail validation. Unresolved mandatory failures block convergence and optional failures remain visible.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    `mark_goal_failed({goal, reason})`: always available. A goal that cannot be
+      accomplished (documents too deeply contradictory, a target that no longer makes
+      sense) must be failable, or the board fills with dishonestly resolved goals. The
+      reason is a sentence saying what blocked the goal; a placeholder (`placeholder`,
+      `TODO`, under twelve characters) is refused as `bad-reason`, since a failed
+      mandatory goal blocks convergence and one once landed by a slip. The commit files a
+      `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
+      reason, so the failure surfaces on the thing itself everywhere it renders, and no
+      goal derives on that target while it is open. A failed mandatory goal blocks
+      convergence; a failed optional goal is recorded and stands
+      ([parked and failed](./reconciler.md#parked-and-failed)).

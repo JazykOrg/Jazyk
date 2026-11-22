@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-747n
+statement: Chat add and retract maintain source prose and requirement in one changeset. Addition references existing entity IDs and retraction opens retrace for affected facts.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
+      `text` into the section (after the located `after_quote`, or at the section's end)
+      and stage the requirement sourced from it. The entities must exist; search before
+      naming them.
+    - `retract_requirement({id, reason})`: remove the requirement's sentence from the prose
+      and delete the requirement, one changeset. `retrace` derives where a view or instance
+      referenced it.

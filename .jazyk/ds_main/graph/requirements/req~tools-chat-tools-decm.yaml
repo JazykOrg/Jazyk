@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-decm
+statement: release_work records approval for the requested compile or generate stage without changing manual workflow modes or granting unrelated approvals.
+entities:
+- ent:mcp-server
+- ent:acp-agent
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    It records approval for the current stage without
+    changing manual modes. It does not approve ratification, diagnostic answers,
+    credentials, or publication. See [release handling](../frontends/mcp.md#the-control-plane-over-mcp).

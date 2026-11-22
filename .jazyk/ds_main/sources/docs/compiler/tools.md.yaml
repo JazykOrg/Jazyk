@@ -1405,6 +1405,14 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-c208, req:tools-aa6w, req:tools-efpw, req:tools-ae9t, req:tools-2kbw cover the section’s stated behavior.
     claimedBy: g280
+  /tools/chat-tools:
+    state: covered
+    note: Quoted requirements req:tools-chat-tools-ez6t, req:tools-chat-tools-decm, req:tools-chat-tools-skyd, req:tools-chat-tools-747n, req:tools-chat-tools-mx09, req:tools-chat-tools-7qby, req:tools-chat-tools-byk2, req:tools-chat-tools-mmp3 cover the section’s stated behavior.
+    claimedBy: g291
+  /tools/goal-tools:
+    state: covered
+    note: Quoted requirements req:tools-goal-tools-bsp8, req:tools-goal-tools-eg8d, req:tools-goal-tools-tg5s, req:tools-goal-tools-a42g, req:tools-goal-tools-zfe7, req:tools-goal-tools-23wc, req:tools-goal-tools-ev5d, req:tools-goal-tools-27vm, req:tools-goal-tools-ecrf, req:tools-goal-tools-yfmx cover the section’s stated behavior.
+    claimedBy: g291
   /tools/read-tools:
     state: covered
     note: Quoted requirements req:tools-read-tools-qtad, req:tools-read-tools-dbf1, req:tools-read-tools-9k50, req:tools-read-tools-xf6n, req:tools-read-tools-we63, req:tools-read-tools-pv9r, req:tools-read-tools-dv94, req:tools-read-tools-p4jj, req:tools-read-tools-sjja cover the section’s stated behavior.

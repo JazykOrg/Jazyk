@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-skyd
+statement: Chat requirement revision atomically edits prose and its graph quote and optional statement. Stored hashes absorb the update, while unlocated quotes return repair context.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
+    [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
+    so a chat edit moves the prose and the graph together, or not at all:
+
+    - `revise_requirement({id, new_text, statement?})`: locate the requirement's verbatim
+      quote in its source section, stage an `edit_doc_prose` replacing it with `new_text`,
+      and stage the requirement update (`quote: new_text`, plus `statement` when given) in
+      the same changeset. Commits atomically; the document's stored hashes absorb the edit
+      ([mutations](./graph.md#mutations)), so the edit does not dirty the document it just
+      changed. A quote that no longer locates is rejected with the section's current text
+      as repair guidance.

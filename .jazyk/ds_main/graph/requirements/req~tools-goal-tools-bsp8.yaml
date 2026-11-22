@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-goal-tools-bsp8
+statement: Goal completion journals the outcome, and judgments that derive decisions write persistent evidence keyed by kind.
+entities:
+- ent:compile-goal
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    Every session sees the goal tools. They record goal resolutions in the journal; a
+    resolution of a kind that ends in a judgment also writes that judgment as a decision
+    under `graph/decisions/` (`rejudge-pair` a pair, `review-entity` a review,
+    `conform-instance` a conformance, `declare-edges` judged not structural a structure,
+    `dedupe-candidates` kept apart a lookalike), so the next derivation stops finding the
+    work ([what needs building](./graph.md#what-needs-building)). They stage no other
+    graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).

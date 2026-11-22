@@ -1,0 +1,21 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-mmp3
+statement: Chat project init requires no existing configuration. Guarded settings updates accept allowed workflow/gen fields by base hash, leaving agent/executor/model and human-only auto changes outside tool authority.
+entities:
+- ent:mcp-server
+- ent:acp-agent
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    Project tools (see [ACP](../frontends/acp.md#project-tools)):
+
+    - `init_project({dir?})`: scaffold `jazyk.toml` and the starter layout. Offered only
+      where no `jazyk.toml` exists.
+    - `update_project_settings({settings, baseHash})`: edits to the `workflow` and `gen`
+      keys of `jazyk.toml`, rendered as minimal edits under the project lock and a
+      configuration hash ([project settings](./project-settings.md)). The agent, executor,
+      and model settings are not editable. `auto` for `workflow.compile` or
+      `workflow.generate` is refused (`needs-human`): only a human switches a mode to
+      `auto` ([control plane](./control-plane.md#modes-and-releases)).

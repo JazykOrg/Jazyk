@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:agent-runtime-compaction-xr74
+statement: Invoke upstream GDK compaction only at valid boundaries. Replace history, summary, usage and accounting in one transition while retaining pending tool pairs and provider metadata.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/compaction
+  quote: Jazyk invokes GDK compaction explicitly at valid conversation boundaries. It keeps the upstream compaction templates. The replacement history, summary, usage and accounting identity form one execution transition. Pending tool calls retain their paired results and required provider metadata.

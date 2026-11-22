@@ -1,0 +1,26 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-chat-tools-mx09
+statement: edit_fact updates one authored field. A quote edit uses approved replacement prose and exact source selection. Graph-only judgment needs derived provenance or an explicit human decision and opens ratification.
+entities:
+- ent:mcp-server
+- ent:requirement
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: set one authored field on one node
+      (`statement`, `edges`, `transition`, `definition`, `stereotype`, `parent`,
+      an attribute's `type` or `value` as `attributes.<name>.type` or
+      `attributes.<name>.value`, a view's `members`). When the fact is
+      quote-provenanced and the person accepted a sentence rewrite in conversation, the
+      call carries the accepted sentence as `note`: the serving locates the quote and
+      commits the prose replacement with the graph mutation as one dual write. A
+      requirement with several sources requires the exact `source: {doc, section, quote}`.
+      The rewrite replaces only that source. Other sources remain attached. A graph-only
+      edit requires exactly one of derived `provenance` or an explicit human `decision`.
+      Model judgment uses derived provenance. A human decision records a decree.
+      The edit carries a [ratification proposal](./model/diagnostic.md#ratification-proposals)
+      and derives the blocked [`ratify`](./goals/ratify.md) goal. The compiler rewrites
+      prose only after the person accepts the sentence. Ids,
+      `created`, `updated`, `mentions`, and provenance itself are never edited directly.

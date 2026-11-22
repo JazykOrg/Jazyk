@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:judgment-the-review-asymmetry-9y9m
+statement: Review and dedupe retain uncertain potentially distinct facts and report why. Merge or delete only when equivalent source obligations are established.
+entities:
+- ent:compiler
+- ent:compile-goal
+sources:
+- doc: docs/compiler/concepts/judgment.md
+  section: /judgment/the-review-asymmetry
+  quote: |-
+    A wrong delete destroys information; a missed duplicate leaves a finding. When in doubt,
+    a session keeps both nodes and files a diagnostic. The asymmetry governs every judgment
+    goal: merges, deletes, and contradiction verdicts in
+    [`rejudge-pair`](../goals/rejudge-pair.md), [`review-entity`](../goals/review-entity.md),
+    and [`dedupe-candidates`](../goals/dedupe-candidates.md). The `judgment` skill
+    ([`skills/judgment.md`](../skills/judgment.md)) carries it into those sessions.

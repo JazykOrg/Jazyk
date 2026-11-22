@@ -532,7 +532,19 @@ coverage:
     state: covered
     note: Generation goal behavior covered by verbatim sources for req:generate-readiness-7p4t, req:generate-readiness-kskh, req:generate-readiness-r6cq.
     claimedBy: g319
+  /the-generate-goal/the-medium-decision:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-the-medium-decision-nphq.
+    claimedBy: g324
   /the-generate-goal/what-the-model-sees:
     state: covered
     note: Generation goal behavior covered by verbatim sources for req:generate-what-the-model-sees-drsf.
     claimedBy: g322
+  /the-generate-goal/what-the-model-sees/agentic-the-default:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-agentic-the-default-ar7s, req:generate-agentic-the-default-1c3n, req:generate-agentic-the-default-mx4p.
+    claimedBy: g324
+  /the-generate-goal/what-the-model-sees/pipeline-gen-worker-pipeline:
+    state: covered
+    note: Generation goal behavior covered by verbatim sources for req:generate-pipeline-gen-worker-22p2.
+    claimedBy: g324

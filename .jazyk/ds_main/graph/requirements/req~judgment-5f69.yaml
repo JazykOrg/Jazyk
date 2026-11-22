@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:judgment-5f69
+statement: The journal records session reasoning and goal justifications, and ripple displays them along the cause chain.
+entities:
+- ent:graph-store
+- ent:compile-goal
+sources:
+- doc: docs/compiler/concepts/judgment.md
+  section: /judgment
+  quote: |-
+    The [journal](../graph.md#journal) keeps the reasoning given during each session and the
+    justification of every resolved goal, so the audit trail explains the graph, not just
+    describes it. `jazyk ripple` shows each justification beside its step. See
+    [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple).

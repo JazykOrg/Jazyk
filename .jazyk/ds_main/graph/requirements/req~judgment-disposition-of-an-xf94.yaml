@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:judgment-disposition-of-an-xf94
+statement: Document choices needing a human produce a decision diagnostic with a prompt and answer goal. Generation reports invented choices with severity tied to change scope.
+entities:
+- ent:compiler
+- ent:compile-goal
+sources:
+- doc: docs/compiler/concepts/judgment.md
+  section: /judgment/disposition-of-an-ambiguity
+  quote: |-
+    A decision the documents leave open is a diagnostic too: rule `decision`, with a `prompt`
+    carrying the question and the options, answered by a human through the
+    [`answer`](../goals/answer.md) goal. See [prompts](../model/diagnostic.md#prompts).
+    Generation grades what it had to invent the same way: each invented choice is an
+    `invented-choice` diagnostic, error, warning, or suppressible info by the scope of the
+    invention. See [generation](../../consumers/gen.md).

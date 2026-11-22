@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-m17y
+statement: Programmatic bindings use task:id and exact or unique JUnit selector. Missing or ambiguous selectors record none. Group shared tasks per run_tests pass, use fresh frozen input each pass and independent environment/evidence per owner. Legacy commands are local-only and generation need not start with failing test.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: A programmatic binding uses `run = "task:<id>"`. Its `name` is an exact `classname::name` JUnit selector, or a unique unqualified case name. A missing or ambiguous selector records `none` with the observed execution state as evidence. Several criterion bindings can share one task. `run_tests` runs each referenced task once and imports all of its matching cases. Legacy command bindings remain local compatibility paths and cannot execute on a Cloud API host. Related requirements and criteria should share a saved suite task and use separate JUnit selectors. One `run_tests` pass groups by task ID, not by requirement or criterion. A later pass freezes its own current input. Separate owners never share a task environment or retained evidence. An explicit single-test rerun remains a new run. Generation does not require a failing test baseline before implementation.

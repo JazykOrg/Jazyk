@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-fyej~req:identity-identity-of-derived-0h4d
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-fyej: 3a5dab1d1fae05ee
+  req:identity-identity-of-derived-0h4d: 0fa37e4b1b404a62

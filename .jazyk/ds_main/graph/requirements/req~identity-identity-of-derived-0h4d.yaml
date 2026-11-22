@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-identity-of-derived-0h4d
+statement: Goals derive without stored work rows. Kind and target identify a goal and its change record relates it across generations until the triggering change clears.
+entities:
+- ent:graph-store
+- ent:compile-goal
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/identity-of-derived-data-and-goals
+  quote: |-
+    Goals are derived and never stored. `g:<kind>:<target>` names one, and its `change`
+    record is its identity across re-derivations: the board recomputed from disk matches a
+    goal to its predecessor by the change, and a goal whose change record is gone is gone.
+    See [goal derivation](../reconciler.md#goal-derivation).

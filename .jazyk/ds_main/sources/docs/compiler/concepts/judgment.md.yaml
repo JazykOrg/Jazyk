@@ -100,3 +100,16 @@ sections:
       is true. Verdict quality is measured by the [benchmark](../../benchmark/benchmark.md),
       not by a gate.
     hash: a1a61fa44ffb3586
+coverage:
+  /judgment:
+    state: covered
+    note: Quoted requirements req:judgment-wytq, req:judgment-5f69 cover the section’s stated behavior.
+    claimedBy: g326
+  /judgment/disposition-of-an-ambiguity:
+    state: covered
+    note: Quoted requirements req:judgment-disposition-of-an-q951, req:judgment-disposition-of-an-xf94 cover the section’s stated behavior.
+    claimedBy: g326
+  /judgment/the-review-asymmetry:
+    state: covered
+    note: Quoted requirements req:judgment-the-review-asymmetry-9y9m, req:judgment-the-review-asymmetry-tn58 cover the section’s stated behavior.
+    claimedBy: g326

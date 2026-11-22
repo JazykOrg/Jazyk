@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-ybeb
+statement: Before execution verify saved test discovery, output patterns and selector. Reports are fresh and old generated ones are removed. Tests do not refresh statement hashes; changed inputs invalidate evidence and require rerun. LLM verification retains its separate criterion contract.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Before execution, check that the saved command discovers the new test and that `reports` selects its output path. A missing case can mean that its report is outside the saved patterns. Check the command, patterns, and selector before changing source or rerunning the task. Reports are fresh run outputs, never cache. Old generated reports are removed before execution. Statement hashes cannot be refreshed by running tests. Test/source hashes can identify only the actual tested inputs. Concurrent edits make old evidence stale. If a command changes source/tests, rerun the resulting candidate before claiming it verified. LLM verification keeps its criteria and `record_verdict` contract and uses no container unless a task must first produce an artifact.

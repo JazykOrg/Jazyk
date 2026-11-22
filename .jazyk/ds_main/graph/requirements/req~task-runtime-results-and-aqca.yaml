@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-aqca
+statement: Read log offsets count Unicode characters from zero with next_offset. Search offsets skip lines from zero, bound matching lines and return one-based line numbers. Search first; read bounded neighboring context.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: '`read_run_log.offset` is a zero-based Unicode character offset. Its `limit` counts characters, not bytes or lines. Continue with the returned `next_offset`. `search_run_log.offset` skips lines from zero and `limit` bounds the matching lines. Each match''s `line` is one-based. A search match''s line number is not a read offset. Search for a failure message first. Read a bounded character page when more log context is needed.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-cr1m
+statement: read_run_changes defaults to changed outputs and lists them without a path. Select version input plus path to inspect frozen eligible bytes. Missing/protected paths refuse. Large/binary files use base64 with no apply/promotion.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: '`read_run_changes({run_id, path?, version?})` lists retained changed files or reads one changed path by default (`version: "changes"`). Unchanged input files are not changed outputs. When a requested path exists only in the frozen input, the error points to `version: "input"` instead of claiming no retained file exists. Call without `path` to list retained changes. `version: "input"` requires `path` and returns that run''s frozen input bytes, labeled `version: "input"`. This is historical input, not a claim about the current workspace or the run''s final output. Missing inputs and protected paths are refused. Text previews keep their existing byte bound. Binary or large files retain their base64 download representation. Input reads do not apply or promote any file.'

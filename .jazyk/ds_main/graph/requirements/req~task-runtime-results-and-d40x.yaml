@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-results-and-d40x
+statement: Import successful products and case evidence only if workspace still matches eligible frozen input. Retain obsolete results and non-product/source changes as reviewable without replacing files.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Successful products and per-case evidence enter the workspace only when its eligible input still matches the frozen snapshot. An intervening edit leaves the result in run history. Source changes from a command remain reviewable changes; they do not silently overwrite source. Existing files outside `products` stay as run output until an agent or person applies them through ordinary file edits.

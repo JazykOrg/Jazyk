@@ -433,6 +433,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g321
+  /task-execution/results-and-verification:
+    state: covered
+    note: Quoted requirements capture the documented task runtime behavior this section defines.
+    claimedBy: g325
   /task-execution/runs:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.

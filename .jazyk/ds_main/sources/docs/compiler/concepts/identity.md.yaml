@@ -139,10 +139,22 @@ coverage:
     state: covered
     note: Quoted requirements req:identity-m5e1 cover the section’s stated behavior.
     claimedBy: g320
+  /identity/downstream-binding:
+    state: covered
+    note: Quoted requirements req:identity-downstream-binding-h99r cover the section’s stated behavior.
+    claimedBy: g323
+  /identity/identity-of-derived-data-and-goals:
+    state: covered
+    note: Quoted requirements req:identity-identity-of-derived-pj3q, req:identity-identity-of-derived-0h4d cover the section’s stated behavior.
+    claimedBy: g323
   /identity/operations-preserve-identity:
     state: covered
     note: Quoted requirements req:identity-operations-preserve-t740, req:identity-operations-preserve-0yvb, req:identity-operations-preserve-khrm, req:identity-operations-preserve-cdfa cover the section’s stated behavior.
     claimedBy: g320
+  /identity/the-natural-key-under-containment:
+    state: covered
+    note: Quoted requirements req:identity-the-natural-key-under-4008, req:identity-the-natural-key-under-j7bf, req:identity-the-natural-key-under-a8w5, req:identity-the-natural-key-under-t9k6, req:identity-the-natural-key-under-xekj cover the section’s stated behavior.
+    claimedBy: g323
   /identity/why-identity-is-state:
     state: covered
     note: Quoted requirements req:identity-why-identity-is-state-tmax cover the section’s stated behavior.

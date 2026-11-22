@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:generate-the-medium-decision-nphq
+statement: Decide the deliverable form, written or built production, toolchain and artifact once before generation. The ledger preserves the decision. Binding can make the same first decision.
+entities:
+- ent:generation
+sources:
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/the-medium-decision
+  quote: 'Once per deliverable, before any generation: a one-shot completion whose system prompt is one line ("You decide what a deliverable is made of. Answer with one JSON object and nothing else.") and whose user message carries the graph''s statements and asks for `{"form", "produced": "written"|"built", "toolchain", "artifact"}`. The answer is recorded in the ledger, every later package restates it as settled, and a [bind](./bind.md) session that runs first makes the same decision the same way. See [the medium](../../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated).'

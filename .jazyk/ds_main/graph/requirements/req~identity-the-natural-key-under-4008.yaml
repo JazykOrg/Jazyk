@@ -1,0 +1,22 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:identity-the-natural-key-under-4008
+statement: 'Upserts resolve authored facts by natural keys: entity name/scope/optional parent, normalized requirement wording with entity scope or derived source set, and view kind/title.'
+entities:
+- ent:graph-store
+- ent:requirement
+sources:
+- doc: docs/compiler/concepts/identity.md
+  section: /identity/the-natural-key-under-containment
+  quote: |-
+    Upserts key on a natural key, not an id, so a retried call lands on the node its first
+    attempt created instead of minting a duplicate. This is what makes retries harmless. The
+    keys per authored kind:
+
+    - Entity: `name` plus `scope`, and `parent` joins the key when the caller supplies it.
+      See [entity identity](../model/entity.md#identity) and
+      [scope in the natural key](./scopes.md#scope-in-the-natural-key).
+    - Requirement: the normalized statement within entity scopes, independent of source
+      locations. Derived requirements include their `from` set. Stale anchors preserve
+      identity across edits. See [requirement identity](../model/requirement.md#identity).
+    - View: `kind` plus `title`. See [view identity](../model/view.md#identity).

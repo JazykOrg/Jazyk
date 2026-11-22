@@ -117,6 +117,7 @@ async function startClient(): Promise<void> {
       fileEvents: [
         vscode.workspace.createFileSystemWatcher('**/*.md'),
         vscode.workspace.createFileSystemWatcher('**/.jazyk/*/{status,build}.yaml'),
+        vscode.workspace.createFileSystemWatcher('**/.jazyk/*/local/build.yaml'),
         vscode.workspace.createFileSystemWatcher('**/.jazyk/jazyk.toml'),
       ],
     },

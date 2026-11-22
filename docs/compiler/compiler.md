@@ -146,11 +146,11 @@ preserve disjoint fields, and report overwrites
 
 ### The ACP bridge
 
-Every session runs as one worker session over the
-[ACP bridge](../frontends/acp.md#worker-sessions): jazyk is the ACP client of one
-configured agent (an external coding agent, or the generic
-[embedded agent](../frontends/acp.md#the-embedded-agent)). All AI work takes this one
-path. The executor is chosen per goal kind or per goal class through
+Native unscoped builds run worker sessions over the
+[ACP bridge](../frontends/acp.md#worker-sessions). Jazyk is the ACP client of the
+configured external agent or [embedded agent](../frontends/acp.md#the-embedded-agent).
+Browser and scoped-workspace builds use the [embedded runtime](./agent-runtime.md)
+in process. The executor is chosen per goal kind or per goal class through
 [`[executors]`](./project-settings.md#executors), so extraction can run on a cheap model
 while GC judgment runs on the strongest one available. An external agent can also drive
 compilation itself by claiming goal batches over

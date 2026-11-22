@@ -11,27 +11,26 @@ JetBrains, or jazyk's own [GUI](./gui.md)). An ACP agent is a coding agent (Open
 Claude Code through `claude-agent-acp`, Codex through `codex-acp`, or jazyk's
 [embedded agent](#the-embedded-agent)).
 
-ACP is the single AI path. Compilation, [binding](../consumers/bind.md),
-[generation](../consumers/gen.md), verification judgment, and chat all run as ACP
-sessions against a configured agent: the `[acp]` profile, or the
-[executor](#executors) an override names for a goal kind or a goal class. Jazyk itself
-never calls a model endpoint outside the embedded agent. [MCP](./mcp.md) stays as the
-tool delivery mechanism into sessions, and as the serving for agents that connect on
-their own.
+Native compilation, [binding](../consumers/bind.md), [generation](../consumers/gen.md),
+verification judgment, and ACP chat use sessions with a configured agent. The
+`[acp]` profile or an [executor](#executors) override selects the agent.
+Browser and scoped-workspace workflows run the
+[embedded agent runtime](../compiler/agent-runtime.md) in process.
+[MCP](./mcp.md) supplies session tools and serves agents that connect directly.
 
 ## Roles
 
 Jazyk takes both protocol roles, depending on the direction:
 
-- Client of the downstream agent. For automated work and for the GUI's chat pane,
-  jazyk spawns the configured agent as a subprocess and drives it: it creates
+- Client of the downstream agent. For native automated work and ACP chat in the GUI,
+  jazyk spawns the configured agent as a subprocess and drives it. It creates
   sessions, sends prompts, and consumes the update stream. ACP agents cannot create
   sessions or send prompts, so the automated path must own the client side.
 - Agent toward the IDE. `jazyk acp` is a stdio process an IDE spawns like any other
   ACP agent. It proxies to the downstream agent and adds jazyk on the way through:
   tool injection, doc edit translation, build status. See [the IDE proxy](#the-ide-proxy).
 
-One process that runs builds holds one connection per downstream agent it drives, with
+An ACP build process holds one connection per downstream agent it drives, with
 several sessions open on it: worker sessions up to the profile's `max_sessions`,
 chat and follow sessions beside them. Nothing arbitrates between processes: a CLI run
 beside a GUI works the same board, and commits synchronize them

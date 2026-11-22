@@ -229,7 +229,7 @@ available ([executors](./control-plane.md#executors)). All optional.
 agent = "embedded"
 
 [executors]
-gc = "claude-code"               # every GC goal kind
+gc = "claude"                    # every GC goal kind
 reconcile-section = "embedded"   # one compile goal kind
 ```
 
@@ -238,8 +238,9 @@ reconcile-section = "embedded"   # one compile goal kind
   `bind`, `generate`, `verify`, `declare-edges`, `dedupe-candidates`, `curate-view`, `split-view`,
   `abstract-entity`; see [goal derivation](./reconciler.md#goal-derivation)) or a goal class
   (`compile`, `gc`). Any other key is a settings error naming the accepted keys.
-- A value is a profile name: `embedded`, or a `[acp.agents.<name>]` profile. A value
-  naming no profile is a settings error naming the profiles that exist.
+- A value names a built-in profile (`embedded`, `claude`, `codex`, or `opencode`)
+  or a profile from `[acp.agents.<name>]`. An unknown name is a settings error
+  naming the available profiles.
 - `ratify` and `answer` run no session and take no executor.
 
 The executor for one batch resolves in this order, first match wins:

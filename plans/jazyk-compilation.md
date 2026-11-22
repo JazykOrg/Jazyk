@@ -83,6 +83,7 @@
 - Completed the Consolidation goal contract at generation 274 and verified that merging preserves sources. The documented tool list now matches the batch scope. Project Settings LLM, ACP, and Executors committed at generation 275, including the documented built-in profile names.
 - Completed Folder at generation 276 with 25 covered sections and one non-normative introduction. Two empty headings serve as navigation. Verified the current UTF-8 source projection and the separate lifecycle audit and open-work records.
 - Checkpointed the Tools introduction and read tools at generation 280. The partial checkpoint closed the original batch and left the untouched Write goal ready for a new claim. Completed the five sections of the diagram-coverage contract at generation 281. Source diagram review goals remain pending.
+- Checkpointed Tools Write at generation 282. Completed all 18 Project Settings sections at generation 284, including task settings, native capabilities, and model API selection.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

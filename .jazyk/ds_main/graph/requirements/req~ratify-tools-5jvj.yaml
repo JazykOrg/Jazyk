@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-tools-5jvj
+statement: Read tools list views and diagram suppression decisions.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/tools
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

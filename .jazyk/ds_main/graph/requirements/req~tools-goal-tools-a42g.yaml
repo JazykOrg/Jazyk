@@ -28,3 +28,6 @@ sources:
         diagnostic naming both sides, the justification as the reason, then marks. A
         pair with no such diagnostic is refused (`no-pair-diagnostic`); a refile after a
         resolve is a `report_diagnostic` call.
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/tools
+  quote: '- `settle_pairs({verdicts: [{goal, verdict, justification, severity?, message?, reasoning?, prompt?}]})`: the batch claim, one entry per pair. `consistent` marks the goal done; `duplicate` merges the pair, returns the survivor ID, and marks the goal done; `contradiction` files `contradiction` with the entry''s `severity`, `message`, and `prompt` and marks, or, when an open `contradiction` already names both sides, lets that one carry the verdict with no second filing and no `severity` or `message` required (the hint names it); an entry may also name `carried_by`, an open contradiction on one side that states the same conflict (one threshold against three statements of the other document is one finding), and that one carries it; `resolved` resolves the pair''s open diagnostic and marks. The session prefers it when it holds several verdicts; `mark_goal_done` still serves a single pair.'

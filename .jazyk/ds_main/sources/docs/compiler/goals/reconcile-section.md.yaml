@@ -481,7 +481,31 @@ coverage:
     state: covered
     note: Quoted requirements req:reconcile-section-created-when-fezz, req:reconcile-section-created-when-nzzt, req:reconcile-section-created-when-2z48, req:reconcile-section-created-when-4nas cover the section’s stated behavior.
     claimedBy: g369
+  /the-reconcile-section-goal/gate:
+    state: covered
+    note: Quoted requirements req:reconcile-section-gate-n7y0, req:reconcile-section-gate-bpqb, req:reconcile-section-gate-6xxd, req:reconcile-section-gate-aq4w cover the section’s stated behavior.
+    claimedBy: g373
+  /the-reconcile-section-goal/hints:
+    state: covered
+    note: Quoted requirements req:reconcile-section-hints-fkz3 cover the section’s stated behavior.
+    claimedBy: g373
+  /the-reconcile-section-goal/incoming-links:
+    state: covered
+    note: Quoted requirements req:reconcile-section-incoming-links-yfdp, req:reconcile-section-incoming-links-sa8k cover the section’s stated behavior.
+    claimedBy: g373
   /the-reconcile-section-goal/readiness:
     state: covered
     note: Quoted requirements req:reconcile-section-readiness-0w10, req:reconcile-section-readiness-p4tz cover the section’s stated behavior.
     claimedBy: g369
+  /the-reconcile-section-goal/tools:
+    state: covered
+    note: Quoted requirements req:reconcile-section-tools-rnjp, req:reconcile-section-tools-a9dv cover the section’s stated behavior.
+    claimedBy: g375
+  /the-reconcile-section-goal/what-the-model-sees:
+    state: covered
+    note: Quoted requirements req:reconcile-section-what-the-model-24e4, req:reconcile-section-what-the-model-5q76 cover the section’s stated behavior.
+    claimedBy: g375
+  /the-reconcile-section-goal/whole-file-inputs:
+    state: covered
+    note: Quoted requirements req:reconcile-section-whole-file-b5mw, req:reconcile-section-whole-file-5a1b cover the section’s stated behavior.
+    claimedBy: g375

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-accept-5d5m
+statement: Rewording opens pair judgment and bind. The accepting commit records touched entity review decisions with the confirmed mention.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/accept
+  quote: 'A requirement whose statement the human reworded opens `rejudge-pair` and `bind` on it. No `review-entity` follows: the accepting commit writes the review decision of each entity it touches, because the person just read the sentence and the mention it adds is the quote they confirmed ([edit paths](../compilation.md#edit-paths)).'

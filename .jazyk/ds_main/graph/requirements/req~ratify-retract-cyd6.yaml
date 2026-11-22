@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-retract-cyd6
+statement: Retract deterministically as ratify, deleting newly invented facts and dependents or restoring previous value and quote for a decreed overwrite.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/retract
+  quote: Choosing retract runs `retract_decree` with reason `retracted`, journaled as `ratify`. A fact created by decree or derivation is deleted, and with it the facts derived from it (those whose `from` names it); a field decreed over a formerly quoted fact returns to the prior value and source recorded in the decree's journal entry ([mutations](../graph.md#mutations)), so its provenance is `quote` again. For a decree this undoes the human's edit; for a derived fact it undoes the session's invention.

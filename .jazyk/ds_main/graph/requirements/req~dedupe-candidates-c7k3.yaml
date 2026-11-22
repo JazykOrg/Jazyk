@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-c7k3
+statement: The pair goal uses smaller entity ID first and waits until both cones have no open/parked compile work, including entity reviews.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal
+  quote: 'Kind: `dedupe-candidates`. Class: GC. Optional: it never blocks convergence and rides in the verdict as `optional`. - Unit: one entity pair. Id: `g:dedupe-candidates:<ent:a>~<ent:b>`, smaller id first. - Ready when no compile goal is open or parked in either entity''s [cone](../reconciler.md#cones) ([readiness](../reconciler.md#readiness)). A pair is judged after both entities'' reviews closed, so the decision sees final definitions and final statement sets.'

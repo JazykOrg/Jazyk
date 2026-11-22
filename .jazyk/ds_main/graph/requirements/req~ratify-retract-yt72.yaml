@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-retract-yt72
+statement: Deletion opens retrace and review for affected references/entities. Later builds can rederive supported facts. A rejected retract leaves all edits uncommitted and no answer recorded.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/retract
+  quote: 'The deletion''s cone opens the usual goals: `retrace` on the views and instances that referenced the fact, `review-entity` on the entities whose facts moved and on the parent that regained the children. The next build re-derives whatever the documents still support. A retract the store refuses lands nothing: the changeset is all or nothing, no answer is recorded on the proposal, and the refusal is the reply, so the proposal stays answerable once the reason is gone.'

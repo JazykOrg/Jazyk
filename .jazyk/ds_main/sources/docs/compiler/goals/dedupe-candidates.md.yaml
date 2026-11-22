@@ -354,3 +354,16 @@ sections:
         into ent:backend", "keep both"), `freeform: true`. The unanswered prompt opens the
         blocked [`answer`](./answer.md) goal, and the answer session applies the ruling.
     hash: d073a8595fba51fb
+coverage:
+  /the-dedupe-candidates-goal:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g377
+  /the-dedupe-candidates-goal/created-when:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g377
+  /the-dedupe-candidates-goal/created-when/the-lookalike-score:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g377

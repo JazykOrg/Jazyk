@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-sxxq
+statement: Pair judgment is mandatory tier two work for one sorted pair of requirement IDs and uses the judgment skill.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 2. - Unit: one pair. Goal id `g:rejudge-pair:req:a~req:b`, the smaller id first, e.g. `g:rejudge-pair:req:orders-6~req:payment-9`. - Skill: [`judgment`](../skills/judgment.md).'

@@ -322,10 +322,34 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human ratification contract this section defines.
     claimedBy: g367
+  /the-ratify-goal/on-status-surfaces:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g372
+  /the-ratify-goal/the-human-path/accept:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g370
+  /the-ratify-goal/the-human-path/give-instructions:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g370
+  /the-ratify-goal/the-human-path/retract:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g370
+  /the-ratify-goal/the-human-path/write-the-sentence-by-hand:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g372
   /the-ratify-goal/the-proposal:
     state: covered
     note: Quoted requirements capture the documented human ratification contract this section defines.
     claimedBy: g367
+  /the-ratify-goal/tools:
+    state: covered
+    note: Quoted requirements capture the documented human ratification contract this section defines.
+    claimedBy: g372
   /the-ratify-goal/what-the-model-sees:
     state: covered
     note: Quoted requirements capture the documented human ratification contract this section defines.

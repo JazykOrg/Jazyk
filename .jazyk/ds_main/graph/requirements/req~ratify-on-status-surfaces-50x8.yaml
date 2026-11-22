@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-on-status-surfaces-50x8
+statement: Count ratification as blocked alongside convergence. CLI shows counts, watch transitions and explain provenance and proposed target.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/on-status-surfaces
+  quote: 'The verdict counts it: `converged, 2 blocked` or `incomplete: ... 2 blocked ...` ([convergence](../compilation.md#convergence)). Blocked goals never block convergence; they ride as counts. - `jazyk compile` prints `N blocked` in its board summary line; `jazyk status` shows the board counts; `jazyk watch` prints one line when the goal opens and one when it resolves; `jazyk explain g:ratify:<id>` says which commit produced the fact, what the proposal is, and where it lands ([CLI](../../frontends/cli.md)).'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:ratify-give-instructions-fr8q
+statement: Treat freeform replies as handling instructions under the ordinary authorized answer path. Can link existing full prose to a pending criterion through update_criterion. Explain gaps and refine unsupported prompts rather than writing instruction text or silently accepting.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/give-instructions
+  quote: 'A freeform reply records `answer.status: handling` and follows the ordinary [answer-session path](./answer.md#reply). Accept and retract remain deterministic. The reply is an instruction to the agent, not replacement prose. "This is already stated, link the existing text" asks the agent to find the supporting passage and link the pending criterion with `update_criterion`, `section`, and `quote`. No document edit is needed for that link. If the prose does not support the whole criterion, the agent explains the gap and refines the question rather than inserting the instruction or silently accepting the proposal. Handling a reply has the same approval and cost rules as other answer sessions.'

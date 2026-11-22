@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-created-when-f4md
+statement: Pair decisions persist across derivations until source statements change in substance. A filed or retained diagnostic carries a diagnosed verdict while both statements still match.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/created-when
+  quote: '`change` is the goal''s identity across re-derivations: a pair judged consistent in one build derives again only when a side changes in substance again, because only then do the decision''s hashes stop matching. ```yaml # Jazyk decision: two requirements judged against each other. Written by jazyk. # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json id: req:orders-6~req:payment-9 verdict: consistent statements: req:orders-6: 9f2c41aa07b3d118 req:payment-9: 41d0e7c2b9aa6f30 ``` A verdict that files or keeps a diagnostic writes the decision with `verdict: diagnosed`: the diagnostic carries the finding, and the pair is not asked again while both statements hold.'

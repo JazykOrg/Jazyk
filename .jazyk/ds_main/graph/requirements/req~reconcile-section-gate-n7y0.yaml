@@ -1,0 +1,28 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-gate-n7y0
+statement: Covered prose needs an anchored requirement or criterion and each added normative line needs staged quote support. Explain non-normative added lines directly in coverage notes.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    The gate holds when all of the following are true for the section, over the store plus
+    what the session has staged:
+
+    - A coverage mark is staged or recorded: `covered`, or `non-normative` with a note
+      ([coverage](../compilation.md#coverage)).
+    - A `covered` prose claim has a requirement or [criterion](../model/criterion.md)
+      sourced from the section, staged in the session or already recorded.
+    - A `covered` claim accounts for every line the edit added (`addedLines` in the
+      goal's `change`, still in the body, prose only: not a heading, a fence, or a line
+      without a letter or digit). A line is accounted for when a quote staged in this
+      session for the section overlaps it (the quote sits inside the line, or the line
+      inside the quote), or when the coverage note repeats the line, saying why it states
+      nothing. A requirement recorded before the edit never accounts for an added line:
+      that is the claim the gate exists to stop (`added-line-unaccounted`). A section
+      edited by adding "Written as separate paragraphs:" above three quoted paragraphs was
+      once marked covered with the note "no new or changed sentences", and the deliverable
+      kept one paragraph per sentence.

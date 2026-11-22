@@ -1,0 +1,23 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-tools-a9dv
+statement: Reconcile leaves judgment, view authoring and anchor placement to their own goals. Refresh or update a valid stale fact, remove a gone one and preview resulting rejudge/retrace work.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/tools
+  quote: |-
+    Deliberately absent: `report_diagnostic` (extraction records, judgment judges),
+    `merge_entities` (a lookalike met here becomes an alias on the existing entity or a
+    finding for `review-entity`), the view tools (diagrams are reviewed after semantic facts are
+    written; curation is [GC](../graph.md#garbage-collection)), `place_anchor` and
+    `orphan_anchor` (alignment's, decided before this goal is ready).
+
+    The stale anchor contract has three outcomes, and the gate accepts nothing else: the
+    fact still stands and the session re-records it with a fresh verbatim quote; the fact
+    changed and the session revises it with the new `statement` and `quote`; the fact is
+    gone and the session deletes it. A revised statement opens `rejudge-pair` goals at
+    commit, and a deleted one opens `retrace` goals on what pointed at it; the tool reply
+    previews both ([bubbling](../reconciler.md#bubbling)).

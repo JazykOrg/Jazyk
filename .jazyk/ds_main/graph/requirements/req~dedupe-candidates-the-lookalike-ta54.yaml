@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-the-lookalike-ta54
+statement: Tokenize entity names and aliases using lowercase, stripped punctuation, stopword removal and crude stems. Weight tokens by holder inverse document frequency capped at one and use weighted Dice overlap. Full-weight sets use ordinary Dice.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/the-lookalike-score
+  quote: '`tokens`: the name and aliases of each entity, lowercased, punctuation stripped, stop words dropped, reduced to crude stems (the suffix stage of the stemmer [pair selection](../reconciler.md#pairs) uses), as one token set per entity. Each token carries a weight, its inverse document frequency over the entity names and aliases in the graph, so a token many names share (`service`, `store`) carries less signal than one two names share. With `E` the entities in the graph and `n` the entities whose token set holds the token: `weight = min(1, ln(1 + E / n) / ln(1 + E / 3))`. A token held by three entities or fewer (`lookalike-distinctive-holders` 3) weighs 1; the weight falls from there. The overlap is the weighted Dice coefficient: twice the weight of the shared tokens over the summed weights of both sets. Sets of full-weight tokens give the plain Dice coefficient, so two names sharing one distinctive token score as they always did.'

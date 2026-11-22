@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-duplicate-9eg1
+statement: Duplicate consolidation merges sources, criteria, edges, and transitions under one immutable survivor ID and redirects the absorbed ID. Inspect authored diagram and suppression facts with their read tools.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/duplicate-consolidation
+  quote: A `duplicate` verdict calls `merge_requirements`. Union all sources and reconcile criteria, edges and transitions. Keep one immutable id and redirect the loser. Cross-document repetition supplies another location on the same obligation. `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

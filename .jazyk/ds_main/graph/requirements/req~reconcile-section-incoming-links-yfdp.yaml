@@ -1,0 +1,20 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-incoming-links-yfdp
+statement: A parent document introduces linked subjects through quotes that name the subject by name or alias. A link alone does not identify a subject.
+entities:
+- ent:compile-goal
+- ent:reconciler
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/incoming-links
+  quote: |-
+    A document set describes one subject by splitting it across files. A parent lists its
+    parts and links to a file per part; the file details the part. The link is what says
+    which entity the file is about, and the parent's session has already recorded it: the
+    list item yielded a requirement, and that requirement introduced the part's entity
+    ([enumerations](../concepts/statements.md#enumerations)). A link introduces an entity
+    only when the sentence carrying it names that entity (its name or an alias in the
+    quote): `[User Management](./user.md)` introduces User Management, while a scene's
+    `setting: the upstairs room` line linking to `settings.md` introduces no Scene, since
+    the sentence's own entity is not what the linked page is about.

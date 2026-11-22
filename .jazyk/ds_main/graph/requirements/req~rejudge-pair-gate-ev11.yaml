@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:rejudge-pair-gate-ev11
+statement: Pair verdict evidence is duplicate, contradiction or consistent. A duplicate requires the staged merge, contradiction needs a supported open diagnostic, and consistent needs any lapsed pair diagnostic resolved. Resolve dead-subject findings and supply a justification.
+entities:
+- ent:requirement
+sources:
+- doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/gate
+  quote: '`mark_goal_done({goal, justification, evidence})` carries `evidence` naming the verdict for the pair. A contradiction may name its carrying diagnostic: ```yaml evidence: {verdict: consistent} evidence: {verdict: duplicate} # staged merge of the pair evidence: {verdict: contradiction, carried_by: diag:contradiction-3} ``` The harness validates the claim over the store plus what the session has staged, and refuses a false one naming the rule: - `verdict` is one of `duplicate`, `contradiction`, `consistent`, handed as `{verdict}` or bare. A claim without one is `bad-evidence`. - `duplicate`: a `merge_requirements` on the two ids is staged (`duplicate-unbacked`). - `contradiction`: an open `contradiction` diagnostic naming both ids is staged or recorded, or the one `carried_by` names is open and names one side, the same threshold conflict across several pairs being one finding (`contradiction-unbacked`). - `consistent`: an open `contradiction` or `duplicate-requirement` diagnostic on the pair, if one exists, is resolved in this session (`pair-diagnostic-open`). A consistent verdict on a sticky pair is a claim that the old finding lapsed, and the diagnostic must say so. - A pair with a subject marked `(deleted)`: the diagnostic naming it is resolved in this session, refiled or not (`dead-subject`). - The justification is present. Brevity is the contract''s demand and the journal records it beside the goal ([journal](../graph.md#journal)).'

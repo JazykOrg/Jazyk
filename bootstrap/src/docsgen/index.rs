@@ -1,4 +1,3 @@
-use super::documents::synthesized_state_view;
 use super::levels::{level_link, level_page, level_targets};
 use super::links::{
     card_path, diagram_rel, embed, github_anchor, over_limit_goal, rel, source_prefix, DOCS_DIR,
@@ -131,24 +130,9 @@ pub(super) fn write_index(store: &Store, dir: &std::path::Path) {
         }
     }
 
-    let mut all_views: Vec<(String, View)> = store
-        .graph
-        .views
-        .iter()
-        .map(|(vid, v)| (vid.clone(), v.clone()))
-        .collect();
-    for m in store.graph.state_machines.values() {
-        let vid = format!("view:state/{}", entity_slug(&m.subject));
-        if !store.graph.views.contains_key(&vid) {
-            if let Some(v) = synthesized_state_view(store, &m.subject) {
-                all_views.push((vid, v));
-            }
-        }
-    }
-    all_views.sort_by(|a, b| a.0.cmp(&b.0));
-    if !all_views.is_empty() {
+    if !store.graph.views.is_empty() {
         idx.push_str("## Views\n\n");
-        for (vid, v) in &all_views {
+        for (vid, v) in &store.graph.views {
             let (svg, puml) = diagram_rel(vid).unwrap_or_default();
             let mut line = format!(
                 "- `{}` ({}) {} · {} members · [svg]({}) · [puml]({})",

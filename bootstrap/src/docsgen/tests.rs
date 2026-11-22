@@ -321,6 +321,21 @@ fn showcase_page_embeds_images_and_cross_links() {
     assert!(!idx.contains("mermaid"), "{}", idx);
     assert!(idx.contains("- [Order](./order.md) `ent:order`"), "{}", idx);
     assert!(idx.contains("`view:usecase/shop`"), "{}", idx);
+
+    assert!(s.graph.views.remove("view:state/order").is_some());
+    assert!(s
+        .graph
+        .state_machines
+        .values()
+        .any(|m| m.subject == "ent:order"));
+    write_all(&s, &gs(&out));
+    let derived = crate::layout::derived_dir(&out);
+    for path in ["docsgen/order.md", "docsgen/index.md"] {
+        let page = crate::vfs::read_to_string(derived.join(path)).unwrap();
+        assert!(!page.contains("view:state/order"), "{}", page);
+        assert!(!page.contains("diagrams/state/order"), "{}", page);
+    }
+    assert!(!derived.join("docsgen/diagrams/state/order.md").vexists());
     crate::vfs::remove_dir_all(&out).ok();
 }
 

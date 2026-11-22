@@ -54,10 +54,10 @@ never bound.
 
 ## Readiness
 
-- Tier 3: ready when no tier 0, 1, or 2 goal is open or parked anywhere on the board
-  ([readiness](../reconciler.md#readiness)). Tiers are global, not cone-scoped: a
-  cone gates GC goals only. The statement must be final before a test encodes it, so
-  every `reconcile-section` and `rejudge-pair` goal runs first.
+- Tier 4 waits for open or parked work in tiers 0, 1, and 2 across the board
+  ([readiness](../reconciler.md#readiness)). Mandatory diagram review for the entity's
+  area also blocks binding. The set needs a source mapping, the requirement needs
+  at least one criterion, and the entity's `derive-criteria` work must finish.
 - The session writes test files into the deliverable, so in `manual` mode the goal is
   `blocked {on: release}` until the generate
   [release](../control-plane.md#modes-and-releases) lands. A blocked goal counts in

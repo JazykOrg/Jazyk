@@ -62,9 +62,9 @@ E.g.:
 
 ## Readiness
 
-- Tier 3: ready when no tier 0, 1, or 2 goal is open or parked and the entity owes
-  no `derive-criteria` ([readiness](../reconciler.md#readiness)). Missing bindings
-  do not delay implementation. The requirements and criteria define the outcome;
+- Tier 4 waits for open or parked work in tiers 0, 1, and 2, the entity's
+  `derive-criteria` work, and mandatory diagram review for its area
+  ([readiness](../reconciler.md#readiness)). Missing bindings do not delay implementation. The requirements and criteria define the outcome;
   the coding agent chooses source, tests, and their development order. Over MCP,
   `begin_generation` refuses an entity whose goal is not ready with the reason
   (`not-ready`). Existing bindings remain available for reuse.

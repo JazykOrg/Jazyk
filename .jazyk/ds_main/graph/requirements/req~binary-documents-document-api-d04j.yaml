@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-document-api-d04j
+statement: Document content GET exposes projection to readers. Text write endpoints refuse DOCX/PDF. Advertise binaryDocuments only where native routes exist; browser-only engine does not.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: '`GET /api/docs/content` exposes the extracted text for read-only consumers. Text write endpoints continue to refuse DOCX and PDF. The capability descriptor exposes `binaryDocuments: true` only where these native routes are available. The browser-only engine does not claim native format support.'

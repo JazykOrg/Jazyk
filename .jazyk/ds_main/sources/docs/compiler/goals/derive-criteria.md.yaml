@@ -184,6 +184,10 @@ coverage:
     state: covered
     note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-readiness-v6f7.
     claimedBy: g290
+  /derive-criteria/tools:
+    state: covered
+    note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-tools-zdd0, req:derive-criteria-tools-2qgg, req:derive-criteria-tools-8y6k.
+    claimedBy: g298
   /derive-criteria/what-the-model-sees:
     state: covered
     note: Criterion derivation behavior covered by verbatim sources for req:derive-criteria-what-the-model-w66v.

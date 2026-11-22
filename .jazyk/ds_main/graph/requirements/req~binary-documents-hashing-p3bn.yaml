@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-hashing-p3bn
+statement: Hash original document bytes for revision, dirtiness and releases. Extracted section hashes drive alignment. Formatting-only changes update inventory without semantic reconciliation when projection remains equal.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/hashing
+  quote: The compiler hashes original bytes for input dirtiness, release gates, and document status. File saves use the same SHA-256 revision. Extracted section hashes drive alignment. Formatting-only changes update the input inventory without forcing semantic reconciliation when the extracted sections are unchanged.

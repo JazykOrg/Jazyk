@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-document-api-z5dv
+statement: Binary projection contains text, ordered blocks, locations and reader limits. Locate a diagnostic only for a unique quote in current revision and keep all unlocated diagnostics.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: The projection carries text, ordered source blocks, source locations, and reader limitations. Diagnostic locations require a unique quote in the current revision. Unlocated diagnostics remain in the list.

@@ -142,3 +142,28 @@ sections:
       See the [operator notes](notes.md).
       ```
     hash: d4fd23b8c35c61cc
+coverage:
+  /binary-documents:
+    state: covered
+    note: Quoted requirements capture the documented binary document obligations this section defines.
+    claimedBy: g296
+  /binary-documents/diagnostics-and-agents:
+    state: covered
+    note: Quoted requirements capture the documented binary document obligations this section defines.
+    claimedBy: g297
+  /binary-documents/document-api:
+    state: covered
+    note: Quoted requirements capture the documented binary document obligations this section defines.
+    claimedBy: g297
+  /binary-documents/hashing:
+    state: covered
+    note: Quoted requirements capture the documented binary document obligations this section defines.
+    claimedBy: g296
+  /binary-documents/native-pdf-runtime:
+    state: covered
+    note: Quoted requirements capture the documented binary document obligations this section defines.
+    claimedBy: g297
+  /binary-documents/projection-structure:
+    state: covered
+    note: Quoted requirements capture the documented binary document obligations this section defines.
+    claimedBy: g296

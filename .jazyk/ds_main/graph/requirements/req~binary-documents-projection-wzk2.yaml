@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-projection-wzk2
+statement: Project DOCX headings to Markdown using the paragraph outline level first, then supported named heading styles. Sections, outline and link checks use that markup.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: 'The DOCX projection writes document structure as Markdown, so sections, the outline, and link checks behave as they do for a Markdown document: - A paragraph with a heading level becomes a Markdown heading of that level. The level comes from the paragraph''s outline level, else from its style (`Title`, `Heading1` to `Heading6`, or a style named `heading N`).'

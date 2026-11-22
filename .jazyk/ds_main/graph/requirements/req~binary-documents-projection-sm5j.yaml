@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:binary-documents-projection-sm5j
+statement: Quote matching in original bytes uses visible text without Markdown heading or link markup. PDF projects neither and leaves annotations to its viewer.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: 'The markup exists only in the projection. A view that locates a quote in the original reads it as visible text: heading markers are dropped and a link reads as its text. The PDF projection carries no heading or link markup. PDF link annotations are a viewer concern.'

@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:derive-criteria-tools-8y6k
+statement: Criterion sessions can read authored views and suppression decisions with list_views and list_diagram_suppressions.
+entities:
+- ent:criterion
+sources:
+- doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/tools
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

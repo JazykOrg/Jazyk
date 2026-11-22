@@ -648,14 +648,14 @@ sections:
       the provenance in the call, `from` naming the target and the requirements and children
       it moves under the new node, `reasoning` the cohesion the split follows. The store
       records what the call carries and never synthesizes `from`; the gate reads `from` off
-      the staged call ([gate](#gate)). No deletes and no merges: an
-      abstraction adds structure and moves detail, and what a merged or dead node needs is
-      [`review-entity`](./review-entity.md)'s or [`retrace`](./retrace.md)'s work. See
+      the staged call ([gate](#gate)). Leave existing entities in place. Entity merges
+      belong to [`review-entity`](./review-entity.md), and broken references belong to
+      [`retrace`](./retrace.md). See
       [write tools](../tools.md#write-tools). The toolset also carries `group_entities` and
       `dissolve_entity`, the tools of the [fan-out variant](#fan-out-tools); under this
       variant `dissolve_entity` on a sub-entity staged this session withdraws it from the
       changeset, the create and every move onto it dropped.
-    hash: 8489005c08662e15
+    hash: ea89081fc86ce561
   /the-abstract-entity-goal/what-the-model-sees:
     title: What the model sees
     kind: heading

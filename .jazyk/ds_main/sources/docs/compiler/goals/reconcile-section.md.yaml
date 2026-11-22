@@ -477,6 +477,10 @@ coverage:
     state: covered
     note: Quoted requirements req:reconcile-section-hax2, req:reconcile-section-fv9r cover the section’s stated behavior.
     claimedBy: g369
+  /the-reconcile-section-goal/concept-extraction:
+    state: covered
+    note: Quoted requirements req:reconcile-section-concept-mxct cover the section’s stated behavior.
+    claimedBy: g379
   /the-reconcile-section-goal/created-when:
     state: covered
     note: Quoted requirements req:reconcile-section-created-when-fezz, req:reconcile-section-created-when-nzzt, req:reconcile-section-created-when-2z48, req:reconcile-section-created-when-4nas cover the section’s stated behavior.

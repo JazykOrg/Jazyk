@@ -97,6 +97,7 @@
 - Completed Workflows at generation 347, Place-anchors at 352, and Review-entity at 357. Updated Review-entity to merge confirmed equivalent requirements with their source evidence. Forwarded the stale review and pair-judgment prompt guidance to the Feedback agent. Answer’s first six sections and Retrace’s first three are reconciled by generation 358.
 - Completed all ten Answer sections at generation 362. In Declare Edges, preserved the documented rule that changes to a requirement’s entities invalidate its nonstructural decision. `bootstrap/src/store/v5.rs` currently persists and compares the normalized statement alone. This can retain a decision after new entity bindings expose an edge. The cardinality prose independently matches the existing parser, including finite count ranges.
 - Completed Declare Edges at generation 368. At generation 369, 735 sections were covered, five were classified non-normative, and 80 reconciliation goals remained. The board also listed 9,554 open pair judgments.
+- Completed Ratify at generation 372 and Rejudge pair at generation 376. In Abstract entity, retained the documented limit checks. The current goal gate validates child fan-out and requirement counts but does not validate a state-machine-only threshold. A focused regression should require a 13-state machine to fall within the cap while preserving the states represented by the moved transitions.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

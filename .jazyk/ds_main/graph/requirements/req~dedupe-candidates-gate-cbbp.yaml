@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-gate-cbbp
+statement: Completion evidence merged or separate can be bare or verdict object. Merged needs staged pair merge with reason; rewire references, aliases, mentions, attributes and redirects, refusing cycles.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/gate
+  quote: 'Merged, or kept with reasoning. At `mark_goal_done`, `evidence` is `merged` or `separate` (bare or as `{verdict}`; anything else is `bad-evidence`), and the harness checks: - `merged`: a staged `merge_entities` names the pair, `keep` and `absorb` in either order, with a `reason` (`merge-unbacked` otherwise). The store rewires every reference, unions aliases, mentions, and attributes, and leaves a redirect from the absorbed id ([mutations](../graph.md#mutations)). A merge that would make the survivor its own ancestor is rejected at staging.'

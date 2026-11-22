@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:dedupe-candidates-gate-0vav
+statement: Prefer keeping separate and filing when evidence is uncertain. Contradictory definitions can fail with goal-failed diagnostic on both entities.
+entities:
+- ent:jazyk
+sources:
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/gate
+  quote: 'The review asymmetry governs the verdict ([the review asymmetry](../concepts/judgment.md#the-review-asymmetry)): a wrong merge destroys information and everything bound to it, and the graph cannot tell afterwards that two concepts were ever there; a missed duplicate leaves two nodes and a finding for the next build. When in doubt, keep both and file. The goal fails (`mark_goal_failed`) when the documents contradict each other about what the two names mean; the failure is a `goal-failed` [diagnostic](../model/diagnostic.md) on both entities ([parked and failed](../reconciler.md#parked-and-failed)).'

@@ -363,7 +363,19 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
     claimedBy: g377
+  /the-dedupe-candidates-goal/created-when/batching:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g378
   /the-dedupe-candidates-goal/created-when/the-lookalike-score:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
     claimedBy: g377
+  /the-dedupe-candidates-goal/created-when/verdicts-are-remembered:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g378
+  /the-dedupe-candidates-goal/gate:
+    state: covered
+    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
+    claimedBy: g378

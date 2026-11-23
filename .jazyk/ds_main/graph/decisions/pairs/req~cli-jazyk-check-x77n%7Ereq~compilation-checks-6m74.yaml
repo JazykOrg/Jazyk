@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-check-x77n~req:compilation-checks-6m74
+verdict: consistent
+statements:
+  req:cli-jazyk-check-x77n: 4d2c7e1df57329e4
+  req:compilation-checks-6m74: b8bb76c2c5fda175

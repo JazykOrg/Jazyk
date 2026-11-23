@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-bthx~req:statements-the-subject-is-zrfg
+verdict: consistent
+statements:
+  req:statements-declarative-prose-bthx: bbdbba941cfb93ca
+  req:statements-the-subject-is-zrfg: 9e81b5f00c063f52

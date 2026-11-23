@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-obligations-and-vwmm~req:statements-the-subject-is-a6cf
+verdict: consistent
+statements:
+  req:statements-obligations-and-vwmm: af14e84e9a8dd838
+  req:statements-the-subject-is-a6cf: b85057b6e41f07e5

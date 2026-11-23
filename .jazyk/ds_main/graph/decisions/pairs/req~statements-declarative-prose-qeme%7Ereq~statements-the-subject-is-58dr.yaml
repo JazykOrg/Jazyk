@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-qeme~req:statements-the-subject-is-58dr
+verdict: consistent
+statements:
+  req:statements-declarative-prose-qeme: 1e6081f09409790c
+  req:statements-the-subject-is-58dr: b31cc947281ed1f4

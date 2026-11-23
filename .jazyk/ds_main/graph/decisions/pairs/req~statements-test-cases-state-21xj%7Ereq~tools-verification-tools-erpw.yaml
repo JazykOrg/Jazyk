@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-test-cases-state-21xj~req:tools-verification-tools-erpw
+verdict: consistent
+statements:
+  req:statements-test-cases-state-21xj: f44ec4d819393ee5
+  req:tools-verification-tools-erpw: 11aa664ae7b14604

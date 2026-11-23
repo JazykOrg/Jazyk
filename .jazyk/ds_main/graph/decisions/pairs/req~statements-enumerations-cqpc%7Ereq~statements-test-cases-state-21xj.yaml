@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-enumerations-cqpc~req:statements-test-cases-state-21xj
+verdict: consistent
+statements:
+  req:statements-enumerations-cqpc: 6127925198d66f68
+  req:statements-test-cases-state-21xj: f44ec4d819393ee5

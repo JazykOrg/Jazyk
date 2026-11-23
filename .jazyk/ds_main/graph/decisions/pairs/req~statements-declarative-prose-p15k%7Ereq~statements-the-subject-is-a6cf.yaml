@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-p15k~req:statements-the-subject-is-a6cf
+verdict: consistent
+statements:
+  req:statements-declarative-prose-p15k: 4a5ed9887fa567ad
+  req:statements-the-subject-is-a6cf: b85057b6e41f07e5

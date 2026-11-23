@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-selected-builds-2gds~req:protocol-compatibility-7qbn
+verdict: consistent
+statements:
+  req:gui-selected-builds-2gds: 8832ea59e6d23ed5
+  req:protocol-compatibility-7qbn: 59a398288432621e

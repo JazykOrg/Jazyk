@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-enumerations-vt9c~req:statements-the-subject-is-c9et
+verdict: consistent
+statements:
+  req:statements-enumerations-vt9c: 3e07025d15ecc7ed
+  req:statements-the-subject-is-c9et: 7c3acd789ab2cf63

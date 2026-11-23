@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-jobs-yyt4~req:gui-selected-builds-h995
+verdict: consistent
+statements:
+  req:gui-jobs-yyt4: f6fbb1339fd88701
+  req:gui-selected-builds-h995: 406bdd9164d02797

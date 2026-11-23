@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-help-j2hs~req:cli-jazyk-test-kty5
+verdict: consistent
+statements:
+  req:cli-help-j2hs: 9920896e5b14c5eb
+  req:cli-jazyk-test-kty5: 9f852c87f49d4955

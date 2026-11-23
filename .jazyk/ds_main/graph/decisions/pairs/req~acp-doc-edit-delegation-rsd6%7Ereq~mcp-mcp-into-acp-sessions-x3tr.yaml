@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-doc-edit-delegation-rsd6~req:mcp-mcp-into-acp-sessions-x3tr
+verdict: consistent
+statements:
+  req:acp-doc-edit-delegation-rsd6: a4643059e5f54131
+  req:mcp-mcp-into-acp-sessions-x3tr: 6ab32d8c5d74acb3

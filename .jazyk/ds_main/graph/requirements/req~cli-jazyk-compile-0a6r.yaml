@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-compile-0a6r
-statement: CLI compile runs ACP sessions under its configured agent profile, with executor-specific concurrency and goal overrides. The process lasts for the run.
+statement: CLI compile runs ACP sessions under its configured agent profile, up to the profile’s concurrency limit. The agent process lasts for the run.
 entities:
 - ent:cli
 sources:

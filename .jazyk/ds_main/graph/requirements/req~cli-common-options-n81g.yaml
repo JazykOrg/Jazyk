@@ -8,3 +8,8 @@ sources:
 - doc: docs/frontends/cli.md
   section: /cli/common-options
   quote: '`--agent NAME`: the [ACP agent profile](../compiler/project-settings.md#acp) to use. - `--llm-base-url URL`: the LLM endpoint (used by the embedded agent).'
+- doc: docs/frontends/cli.md
+  section: /cli/common-options
+  quote: |-
+    - `--model M`: the model to use (used by the embedded agent).
+    - `--api-key K`: sent as a bearer token (used by the embedded agent).

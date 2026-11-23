@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-doc-edit-delegation-rsd6~req:acp-protocol-versions-xsa5
+verdict: consistent
+statements:
+  req:acp-doc-edit-delegation-rsd6: a4643059e5f54131
+  req:acp-protocol-versions-xsa5: 92896f3bea458d15

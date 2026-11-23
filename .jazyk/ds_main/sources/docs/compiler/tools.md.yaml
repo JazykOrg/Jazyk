@@ -801,9 +801,9 @@ sections:
       `upsert_requirement` accepts a section and quote and unions that source on its
       natural-key match. `add_requirement_source` accepts `id`, `section`, and `quote`.
       `remove_requirement_source` accepts `id`, `section`, `quote`, and `reason`.
-      `merge_requirements` accepts `survivor`, `loser`, and `reason`. Source attachment
+      `merge_requirements` accepts `keep`, `absorb`, and `reason`. Source attachment
       and removal preserve obligation hashes. A duplicate pair verdict merges its sides.
-    hash: 373f0d39cea1c3bc
+    hash: 51455ce828867c4f
   /tools/spend-tool:
     title: Spend tool
     kind: heading
@@ -1471,8 +1471,8 @@ coverage:
     claimedBy: g280
   /tools/requirement-source-tools:
     state: covered
-    note: Quoted requirements req:tools-requirement-source-tools-cdtv cover the section’s stated behavior.
-    claimedBy: g314
+    note: The requirement quotes the complete source tool paragraph and records the verified merge parameter names.
+    claimedBy: g430
   /tools/spend-tool:
     state: covered
     note: Quoted requirements req:tools-spend-tool-hp7s, req:tools-spend-tool-k6s0 cover the section’s stated behavior.

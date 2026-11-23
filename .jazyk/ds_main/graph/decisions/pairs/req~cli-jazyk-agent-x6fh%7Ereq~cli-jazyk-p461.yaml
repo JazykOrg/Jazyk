@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-agent-x6fh~req:cli-jazyk-p461
+verdict: consistent
+statements:
+  req:cli-jazyk-agent-x6fh: df7d39c5ae32ba8a
+  req:cli-jazyk-p461: 8b662be60045eb5c

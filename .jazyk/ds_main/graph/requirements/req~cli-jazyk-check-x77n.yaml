@@ -4,7 +4,11 @@ id: req:cli-jazyk-check-x77n
 statement: CLI check runs the compile and check gates for CI. It returns one for incomplete or any open error diagnostic, and zero otherwise.
 entities:
 - ent:cli
+- ent:diagnostic
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-check
   quote: Compile, then exit non-zero if open [diagnostics](../compiler/model.md#node-kinds) of severity `error` exist, the findings of the [checks](../compiler/compilation.md#checks) included. The CI gate. Exit `1` when the build ends `incomplete` or an open `error` diagnostic remains after it, `0` otherwise.
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`jazyk check` exits non-zero when open diagnostics of severity `error` exist.'

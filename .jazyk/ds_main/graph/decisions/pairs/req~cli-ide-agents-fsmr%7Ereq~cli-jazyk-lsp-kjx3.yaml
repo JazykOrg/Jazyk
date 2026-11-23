@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-ide-agents-fsmr~req:cli-jazyk-lsp-kjx3
+verdict: consistent
+statements:
+  req:cli-ide-agents-fsmr: cb6e820d9eb8d3c4
+  req:cli-jazyk-lsp-kjx3: b2a75894adab7d49

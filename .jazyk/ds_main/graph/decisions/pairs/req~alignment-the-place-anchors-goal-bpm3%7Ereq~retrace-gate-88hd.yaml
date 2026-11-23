@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-place-anchors-goal-bpm3~req:retrace-gate-88hd
+verdict: consistent
+statements:
+  req:alignment-the-place-anchors-goal-bpm3: e6a9947491522881
+  req:retrace-gate-88hd: fac7f8df64a04e74

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:cli-jazyk-ripple-g8m2~req:compilation-incremental-builds-s33m
-verdict: consistent
-statements:
-  req:cli-jazyk-ripple-g8m2: a654790381b6eb31
-  req:compilation-incremental-builds-s33m: 04222388ce7140ca

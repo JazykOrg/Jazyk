@@ -1,10 +1,14 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-ripple-kg0d
-statement: Ripple reports derived recomputations alongside journal goals and lists parked or failed goals after the tree. Unknown roots and empty journals exit one.
+statement: Ripple renders journal entries as lines and goals as indented rows with recorded causes and justifications. It reports recomputations alongside the tree, lists parked or failed goals after it, and exits one for unknown roots or empty journals.
 entities:
 - ent:cli
+- ent:build
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-ripple
   quote: 'Every line is a journal entry; every indent is a goal with its cause and justification on record. The `recomputed at commit` line is [derived data](../compiler/graph.md#derived-data) following the requirement without a session. Parked and failed goals print after the tree with their reasons; a build with none says so. Exit codes: `0`; `1` when the root is unknown (no journal entry touched the target, no such generation, no `edit` entry for the document) or the journal is empty.'
+- doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The trace a one-sentence edit leaves (`orders.md`: "held orders expire after 21 days" becomes "30 days"), as [`jazyk ripple`](../frontends/cli.md#jazyk-ripple) renders it: ``` edit g87 docs/orders.md#/orders/holds (human) └─ reconcile-section docs/orders.md#/orders/holds g88: req:orders-6 revised (quote, statement, transition guard) │ recomputed at commit: sm:order (held→expired guard), view:sequence/holds ├─ rejudge-pair req:orders-6~req:payment-9 g89: consistent └─ bind req:orders-6 g90: row stale (requirement-changed), test rewritten, no file implements 30 days → unimplemented └─ generate ent:order g91: files rewritten └─ verify req:orders-6 g92: pass gc: no goals derived converged: 4 sessions, 2 recomputes, 29k tokens ``` Every line is a journal entry; every indent is a goal with its cause and justification on record.'

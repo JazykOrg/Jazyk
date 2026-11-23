@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-v2cg~req:compilation-a-build-d05r
+verdict: consistent
+statements:
+  req:alignment-v2cg: 9c258fcc41f3a9ce
+  req:compilation-a-build-d05r: d5e986d9e42e4bd1

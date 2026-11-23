@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-what-applies-and-what-173b~req:graph-validation-gates-dkw5
+verdict: consistent
+statements:
+  req:alignment-what-applies-and-what-173b: 4ffe30a0567a9c30
+  req:graph-validation-gates-dkw5: e761d0a4bf1c1ac5

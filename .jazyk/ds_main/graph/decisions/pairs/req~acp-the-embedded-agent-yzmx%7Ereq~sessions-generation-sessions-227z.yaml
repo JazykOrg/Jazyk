@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-yzmx~req:sessions-generation-sessions-227z
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-yzmx: fd6beefa89bfd1ca
+  req:sessions-generation-sessions-227z: 8defffbf1bb502b2

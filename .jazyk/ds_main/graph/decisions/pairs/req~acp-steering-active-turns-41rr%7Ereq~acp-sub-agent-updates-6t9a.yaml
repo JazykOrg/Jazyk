@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-steering-active-turns-41rr~req:acp-sub-agent-updates-6t9a
+verdict: consistent
+statements:
+  req:acp-steering-active-turns-41rr: 9f7ea9800e8f087b
+  req:acp-sub-agent-updates-6t9a: 3451a4e620fa6dff

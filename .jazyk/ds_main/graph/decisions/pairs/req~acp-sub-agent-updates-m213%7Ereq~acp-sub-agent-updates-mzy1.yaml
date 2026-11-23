@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sub-agent-updates-m213~req:acp-sub-agent-updates-mzy1
+verdict: consistent
+statements:
+  req:acp-sub-agent-updates-m213: ff97d5a523a36757
+  req:acp-sub-agent-updates-mzy1: 273fe3ef583256f2

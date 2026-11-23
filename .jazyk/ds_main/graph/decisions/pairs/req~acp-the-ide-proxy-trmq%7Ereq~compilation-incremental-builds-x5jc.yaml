@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-ide-proxy-trmq~req:compilation-incremental-builds-x5jc
+verdict: consistent
+statements:
+  req:acp-the-ide-proxy-trmq: d0653ba8cb292163
+  req:compilation-incremental-builds-x5jc: 9092f24ac710993b

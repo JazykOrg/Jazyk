@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-74x6~req:live-preview-k9vs
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-74x6: 34e160ccfab1ad5d
+  req:live-preview-k9vs: ee8a3f15b7d4bbb2

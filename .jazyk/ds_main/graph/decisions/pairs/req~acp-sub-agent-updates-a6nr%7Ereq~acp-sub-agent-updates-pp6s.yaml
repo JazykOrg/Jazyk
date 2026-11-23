@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sub-agent-updates-a6nr~req:acp-sub-agent-updates-pp6s
+verdict: consistent
+statements:
+  req:acp-sub-agent-updates-a6nr: e21d819c00025d1e
+  req:acp-sub-agent-updates-pp6s: d2edb5c95251b4f3

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-registry-9tx4~req:graph-the-registry-jmdm
+verdict: consistent
+statements:
+  req:graph-the-registry-9tx4: 09631520777a5616
+  req:graph-the-registry-jmdm: de655d0c1f3b64ad

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-c16c~req:review-entity-gate-xkrb
+verdict: consistent
+statements:
+  req:graph-mutations-c16c: 6051137e6497c196
+  req:review-entity-gate-xkrb: ee69b3cfa8724ad7

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-nfqc~req:sessions-staged-mutations-h6yt
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-nfqc: 2b01b6a3fd7d49f3
+  req:sessions-staged-mutations-h6yt: 5a9023f0b80ec155

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-xj51~req:compiler-the-serving-5fjg
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-xj51: 42fcb1e34bfa9143
+  req:compiler-the-serving-5fjg: 56b9733f2cb602ea

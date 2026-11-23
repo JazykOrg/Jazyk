@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-changesets-9z20~req:live-preview-dd9t
+verdict: consistent
+statements:
+  req:graph-changesets-9z20: 147e3084ee270334
+  req:live-preview-dd9t: a54cbdd1df46c43e

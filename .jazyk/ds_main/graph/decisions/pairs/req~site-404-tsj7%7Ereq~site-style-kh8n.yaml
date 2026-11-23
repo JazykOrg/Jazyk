@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:site-404-tsj7~req:site-style-kh8n
+verdict: consistent
+statements:
+  req:site-404-tsj7: 02b9319dfca04558
+  req:site-style-kh8n: a15b545d1bc0f4f2

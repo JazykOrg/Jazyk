@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-qyw0~req:reconciler-dirty-set-nkz4
+verdict: consistent
+statements:
+  req:graph-change-records-qyw0: 4940712c2c0abedd
+  req:reconciler-dirty-set-nkz4: 85cde004cfdfe90a

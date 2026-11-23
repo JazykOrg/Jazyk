@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:section-cyty~req:section-fields-687v
+verdict: consistent
+statements:
+  req:section-cyty: e7ccc6c5a348acd1
+  req:section-fields-687v: 9dd3f5c7da99bf4f

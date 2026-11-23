@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pm-gwk0~req:pm-stable-ids-are-the-mcfh
+verdict: consistent
+statements:
+  req:pm-gwk0: e1cc0c7cf6f342e9
+  req:pm-stable-ids-are-the-mcfh: 7c7590e7c0b5ca73

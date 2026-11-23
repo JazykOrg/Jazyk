@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-commands-0d33~req:lsp-rebuilds-and-refresh-tq29
+verdict: consistent
+statements:
+  req:lsp-commands-0d33: 880608283f103575
+  req:lsp-rebuilds-and-refresh-tq29: 47c1d313b0c8aa6c

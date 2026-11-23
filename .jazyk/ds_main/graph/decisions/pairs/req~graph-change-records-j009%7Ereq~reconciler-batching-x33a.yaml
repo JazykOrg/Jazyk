@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-j009~req:reconciler-batching-x33a
+verdict: consistent
+statements:
+  req:graph-change-records-j009: 633c3cf6dd0e460e
+  req:reconciler-batching-x33a: ce8d6ec1a65edb1d

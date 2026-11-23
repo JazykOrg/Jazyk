@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pm-graph-to-tracker-items-k1df~req:pm-graph-to-tracker-items-mbem
+verdict: consistent
+statements:
+  req:pm-graph-to-tracker-items-k1df: 919766399a146658
+  req:pm-graph-to-tracker-items-mbem: 86068d52922f908e

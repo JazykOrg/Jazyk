@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-build-s-progress-91bx~req:graph-a-build-s-progress-fv8m
+verdict: consistent
+statements:
+  req:graph-a-build-s-progress-91bx: 870311ce585ce3eb
+  req:graph-a-build-s-progress-fv8m: 4194240ebc75aaa3

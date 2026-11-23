@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-changesets-01d6~req:graph-writes-and-unreadable-8jd5
+verdict: consistent
+statements:
+  req:graph-changesets-01d6: 08dee448c8f1ba81
+  req:graph-writes-and-unreadable-8jd5: e6fb84e4c72e894b

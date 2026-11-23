@@ -236,10 +236,12 @@ changes `local/build.yaml` (its generation moves), so the commit point is always
 written after the files it covers. A reader's generation check stays sound: an
 unchanged file reads the same before and after the commit.
 
-A file that exists but does not parse makes the store read-only. The load reports the
-file and the parse error, reads continue with what did parse, and every writer
-(`apply`, the sweep, a verdict write, a persisting alignment) refuses with
-`store-unreadable` naming the file until it is repaired or removed. A node file is never
+An existing file that does not parse during store load makes the store read-only.
+The load reports the file and the parse error, reads continue with what did parse,
+and every writer (`apply`, the sweep, a verdict write, a persisting alignment)
+refuses with `store-unreadable` naming the file until it is repaired or removed.
+Unreadable journal entries follow the [journal recovery rule](#journal).
+A node file is never
 read as empty because it failed to parse: that would let the next commit overwrite it,
 and the sweep would collect the requirements of a document whose record did not load.
 

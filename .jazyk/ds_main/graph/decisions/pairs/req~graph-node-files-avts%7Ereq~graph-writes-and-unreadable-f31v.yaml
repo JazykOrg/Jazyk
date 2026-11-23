@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-node-files-avts~req:graph-writes-and-unreadable-f31v
-verdict: consistent
-statements:
-  req:graph-node-files-avts: 4ec7809dfdd34c4d
-  req:graph-writes-and-unreadable-f31v: cc024ce62c28cf2d

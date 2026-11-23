@@ -126,6 +126,7 @@
 - Reached 2,393 committed verdicts through generation 471, with 8,930 open pairs. Build’s atomic changeset and commit-synchronization merges saved both source sets and all 60 unaffected decisions. Graph Store consolidated the obsolete-facets contract while preserving the version 6 upgrade and earlier archive rules. One unrelated gate resolution did not persist as a decision file and was absent from the current ready batches. Its endpoints stayed intact.
 - Reached 2,526 committed verdicts through generation 474, with 8,855 open pairs. ACP, Graph Store, and the browser each saved verified decision files. The completed browser batch exposed a further 61 ready comparisons in that locality.
 - Reached 2,716 committed verdicts through generation 477. ACP saved 62, Graph Store 66, and the browser 62. The Graph Store audit identified that unreadable store files and torn journal entries have different failure handling. Existing tests verify the nonfatal torn-entry path.
+- Clarified Graph Writes so read-only handling applies to a parse error during store load and unreadable journal entries follow their documented recovery rule. Relocated the anchor at generation 480 and reconciled the original ID at 481. No section or anchor goals remain, and 8,765 pair goals are open.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-init-cdyd~req:cli-jazyk-mx3g
+verdict: consistent
+statements:
+  req:cli-jazyk-init-cdyd: f1bcb04746edcc25
+  req:cli-jazyk-mx3g: 1ffd9aeb220ab2d1

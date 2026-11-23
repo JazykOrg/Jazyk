@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-triggering-katg~req:decompile-triggering-v3xg
+verdict: consistent
+statements:
+  req:decompile-triggering-katg: 030eabb41123ef12
+  req:decompile-triggering-v3xg: ada8089f424fa36c

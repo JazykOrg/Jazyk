@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-fields-taxk~req:statements-what-statements-do-axv2
+verdict: consistent
+statements:
+  req:requirement-fields-taxk: eaf04bc5206dd33e
+  req:statements-what-statements-do-axv2: 1a9db2b57a5b4cbe

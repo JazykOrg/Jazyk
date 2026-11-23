@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-backends-and-capabilities-vfrs~req:gui-product-file-markings-qcgd
+verdict: consistent
+statements:
+  req:gui-backends-and-capabilities-vfrs: 490fd106a513b510
+  req:gui-product-file-markings-qcgd: 84bc53f4293c2a01

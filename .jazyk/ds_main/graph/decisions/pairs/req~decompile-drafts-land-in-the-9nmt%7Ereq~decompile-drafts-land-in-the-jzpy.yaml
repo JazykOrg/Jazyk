@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-drafts-land-in-the-9nmt~req:decompile-drafts-land-in-the-jzpy
+verdict: consistent
+statements:
+  req:decompile-drafts-land-in-the-9nmt: 89f5c68ec1ee67e9
+  req:decompile-drafts-land-in-the-jzpy: 8ce47c76c58fb283

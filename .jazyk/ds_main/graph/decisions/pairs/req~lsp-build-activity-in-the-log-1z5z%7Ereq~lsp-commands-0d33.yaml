@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-build-activity-in-the-log-1z5z~req:lsp-commands-0d33
+verdict: consistent
+statements:
+  req:lsp-build-activity-in-the-log-1z5z: 52a9ceeac00cf49b
+  req:lsp-commands-0d33: 880608283f103575

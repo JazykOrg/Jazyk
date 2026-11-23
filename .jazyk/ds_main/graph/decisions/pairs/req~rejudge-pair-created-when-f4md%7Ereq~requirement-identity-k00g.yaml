@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-created-when-f4md~req:requirement-identity-k00g
+verdict: consistent
+statements:
+  req:rejudge-pair-created-when-f4md: 823b976da6cf79e5
+  req:requirement-identity-k00g: 39c196817a8c7ebb

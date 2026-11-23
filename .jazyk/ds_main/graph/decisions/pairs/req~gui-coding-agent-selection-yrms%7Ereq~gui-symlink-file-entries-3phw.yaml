@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-coding-agent-selection-yrms~req:gui-symlink-file-entries-3phw
+verdict: consistent
+statements:
+  req:gui-coding-agent-selection-yrms: fcfdeabb4d770389
+  req:gui-symlink-file-entries-3phw: 8609e6df26a9f006

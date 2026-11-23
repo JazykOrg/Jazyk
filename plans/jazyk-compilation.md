@@ -136,6 +136,7 @@
 - Reached 4,079 recorded verdicts through generation 502, with 7,931 open pair goals. The full GUI batch saved all 75 verdicts. Loaded-context recovered its expired lease without restaging and verified all 47 decision files after replay over the GUI checkpoint.
 - Reached 4,264 recorded verdicts through generation 505, with 7,786 open pairs. Graph Store saved 36, GUI saved 71, and the Requirement batch saved 78. Independent readback verified every decision in those checkpoints.
 - Reached 4,406 recorded verdicts through generation 507, with 7,710 open pairs. GUI consolidated duplicate descriptions of the `agents` event, preserving the complete-list payload, the appearance/state/removal conditions and both existing quotes. All 66 unaffected GUI decisions and 75 disjoint Requirement decisions persisted.
+- Reached 4,601 recorded verdicts through generation 510. Decompilation saved 69, GUI saved 75, and Requirement saved 51. Readback verified all decisions across these three checkpoints and no overwrites were reported.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

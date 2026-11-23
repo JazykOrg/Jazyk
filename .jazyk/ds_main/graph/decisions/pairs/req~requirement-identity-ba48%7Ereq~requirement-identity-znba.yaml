@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-identity-ba48~req:requirement-identity-znba
+verdict: consistent
+statements:
+  req:requirement-identity-ba48: b5f049722e844e9f
+  req:requirement-identity-znba: e413470f6f672078

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-node-files-0wva~req:jazyk-folder-obsolete-fp1a
-verdict: consistent
-statements:
-  req:graph-node-files-0wva: c6cf1e4d313c7921
-  req:jazyk-folder-obsolete-fp1a: 25d1821d40f6f3e1

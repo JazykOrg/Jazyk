@@ -5,7 +5,11 @@ statement: Sessions run up to the executor max_sessions while builds and agents 
 entities:
 - ent:build
 - ent:session
+- ent:scheduler
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/a-build
   quote: Sessions run concurrently, up to the executor's `max_sessions`, and builds run beside each other and beside agents; commits are the only synchronization ([concurrent work](./control-plane.md#concurrent-work)).
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: Sessions run concurrently, synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)).

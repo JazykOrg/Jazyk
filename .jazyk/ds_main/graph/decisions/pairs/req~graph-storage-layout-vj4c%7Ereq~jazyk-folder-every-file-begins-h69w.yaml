@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-vj4c~req:jazyk-folder-every-file-begins-h69w
+verdict: consistent
+statements:
+  req:graph-storage-layout-vj4c: 03b747ccb9e166f2
+  req:jazyk-folder-every-file-begins-h69w: 32064e86ba58c39e

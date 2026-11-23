@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-store-version-a5nx~req:graph-writes-and-unreadable-r477
+verdict: consistent
+statements:
+  req:graph-store-version-a5nx: 186c83cbfb76862a
+  req:graph-writes-and-unreadable-r477: 28d266d6f3af8b97

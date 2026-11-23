@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-gn4d~req:jazyk-folder-local-set-files-a02d
+verdict: consistent
+statements:
+  req:graph-storage-layout-gn4d: 0c56fc315ab18aa5
+  req:jazyk-folder-local-set-files-a02d: 9314afdcba7aba5f

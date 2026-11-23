@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-registration-03xp~req:agent-runtime-compaction-ztaf
+verdict: consistent
+statements:
+  req:acp-registration-03xp: 920bdd7985ab67c5
+  req:agent-runtime-compaction-ztaf: 5957d1e74387df37

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-tabp~req:view-kinds-c0s4
+verdict: consistent
+statements:
+  req:graph-node-files-tabp: c32a997393ac9411
+  req:view-kinds-c0s4: f744af65b3904707

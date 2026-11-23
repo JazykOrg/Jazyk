@@ -1,7 +1,7 @@
 # Jazyk decision: two requirements judged against each other. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-mutations-c16c~req:scopes-scope-in-the-natural-key-a4zy
+id: req:graph-node-files-tabp~req:jazyk-folder-diagram-decisions-7pgp
 verdict: consistent
 statements:
-  req:graph-mutations-c16c: cebcf7f9c910fab0
-  req:scopes-scope-in-the-natural-key-a4zy: 8249b8b3628e8db6
+  req:graph-node-files-tabp: c32a997393ac9411
+  req:jazyk-folder-diagram-decisions-7pgp: 8130b0b588912e32

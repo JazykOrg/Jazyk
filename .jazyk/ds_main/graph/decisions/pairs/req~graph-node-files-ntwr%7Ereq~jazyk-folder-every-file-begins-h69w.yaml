@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-ntwr~req:jazyk-folder-every-file-begins-h69w
+verdict: consistent
+statements:
+  req:graph-node-files-ntwr: 7bcb37812c86dc81
+  req:jazyk-folder-every-file-begins-h69w: 32064e86ba58c39e

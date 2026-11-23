@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-session-store-4mm3~req:acp-session-store-fxky
+verdict: consistent
+statements:
+  req:acp-session-store-4mm3: 314dcb32771fc6fb
+  req:acp-session-store-fxky: 8182759acae1b4bc

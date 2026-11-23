@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-ntwr~req:jazyk-folder-graph-kind-id-yaml-mwaf
+verdict: consistent
+statements:
+  req:graph-node-files-ntwr: 7bcb37812c86dc81
+  req:jazyk-folder-graph-kind-id-yaml-mwaf: 8741b2fe2f9d6b8f

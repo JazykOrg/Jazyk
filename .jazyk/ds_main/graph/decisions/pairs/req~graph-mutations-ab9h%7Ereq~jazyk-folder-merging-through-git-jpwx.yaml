@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-ab9h~req:jazyk-folder-merging-through-git-jpwx
+verdict: consistent
+statements:
+  req:graph-mutations-ab9h: c88b3ece9ee5fcdb
+  req:jazyk-folder-merging-through-git-jpwx: 59af47b94d013700

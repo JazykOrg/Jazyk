@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-6e4y~req:graph-writes-and-unreadable-bx7s
+verdict: consistent
+statements:
+  req:graph-mutations-6e4y: 87d10f844b1f5c31
+  req:graph-writes-and-unreadable-bx7s: c55bbc216cc24126

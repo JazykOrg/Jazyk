@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-avts~req:identity-m5e1
+verdict: consistent
+statements:
+  req:graph-node-files-avts: 4ec7809dfdd34c4d
+  req:identity-m5e1: f0859bff2606229e

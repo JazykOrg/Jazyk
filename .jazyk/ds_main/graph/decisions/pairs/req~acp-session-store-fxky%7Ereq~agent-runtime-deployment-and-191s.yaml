@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-session-store-fxky~req:agent-runtime-deployment-and-191s
+verdict: consistent
+statements:
+  req:acp-session-store-fxky: 8182759acae1b4bc
+  req:agent-runtime-deployment-and-191s: 8a73af89f8910e28

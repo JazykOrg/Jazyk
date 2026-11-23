@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-tabp~req:identity-identity-of-derived-pj3q
+verdict: consistent
+statements:
+  req:graph-node-files-tabp: c32a997393ac9411
+  req:identity-identity-of-derived-pj3q: 02e62c8701dee582

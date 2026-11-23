@@ -1,7 +1,7 @@
 # Jazyk decision: two requirements judged against each other. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-phases-c0ve~req:identity-the-natural-key-under-t9k6
+id: req:acp-roles-f1be~req:acp-session-store-cjvy
 verdict: consistent
 statements:
-  req:alignment-phases-c0ve: 022f1b991ed144b0
-  req:identity-the-natural-key-under-t9k6: ba577b2dbd59f2a6
+  req:acp-roles-f1be: 683c8fab75c76388
+  req:acp-session-store-cjvy: d883a1dab096b846

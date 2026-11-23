@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-2b6s~req:graph-obsolete-requirement-jy72
+verdict: consistent
+statements:
+  req:graph-node-files-2b6s: b39d93ceea7928e6
+  req:graph-obsolete-requirement-jy72: c122f918de9f4395

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-0699~req:model-node-kinds-3tbz
+verdict: consistent
+statements:
+  req:graph-storage-layout-0699: 9f0445bdc942bcf6
+  req:model-node-kinds-3tbz: 095323f9bb38394d

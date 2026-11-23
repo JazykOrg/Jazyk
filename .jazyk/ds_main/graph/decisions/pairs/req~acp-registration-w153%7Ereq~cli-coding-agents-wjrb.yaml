@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-registration-w153~req:cli-coding-agents-wjrb
+verdict: consistent
+statements:
+  req:acp-registration-w153: 59e1178dd8199a7a
+  req:cli-coding-agents-wjrb: 3111e9410542b9a8

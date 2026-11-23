@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-created-when-d0cd~req:answer-on-status-surfaces-22za
+verdict: consistent
+statements:
+  req:answer-created-when-d0cd: a9c5d21ec74fb523
+  req:answer-on-status-surfaces-22za: 24123143dfeeb312

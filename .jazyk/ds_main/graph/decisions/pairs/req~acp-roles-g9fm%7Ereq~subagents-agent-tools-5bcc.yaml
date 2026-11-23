@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-roles-g9fm~req:subagents-agent-tools-5bcc
+verdict: consistent
+statements:
+  req:acp-roles-g9fm: 100f4fac6eac92ad
+  req:subagents-agent-tools-5bcc: 7ae60fbe7d93e969

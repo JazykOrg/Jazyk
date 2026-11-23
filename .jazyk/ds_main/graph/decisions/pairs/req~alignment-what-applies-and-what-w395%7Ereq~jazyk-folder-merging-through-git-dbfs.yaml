@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-what-applies-and-what-w395~req:jazyk-folder-merging-through-git-dbfs
+verdict: consistent
+statements:
+  req:alignment-what-applies-and-what-w395: 64086e992253d29c
+  req:jazyk-folder-merging-through-git-dbfs: 9aec25fb03f65bd7

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-protocol-versions-h3q6~req:mcp-compilation-over-mcp-97f3
+verdict: consistent
+statements:
+  req:acp-protocol-versions-h3q6: d13fa15c60d5c33a
+  req:mcp-compilation-over-mcp-97f3: 0c34bce26bc88d82

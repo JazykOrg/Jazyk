@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-roles-skmy~req:agent-runtime-deployment-and-9wte
+verdict: consistent
+statements:
+  req:acp-roles-skmy: 1da128bdb0e6e740
+  req:agent-runtime-deployment-and-9wte: 0cb93936b5dd00ff

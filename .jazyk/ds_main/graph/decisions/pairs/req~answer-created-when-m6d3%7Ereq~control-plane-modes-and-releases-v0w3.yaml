@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-created-when-m6d3~req:control-plane-modes-and-releases-v0w3
+verdict: consistent
+statements:
+  req:answer-created-when-m6d3: 8cfc68c005b415cb
+  req:control-plane-modes-and-releases-v0w3: 83759b833ce14c18

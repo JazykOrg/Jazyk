@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-s4rf~req:acp-the-ide-proxy-j2av
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-s4rf: 71716dae50dff3bd
+  req:acp-the-ide-proxy-j2av: 3f589b42bd4548b0

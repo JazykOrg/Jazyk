@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-70y8~req:graph-writes-and-unreadable-re84
+verdict: consistent
+statements:
+  req:graph-derived-data-70y8: aa2cb6b196c100be
+  req:graph-writes-and-unreadable-re84: dca3fd50638c4171

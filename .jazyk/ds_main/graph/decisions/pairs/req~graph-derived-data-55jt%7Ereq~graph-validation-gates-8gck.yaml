@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-55jt~req:graph-validation-gates-8gck
+verdict: consistent
+statements:
+  req:graph-derived-data-55jt: 6c8079ed65aaee3c
+  req:graph-validation-gates-8gck: 059cf31ae5ceb2b7

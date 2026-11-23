@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-scoped-test-artifacts-40y7~req:gui-workflow-jobs-1m78
+verdict: consistent
+statements:
+  req:gui-scoped-test-artifacts-40y7: e433366edb60d7d0
+  req:gui-workflow-jobs-1m78: 8395e2abfe10cfeb

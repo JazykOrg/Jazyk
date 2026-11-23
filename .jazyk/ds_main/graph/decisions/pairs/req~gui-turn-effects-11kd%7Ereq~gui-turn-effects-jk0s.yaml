@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-turn-effects-11kd~req:gui-turn-effects-jk0s
+verdict: consistent
+statements:
+  req:gui-turn-effects-11kd: 51fa41b33de20b2a
+  req:gui-turn-effects-jk0s: 320a2b113c865416

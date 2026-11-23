@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-mmtb~req:gui-events-ar9n
+verdict: consistent
+statements:
+  req:acp-slash-commands-mmtb: 4e5e41ae23fe0c1c
+  req:gui-events-ar9n: 4975041157ca6e3a

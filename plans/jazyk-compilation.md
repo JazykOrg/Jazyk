@@ -127,6 +127,7 @@
 - Reached 2,526 committed verdicts through generation 474, with 8,855 open pairs. ACP, Graph Store, and the browser each saved verified decision files. The completed browser batch exposed a further 61 ready comparisons in that locality.
 - Reached 2,716 committed verdicts through generation 477. ACP saved 62, Graph Store 66, and the browser 62. The Graph Store audit identified that unreadable store files and torn journal entries have different failure handling. Existing tests verify the nonfatal torn-entry path.
 - Clarified Graph Writes so read-only handling applies to a parse error during store load and unreadable journal entries follow their documented recovery rule. Relocated the anchor at generation 480 and reconciled the original ID at 481. No section or anchor goals remain, and 8,765 pair goals are open.
+- Reached 2,902 committed verdicts through generation 484, with 8,641 open pairs. GUI recovered its same-owner lease after verifying zero previous outcomes and then saved 78 verified decisions. Graph Store saved 56, including the rejudged Journal and Graph Writes pair confirmed by the full board.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

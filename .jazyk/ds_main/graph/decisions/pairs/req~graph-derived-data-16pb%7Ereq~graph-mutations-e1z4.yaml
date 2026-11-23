@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-16pb~req:graph-mutations-e1z4
+verdict: consistent
+statements:
+  req:graph-derived-data-16pb: 4a6fbb9d8a2d371f
+  req:graph-mutations-e1z4: 7fa8afa72b7076d9

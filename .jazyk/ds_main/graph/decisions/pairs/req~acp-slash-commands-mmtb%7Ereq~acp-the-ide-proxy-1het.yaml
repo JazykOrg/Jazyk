@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-mmtb~req:acp-the-ide-proxy-1het
+verdict: consistent
+statements:
+  req:acp-slash-commands-mmtb: 4e5e41ae23fe0c1c
+  req:acp-the-ide-proxy-1het: 9556083d51bac45f

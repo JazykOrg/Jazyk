@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-hwr8~req:gui-symlink-file-entries-3phw
+verdict: consistent
+statements:
+  req:gui-api-hwr8: fd7d3d2288d537e0
+  req:gui-symlink-file-entries-3phw: 8609e6df26a9f006

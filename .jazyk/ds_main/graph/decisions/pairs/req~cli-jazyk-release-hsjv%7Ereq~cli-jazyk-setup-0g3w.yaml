@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-release-hsjv~req:cli-jazyk-setup-0g3w
+verdict: consistent
+statements:
+  req:cli-jazyk-release-hsjv: d0234debdbf190c4
+  req:cli-jazyk-setup-0g3w: 1af263971d3901dc

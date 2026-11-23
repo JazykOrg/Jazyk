@@ -6,6 +6,7 @@ entities:
 - ent:jazyk
 - ent:reconciler
 - ent:session
+- ent:build
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works
@@ -16,3 +17,6 @@ sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile
   quote: 'An immediately repeated `jazyk compile` prints `compile: 0 goals` and the verdict, and makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-builds)).'
+- doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: A rebuild with no changes derives zero goals and makes zero LLM calls.

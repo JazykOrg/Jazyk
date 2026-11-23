@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-ss64~req:model-ec3f
+verdict: consistent
+statements:
+  req:graph-mutations-ss64: a83ec5befc313ecf
+  req:model-ec3f: 32b88deacef192f6

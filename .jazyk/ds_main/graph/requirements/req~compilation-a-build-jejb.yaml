@@ -10,3 +10,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/a-build
   quote: The [scheduler](./reconciler.md#scheduling) takes the highest ready tier, groups goals by locality, fills one batch under the context budget, and runs one [session](./sessions.md) for it.
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: 'The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness), open goals grouped by [locality](./reconciler.md#batching) (one document, one entity neighborhood, one view), filled until the context budget says stop.'

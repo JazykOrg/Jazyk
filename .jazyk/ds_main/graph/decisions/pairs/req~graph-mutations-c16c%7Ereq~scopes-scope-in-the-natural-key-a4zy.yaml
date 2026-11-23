@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-mutations-c16c~req:scopes-scope-in-the-natural-key-a4zy
+verdict: consistent
+statements:
+  req:graph-mutations-c16c: cebcf7f9c910fab0
+  req:scopes-scope-in-the-natural-key-a4zy: 8249b8b3628e8db6

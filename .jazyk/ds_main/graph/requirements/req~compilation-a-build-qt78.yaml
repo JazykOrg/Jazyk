@@ -12,3 +12,6 @@ sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler
   quote: 'Initial compilation is not a special case: it is reconciliation against an empty graph.'
+- doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: graph. The first build reconciles against an empty graph.

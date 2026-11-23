@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-native-chat-sign-in-cwg8~req:acp-the-embedded-agent-s5dz
+verdict: consistent
+statements:
+  req:acp-native-chat-sign-in-cwg8: f81d4c0c78a94db6
+  req:acp-the-embedded-agent-s5dz: 32dc274422e87f61

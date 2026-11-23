@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-s65y~req:sessions-anatomy-szf3
+verdict: consistent
+statements:
+  req:compilation-a-build-s65y: 00e25e2d20483f88
+  req:sessions-anatomy-szf3: 22b232d593a8fe9d

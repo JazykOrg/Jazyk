@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-independent-x9qq~req:alignment-what-applies-and-what-97k2
+verdict: consistent
+statements:
+  req:alignment-independent-x9qq: cf91e981c7a9883c
+  req:alignment-what-applies-and-what-97k2: 255e672e49a025c7

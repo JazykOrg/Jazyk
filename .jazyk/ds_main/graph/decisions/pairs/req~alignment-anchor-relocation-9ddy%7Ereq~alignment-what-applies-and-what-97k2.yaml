@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-anchor-relocation-9ddy~req:alignment-what-applies-and-what-97k2
+verdict: consistent
+statements:
+  req:alignment-anchor-relocation-9ddy: c250c76beb0dd093
+  req:alignment-what-applies-and-what-97k2: 255e672e49a025c7

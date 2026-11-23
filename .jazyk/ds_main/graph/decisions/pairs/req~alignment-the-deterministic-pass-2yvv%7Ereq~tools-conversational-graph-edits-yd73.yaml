@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-deterministic-pass-2yvv~req:tools-conversational-graph-edits-yd73
+verdict: consistent
+statements:
+  req:alignment-the-deterministic-pass-2yvv: 933f4428db2f8083
+  req:tools-conversational-graph-edits-yd73: f7c9c5afc2f17b32

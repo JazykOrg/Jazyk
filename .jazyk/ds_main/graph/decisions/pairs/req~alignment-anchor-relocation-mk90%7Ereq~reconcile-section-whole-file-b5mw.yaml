@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-anchor-relocation-mk90~req:reconcile-section-whole-file-b5mw
+verdict: consistent
+statements:
+  req:alignment-anchor-relocation-mk90: 2f343cdbd591d1ed
+  req:reconcile-section-whole-file-b5mw: 93a467724eb974c7

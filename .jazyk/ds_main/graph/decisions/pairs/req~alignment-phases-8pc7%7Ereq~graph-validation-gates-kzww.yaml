@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-phases-8pc7~req:graph-validation-gates-kzww
+verdict: consistent
+statements:
+  req:alignment-phases-8pc7: 5998874677f456d1
+  req:graph-validation-gates-kzww: 55b17437fe767651

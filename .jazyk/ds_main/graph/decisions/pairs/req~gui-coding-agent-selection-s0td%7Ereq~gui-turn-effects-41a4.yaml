@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-coding-agent-selection-s0td~req:gui-turn-effects-41a4
+verdict: consistent
+statements:
+  req:gui-coding-agent-selection-s0td: ddd782e14dcc21e9
+  req:gui-turn-effects-41a4: d6241a89e51d81fc

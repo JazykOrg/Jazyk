@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-bjym~req:model-edge-summary-j5hw
+verdict: consistent
+statements:
+  req:context-policy-bjym: de6ad95d09833295
+  req:model-edge-summary-j5hw: 836c43f017ce0c61

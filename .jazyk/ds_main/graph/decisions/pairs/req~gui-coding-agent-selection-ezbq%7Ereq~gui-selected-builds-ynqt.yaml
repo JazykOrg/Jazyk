@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-coding-agent-selection-ezbq~req:gui-selected-builds-ynqt
+verdict: consistent
+statements:
+  req:gui-coding-agent-selection-ezbq: 549e443b85f48d96
+  req:gui-selected-builds-ynqt: 6e58f4d8f522e199

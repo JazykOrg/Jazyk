@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-connecting-to-a-local-jazyk-wg2a~req:gui-connecting-to-a-local-jazyk-z021
+verdict: consistent
+statements:
+  req:gui-connecting-to-a-local-jazyk-wg2a: dd36f1a6de14a00b
+  req:gui-connecting-to-a-local-jazyk-z021: 28a72eb3f17081c5

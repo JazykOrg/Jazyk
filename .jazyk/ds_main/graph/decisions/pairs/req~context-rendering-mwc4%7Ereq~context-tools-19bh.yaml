@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-rendering-mwc4~req:context-tools-19bh
+verdict: consistent
+statements:
+  req:context-rendering-mwc4: f7feebcd42cf19d7
+  req:context-tools-19bh: d5e912b98247f408

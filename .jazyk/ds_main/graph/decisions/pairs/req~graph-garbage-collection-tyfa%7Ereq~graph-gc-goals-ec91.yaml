@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-garbage-collection-tyfa~req:graph-gc-goals-ec91
+verdict: consistent
+statements:
+  req:graph-garbage-collection-tyfa: f8085e8d80adffd6
+  req:graph-gc-goals-ec91: 02f37ee7f181cf5b

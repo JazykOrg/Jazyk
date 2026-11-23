@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-building-4c6y~req:wasm-diagrams-s1vn
+verdict: consistent
+statements:
+  req:wasm-building-4c6y: 3b19e37c0434293a
+  req:wasm-diagrams-s1vn: 424cfe39c3d31139

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-hgz1~req:jazyk-folder-graph-kind-id-yaml-hfrf
+verdict: consistent
+statements:
+  req:graph-derived-data-hgz1: edd4cc434f6a1bea
+  req:jazyk-folder-graph-kind-id-yaml-hfrf: e6cb56857bf6bfc0

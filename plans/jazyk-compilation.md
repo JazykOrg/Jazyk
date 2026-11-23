@@ -125,6 +125,7 @@
 - Reached 2,268 committed verdicts through generation 469, with 8,993 open pair goals. The entity upsert natural-key merge preserved supplied-parent matching, singleton selection and ambiguity refusal under the fuller graph requirement, with all three exact anchors and a redirect. All 63 unaffected judgments in that checkpoint persisted.
 - Reached 2,393 committed verdicts through generation 471, with 8,930 open pairs. Build’s atomic changeset and commit-synchronization merges saved both source sets and all 60 unaffected decisions. Graph Store consolidated the obsolete-facets contract while preserving the version 6 upgrade and earlier archive rules. One unrelated gate resolution did not persist as a decision file and was absent from the current ready batches. Its endpoints stayed intact.
 - Reached 2,526 committed verdicts through generation 474, with 8,855 open pairs. ACP, Graph Store, and the browser each saved verified decision files. The completed browser batch exposed a further 61 ready comparisons in that locality.
+- Reached 2,716 committed verdicts through generation 477. ACP saved 62, Graph Store 66, and the browser 62. The Graph Store audit identified that unreadable store files and torn journal entries have different failure handling. Existing tests verify the nonfatal torn-entry path.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:review-entity-hints-5dy0~req:statements-enumerations-hyjt
+verdict: consistent
+statements:
+  req:review-entity-hints-5dy0: e14e7a3b39a59a7d
+  req:statements-enumerations-hyjt: ef2e399dec9347fe

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-compilation-over-mcp-6gz5~req:mcp-toolsets-tcpc
+verdict: consistent
+statements:
+  req:mcp-compilation-over-mcp-6gz5: 98e726cb36cf9cc6
+  req:mcp-toolsets-tcpc: 51ecd37e9b46989a

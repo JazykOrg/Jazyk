@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-compilation-over-mcp-bhmx~req:mcp-the-work-loop-nkhz
+verdict: consistent
+statements:
+  req:mcp-compilation-over-mcp-bhmx: 0f4a2b62a11252c5
+  req:mcp-the-work-loop-nkhz: 3fe43f04b435342f

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-writes-and-unreadable-r477~req:jazyk-folder-random-tmp-qwtq
+verdict: consistent
+statements:
+  req:graph-writes-and-unreadable-r477: 28d266d6f3af8b97
+  req:jazyk-folder-random-tmp-qwtq: 761ede75032eacf0

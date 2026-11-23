@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-incremental-builds-0txx~req:compiler-outputs-zdxn
+verdict: consistent
+statements:
+  req:compilation-incremental-builds-0txx: 813b5a25da9d23ad
+  req:compiler-outputs-zdxn: 1a20a107941dd3b5

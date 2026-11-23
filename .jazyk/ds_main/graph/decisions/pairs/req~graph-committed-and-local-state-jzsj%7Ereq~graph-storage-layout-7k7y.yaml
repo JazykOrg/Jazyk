@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-committed-and-local-state-jzsj~req:graph-storage-layout-7k7y
+verdict: consistent
+statements:
+  req:graph-committed-and-local-state-jzsj: c9e12217a46516fa
+  req:graph-storage-layout-7k7y: e580da89442e4311

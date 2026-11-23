@@ -4,4 +4,4 @@ id: req:acp-dual-write-tools-0p6e~req:acp-dual-write-tools-cwvh
 verdict: consistent
 statements:
   req:acp-dual-write-tools-0p6e: 1537d6b06df2e450
-  req:acp-dual-write-tools-cwvh: cf582e992c224a8a
+  req:acp-dual-write-tools-cwvh: 6e3a09aacc216396

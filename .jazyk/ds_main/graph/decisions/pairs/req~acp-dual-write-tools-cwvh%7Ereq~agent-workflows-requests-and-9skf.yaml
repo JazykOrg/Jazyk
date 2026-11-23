@@ -3,5 +3,5 @@
 id: req:acp-dual-write-tools-cwvh~req:agent-workflows-requests-and-9skf
 verdict: consistent
 statements:
-  req:acp-dual-write-tools-cwvh: cf582e992c224a8a
+  req:acp-dual-write-tools-cwvh: 6e3a09aacc216396
   req:agent-workflows-requests-and-9skf: d07b755115279022

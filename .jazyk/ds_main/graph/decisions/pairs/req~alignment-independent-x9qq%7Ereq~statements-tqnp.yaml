@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-independent-x9qq~req:statements-tqnp
-verdict: consistent
-statements:
-  req:alignment-independent-x9qq: cf91e981c7a9883c
-  req:statements-tqnp: 7d212fb90f4c03ba

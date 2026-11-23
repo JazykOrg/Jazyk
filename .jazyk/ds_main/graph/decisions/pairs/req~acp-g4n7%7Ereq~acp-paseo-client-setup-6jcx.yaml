@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-g4n7~req:acp-paseo-client-setup-6jcx
+verdict: consistent
+statements:
+  req:acp-g4n7: 80f0ea1ab3926c19
+  req:acp-paseo-client-setup-6jcx: 9ee2d46f7f95dff0

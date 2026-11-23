@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-a-build-0n2a~req:compilation-a-build-mxe7
+verdict: consistent
+statements:
+  req:compilation-a-build-0n2a: 901234bc58180511
+  req:compilation-a-build-mxe7: 6b25834db55480af

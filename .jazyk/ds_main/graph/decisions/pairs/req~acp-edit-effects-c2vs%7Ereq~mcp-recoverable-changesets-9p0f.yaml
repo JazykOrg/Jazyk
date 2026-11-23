@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-c2vs~req:mcp-recoverable-changesets-9p0f
+verdict: consistent
+statements:
+  req:acp-edit-effects-c2vs: d2e1d74de24af68b
+  req:mcp-recoverable-changesets-9p0f: d4909c0da114eb6d

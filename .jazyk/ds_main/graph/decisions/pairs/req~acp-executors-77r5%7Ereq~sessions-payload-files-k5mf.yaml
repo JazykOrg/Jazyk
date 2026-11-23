@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-executors-77r5~req:sessions-payload-files-k5mf
+verdict: consistent
+statements:
+  req:acp-executors-77r5: dfaebf53aaf20ab8
+  req:sessions-payload-files-k5mf: 5f54ab6dc6121b20

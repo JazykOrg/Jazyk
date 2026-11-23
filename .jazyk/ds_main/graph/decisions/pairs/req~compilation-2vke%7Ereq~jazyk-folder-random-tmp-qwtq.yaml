@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-2vke~req:jazyk-folder-random-tmp-qwtq
+verdict: consistent
+statements:
+  req:compilation-2vke: 3c69fb3ee856f712
+  req:jazyk-folder-random-tmp-qwtq: 761ede75032eacf0

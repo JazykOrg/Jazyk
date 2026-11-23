@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-mirroring-into-ides-7dvg~req:agent-workflows-skill-gated-rp0w
+verdict: consistent
+statements:
+  req:acp-mirroring-into-ides-7dvg: 736a5190ed8be1cc
+  req:agent-workflows-skill-gated-rp0w: c16d47bfa57f01cf

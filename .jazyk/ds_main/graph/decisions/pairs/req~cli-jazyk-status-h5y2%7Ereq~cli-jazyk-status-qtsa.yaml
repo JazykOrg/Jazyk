@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:cli-jazyk-status-h5y2~req:cli-jazyk-status-qtsa
-verdict: consistent
-statements:
-  req:cli-jazyk-status-h5y2: a274970625e284f9
-  req:cli-jazyk-status-qtsa: 2d5c9151af8c924d

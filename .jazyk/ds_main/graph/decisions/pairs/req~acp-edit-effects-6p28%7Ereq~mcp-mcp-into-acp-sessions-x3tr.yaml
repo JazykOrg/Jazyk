@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-6p28~req:mcp-mcp-into-acp-sessions-x3tr
+verdict: consistent
+statements:
+  req:acp-edit-effects-6p28: 323c106ddc45e524
+  req:mcp-mcp-into-acp-sessions-x3tr: 6ab32d8c5d74acb3

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-what-applies-and-what-w395~req:place-anchors-gate-h9vc
+verdict: consistent
+statements:
+  req:alignment-what-applies-and-what-w395: 64086e992253d29c
+  req:place-anchors-gate-h9vc: 02135f503e8cef71

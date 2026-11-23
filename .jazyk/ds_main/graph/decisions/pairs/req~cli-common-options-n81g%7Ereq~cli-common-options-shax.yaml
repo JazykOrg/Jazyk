@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-common-options-n81g~req:cli-common-options-shax
+verdict: consistent
+statements:
+  req:cli-common-options-n81g: 02b3323c3c9bf0fa
+  req:cli-common-options-shax: acb4fcb4b091712b

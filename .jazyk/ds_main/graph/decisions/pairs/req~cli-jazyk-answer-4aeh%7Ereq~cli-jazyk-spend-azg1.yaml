@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-answer-4aeh~req:cli-jazyk-spend-azg1
+verdict: consistent
+statements:
+  req:cli-jazyk-answer-4aeh: 742f9d9f49cc26c6
+  req:cli-jazyk-spend-azg1: 6121c0f254e22363

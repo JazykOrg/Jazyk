@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-help-wkx9~req:cli-jazyk-replay-h3he
+verdict: consistent
+statements:
+  req:cli-help-wkx9: 93e4510afa69441b
+  req:cli-jazyk-replay-h3he: 63cb36d4cfde776a

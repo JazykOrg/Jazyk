@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-configuration-9zzm~req:acp-executors-zyft
+verdict: consistent
+statements:
+  req:acp-configuration-9zzm: 19f709a1b9734aba
+  req:acp-executors-zyft: b6c1606515e8ba8c

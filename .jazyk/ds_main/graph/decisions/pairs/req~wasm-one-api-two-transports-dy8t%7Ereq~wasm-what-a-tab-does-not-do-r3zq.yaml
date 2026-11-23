@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:wasm-one-api-two-transports-dy8t~req:wasm-what-a-tab-does-not-do-r3zq
-verdict: consistent
-statements:
-  req:wasm-one-api-two-transports-dy8t: 4b19eb43e5952e8b
-  req:wasm-what-a-tab-does-not-do-r3zq: 33c274eecae88b03

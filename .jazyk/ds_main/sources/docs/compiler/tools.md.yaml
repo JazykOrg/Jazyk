@@ -718,7 +718,7 @@ sections:
     raw: |
       ## Read tools
 
-      Every serving carries the read tools. The first four maintain the
+      Graph-facing servings carry the graph read tools. The first four maintain the
       [loaded set](./context.md#the-loaded-set); the rest are lookups whose subject joins the
       loaded set as a stub.
 
@@ -791,7 +791,7 @@ sections:
         three judgment findings. This is the read surface for
         document health; without it an agent can only learn diagnostic state by reading the
         out directory off disk.
-    hash: 4636426fb8f2910d
+    hash: 98602d5d0276aef7
   /tools/requirement-source-tools:
     title: Requirement source tools
     kind: heading
@@ -1469,8 +1469,8 @@ coverage:
     claimedBy: g316
   /tools/read-tools:
     state: covered
-    note: Quoted requirements req:tools-read-tools-qtad, req:tools-read-tools-dbf1, req:tools-read-tools-9k50, req:tools-read-tools-xf6n, req:tools-read-tools-we63, req:tools-read-tools-pv9r, req:tools-read-tools-dv94, req:tools-read-tools-p4jj, req:tools-read-tools-sjja cover the section’s stated behavior.
-    claimedBy: g280
+    note: The original requirement records graph-facing MCP read availability and preserves the loaded-set behavior with the exact revised source.
+    claimedBy: g526
   /tools/requirement-source-tools:
     state: covered
     note: The requirement quotes the complete source tool paragraph and records the verified merge parameter names.

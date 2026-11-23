@@ -188,3 +188,5 @@ must be checked against each criterion before recording a binding.
   parent-stop and individual-cancel cases in `bootstrap/src/harness/agents_tests.rs`.
 - `req:agent-workflows-main-prompt-d6sq`:
   `workflow_policy_and_skills_match_agents_mcp_acp_and_restricted_servings`.
+
+- Generation 526 reconciled the Tools scope correction to match the runtime-only MCP catalog. Alignment and extraction preserved `req:tools-read-tools-qtad` and its entities, replaced the source quote, and restored tier-two readiness with 6,998 pair and 55 entity review goals. The changed requirement invalidated an affected pair decision.

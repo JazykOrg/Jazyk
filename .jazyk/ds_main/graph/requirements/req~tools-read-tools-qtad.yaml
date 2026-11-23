@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:tools-read-tools-qtad
-statement: The read toolset is always served. Context loaders manage the loaded set, while individual lookups introduce stubs.
+statement: Graph-facing servings provide graph read tools. Context loaders manage the loaded set, while individual lookups introduce stubs.
 entities:
 - ent:mcp-server
 - ent:compiler
@@ -9,6 +9,6 @@ sources:
 - doc: docs/compiler/tools.md
   section: /tools/read-tools
   quote: |-
-    Every serving carries the read tools. The first four maintain the
+    Graph-facing servings carry the graph read tools. The first four maintain the
     [loaded set](./context.md#the-loaded-set); the rest are lookups whose subject joins the
     loaded set as a stub.

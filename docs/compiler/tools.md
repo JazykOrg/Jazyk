@@ -32,7 +32,7 @@ single line. The trace keeps its condensed one-line summaries beside the full pa
 
 ## Read tools
 
-Every serving carries the read tools. The first four maintain the
+Graph-facing servings carry the graph read tools. The first four maintain the
 [loaded set](./context.md#the-loaded-set); the rest are lookups whose subject joins the
 loaded set as a stub.
 

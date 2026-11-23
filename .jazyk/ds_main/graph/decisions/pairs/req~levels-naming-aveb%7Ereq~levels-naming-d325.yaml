@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-naming-aveb~req:levels-naming-d325
+verdict: consistent
+statements:
+  req:levels-naming-aveb: 55fd278438d82a4c
+  req:levels-naming-d325: b2bfb7fe497754a4

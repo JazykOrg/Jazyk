@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-naming-vnv7~req:model-node-kinds-3tbz
+verdict: consistent
+statements:
+  req:levels-naming-vnv7: e96ec3543bfc4f71
+  req:model-node-kinds-3tbz: 095323f9bb38394d

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-explain-qyxs~req:cli-jazyk-mcp-graph-fccs
+verdict: consistent
+statements:
+  req:cli-jazyk-explain-qyxs: 61d6842f01e22c1d
+  req:cli-jazyk-mcp-graph-fccs: c86b2278dd76f141

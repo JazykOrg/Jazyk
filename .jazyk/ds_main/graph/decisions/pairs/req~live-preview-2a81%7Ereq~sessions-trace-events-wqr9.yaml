@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:live-preview-2a81~req:sessions-trace-events-wqr9
+verdict: consistent
+statements:
+  req:live-preview-2a81: f37ba5d19161fbc9
+  req:sessions-trace-events-wqr9: 8d26c96eda83c4ea

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:live-preview-cqtq~req:live-preview-q823
+verdict: consistent
+statements:
+  req:live-preview-cqtq: 398d43c187455ee9
+  req:live-preview-q823: 4fae7926d07dd59e

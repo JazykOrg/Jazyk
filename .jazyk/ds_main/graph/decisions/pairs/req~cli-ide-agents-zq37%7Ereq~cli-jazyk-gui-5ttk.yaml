@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-ide-agents-zq37~req:cli-jazyk-gui-5ttk
+verdict: consistent
+statements:
+  req:cli-ide-agents-zq37: e12b94334833dce0
+  req:cli-jazyk-gui-5ttk: d2c26cf901b782ef

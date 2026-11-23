@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:live-preview-k9vs~req:sessions-live-input-and-progress-swe8
+verdict: consistent
+statements:
+  req:live-preview-k9vs: ee8a3f15b7d4bbb2
+  req:sessions-live-input-and-progress-swe8: e2003a540c11bc8e

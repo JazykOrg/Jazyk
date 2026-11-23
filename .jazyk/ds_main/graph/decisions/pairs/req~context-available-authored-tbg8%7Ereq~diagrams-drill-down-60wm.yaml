@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-available-authored-tbg8~req:diagrams-drill-down-60wm
+verdict: consistent
+statements:
+  req:context-available-authored-tbg8: 64b3f4fa3b5377f5
+  req:diagrams-drill-down-60wm: 253b66360dd5a8f0

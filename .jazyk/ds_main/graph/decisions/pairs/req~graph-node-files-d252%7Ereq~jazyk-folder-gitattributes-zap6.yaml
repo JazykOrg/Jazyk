@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-node-files-d252~req:jazyk-folder-gitattributes-zap6
+verdict: consistent
+statements:
+  req:graph-node-files-d252: 895a4d6d1a462859
+  req:jazyk-folder-gitattributes-zap6: 879d677ed71056ea

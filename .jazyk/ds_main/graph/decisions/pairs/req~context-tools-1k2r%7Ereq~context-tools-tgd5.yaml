@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-tools-1k2r~req:context-tools-tgd5
+verdict: consistent
+statements:
+  req:context-tools-1k2r: 5076ad5baaef64da
+  req:context-tools-tgd5: 66393eb51d7b40c3

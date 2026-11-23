@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-rendering-6b7r~req:view-kinds-g1d5
+verdict: consistent
+statements:
+  req:context-rendering-6b7r: bf98e4bd0bd34521
+  req:view-kinds-g1d5: eee32fea921a1d43

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-pn58~req:gui-events-shyd
+verdict: consistent
+statements:
+  req:gui-api-pn58: 86f85d065a75c941
+  req:gui-events-shyd: 12a6d944ce1a9ddc

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-backends-and-capabilities-1cvg~req:gui-backends-and-capabilities-xp7n
+verdict: consistent
+statements:
+  req:gui-backends-and-capabilities-1cvg: 85420f88b4a8db3d
+  req:gui-backends-and-capabilities-xp7n: 56302511c47ab03f

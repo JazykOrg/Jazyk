@@ -179,8 +179,8 @@ impl McpServer {
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
                         "name": "revise_requirement",
-                        "description": "Change one requirement: the new prose replaces the old verbatim quote in its source document, and the graph node updates in the same atomic commit. Optional statement carries the new statement (defaults to keeping the old one).",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}}, "required": ["id", "new_text"], "additionalProperties": false}
+                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement carries the new statement.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "new_text"], "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "add_requirement",
@@ -189,8 +189,8 @@ impl McpServer {
                     }));
                     tools.push(json!({
                         "name": "retract_requirement",
-                        "description": "Remove one requirement: its sentence leaves the prose and the node leaves the graph, one atomic commit. The deletion writes its change records, so a view or instance that referenced it gets a retrace goal.",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}}, "required": ["id", "reason"], "additionalProperties": false}
+                        "description": "Remove the selected prose and requirement source in one atomic commit. The requirement is deleted only when its last source is removed.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "reason"], "additionalProperties": false}
                     }));
                     if let Some(t) = crate::tools::catalog()
                         .into_iter()

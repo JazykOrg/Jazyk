@@ -690,6 +690,168 @@ fn chat_serving_bumps_limits_and_retracts_decrees() {
     crate::vfs::remove_dir_all(&dir).ok();
 }
 
+#[test]
+fn requirement_dual_writes_select_one_source_and_delete_only_on_last_retraction() {
+    use crate::model::{Entity, Requirement, SourceRef};
+    use crate::store::{Commit, Op};
+
+    let dir = bare_dir("dual-write-source-selection");
+    let doc = "docs/cart.md";
+    let path = dir.join(doc);
+    let alpha = "/cart/alpha";
+    let beta = "/cart/beta";
+    let repeated = "The cart holds items.";
+    let other = "Items are held by the cart.";
+    let replacement = "The cart holds products.";
+    let original = format!(
+        "# Cart\r\n\r\n## Alpha\r\n{repeated}\r\n\r\n## Beta\r\n- {repeated}\r\n- {other}\r\n"
+    );
+    crate::vfs::write(&path, &original).unwrap();
+    let project = crate::project::Project::load(&dir);
+    let out = project.out.clone();
+    let (parsed, _) = crate::reconcile::parse_all(&project);
+    let mut store = Store::load(&out);
+    store.sync_docs(&parsed);
+    let source = |section: &str, quote: &str| SourceRef {
+        doc: doc.into(),
+        section: section.into(),
+        quote: quote.into(),
+    };
+    let original_sources = vec![
+        source(alpha, repeated),
+        source(beta, repeated),
+        source(beta, other),
+    ];
+    let id = "req:cart-contents";
+    let seed = store.apply(
+        vec![
+            Op::CreateEntity {
+                id: "ent:cart".into(),
+                entity: Entity {
+                    name: "Cart".into(),
+                    ..Default::default()
+                },
+            },
+            Op::CreateRequirement {
+                id: id.into(),
+                requirement: Requirement {
+                    statement: repeated.into(),
+                    entities: vec!["ent:cart".into()],
+                    sources: original_sources.clone(),
+                    ..Default::default()
+                },
+            },
+        ],
+        &Commit::store("session"),
+    );
+    assert!(seed.skipped.is_empty(), "{seed:?}");
+    let server = chat_server(&dir);
+    let catalog = server.handle("tools/list", &json!({})).unwrap();
+    for name in ["revise_requirement", "retract_requirement"] {
+        let tool = catalog["tools"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|tool| tool["name"] == name)
+            .unwrap();
+        assert_eq!(
+            tool["inputSchema"]["properties"]["section"]["type"],
+            "string"
+        );
+        assert_eq!(tool["inputSchema"]["properties"]["quote"]["type"], "string");
+    }
+    let call = |name: &str, arguments: Value| -> Value {
+        let response = server
+            .handle("tools/call", &json!({"name": name, "arguments": arguments}))
+            .unwrap();
+        serde_json::from_str(response["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let selected = format!("{doc}#{beta}");
+    let revise = call(
+        "revise_requirement",
+        json!({"id": id, "new_text": replacement, "section": selected}),
+    );
+    assert_eq!(
+        revise["error"]["rule"], "source-selection-required",
+        "{revise}"
+    );
+    let retract = call(
+        "retract_requirement",
+        json!({"id": id, "reason": "Obsolete wording", "section": selected}),
+    );
+    assert_eq!(
+        retract["error"]["rule"], "source-selection-required",
+        "{retract}"
+    );
+    assert_eq!(crate::vfs::read_to_string(&path).unwrap(), original);
+    assert_eq!(Store::load(&out).status.generation, seed.generation);
+
+    let revise = call(
+        "revise_requirement",
+        json!({"id": id, "new_text": replacement,
+        "section": selected, "quote": other}),
+    );
+    assert_eq!(revise["committed"], true, "{revise}");
+    let mut store = Store::load(&out);
+    assert_eq!(store.graph.requirements[id].statement, repeated);
+    assert_eq!(
+        store.graph.requirements[id].sources,
+        vec![
+            source(alpha, repeated),
+            source(beta, repeated),
+            source(beta, replacement)
+        ]
+    );
+    let revised = original.replace(other, replacement);
+    assert_eq!(crate::vfs::read_to_string(&path).unwrap(), revised);
+    assert!(store
+        .sync_docs(&crate::reconcile::parse_all(&project).0)
+        .is_empty());
+
+    let retract = call(
+        "retract_requirement",
+        json!({"id": id, "reason": "Obsolete wording",
+        "section": selected, "quote": repeated}),
+    );
+    assert_eq!(retract["committed"], true, "{retract}");
+    let store = Store::load(&out);
+    assert_eq!(
+        store.graph.requirements[id].sources,
+        vec![source(alpha, repeated), source(beta, replacement)]
+    );
+    assert_eq!(
+        crate::vfs::read_to_string(&path).unwrap(),
+        revised.replace(&format!("- {repeated}\r\n"), "")
+    );
+
+    let retract = call(
+        "retract_requirement",
+        json!({"id": id, "reason": "Outdated",
+        "section": format!("{doc}#{alpha}")}),
+    );
+    assert_eq!(retract["committed"], true, "{retract}");
+    assert_eq!(
+        Store::load(&out).graph.requirements[id].sources,
+        vec![source(beta, replacement)]
+    );
+    let retract = call(
+        "retract_requirement",
+        json!({"id": id, "reason": "Obligation removed"}),
+    );
+    assert_eq!(retract["committed"], true, "{retract}");
+    let store = Store::load(&out);
+    assert!(!store.graph.requirements.contains_key(id));
+    assert!(store
+        .status
+        .changes
+        .iter()
+        .any(|change| change.kind == crate::store::CHANGE_REQ_DELETED && change.subject == id));
+    assert!(!crate::vfs::read_to_string(&path)
+        .unwrap()
+        .contains(replacement));
+    crate::vfs::remove_dir_all(&dir).unwrap();
+}
+
 // A chat dual write moves the prose and the graph in one changeset and absorbs
 // its own hashes, so a following sync finds nothing dirty; edit_fact without an
 // accepted sentence lands a decree with its proposal instead.

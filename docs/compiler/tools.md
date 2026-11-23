@@ -504,20 +504,22 @@ Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
 so a chat edit moves the prose and the graph together, or not at all:
 
-- `revise_requirement({id, new_text, statement?})`: locate the requirement's verbatim
-  quote in its source section, stage an `edit_doc_prose` replacing it with `new_text`,
-  and stage the requirement update (`quote: new_text`, plus `statement` when given) in
-  the same changeset. Commits atomically; the document's stored hashes absorb the edit
-  ([mutations](./graph.md#mutations)), so the edit does not dirty the document it just
-  changed. A quote that no longer locates is rejected with the section's current text
-  as repair guidance.
+- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces the
+  selected verbatim source and its prose in one changeset. A requirement with
+  multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that section
+  has several sources. Other locations stay attached. The update stores `new_text` as the
+  selected source quote and updates the statement when supplied. The document's
+  stored hashes absorb the edit ([mutations](./graph.md#mutations)). A stale
+  quote is refused with the current section text as repair guidance.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
   `text` into the section (after the located `after_quote`, or at the section's end)
   and stage the requirement sourced from it. The entities must exist; search before
   naming them.
-- `retract_requirement({id, reason})`: remove the requirement's sentence from the prose
-  and delete the requirement, one changeset. `retrace` derives where a view or instance
-  referenced it.
+- `retract_requirement({id, reason, section?, quote?})` removes the selected
+  sentence and source in one changeset. A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+  Other locations stay attached. Removing the last source from a quoted requirement deletes it.
+  `retrace` derives where a view or instance referenced the deleted requirement.
 - `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: set one authored field on one node
   (`statement`, `edges`, `transition`, `definition`, `stereotype`, `parent`,
   an attribute's `type` or `value` as `attributes.<name>.type` or

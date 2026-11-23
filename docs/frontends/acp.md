@@ -452,20 +452,23 @@ A fact with quote provenance lives in the prose; the graph carries its compiled 
 and the verbatim quote. A chat edit must move both or neither. The four tools are the
 chat form of the [edit paths](../compiler/compilation.md#edit-paths):
 
-- `revise_requirement({id, new_text, statement?})`: locates the requirement's quote
-  in the document, stages the prose replacement and the requirement update
-  (`statement` when given, the new sentence as the quote) as one changeset, and
-  commits them atomically. The document's stored content hash updates in the same
-  commit, so the edit does not dirty the document it just reconciled; downstream
-  goals (`rejudge-pair`, `bind`) derive from the graph change instead.
+- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces
+  the selected sentence and source quote in one atomic changeset. It updates the
+  statement when supplied. A requirement with multiple sources needs a
+  `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+  Other locations stay attached. The commit updates the stored document hash. Downstream goals
+  (`rejudge-pair`, `bind`) derive from the graph change.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`:
   inserts `text` into the section (after the located `after_quote`, or at the
   section's end) and creates the requirement with `text` as its quote, one changeset.
   The entities must exist; search before naming them.
-- `retract_requirement({id, reason})`: removes the sentence from the prose and
-  deletes the requirement, one changeset. The deletion writes its
-  [change records](../compiler/graph.md#change-records), so a view or instance that
-  referenced the requirement gets a `retrace` goal on the next build.
+- `retract_requirement({id, reason, section?, quote?})` removes the selected
+  sentence and source in one changeset. A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+  Other locations stay attached. Removing the last source from a quoted requirement deletes the
+  requirement. The deletion writes its
+  [change records](../compiler/graph.md#change-records), so a referencing view or
+  instance gets a `retrace` goal on the next build.
 - `edit_fact({id, field, value, note?, source?, provenance?, decision?})`: any authored field on any node (an
   entity's `definition` or `parent`, an attribute value, a requirement's `edges`, a
   view's members). When the fact is quote-provenanced, the agent proposes the

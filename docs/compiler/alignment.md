@@ -123,11 +123,11 @@ session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`
   `split`, or `merged` section, and anchors of a `deleted` section with at least one
   candidate. The section itself is dirty by its hash, as always; the proposal concerns
   where the anchor belongs and whether its statement must be re-judged.
-- A homeless anchor with no candidate is a stale anchor on its old document while that
-  section still exists; a section that is gone takes its anchors' requirements with it
-  at the commit's sweep ([the sweep](./graph.md#the-sweep)), and the prose that replaced
-  it restates them when it is reconciled. Otherwise it is the same
-  contract as before alignment existed.
+- A homeless anchor with no candidate stays stale while its old section exists.
+  A pending placement protects its exact source location. When the section is gone
+  and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
+  removes the location. The requirement survives while it has another source or
+  independent provenance. Reconcile replacement prose against the surviving facts.
 
 Proposals are never stored. Every derivation runs the deterministic pass again and
 computes the same proposals, each carrying the old location, the old quote, an excerpt

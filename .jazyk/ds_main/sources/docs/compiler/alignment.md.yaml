@@ -186,11 +186,11 @@ sections:
         `split`, or `merged` section, and anchors of a `deleted` section with at least one
         candidate. The section itself is dirty by its hash, as always; the proposal concerns
         where the anchor belongs and whether its statement must be re-judged.
-      - A homeless anchor with no candidate is a stale anchor on its old document while that
-        section still exists; a section that is gone takes its anchors' requirements with it
-        at the commit's sweep ([the sweep](./graph.md#the-sweep)), and the prose that replaced
-        it restates them when it is reconciled. Otherwise it is the same
-        contract as before alignment existed.
+      - A homeless anchor with no candidate stays stale while its old section exists.
+        A pending placement protects its exact source location. When the section is gone
+        and no placement is pending for that location, the [sweep](./graph.md#the-sweep)
+        removes the location. The requirement survives while it has another source or
+        independent provenance. Reconcile replacement prose against the surviving facts.
 
       Proposals are never stored. Every derivation runs the deterministic pass again and
       computes the same proposals, each carrying the old location, the old quote, an excerpt
@@ -205,7 +205,7 @@ sections:
 
       So a build that stops before the decision loses nothing: the next derivation finds the
       same proposals and the same dirty sections ([what needs building](./graph.md#what-needs-building)).
-    hash: d392e27411181472
+    hash: afb3bb89d8e2a612
   /alignment/the-place-anchors-goal:
     title: The place-anchors goal
     kind: heading
@@ -270,8 +270,8 @@ coverage:
     claimedBy: g238
   /alignment/the-deterministic-pass/what-applies-and-what-is-proposed:
     state: covered
-    note: Quoted requirements req:alignment-what-applies-and-what-vxab, req:alignment-what-applies-and-what-173b, req:alignment-what-applies-and-what-97k2, req:alignment-what-applies-and-what-t6gh, req:alignment-what-applies-and-what-w395 cover the section’s stated behavior.
-    claimedBy: g238
+    note: The existing requirement quotes the complete changed paragraph and states the separate lifetime of each requirement source location.
+    claimedBy: g464
   /alignment/the-place-anchors-goal:
     state: covered
     note: Quoted requirements req:alignment-the-place-anchors-goal-2qgg, req:alignment-the-place-anchors-goal-k7vg, req:alignment-the-place-anchors-goal-bpm3, req:alignment-the-place-anchors-goal-8m0s cover the section’s stated behavior.

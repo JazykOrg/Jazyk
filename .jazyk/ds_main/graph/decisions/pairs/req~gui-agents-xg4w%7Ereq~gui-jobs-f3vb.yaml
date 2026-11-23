@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-agents-xg4w~req:gui-jobs-f3vb
+verdict: consistent
+statements:
+  req:gui-agents-xg4w: c1a78b51f1b024f0
+  req:gui-jobs-f3vb: a3dc9c9a8734f17c

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-readiness-ekz9~req:rejudge-pair-readiness-td8k
+verdict: consistent
+statements:
+  req:rejudge-pair-readiness-ekz9: 9fa1beb1352d306f
+  req:rejudge-pair-readiness-td8k: ddee9ec2ca76bcf7

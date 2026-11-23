@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-tools-86cj~req:rejudge-pair-what-the-model-sees-kscp
+verdict: consistent
+statements:
+  req:rejudge-pair-tools-86cj: c8ad759ba8c697fd
+  req:rejudge-pair-what-the-model-sees-kscp: e53dbee54f8361ab

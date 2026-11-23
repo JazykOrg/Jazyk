@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-fields-nrxk~req:statements-declarative-prose-b64k
+verdict: consistent
+statements:
+  req:requirement-fields-nrxk: 283b0b511f9bec7e
+  req:statements-declarative-prose-b64k: d1cb0bcb938f8338

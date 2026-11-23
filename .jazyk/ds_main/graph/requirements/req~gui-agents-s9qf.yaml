@@ -8,3 +8,6 @@ sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/agents
   quote: 'The `agents` event carries the whole list, `{agents: [row]}`, whenever a row appears, changes state, or leaves.'
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`agents`: the [agent list](#agents) changed. Carries every row.'

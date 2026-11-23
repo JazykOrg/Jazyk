@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-created-when-7vkc~req:statements-the-subject-is-zrfg
+verdict: consistent
+statements:
+  req:rejudge-pair-created-when-7vkc: 603c8ec70aea7006
+  req:statements-the-subject-is-zrfg: 9e81b5f00c063f52

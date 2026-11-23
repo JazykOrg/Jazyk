@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-created-when-7vkc~req:rejudge-pair-gate-ev11
+verdict: consistent
+statements:
+  req:rejudge-pair-created-when-7vkc: 603c8ec70aea7006
+  req:rejudge-pair-gate-ev11: 55fb0427089f3192

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:replays-running-replays-1873~req:replays-where-replays-come-from-er4c
+verdict: consistent
+statements:
+  req:replays-running-replays-1873: ef426964754a579c
+  req:replays-where-replays-come-from-er4c: 13a8b0cf821eaf7c

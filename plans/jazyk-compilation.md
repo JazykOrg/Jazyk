@@ -135,6 +135,7 @@
 - Reached 3,957 recorded verdicts through generation 500, with 8,016 open pair goals and 55 entity reviews. The Feedback agent proposed generation- and input-validated reuse of the post-commit store and board within `done`, with a frozen-graph comparison of phase timing and persisted decisions. For scope, it proposed exact pair IDs and evidence fingerprints, with no registration when the scope is stale. This is a proposed path, and the installed artifact remains pinned.
 - Reached 4,079 recorded verdicts through generation 502, with 7,931 open pair goals. The full GUI batch saved all 75 verdicts. Loaded-context recovered its expired lease without restaging and verified all 47 decision files after replay over the GUI checkpoint.
 - Reached 4,264 recorded verdicts through generation 505, with 7,786 open pairs. Graph Store saved 36, GUI saved 71, and the Requirement batch saved 78. Independent readback verified every decision in those checkpoints.
+- Reached 4,406 recorded verdicts through generation 507, with 7,710 open pairs. GUI consolidated duplicate descriptions of the `agents` event, preserving the complete-list payload, the appearance/state/removal conditions and both existing quotes. All 66 unaffected GUI decisions and 75 disjoint Requirement decisions persisted.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

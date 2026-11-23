@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-opaque-inputs-5rgk~req:identity-downstream-binding-h99r
+verdict: consistent
+statements:
+  req:alignment-opaque-inputs-5rgk: 8e622a5a745f767e
+  req:identity-downstream-binding-h99r: eb34fbf884be1afc

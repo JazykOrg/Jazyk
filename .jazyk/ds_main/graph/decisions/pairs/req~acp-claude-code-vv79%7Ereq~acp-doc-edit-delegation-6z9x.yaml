@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-vv79~req:acp-doc-edit-delegation-6z9x
+verdict: consistent
+statements:
+  req:acp-claude-code-vv79: 9799459ae55b3cad
+  req:acp-doc-edit-delegation-6z9x: 9f891bf29a5b586f

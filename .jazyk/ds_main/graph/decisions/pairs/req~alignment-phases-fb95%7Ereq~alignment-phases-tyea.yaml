@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-phases-fb95~req:alignment-phases-tyea
+verdict: consistent
+statements:
+  req:alignment-phases-fb95: 237e528ede0f4f6e
+  req:alignment-phases-tyea: 443486b5563f77d2

@@ -72,8 +72,10 @@ Every proposal computed for the document is decided, by a `place_anchor` or
   `undecided-proposal`, naming each one.
 - `done` runs the same gate over every goal in the batch
   ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
-  a `place_anchor` quote must locate whitespace-insensitively in the target section,
-  and an entity with several proposed mentions is decided by one call.
+  a replacement `quote` supplied to `place_anchor` must locate whitespace-insensitively
+  in the target section. Omitting `quote` retains the stored wording. If that wording
+  no longer locates, the moved anchor stays pending reevaluation by `reconcile-section`.
+  An entity with several proposed mentions is decided by one call.
 - Ending an MCP session without `done` leaves accepted placements staged for
   [recovery](../../frontends/mcp.md#recoverable-changesets). Use
   `done({checkpoint: true})` to save valid partial work while unclaimed goals remain

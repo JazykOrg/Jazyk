@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-14m8~req:mcp-mcp-into-acp-sessions-sw8p
+verdict: consistent
+statements:
+  req:acp-claude-code-14m8: 1e191201342546cf
+  req:mcp-mcp-into-acp-sessions-sw8p: 10d444fc9fa4dc9b

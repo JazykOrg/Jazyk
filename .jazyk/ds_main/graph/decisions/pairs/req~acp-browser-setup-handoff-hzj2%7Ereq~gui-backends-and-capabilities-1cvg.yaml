@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-browser-setup-handoff-hzj2~req:gui-backends-and-capabilities-1cvg
+verdict: consistent
+statements:
+  req:acp-browser-setup-handoff-hzj2: 6b20f31c1eab9e08
+  req:gui-backends-and-capabilities-1cvg: 85420f88b4a8db3d

@@ -92,8 +92,10 @@ sections:
         `undecided-proposal`, naming each one.
       - `done` runs the same gate over every goal in the batch
         ([validation gates](../graph.md#validation-gates)), on top of the per-mutation gates:
-        a `place_anchor` quote must locate whitespace-insensitively in the target section,
-        and an entity with several proposed mentions is decided by one call.
+        a replacement `quote` supplied to `place_anchor` must locate whitespace-insensitively
+        in the target section. Omitting `quote` retains the stored wording. If that wording
+        no longer locates, the moved anchor stays pending reevaluation by `reconcile-section`.
+        An entity with several proposed mentions is decided by one call.
       - Ending an MCP session without `done` leaves accepted placements staged for
         [recovery](../../frontends/mcp.md#recoverable-changesets). Use
         `done({checkpoint: true})` to save valid partial work while unclaimed goals remain
@@ -114,7 +116,7 @@ sections:
       orphaned anchor is stale on the nearest surviving ancestor of its old section, the
       document's root section at worst, so the fact is re-recorded or deleted by a session
       that reads the document.
-    hash: 08fb8513e0e912e1
+    hash: 5c7c4098e1e4c19b
   /the-place-anchors-goal/hints:
     title: Hints
     kind: heading
@@ -296,8 +298,8 @@ coverage:
     claimedBy: g348
   /the-place-anchors-goal/gate:
     state: covered
-    note: Quoted requirements req:place-anchors-gate-k86y, req:place-anchors-gate-s8vz, req:place-anchors-gate-xgad, req:place-anchors-gate-h9vc cover the section’s stated behavior.
-    claimedBy: g349
+    note: The existing gate requirement quotes the complete corrected passage and distinguishes supplied replacement quotes from retained stale anchors.
+    claimedBy: g420
   /the-place-anchors-goal/hints:
     state: covered
     note: Quoted requirements req:place-anchors-hints-swnh cover the section’s stated behavior.

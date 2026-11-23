@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-choosing-a-model-f5cc~req:acp-switching-agents-dbdz
+verdict: consistent
+statements:
+  req:acp-choosing-a-model-f5cc: a6c43de43e57e186
+  req:acp-switching-agents-dbdz: 2d0c6e71d613d458

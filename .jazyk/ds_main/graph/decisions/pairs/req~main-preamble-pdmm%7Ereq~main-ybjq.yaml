@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-preamble-pdmm~req:main-ybjq
+verdict: consistent
+statements:
+  req:main-preamble-pdmm: 209e62e1c3a46f5d
+  req:main-ybjq: 88233553802be100

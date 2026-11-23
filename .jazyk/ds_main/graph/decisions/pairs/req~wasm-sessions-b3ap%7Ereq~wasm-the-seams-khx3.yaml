@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-sessions-b3ap~req:wasm-the-seams-khx3
+verdict: consistent
+statements:
+  req:wasm-sessions-b3ap: 962540beb681db6e
+  req:wasm-the-seams-khx3: 6c76b7f9b1df913f

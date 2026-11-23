@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-the-inbox-f4pj~req:wasm-workflow-modes-in-a-tab-6r3b
+verdict: consistent
+statements:
+  req:wasm-the-inbox-f4pj: c2add80673015d80
+  req:wasm-workflow-modes-in-a-tab-6r3b: e69e071ceda1f9b7

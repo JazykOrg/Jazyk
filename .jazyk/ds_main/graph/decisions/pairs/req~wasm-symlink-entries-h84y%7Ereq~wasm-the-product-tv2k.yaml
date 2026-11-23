@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-symlink-entries-h84y~req:wasm-the-product-tv2k
+verdict: consistent
+statements:
+  req:wasm-symlink-entries-h84y: 94ec11437528528b
+  req:wasm-the-product-tv2k: b6bfbbd697148f44

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-stopping-builds-qsmr~req:wasm-the-inbox-f4pj
+verdict: consistent
+statements:
+  req:wasm-stopping-builds-qsmr: 28f92757f19fb03c
+  req:wasm-the-inbox-f4pj: c2add80673015d80

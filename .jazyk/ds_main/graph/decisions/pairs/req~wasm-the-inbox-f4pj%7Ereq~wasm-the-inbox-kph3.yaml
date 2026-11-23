@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-the-inbox-f4pj~req:wasm-the-inbox-kph3
+verdict: consistent
+statements:
+  req:wasm-the-inbox-f4pj: c2add80673015d80
+  req:wasm-the-inbox-kph3: 2a3ce3eccf4d663f

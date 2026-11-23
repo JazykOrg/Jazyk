@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-document-set-chat-actions-8c4p~req:wasm-workflow-modes-in-a-tab-f6a8
+verdict: consistent
+statements:
+  req:wasm-document-set-chat-actions-8c4p: 9ecfb399e2dec68d
+  req:wasm-workflow-modes-in-a-tab-f6a8: 00e7b41b6fde3f97

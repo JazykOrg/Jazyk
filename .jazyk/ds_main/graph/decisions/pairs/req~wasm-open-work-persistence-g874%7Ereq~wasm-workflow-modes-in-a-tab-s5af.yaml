@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-open-work-persistence-g874~req:wasm-workflow-modes-in-a-tab-s5af
+verdict: consistent
+statements:
+  req:wasm-open-work-persistence-g874: 06bf4324f8cdb7c3
+  req:wasm-workflow-modes-in-a-tab-s5af: 1bab1660d52029cb

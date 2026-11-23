@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-sessions-j8ca~req:wasm-the-trace-8ef5
+verdict: consistent
+statements:
+  req:wasm-sessions-j8ca: 48b557f2736d359f
+  req:wasm-the-trace-8ef5: c21302f4bb2614f9

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-browser-setup-handoff-rd1c~req:gui-chat-input-admission-a9t8
+verdict: consistent
+statements:
+  req:acp-browser-setup-handoff-rd1c: 15ffcd20126f8cb3
+  req:gui-chat-input-admission-a9t8: 56a311d881a42d19

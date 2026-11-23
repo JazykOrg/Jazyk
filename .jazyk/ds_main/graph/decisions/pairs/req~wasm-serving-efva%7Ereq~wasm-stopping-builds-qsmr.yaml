@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-serving-efva~req:wasm-stopping-builds-qsmr
+verdict: consistent
+statements:
+  req:wasm-serving-efva: 7f9e77c4ff81aca5
+  req:wasm-stopping-builds-qsmr: 28f92757f19fb03c

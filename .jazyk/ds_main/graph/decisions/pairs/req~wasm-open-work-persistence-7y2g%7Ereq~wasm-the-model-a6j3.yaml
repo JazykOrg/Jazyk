@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-open-work-persistence-7y2g~req:wasm-the-model-a6j3
+verdict: consistent
+statements:
+  req:wasm-open-work-persistence-7y2g: 3bb2491f4f294593
+  req:wasm-the-model-a6j3: 4b9db198e34701d1

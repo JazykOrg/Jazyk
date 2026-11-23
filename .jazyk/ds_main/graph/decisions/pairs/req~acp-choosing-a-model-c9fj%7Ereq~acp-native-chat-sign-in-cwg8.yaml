@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-choosing-a-model-c9fj~req:acp-native-chat-sign-in-cwg8
+verdict: consistent
+statements:
+  req:acp-choosing-a-model-c9fj: 48730df10f34784b
+  req:acp-native-chat-sign-in-cwg8: f81d4c0c78a94db6

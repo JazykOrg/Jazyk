@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-steering-and-conversation-9s1g~req:wasm-the-model-a6j3
+verdict: consistent
+statements:
+  req:wasm-steering-and-conversation-9s1g: 443fab8204639846
+  req:wasm-the-model-a6j3: 4b9db198e34701d1

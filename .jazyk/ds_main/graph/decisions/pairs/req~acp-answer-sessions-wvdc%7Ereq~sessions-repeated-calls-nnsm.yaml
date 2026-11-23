@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-answer-sessions-wvdc~req:sessions-repeated-calls-nnsm
+verdict: consistent
+statements:
+  req:acp-answer-sessions-wvdc: e8c0abd1a9d1f462
+  req:sessions-repeated-calls-nnsm: b452957457316a2e

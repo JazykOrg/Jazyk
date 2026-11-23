@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-how-it-works-hpgt~req:ratify-created-when-8xch
+verdict: consistent
+statements:
+  req:main-how-it-works-hpgt: 2a472206015d721f
+  req:ratify-created-when-8xch: dd7c63336b8f2eb3

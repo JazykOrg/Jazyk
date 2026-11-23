@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-agents-c42z~req:protocol-conversation-input-7k9p
+verdict: consistent
+statements:
+  req:gui-agents-c42z: 20b2ff861d09ebbc
+  req:protocol-conversation-input-7k9p: 7c5e28d4a5caadb5

@@ -8,3 +8,6 @@ sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp
   quote: A coding agent can bring its own file tools. With `--serve-files`, the serving exposes the [generation file tools](../compiler/goals/generate.md#file-and-command-tools).
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: Writable native and hosted chat enable these file tools by default.

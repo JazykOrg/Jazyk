@@ -137,6 +137,7 @@
 - Reached 4,264 recorded verdicts through generation 505, with 7,786 open pairs. Graph Store saved 36, GUI saved 71, and the Requirement batch saved 78. Independent readback verified every decision in those checkpoints.
 - Reached 4,406 recorded verdicts through generation 507, with 7,710 open pairs. GUI consolidated duplicate descriptions of the `agents` event, preserving the complete-list payload, the appearance/state/removal conditions and both existing quotes. All 66 unaffected GUI decisions and 75 disjoint Requirement decisions persisted.
 - Reached 4,601 recorded verdicts through generation 510. Decompilation saved 69, GUI saved 75, and Requirement saved 51. Readback verified all decisions across these three checkpoints and no overwrites were reported.
+- Reached 4,746 recorded verdicts by generation 512 and 7,435 open pairs at generation 513. Attached the exact writable-chat default to the existing MCP file-tools requirement, retaining its original flag quote and statement under the same ID.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

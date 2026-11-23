@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-project-integration-context-sx7j~req:tools-open-work-tools-mmxv
+verdict: consistent
+statements:
+  req:mcp-project-integration-context-sx7j: 9ef7e0b12fbf000e
+  req:tools-open-work-tools-mmxv: 50c27cb7c97aa816

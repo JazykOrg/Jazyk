@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-reads-and-locking-xem2~req:tools-compilation-tools-421z
+verdict: consistent
+statements:
+  req:mcp-reads-and-locking-xem2: 217a8ca455066481
+  req:tools-compilation-tools-421z: fadc7139671dfbdd

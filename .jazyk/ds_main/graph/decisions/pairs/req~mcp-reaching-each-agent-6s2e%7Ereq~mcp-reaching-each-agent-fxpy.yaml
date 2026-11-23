@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-reaching-each-agent-6s2e~req:mcp-reaching-each-agent-fxpy
+verdict: consistent
+statements:
+  req:mcp-reaching-each-agent-6s2e: 786d094e5656f09d
+  req:mcp-reaching-each-agent-fxpy: 37e3ebc869d2e543

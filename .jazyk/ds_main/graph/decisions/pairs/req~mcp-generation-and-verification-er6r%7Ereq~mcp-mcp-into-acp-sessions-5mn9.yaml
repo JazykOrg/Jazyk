@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-er6r~req:mcp-mcp-into-acp-sessions-5mn9
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-er6r: e6f2525360660441
+  req:mcp-mcp-into-acp-sessions-5mn9: 1d5e0a2d3fe68db4

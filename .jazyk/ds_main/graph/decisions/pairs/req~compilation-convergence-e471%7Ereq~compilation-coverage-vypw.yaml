@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-e471~req:compilation-coverage-vypw
+verdict: consistent
+statements:
+  req:compilation-convergence-e471: 7df9c0c4673c2618
+  req:compilation-coverage-vypw: 4e7b22181e635dfe

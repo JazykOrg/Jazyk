@@ -139,6 +139,7 @@
 - Reached 4,601 recorded verdicts through generation 510. Decompilation saved 69, GUI saved 75, and Requirement saved 51. Readback verified all decisions across these three checkpoints and no overwrites were reported.
 - Reached 4,746 recorded verdicts by generation 512 and 7,435 open pairs at generation 513. Attached the exact writable-chat default to the existing MCP file-tools requirement, retaining its original flag quote and statement under the same ID.
 - Reached 4,988 recorded verdicts through generation 517. The latest MCP Server and GUI checkpoints verified every saved decision. Semantic Graph saved another 58 and held 11 close overlaps. No overwrites were reported in this wave.
+- Reached 5,310 recorded verdicts through generation 522. Build consolidated the session cap and justification closure into their fuller requirements. Readback checked both source sets and redirects, the cap formula and recomputation timing, and closure for facts and rendered elements. Every unaffected decision in both Build checkpoints persisted.
 - Compile sessions use the direct MCP goal loop. Binding and verification are pending.
 
 ## Compiler feedback

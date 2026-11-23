@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-m03c~req:graph-journal-j1p9
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-m03c: a6e0dd723a4f3473
+  req:graph-journal-j1p9: 8295e2b63e1b42cd

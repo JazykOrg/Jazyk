@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-reaching-each-agent-tdk5~req:mcp-reaching-each-agent-y16b
+verdict: consistent
+statements:
+  req:mcp-reaching-each-agent-tdk5: 300d03d0281e0f3f
+  req:mcp-reaching-each-agent-y16b: 219c64e5c2721183

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-mutations-b32r~req:model-provenance-cxrd
-verdict: consistent
-statements:
-  req:graph-mutations-b32r: e716ae65df527198
-  req:model-provenance-cxrd: 2f91ce857f6cf6fd

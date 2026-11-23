@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-q8xk~req:levels-levels-af6b
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-q8xk: d81d040fd81789e7
+  req:levels-levels-af6b: 55c070fb5083e590

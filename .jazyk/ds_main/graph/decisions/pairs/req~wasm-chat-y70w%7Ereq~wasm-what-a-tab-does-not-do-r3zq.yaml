@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-chat-y70w~req:wasm-what-a-tab-does-not-do-r3zq
+verdict: consistent
+statements:
+  req:wasm-chat-y70w: a84cade2280a633d
+  req:wasm-what-a-tab-does-not-do-r3zq: 33c274eecae88b03

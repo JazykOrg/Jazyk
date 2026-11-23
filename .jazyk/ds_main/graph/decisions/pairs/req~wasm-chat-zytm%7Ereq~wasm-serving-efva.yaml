@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-chat-zytm~req:wasm-serving-efva
+verdict: consistent
+statements:
+  req:wasm-chat-zytm: 93875769fc5af16d
+  req:wasm-serving-efva: 7f9e77c4ff81aca5

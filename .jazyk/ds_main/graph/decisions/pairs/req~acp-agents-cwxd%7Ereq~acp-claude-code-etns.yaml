@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-cwxd~req:acp-claude-code-etns
+verdict: consistent
+statements:
+  req:acp-agents-cwxd: 2feb5a109be4aad4
+  req:acp-claude-code-etns: cce21ce968c3d577

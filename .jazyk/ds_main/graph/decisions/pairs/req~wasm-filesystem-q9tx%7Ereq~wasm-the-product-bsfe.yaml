@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:wasm-filesystem-q9tx~req:wasm-the-product-bsfe
+verdict: consistent
+statements:
+  req:wasm-filesystem-q9tx: 5b48caa0fb353ab9
+  req:wasm-the-product-bsfe: b2b9513f682bc430

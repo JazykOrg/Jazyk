@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-choosing-a-model-3pvb~req:acp-the-embedded-agent-rj74
+verdict: consistent
+statements:
+  req:acp-choosing-a-model-3pvb: 49f8566397687a2e
+  req:acp-the-embedded-agent-rj74: ff513bd403d87567

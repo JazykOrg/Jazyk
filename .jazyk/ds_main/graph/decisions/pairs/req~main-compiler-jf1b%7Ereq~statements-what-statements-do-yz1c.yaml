@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-compiler-jf1b~req:statements-what-statements-do-yz1c
+verdict: consistent
+statements:
+  req:main-compiler-jf1b: cd6ced92673cd404
+  req:statements-what-statements-do-yz1c: e9b9b97cb1a50999

@@ -1205,6 +1205,18 @@ impl Store {
                 }
                 Op::RemoveRequirementSource { id, source, reason } => {
                     let id = resolve(&remap, self, &id);
+                    if commit.kind == "dual-write"
+                        && !self
+                            .graph
+                            .requirements
+                            .get(&id)
+                            .is_some_and(|requirement| requirement.sources.contains(&source))
+                    {
+                        skipped.push(format!(
+                            "remove_requirement_source {id}: selected source changed"
+                        ));
+                        continue;
+                    }
                     if let Some(r) = self.graph.requirements.get_mut(&id) {
                         if !r.sources.contains(&source) {
                             continue;

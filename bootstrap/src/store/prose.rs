@@ -7,7 +7,7 @@ impl Store {
     // content hash with the post-edit text, keeping coverage marks for sections whose
     // references survive. Mirrors docs/compiler/graph.md#mutations.
     pub fn absorb_doc_edit(&mut self, doc: &str, text: &str) {
-        let sections = crate::md::parse_sections(text);
+        let sections = crate::md::parse_document(Path::new(doc), text);
         let rec = self.docs.entry(doc.to_string()).or_default();
         rec.content_hash = crate::model::hash_hex(text);
         rec.coverage.retain(|r, _| sections.contains_key(r));
@@ -37,6 +37,14 @@ impl Store {
             );
         }
         let path = root.join(&edit.doc);
+        let current = crate::vfs::read_to_string(&path)
+            .map_err(|error| format!("read {} before editing: {error}", path.display()))?;
+        if current != edit.old_full {
+            return Err(format!(
+                "edit-stale: {} changed before the prose write",
+                edit.doc
+            ));
+        }
         let put = |text: &str, old: &str, new: &str| -> Result<(), String> {
             match write {
                 Some(w) => w(&edit.doc, old, new, text),
@@ -54,10 +62,18 @@ impl Store {
         }];
         all.extend(self.reanchor_ops(edit, &ops));
         all.extend(ops);
-        let report = self.apply(all, commit);
+        let mut commit = commit.clone();
+        commit.all_or_nothing = true;
+        commit.base.get_or_insert_with(|| Box::new(self.clone()));
+        let report = self.apply(all, &commit);
         if !report.skipped.is_empty() {
-            let _ = put(&edit.old_full, &edit.new_text, &edit.old_text);
-            return Err(report.skipped.join("; "));
+            let reason = report.skipped.join("; ");
+            return match put(&edit.old_full, &edit.new_text, &edit.old_text) {
+                Ok(()) => Err(reason),
+                Err(error) => Err(format!(
+                    "{reason}; could not restore the previous prose: {error}"
+                )),
+            };
         }
         crate::control::carry_release(&self.out, &edit.doc, &edit.old_full, &edit.full);
         Ok(report)
@@ -119,7 +135,10 @@ impl Store {
                     continue;
                 };
                 let replaced = ops.iter().any(|o| match o {
-                    Op::PlaceAnchor { id, from, .. } => id == qid && from == src,
+                    Op::PlaceAnchor { id, from, .. }
+                    | Op::RemoveRequirementSource {
+                        id, source: from, ..
+                    } => id == qid && from == src,
                     Op::UpdateRequirement {
                         id,
                         source: Some(source),
@@ -170,6 +189,11 @@ impl Store {
                 let Some(new_quote) = splice(&m.quote) else {
                     continue;
                 };
+                if new_quote.trim().is_empty()
+                    && ops.iter().any(|op| matches!(op, Op::RemoveRequirementSource { source, .. } if source == m))
+                {
+                    continue;
+                }
                 // Requirement placements move identical entity mentions with them.
                 if out.iter().chain(ops).any(|op| matches!(op,
                     Op::PlaceAnchor {id,from,to,..} if self.graph.requirements.contains_key(id)

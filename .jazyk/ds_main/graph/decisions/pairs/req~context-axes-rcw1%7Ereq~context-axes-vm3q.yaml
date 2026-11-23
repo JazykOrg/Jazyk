@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-axes-rcw1~req:context-axes-vm3q
+verdict: consistent
+statements:
+  req:context-axes-rcw1: db8181047684d3b6
+  req:context-axes-vm3q: cb4b172cec1a84c2

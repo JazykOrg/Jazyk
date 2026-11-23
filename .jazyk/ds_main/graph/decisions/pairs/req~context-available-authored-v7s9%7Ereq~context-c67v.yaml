@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-available-authored-v7s9~req:context-c67v
+verdict: consistent
+statements:
+  req:context-available-authored-v7s9: e9aaa4fa28b38dbf
+  req:context-c67v: ec92c5a9194ea194

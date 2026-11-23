@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-authored-diagram-h67f~req:jazyk-folder-diagram-decisions-7pgp
+verdict: consistent
+statements:
+  req:graph-authored-diagram-h67f: 39d477714752c091
+  req:jazyk-folder-diagram-decisions-7pgp: 8130b0b588912e32

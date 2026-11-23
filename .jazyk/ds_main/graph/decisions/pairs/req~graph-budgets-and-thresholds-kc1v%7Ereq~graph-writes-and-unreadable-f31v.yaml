@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-budgets-and-thresholds-kc1v~req:graph-writes-and-unreadable-f31v
+verdict: consistent
+statements:
+  req:graph-budgets-and-thresholds-kc1v: 0567785bcd79b1fc
+  req:graph-writes-and-unreadable-f31v: 674d7dcd72b735b4

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-budgets-and-thresholds-c5t7~req:graph-the-sweep-a4qs
+verdict: consistent
+statements:
+  req:graph-budgets-and-thresholds-c5t7: f9c3159b413b068e
+  req:graph-the-sweep-a4qs: 900bd5bb71e0cc15

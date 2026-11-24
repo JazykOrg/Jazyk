@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-deferred-skills-gnt4~req:agent-workflows-main-prompt-jdb9
+verdict: consistent
+statements:
+  req:agent-workflows-deferred-skills-gnt4: 36c2814f20893ddf
+  req:agent-workflows-main-prompt-jdb9: 101edc676bd4e3ce

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-sub-agents-dnd4~req:tools-agent-tools-q7ar
+verdict: consistent
+statements:
+  req:agent-runtime-sub-agents-dnd4: 25cbff762c9d3146
+  req:tools-agent-tools-q7ar: 569c008ca2a2538e

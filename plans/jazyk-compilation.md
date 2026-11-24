@@ -364,3 +364,5 @@ must be checked against each criterion before recording a binding.
 - Generation 626 saved 70 exact ACP Agent verdicts with five held pairs excluded. Verified all intended additions and all 9,391 prior decision hashes unchanged. The 42.83-second checkpoint reported no rebase, recovery, overwrite, or conflict. Cumulative recorded verdicts reached 9,581.
 
 - Generation 627 saved 50 exact Relationship judgments after replay over g626 and preserved all 9,461 existing decision hashes. All 14 holds stayed open. The 24.93-second checkpoint reported no retries, owner recovery, conflicts or overwrites. Cumulative recorded verdicts reached 9,631.
+
+- Generation 628 saved 60 exact ACP Agent judgments with ten holds excluded and all 9,511 prior decision hashes unchanged. The 32.11-second checkpoint reported no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 9,691.

@@ -7,4 +7,16 @@ entities:
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/the-prompt
-  quote: '4. `## Goals`: one block per goal in the batch: the line `- [g:...] mandatory|optional`, the kind''s contract paragraph (its payload file under `goals/prompts/`), the change in one line, the gate in one line (the kind''s section of [`gates.md`](./goals/prompts/session/gates.md)), and the hints. The contract paragraph renders once per kind, under the first goal of that kind in the batch; a later goal of the same kind carries `Contract: as the first <kind> goal above` in its place, so a batch of eight pairs reads the pair contract once. The change line renders the change record as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement, transition`), never as raw JSON. A hint repeated verbatim from an earlier goal in the batch (`skill judgment`, the kind''s tool advice) renders once, on the first goal that carries it.'
+  quote: |-
+    4. `## Goals`: one block per goal in the batch: the line `- [g:...] mandatory|optional`,
+       the kind's contract paragraph (its payload file under `goals/prompts/`), the change in
+       one line, the gate in one line (the kind's section of
+       [`gates.md`](./goals/prompts/session/gates.md)), and the hints. The contract paragraph renders once
+       per kind, under the first goal of that kind in the batch; a later goal of the same
+       kind carries `Contract: as the first <kind> goal above` in its place, so a batch of
+       eight pairs reads the pair contract once. The change line renders the change record
+       as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement,
+       transition`), never as raw JSON. Each `review-entity` goal renders all its hints
+       because its gate checks evidence for that goal. For other goal kinds, a hint
+       already rendered on an earlier goal in the batch is omitted when it repeats
+       verbatim.

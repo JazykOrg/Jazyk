@@ -499,3 +499,7 @@ Placed five MCP compilation, exact-review and work-loop quotes on their current 
 ### Generation 716
 
 Placed the existing open-changeset requirement on the revised folder excerpt. Only its source quote changed and all existing decisions remained byte-identical. The exact placement checkpoint took 30.00 s with no overwrite or notice.
+
+### Generation 717
+
+Placed the revised session prompt excerpt on the existing goal-block requirement for reevaluation. All non-source fields and 11,272 prior decision hashes were retained. The durable g715 placement replayed in 30.20 s with no overwrite or notice.

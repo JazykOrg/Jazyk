@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:cases-checks-z7a1
+statement: The requirementMerged benchmark check requires exactly one of two distinct original requirement IDs to survive, the absorbed ID to redirect to it, and every listed source to remain attached and locate verbatim in its section, ignoring whitespace.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    - `requirementMerged {ids, sources}`: exactly one of the two distinct original
+      requirement IDs survives. The absorbed ID redirects to the survivor. The survivor
+      retains each listed `{section, quote}` source, and each quote locates verbatim in
+      its section, ignoring whitespace.

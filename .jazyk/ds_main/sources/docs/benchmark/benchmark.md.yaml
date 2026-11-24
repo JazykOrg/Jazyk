@@ -165,9 +165,10 @@ sections:
       - Lint application: a project lint rule is reported where it fires and nowhere else.
         See [review-lint](./cases/review-lint.md).
       - Pair judgment (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): two
-        statements that cannot both hold are filed as `contradiction` naming both, and one
-        obligation stated in two documents is filed as `duplicate-requirement` with both
-        requirements kept, never deleted. See [rejudge-pair](./cases/rejudge-pair.md).
+        statements that cannot both hold are filed as `contradiction` naming both, with both
+        requirements retained. One obligation stated in two documents merges under either
+        original ID, preserving both exact sources and redirecting the absorbed ID.
+        See [rejudge-pair](./cases/rejudge-pair.md).
       - Lookalike pair judgment (one
         [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md) goal): one concept
         under two names merges with the absorbed name kept as an alias, and two entities
@@ -227,7 +228,7 @@ sections:
       `verify-judge-pass`, `verify-judge-fail`, `rejudge-pair-contradiction`,
       `abstract-entity-namesake`); `jazyk benchmark [case...]` and `begin_case` take every
       name as written.
-    hash: 7c149db779375826
+    hash: 85435b2c56cf8c16
   /benchmark/machine-wide-history:
     title: Machine-wide history
     kind: heading
@@ -464,8 +465,7 @@ coverage:
     claimedBy: g12
   /benchmark/graded-skills:
     state: covered
-    note: Quoted requirements cover the skills assessed by all five tiers and case naming.
-    claimedBy: g12
+    claimedBy: g580
   /benchmark/machine-wide-history:
     state: covered
     note: Quoted requirements cover append conditions, data fields, curation, and the comparison UI.

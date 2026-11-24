@@ -125,6 +125,10 @@ sections:
         tombstoned or redirected.
       - `requirementExists {statementPattern, entity?}`: a requirement whose `statement`
         matches the pattern exists, referencing the entity when one is named.
+      - `requirementMerged {ids, sources}`: exactly one of the two distinct original
+        requirement IDs survives. The absorbed ID redirects to the survivor. The survivor
+        retains each listed `{section, quote}` source, and each quote locates verbatim in
+        its section, ignoring whitespace.
       - `criteriaMatching {pattern, requirement?, min?, max?}`: the number of criteria whose
         own statement matches the pattern (of one requirement, when named) is within bounds.
         `max: 0` over a pattern names a kind of criterion that must not appear.
@@ -216,7 +220,7 @@ sections:
         match `excludePattern` when one is given, is within bounds. `max: 1` over the
         modules that are not tests says the deliverable has one entry point and no duplicate
         of it. See [gen-node](./cases/gen-node.md).
-    hash: 9f9e0a4fb55cc1f2
+    hash: 0aa5d72f74949f88
   /cases/execution:
     title: Execution
     kind: heading
@@ -377,8 +381,7 @@ coverage:
     claimedBy: g391
   /cases/checks:
     state: covered
-    note: Quoted requirements req:cases-checks-a3me, req:cases-checks-behw, req:cases-checks-w2nq, req:cases-checks-qtfb, req:cases-checks-cj69, req:cases-checks-ff2g cover the section’s stated behavior.
-    claimedBy: g392
+    claimedBy: g581
   /cases/execution:
     state: covered
     note: Quoted requirements req:cases-execution-56fx, req:cases-execution-z0g8, req:cases-execution-7rck cover the section’s stated behavior.

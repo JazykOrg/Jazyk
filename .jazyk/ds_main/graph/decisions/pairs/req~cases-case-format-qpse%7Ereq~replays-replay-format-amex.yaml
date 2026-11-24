@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-case-format-qpse~req:replays-replay-format-amex
+verdict: consistent
+statements:
+  req:cases-case-format-qpse: fe1c0a7866bc962b
+  req:replays-replay-format-amex: e7d66a015a467f6a

@@ -298,3 +298,5 @@ must be checked against each criterion before recording a binding.
 - Generation 584 saved all 75 vetted Benchmark verdicts on the corrected source. No old decision files were removed, and 13 excluded pairs stayed untouched. The joined scope returned the same IDs with sorted rows, so the worker matched verdicts by ID. Jazyk refused one three-sentence justification and retained the 74 accepted outcomes. One corrected two-sentence retry completed the batch. The 31.78-second checkpoint reported no conflicts or overwrites. Cumulative recorded verdicts reached 8,212.
 
 - Generation 585 saved 81 exact Binding pair judgments, without running binding. Verified the intended additions, zero prior removals, and five held pairs unchanged. The checkpoint took 23.80 seconds with no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 8,293.
+
+- Generation 586 saved 54 exact Requirement judgments while preserving 19 holds. The checkpoint replayed over g585 in 24.13 seconds without notices, conflicts, or overwrites. Verified all expected additions and no existing removals. Cumulative recorded verdicts reached 8,347.

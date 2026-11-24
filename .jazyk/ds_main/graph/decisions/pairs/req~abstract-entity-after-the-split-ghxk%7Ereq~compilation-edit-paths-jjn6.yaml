@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-after-the-split-ghxk~req:compilation-edit-paths-jjn6
+verdict: consistent
+statements:
+  req:abstract-entity-after-the-split-ghxk: 87ca8ed1037b574d
+  req:compilation-edit-paths-jjn6: cf3aadf28559416f

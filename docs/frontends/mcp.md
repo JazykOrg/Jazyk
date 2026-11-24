@@ -520,6 +520,9 @@ If the inputs move while the request is being checked, `review-snapshot-moved`
 leaves no work open. Retry the same scope to check each fingerprint again.
 
 Preview and a successful opening both return `reviewScope` and `reviewEndpoints`.
+Each `reviewScope` follows its request's input order. The opening's `goals` rows
+follow the scheduler's batch order and may appear in a different order. Match
+`reviewScope[].goal` to `goals[].id` by goal ID.
 An opening also returns the regular batch instructions. The endpoint dictionary
 replaces the endpoint copies in the instructions' loaded context. Each entry in
 `reviewScope` refers to its endpoints

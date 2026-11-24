@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-escalation-nsey~req:reconciler-scheduling-fx8b
+verdict: consistent
+statements:
+  req:reconciler-escalation-nsey: b12ebb1262bdfdf2
+  req:reconciler-scheduling-fx8b: 27bc9cdf9455df4f

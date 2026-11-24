@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-asset-links-pg2h~req:tools-generation-tools-h86k
+verdict: consistent
+statements:
+  req:tools-asset-links-pg2h: d4f930cdfd73c3c2
+  req:tools-generation-tools-h86k: ac565a85d5631645

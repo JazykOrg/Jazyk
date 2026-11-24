@@ -254,3 +254,5 @@ must be checked against each criterion before recording a binding.
 - Generation 559 saved 72 MCP Server verdicts, including the reconciled view update comparison, while retaining the separate view identity hold. All persisted after replay over g558, with no overwrite, conflicts, or notices. Owner refresh took 0.57 seconds and checkpoint 41.00. Cumulative recorded verdicts reached 6,898.
 
 - Generation 560 checkpointed all 56 Reconciler judgments before the worker was interrupted. Verified the saved receipt and all 56 decision files after resuming. Cumulative recorded verdicts reached 6,954.
+
+- Generation 561 saved 63 exact MCP Server verdicts after concurrent staging with Entity. One held `edit_fact` overlap remained open. All 63 persisted, with no rebase, overwrite, or notice. The checkpoint took 31.20 seconds. Cumulative recorded verdicts reached 7,017.

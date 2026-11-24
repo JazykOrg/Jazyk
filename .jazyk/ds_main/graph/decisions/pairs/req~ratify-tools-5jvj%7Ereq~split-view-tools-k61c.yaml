@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-tools-5jvj~req:split-view-tools-k61c
+verdict: consistent
+statements:
+  req:ratify-tools-5jvj: 4efa0f5c9de1693c
+  req:split-view-tools-k61c: 05306953581285af

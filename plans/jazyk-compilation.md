@@ -483,3 +483,7 @@ Placed the two updated Reconciler Pairs excerpts on `2fte` and `pfb8` for reeval
 ### Generation 712
 
 Placed four revised CLI launcher quotes on their unchanged requirement IDs for reevaluation. The named CLI goal stayed a singleton across a scheduler index change. Same-owner refresh took 0.39 s and the checkpoint took 30.57 s on a clean replay from g708. All four source-only changes and 11,250 existing pair hashes verified. No overwrites or notices.
+
+### Generation 713
+
+Placed the revised pinned Claude ACP profile excerpt on the existing launch requirement. Its ID, statement and all prior decisions remain unchanged. The native profile now documents summarized thinking in its configuration, pending reevaluation. Preview and owner placement verified through the local server without starting a Claude session. Opening took 10.66 s and the checkpoint 31.23 s.

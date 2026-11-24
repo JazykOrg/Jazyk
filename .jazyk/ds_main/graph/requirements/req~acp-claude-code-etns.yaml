@@ -18,4 +18,5 @@ sources:
 
     [acp.agents.claude.env]
     CLAUDECODE = ""
+    CLAUDE_CODE_THINKING_DISPLAY = "summarized"
     ```

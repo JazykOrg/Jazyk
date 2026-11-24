@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-emxt~req:docsgen-diagrams-on-entity-pages-nc4r
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-emxt: 188c4a72fd75fc05
+  req:docsgen-diagrams-on-entity-pages-nc4r: 8582c998f8fddec6

@@ -340,3 +340,5 @@ must be checked against each criterion before recording a binding.
 - Generation 607 saved 65 exact Benchmark judgments, all prior files unchanged, with 14 holds excluded including the deliverable-root wording. The 26.95-second checkpoint reported no conflicts, overwrites, or notices. Cumulative recorded verdicts reached 9,091.
 
 - Generation 611 reconciled a guarded Benchmark Runs clarification that generated files live under the sandbox project root, which is the deliverable. Preserved the same `req:benchmark-runs-gz6w` ID, both entity references and its exact revised source. Adjacent prose and the worker/importer and fixture-seeding requirements stayed byte-identical. Verified section coverage and no scoped alignment or extraction remaining. The only invalidated pair decision referenced the changed statement. No implementation or hosted benchmark run was needed.
+
+- Generation 612 saved 74 exact Docsgen judgments, preserving all 8,998 prior pair decision hashes. The 26.71-second checkpoint reported no rebase, notice, overwrite, or owner recovery. Three holds remained open. Cumulative recorded verdicts reached 9,165.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-pw21~req:docsgen-relationships-view-j3cw
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-pw21: f06340c5a6432047
+  req:docsgen-relationships-view-j3cw: ec5c2c63eec90f7b

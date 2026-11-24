@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-api-and-agents-hjwm~req:document-sets-matching-and-file-73h1
+verdict: consistent
+statements:
+  req:document-sets-api-and-agents-hjwm: f8542c045a68dd7b
+  req:document-sets-matching-and-file-73h1: 53aed3a2ded7edc7

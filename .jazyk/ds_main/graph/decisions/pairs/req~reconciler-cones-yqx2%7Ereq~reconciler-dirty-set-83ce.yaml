@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-cones-yqx2~req:reconciler-dirty-set-83ce
+verdict: consistent
+statements:
+  req:reconciler-cones-yqx2: d966df0b190116bc
+  req:reconciler-dirty-set-83ce: ac82c7b8f66eae5f

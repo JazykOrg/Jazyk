@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-escalation-bd8s~req:reconciler-parked-and-failed-a46e
+verdict: consistent
+statements:
+  req:reconciler-escalation-bd8s: 5e199b8030d6003a
+  req:reconciler-parked-and-failed-a46e: 42bd67a9091c6439

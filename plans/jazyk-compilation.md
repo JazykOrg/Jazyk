@@ -491,3 +491,7 @@ Placed the revised pinned Claude ACP profile excerpt on the existing launch requ
 ### Generation 714
 
 Placed the existing persisted-open-work requirement on the revised native registry excerpt, including the compact heartbeat lease and current folder link. Only its source quote changed. The g712 stage replayed in 30.23 s without overwrites or notices. All prior decisions remained byte-identical.
+
+### Generation 715
+
+Placed five MCP compilation, exact-review and work-loop quotes on their current requirement IDs. The separate alignment proposal for the batch identifier stayed open. All five were source-only changes, with 11,250 prior pair shards unchanged. The same owner refreshed in 0.42 s and replayed the g712 batch in 30.10 s. No overwrite, conflict notice or warning.

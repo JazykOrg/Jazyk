@@ -7,4 +7,4 @@ entities:
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop
-  quote: '2. Begin: `begin_goals` opens the next ready batch, the named batch, or the scheduled batch containing all named goals. `begin_binding`, `begin_generation`, and `begin_verification` claim one row each. The reply is the batch''s contract. Goal batches return the assembled prompt in `instructions` and the loaded set in `package`. Ledger calls return the row package.'
+  quote: '2. Begin: `begin_goals` opens the next ready batch, the named batch, or the scheduled batch containing all named goals. Exact pair review opens only the requested pairs. `begin_binding`, `begin_generation`, and `begin_verification` claim one row each. The reply is the batch''s contract: the assembled prompt as `instructions` and the loaded set as `package` for goals, the package for the rest.'

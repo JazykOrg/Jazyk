@@ -126,7 +126,9 @@ fn status_says_what_to_do_next() {
 // Mirrors docs/frontends/cli.md#jazyk-ripple.
 #[test]
 fn ripple_renders_a_three_generation_cascade() {
-    use crate::model::{Cause, JournalEntry, OpenedGoal, Resolved};
+    use crate::model::{
+        Cause, Entity, JournalEntry, OpenedGoal, ReqEdge, Requirement, Resolved, Transition,
+    };
     let dir = std::env::temp_dir().join(format!("jazyk-ripple-test-{}", crate::sys::process_id()));
     crate::vfs::remove_dir_all(&dir).ok();
     crate::vfs::create_dir_all(crate::layout::journal_dir(&dir)).unwrap();
@@ -188,10 +190,67 @@ fn ripple_renders_a_three_generation_cascade() {
         )
         .unwrap();
     }
-    let store = Store {
+    let mut store = Store {
         out: dir.clone(),
         ..Default::default()
     };
+    for name in [
+        "folder",
+        "document",
+        "editor",
+        "workspace",
+        "draft",
+        "unused",
+    ] {
+        store.graph.entities.insert(
+            format!("ent:{name}"),
+            Entity {
+                name: name.into(),
+                ..Default::default()
+            },
+        );
+    }
+    store.graph.requirements.insert(
+        "req:structure".into(),
+        Requirement {
+            statement: "The folder has a name.".into(),
+            entities: vec!["ent:folder".into()],
+            ..Default::default()
+        },
+    );
+    store.graph.requirements.insert(
+        "req:editing".into(),
+        Requirement {
+            statement: "The editor opens the document in the workspace.".into(),
+            entities: vec![
+                "ent:editor".into(),
+                "ent:document".into(),
+                "ent:workspace".into(),
+            ],
+            edges: vec![ReqEdge {
+                a: "ent:editor".into(),
+                b: "ent:document".into(),
+                rel_type: None,
+                cardinality: None,
+            }],
+            ..Default::default()
+        },
+    );
+    store.graph.requirements.insert(
+        "req:approval".into(),
+        Requirement {
+            statement: "A submitted draft becomes approved.".into(),
+            entities: vec!["ent:draft".into()],
+            transition: Some(Transition {
+                subject: "ent:draft".into(),
+                from: "submitted".into(),
+                to: "approved".into(),
+                trigger: None,
+                guard: None,
+            }),
+            ..Default::default()
+        },
+    );
 
     let text = ripple_text_for(&store, Some("g1"), false).unwrap();
     assert!(
@@ -213,8 +272,17 @@ fn ripple_renders_a_three_generation_cascade() {
     assert!(text.contains("29k tokens"), "{}", text);
     assert!(text.contains("nothing parked or failed"), "{}", text);
 
-    // No root names the last build, which is this whole cascade.
-    assert_eq!(ripple_text_for(&store, None, false).unwrap(), text);
+    let coverage = "entities with no interaction evidence: 2\n";
+    assert!(!text.contains(coverage));
+    assert_eq!(
+        ripple_text_for(&store, None, false).unwrap(),
+        format!("{text}{coverage}")
+    );
+    let project = Project::default();
+    let board = crate::board::Board::derive(&store, &project, &crate::control::Control::default());
+    let report = status_report(&project, &store, &board);
+    assert_eq!(report["entitiesWithoutInteractionEvidence"], 2);
+    assert!(render_status(&report).contains(coverage));
     // An unknown root is an error, not an empty tree.
     assert!(ripple_text_for(&store, Some("ent:ghost"), false).is_err());
     crate::vfs::remove_dir_all(&dir).ok();

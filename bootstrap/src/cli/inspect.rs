@@ -5,6 +5,7 @@ use crate::context;
 use crate::project::{self, Project};
 use crate::reconcile;
 use crate::store::Store;
+use std::collections::HashSet;
 use std::path::PathBuf;
 
 // status.yaml and the board: the store version, the last verdict with its counts,
@@ -125,6 +126,23 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
         }
     }
     out
+}
+
+// Interaction coverage is evidence on requirements, independent of ledger coverage.
+fn entities_without_interaction_evidence(store: &Store) -> usize {
+    let named: HashSet<&str> = store
+        .graph
+        .requirements
+        .values()
+        .filter(|requirement| !requirement.edges.is_empty() || requirement.transition.is_some())
+        .flat_map(|requirement| requirement.entities.iter().map(String::as_str))
+        .collect();
+    store
+        .graph
+        .entities
+        .keys()
+        .filter(|id| !named.contains(id.as_str()))
+        .count()
 }
 
 // Everything `jazyk status` prints, gathered once: the text and the JSON render the
@@ -312,6 +330,7 @@ pub(crate) fn status_report(
             "waiting": board.waiting.len(),
         },
         "coverage": {"percent": pct, "covered": covered, "total": total},
+        "entitiesWithoutInteractionEvidence": entities_without_interaction_evidence(store),
         "diagnostics": by_sev,
         "proposals": store.pending_proposals(),
         "medium": medium,
@@ -374,6 +393,10 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
     s.push_str(&format!(
         "coverage: {}% ({} of {} sections)\n",
         c["percent"], c["covered"], c["total"]
+    ));
+    s.push_str(&format!(
+        "entities with no interaction evidence: {}\n",
+        r["entitiesWithoutInteractionEvidence"]
     ));
     let diags = r["diagnostics"].as_object();
     let proposals = r["proposals"].as_u64().unwrap_or(0);
@@ -753,6 +776,7 @@ pub(super) fn ripple_text_for(
     root: Option<&str>,
     back: bool,
 ) -> Result<String, String> {
+    let whole_build = root.is_none();
     let root = match root {
         Some(r) => r.to_string(),
         None => {
@@ -772,7 +796,16 @@ pub(super) fn ripple_text_for(
         }
     };
     match crate::reconcile::ripple(store, &root, back) {
-        Some(tree) => Ok(crate::reconcile::render_ripple(&tree)),
+        Some(tree) => {
+            let mut text = crate::reconcile::render_ripple(&tree);
+            if whole_build {
+                text.push_str(&format!(
+                    "entities with no interaction evidence: {}\n",
+                    entities_without_interaction_evidence(store)
+                ));
+            }
+            Ok(text)
+        }
         None => Err(format!(
             "nothing to walk from `{}`; the journal holds no entry touching it",
             root

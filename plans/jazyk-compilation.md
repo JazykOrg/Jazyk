@@ -511,3 +511,7 @@ Closed the final alignment proposal. Its closest candidate was in Tools, while t
 ### Generation 719
 
 Reconciled two level-one Benchmark sections. Kept the replay-to-checkpoint navigation link in coverage and recorded the offline ranking comparison contract once as `n649`. Its detailed linked document will reuse that requirement. Search confirmed the existing Benchmark entity and the 133 requirement inventory did not include the new tool. All prior pair decisions remained byte-identical. Staging produced three durable operations and the checkpoint took 29.34 s.
+
+### Generation 720
+
+Reconciled Reconciler Pairs. Revised `2fte` in place for exact verdict retention and merge semantics, reaffirmed the unchanged lexical eligibility on `pfb8`, and added the source-preserving merge quote to the existing entity-review requirement `jvje`. The checkpoint replayed from g718 in 32.01 s. Exactly seven pair decisions touching the revised statement expired. Verified the other 11,265 decision hashes, unchanged eligibility, retained sources, and coverage. No overwrite or notice.

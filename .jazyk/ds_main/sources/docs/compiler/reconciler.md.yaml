@@ -1159,6 +1159,10 @@ coverage:
     state: covered
     note: Quoted claims cover the normative scheduling and goal catalog rules in the section.
     claimedBy: g84
+  /reconciler/goal-derivation/pairs:
+    state: covered
+    note: The revised pair decision paragraph and lexical eligibility bullet are fully quoted on their existing requirements. The separate review merge clause supports the existing source-preserving review obligation.
+    claimedBy: g720
   /reconciler/goal-derivation/the-catalog:
     state: covered
     note: Quoted claims cover the normative scheduling and goal catalog rules in the section.

@@ -8,3 +8,9 @@ sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal
   quote: '`review-entity` judges one entity whose fact set changed. The session loads the entity in full and reads its requirements, gathered across all documents, as a whole. It refreshes the `definition` when it drifted (and `stereotype` and `parent` the same way, only when the statements as a whole support the change), merges lookalike entities that are one concept, adds missing entity references, declares the edges structural statements imply, merges confirmed equivalent requirements while retaining their sources, files [diagnostics](../model/diagnostic.md) (`contradiction`, `duplicate-entity`, `duplicate-requirement`, `ambiguity`, `missing-link`, `lint`, `decision`), and settles open diagnostics that lapsed. It sees the entity''s whole statement set, which makes it the net for conflicts the [pairwise judgment](./rejudge-pair.md) cannot pair lexically.'
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: |-
+    a same-entity
+      restatement with no word in common is review-entity's catch. It reads the entity's
+      statements whole and merges equivalent requirements while preserving their sources.

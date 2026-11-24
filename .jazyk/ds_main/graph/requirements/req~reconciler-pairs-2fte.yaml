@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:reconciler-pairs-2fte
-statement: A diagnostic edit answer records its pair judgment. A waiting or deleted pair writes no decision, and substantial revisions invalidate earlier hashes.
+statement: A diagnostic edit answer records its pair judgment. A pair leaving the board without resolution writes no decision. An accepted exact-pair verdict survives ranking changes and is reusable while both live IDs and statement hashes match. A revision opening review invalidates decisions even while unranked. Merge retains matching survivor-neighbor decisions and never transfers absorbed-side judgments.
 entities:
 - ent:reconciler
 sources:

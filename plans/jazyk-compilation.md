@@ -495,3 +495,7 @@ Placed the existing persisted-open-work requirement on the revised native regist
 ### Generation 715
 
 Placed five MCP compilation, exact-review and work-loop quotes on their current requirement IDs. The separate alignment proposal for the batch identifier stayed open. All five were source-only changes, with 11,250 prior pair shards unchanged. The same owner refreshed in 0.42 s and replayed the g712 batch in 30.10 s. No overwrite, conflict notice or warning.
+
+### Generation 716
+
+Placed the existing open-changeset requirement on the revised folder excerpt. Only its source quote changed and all existing decisions remained byte-identical. The exact placement checkpoint took 30.00 s with no overwrite or notice.

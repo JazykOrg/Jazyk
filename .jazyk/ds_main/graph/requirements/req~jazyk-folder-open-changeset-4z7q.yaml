@@ -9,8 +9,10 @@ sources:
 - doc: docs/compiler/jazyk-folder.md
   section: /the-jazyk-folder/open-changeset-records
   quote: |-
-    `local/open/<work-id>/manifest.yaml` identifies persisted work and its owner epoch,
-    opening generation, heartbeat and expiry. `events.jsonl` records durable staging
-    snapshots. `local/journal/open-work.jsonl` records the lifecycle audit. These records never
-    enter Git or source/delivery exports. Expiry unlocks work and never deletes it.
-    Explicit discard removes staged payload and retains a small lifecycle audit receipt.
+    `local/open/<work-id>/manifest.yaml` projects the latest full event, including the
+    owner epoch, opening generation, heartbeat and expiry. `events.jsonl` records
+    accepted staged calls and lifecycle events. `local/journal/open-work.jsonl` records
+    the lifecycle audit. Runtime snapshots remain local. These
+    records never enter Git or source/delivery exports. Expiry unlocks work and never
+    deletes it. Explicit discard removes staged payload and retains a small lifecycle
+    audit receipt.

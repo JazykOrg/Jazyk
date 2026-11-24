@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-etfz
-statement: Bare jazyk opens the remembered launcher target or asks when none exists. `jazyk --setup` reopens selection and the launcher prints a reselection hint.
+statement: On a terminal, bare jazyk opens the launcher and waits for confirmation, highlighting an available remembered target under Recent and showing its IDE agent. Enter opens the highlighted target. jazyk --setup omits Recent and asks again for the IDE agent.
 entities:
 - ent:cli
 sources:

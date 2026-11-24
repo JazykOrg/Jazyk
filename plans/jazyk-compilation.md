@@ -519,3 +519,7 @@ Reconciled Reconciler Pairs. Revised `2fte` in place for exact verdict retention
 ### Generation 721
 
 Reconciled both held Generation requirements in place. Medium selection can begin during binding, and the pipeline performs the documented literal command-reference check before correction and fallback. The first checkpoint refused eight changed lines because earlier alignment quotes did not count as quotes staged in this reconciliation. Added those same exact quotes to the same durable batch, then replayed from g718 in 29.64 s. Only the two statements and coverage changed. Existing sources, entities, and all pair shards were preserved.
+
+### Generation 722
+
+Reconciled the two CLI sections with the implemented launcher layout, Recent behavior, setup graph bypass and `jazyk web` alias. Retained four existing launcher IDs and the separate GUI, noninteractive and preview contracts. The alias has its own source-backed requirement `b5y0`. Three rewrapped lines were accounted for through exact coverage notes. The g718 batch replayed in 35.64 s with no overwrite or notice. Only 25 verdicts involving revised launcher statements expired, and all 11,218 other pair hashes were unchanged.

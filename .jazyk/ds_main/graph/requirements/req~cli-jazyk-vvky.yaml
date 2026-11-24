@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-vvky
-statement: The launcher groups Jazyk Web and installed IDEs separately from detected coding agents, including ACP clients.
+statement: The launcher has separate Web, IDEs and Coding agents sections. Web contains Jazyk Web, IDEs lists installed editors, and Coding agents lists installed agent CLIs and ACP clients.
 entities:
 - ent:cli
 sources:

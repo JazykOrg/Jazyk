@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:cli-ide-agents-fsmr~req:cli-jazyk-vvky
-verdict: consistent
-statements:
-  req:cli-ide-agents-fsmr: cb6e820d9eb8d3c4
-  req:cli-jazyk-vvky: 4e9cbcfb20df44c8

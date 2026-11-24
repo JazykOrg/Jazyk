@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-k8r8
-statement: The launcher prints project status when inside a project. Outside it a native target initializes the current directory without compilation, except home and root. Web can open without initialization.
+statement: The launcher prints project status inside a project unless --setup is set, which opens choices without loading the graph. Outside a project a native target initializes the current directory without compilation, except home and filesystem root. Jazyk Web can open without initialization.
 entities:
 - ent:cli
 sources:

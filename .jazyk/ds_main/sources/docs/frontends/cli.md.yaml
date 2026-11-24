@@ -1501,6 +1501,10 @@ coverage:
     state: covered
     note: Quoted requirements record the behavior and options specified by the CLI section.
     claimedBy: g162
+  /cli/commands/jazyk:
+    state: covered
+    note: 'The four existing launcher requirements carry the updated confirmation, grouping and preferences rules. Each following exact line combines an already sourced launcher clause with changed whitespace only; there is no separate new behavior in the rewrapped preview or preferences boundary: "installed agent CLIs and ACP clients such as Paseo. Rows show names only. One" "line below the menu describes the highlighted action and the files it will configure. Moving the cursor updates that line. Earlier choices remain in" "`.jazyk/jazyk.toml`. Recent is omitted if the remembered program is unavailable."'
+    claimedBy: g722
   /cli/commands/jazyk-acp:
     state: covered
     note: Quoted requirements record the behavior and options specified by the CLI section.
@@ -1545,6 +1549,10 @@ coverage:
     state: covered
     note: Quoted requirements record the behavior and options specified by the CLI section.
     claimedBy: g184
+  /cli/commands/jazyk-gui:
+    state: covered
+    note: The exact alias clause records that jazyk web uses the same GUI options. Existing GUI server and option anchors still locate.
+    claimedBy: g722
   /cli/commands/jazyk-init:
     state: covered
     note: Quoted requirements record the behavior and options specified by the CLI section.

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-mx3g
-statement: A missing remembered program produces an installation error and reselection hint. Failed setups do not replace preferences.
+statement: The launcher omits Recent when the remembered program is unavailable. Failed setup does not replace preferences.
 entities:
 - ent:cli
 sources:

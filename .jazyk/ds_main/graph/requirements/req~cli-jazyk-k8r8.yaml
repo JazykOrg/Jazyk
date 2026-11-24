@@ -7,4 +7,4 @@ entities:
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk
-  quote: Inside a project, the launcher prints the status first. Outside a project, a native target initializes the current folder without compilation. Jazyk Web can open without initialization. The home directory and filesystem root are refused as initialization targets.
+  quote: Inside a project, the launcher prints the status first unless `--setup` is set. `--setup` opens the choices without reading the graph. Run `jazyk status` for the full project summary. Outside a project, a native target initializes the current folder without compilation. Jazyk Web can open without initialization. The home directory and filesystem root are refused as initialization targets.

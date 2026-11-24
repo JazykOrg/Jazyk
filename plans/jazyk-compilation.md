@@ -479,3 +479,7 @@ Placed the existing Graph commit-conflicts requirement on the exact revised nati
 ### Generation 711
 
 Placed the two updated Reconciler Pairs excerpts on `2fte` and `pfb8` for reevaluation, preserving their IDs and statements. The named singleton remained stable as its derived batch index changed while the other workers opened different documents. The g708 placements replayed at g711 in 31.15 s. Both reanchors and all 11,272 prior decision hashes verified. No overwrites or notices.
+
+### Generation 712
+
+Placed four revised CLI launcher quotes on their unchanged requirement IDs for reevaluation. The named CLI goal stayed a singleton across a scheduler index change. Same-owner refresh took 0.39 s and the checkpoint took 30.57 s on a clean replay from g708. All four source-only changes and 11,250 existing pair hashes verified. No overwrites or notices.

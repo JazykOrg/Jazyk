@@ -7,4 +7,4 @@ entities:
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk
-  quote: The launcher has two sections. IDEs start with Jazyk Web, followed by installed editors. Coding agents contain installed agent CLIs and ACP clients such as Paseo.
+  quote: Web contains Jazyk Web, which also opens with `jazyk web`. IDEs contains installed editors. Coding agents contains installed agent CLIs and ACP clients such as Paseo.

@@ -7,4 +7,4 @@ entities:
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk
-  quote: A missing remembered program produces an installation error and the reselection command. A failed setup is not remembered.
+  quote: Recent is omitted if the remembered program is unavailable. A failed setup is not remembered.

@@ -7,4 +7,4 @@ entities:
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk
-  quote: 'Bare `jazyk` opens the remembered launcher target. Without a preference, it asks which target to open. `jazyk --setup` repeats the original selection. Every run prints `Choose again: jazyk --setup`.'
+  quote: Bare `jazyk` opens the launcher and waits for confirmation. When the last target is available, the launcher highlights it under Recent. A remembered IDE shows its agent, for example `Zed with Claude Code`. Enter opens the highlighted target. `jazyk --setup` opens the menu without Recent and asks for the IDE agent again.

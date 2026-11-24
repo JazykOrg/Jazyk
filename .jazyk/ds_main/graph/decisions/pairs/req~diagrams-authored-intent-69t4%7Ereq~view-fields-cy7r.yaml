@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-authored-intent-69t4~req:view-fields-cy7r
+verdict: consistent
+statements:
+  req:diagrams-authored-intent-69t4: 2a83ea6c48a19a21
+  req:view-fields-cy7r: e96661aeb4041b64

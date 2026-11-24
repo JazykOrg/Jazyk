@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-authored-intent-k2nj~req:diagrams-drill-down-60wm
+verdict: consistent
+statements:
+  req:diagrams-authored-intent-k2nj: dc8ca4d11c58c6a2
+  req:diagrams-drill-down-60wm: 253b66360dd5a8f0

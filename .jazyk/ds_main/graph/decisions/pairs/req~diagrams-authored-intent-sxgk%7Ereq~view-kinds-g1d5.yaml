@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-authored-intent-sxgk~req:view-kinds-g1d5
+verdict: consistent
+statements:
+  req:diagrams-authored-intent-sxgk: 0ee7e3c6e9557f1b
+  req:view-kinds-g1d5: eee32fea921a1d43

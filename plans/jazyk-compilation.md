@@ -286,3 +286,5 @@ must be checked against each criterion before recording a binding.
 - Generation 573 saved 56 Entity verdicts after replay over g572, with 19 holds excluded. Verified all additions and zero old removals. The 25.42-second checkpoint reported no overwrites, retries, or notices. Cumulative recorded verdicts reached 7,873.
 
 - Generation 574 saved all 69 Criterion verdicts with ten holds excluded. Verified exactly the intended additions and zero prior removals. The 25.50-second checkpoint reported no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 7,942.
+
+- Generation 575 saved 76 Diagram verdicts after replay over g574, with one held comparison excluded. All 76 persisted, and no old decisions were removed. The 23.67-second checkpoint reported no overwrite, conflict, or notice. Cumulative recorded verdicts reached 8,018.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-drill-down-hq54~req:diagrams-rendering-z0pg
+verdict: consistent
+statements:
+  req:diagrams-drill-down-hq54: c7c218990f7f5dda
+  req:diagrams-rendering-z0pg: 7a08b2d1e66ff9c0

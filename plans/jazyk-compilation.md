@@ -425,3 +425,7 @@ must be checked against each criterion before recording a binding.
 ### Generation 700
 
 Reviewed Renderer against all six board hints. The exact session prompt included every hint. The checkpoint recorded Renderer alone and left the other three entity goals open. Added Renderer references to the existing presentation geometry and official-backend selector requirements. Recorded the packaged renderer mention as a word match outside the entity's behavior. Preserved all 10,917 prior decision hashes and nine authored fixture entities. Exact preview took 13.32 s, batch opening 10.12 s, and the checkpoint 21.54 s.
+
+### Generation 701
+
+Recorded 59 exact Generation pair verdicts. Preview listed one requested pair as waiting and returned fresh endpoint evidence for the 59 valid pairs. Verified all 62 endpoints and used the returned scope directly. Preview took 9.39 s, opening 9.66 s, staging 0.40 s, and the checkpoint 22.09 s. Staging overlapped the disjoint Grouping and MCP lanes. Verified exactly 59 new decision shards and no changes to existing graph files. No overwrites or notices.

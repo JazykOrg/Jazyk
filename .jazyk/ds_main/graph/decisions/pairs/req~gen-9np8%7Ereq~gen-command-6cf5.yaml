@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-9np8~req:gen-command-6cf5
+verdict: consistent
+statements:
+  req:gen-9np8: 61ae85e186e5985a
+  req:gen-command-6cf5: 1d93c727715d71a9

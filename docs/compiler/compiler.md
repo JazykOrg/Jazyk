@@ -109,9 +109,11 @@ synchronized only by their commits ([concurrent work](./control-plane.md#concurr
 
 ### The serving
 
-The serving is the [tool registry](./tools.md) as one session sees it: served in process
-to the embedded agent and over stdio to any other agent (`jazyk mcp`), injected into
-every session, so the tools have one implementation whoever calls them. The serving
+The serving exposes the same [tool registry](./tools.md) to every session. Hosted and
+browser sessions call it in process. Native [ACP worker sessions](../frontends/acp.md#worker-sessions)
+receive an injected MCP serving. Jazyk defaults to stdio for its built-in ACP agent,
+which does not advertise HTTP capability. Standalone agents can connect to `jazyk mcp`
+over stdio. The serving
 maintains the [loaded set](./context.md#the-loaded-set) and renders its status into
 every round, stages mutations and validates them as staged
 ([staged mutations](./sessions.md#staged-mutations)), previews the goals a mutation will

@@ -189,9 +189,11 @@ sections:
     raw: |
       ### The serving
 
-      The serving is the [tool registry](./tools.md) as one session sees it: served in process
-      to the embedded agent and over stdio to any other agent (`jazyk mcp`), injected into
-      every session, so the tools have one implementation whoever calls them. The serving
+      The serving exposes the same [tool registry](./tools.md) to every session. Hosted and
+      browser sessions call it in process. Native [ACP worker sessions](../frontends/acp.md#worker-sessions)
+      receive an injected MCP serving. Jazyk defaults to stdio for its built-in ACP agent,
+      which does not advertise HTTP capability. Standalone agents can connect to `jazyk mcp`
+      over stdio. The serving
       maintains the [loaded set](./context.md#the-loaded-set) and renders its status into
       every round, stages mutations and validates them as staged
       ([staged mutations](./sessions.md#staged-mutations)), previews the goals a mutation will
@@ -202,7 +204,7 @@ sections:
       [Read tools](./tools.md#read-tools) are the public query surface (`jazyk mcp graph`).
       [Write tools](./tools.md#write-tools) mutate the graph and are used by sessions, or by an
       external agent given `--write`.
-    hash: 483bffb1c260b012
+    hash: 8897dadaea107ae5
   /compiler/components/the-store:
     title: The store
     kind: heading
@@ -346,8 +348,8 @@ coverage:
     claimedBy: g24
   /compiler/components/the-serving:
     state: covered
-    note: Quoted requirements cover the component responsibilities and behavior described in this section.
-    claimedBy: g25
+    note: The existing registry requirement quotes the full edited transport passage. The wrap line "over stdio. The serving" ends the replacement source quote and starts the unchanged loaded-set sentence. The line wrap adds no separate obligation.
+    claimedBy: g634
   /compiler/components/the-store:
     state: covered
     note: Quoted requirements cover the component responsibilities and behavior described in this section.

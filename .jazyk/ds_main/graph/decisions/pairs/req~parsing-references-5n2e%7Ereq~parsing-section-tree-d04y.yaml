@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-references-5n2e~req:parsing-section-tree-d04y
+verdict: consistent
+statements:
+  req:parsing-references-5n2e: fe246158e6d59181
+  req:parsing-section-tree-d04y: 47088599bdb0f990

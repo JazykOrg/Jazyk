@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-asciidoc-section-tree-80qm~req:parsing-section-tree-3x1p
+verdict: consistent
+statements:
+  req:parsing-asciidoc-section-tree-80qm: 26a0e5d1b0ea808f
+  req:parsing-section-tree-3x1p: e179330d5c708c38

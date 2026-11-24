@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-format-handlers-4nn5~req:parsing-format-handlers-s1jc
+verdict: consistent
+statements:
+  req:parsing-format-handlers-4nn5: 25807a2a2c610c5c
+  req:parsing-format-handlers-s1jc: 020fc2d311300a23

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-references-cx9e~req:parsing-references-sfh3
+verdict: consistent
+statements:
+  req:parsing-references-cx9e: abf51bd89c9873c5
+  req:parsing-references-sfh3: d9508767bad4806f

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:entity-groupings-bj8k~req:entity-groupings-rca9
-verdict: consistent
-statements:
-  req:entity-groupings-bj8k: af9a00821fcc8370
-  req:entity-groupings-rca9: d9986b0d053f5e0b

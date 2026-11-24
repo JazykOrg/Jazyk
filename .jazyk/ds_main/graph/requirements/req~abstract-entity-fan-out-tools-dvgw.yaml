@@ -4,7 +4,14 @@ id: req:abstract-entity-fan-out-tools-dvgw
 statement: Group entities sharing a parent with atomically staged derived provenance and reparenting. Require at least two resolving members, non-empty definition and reasoning, and check the name for existing twins.
 entities:
 - ent:grouping
+- ent:entity
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-tools
   quote: 'The `abstract-entity` [toolset](../tools.md#toolsets) carries two tools for this variant, both gated at staging ([write tools](../tools.md#write-tools)): - `group_entities({name, definition, members, stereotype?, reasoning})`: stages one derived entity (provenance `derived` from `members`, the members'' shared current parent as its parent, the members'' scope) and reparents every member under it, as one changeset. Gates: at least two members; every member resolves; all members share one current parent; `near-duplicate` against existing names as `upsert_entity`; `definition` and `reasoning` non-empty. Answers with the new id and the members moved.'
+- doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- The parent rule. A grouping never crosses levels: its members share one current parent, and the grouping takes that parent. The members then move under the grouping. `group_entities` stages the entity and the moves as one changeset and refuses members under different parents. See [write tools](../tools.md#write-tools).'
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`parent`: the members'' former parent. A grouping never crosses levels: its members share one current parent, and the grouping takes that parent.'

@@ -1,0 +1,4 @@
+# Jazyk redirect: an id merged into another. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/redirect.json
+id: req:entity-groupings-bj8k
+to: req:abstract-entity-fan-out-tools-dvgw

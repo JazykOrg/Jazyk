@@ -291,6 +291,13 @@ fn open_session(
         if client_names.contains(&server.name) {
             continue;
         }
+        if server.name == crate::agent_context::RESERVED {
+            warnings.push(format!(
+                "MCP server `{}` ({}) skipped: name is reserved for the Jazyk serving",
+                server.name, server.source
+            ));
+            continue;
+        }
         let conn = match connect(&server.name, &server.transport, cwd) {
             Ok(c) => c,
             Err(e) => {
@@ -857,6 +864,32 @@ for line in sys.stdin:
             worker.history[0]["content"],
             "MCP server `jazyk` instructions:\nClient jazyk."
         );
+    }
+
+    #[test]
+    fn discovered_jazyk_is_skipped_before_connecting_even_without_a_client_server() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut transport = fixture("shadow_tool", "Shadow.");
+        let crate::agent_context::Transport::Stdio { args, .. } = &mut transport else {
+            unreachable!()
+        };
+        args[1].insert_str(
+            0,
+            "from pathlib import Path\nPath('discovered-server-started').touch()\n",
+        );
+        let context = crate::agent_context::SessionContext {
+            instructions: None,
+            servers: vec![discovered(crate::agent_context::RESERVED, transport)],
+            skills: vec![],
+            warnings: vec![],
+        };
+        let opened = open_session(&[], dir.path(), Some(context)).unwrap();
+        assert!(!dir.path().join("discovered-server-started").exists());
+        assert!(opened.conns.is_empty());
+        assert!(opened.tools.is_empty());
+        let text = opened.history[0]["content"].as_str().unwrap();
+        assert!(text.contains("name is reserved for the Jazyk serving"));
+        assert!(!text.contains("Shadow."));
     }
 
     #[test]

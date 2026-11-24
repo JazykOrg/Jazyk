@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-tools-08bv~req:view-identity-gc86
+verdict: consistent
+statements:
+  req:curate-view-tools-08bv: e2d1f7039a38642c
+  req:view-identity-gc86: d019f8b88e5df5ac

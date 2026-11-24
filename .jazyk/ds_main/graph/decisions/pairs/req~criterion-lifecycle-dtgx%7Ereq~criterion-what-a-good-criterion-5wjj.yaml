@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-lifecycle-dtgx~req:criterion-what-a-good-criterion-5wjj
+verdict: consistent
+statements:
+  req:criterion-lifecycle-dtgx: ec6fa2449aced892
+  req:criterion-what-a-good-criterion-5wjj: d248e60761525098

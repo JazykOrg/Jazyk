@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-6fwh~req:curate-view-created-when-d5kf
+verdict: consistent
+statements:
+  req:curate-view-6fwh: c484da89f310ac18
+  req:curate-view-created-when-d5kf: 8a3d87d16ef3cbd7

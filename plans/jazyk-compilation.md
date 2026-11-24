@@ -368,3 +368,5 @@ must be checked against each criterion before recording a binding.
 - Generation 628 saved 60 exact ACP Agent judgments with ten holds excluded and all 9,511 prior decision hashes unchanged. The 32.11-second checkpoint reported no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 9,691.
 
 - Generation 629 saved all 33 exact Entity verdicts after replay over g628. Verified exact additions and all 9,571 prior hashes. All 33 held comparisons remained open, including one compiler serving wording tension now supported by the actual native ACP and hosted transport code. The 26.92-second checkpoint reported no conflicts, retries, or overwrites. Cumulative recorded verdicts reached 9,724.
+
+- Generation 630 saved 48 exact Diagnostic judgments with all 22 held pairs excluded, including both wording questions. Verified every earlier file unchanged. The 26.52-second checkpoint reported no conflicts, rebase or overwrite. Cumulative recorded verdicts reached 9,772.

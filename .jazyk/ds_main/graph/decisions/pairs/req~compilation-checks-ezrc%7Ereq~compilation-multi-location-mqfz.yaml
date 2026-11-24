@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-ezrc~req:compilation-multi-location-mqfz
+verdict: consistent
+statements:
+  req:compilation-checks-ezrc: 5466c4afdfb81f30
+  req:compilation-multi-location-mqfz: c9432c569cc9d3e8

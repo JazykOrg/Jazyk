@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-q9f7~req:bind-the-unclaimed-report-4g20
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-q9f7: 9f088734198abffe
+  req:bind-the-unclaimed-report-4g20: ef1f966a277dfe27

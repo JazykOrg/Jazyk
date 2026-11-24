@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-s9x4~req:bind-what-the-model-sees-72ta
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-s9x4: fb6b4e8b82ede3bf
+  req:bind-what-the-model-sees-72ta: e27d6949c6a37c54

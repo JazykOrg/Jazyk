@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-mygz~req:bind-portable-file-names-5tta
+verdict: consistent
+statements:
+  req:bind-mygz: a394c3c336ff5b1f
+  req:bind-portable-file-names-5tta: e29cf6180d3dc2a1

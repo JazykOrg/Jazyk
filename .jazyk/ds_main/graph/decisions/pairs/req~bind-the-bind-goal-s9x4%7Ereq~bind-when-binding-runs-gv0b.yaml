@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-s9x4~req:bind-when-binding-runs-gv0b
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-s9x4: fb6b4e8b82ede3bf
+  req:bind-when-binding-runs-gv0b: 0d5911c26d29c656

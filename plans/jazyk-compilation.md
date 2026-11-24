@@ -296,3 +296,5 @@ must be checked against each criterion before recording a binding.
 - Generation 583 saved 58 exact Entity verdicts after replay over g582. All intended additions persisted, zero prior decision files were removed, and 18 held comparisons remained open. The checkpoint took 28.63 seconds without owner recovery, retry, notice, or overwrite. Cumulative recorded verdicts reached 8,137.
 
 - Generation 584 saved all 75 vetted Benchmark verdicts on the corrected source. No old decision files were removed, and 13 excluded pairs stayed untouched. The joined scope returned the same IDs with sorted rows, so the worker matched verdicts by ID. Jazyk refused one three-sentence justification and retained the 74 accepted outcomes. One corrected two-sentence retry completed the batch. The 31.78-second checkpoint reported no conflicts or overwrites. Cumulative recorded verdicts reached 8,212.
+
+- Generation 585 saved 81 exact Binding pair judgments, without running binding. Verified the intended additions, zero prior removals, and five held pairs unchanged. The checkpoint took 23.80 seconds with no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 8,293.

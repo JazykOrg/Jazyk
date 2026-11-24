@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-gate-2ddn~req:bind-what-the-verdict-means-gtyy
+verdict: consistent
+statements:
+  req:bind-gate-2ddn: 8328261ba7de7753
+  req:bind-what-the-verdict-means-gtyy: 3b986865de8799d9

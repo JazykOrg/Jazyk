@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-generation-makes-bound-vq4e~req:bind-the-unclaimed-report-9vs7
+verdict: consistent
+statements:
+  req:bind-generation-makes-bound-vq4e: 7b6183d8b6e62dc7
+  req:bind-the-unclaimed-report-9vs7: 51bc526a0fd60a0c

@@ -471,3 +471,7 @@ Released compilation for the approved changed documents. The preview reported de
 ### Generation 709
 
 Placed two exact updated Generation quotes in their existing file ownership section and requested reevaluation. Both requirement IDs and statements are unchanged at this checkpoint. No other graph facts, decisions, source records, or ledger rows changed. Opening took 11.29 s, each placement less than 0.4 s, and the checkpoint 30.39 s.
+
+### Generation 710
+
+Placed the existing Graph commit-conflicts requirement on the exact revised native lease paragraph. Only the source anchor changed, with every prior decision retained. The first checkpoint attempt exceeded the two-sentence justification gate. The same durable mutation succeeded with a shorter justification in 31.04 s, replaying from g708 without overwrites or notices.

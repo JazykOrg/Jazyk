@@ -7,4 +7,9 @@ entities:
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/changesets/commit-conflicts
-  quote: An append-only event log retains accepted staging and lifecycle changes. Reads derive node locks from these records. Expiry unlocks work without deleting it.
+  quote: |-
+    An append-only
+    event log retains accepted staging and lifecycle changes. On native local
+    workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
+    periodic heartbeats. Reads derive node locks from the current work and its
+    effective expiry. Expiry unlocks work without deleting it.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-cancellation-and-hncs~req:task-runtime-local-supervision-qv54
+verdict: consistent
+statements:
+  req:task-runtime-cancellation-and-hncs: 59374288c900abc4
+  req:task-runtime-local-supervision-qv54: e85c158e2e2f0cdf

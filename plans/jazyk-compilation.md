@@ -360,3 +360,5 @@ must be checked against each criterion before recording a binding.
 - Generation 624 saved 48 exact Graph Store verdicts with 17 held pairs outside, replaying over g623. Verified every intended addition and all 9,343 prior decision hashes. The 27.33-second checkpoint reported no conflicts, retries, or overwrites. Cumulative recorded verdicts reached 9,511.
 
 - Generation 625 completed the reopened standalone Graph Store review after the empty-membership clarification. Reused the full prior audit and verified 303 current requirements and 318 exact anchors. The only fact delta was the revised view validation requirement. The 24.99-second checkpoint wrote exactly one refreshed review decision and no graph mutations, conflicts, or overwrites.
+
+- Generation 626 saved 70 exact ACP Agent verdicts with five held pairs excluded. Verified all intended additions and all 9,391 prior decision hashes unchanged. The 42.83-second checkpoint reported no rebase, recovery, overwrite, or conflict. Cumulative recorded verdicts reached 9,581.

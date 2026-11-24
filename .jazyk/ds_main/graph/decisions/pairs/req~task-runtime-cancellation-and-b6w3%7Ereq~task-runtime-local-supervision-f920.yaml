@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-cancellation-and-b6w3~req:task-runtime-local-supervision-f920
+verdict: consistent
+statements:
+  req:task-runtime-cancellation-and-b6w3: b031656da2bd29e7
+  req:task-runtime-local-supervision-f920: d9ca190022e45597

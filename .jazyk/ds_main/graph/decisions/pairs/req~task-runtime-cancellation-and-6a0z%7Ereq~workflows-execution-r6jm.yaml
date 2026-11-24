@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-cancellation-and-6a0z~req:workflows-execution-r6jm
+verdict: consistent
+statements:
+  req:task-runtime-cancellation-and-6a0z: 262a7a191b35a428
+  req:workflows-execution-r6jm: c7c7ae1806574596

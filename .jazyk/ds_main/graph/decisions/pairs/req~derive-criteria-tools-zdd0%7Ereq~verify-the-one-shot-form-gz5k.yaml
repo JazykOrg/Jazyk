@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-tools-zdd0~req:verify-the-one-shot-form-gz5k
+verdict: consistent
+statements:
+  req:derive-criteria-tools-zdd0: 5b6454fb59b23639
+  req:verify-the-one-shot-form-gz5k: 2fa02437eea04b03

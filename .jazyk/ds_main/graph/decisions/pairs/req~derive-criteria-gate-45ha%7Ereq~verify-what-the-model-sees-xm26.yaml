@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:derive-criteria-gate-45ha~req:verify-what-the-model-sees-xm26
+verdict: consistent
+statements:
+  req:derive-criteria-gate-45ha: fafdef037a844c25
+  req:verify-what-the-model-sees-xm26: 54c3a0597edd035f

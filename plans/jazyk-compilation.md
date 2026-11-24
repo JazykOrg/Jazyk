@@ -284,3 +284,5 @@ must be checked against each criterion before recording a binding.
 - Generation 572 saved 78 ACP Agent judgments on the upgraded release, adding exactly the intended decision files with none removed. One held comparison stayed open. The 25.26-second checkpoint reported no rebase, overwrite, expiry, or notices. Cumulative recorded verdicts reached 7,817.
 
 - Generation 573 saved 56 Entity verdicts after replay over g572, with 19 holds excluded. Verified all additions and zero old removals. The 25.42-second checkpoint reported no overwrites, retries, or notices. Cumulative recorded verdicts reached 7,873.
+
+- Generation 574 saved all 69 Criterion verdicts with ten holds excluded. Verified exactly the intended additions and zero prior removals. The 25.50-second checkpoint reported no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 7,942.

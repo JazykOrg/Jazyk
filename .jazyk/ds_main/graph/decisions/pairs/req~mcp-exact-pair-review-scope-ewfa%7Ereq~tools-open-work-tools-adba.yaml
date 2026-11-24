@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-ewfa~req:tools-open-work-tools-adba
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-ewfa: f48ffd346de93b07
+  req:tools-open-work-tools-adba: 02160328bbaca5a0

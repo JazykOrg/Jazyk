@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-reads-and-locking-97te~req:tools-toolsets-58qr
+verdict: consistent
+statements:
+  req:mcp-reads-and-locking-97te: 2950c582960b656f
+  req:tools-toolsets-58qr: 1f6a0883c3af827f

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-wxtn~req:mcp-project-integration-context-era7
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-wxtn: 9856eadf4cb4c428
+  req:mcp-project-integration-context-era7: affcc282984f4596

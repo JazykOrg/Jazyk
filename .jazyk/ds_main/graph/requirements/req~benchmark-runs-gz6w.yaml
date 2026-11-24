@@ -1,11 +1,15 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:benchmark-runs-gz6w
-statement: Benchmark fixtures keep their graph and ledger under .jazyk/ds_main and generated files under deliverable.
+statement: Benchmark fixtures store graph and ledger state under .jazyk/ds_main and use the sandbox project root as the deliverable for generated files.
 entities:
 - ent:benchmark
 - ent:semantic-graph
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/runs
-  quote: Its graph and ledger live under `.jazyk/ds_main`, and generated files live under `deliverable`.
+  quote: |-
+    Its
+      graph and ledger live under `.jazyk/ds_main`, and generated files live under
+      the sandbox project root, which is the
+      deliverable.

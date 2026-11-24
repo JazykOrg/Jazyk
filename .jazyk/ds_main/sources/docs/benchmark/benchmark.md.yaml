@@ -390,7 +390,8 @@ sections:
       - Cases never touch the project graph. See [execution](./cases.md#execution).
       - Each runnable fixture has project settings and its input documents on disk. Its
         graph and ledger live under `.jazyk/ds_main`, and generated files live under
-        `deliverable`. Task discovery, task edits, and container snapshots use this
+        the sandbox project root, which is the
+        deliverable. Task discovery, task edits, and container snapshots use this
         sandbox project. They cannot fall back to the project running the benchmark.
       - A case passes only when its session completes. An aborted session (endpoint error,
         a rejected-call streak, an exhausted round budget) fails the case with the abort
@@ -402,7 +403,7 @@ sections:
         session finishes with `done`. The model's reason is the fail line. Its checks are
         skipped and count as failed, as on an abort. Every fixture is resolvable by design,
         so a failure claim measures the model, not the fixture.
-    hash: fd889c16072db4a1
+    hash: aeb09fee1cadcad9
   /benchmark/snippets-from-a-real-project:
     title: Snippets from a real project
     kind: heading
@@ -488,8 +489,8 @@ coverage:
     claimedBy: g8
   /benchmark/runs:
     state: covered
-    note: Covered runtime routing, sandbox isolation, worker parity, and failure grading. The logged incident illustrates the loaded-set rule.
-    claimedBy: g7
+    note: '`deliverable. Task discovery, task edits, and container snapshots use this` shares one physical line: its clarified deliverable word is quoted by req:benchmark-runs-gz6w; the task routing phrase is unchanged and covered by req:benchmark-runs-84et.'
+    claimedBy: g611
   /benchmark/snippets-from-a-real-project:
     state: covered
     note: Quoted requirements capture sandboxing, goal readiness, result reporting, endpoint probing, and trace storage.

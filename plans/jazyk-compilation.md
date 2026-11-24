@@ -433,3 +433,9 @@ Recorded 59 exact Generation pair verdicts. Preview listed one requested pair as
 ### Generation 702
 
 Recorded 65 exact Grouping verdicts and left six substantive holds outside the scope. Verified 61 endpoint facts and 67 anchors at admission. Preview took 9.57 s, opening 9.44 s, and staging 0.46 s. The checkpoint replayed the g700 batch on g701 in 20.98 s with no overwrite or notice. The saved owner remained valid at the commit call while the receipt displayed a TTL of zero. Terminal compaction reduced the journal from about 20.4 MiB to 6,280 bytes. Verified exactly 65 new shards and preserved all existing tracked graph files.
+
+### Generation 703
+
+Recorded 57 exact MCP verdicts after verifying fresh facts and source arrays for 69 endpoints. The preview listed one requested pair as no longer open after the Renderer CI revision. Six substantive holds also stayed out. The first client wrapper hid the structured partial preview on an error, so the lane repeated the call through its raw response path and used the returned valid scope. Opening took 11.35 s and staging 0.63 s. The same owner refreshed in 0.47 s and checkpointed in 23.41 s after replay from g700. No graph mutations, overwrites, or notices. Verified every new shard and all 11,020 prior shard hashes.
+
+The concurrent wave at g701–g703 recorded 181 verdicts across three scopes with no shared endpoints. The cumulative compilation record is 11,321 pair verdicts, including historical decisions later invalidated by requirement corrections or merges.

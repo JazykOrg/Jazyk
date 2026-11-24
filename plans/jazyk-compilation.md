@@ -322,3 +322,5 @@ must be checked against each criterion before recording a binding.
 - Generation 598 reused all 39 vetted Entity IDs from before exact-review documentation reconciliation. Verified only intended additions and unchanged prior decision hashes. The 49.34-second checkpoint reported no failure, notice, overwrite, or retry. Thirty held pairs remained open. Cumulative recorded verdicts reached 8,700.
 
 - Generation 599 saved 71 exact Diagnostic judgments, replaying over g598. Verified only intended additions and nine held pairs unchanged. The 35.60-second checkpoint reported no overwrite, recovery, or conflict notice. Cumulative recorded verdicts reached 8,771.
+
+- Generation 600 consolidated the repeated tool-catalog notification prerequisite into `req:mcp-the-work-loop-gb70`. Verified both verbatim sources, the redirect and unchanged survivor statement. All five survivor decision hashes stayed byte-identical, including two shared-counterpart collisions. Exactly five absorbed-endpoint decisions invalidated, with no unrelated decision changes. The 37.02-second checkpoint reported no conflict or overwrite. Cumulative recorded verdicts reached 8,772.

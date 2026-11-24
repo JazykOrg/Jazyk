@@ -8,3 +8,6 @@ sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop
   quote: 'After the client''s first `tools/list`, the serving compares the tool names it would list now with the ones the client last listed, after every message it answers. When they differ (`begin_goals`, `done`, `abandon_goals`, `init_project`, a set-local batch opening or closing), it writes `{"jsonrpc": "2.0", "method": "notifications/tools/list_changed"}` right after the response that moved them, and the names it compared become the new baseline.'
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: A client that never lists tools gets no notification.

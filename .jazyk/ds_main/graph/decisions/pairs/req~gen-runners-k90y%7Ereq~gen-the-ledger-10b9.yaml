@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-k90y~req:gen-the-ledger-10b9
+verdict: consistent
+statements:
+  req:gen-runners-k90y: 32e07b66ee8d6649
+  req:gen-the-ledger-10b9: 9b93c2c4cda81f43

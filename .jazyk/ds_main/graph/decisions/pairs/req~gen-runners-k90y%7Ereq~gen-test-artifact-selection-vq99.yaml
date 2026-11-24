@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-k90y~req:gen-test-artifact-selection-vq99
+verdict: consistent
+statements:
+  req:gen-runners-k90y: 32e07b66ee8d6649
+  req:gen-test-artifact-selection-vq99: 4099676cfd0c97a1

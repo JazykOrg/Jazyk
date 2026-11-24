@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-session-tasks-are-swept-when-s6sz~req:gen-the-medium-is-decided-once-wc78
+verdict: consistent
+statements:
+  req:gen-session-tasks-are-swept-when-s6sz: 705aefd3400e3ba7
+  req:gen-the-medium-is-decided-once-wc78: 867d514d16a3a876

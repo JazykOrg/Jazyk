@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-pdjv~req:gen-status-is-derived-never-ez74
+verdict: consistent
+statements:
+  req:gen-runners-pdjv: 7e58252f693c0e7b
+  req:gen-status-is-derived-never-ez74: a4b877b661629d14

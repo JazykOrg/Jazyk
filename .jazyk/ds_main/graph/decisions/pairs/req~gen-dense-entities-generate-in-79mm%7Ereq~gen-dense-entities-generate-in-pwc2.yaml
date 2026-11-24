@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-dense-entities-generate-in-79mm~req:gen-dense-entities-generate-in-pwc2
+verdict: consistent
+statements:
+  req:gen-dense-entities-generate-in-79mm: 1011fc01b6621157
+  req:gen-dense-entities-generate-in-pwc2: f82f6f98338b22d2

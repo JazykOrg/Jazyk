@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-command-m37b~req:gen-tests-tie-criteria-to-the-bqyw
+verdict: consistent
+statements:
+  req:gen-command-m37b: b3b92d30ff359299
+  req:gen-tests-tie-criteria-to-the-bqyw: 53e639a542c133f0

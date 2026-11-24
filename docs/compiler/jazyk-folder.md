@@ -584,11 +584,38 @@ until their area disappears. Rendering files remain under derived output.
 
 ## Open changeset records
 
-`local/open/<work-id>/manifest.yaml` identifies persisted work and its owner epoch,
-opening generation, heartbeat and expiry. `events.jsonl` records durable staging
-snapshots. `local/journal/open-work.jsonl` records the lifecycle audit. These records never
-enter Git or source/delivery exports. Expiry unlocks work and never deletes it.
-Explicit discard removes staged payload and retains a small lifecycle audit receipt.
+`local/open/<work-id>/manifest.yaml` projects the latest full event, including the
+owner epoch, opening generation, heartbeat and expiry. `events.jsonl` records
+accepted staged calls and lifecycle events. `local/journal/open-work.jsonl` records
+the lifecycle audit. Runtime snapshots remain local. These
+records never enter Git or source/delivery exports. Expiry unlocks work and never
+deletes it. Explicit discard removes staged payload and retains a small lifecycle
+audit receipt.
+
+Native local readers scan backward in bounded chunks for the latest
+newline-terminated event and deserialize that event alone. An unterminated tail
+is ignored on read and removed before the next append. Reads fail if the log has
+no complete event or the latest complete event is invalid. A published graph
+journal receipt takes precedence over an open event when commit recovery confirms
+publication.
+
+A periodic native local heartbeat atomically replaces `lease.json` under the
+open-work metadata lock. It records the full event's sequence and owner epoch
+with the heartbeat and expiry timestamps. The heartbeat leaves the full event
+sequence, last activity, staged mutations, manifest and lifecycle audit unchanged.
+It requires an active receipt with the current owner and epoch. Lock contention
+defers renewal to the next scheduled heartbeat, which checks cancellation and
+ownership again. An expired receipt cannot be renewed by a heartbeat.
+
+Readers apply a lease only to open work whose latest complete event has the same
+sequence and epoch. The lease must extend expiry with a valid heartbeat timestamp.
+Missing, malformed or stale leases leave the full event's timestamps in effect.
+Readers ignore temporary files from interrupted lease writes. A full event
+supersedes the lease, including during adoption or close.
+
+The full event format stays compatible with older readers. Older processes see
+expiry from full events alone. Coordinate a restart of all native local processes
+serving the same document set when switching to or from compact leases.
 
 ## Obsolete requirement fields
 

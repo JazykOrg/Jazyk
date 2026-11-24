@@ -15,6 +15,10 @@ statements side by side.
   `g:reconcile-section:docs/orders.md#/orders/holds`.
 - Skill: [`extraction`](../skills/extraction.md).
 
+The shared batch prompt omits whole-file blob instructions when all reconcile
+targets are known non-blob sections. It retains them when any reconcile target
+is a blob or its kind cannot be determined.
+
 ## Created when
 
 Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).

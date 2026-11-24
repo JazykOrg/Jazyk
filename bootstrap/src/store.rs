@@ -450,7 +450,11 @@ pub struct PairScoring {
     by_entity: BTreeMap<String, Vec<String>>,
     // Each requirement's content tokens, stemmed once.
     tokens: BTreeMap<String, BTreeSet<String>>,
+    opening_sections: BTreeMap<String, String>,
+    ranked: std::cell::RefCell<RankedNeighbors>,
 }
+
+type RankedNeighbors = BTreeMap<String, Vec<(usize, String)>>;
 
 // One entity's parent move as the journal records it. `None` is the scope root.
 // Mirrors docs/compiler/graph.md#journal.

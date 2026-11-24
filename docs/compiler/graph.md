@@ -434,8 +434,10 @@ Open changesets persist before accepted tool replies. Their runtime records live
 `local/open/<work-id>/`, never in committed graph files. The manifest identifies
 the worker, client, conversation/session, host and PID where available, batch,
 goals, opening generation, ownership epoch, heartbeat and expiry. An append-only
-event log retains accepted staging and lifecycle changes. Reads derive node locks
-from these records. Expiry unlocks work without deleting it.
+event log retains accepted staging and lifecycle changes. On native local
+workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
+periodic heartbeats. Reads derive node locks from the current work and its
+effective expiry. Expiry unlocks work without deleting it.
 
 Staging a mutation on another live changeset's target succeeds with a warning.
 The warning names the work and staged changes, and says that a later commit will
@@ -688,6 +690,18 @@ ratification writes the entity's review the same way: the person reviewed it. A 
 session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
 target, and the reconciler derives no goal on a target with an open `goal-failed`
 diagnostic until a person answers or resolves it.
+
+An accepted pair judgment writes the exact pair's verdict even if the pair
+leaves the current ranking by commit time. Ranking changes only affect which
+pairs are offered for review. A decision expires when either endpoint is
+missing, redirected, or revised for review, or its statement hash no longer
+matches.
+A rebased review only writes a verdict when both endpoint statements still
+match the review's snapshot.
+A requirement merge leaves decisions between other requirements intact.
+Decisions on the survivor remain valid when both endpoint statements still
+match. A decision on the absorbed requirement is never retargeted to the
+survivor. The resulting pair needs its own judgment if eligible.
 
 ### A build's progress
 

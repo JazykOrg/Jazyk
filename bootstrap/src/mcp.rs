@@ -210,6 +210,7 @@ mod chat;
 mod dispatch;
 mod lifecycle;
 mod open_work;
+mod review_scope;
 mod router;
 mod server;
 mod transport;

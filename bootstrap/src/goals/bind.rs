@@ -77,18 +77,7 @@ impl GoalKind for Bind {
                         hints.push(format!("entity files: {}", e.files.join(", ")));
                     }
                 }
-                hints.push(format!(
-                    "suggested test name: {}-{}",
-                    crate::gen::req_slug(&rid),
-                    &hash_hex(
-                        &store
-                            .graph
-                            .requirements
-                            .get(&rid)
-                            .map(|r| r.statement.clone())
-                            .unwrap_or_default()
-                    )[..8]
-                ));
+                hints.push("for new tests, use the suggested names in the begin_binding package".into());
                 hints.push(format!(
                     "medium: {}",
                     ledger

@@ -138,7 +138,10 @@ pub const BUILTIN_AGENTS: &[(&str, &str, &str, &[&str], &[(&str, &str)])] = &[
         "Claude Code",
         "npx",
         &["--yes", "@agentclientprotocol/claude-agent-acp@0.99.0"],
-        &[("CLAUDECODE", "")],
+        &[
+            ("CLAUDECODE", ""),
+            ("CLAUDE_CODE_THINKING_DISPLAY", "summarized"),
+        ],
     ),
     (
         "codex",
@@ -472,6 +475,10 @@ mod tests {
         assert!(claude
             .env
             .contains(&("CLAUDECODE".to_string(), String::new())));
+        assert!(claude.env.contains(&(
+            "CLAUDE_CODE_THINKING_DISPLAY".to_string(),
+            "summarized".to_string()
+        )));
         let opencode = resolve_acp(Some("opencode"), &none, &none, |_| None).unwrap();
         assert_eq!(
             (opencode.command.as_str(), opencode.args.clone()),
@@ -484,6 +491,20 @@ mod tests {
                 .command,
             "my-codex"
         );
+    }
+
+    #[test]
+    fn custom_claude_profile_can_omit_thinking_summaries() {
+        let project = crate::project::parse_acp_text(
+            "[acp.agents.claude]\ncommand = 'npx'\n[acp.agents.claude.env]\nCLAUDECODE = ''\nCLAUDE_CODE_THINKING_DISPLAY = 'omitted'\n",
+        );
+        let claude =
+            resolve_acp(Some("claude"), &project, &AcpSettings::default(), |_| None).unwrap();
+        assert_eq!(claude.env, project.agents["claude"].env);
+        assert!(claude.env.contains(&(
+            "CLAUDE_CODE_THINKING_DISPLAY".to_string(),
+            "omitted".to_string()
+        )));
     }
 
     // Executor precedence: the kind's key over the class's key over the [acp] agent,

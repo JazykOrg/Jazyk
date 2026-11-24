@@ -739,7 +739,15 @@ pub fn record(
 // [gen] code globs when set, otherwise everything minus the standard exclusions.
 // Mirrors docs/consumers/bind.md#the-unclaimed-report.
 pub fn unclaimed(proj: &crate::project::Project, store: &Store, gs: &GenSettings) -> Vec<String> {
-    let ledger = Ledger::load(&store.out);
+    unclaimed_in(proj, &store.out, gs)
+}
+
+pub(crate) fn unclaimed_in(
+    proj: &crate::project::Project,
+    out_dir: &Path,
+    gs: &GenSettings,
+) -> Vec<String> {
+    let ledger = Ledger::load(out_dir);
     let mut claimed: BTreeSet<String> = BTreeSet::new();
     for e in ledger.entities.values() {
         claimed.extend(e.files.iter().cloned());
@@ -764,7 +772,7 @@ pub fn unclaimed(proj: &crate::project::Project, store: &Store, gs: &GenSettings
     // Docs are source, never unclaimed implementation.
     let docs: BTreeSet<std::path::PathBuf> = proj.doc_files().into_iter().collect();
     let mut all: Vec<std::path::PathBuf> = Vec::new();
-    collect_code_files(&gs.deliverable, &store.out, &mut all);
+    collect_code_files(&gs.deliverable, out_dir, &mut all);
     let mut out: Vec<String> = Vec::new();
     for f in all {
         if docs.contains(&f) {

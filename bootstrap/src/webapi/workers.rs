@@ -10,8 +10,7 @@ use std::path::Path;
 pub fn workers_snapshot(proj: &Project, out: &Path, gs: &GenSettings, c: &Control) -> Value {
     let board = crate::board::Board::compute(proj, out);
     let graph_kinds = crate::board::Board::graph_kinds();
-    let store = crate::store::Store::load(out);
-    let unclaimed = crate::bind::unclaimed(proj, &store, gs);
+    let unclaimed = crate::bind::unclaimed_in(proj, out, gs);
     json!({
         "workflow": {"compile": c.compile, "generate": c.generate, "worker": c.worker},
         "workers": crate::control::workers(out),

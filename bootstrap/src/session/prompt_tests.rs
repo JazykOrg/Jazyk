@@ -50,6 +50,53 @@ fn goal() -> Goal {
 }
 
 #[test]
+fn reconcile_prompt_includes_blob_guidance_only_when_needed() {
+    let mut store = fixture();
+    store
+        .docs
+        .get_mut("shop.md")
+        .unwrap()
+        .sections
+        .get_mut("/shop")
+        .unwrap()
+        .kind = "blob".into();
+    let prose = goal();
+    let mut blob = goal();
+    blob.id = "g:reconcile-section:shop.md#/shop".into();
+    blob.target = "shop.md#/shop".into();
+    let mut unknown = goal();
+    unknown.id = "g:reconcile-section:shop.md#/missing".into();
+    unknown.target = "shop.md#/missing".into();
+
+    for (batch, include_blob) in [
+        (vec![prose.clone()], false),
+        (vec![blob.clone()], true),
+        (vec![prose.clone(), blob], true),
+        (vec![prose, unknown], true),
+    ] {
+        let prompt = preview(&store, &batch);
+        assert_eq!(
+            prompt.matches("compile the whole input file").count(),
+            usize::from(include_blob)
+        );
+        assert_eq!(
+            prompt.contains("a coverage note cannot substitute for a quoted reference"),
+            include_blob
+        );
+        assert!(prompt.contains("Apply the extraction skill to every sentence"));
+        assert!(!prompt.contains("{{#include_blob}}"));
+        assert_eq!(
+            prompt
+                .lines()
+                .filter(|line| line.starts_with("  Hints: "))
+                .count(),
+            1,
+            "shared reconcile hints render once"
+        );
+    }
+}
+
+#[test]
 fn alignment_evidence_is_in_the_opening_prompt_and_reloadable() {
     let mut store = fixture();
     store.status.alignment.push(DocAlignment {
@@ -284,6 +331,40 @@ fn prompt_assembles_in_order_with_payloads_placed() {
     // The protocol line names the batch id, never the raw placeholder.
     assert!(!prompt.contains("{target}"));
     assert!(prompt.contains("b0-0"));
+}
+
+#[test]
+fn review_prompt_keeps_each_goals_lookalikes_and_shared_diagnostics() {
+    let batch = [
+        (
+            "order",
+            "ent:order-item (Order Item), ent:order-service (Order Service)",
+        ),
+        ("order-item", "ent:order (Order)"),
+        ("order-service", "ent:order (Order)"),
+    ]
+    .map(|(slug, candidates)| Goal {
+        id: format!("g:review-entity:ent:{slug}"),
+        kind: "review-entity".into(),
+        class: "compile".into(),
+        mandatory: true,
+        target: format!("ent:{slug}"),
+        hints: vec![
+            format!("lookalikes (name-similar, a merge when one concept): {candidates}"),
+            "open diagnostics: diag:fixture-ambiguity".into(),
+        ],
+        ..Goal::default()
+    });
+    let prompt = preview(&Store::default(), &batch);
+    let (_, goals) = prompt.split_once("\n## Goals\n").expect("goals block");
+    let (goals, _) = goals.split_once("\n## Loaded (").expect("loaded block");
+    for goal in &batch {
+        let heading = format!("- [{}] mandatory\n", goal.id);
+        let (_, body) = goals.split_once(&heading).expect("review goal heading");
+        let block = body.split("\n- [g:").next().unwrap();
+        let hints = format!("  Hints: {}", goal.hints.join("; "));
+        assert!(block.lines().any(|line| line == hints), "{heading}{block}");
+    }
 }
 
 #[test]

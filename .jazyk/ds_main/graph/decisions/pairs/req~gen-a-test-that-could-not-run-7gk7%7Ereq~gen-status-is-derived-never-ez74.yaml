@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-7gk7~req:gen-status-is-derived-never-ez74
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-7gk7: c35e13256a32976c
+  req:gen-status-is-derived-never-ez74: a4b877b661629d14

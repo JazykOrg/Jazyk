@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-command-6cf5~req:generate-readiness-7p4t
+verdict: consistent
+statements:
+  req:gen-command-6cf5: 1d93c727715d71a9
+  req:generate-readiness-7p4t: 3fa784ef818f1550

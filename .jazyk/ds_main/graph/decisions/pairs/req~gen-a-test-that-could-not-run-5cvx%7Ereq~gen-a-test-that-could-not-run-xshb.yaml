@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-5cvx~req:gen-a-test-that-could-not-run-xshb
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-5cvx: d1fdcd3f9de18be7
+  req:gen-a-test-that-could-not-run-xshb: d79f892edfee33d7

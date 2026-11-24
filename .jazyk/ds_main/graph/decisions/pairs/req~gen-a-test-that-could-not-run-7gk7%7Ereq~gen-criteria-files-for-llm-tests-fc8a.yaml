@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-7gk7~req:gen-criteria-files-for-llm-tests-fc8a
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-7gk7: c35e13256a32976c
+  req:gen-criteria-files-for-llm-tests-fc8a: b0cd3e7edd21ddcd

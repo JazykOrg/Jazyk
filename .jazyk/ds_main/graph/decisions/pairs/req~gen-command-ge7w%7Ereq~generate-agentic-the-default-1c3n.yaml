@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-command-ge7w~req:generate-agentic-the-default-1c3n
+verdict: consistent
+statements:
+  req:gen-command-ge7w: 31000f0c9dd1767a
+  req:generate-agentic-the-default-1c3n: 58cf67c774ab22f1

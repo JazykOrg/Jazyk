@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-a-test-that-could-not-run-7gk7~req:gen-traceability-dzxk
+verdict: consistent
+statements:
+  req:gen-a-test-that-could-not-run-7gk7: c35e13256a32976c
+  req:gen-traceability-dzxk: 6632b2804f48a0df

@@ -676,6 +676,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   `awaiting-release`. In a session's serving, which already holds its batch, the
   protocol line's `begin_goals({batch})` names that batch and answers with a short
   acknowledgement ([execution](./sessions.md#execution)).
+  [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
+  caller-selected set of pair goals with verified evidence fingerprints.
 - `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
   batch gates, commit atomically, write the journal entry with `resolved_goals` and
   `opened_goals`, re-derive the board, and return `{committed, next}` naming the next

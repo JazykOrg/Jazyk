@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-gz5n~req:levels-groupings-2cv1
+verdict: consistent
+statements:
+  req:graph-the-sweep-gz5n: 2da564f33c45dff8
+  req:levels-groupings-2cv1: dd125cb143655288

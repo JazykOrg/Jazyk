@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-vsbm~req:scopes-5w7f
+verdict: consistent
+statements:
+  req:graph-validation-gates-vsbm: 9dc4f14476314e03
+  req:scopes-5w7f: 6bf3df4c0b287f4d

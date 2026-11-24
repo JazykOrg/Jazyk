@@ -270,6 +270,9 @@
         "requirementExists": {
           "$ref": "#/definitions/requirementExists"
         },
+        "requirementMerged": {
+          "$ref": "#/definitions/requirementMerged"
+        },
         "requirementCount": {
           "$ref": "#/definitions/requirementCount"
         },
@@ -671,6 +674,50 @@
       "properties": {
         "id": {
           "type": "string"
+        }
+      }
+    },
+    "requirementMerged": {
+      "description": "One original requirement survives, preserves each exact source, and receives the absorbed ID's redirect.",
+      "type": "object",
+      "required": [
+        "ids",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },

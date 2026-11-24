@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-mcp-into-acp-sessions-xktp~req:mcp-the-work-loop-3xhk
+verdict: consistent
+statements:
+  req:mcp-mcp-into-acp-sessions-xktp: 2c942ea0f943e28b
+  req:mcp-the-work-loop-3xhk: e7405643b39aad5a

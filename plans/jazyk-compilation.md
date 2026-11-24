@@ -236,3 +236,5 @@ must be checked against each criterion before recording a binding.
 - Generation 550 saved 47 exact Build judgments after the View Tools reconciliation, with 13 holds excluded. The batch staged concurrently with Graph Store. The 29.90-second checkpoint compacted its journal to 4,737 bytes and reported no overwrites, conflicts or notices. Cumulative recorded verdicts reached 6,346.
 
 - Generation 551 recorded 52 exact Graph Store judgments with 15 holds excluded. The checkpoint replayed over the Build commit without overwrites, notices, or recovery warnings and compacted its journal to 4,835 bytes. It took 38.61 seconds. Cumulative recorded verdicts reached 6,398.
+
+- Generation 552 saved 65 exact MCP Server judgments with all four held pairs excluded. Verified all 65 persisted and no refusal, rebase or overwrite. Preview took 11.68 seconds, admission 12.77, settling 0.52, and checkpoint 37.18. Cumulative recorded verdicts reached 6,463.

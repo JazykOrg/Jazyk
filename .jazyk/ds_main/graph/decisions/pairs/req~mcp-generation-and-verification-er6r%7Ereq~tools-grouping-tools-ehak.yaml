@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-er6r~req:tools-grouping-tools-ehak
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-er6r: e6f2525360660441
+  req:tools-grouping-tools-ehak: 7a7827d34b28483f

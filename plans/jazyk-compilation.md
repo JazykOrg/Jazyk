@@ -453,3 +453,11 @@ Recorded 48 exact Containment verdicts and held 12 potential restatements or mis
 ### Generation 706
 
 Recorded 59 exact Binding verdicts. Five overlapping duties stayed held. Preview verified 73 live endpoint statements and all associated source evidence in 9.91 s. Opening took 10.30 s and staging 0.54 s. The same owner refreshed in 0.40 s then replayed the g703 batch in 21.25 s. Verified all 59 additions and 11,191 prior shards. No conflict notice, overwrite, or warning. The full second wave recorded 173 verdicts with disjoint endpoints and serialized checkpoints. The cumulative pair record reached 11,494 outcomes.
+
+### Compiler source and worker handoff at generation 706
+
+Integrated signed feedback snapshot `638492520062f669ff99b45b213701abc07b41f0` through isolated merge `48dde5da262b9fdd2d04840cfaffd48ad1ddc43e` and local compile branch merge `7e6d7874`. Resolved five overlaps while preserving the two task and native discovery repairs, prior prose anchors, and the entire live graph. Added the authored benchmark tools and tests to the deliverable Source by selecting `scripts/**` alongside the existing application paths. The document root remains `docs/main.md`.
+
+The isolated source passed formatting, 1,427 native tests, Clippy, WASM and ten Python benchmark tests. Four native tests were ignored. The default Python lacked PyYAML and the default compiler did not point to a WASM sysroot. Validation passed with the installed Python 3.11 and pinned rustup compiler. The native test link emitted a compact-unwind size warning.
+
+Validated `0.2.2+463.g48dde5d` with SHA-256 `9e7f9b4e101205f620fd43382391f29abbb3aa26a03d31884b08788c913eca61` on an isolated signed g706 copy. The status metric matched the independent count of 30, and the exact review committed three audited outcomes, preserved all 11,250 existing pair shards, and advanced only the copy to g707. The live registry had zero active or expired records. All four compile MCP children switched together, each exposing 109 tools. The next live board still reported g706. The earlier immutable compiler remains available for a coordinated rollback. This handoff did not change the installed launcher or publish anything.

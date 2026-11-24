@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-conversational-document-byyb~req:tools-validation-and-errors-8p7k
+verdict: consistent
+statements:
+  req:tools-conversational-document-byyb: ba69659964c28274
+  req:tools-validation-and-errors-8p7k: 3ebd5748d14f0622

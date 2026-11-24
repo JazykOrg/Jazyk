@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-c208~req:tools-generation-tools-h86k
+verdict: consistent
+statements:
+  req:tools-c208: c53835e43cedeb15
+  req:tools-generation-tools-h86k: ac565a85d5631645

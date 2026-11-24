@@ -12,3 +12,14 @@ sources:
       names them. The informational line appears in detailed
       [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
       ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: |-
+    - the [interaction coverage](../consumers/gen.md#coverage-as-a-graph-query) count of
+      entities with no interaction evidence,
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: |-
+    Bare `jazyk ripple` also reports the number of entities with no
+    [interaction evidence](../consumers/gen.md#coverage-as-a-graph-query) in the current
+    graph for the selected set.

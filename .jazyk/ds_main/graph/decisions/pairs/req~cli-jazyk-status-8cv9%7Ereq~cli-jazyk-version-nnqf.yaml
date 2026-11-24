@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:cli-jazyk-status-8cv9~req:cli-jazyk-version-nnqf
-verdict: consistent
-statements:
-  req:cli-jazyk-status-8cv9: 08b802e8dcb9eb27
-  req:cli-jazyk-version-nnqf: 8aa7112b7cfa966e

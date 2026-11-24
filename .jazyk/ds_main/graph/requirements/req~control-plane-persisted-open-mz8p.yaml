@@ -7,4 +7,9 @@ entities:
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/persisted-open-work
-  quote: Open work has a stable ID independent of batch and worker IDs. The native registry is `local/open/<work-id>/manifest.yaml` plus an append-only staged event log. Hosted work uses the host record store. Browser work uses its in-memory workspace; process-exit survival requires host persistence.
+  quote: |-
+    Open work has a stable ID independent of batch and worker IDs. The native local
+    [registry](jazyk-folder.md#open-changeset-records) stores the manifest, full event
+    log and compact heartbeat lease under `local/open/<work-id>/`.
+    Hosted work uses the host record store. Browser work uses its in-memory workspace;
+    process-exit survival requires host persistence.

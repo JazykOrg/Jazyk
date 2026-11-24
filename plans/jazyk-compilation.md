@@ -487,3 +487,7 @@ Placed four revised CLI launcher quotes on their unchanged requirement IDs for r
 ### Generation 713
 
 Placed the revised pinned Claude ACP profile excerpt on the existing launch requirement. Its ID, statement and all prior decisions remain unchanged. The native profile now documents summarized thinking in its configuration, pending reevaluation. Preview and owner placement verified through the local server without starting a Claude session. Opening took 10.66 s and the checkpoint 31.23 s.
+
+### Generation 714
+
+Placed the existing persisted-open-work requirement on the revised native registry excerpt, including the compact heartbeat lease and current folder link. Only its source quote changed. The g712 stage replayed in 30.23 s without overwrites or notices. All prior decisions remained byte-identical.

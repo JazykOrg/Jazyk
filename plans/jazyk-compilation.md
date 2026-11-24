@@ -266,3 +266,5 @@ must be checked against each criterion before recording a binding.
 - Generation 565 persisted all 86 Relationship verdicts from parallel staging with ACP. Four held pairs remained open. The 28.34-second checkpoint replayed over g564 without expiry, recovery, notices, or overwrites. Cumulative recorded verdicts reached 7,284.
 
 - Generation 566 checkpointed all 76 exact State Machine judgments from parallel staging with Docsgen. All persisted with no expiry, rebase or overwrite. Four held pairs stayed open. The checkpoint took 43.25 seconds. Cumulative recorded verdicts reached 7,360.
+
+- Generation 567 saved 88 exact Docsgen verdicts after replay over g566 with no overwrite, conflict, or notice. Verified every decision and preserved the held rendering comparison. Same-owner refresh took 0.41 seconds and the checkpoint 24.53. Cumulative recorded verdicts reached 7,448.

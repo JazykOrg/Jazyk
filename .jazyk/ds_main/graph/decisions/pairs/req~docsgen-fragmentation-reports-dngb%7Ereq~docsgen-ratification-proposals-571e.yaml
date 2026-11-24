@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-fragmentation-reports-dngb~req:docsgen-ratification-proposals-571e
+verdict: consistent
+statements:
+  req:docsgen-fragmentation-reports-dngb: fa4ecee45a4f2bad
+  req:docsgen-ratification-proposals-571e: 111be44ae459764a

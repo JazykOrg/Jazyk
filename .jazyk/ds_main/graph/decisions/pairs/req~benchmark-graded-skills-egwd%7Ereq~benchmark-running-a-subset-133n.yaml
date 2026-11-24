@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-egwd~req:benchmark-running-a-subset-133n
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-egwd: abe49d325f7f25d7
+  req:benchmark-running-a-subset-133n: 99f0e96a772ea3bb

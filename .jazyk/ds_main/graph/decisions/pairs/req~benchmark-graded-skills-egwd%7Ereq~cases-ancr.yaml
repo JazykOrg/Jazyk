@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-graded-skills-egwd~req:cases-ancr
+verdict: consistent
+statements:
+  req:benchmark-graded-skills-egwd: abe49d325f7f25d7
+  req:cases-ancr: 912fa98eacd2fdb2

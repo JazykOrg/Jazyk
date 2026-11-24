@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-tqxy~req:diagnostic-prompts-9g3d
+verdict: consistent
+statements:
+  req:compilation-checks-tqxy: 4952f0cc76509e1b
+  req:diagnostic-prompts-9g3d: ed263585acb1b65f

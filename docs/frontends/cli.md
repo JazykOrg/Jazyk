@@ -455,6 +455,8 @@ store at the working directory. The lines, in order:
   way `compile` derives it, so on a tree with pending edits `status` shows the goals
   the next build will run,
 - [coverage](../compiler/compilation.md#coverage) percentage,
+- the [interaction coverage](../consumers/gen.md#coverage-as-a-graph-query) count of
+  entities with no interaction evidence,
 - open diagnostics by severity, ratification proposals excluded,
 - the ratification proposals awaiting an answer, as one count, when any stand
   ([ratification proposals](../compiler/model/diagnostic.md#ratification-proposals)),
@@ -489,6 +491,7 @@ store: version 2, generation 413
 verdict: converged, 2 blocked, 1 optional advised
 board: 0 open (0 compile, 0 gc), 2 blocked, 0 parked, 0 failed, 1 optional
 coverage: 96% (185 of 193 sections)
+entities with no interaction evidence: 3
 diagnostics: 1 error, 4 warnings
 proposals: 12 await ratification (`jazyk answer` lists them)
 shape: 3 / 11 / 42 nodes per depth; fan-out 2-9: 12, 10-15: 2, over 15: 0
@@ -503,7 +506,8 @@ next: 2 goal(s) wait on a human: `jazyk answer g:ratify:ent:funds` lists the opt
 
 `--json` prints one JSON object with the same fields (`root`, `out`, `version`,
 `generation`, `verdict`, `board` with its counts including `ready` and `gated`,
-`coverage`, `diagnostics`, `medium`, `shape`, `cost`, `unattached`, `unclaimed`,
+`coverage`, `entitiesWithoutInteractionEvidence`, `diagnostics`, `medium`, `shape`,
+`cost`, `unattached`, `unclaimed`,
 `next`) for scripts. Exit `0`.
 
 `jazyk status --costs` prints the cost report instead of the status lines: what the
@@ -715,6 +719,9 @@ sessions that resolved them, each with its cause and its one-line justification.
 a rendering over the [journal](../compiler/graph.md#journal); nothing is stored for it.
 Without a root it walks the last build: the cascade rooted at the generation the build
 opened with, the whole-build report.
+Bare `jazyk ripple` also reports the number of entities with no
+[interaction evidence](../consumers/gen.md#coverage-as-a-graph-query) in the current
+graph for the selected set.
 
 - For a target (a node id): the last cascade that touched it, from the human edit at
   its root through the generations that followed. A cascade is rooted at an entry that

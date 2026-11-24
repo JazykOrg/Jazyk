@@ -242,3 +242,5 @@ must be checked against each criterion before recording a binding.
 - Generation 553 saved 47 exact Build verdicts with 17 held pairs excluded. Staging ran alongside the Requirement lane without refusals. The 34.05-second checkpoint compacted the journal to 4,448 bytes and reported no conflicts or overwrites. Cumulative recorded verdicts reached 6,510.
 
 - Generation 554 saved 61 exact Requirement judgments after replay over g553, with all 14 held comparisons excluded and no overwrites or notices. All 61 persisted. The checkpoint took 46.00 seconds and compacted its journal to 5,765 bytes. Cumulative recorded verdicts reached 6,571.
+
+- Generation 555 saved 72 Entity verdicts and preserved six holds. The workflow skill was refreshed against the current instructions. All decisions persisted, with no refusals, expiry, rebase, conflicts or overwrites. The checkpoint took 61.66 seconds during a host load spike and compacted the journal to 7,143 bytes. Cumulative recorded verdicts reached 6,643.

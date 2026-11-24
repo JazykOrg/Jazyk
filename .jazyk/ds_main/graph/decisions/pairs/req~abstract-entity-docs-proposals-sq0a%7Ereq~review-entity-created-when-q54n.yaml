@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-docs-proposals-sq0a~req:review-entity-created-when-q54n
+verdict: consistent
+statements:
+  req:abstract-entity-docs-proposals-sq0a: f9a91c352abb49a5
+  req:review-entity-created-when-q54n: d541ba81564cb9e5

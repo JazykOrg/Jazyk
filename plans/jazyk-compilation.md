@@ -515,3 +515,7 @@ Reconciled two level-one Benchmark sections. Kept the replay-to-checkpoint navig
 ### Generation 720
 
 Reconciled Reconciler Pairs. Revised `2fte` in place for exact verdict retention and merge semantics, reaffirmed the unchanged lexical eligibility on `pfb8`, and added the source-preserving merge quote to the existing entity-review requirement `jvje`. The checkpoint replayed from g718 in 32.01 s. Exactly seven pair decisions touching the revised statement expired. Verified the other 11,265 decision hashes, unchanged eligibility, retained sources, and coverage. No overwrite or notice.
+
+### Generation 721
+
+Reconciled both held Generation requirements in place. Medium selection can begin during binding, and the pipeline performs the documented literal command-reference check before correction and fallback. The first checkpoint refused eight changed lines because earlier alignment quotes did not count as quotes staged in this reconciliation. Added those same exact quotes to the same durable batch, then replayed from g718 in 29.64 s. Only the two statements and coverage changed. Existing sources, entities, and all pair shards were preserved.

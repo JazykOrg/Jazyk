@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:gen-file-ownership-and-gswn
-statement: The first generation session establishes a deliverable's toolchain. Later sessions reuse its recorded commands and conventions.
+statement: Use one toolchain per deliverable. The first generation or binding session that needs the medium establishes it, and later sessions reuse it. Generation packages carry the ledger’s run commands so workers follow the established test runner and build conventions.
 entities:
 - ent:generation
 sources:

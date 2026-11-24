@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-committed-and-local-state-74ee~req:jazyk-folder-local-fysn
+verdict: consistent
+statements:
+  req:graph-committed-and-local-state-74ee: fd80b01ffe41f22b
+  req:jazyk-folder-local-fysn: b824be80389ac28d

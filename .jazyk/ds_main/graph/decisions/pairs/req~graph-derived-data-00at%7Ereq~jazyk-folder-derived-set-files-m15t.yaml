@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-derived-data-00at~req:jazyk-folder-derived-set-files-m15t
+verdict: consistent
+statements:
+  req:graph-derived-data-00at: 7b5115fcc922ca4f
+  req:jazyk-folder-derived-set-files-m15t: 49d97a041ab7d3e5

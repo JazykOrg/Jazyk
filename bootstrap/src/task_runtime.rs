@@ -558,19 +558,22 @@ fn ledger_uses(ledger: &crate::gen::Ledger) -> std::collections::BTreeSet<String
 
 // Remove session-owned tasks no ledger uses, through the configuration lock and
 // revision check. A task is session-owned only while its definition still matches
-// the recorded one, so an author's edit or re-creation makes it the author's. `own`
-// is the sweeping build's out (its ledger counts even under --out); every other set
-// with a session at work keeps its tasks. Returns the removed ids.
+// the recorded one, so an author's edit or re-creation makes it the author's. The
+// closing build's ledger counts even under --out. Any other active worker keeps its
+// set's tasks, including workers on the closing build's output. Returns the removed ids.
 // Mirrors docs/consumers/gen.md#session-tasks-are-swept-when-unused.
-pub fn sweep_unused(root: &Path, own: Option<&Path>) -> Result<Vec<String>, String> {
+pub fn sweep_unused(
+    root: &Path,
+    closing: Option<&crate::control::BuildGuard>,
+) -> Result<Vec<String>, String> {
     let workspace = crate::document_sets::Workspace::load(root).map_err(|(_, e)| e)?;
     let mut outs = Vec::new();
     for set in &workspace.sets {
         outs.push(workspace.resolve(Some(&set.id)).map_err(|(_, e)| e)?.out);
     }
-    if let Some(own) = own {
-        if !outs.iter().any(|o| o == own) {
-            outs.push(own.to_path_buf());
+    if let Some(closing) = closing {
+        if !outs.iter().any(|out| out == closing.output()) {
+            outs.push(closing.output().to_path_buf());
         }
     }
     let mut ledgers = Vec::new();
@@ -582,7 +585,9 @@ pub fn sweep_unused(root: &Path, own: Option<&Path>) -> Result<Vec<String>, Stri
         }
         // A set with a session at work (a goal or entity lease, or another build)
         // may be about to bind the tasks it owns: they all count as used.
-        let busy = Some(out.as_path()) != own && !crate::control::leases(out).is_empty();
+        let busy = crate::control::leases(out)
+            .iter()
+            .any(|lease| !closing.is_some_and(|closing| closing.owns_lease(out, lease)));
         ledgers.push((out, ledger, busy));
     }
     if ledgers.iter().all(|(_, l, _)| l.tasks.is_empty()) {
@@ -1240,14 +1245,32 @@ mod tests {
             ),
         )
         .unwrap();
-        // A set with a session at work keeps every task it owns.
+        // An active worker protects its set's tasks even when it shares the
+        // closing build's output.
+        let project = crate::project::Project {
+            root: root.clone(),
+            ..Default::default()
+        };
+        let closing = crate::control::begin_internal_build(&project, &out, "sweep").unwrap();
         crate::control::claim(&out, "req:a-9", "worker-b").unwrap();
-        assert!(sweep_unused(&root, Some(&root.join("other-build")))
-            .unwrap()
-            .is_empty());
+        assert!(sweep_unused(&root, Some(&closing)).unwrap().is_empty());
+        assert!(crate::gen::Ledger::load(&out).tasks.contains_key("old"));
+        let other_output =
+            crate::control::begin_internal_build(&project, &root.join("other-build"), "sweep")
+                .unwrap();
+        assert!(sweep_unused(&root, Some(&other_output)).unwrap().is_empty());
+        drop(other_output);
         crate::control::release_lease(&out, "req:a-9", "worker-b");
+        let peer = crate::control::begin_internal_build(&project, &out, "sweep").unwrap();
+        assert!(sweep_unused(&root, Some(&closing)).unwrap().is_empty());
+        assert!(crate::gen::Ledger::load(&out).tasks.contains_key("old"));
+        drop(peer);
         // Only the unused session task goes, and its record ends with it.
-        assert_eq!(sweep_unused(&root, None).unwrap(), vec!["old".to_string()]);
+        assert_eq!(
+            sweep_unused(&root, Some(&closing)).unwrap(),
+            vec!["old".to_string()]
+        );
+        drop(closing);
         let (text, kept) = load(&root).unwrap();
         assert_eq!(
             kept.iter().map(|t| t.id.as_str()).collect::<Vec<_>>(),
@@ -1286,10 +1309,17 @@ mod tests {
             format!("requirements:\n  req:a-1:\n{}", row("task:suite")),
         )
         .unwrap();
-        assert!(sweep_unused(&root, Some(&other)).unwrap().is_empty());
+        let override_build =
+            crate::control::begin_internal_build(&project, &other, "sweep").unwrap();
+        assert!(sweep_unused(&root, Some(&override_build))
+            .unwrap()
+            .is_empty());
         // An unreadable ledger proves nothing unused.
         crate::vfs::write(other.join("gen/ledger.yaml"), "tasks: [unclosed").unwrap();
-        assert!(sweep_unused(&root, Some(&other)).unwrap().is_empty());
+        assert!(sweep_unused(&root, Some(&override_build))
+            .unwrap()
+            .is_empty());
+        drop(override_build);
         assert_eq!(
             sweep_unused(&root, None).unwrap(),
             vec!["suite".to_string()]

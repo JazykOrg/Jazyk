@@ -212,7 +212,7 @@ pub(crate) async fn compile_under(
     // A standalone build sweeps under its own lease; a workflow sweeps once at its end.
     // A cancelled build leaves the task list as its sessions left it.
     if !crate::task_runtime::sweep_deferred() && !trace.is_cancelled() {
-        report.retired_tasks = sweep_tasks(proj, out, trace);
+        report.retired_tasks = sweep_tasks(proj, &_build, trace);
     }
     report.goals = run.derived;
     report.sessions = run.sessions;
@@ -1080,11 +1080,16 @@ fn sweep(store: &mut Store, trace: &Trace) {
 // Mirrors docs/compiler/compilation.md#a-build.
 // Session-owned tasks no ledger uses leave the task list when a build closes.
 // Mirrors docs/consumers/gen.md#session-tasks-are-swept-when-unused.
-pub fn sweep_tasks(proj: &Project, out: &Path, trace: &Trace) -> Vec<String> {
-    let removed = crate::task_runtime::sweep_unused(&proj.root, Some(out)).unwrap_or_else(|e| {
-        trace.line("build", &format!("task sweep skipped: {}", e));
-        Vec::new()
-    });
+pub fn sweep_tasks(
+    proj: &Project,
+    closing: &crate::control::BuildGuard,
+    trace: &Trace,
+) -> Vec<String> {
+    let removed =
+        crate::task_runtime::sweep_unused(&proj.root, Some(closing)).unwrap_or_else(|e| {
+            trace.line("build", &format!("task sweep skipped: {}", e));
+            Vec::new()
+        });
     if !removed.is_empty() {
         trace.line("build", &format!("tasks retired: {}", removed.join(", ")));
     }

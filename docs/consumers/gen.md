@@ -976,8 +976,10 @@ A session-owned task is used while a ledger names it:
   that copies a supplied asset into the deliverable.
 
 Every set's ledger counts, and a build with `--out` counts its own ledger too. Every
-task owned by another set with a session at work (an open batch or ledger row, or a
-running build) counts as used, since that session may be about to bind it.
+task owned by a set with work in progress (an open batch or ledger row, or a running
+build) counts as used, since that worker may be about to bind it. The sweep ignores
+only the closing build's own lease. Other active workers on the same output still
+protect those tasks.
 
 The sweep runs once at the end of a build: when a standalone
 compile closes, or when a workflow job ends done or failed. A cancelled build does not

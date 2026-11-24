@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-gate-6xxd~req:reconciler-flip-detection-newa
+verdict: consistent
+statements:
+  req:reconcile-section-gate-6xxd: d94ef3b033fbef90
+  req:reconciler-flip-detection-newa: 4df05cf7e5690f7a

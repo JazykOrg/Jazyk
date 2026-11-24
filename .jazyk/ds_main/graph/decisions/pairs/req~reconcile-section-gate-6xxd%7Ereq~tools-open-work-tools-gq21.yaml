@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-gate-6xxd~req:tools-open-work-tools-gq21
+verdict: consistent
+statements:
+  req:reconcile-section-gate-6xxd: d94ef3b033fbef90
+  req:tools-open-work-tools-gq21: 936e27a65f7c8aa1

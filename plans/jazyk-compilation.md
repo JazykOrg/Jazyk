@@ -212,3 +212,5 @@ must be checked against each criterion before recording a binding.
 - Generation 535 saved all 58 Graph Store verdicts from the second concurrent staging wave. The checkpoint took 24.11 seconds with no overwrites or notices and left nine held pairs open. Cumulative recorded verdicts reached 5,832.
 
 - Generation 536 saved all 62 exact MCP Server verdicts from the second concurrent staging wave, replayed over g535 with zero overwrites or notices. The 25.64-second checkpoint compacted the journal to 5,898 bytes. Ten held pairs remain open, including batch ID and multi-batch routing questions. Cumulative recorded verdicts reached 5,894.
+
+- Generation 537 persisted 72 Reconciler judgments and left six held comparisons open. It reused the vetted scope through two disjoint checkpoints, admitted in 11.83 seconds, settled in 0.44, and completed in 23.30. No rebase, overwrites, conflicts, or notices. Cumulative recorded verdicts reached 5,966.

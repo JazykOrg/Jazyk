@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-3t1m~req:mcp-recoverable-changesets-m4n2
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-3t1m: c5b85459ded41538
+  req:mcp-recoverable-changesets-m4n2: 4cbc3519406d57fe

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-fn3r~req:mcp-project-integration-context-9pcz
+verdict: consistent
+statements:
+  req:mcp-fn3r: bdb34af435eb7d6d
+  req:mcp-project-integration-context-9pcz: 2dc1c9db8356bf03

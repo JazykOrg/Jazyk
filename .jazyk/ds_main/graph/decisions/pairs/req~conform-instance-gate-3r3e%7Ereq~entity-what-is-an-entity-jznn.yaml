@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-gate-3r3e~req:entity-what-is-an-entity-jznn
+verdict: consistent
+statements:
+  req:conform-instance-gate-3r3e: 4f721515f3cc0092
+  req:entity-what-is-an-entity-jznn: 4cb32381fa3f2fe7

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-tools-h2w1~req:entity-what-is-an-entity-jznn
+verdict: consistent
+statements:
+  req:conform-instance-tools-h2w1: 7d2d7b7e78875b28
+  req:entity-what-is-an-entity-jznn: 4cb32381fa3f2fe7

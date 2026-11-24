@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-zkk6~req:derive-criteria-3b1m
+verdict: consistent
+statements:
+  req:criterion-zkk6: aad5e039fc9a8556
+  req:derive-criteria-3b1m: 6b030f4a75eb5a25

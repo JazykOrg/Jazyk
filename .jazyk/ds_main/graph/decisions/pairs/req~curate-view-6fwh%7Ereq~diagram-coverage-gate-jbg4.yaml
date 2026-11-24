@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-6fwh~req:diagram-coverage-gate-jbg4
+verdict: consistent
+statements:
+  req:curate-view-6fwh: c484da89f310ac18
+  req:diagram-coverage-gate-jbg4: 0a3599a089ba6cea

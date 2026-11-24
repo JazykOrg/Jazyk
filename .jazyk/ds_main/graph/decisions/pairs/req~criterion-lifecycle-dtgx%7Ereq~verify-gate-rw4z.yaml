@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-lifecycle-dtgx~req:verify-gate-rw4z
+verdict: consistent
+statements:
+  req:criterion-lifecycle-dtgx: ec6fa2449aced892
+  req:verify-gate-rw4z: 28e3993c8bd8072a

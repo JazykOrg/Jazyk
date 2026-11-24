@@ -331,10 +331,10 @@ manifest.
   graph already knows. So the entry per entity is its `files` and what each set
   `holds`, and the session composing them reads or imports those paths knowing what they
   contain.
-- One toolchain per deliverable. The first session establishes it (the language, the test
-  runner, the build files); every later session reuses it. The goal package carries the
-  run commands already recorded in the ledger, so a worker sees the established
-  conventions and never introduces a second test runner.
+- One toolchain per deliverable. The first generation or binding session that needs
+  the medium establishes its toolchain. Later sessions reuse the settled choice.
+  Generation packages carry the ledger's run commands, so a worker follows the
+  existing test runner and build conventions.
 - A recorded run command must execute from the deliverable directory as recorded. When
   it needs a build or configuration file no session has written yet (a `package.json`, a
   `Cargo.toml`), the session returns that file as a support file. Recording a command
@@ -433,9 +433,10 @@ manifest.
   command selects it; a generator that named its test its own way has still written a
   test, and the ledger records the name it used. Only a declared name that appears
   nowhere in the artifact is a contradiction.
-- A programmatic run command must invoke the tests artifact and select the test: a
-  command that names neither the tests artifact nor the test name runs the product,
-  not the test, and is invalid. Same corrective retry, same `llm` fallback.
+- A programmatic run command must execute its recorded test. The pipeline checks
+  for a literal reference to the artifact path, its file name, or the test name.
+  A command missing these signals gets one corrective retry, followed by `llm`
+  fallback if still invalid.
 - Recording enforces the shape for every worker: `record_generation` rejects a
   programmatic row whose `artifact` or `run` is empty, naming the row and the missing
   field. An empty artifact resolves to the deliverable directory itself and fails at

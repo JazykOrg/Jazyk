@@ -277,8 +277,8 @@ matches its hash):
   entities can share every noun and few other words, because the shared names leave
   the token pool, but two entities alone are what every statement of one page shares
   (Payment and Order sit together in each payment rule), and a same-entity
-  restatement with no word in common is review-entity's catch, which reads the
-  entity's statements whole and deletes the same-document duplicate.
+  restatement with no word in common is review-entity's catch. It reads the entity's
+  statements whole and merges equivalent requirements while preserving their sources.
 - two transitions of one subject with different `from` or `to` never pair: they are
   siblings of one state machine, distinct by construction, and the machine's checks
   (`nondeterministic-transition`) judge their conflicts; six transition bullets of a

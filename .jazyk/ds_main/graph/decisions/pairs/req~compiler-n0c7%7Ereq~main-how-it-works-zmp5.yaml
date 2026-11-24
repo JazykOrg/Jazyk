@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-n0c7~req:main-how-it-works-zmp5
+verdict: consistent
+statements:
+  req:compiler-n0c7: 5577713b6002ccb9
+  req:main-how-it-works-zmp5: 568327ba4f022c89

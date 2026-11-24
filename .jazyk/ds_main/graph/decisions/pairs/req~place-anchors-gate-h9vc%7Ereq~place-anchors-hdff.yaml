@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-gate-h9vc~req:place-anchors-hdff
+verdict: consistent
+statements:
+  req:place-anchors-gate-h9vc: 02135f503e8cef71
+  req:place-anchors-hdff: 0b0d3367d326ea77

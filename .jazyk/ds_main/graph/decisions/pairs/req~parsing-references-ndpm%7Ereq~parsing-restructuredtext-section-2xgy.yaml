@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-references-ndpm~req:parsing-restructuredtext-section-2xgy
+verdict: consistent
+statements:
+  req:parsing-references-ndpm: b1a89f7dfaaa5987
+  req:parsing-restructuredtext-section-2xgy: 02dec02149616216

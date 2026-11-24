@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-provenance-4sys~req:model-shared-fields-0j1v
+verdict: consistent
+statements:
+  req:model-provenance-4sys: ba4c14fd6f78d209
+  req:model-shared-fields-0j1v: 263512dec8612d2f

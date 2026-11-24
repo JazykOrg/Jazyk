@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-gate-k86y~req:reconcile-section-gate-6xxd
+verdict: consistent
+statements:
+  req:place-anchors-gate-k86y: ee275603fc080ec9
+  req:reconcile-section-gate-6xxd: d94ef3b033fbef90

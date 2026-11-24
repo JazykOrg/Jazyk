@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-identifiers-46az~req:model-identifiers-78nm
+verdict: consistent
+statements:
+  req:model-identifiers-46az: a81a517d29ae8178
+  req:model-identifiers-78nm: e4749bddd2060f9c

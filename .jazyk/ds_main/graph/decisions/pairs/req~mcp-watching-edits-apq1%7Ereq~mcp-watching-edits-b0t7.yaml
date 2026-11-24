@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-watching-edits-apq1~req:mcp-watching-edits-b0t7
+verdict: consistent
+statements:
+  req:mcp-watching-edits-apq1: 07ba693658400e13
+  req:mcp-watching-edits-b0t7: e51d84648cb1536c

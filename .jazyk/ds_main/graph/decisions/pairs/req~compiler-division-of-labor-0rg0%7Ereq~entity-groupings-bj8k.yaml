@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-0rg0~req:entity-groupings-bj8k
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-0rg0: 3b96eb2499f9b00b
+  req:entity-groupings-bj8k: af9a00821fcc8370

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-build-lifecycle-3brj~req:graph-a-fresh-checkout-p3yv
+verdict: consistent
+statements:
+  req:compiler-build-lifecycle-3brj: 5fd45bb293747570
+  req:graph-a-fresh-checkout-p3yv: a885e5921d254ef3

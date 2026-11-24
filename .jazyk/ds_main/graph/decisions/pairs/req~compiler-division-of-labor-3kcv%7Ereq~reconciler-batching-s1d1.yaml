@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-3kcv~req:reconciler-batching-s1d1
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-3kcv: 67e1ea3ab24ac0bc
+  req:reconciler-batching-s1d1: 31c8fc3927652d69

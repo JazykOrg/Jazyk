@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-components-rxfy~req:tools-generation-tools-qbdx
+verdict: consistent
+statements:
+  req:compiler-components-rxfy: adf1be3676ea5d6d
+  req:tools-generation-tools-qbdx: ad144e3b6ff45873

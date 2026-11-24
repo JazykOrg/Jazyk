@@ -548,18 +548,21 @@ sections:
       render::render_svg(puml: &str) -> Result<String, RenderError>
       ```
 
-      Every caller (the commit, `.png` on request, the CI cross-check) goes through it, and
-      nothing else in the binary knows which implementation sits behind it.
+      Every caller (the commit and `.png` on request) goes through it, and nothing
+      else in the binary knows which implementation sits behind it.
 
       The official PlantUML native binary (a GraalVM build per platform, no Java runtime) is
       the authorized swap behind the seam: `JAZYK_PLANTUML=<path to native binary>` selects it
       for the process. The binary runs once per diagram with `-tsvg -pipe`, the `.puml` on
       stdin and the SVG on stdout; a non-zero exit is a `RenderError`. It runs under the
       command timeout ([budgets](./graph.md#budgets-and-thresholds)): a binary still running
-      at the deadline is killed, and the kill is a `RenderError`. It is the cross-check,
-      not the default: CI renders the reference graph and the fixture views
-      (`bootstrap/example/f1`, `f2`) through both implementations and diffs the SVGs, so a gap
-      in the crate is measured before a reader meets it.
+      at the deadline is killed, and the kill is a `RenderError`.
+
+      CI tests the default renderer on the reference graph and uses stubs to check
+      the native binary protocol, failed commands, and timeout handling. For an
+      optional local comparison, render an already compiled graph with the default
+      renderer and again with an installed official binary. Compare the SVGs for
+      the expected elements, relationships, and links.
 
       Known gaps, and the emitter rules they dictate:
 
@@ -581,7 +584,7 @@ sections:
       - A renderer panic (observed on non-ASCII characters in the edge labels of
         graphviz-routed kinds) is caught at the seam and reported as a render failure like
         any other: the `.puml` stays, the stale `.svg` is removed, the build continues.
-    hash: 3d5fbbe196ee4479
+    hash: 45991e3ec4b407ff
   /diagrams/the-renderer/code-block-1:
     title: ''
     kind: code-block
@@ -651,5 +654,5 @@ coverage:
     claimedBy: g41
   /diagrams/the-renderer:
     state: covered
-    note: Quoted requirements and reused sources cover the rendering and containment behavior. The example illustrates graph lifting.
-    claimedBy: g48
+    note: The two exact staged requirements cover the revised seam and CI prose. The changed logical line "at the deadline is killed, and the kill is a `RenderError`." just ends the native renderer paragraph and states no new obligation. Existing ceyr still carries that complete verbatim timeout clause.
+    claimedBy: g694

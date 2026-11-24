@@ -356,18 +356,21 @@ The seam is one function:
 render::render_svg(puml: &str) -> Result<String, RenderError>
 ```
 
-Every caller (the commit, `.png` on request, the CI cross-check) goes through it, and
-nothing else in the binary knows which implementation sits behind it.
+Every caller (the commit and `.png` on request) goes through it, and nothing
+else in the binary knows which implementation sits behind it.
 
 The official PlantUML native binary (a GraalVM build per platform, no Java runtime) is
 the authorized swap behind the seam: `JAZYK_PLANTUML=<path to native binary>` selects it
 for the process. The binary runs once per diagram with `-tsvg -pipe`, the `.puml` on
 stdin and the SVG on stdout; a non-zero exit is a `RenderError`. It runs under the
 command timeout ([budgets](./graph.md#budgets-and-thresholds)): a binary still running
-at the deadline is killed, and the kill is a `RenderError`. It is the cross-check,
-not the default: CI renders the reference graph and the fixture views
-(`bootstrap/example/f1`, `f2`) through both implementations and diffs the SVGs, so a gap
-in the crate is measured before a reader meets it.
+at the deadline is killed, and the kill is a `RenderError`.
+
+CI tests the default renderer on the reference graph and uses stubs to check
+the native binary protocol, failed commands, and timeout handling. For an
+optional local comparison, render an already compiled graph with the default
+renderer and again with an installed official binary. Compare the SVGs for
+the expected elements, relationships, and links.
 
 Known gaps, and the emitter rules they dictate:
 

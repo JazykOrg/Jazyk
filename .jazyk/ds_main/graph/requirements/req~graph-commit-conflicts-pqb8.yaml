@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:graph-commit-conflicts-pqb8
-statement: An append-only event log retains work events. Read-side locks derive from the work records. Expiry unlocks without deletion.
+statement: Retain accepted staging and lifecycle changes in an append-only event log. Native local periodic heartbeats use a compact lease. Derive read-side node locks from current open work and its effective expiry. Expiry unlocks without deletion.
 entities:
 - ent:graph-store
 sources:

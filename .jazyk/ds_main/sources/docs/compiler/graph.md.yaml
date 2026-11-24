@@ -1367,6 +1367,10 @@ coverage:
     state: covered
     note: Quoted requirements cover commit semantics, overlap detection, current-graph replay, and persisted work.
     claimedBy: g54
+  /graph-store/changesets/commit-conflicts:
+    state: covered
+    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
+    claimedBy: g724
   /graph-store/concurrency:
     state: covered
     note: Quoted requirements cover runtime limits, concurrency, and input decision evidence.
@@ -1463,3 +1467,7 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
+  /graph-store/what-needs-building/change-records:
+    state: covered
+    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
+    claimedBy: g724

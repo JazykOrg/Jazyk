@@ -527,3 +527,7 @@ Reconciled the two CLI sections with the implemented launcher layout, Recent beh
 ### Generation 723
 
 Reconciled native Claude profile configuration and transcript forwarding. Preserved the profile requirement ID, added five independent source-backed obligations for thought forwarding, transcript opt-in, child metadata, continuation text, and steering validation, and covered both sections. Verified every source and statement against the staged evidence. Only five pair decisions touching the updated profile statement expired. The checkpoint took 36.14 s and reported no overwrites or notices. No external agent process was launched.
+
+### Generation 724
+
+Reconciled Graph commit conflicts and change records. Updated the existing lease requirement, attached the ranking-independent retention and merge evidence to `2fte` with its prior statement and Reconciler source intact, and recorded the distinct snapshot-gated replay obligation as `s76q`. The g722 batch replayed in 35.42 s. Only six verdicts touching the revised lease statement expired. Both scoped sections resolved with no overwrite or notice.

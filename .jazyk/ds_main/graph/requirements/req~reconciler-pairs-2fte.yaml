@@ -20,3 +20,18 @@ sources:
     A merge reuses a matching decision already recorded for the survivor and its
     neighbor. A judgment that only named the absorbed requirement cannot settle a
     pair with the survivor, even when both requirements had the same statement.
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    An accepted pair judgment writes the exact pair's verdict even if the pair
+    leaves the current ranking by commit time. Ranking changes only affect which
+    pairs are offered for review. A decision expires when either endpoint is
+    missing, redirected, or revised for review, or its statement hash no longer
+    matches.
+- doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: |-
+    A requirement merge leaves decisions between other requirements intact.
+    Decisions on the survivor remain valid when both endpoint statements still
+    match. A decision on the absorbed requirement is never retargeted to the
+    survivor. The resulting pair needs its own judgment if eligible.

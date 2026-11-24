@@ -491,6 +491,47 @@ The serving is a worker among workers, and says so:
   `gated` and `openBy` per goal, so an agent sees the whole board before
   opening work.
 
+## Exact pair review scope
+
+An unscoped compile or chat serving accepts `goals({reviewPairs: [...]})` with
+one or more canonical `rejudge-pair` goal IDs. The read returns `reviewScope`,
+an array of `{goal, fingerprint}` entries, and `reviewEndpoints`, the evidence
+dictionary. Pass the `reviewScope` entries to
+`begin_goals({reviewScope})` to open exactly those pairs. `reviewScope` is an
+exclusive selector. `full` can still request the full session instructions.
+
+The serving derives current readiness and runs the scheduler's tier, executor,
+locality and context packing on the requested pairs. All pairs must fit one
+batch together. Exact review follows the normal release and toolset gates.
+Batch numbering, store generation and unrelated packing changes have no bearing
+on the evidence fingerprints. A fingerprint covers both endpoint facts,
+including full source quotes, redirect targets, referenced entity context and
+open judged diagnostics on either side.
+
+Preview and validation align documents in memory. An invalid or empty request
+leaves the store and open work unchanged. `review-scope-mismatch` reports
+`mismatches` by goal with a machine-readable `reason`. Its `validScope` contains
+the requested entries that still passed individual validation. A client may
+explicitly submit those entries in a new `begin_goals` call. A stale entry needs
+a fresh `goals({reviewPairs: [...]})` read. When the selection exceeds the batch
+budget, every selected ID is reported with `scope-does-not-fit` and the client
+chooses a smaller scope for a new request.
+If the inputs move while the request is being checked, `review-snapshot-moved`
+leaves no work open. Retry the same scope to check each fingerprint again.
+
+Preview and a successful opening both return `reviewScope` and `reviewEndpoints`.
+Each `reviewScope` follows its request's input order. The opening's `goals` rows
+follow the scheduler's batch order and may appear in a different order. Match
+`reviewScope[].goal` to `goals[].id` by goal ID.
+An opening also returns the regular batch instructions. The endpoint dictionary
+replaces the endpoint copies in the instructions' loaded context. Each entry in
+`reviewScope` refers to its endpoints
+through the pair target in its goal ID. `reviewEndpoints` holds each endpoint
+once, with its full statement and verbatim quotes, or a missing or redirected
+endpoint marker. The opening persists the exact goal set as recoverable work
+before returning its receipt. A successful opening can then persist pending
+document alignment. The work uses the ordinary pair tools and gates.
+
 ## Compilation over MCP
 
 A skill omitted because of the inline limit is not delivered. `load_skill`

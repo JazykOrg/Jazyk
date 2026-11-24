@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-runs-4fj3~req:cases-checks-a3me
+verdict: consistent
+statements:
+  req:benchmark-runs-4fj3: 910ef6aa40c7825e
+  req:cases-checks-a3me: 877a5ef198376b8d

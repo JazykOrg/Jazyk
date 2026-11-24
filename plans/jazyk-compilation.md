@@ -314,3 +314,5 @@ must be checked against each criterion before recording a binding.
 - Generation 592 saved 76 exact Binding verdicts on the new MCP pin, adding only the intended files and preserving hashes of all 8,389 existing pair decision files. Six holds remained open. The checkpoint took 23.22 seconds with no notices, overwrites, or owner recovery. Cumulative recorded verdicts reached 8,536.
 
 - Generation 593 saved 61 exact Relationship verdicts after replay over g592, retaining the hashes of all prior decisions. The checkpoint took 90.65 seconds while measured host load was 229, with no owner recovery, retries, notices, or overwrites. Fourteen held comparisons remained open. Cumulative recorded verdicts reached 8,597.
+
+- Generation 594 saved 64 exact Benchmark verdicts, with all 17 holds excluded and preexisting decision files unchanged. The checkpoint took 53.16 seconds with no refusal, notice, or overwrite. Cumulative recorded verdicts reached 8,661.

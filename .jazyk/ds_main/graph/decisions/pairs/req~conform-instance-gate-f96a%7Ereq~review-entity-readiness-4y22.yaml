@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-gate-f96a~req:review-entity-readiness-4y22
+verdict: consistent
+statements:
+  req:conform-instance-gate-f96a: 89b7625eb5193a07
+  req:review-entity-readiness-4y22: a9b816fc5896e307

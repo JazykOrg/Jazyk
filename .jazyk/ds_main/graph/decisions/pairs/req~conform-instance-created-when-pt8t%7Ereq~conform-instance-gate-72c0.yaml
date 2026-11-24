@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-created-when-pt8t~req:conform-instance-gate-72c0
+verdict: consistent
+statements:
+  req:conform-instance-created-when-pt8t: 4b477c3a44ae3ff8
+  req:conform-instance-gate-72c0: 97bc704969a21b67

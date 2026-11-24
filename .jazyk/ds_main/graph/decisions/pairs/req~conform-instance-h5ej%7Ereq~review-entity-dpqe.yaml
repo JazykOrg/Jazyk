@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-h5ej~req:review-entity-dpqe
+verdict: consistent
+statements:
+  req:conform-instance-h5ej: bb227d6e6fb17dd3
+  req:review-entity-dpqe: 651533101abb838c

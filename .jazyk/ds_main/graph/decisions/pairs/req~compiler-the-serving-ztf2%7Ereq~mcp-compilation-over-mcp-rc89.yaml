@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-ztf2~req:mcp-compilation-over-mcp-rc89
+verdict: consistent
+statements:
+  req:compiler-the-serving-ztf2: 0f0742bb38b579db
+  req:mcp-compilation-over-mcp-rc89: fdebfc60542e0700

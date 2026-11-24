@@ -11,3 +11,6 @@ sources:
   quote: |-
     `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
       derivable. Only an identity-only lifecycle receipt remains.
+- doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: '`abandon_goals` explicitly discards own work.'

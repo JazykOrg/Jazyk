@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-permissions-zem3~req:sessions-generation-sessions-2p7x
+verdict: consistent
+statements:
+  req:acp-permissions-zem3: 2d16f6a8926d0362
+  req:sessions-generation-sessions-2p7x: 7430be4a3774e3dc

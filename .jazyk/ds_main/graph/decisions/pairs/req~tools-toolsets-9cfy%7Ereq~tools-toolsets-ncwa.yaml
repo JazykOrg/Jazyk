@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-toolsets-9cfy~req:tools-toolsets-ncwa
+verdict: consistent
+statements:
+  req:tools-toolsets-9cfy: 6cd059fa5ce02fcc
+  req:tools-toolsets-ncwa: 701e65819e152de2

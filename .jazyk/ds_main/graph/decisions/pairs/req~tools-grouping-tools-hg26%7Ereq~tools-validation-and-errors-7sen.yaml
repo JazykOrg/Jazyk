@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-grouping-tools-hg26~req:tools-validation-and-errors-7sen
+verdict: consistent
+statements:
+  req:tools-grouping-tools-hg26: ccb5c226746440b4
+  req:tools-validation-and-errors-7sen: 4cd34dfc661dfb90

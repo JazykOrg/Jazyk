@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-spend-tool-hp7s~req:tools-spend-tool-k6s0
+verdict: consistent
+statements:
+  req:tools-spend-tool-hp7s: 9abca5b5f88d5511
+  req:tools-spend-tool-k6s0: 90b5b81b88cf1c48

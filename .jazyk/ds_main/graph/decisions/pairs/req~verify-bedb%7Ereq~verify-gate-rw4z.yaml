@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-bedb~req:verify-gate-rw4z
+verdict: consistent
+statements:
+  req:verify-bedb: 992db4d209a5dd00
+  req:verify-gate-rw4z: 28e3993c8bd8072a

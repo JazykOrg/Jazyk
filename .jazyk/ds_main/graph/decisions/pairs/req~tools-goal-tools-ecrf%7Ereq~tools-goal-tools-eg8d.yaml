@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-goal-tools-ecrf~req:tools-goal-tools-eg8d
+verdict: consistent
+statements:
+  req:tools-goal-tools-ecrf: 8b0f09d5590093d6
+  req:tools-goal-tools-eg8d: 1c90c4bfd2bf3b4a

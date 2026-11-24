@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-hints-ah6z~req:verify-readiness-9vga
+verdict: consistent
+statements:
+  req:verify-hints-ah6z: 8036345bc521fbe3
+  req:verify-readiness-9vga: d43feba3d533a34c

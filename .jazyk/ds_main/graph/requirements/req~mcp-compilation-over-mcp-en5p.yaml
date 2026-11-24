@@ -7,4 +7,4 @@ entities:
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
-  quote: 'A batch id is `b<generation>-<n>`: the generation the board derives from and the batch''s index within it. Batch ids are derived with the board, so a commit re-derives both and an id from an earlier generation names nothing.'
+  quote: 'A batch id is `b<generation>-<n>`: the generation the board derives from and an index assigned in that board. An ID in a listing is not a reservation. Opening or closing another batch can change the goals a listed ID names without changing the graph generation. A commit also changes the generation used in newly scheduled IDs.'

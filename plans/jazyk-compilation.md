@@ -503,3 +503,7 @@ Placed the existing open-changeset requirement on the revised folder excerpt. On
 ### Generation 717
 
 Placed the revised session prompt excerpt on the existing goal-block requirement for reevaluation. All non-source fields and 11,272 prior decision hashes were retained. The durable g715 placement replayed in 30.20 s with no overwrite or notice.
+
+### Generation 718
+
+Closed the final alignment proposal. Its closest candidate was in Tools, while the existing requirement's behavior still appears in MCP. Placed the revised batch-ID quote in its original MCP section, with the same ID and reevaluation requested. Only that anchor changed. The same owner replayed from g715 in 29.70 s, without overwrites or notices. All ten source alignment goals have now checkpointed with the 11,250 prior pair decisions retained.

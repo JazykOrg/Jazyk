@@ -144,6 +144,13 @@ struct RedirectFile {
     to: String,
 }
 
+fn load_redirects(out: &Path, errors: &mut Vec<String>) -> BTreeMap<String, String> {
+    load_nodes::<RedirectFile>(&out.join("graph/redirects"), errors)
+        .into_iter()
+        .map(|(id, redirect)| (id, redirect.to))
+        .collect()
+}
+
 // The id a shortened file carries, read from its content.
 fn carried_id(path: &Path) -> Result<String, String> {
     let v: serde_norway::Value =
@@ -704,6 +711,42 @@ pub fn snapshot_graph(out: &Path, label: &str) {
 }
 
 impl Store {
+    fn stable_metadata<T>(out: &Path, read: impl FnOnce() -> Option<T>) -> Option<T> {
+        let redo = super::recovery::redo_path(out);
+        if commit_in_progress(out) || crate::vfs::exists(&redo) {
+            return None;
+        }
+        let generation = read_generation(out);
+        let version = disk_version(out).ok()?;
+        if !version.is_none_or(readable_version) {
+            return None;
+        }
+        let metadata = read()?;
+        (!crate::vfs::exists(&redo)
+            && !commit_in_progress(out)
+            && read_generation(out) == generation)
+            .then_some(metadata)
+    }
+
+    pub(crate) fn committed_redirects(out: &Path) -> BTreeMap<String, String> {
+        Self::stable_metadata(out, || {
+            let mut errors = Vec::new();
+            let redirects = load_redirects(out, &mut errors);
+            errors.is_empty().then_some(redirects)
+        })
+        .unwrap_or_else(|| Self::load(out).graph.redirects)
+    }
+
+    pub(crate) fn committed_generation(out: &Path) -> u64 {
+        Self::stable_metadata(out, || {
+            if !crate::layout::store_file(out).vexists() {
+                return None;
+            }
+            disk_generation(out).ok().flatten()
+        })
+        .unwrap_or_else(|| Self::load(out).status.generation)
+    }
+
     pub fn load(out: &Path) -> Store {
         // The browser engine's tree changes only through its own writes: a load of an
         // unchanged tree is the last one's copy (docs/frontends/wasm.md#filesystem).
@@ -722,7 +765,7 @@ impl Store {
             }) {
                 return store;
             }
-            let store = Self::load_uncached(out);
+            let store = Self::load_uncached(out, true);
             let now = crate::vfs::memory_generation();
             LAST.with(|l| {
                 let mut l = l.borrow_mut();
@@ -732,10 +775,21 @@ impl Store {
             store
         }
         #[cfg(not(target_arch = "wasm32"))]
-        Self::load_uncached(out)
+        Self::load_uncached(out, true)
     }
 
-    fn load_uncached(out: &Path) -> Store {
+    pub(crate) fn load_read_only(out: &Path) -> Store {
+        Self::load_uncached(out, false)
+    }
+
+    pub(crate) fn matches_committed_generation(out: &Path, generation: u64) -> bool {
+        !commit_in_progress(out)
+            && !crate::vfs::exists(&super::recovery::redo_path(out))
+            && read_generation(out) == generation
+            && !commit_in_progress(out)
+    }
+
+    fn load_uncached(out: &Path, recover: bool) -> Store {
         // A newer store reads as empty and read-only, never as a mix of its files.
         // Mirrors docs/compiler/graph.md#store-version.
         if let Some(why) = newer_store(out) {
@@ -745,7 +799,8 @@ impl Store {
                 ..Default::default()
             };
         }
-        if crate::vfs::exists(&super::recovery::redo_path(out)) && !commit_in_progress(out) {
+        let redo = super::recovery::redo_path(out);
+        if recover && crate::vfs::exists(&redo) && !commit_in_progress(out) {
             if let Err(error) = Self::recover_redo(out) {
                 return Store {
                     out: out.into(),
@@ -765,15 +820,22 @@ impl Store {
         let store = loop {
             if !commit_in_progress(out) {
                 let before = read_generation(out);
-                let store = Self::load_once(out);
+                let store = Self::load_once(out, true);
                 if !commit_in_progress(out) && read_generation(out) == before {
+                    if !recover && crate::vfs::exists(&redo) {
+                        return Store {
+                            out: out.into(),
+                            load_errors: vec!["store-busy: pending commit recovery".into()],
+                            ..Default::default()
+                        };
+                    }
                     break store;
                 }
             }
             attempts += 1;
             let wait = read_wait();
             if started.elapsed() >= wait || (cfg!(target_arch = "wasm32") && attempts >= 4) {
-                let mut store = Self::load_once(out);
+                let mut store = Self::load_once(out, true);
                 store.load_errors.insert(
                     0,
                     format!(
@@ -928,7 +990,7 @@ impl Store {
         store
     }
 
-    fn load_once(out: &Path) -> Store {
+    fn load_once(out: &Path, derive_findings: bool) -> Store {
         let g = out.join("graph");
         let mut errors: Vec<String> = Vec::new();
         // A version 4 store keeps its status in status.yaml and its files at the top of
@@ -970,10 +1032,7 @@ impl Store {
                 relationships: load_nodes(&derived("relationships"), &mut errors),
                 state_machines: load_nodes(&derived("state-machines"), &mut errors),
                 diagnostics: load_nodes(&g.join("diagnostics"), &mut errors),
-                redirects: load_nodes::<RedirectFile>(&g.join("redirects"), &mut errors)
-                    .into_iter()
-                    .map(|(id, r)| (id, r.to))
-                    .collect(),
+                redirects: load_redirects(out, &mut errors),
             },
             docs: BTreeMap::new(),
             status,
@@ -1067,7 +1126,7 @@ impl Store {
         }
         // The work the committed state shows, beside what this machine already holds.
         // Mirrors docs/compiler/graph.md#what-needs-building.
-        if !legacy {
+        if !legacy && derive_findings {
             store.add_findings();
         }
         store.load_errors = errors;
@@ -1155,10 +1214,51 @@ impl Store {
     // A test's seed of a store on disk, written as a commit writes it.
     #[cfg(test)]
     pub(crate) fn save_for_test(&self) {
-        // Written as a commit writes it: the decisions follow what is open in memory.
+        // A fixture treats ranked pairs outside its declared work as already reviewed.
         let mut s = self.clone();
         if s.unreadable().is_none() {
             s.project_decisions();
+            let scoring = s.pair_scoring();
+            let pending: BTreeSet<String> = s
+                .status
+                .changes
+                .iter()
+                .filter(|record| {
+                    matches!(
+                        record.kind.as_str(),
+                        CHANGE_REQ_CREATED | CHANGE_REQ_REVISED
+                    )
+                })
+                .flat_map(|record| {
+                    s.pair_review_candidates_with(record, &scoring)
+                        .into_iter()
+                        .map(|(id, _)| super::v5::pair_key(&record.subject, &id))
+                })
+                .collect();
+            for (id, requirement) in &s.graph.requirements {
+                for other in s.pair_review_neighbors_with(id, &scoring) {
+                    let Some(peer) = s.graph.requirements.get(&other) else {
+                        continue;
+                    };
+                    let key = super::v5::pair_key(id, &other);
+                    if pending.contains(&key) {
+                        continue;
+                    }
+                    s.decisions
+                        .pairs
+                        .entry(key)
+                        .or_insert_with(|| PairDecision {
+                            verdict: "consistent".into(),
+                            statements: BTreeMap::from([
+                                (
+                                    id.clone(),
+                                    super::v5::statement_hash(&requirement.statement),
+                                ),
+                                (other, super::v5::statement_hash(&peer.statement)),
+                            ]),
+                        });
+                }
+            }
         }
         s.save();
     }
@@ -1267,7 +1367,7 @@ impl Store {
 
     // A commit's write: the mentions in their canonical order, then the files.
     pub(super) fn verify_publication(&self) -> Result<(), String> {
-        let loaded = Self::load_once(&self.out);
+        let loaded = Self::load_once(&self.out, false);
         if !loaded.load_errors.is_empty() {
             return Err(loaded.load_errors.join("; "));
         }

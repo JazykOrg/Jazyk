@@ -71,6 +71,14 @@ A [replay](./replays.md) is a case whose tool calls are scripted: it grades the
 harness, not a model, and verifies a fix against the recorded scenario that exposed
 it in seconds. `jazyk replay extract` writes one from any session's trace.
 
+For a same-snapshot performance comparison of decision-only pair judgments, see the
+[checkpoint benchmark](./decision-only-checkpoint.md).
+
+## Offline pair ranking
+
+The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
+budgets against frozen requirement pairs and supplied gate-reviewed labels.
+
 ## Running a subset
 
 `jazyk benchmark [case...]` grades only the named cases (e.g. `jazyk benchmark

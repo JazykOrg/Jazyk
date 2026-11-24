@@ -9,6 +9,34 @@ fn update(id: &str, patch: serde_json::Value) -> Op {
         .extend(patch.as_object().unwrap().clone());
     serde_json::from_value(value).unwrap()
 }
+
+#[test]
+fn publication_verification_detects_lost_pair_decisions() {
+    let out = own_dir("publication-pair-decisions");
+    let mut store = Store {
+        out: out.clone(),
+        ..Default::default()
+    };
+    store.decisions.pairs.insert(
+        "req:first~req:second".into(),
+        PairDecision {
+            verdict: "consistent".into(),
+            statements: BTreeMap::from([
+                ("req:first".into(), "first-hash".into()),
+                ("req:second".into(), "second-hash".into()),
+            ]),
+        },
+    );
+    store.save();
+    assert!(store.verify_publication().is_ok());
+    crate::vfs::remove_dir_all(crate::layout::decisions_dir(&out, "pairs")).unwrap();
+    assert_eq!(
+        store.verify_publication().unwrap_err(),
+        "saved graph differs from the pending commit image"
+    );
+    crate::vfs::remove_dir_all(out).unwrap();
+}
+
 #[test]
 fn stale_changesets_merge_fields_and_overwrites_keep_prior_attribution() {
     let out = own_dir("open-work-fields");

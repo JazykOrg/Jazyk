@@ -30,6 +30,7 @@ const COMMANDS: &[&str] = &[
     "lsp",
     "viewer",
     "gui",
+    "web",
     "mcp",
     "monitor",
     "release",
@@ -123,6 +124,33 @@ fn text(b: &[u8]) -> String {
     String::from_utf8_lossy(b).to_string()
 }
 
+#[test]
+fn launcher_setup_skips_summary_during_held_commit() {
+    let scratch = Scratch::new("setup-held-commit");
+    scratch.project();
+    let local = scratch.work().join(".jazyk/ds_main/local");
+    std::fs::create_dir_all(&local).unwrap();
+    let lock = std::fs::File::create(local.join(".lock")).unwrap();
+    fs2::FileExt::lock_exclusive(&lock).unwrap();
+    std::fs::write(local.join(".committing"), "1").unwrap();
+
+    let started = std::time::Instant::now();
+    let output = scratch.run(&["--setup"]);
+    let elapsed = started.elapsed();
+    drop(lock);
+
+    let stdout = text(&output.stdout);
+    let stderr = text(&output.stderr);
+    assert!(output.status.success(), "{stderr}");
+    assert!(
+        stdout.contains("Project summary skipped during setup"),
+        "{stdout}"
+    );
+    assert!(stdout.contains("IDEs"), "{stdout}");
+    assert!(!stderr.contains("store-busy:"), "{stderr}");
+    assert!(elapsed < std::time::Duration::from_secs(5), "{elapsed:?}");
+}
+
 #[track_caller]
 fn usage_error(out: &Output, needle: &str) {
     assert_eq!(out.status.code(), Some(2), "{}", text(&out.stderr));
@@ -182,6 +210,7 @@ fn every_command_prints_its_help_and_exits_zero() {
             let help = text(&out.stdout);
             let shown = match *cmd {
                 "codegen" | "testgen" => "gen",
+                "web" => "gui",
                 c => c,
             };
             assert!(

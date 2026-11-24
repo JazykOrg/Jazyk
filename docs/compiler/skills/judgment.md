@@ -5,12 +5,11 @@ The asymmetry governs every verdict. A wrong delete or merge destroys informatio
 Ground every verdict in the quotes as much as in the statements: the quote is the document's own text. When a requirement's statement has drifted from what its quote says, first repair the statement with `update_requirement`, then judge against the repaired statement. Use `read_section` or `get_entity` only when a quote alone cannot settle a verdict.
 
 Three verdicts for a pair; decide exactly one per pair.
-- Duplicate: the same obligation reworded, not the same topic. Use `merge_requirements` to union sources and preserve one concept, with a redirect from the absorbed id.
+- Duplicate: the same obligation reworded, not the same topic. Use `merge_requirements` whether the sources are in the same document or different documents. The merge preserves both sets of sources and redirects the absorbed ID to the survivor.
 - Contradiction: the two cannot both hold, in their statements or in their quotes: opposite defaults, opposite behavior for the same condition, incompatible values, two numeric bounds for the same subject and measurement even when one satisfies the other (the documents disagree). `report_diagnostic` rule `contradiction`, subjects both ids, message quoting the conflicting claims. Severity error when no reading lets both hold, warning otherwise.
 - Consistent: both can hold and they state different facts. No mutation, no diagnostic; the justification says in one clause what differs.
 - Two statements about the same subject that impose different behavior contradict; they do not duplicate. Two statements that share a topic and differ in detail are consistent.
 - The same fact stated of two different subjects is two obligations, consistent: "the outline runs eight chapters" binds the outline and "the manuscript has eight chapters" binds the deliverable that must match it. Duplicate needs the same subject; the documents saying the two are one thing (an alias, "the outline is the manuscript's table of contents") makes them the same subject.
-- A same-document delete keeps the survivor whole: before `delete_requirement`, move onto the survivor with `update_requirement` any edge, transition, or entity the deleted side alone carried.
 - When two sources partition one decision by numeric thresholds, compare band by band across the union of thresholds: a table assigning an outcome per band states the complete rule for that band (exhaustive, never a floor), so a source adding an approver or a step inside another source's band contradicts it.
 - A contradiction or duplicate found against a statement the batch did not pair is filed all the same, provided the evidence is in quotes you have read.
 

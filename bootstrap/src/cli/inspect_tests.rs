@@ -1,6 +1,6 @@
 use super::inspect::{
-    board_from_disk, preview_text, render_sets_overview, render_status, ripple_text_for,
-    status_report,
+    board_from_disk, committed_status, preview_text, render_sets_overview, render_status,
+    ripple_text_for, status_report,
 };
 use super::*;
 use crate::store::Store;
@@ -93,8 +93,7 @@ fn preview_names_the_boards_own_batch() {
 #[test]
 fn status_says_what_to_do_next() {
     let (proj, out) = temp_project("status");
-    let (store, _control, board) = board_from_disk(&proj, &out);
-    let report = status_report(&proj, &store, &board);
+    let report = status_report(&proj, &out);
     let next: Vec<&str> = report["next"]
         .as_array()
         .unwrap()
@@ -117,6 +116,60 @@ fn status_says_what_to_do_next() {
     assert!(text.starts_with("store: version"), "{}", text);
     assert!(text.contains("\nnext: "), "{}", text);
     assert!(text.contains("shape: "), "{}", text);
+    crate::vfs::remove_dir_all(proj.root).ok();
+}
+
+#[test]
+fn scoped_status_previews_pending_docs_with_committed_coverage() {
+    use crate::model::{Coverage, DocRecord};
+    use serde_json::json;
+
+    let (proj, out) = temp_project("status-pending");
+    let prose = "# A\n\nThe body.\n";
+    let (parsed, _) = crate::reconcile::parse_all(&proj);
+    let (hash, sections) = &parsed["docs/a.md"];
+    let mut committed = Store::load(&out);
+    committed.status.generation = 7;
+    committed.docs.insert(
+        "docs/a.md".into(),
+        DocRecord {
+            content_hash: hash.clone(),
+            coverage: sections
+                .keys()
+                .map(|key| {
+                    (
+                        key.clone(),
+                        Coverage {
+                            state: "covered".into(),
+                            note: None,
+                            claimed_by: None,
+                        },
+                    )
+                })
+                .collect(),
+            sections: sections.clone(),
+        },
+    );
+    committed.save_for_test();
+    let clean = status_report(&proj, &out);
+    assert_eq!(clean["generation"], 7, "{clean}");
+    assert_eq!(
+        clean["coverage"],
+        json!({"percent":100,"covered":1,"total":1})
+    );
+
+    crate::vfs::write(
+        proj.root.join("docs/a.md"),
+        format!("{prose}\n## Pending\n\nThe new body.\n"),
+    )
+    .unwrap();
+    let pending = status_report(&proj, &out);
+    assert_eq!(pending["generation"], clean["generation"]);
+    assert_eq!(pending["coverage"], clean["coverage"]);
+    assert!(pending["board"]["open"].as_u64().unwrap() > clean["board"]["open"].as_u64().unwrap());
+    let after = Store::load(&out);
+    assert_eq!(after.status.generation, committed.status.generation);
+    assert_eq!(after.docs["docs/a.md"].content_hash, *hash);
     crate::vfs::remove_dir_all(proj.root).ok();
 }
 
@@ -278,9 +331,7 @@ fn ripple_renders_a_three_generation_cascade() {
         ripple_text_for(&store, None, false).unwrap(),
         format!("{text}{coverage}")
     );
-    let project = Project::default();
-    let board = crate::board::Board::derive(&store, &project, &crate::control::Control::default());
-    let report = status_report(&project, &store, &board);
+    let report = committed_status(&Project::default(), &store);
     assert_eq!(report["entitiesWithoutInteractionEvidence"], 2);
     assert!(render_status(&report).contains(coverage));
     // An unknown root is an error, not an empty tree.

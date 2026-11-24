@@ -311,6 +311,15 @@ impl Store {
             counts,
             by_entity,
             tokens,
+            opening_sections: self
+                .docs
+                .keys()
+                .filter_map(|doc| {
+                    self.opening_section(doc)
+                        .map(|section| (doc.clone(), section.into()))
+                })
+                .collect(),
+            ranked: Default::default(),
         }
     }
 
@@ -424,6 +433,18 @@ impl Store {
         rid: &str,
         scoring: &PairScoring,
     ) -> Vec<(usize, String)> {
+        if let Some(ranked) = scoring.ranked.borrow().get(rid) {
+            return ranked.clone();
+        }
+        let neighbors = self.rank_requirement_neighbors(rid, scoring);
+        scoring
+            .ranked
+            .borrow_mut()
+            .insert(rid.into(), neighbors.clone());
+        neighbors
+    }
+
+    fn rank_requirement_neighbors(&self, rid: &str, scoring: &PairScoring) -> Vec<(usize, String)> {
         let Some(req) = self.graph.requirements.get(rid) else {
             return Vec::new();
         };
@@ -434,6 +455,8 @@ impl Store {
             counts,
             by_entity,
             tokens,
+            opening_sections,
+            ..
         } = scoring;
         let toks: BTreeSet<String> = tokens
             .get(rid)
@@ -448,9 +471,9 @@ impl Store {
             .map(|t| (self.resolve_id(&t.subject), norm(&t.from), norm(&t.to)));
         // Whether the subject sits in its document's opening section, or in a later one.
         let placement = req.sources.first().and_then(|s| {
-            let opening = self.opening_section(&s.doc)?;
+            let opening = opening_sections.get(&s.doc)?;
             let order = self.docs.get(&s.doc)?.sections.get(&s.section)?.order;
-            Some((s.doc.as_str(), s.section == opening, order))
+            Some((s.doc.as_str(), &s.section == opening, order))
         });
         // The candidates: every requirement naming one of the subject's entities. The
         // final sort is total (score, then id), so the walk's order does not matter.
@@ -541,7 +564,7 @@ impl Store {
                         .get(&s.doc)
                         .and_then(|d| d.sections.get(&s.section))
                         .map(|sec| sec.order);
-                    let other_intro = self.opening_section(&s.doc) == Some(s.section.as_str());
+                    let other_intro = opening_sections.get(&s.doc) == Some(&s.section);
                     match other_order {
                         Some(o) => (*intro && o > *order) || (other_intro && *order > o),
                         None => false,
@@ -597,7 +620,26 @@ impl Store {
                 out.push((partner, 0));
             }
         }
-        out.retain(|(id, _)| !judged.contains(id));
+        let stored_hash = matches!(rec.via.as_str(), "decision" | "merge")
+            .then(|| self.graph.requirements.get(&rec.subject))
+            .flatten()
+            .map(|requirement| super::v5::statement_hash(&requirement.statement));
+        out.retain(|(id, _)| {
+            !judged.contains(id)
+                && !stored_hash.as_ref().is_some_and(|hash| {
+                    self.decisions
+                        .pairs
+                        .get(&super::v5::pair_key(&rec.subject, id))
+                        .is_some_and(|decision| {
+                            decision.statements.len() == 2
+                                && decision.statements.get(&rec.subject) == Some(hash)
+                                && self.graph.requirements.get(id).is_some_and(|requirement| {
+                                    decision.statements.get(id)
+                                        == Some(&super::v5::statement_hash(&requirement.statement))
+                                })
+                        })
+                })
+        });
         out
     }
 
@@ -605,7 +647,19 @@ impl Store {
     // duplicate-requirement diagnostics tie pairs; editing one side of a known pair
     // always re-judges the other.
     pub fn pair_review_neighbors(&self, rid: &str) -> Vec<String> {
-        let mut nbrs = self.requirement_neighbors(rid);
+        self.pair_review_neighbors_with(rid, &self.pair_scoring())
+    }
+
+    pub(super) fn pair_review_neighbors_with(
+        &self,
+        rid: &str,
+        scoring: &PairScoring,
+    ) -> Vec<String> {
+        let mut nbrs: Vec<_> = self
+            .requirement_neighbors_scored_with(rid, scoring)
+            .into_iter()
+            .map(|(_, id)| id)
+            .collect();
         for partner in self.sticky_partners(rid) {
             if !nbrs.contains(&partner) {
                 nbrs.push(partner);

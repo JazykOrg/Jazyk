@@ -312,6 +312,46 @@ pub fn env_var(key: &str) -> Result<String, std::env::VarError> {
     }
 }
 
+thread_local! {
+    static CHECKPOINT_TRACE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub(crate) struct CheckpointTrace {
+    timer: Option<(&'static str, Instant)>,
+    previous: Option<bool>,
+}
+
+impl CheckpointTrace {
+    pub(crate) fn start() -> Self {
+        let enabled = env_var("JAZYK_TRACE_CHECKPOINT").as_deref() == Ok("1");
+        Self {
+            timer: enabled.then(|| ("done", Instant::now())),
+            previous: Some(CHECKPOINT_TRACE.replace(enabled)),
+        }
+    }
+
+    pub(crate) fn phase(name: &'static str) -> Self {
+        Self {
+            timer: CHECKPOINT_TRACE.get().then(|| (name, Instant::now())),
+            previous: None,
+        }
+    }
+}
+
+impl Drop for CheckpointTrace {
+    fn drop(&mut self) {
+        if let Some((name, start)) = self.timer {
+            eprintln!(
+                "jazyk-checkpoint phase={name} elapsed_us={}",
+                start.elapsed().as_micros()
+            );
+        }
+        if let Some(previous) = self.previous {
+            CHECKPOINT_TRACE.set(previous);
+        }
+    }
+}
+
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;

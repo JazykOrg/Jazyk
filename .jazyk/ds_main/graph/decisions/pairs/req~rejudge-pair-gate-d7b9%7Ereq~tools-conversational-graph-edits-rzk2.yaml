@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-gate-d7b9~req:tools-conversational-graph-edits-rzk2
+verdict: consistent
+statements:
+  req:rejudge-pair-gate-d7b9: f03d956bce4b1bae
+  req:tools-conversational-graph-edits-rzk2: 28b3ffbe67a313dd

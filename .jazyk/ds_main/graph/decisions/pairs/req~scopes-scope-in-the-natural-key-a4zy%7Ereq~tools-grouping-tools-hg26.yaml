@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:scopes-scope-in-the-natural-key-a4zy~req:tools-grouping-tools-hg26
+verdict: consistent
+statements:
+  req:scopes-scope-in-the-natural-key-a4zy: 8249b8b3628e8db6
+  req:tools-grouping-tools-hg26: ccb5c226746440b4

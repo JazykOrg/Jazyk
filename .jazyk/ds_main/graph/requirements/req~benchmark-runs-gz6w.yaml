@@ -13,3 +13,6 @@ sources:
       graph and ledger live under `.jazyk/ds_main`, and generated files live under
       the sandbox project root, which is the
       deliverable.
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: Runtime fixtures use the sandbox project root as their deliverable, matching document sets. The worker and report importer resolve the same artifact paths and source selection. Private graph state stays under `.jazyk/ds_main`.

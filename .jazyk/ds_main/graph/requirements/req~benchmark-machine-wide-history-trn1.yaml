@@ -8,3 +8,6 @@ sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/machine-wide-history
   quote: A measured, unfiltered embedded benchmark or an MCP agent report appends one entry to `~/.jazyk/benchmarks/history.yaml`. Entries are append-only and contain the model, endpoint, `gradedAt`, `caseSetHash`, and the per-codec report.
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: The MCP agent report writes to the machine-wide history.

@@ -282,3 +282,5 @@ must be checked against each criterion before recording a binding.
 - At the clean g571 checkpoint, upgraded all four MCP workers to the retention-plus-ACP release `0.2.2+204.gae4aa4c5.local.55573f6da35e` (SHA-256 `8727e3583a7e6688de8bb9125fd480e7ced74093ab370b8e2e85a22b0702f5cd`). The release passed 1,419 native tests with four ignored, formatting, Clippy, WASM and the locked release. The ACP adapter was verified offline. Independently checked the archived g571 board and all four live MCP catalogs. The live graph remained at g571 with 5,309 ready pairs and zero claims through the switch. Preserved both previous pins.
 
 - Generation 572 saved 78 ACP Agent judgments on the upgraded release, adding exactly the intended decision files with none removed. One held comparison stayed open. The 25.26-second checkpoint reported no rebase, overwrite, expiry, or notices. Cumulative recorded verdicts reached 7,817.
+
+- Generation 573 saved 56 Entity verdicts after replay over g572, with 19 holds excluded. Verified all additions and zero old removals. The 25.42-second checkpoint reported no overwrites, retries, or notices. Cumulative recorded verdicts reached 7,873.

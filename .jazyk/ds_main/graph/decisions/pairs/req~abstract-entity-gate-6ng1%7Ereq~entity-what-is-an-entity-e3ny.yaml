@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-gate-6ng1~req:entity-what-is-an-entity-e3ny
+verdict: consistent
+statements:
+  req:abstract-entity-gate-6ng1: d52b0a8cfadcfc05
+  req:entity-what-is-an-entity-e3ny: 19e4f8b376ba2a7a

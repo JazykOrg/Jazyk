@@ -523,3 +523,7 @@ Reconciled both held Generation requirements in place. Medium selection can begi
 ### Generation 722
 
 Reconciled the two CLI sections with the implemented launcher layout, Recent behavior, setup graph bypass and `jazyk web` alias. Retained four existing launcher IDs and the separate GUI, noninteractive and preview contracts. The alias has its own source-backed requirement `b5y0`. Three rewrapped lines were accounted for through exact coverage notes. The g718 batch replayed in 35.64 s with no overwrite or notice. Only 25 verdicts involving revised launcher statements expired, and all 11,218 other pair hashes were unchanged.
+
+### Generation 723
+
+Reconciled native Claude profile configuration and transcript forwarding. Preserved the profile requirement ID, added five independent source-backed obligations for thought forwarding, transcript opt-in, child metadata, continuation text, and steering validation, and covered both sections. Verified every source and statement against the staged evidence. Only five pair decisions touching the updated profile statement expired. The checkpoint took 36.14 s and reported no overwrites or notices. No external agent process was launched.

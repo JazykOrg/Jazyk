@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:acp-claude-code-etns
-statement: The built-in Claude ACP profile launches the pinned claude-agent-acp 0.99.0 adapter with an empty CLAUDECODE environment variable.
+statement: The built-in Claude ACP profile launches the pinned claude-agent-acp 0.99.0 adapter with an empty CLAUDECODE environment variable and a summarized thinking display.
 entities:
 - ent:acp-agent
 sources:

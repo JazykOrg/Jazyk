@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:acp-claude-code-mz2r
+statement: The proxy forwards Claude adapter thought chunks to ACP clients. A custom Claude launch profile can omit summaries with CLAUDE_CODE_THINKING_DISPLAY set to omitted while keeping CLAUDECODE empty.
+entities:
+- ent:acp-agent
+sources:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    - The built-in profile requests summarized thinking for ACP clients. When the
+      adapter emits a thought chunk, jazyk forwards it to the client. To omit summaries,
+      use a custom `claude` launch profile as above with
+      `CLAUDE_CODE_THINKING_DISPLAY = "omitted"`. Keep `CLAUDECODE` empty in that profile.

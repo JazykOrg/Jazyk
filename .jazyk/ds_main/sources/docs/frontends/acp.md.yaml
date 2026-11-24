@@ -1228,6 +1228,10 @@ coverage:
     state: covered
     note: Quoted requirements req:acp-agents-cwxd, req:acp-agents-44v8, req:acp-agents-vk8x cover the section’s stated behavior.
     claimedBy: g165
+  /acp/agents/claude-code:
+    state: covered
+    note: The revised Claude configuration and thinking rule and the transcript forwarding contract are all anchored through exact current prose.
+    claimedBy: g723
   /acp/agents/switching-agents:
     state: covered
     note: Quoted requirements req:acp-switching-agents-dbdz, req:acp-switching-agents-vmmc, req:acp-switching-agents-df9d, req:acp-switching-agents-8p07, req:acp-switching-agents-wbc6 cover the section’s stated behavior.
@@ -1336,6 +1340,10 @@ coverage:
     state: covered
     note: Quoted requirements req:acp-choosing-a-model-3pvb, req:acp-choosing-a-model-f5cc, req:acp-choosing-a-model-c9fj cover the section’s stated behavior.
     claimedBy: g177
+  /acp/the-embedded-agent/claude-transcript-forwarding:
+    state: covered
+    note: The revised Claude configuration and thinking rule and the transcript forwarding contract are all anchored through exact current prose.
+    claimedBy: g723
   /acp/the-embedded-agent/sub-agent-updates:
     state: covered
     note: Quoted requirements req:acp-sub-agent-updates-6t9a, req:acp-sub-agent-updates-a6nr, req:acp-sub-agent-updates-pp6s, req:acp-sub-agent-updates-m213, req:acp-sub-agent-updates-hs6m, req:acp-sub-agent-updates-mzy1, req:acp-sub-agent-updates-wfwn, req:acp-sub-agent-updates-cqfn cover the section’s stated behavior.

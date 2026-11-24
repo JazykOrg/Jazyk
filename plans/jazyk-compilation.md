@@ -346,3 +346,5 @@ must be checked against each criterion before recording a binding.
 - Generation 613 saved 55 exact Criterion judgments after replay over g612. All intended files persisted, all 9,072 prior hashes remained unchanged, and 17 holds stayed open. The 29.72-second checkpoint reported no notices or overwrites. Cumulative recorded verdicts reached 9,220.
 
 - Generation 614 saved 65 exact Benchmark judgments, including the corrected deliverable-root comparison, with seven holds outside. All prior files stayed unchanged. The 29.68-second checkpoint reported no conflicts or overwrites. Cumulative recorded verdicts reached 9,285.
+
+- Generation 615 saved 60 exact Diagram judgments, preserving 11 holds and all 9,192 prior decision hashes. The 24.99-second checkpoint reported no owner recovery, conflicts, or overwrites. Cumulative recorded verdicts reached 9,345.

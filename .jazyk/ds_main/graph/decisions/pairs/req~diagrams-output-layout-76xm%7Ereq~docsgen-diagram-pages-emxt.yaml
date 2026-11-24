@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-output-layout-76xm~req:docsgen-diagram-pages-emxt
+verdict: consistent
+statements:
+  req:diagrams-output-layout-76xm: 9f571c2be532be33
+  req:docsgen-diagram-pages-emxt: 188c4a72fd75fc05

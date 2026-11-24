@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-test-cases-state-ch1g~req:statements-the-subject-is-zrfg
+verdict: consistent
+statements:
+  req:statements-test-cases-state-ch1g: 78ce4d4583c2648f
+  req:statements-the-subject-is-zrfg: 9e81b5f00c063f52

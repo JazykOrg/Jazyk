@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-test-cases-state-q569~req:statements-the-subject-is-9rsx
+verdict: consistent
+statements:
+  req:statements-test-cases-state-q569: 5ce5f44ced9e20eb
+  req:statements-the-subject-is-9rsx: 0e279be048dfd61e

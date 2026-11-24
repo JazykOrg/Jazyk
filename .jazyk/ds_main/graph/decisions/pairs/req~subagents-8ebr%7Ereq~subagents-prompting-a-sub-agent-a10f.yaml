@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:subagents-8ebr~req:subagents-prompting-a-sub-agent-a10f
+verdict: consistent
+statements:
+  req:subagents-8ebr: a5045ce92fa95850
+  req:subagents-prompting-a-sub-agent-a10f: 685b1e5a36a68432

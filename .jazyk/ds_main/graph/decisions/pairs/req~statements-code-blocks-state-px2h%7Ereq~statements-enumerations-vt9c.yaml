@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-code-blocks-state-px2h~req:statements-enumerations-vt9c
+verdict: consistent
+statements:
+  req:statements-code-blocks-state-px2h: 646cc6f68fc9f168
+  req:statements-enumerations-vt9c: 3e07025d15ecc7ed

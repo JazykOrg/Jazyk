@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/committed-and-local-state
   quote: 'Committed, per set: the top level of the set directory. `store.yaml`, the graph (diagnostics open and resolved, so a judgment stays sticky across checkouts), its decisions, `sources/`, and `gen/` ([the ledger](../consumers/gen.md#the-ledger)). The current state only: no work queue, no history.'
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'Its top level holds committed state only: `store.yaml`, the graph (`graph/entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`, `redirects/`), its decisions (`graph/decisions/`), the sources (`sources/`), and the ledger (`gen/`).'

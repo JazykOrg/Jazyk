@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-created-when-cxs1~req:relationship-types-49rb
+verdict: consistent
+statements:
+  req:declare-edges-created-when-cxs1: 54e54f747e4bb318
+  req:relationship-types-49rb: 174534640689c1de

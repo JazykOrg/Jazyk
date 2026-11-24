@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-drafts-land-in-the-jzpy~req:decompile-obligation-locations-vycb
+verdict: consistent
+statements:
+  req:decompile-drafts-land-in-the-jzpy: 8ce47c76c58fb283
+  req:decompile-obligation-locations-vycb: 3bb9e651ebafbb59

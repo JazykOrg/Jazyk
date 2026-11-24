@@ -4,6 +4,7 @@ id: req:cli-jazyk-decompile-k76f
 statement: CLI and GUI explicit actions initiate decompilation outside the compile goal board.
 entities:
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-decompile

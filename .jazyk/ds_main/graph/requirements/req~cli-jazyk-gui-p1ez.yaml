@@ -4,6 +4,7 @@ id: req:cli-jazyk-gui-p1ez
 statement: GUI URL config opens an alternate page and admits its origin. Watch mode starts automatic compilation, while the default queues changes for explicit release.
 entities:
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-gui

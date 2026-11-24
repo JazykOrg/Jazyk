@@ -4,6 +4,7 @@ id: req:bind-the-unclaimed-report-9vs7
 statement: Status, GUI, whole-build reports, monitor and await_changes expose unclaimed paths. Decompilation consumes this report.
 entities:
 - ent:binding
+- ent:gui
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-unclaimed-report

@@ -4,6 +4,7 @@ id: req:binary-documents-d80w
 statement: An unreadable binary projection emits a parse error; GUI can show the original with the extraction failure.
 entities:
 - ent:jazyk
+- ent:gui
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents

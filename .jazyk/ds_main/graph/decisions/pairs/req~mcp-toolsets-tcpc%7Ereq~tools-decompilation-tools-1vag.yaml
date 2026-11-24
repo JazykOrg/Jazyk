@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-toolsets-tcpc~req:tools-decompilation-tools-1vag
+verdict: consistent
+statements:
+  req:mcp-toolsets-tcpc: 51ecd37e9b46989a
+  req:tools-decompilation-tools-1vag: 884747aba7c8077f

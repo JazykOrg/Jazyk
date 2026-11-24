@@ -5,6 +5,7 @@ statement: Decompilation runs outside graph goal writes, using released scope in
 entities:
 - ent:mcp-server
 - ent:compiler
+- ent:decompilation
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/decompilation-tools

@@ -5,6 +5,7 @@ statement: Relationship limits count only authored relationship selections befor
 entities:
 - ent:diagram
 - ent:renderer
+- ent:relationship
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/authored-intent

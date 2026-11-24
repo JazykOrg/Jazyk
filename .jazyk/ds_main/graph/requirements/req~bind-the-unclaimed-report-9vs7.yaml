@@ -5,6 +5,7 @@ statement: Status, GUI, whole-build reports, monitor and await_changes expose un
 entities:
 - ent:binding
 - ent:gui
+- ent:decompilation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-unclaimed-report

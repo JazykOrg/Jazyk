@@ -4,6 +4,7 @@ id: req:diagnostic-jent
 statement: Report and resolve judged diagnostic rules through mutation tools. Other findings come from deterministic checks, provenance commits, generation and decompilation.
 entities:
 - ent:diagnostic
+- ent:decompilation
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic

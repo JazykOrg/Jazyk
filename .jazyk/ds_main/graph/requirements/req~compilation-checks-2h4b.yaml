@@ -5,6 +5,7 @@ statement: State machine checks report unreachable states, dead ends, nondetermi
 entities:
 - ent:build
 - ent:diagnostic
+- ent:state-machine
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks

@@ -5,6 +5,7 @@ statement: Chat revision replaces the selected prose and quote in one changeset 
 entities:
 - ent:acp-agent
 - ent:requirement
+- ent:section
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/dual-write-tools

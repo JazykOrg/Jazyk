@@ -4,6 +4,7 @@ id: req:abstract-entity-hints-7egq
 statement: Show existing children, the most relevant defining section and size issues, and the root condition requiring a decision. Load the abstraction skill and scoped mutation tools.
 entities:
 - ent:entity
+- ent:section
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/hints

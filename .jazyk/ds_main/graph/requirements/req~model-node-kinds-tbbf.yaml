@@ -4,6 +4,7 @@ id: req:model-node-kinds-tbbf
 statement: Relationship nodes derive from requirement edges and group by direction and type. Each transition subject has one derived state machine.
 entities:
 - ent:semantic-graph
+- ent:state-machine
 sources:
 - doc: docs/compiler/model.md
   section: /model/node-kinds

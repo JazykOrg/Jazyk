@@ -2,3 +2,5 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:section
 name: Section
+not_about:
+- req:agent-context-jrc7

@@ -4,6 +4,7 @@ id: req:abstract-entity-docs-proposals-r3mn
 statement: Write a derived definition in domain language. The harness selects the parent definition section or a neighboring subdocument, with the model citing an intended section in reasoning.
 entities:
 - ent:entity
+- ent:section
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate/docs-proposals

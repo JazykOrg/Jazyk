@@ -4,6 +4,7 @@ id: req:abstract-entity-what-the-model-4qdc
 statement: The abstraction skill governs splits, scope, containment, source proposals and stability. Load entity detail, children, the relevant state machine, defining prose and affected view stubs.
 entities:
 - ent:entity
+- ent:state-machine
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/what-the-model-sees

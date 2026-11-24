@@ -4,6 +4,7 @@ id: req:reconciler-the-catalog-tt3a
 statement: Decompilation uses a separate release per scope.
 entities:
 - ent:reconciler
+- ent:decompilation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

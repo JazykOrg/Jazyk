@@ -2,3 +2,5 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:relationship
 name: Relationship
+not_about:
+- req:binary-documents-projection-3eb1

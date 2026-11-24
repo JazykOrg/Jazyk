@@ -4,6 +4,7 @@ id: req:tools-read-tools-dv94
 statement: get_entity includes authored facts, mentions, requirements and derived relationships/state machine with optional fields when present, and reads staged entities.
 entities:
 - ent:mcp-server
+- ent:state-machine
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/read-tools

@@ -4,6 +4,7 @@ id: req:cases-checks-behw
 statement: Graph checks observe resolved node existence, entity names and attributes, requirement and criterion statements and counts, relationship types, transition subjects, directed edges, staged mutation counts, diagnostic subjects and section coverage.
 entities:
 - ent:benchmark
+- ent:relationship
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/checks

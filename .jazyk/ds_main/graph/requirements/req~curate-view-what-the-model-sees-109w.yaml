@@ -4,6 +4,7 @@ id: req:curate-view-what-the-model-sees-109w
 statement: Load the view and matched entities in full, with related requirements and sources on request. Preserve authored labels, groups, notes, relationship selections and links during membership changes.
 entities:
 - ent:diagram
+- ent:relationship
 sources:
 - doc: docs/compiler/goals/curate-view.md
   section: /the-curate-view-goal/what-the-model-sees

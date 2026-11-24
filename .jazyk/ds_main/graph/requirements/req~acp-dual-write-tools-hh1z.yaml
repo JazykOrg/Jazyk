@@ -5,6 +5,7 @@ statement: Chat retraction removes the selected sentence and source in one chang
 entities:
 - ent:acp-agent
 - ent:requirement
+- ent:section
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/dual-write-tools

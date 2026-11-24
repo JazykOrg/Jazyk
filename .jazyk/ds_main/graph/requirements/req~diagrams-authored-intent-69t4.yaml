@@ -4,6 +4,7 @@ id: req:diagrams-authored-intent-69t4
 statement: Views store purpose, area, ordered membership and relationship selection. Labels are presentation-only and notes cite graph sources.
 entities:
 - ent:diagram
+- ent:relationship
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/authored-intent

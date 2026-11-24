@@ -5,6 +5,7 @@ statement: Chat insertion adds exact quoted prose at a located after_quote or se
 entities:
 - ent:acp-agent
 - ent:requirement
+- ent:section
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/dual-write-tools

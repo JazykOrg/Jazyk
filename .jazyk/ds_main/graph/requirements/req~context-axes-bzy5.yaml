@@ -4,6 +4,7 @@ id: req:context-axes-bzy5
 statement: The related axis shows derived relationships, contribution groups, and applicable state machines, and each relationship contributed by a requirement edge.
 entities:
 - ent:loaded-set
+- ent:relationship
 sources:
 - doc: docs/compiler/context.md
   section: /context/axes

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-validation-gates-kzww~req:jazyk-folder-graph-kind-id-yaml-mwaf
-verdict: consistent
-statements:
-  req:graph-validation-gates-kzww: 55b17437fe767651
-  req:jazyk-folder-graph-kind-id-yaml-mwaf: 8741b2fe2f9d6b8f

@@ -60,6 +60,9 @@ sections:
     raw: |
       ## Kinds
 
+      The members column describes a nonempty list. See the
+      [membership validation gate](../graph.md#validation-gates).
+
       | kind | members | what the emitter draws | limits |
       | --- | --- | --- | --- |
       | `class` | entities | one class per member with its typed attributes; one arrow per relationship group among the members, lifted | structural, edges |
@@ -103,7 +106,7 @@ sections:
       resolved by `split-view`. `states` is `states-per-state-machine` (12, 20), resolved by
       `abstract-entity` on the subject. See [limits](../graph.md#limits). Notation and what each
       emitter reads in full are in [the emitters](../diagrams.md#the-emitters).
-    hash: 7e70c98e96fc0b92
+    hash: ca68fef9da55dce1
   /authored-diagrams/membership:
     title: Membership
     kind: heading
@@ -135,8 +138,8 @@ coverage:
     claimedBy: g76
   /authored-diagrams/kinds:
     state: covered
-    note: Quoted requirements cover the authored view contract and renderer behavior stated in this section.
-    claimedBy: g75
+    note: The new first sentence is quoted by the existing view membership validation requirement. The continuation line "[membership validation gate](../graph.md#validation-gates)." is a navigation link only and states no additional obligation.
+    claimedBy: g622
   /authored-diagrams/membership:
     state: covered
     note: Quoted requirements cover authored membership and stable identity.

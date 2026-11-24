@@ -1150,8 +1150,8 @@ sections:
       - `transition.subject` must exist and be among the requirement's `entities`; `from` and
         `to` are non-empty state names. See [transition](./model/requirement.md#transition).
       - A view's `kind` is from the [catalog](./model/view.md#kinds), its `title` is
-        non-empty, and every id in `members`, `excluded`, and `collapse` exists. Members
-        follow the kind's row in the catalog: entities for structural kinds (`composite`
+        non-empty, and every id in `members`, `excluded`, and `collapse` exists. The member list may be
+        empty. A nonempty member list follows the kind's row in the catalog: entities for structural kinds (`composite`
         exactly one), requirements for flow kinds, one entity for `state`, one entity plus
         requirements for `timing`. `query.parent` resolves to an entity. See
         [membership](./model/view.md#membership).
@@ -1183,7 +1183,7 @@ sections:
       Every other kind's gate is on its page under `goals/`; `mark_goal_done` is validated
       against the kind's gate and a false claim is rejected with the gate named
       ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).
-    hash: 712c3cf0b80ba350
+    hash: 0f6b2cefbf0a4886
   /graph-store/validation-gates/code-block-1:
     title: ''
     kind: code-block
@@ -1443,8 +1443,8 @@ coverage:
     claimedBy: g481
   /graph-store/validation-gates:
     state: covered
-    note: Quoted requirements cover staging, references, provenance, mutation shape, reconciled coverage and goal claims. The error sample illustrates the repair message.
-    claimedBy: g57
+    note: The exact revised validation bullet now covers empty and nonempty membership while preserving all other view validation conditions.
+    claimedBy: g621
   /graph-store/what-needs-building:
     state: covered
     note: Quoted requirements account for the section’s derivation and persistence rules.

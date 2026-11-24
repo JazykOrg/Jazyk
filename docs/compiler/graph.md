@@ -531,8 +531,8 @@ The gates:
 - `transition.subject` must exist and be among the requirement's `entities`; `from` and
   `to` are non-empty state names. See [transition](./model/requirement.md#transition).
 - A view's `kind` is from the [catalog](./model/view.md#kinds), its `title` is
-  non-empty, and every id in `members`, `excluded`, and `collapse` exists. Members
-  follow the kind's row in the catalog: entities for structural kinds (`composite`
+  non-empty, and every id in `members`, `excluded`, and `collapse` exists. The member list may be
+  empty. A nonempty member list follows the kind's row in the catalog: entities for structural kinds (`composite`
   exactly one), requirements for flow kinds, one entity for `state`, one entity plus
   requirements for `timing`. `query.parent` resolves to an entity. See
   [membership](./model/view.md#membership).

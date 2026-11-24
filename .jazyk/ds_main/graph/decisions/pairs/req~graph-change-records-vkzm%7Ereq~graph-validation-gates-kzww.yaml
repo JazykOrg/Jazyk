@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-change-records-vkzm~req:graph-validation-gates-kzww
-verdict: consistent
-statements:
-  req:graph-change-records-vkzm: ffe48426760a261b
-  req:graph-validation-gates-kzww: 55b17437fe767651

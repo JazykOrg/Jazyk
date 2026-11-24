@@ -25,6 +25,9 @@ view is created at commit. Rendering files are disposable output.
 
 ## Kinds
 
+The members column describes a nonempty list. See the
+[membership validation gate](../graph.md#validation-gates).
+
 | kind | members | what the emitter draws | limits |
 | --- | --- | --- | --- |
 | `class` | entities | one class per member with its typed attributes; one arrow per relationship group among the members, lifted | structural, edges |

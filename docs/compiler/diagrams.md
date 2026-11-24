@@ -12,9 +12,10 @@ authored view, including a state machine with no state diagram.
 
 view → `.puml` → `.svg` (→ `.png` on demand)
 
-- On every commit the renderer emits one PlantUML file per view and renders it to SVG
-  beside it. Emission is deterministic: the same store snapshot and the same view produce
-  byte-identical `.puml`.
+- On each commit the renderer computes deterministic PlantUML for each authored view.
+  The same store snapshot and view produce byte-identical `.puml`. If the computed text
+  differs from its saved file or either output is missing, the renderer writes the
+  `.puml` and attempts to render the adjacent `.svg`.
 - The renderer is skipped for a view whose emitted `.puml` equals the file already on
   disk and whose `.svg` exists. Most commits touch few views, so most renders are
   skipped.

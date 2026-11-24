@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-93yh~req:derive-criteria-what-the-model-w66v
+verdict: consistent
+statements:
+  req:criterion-fields-93yh: 37b8b2b1f21d4bf0
+  req:derive-criteria-what-the-model-w66v: 4287e1aea59514ed

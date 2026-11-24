@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-c6bx~req:criterion-ggj8
+verdict: consistent
+statements:
+  req:criterion-fields-c6bx: 67650d5c0e841630
+  req:criterion-ggj8: 6c0f2b00b31b59b8

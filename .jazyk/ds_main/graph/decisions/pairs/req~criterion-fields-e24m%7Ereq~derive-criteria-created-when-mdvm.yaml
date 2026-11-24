@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-fields-e24m~req:derive-criteria-created-when-mdvm
+verdict: consistent
+statements:
+  req:criterion-fields-e24m: 34ebe4d4181aef9d
+  req:derive-criteria-created-when-mdvm: 867d24e95b5f47d1

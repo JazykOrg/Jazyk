@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-ggj8~req:criterion-what-a-good-criterion-m224
+verdict: consistent
+statements:
+  req:criterion-ggj8: 6c0f2b00b31b59b8
+  req:criterion-what-a-good-criterion-m224: 4e16a3d3c1185580

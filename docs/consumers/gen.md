@@ -1353,11 +1353,9 @@ Coverage is a query over the graph, not over the deliverable:
 - requirements with no [binding](./bind.md): each is a `bind` goal on the board, counted
   in the verdict, never a silent gap,
 - entities with no interaction evidence: no requirement with an edge or transition
-  names them. A purely structural entity is not a defect, so this is a report line in
-  [`jazyk status`](../frontends/cli.md#jazyk-status) and the whole-build report
-  ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)), not a diagnostic; an entity
-  with no requirement at all is the `unused-entity` check's finding
-  ([checks](../compiler/compilation.md#checks)).
+  names them. The informational line appears in detailed
+  [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
+  ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).
 
 The inverse query, deliverable files no binding names, is the
 [unclaimed report](./bind.md#the-unclaimed-report), and its per-entity slice is the

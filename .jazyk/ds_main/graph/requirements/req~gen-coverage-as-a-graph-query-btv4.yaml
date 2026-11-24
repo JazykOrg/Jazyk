@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:gen-coverage-as-a-graph-query-btv4
-statement: Report entities without edges or transitions as an interaction coverage summary. Entities without requirements produce unused-entity findings.
+statement: Detailed status and the whole-build ripple report count entities that no requirement with an edge or transition names.
 entities:
 - ent:generation
 sources:
@@ -9,8 +9,6 @@ sources:
   section: /generation/coverage-as-a-graph-query
   quote: |-
     - entities with no interaction evidence: no requirement with an edge or transition
-      names them. A purely structural entity is not a defect, so this is a report line in
-      [`jazyk status`](../frontends/cli.md#jazyk-status) and the whole-build report
-      ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)), not a diagnostic; an entity
-      with no requirement at all is the `unused-entity` check's finding
-      ([checks](../compiler/compilation.md#checks)).
+      names them. The informational line appears in detailed
+      [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
+      ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).

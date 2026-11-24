@@ -125,16 +125,14 @@ sections:
       - requirements with no [binding](./bind.md): each is a `bind` goal on the board, counted
         in the verdict, never a silent gap,
       - entities with no interaction evidence: no requirement with an edge or transition
-        names them. A purely structural entity is not a defect, so this is a report line in
-        [`jazyk status`](../frontends/cli.md#jazyk-status) and the whole-build report
-        ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)), not a diagnostic; an entity
-        with no requirement at all is the `unused-entity` check's finding
-        ([checks](../compiler/compilation.md#checks)).
+        names them. The informational line appears in detailed
+        [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
+        ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).
 
       The inverse query, deliverable files no binding names, is the
       [unclaimed report](./bind.md#the-unclaimed-report), and its per-entity slice is the
       `files` part of the [unattached remainder](#the-unattached-remainder).
-    hash: 58d6cf31d985d503
+    hash: f8c6ec9621146321
   /generation/criteria-files-for-llm-tests:
     title: Criteria files for llm tests
     kind: heading
@@ -1704,8 +1702,8 @@ coverage:
     claimedBy: g124
   /generation/coverage-as-a-graph-query:
     state: covered
-    note: 'Quoted requirements: req:gen-coverage-as-a-graph-query-jd34, req:gen-coverage-as-a-graph-query-btv4, req:gen-coverage-as-a-graph-query-vgvv. Examples illustrate diagnostic severity, deliverable measures, and coverage queries.'
-    claimedBy: g127
+    note: req:gen-coverage-as-a-graph-query-btv4 anchors the complete changed list item. The adjacent binding and unclaimed report excerpts still locate.
+    claimedBy: g656
   /generation/criteria-files-for-llm-tests:
     state: covered
     note: 'Quoted requirements: req:gen-criteria-files-for-llm-tests-ssme, req:gen-criteria-files-for-llm-tests-fc8a, req:gen-criteria-files-for-llm-tests-ak4j. Examples illustrate task ownership, diagnostic traceability, and LLM test packaging.'

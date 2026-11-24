@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:tools-open-work-tools-mmxv~req:tools-view-tools-p7er
-verdict: consistent
-statements:
-  req:tools-open-work-tools-mmxv: 50c27cb7c97aa816
-  req:tools-view-tools-p7er: 648c1261538de520

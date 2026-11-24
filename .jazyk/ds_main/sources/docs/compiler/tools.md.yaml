@@ -1134,9 +1134,11 @@ sections:
       - `update_view({id, title?, members?, add_members?, remove_members?, query?,
         collapse?, exclude?, clear_excluded?, purpose?, description?, area?, relationships?, labels?,
         notes?, groups?, layout?, fragments?, links?, reasoning})` edits the authored
-        definition. Empty lists clear collections. Replacement and membership deltas
-        cannot be combined. `clear_excluded: true` clears prior exclusions before applying
-        `exclude`, so an empty list can remove all exclusions. Omitted fields remain unchanged.
+        definition. Empty lists clear collections. An empty `members` with a nonempty
+        `add_members` or `remove_members` counts as omitted. A nonempty `members` with
+        either nonempty delta is refused. `clear_excluded: true` clears prior exclusions
+        before applying `exclude`, so an empty list can remove all exclusions. Omitted
+        fields remain unchanged.
       - `delete_view({id, reason})` deletes the definition and its rendering, never its
         semantic facts. No recomputation recreates it.
       - `list_views({entity?, area?, kind?, offset?, limit?})` returns bounded summaries
@@ -1153,7 +1155,7 @@ sections:
 
       The editor exposes these same gated operations through the explicit human
       [`POST /api/diagrams/edit`](../frontends/gui.md#api) endpoint. It does not call a model.
-    hash: 1cf1e662290e94a2
+    hash: b7ace7326ed68be8
   /tools/write-tools:
     title: Write tools
     kind: heading
@@ -1497,8 +1499,8 @@ coverage:
     claimedBy: g304
   /tools/view-tools:
     state: covered
-    note: Quoted requirements req:tools-view-tools-fyj8, req:tools-view-tools-p7er, req:tools-view-tools-fhhm, req:tools-view-tools-e80y, req:tools-view-tools-ajvg cover the section’s stated behavior.
-    claimedBy: g286
+    note: The revised logical lines are quoted by the existing view update requirement with the empty-members exception explicit.
+    claimedBy: g549
   /tools/write-tools:
     state: covered
     note: Quoted requirements req:tools-write-tools-4m8d, req:tools-write-tools-qq2m, req:tools-write-tools-58tg, req:tools-write-tools-dr1p, req:tools-write-tools-a251, req:tools-write-tools-bt3k, req:tools-write-tools-vahe, req:tools-write-tools-dycv, req:tools-write-tools-emwh, req:tools-write-tools-85gv, req:tools-write-tools-hkp1, req:tools-write-tools-1gtm, req:tools-write-tools-yk8h, req:tools-write-tools-t4nc, req:tools-write-tools-30az, req:tools-write-tools-5x2g, req:tools-write-tools-49gr, req:tools-write-tools-bzq2, req:tools-write-tools-0fet cover the section’s stated behavior.

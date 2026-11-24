@@ -356,9 +356,11 @@ editable and deletable. Mutations stage behind the normal session gates.
 - `update_view({id, title?, members?, add_members?, remove_members?, query?,
   collapse?, exclude?, clear_excluded?, purpose?, description?, area?, relationships?, labels?,
   notes?, groups?, layout?, fragments?, links?, reasoning})` edits the authored
-  definition. Empty lists clear collections. Replacement and membership deltas
-  cannot be combined. `clear_excluded: true` clears prior exclusions before applying
-  `exclude`, so an empty list can remove all exclusions. Omitted fields remain unchanged.
+  definition. Empty lists clear collections. An empty `members` with a nonempty
+  `add_members` or `remove_members` counts as omitted. A nonempty `members` with
+  either nonempty delta is refused. `clear_excluded: true` clears prior exclusions
+  before applying `exclude`, so an empty list can remove all exclusions. Omitted
+  fields remain unchanged.
 - `delete_view({id, reason})` deletes the definition and its rendering, never its
   semantic facts. No recomputation recreates it.
 - `list_views({entity?, area?, kind?, offset?, limit?})` returns bounded summaries

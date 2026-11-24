@@ -170,8 +170,8 @@ sections:
       - Document quality, prose problems a human can fix, surfaced where the human writes
         ([LSP](../frontends/lsp.md) shows them inline): `section-too-large` (a body over 6000
         chars), `doc-too-large` (over 40 sections), `empty-file` (a matched file with no
-        content), `broken-link` (a relative Markdown document link whose target file does
-        not exist). Link checks read current matched documents through the filesystem
+        content), `broken-link` (a relative link to a missing document in a supported format).
+        Link checks read current matched documents through the filesystem
         abstraction, including documents never compiled. A document's entry in `sources/` does
         not make a deleted file exist. Each missing source-target pair has one sticky
         warning. Its message names the source location and target and asks the author to
@@ -221,7 +221,7 @@ sections:
       staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy
       `uncovered-section` markers, including those for sections still awaiting processing.
       Unfinished work files no diagnostic: it is open work, and the verdict counts it.
-    hash: 248c10c36162f1ab
+    hash: 769641d5c7df88f7
   /compilation/compile-and-garbage-collection:
     title: Compile and garbage collection
     kind: heading
@@ -625,8 +625,8 @@ coverage:
     claimedBy: g13
   /compilation/checks:
     state: covered
-    note: req:compilation-checks-fpqe quotes the complete revised wording and preserves existing adjacent obligations.
-    claimedBy: g639
+    note: The revised `broken-link` wording is quoted in req:compilation-checks-a71s and covers the changed lines. Adjacent warning predicates and source excerpts stay intact. The line `Link checks read current matched documents through the filesystem` rewraps the existing quoted filesystem rule.
+    claimedBy: g683
   /compilation/compile-and-garbage-collection:
     state: covered
     note: The quoted requirements cover the two goal classes, escalation, cone readiness, deterministic sweeping, tracing and compile/GC iteration. The trace example illustrates the burst format.

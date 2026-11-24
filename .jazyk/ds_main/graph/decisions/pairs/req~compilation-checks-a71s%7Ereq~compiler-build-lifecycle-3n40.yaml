@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-checks-a71s~req:compiler-build-lifecycle-3n40
-verdict: consistent
-statements:
-  req:compilation-checks-a71s: 41421b364d304b37
-  req:compiler-build-lifecycle-3n40: 367d0bbe23a27222

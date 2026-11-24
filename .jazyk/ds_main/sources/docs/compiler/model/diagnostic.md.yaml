@@ -525,7 +525,7 @@ sections:
       | checks | `section-too-large` | warning | a section body over 6000 chars; split it |
       | checks | `doc-too-large` | warning | a document over 40 sections; split it |
       | checks | `empty-file` | warning | a matched file with no content |
-      | checks | `broken-link` | warning | a relative `.md` or `.markdown` link whose target file does not exist; subjects are the source document and normalized target, with current source locations in the message; links that escape the project root are ignored |
+      | checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root |
       | checks | `pinned-fact-drift` | warning | a literal the docs pin (a path, id, or value in a code span) that the requirement's bound files never mention |
       | checks | `unjustified-fact` | error | a fact or rendered element whose provenance walk ends in neither a verbatim quote in a live section nor a `derived` or `decree` fact with live upstream nodes and an open ratification proposal |
       | checks | `containment-mismatch` | warning | a `composition` edge whose part sits in a different branch of the containment tree than its whole |
@@ -540,7 +540,7 @@ sections:
       | [generation](../../consumers/gen.md), [`derive-criteria`](../goals/derive-criteria.md) sessions | `invented-choice` | error, warning, or info | a choice generation made that the documents leave open, graded by the scope of the invention: error when the invention is the product, warning for an unspecified behavior, suppressible info for an unspecified detail |
       | [decompilation](../../consumers/decompile.md#ratification) | `unratified` | info | a drafted document no human has edited since the draft landed |
       | [project settings](../project-settings.md) | lint rules | configurable | project-specific lint over the graph |
-    hash: ca2489e532b65073
+    hash: 4d8dfd5cb097f7e1
 coverage:
   /diagnostic:
     state: covered
@@ -576,5 +576,5 @@ coverage:
     claimedBy: g268
   /diagnostic/rules-catalog:
     state: covered
-    note: req:diagnostic-rules-catalog-z8jy quotes the complete revised wording and preserves existing adjacent obligations.
-    claimedBy: g640
+    note: The revised `broken-link` wording is quoted in req:diagnostic-rules-catalog-n94r and covers the changed lines. Adjacent warning predicates and source excerpts stay intact.
+    claimedBy: g684

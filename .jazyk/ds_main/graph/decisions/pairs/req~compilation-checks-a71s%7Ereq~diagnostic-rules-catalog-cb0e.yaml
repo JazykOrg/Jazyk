@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-checks-a71s~req:diagnostic-rules-catalog-cb0e
-verdict: consistent
-statements:
-  req:compilation-checks-a71s: 41421b364d304b37
-  req:diagnostic-rules-catalog-cb0e: 0342a35b030a42fb

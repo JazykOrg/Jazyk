@@ -1,11 +1,11 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:compilation-checks-a71s
-statement: Document checks flag sections over 6000 characters, documents over 40 sections, empty files, and missing relative Markdown link targets.
+statement: Document checks flag sections over 6000 characters, documents over 40 sections, empty files, and relative links to missing documents in supported formats.
 entities:
 - ent:build
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks
-  quote: 'Document quality, prose problems a human can fix, surfaced where the human writes ([LSP](../frontends/lsp.md) shows them inline): `section-too-large` (a body over 6000 chars), `doc-too-large` (over 40 sections), `empty-file` (a matched file with no content), `broken-link` (a relative Markdown document link whose target file does not exist).'
+  quote: 'Document quality, prose problems a human can fix, surfaced where the human writes ([LSP](../frontends/lsp.md) shows them inline): `section-too-large` (a body over 6000 chars), `doc-too-large` (over 40 sections), `empty-file` (a matched file with no content), `broken-link` (a relative link to a missing document in a supported format).'

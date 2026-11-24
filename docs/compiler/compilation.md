@@ -282,8 +282,8 @@ Every check run journals a `checks` entry under its own generation.
 - Document quality, prose problems a human can fix, surfaced where the human writes
   ([LSP](../frontends/lsp.md) shows them inline): `section-too-large` (a body over 6000
   chars), `doc-too-large` (over 40 sections), `empty-file` (a matched file with no
-  content), `broken-link` (a relative Markdown document link whose target file does
-  not exist). Link checks read current matched documents through the filesystem
+  content), `broken-link` (a relative link to a missing document in a supported format).
+  Link checks read current matched documents through the filesystem
   abstraction, including documents never compiled. A document's entry in `sources/` does
   not make a deleted file exist. Each missing source-target pair has one sticky
   warning. Its message names the source location and target and asks the author to

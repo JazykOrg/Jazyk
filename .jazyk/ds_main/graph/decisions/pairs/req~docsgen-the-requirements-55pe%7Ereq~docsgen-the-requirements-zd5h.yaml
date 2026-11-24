@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-the-requirements-55pe~req:docsgen-the-requirements-zd5h
+verdict: consistent
+statements:
+  req:docsgen-the-requirements-55pe: 352bdb871e1c1f23
+  req:docsgen-the-requirements-zd5h: 08eb54d2dc7e4e09

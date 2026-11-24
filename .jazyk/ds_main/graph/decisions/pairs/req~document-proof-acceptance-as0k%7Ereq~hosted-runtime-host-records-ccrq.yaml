@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-proof-acceptance-as0k~req:hosted-runtime-host-records-ccrq
+verdict: consistent
+statements:
+  req:document-proof-acceptance-as0k: 7efb17b1fd138933
+  req:hosted-runtime-host-records-ccrq: f5a840b331660072

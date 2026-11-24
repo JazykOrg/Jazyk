@@ -7,4 +7,11 @@ entities:
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs
-  quote: '- neighbors sharing at least two content tokens qualify, and so do neighbors sharing at least two entities and one content token: a restatement built from the same entities can share every noun and few other words, because the shared names leave the token pool, but two entities alone are what every statement of one page shares (Payment and Order sit together in each payment rule), and a same-entity restatement with no word in common is review-entity''s catch, which reads the entity''s statements whole and deletes the same-document duplicate.'
+  quote: |-
+    - neighbors sharing at least two content tokens qualify, and so do neighbors sharing
+      at least two entities and one content token: a restatement built from the same
+      entities can share every noun and few other words, because the shared names leave
+      the token pool, but two entities alone are what every statement of one page shares
+      (Payment and Order sit together in each payment rule), and a same-entity
+      restatement with no word in common is review-entity's catch. It reads the entity's
+      statements whole and merges equivalent requirements while preserving their sources.

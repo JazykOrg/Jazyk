@@ -475,3 +475,7 @@ Placed two exact updated Generation quotes in their existing file ownership sect
 ### Generation 710
 
 Placed the existing Graph commit-conflicts requirement on the exact revised native lease paragraph. Only the source anchor changed, with every prior decision retained. The first checkpoint attempt exceeded the two-sentence justification gate. The same durable mutation succeeded with a shorter justification in 31.04 s, replaying from g708 without overwrites or notices.
+
+### Generation 711
+
+Placed the two updated Reconciler Pairs excerpts on `2fte` and `pfb8` for reevaluation, preserving their IDs and statements. The named singleton remained stable as its derived batch index changed while the other workers opened different documents. The g708 placements replayed at g711 in 31.15 s. Both reanchors and all 11,272 prior decision hashes verified. No overwrites or notices.

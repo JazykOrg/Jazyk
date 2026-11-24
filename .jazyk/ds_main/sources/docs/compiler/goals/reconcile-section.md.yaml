@@ -22,7 +22,11 @@ sections:
       - Unit: one section. Goal id `g:reconcile-section:<doc>#/<ref>`, e.g.
         `g:reconcile-section:docs/orders.md#/orders/holds`.
       - Skill: [`extraction`](../skills/extraction.md).
-    hash: ff9e20b9d3a20531
+
+      The shared batch prompt omits whole-file blob instructions when all reconcile
+      targets are known non-blob sections. It retains them when any reconcile target
+      is a blob or its kind cannot be determined.
+    hash: efb08c6efe6c491b
   /the-reconcile-section-goal/concept-extraction:
     title: Concept extraction
     kind: heading
@@ -473,10 +477,6 @@ sections:
       `classify_input` selects whole-file asset processing or normal document parsing. See [asset classification](../parsing.md#asset-classification).
     hash: f41ab69e40db89ae
 coverage:
-  /the-reconcile-section-goal:
-    state: covered
-    note: Quoted requirements req:reconcile-section-hax2, req:reconcile-section-fv9r cover the section’s stated behavior.
-    claimedBy: g369
   /the-reconcile-section-goal/concept-extraction:
     state: covered
     note: Quoted requirements req:reconcile-section-concept-mxct cover the section’s stated behavior.

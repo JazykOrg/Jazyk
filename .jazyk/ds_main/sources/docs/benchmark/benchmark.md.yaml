@@ -20,7 +20,7 @@ sections:
   /benchmark/agent-run-benchmarks:
     title: Agent-run benchmarks
     kind: heading
-    order: 7
+    order: 8
     parent: /benchmark
     raw: |
       ## Agent-run benchmarks
@@ -101,7 +101,7 @@ sections:
   /benchmark/deterministic-grading:
     title: Deterministic grading
     kind: heading
-    order: 10
+    order: 11
     parent: /benchmark
     raw: |-
       ## Deterministic grading
@@ -117,7 +117,7 @@ sections:
   /benchmark/graded-skills:
     title: Graded skills
     kind: heading
-    order: 9
+    order: 10
     parent: /benchmark
     raw: |
       ## Graded skills
@@ -232,7 +232,7 @@ sections:
   /benchmark/machine-wide-history:
     title: Machine-wide history
     kind: heading
-    order: 8
+    order: 9
     parent: /benchmark
     raw: |
       ## Machine-wide history
@@ -258,6 +258,17 @@ sections:
       unmeasured does not touch the file. A dead endpoint never overwrites a real grade.
       See [report](#report).
     hash: d3f9389c7d5fc3bc
+  /benchmark/offline-pair-ranking:
+    title: Offline pair ranking
+    kind: heading
+    order: 3
+    parent: /benchmark
+    raw: |
+      ## Offline pair ranking
+
+      The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
+      budgets against frozen requirement pairs and supplied gate-reviewed labels.
+    hash: cf79c9c54017cdef
   /benchmark/replays:
     title: Replays
     kind: heading
@@ -269,11 +280,14 @@ sections:
       A [replay](./replays.md) is a case whose tool calls are scripted: it grades the
       harness, not a model, and verifies a fix against the recorded scenario that exposed
       it in seconds. `jazyk replay extract` writes one from any session's trace.
-    hash: ba8861fa8352797f
+
+      For a same-snapshot performance comparison of decision-only pair judgments, see the
+      [checkpoint benchmark](./decision-only-checkpoint.md).
+    hash: 7bbb28df11d80c76
   /benchmark/report:
     title: Report
     kind: heading
-    order: 5
+    order: 6
     parent: /benchmark
     raw: |
       ## Report
@@ -329,7 +343,7 @@ sections:
   /benchmark/results-file:
     title: Results file
     kind: heading
-    order: 6
+    order: 7
     parent: /benchmark
     raw: |
       ## Results file
@@ -351,7 +365,7 @@ sections:
   /benchmark/running-a-subset:
     title: Running a subset
     kind: heading
-    order: 3
+    order: 4
     parent: /benchmark
     raw: |
       ## Running a subset
@@ -407,7 +421,7 @@ sections:
   /benchmark/snippets-from-a-real-project:
     title: Snippets from a real project
     kind: heading
-    order: 4
+    order: 5
     parent: /benchmark
     raw: |
       ## Snippets from a real project
@@ -471,10 +485,6 @@ coverage:
     state: covered
     note: Quoted requirements cover append conditions, data fields, curation, and the comparison UI.
     claimedBy: g12
-  /benchmark/replays:
-    state: covered
-    note: Quoted requirements cover scripted replay grading and trace extraction.
-    claimedBy: g8
   /benchmark/report:
     state: covered
     note: Covered scoring, verdicts, runtime metrics and unmeasured results.

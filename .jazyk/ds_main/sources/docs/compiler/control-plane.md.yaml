@@ -220,8 +220,9 @@ sections:
     raw: |-
       ## Persisted open work
 
-      Open work has a stable ID independent of batch and worker IDs. The native registry
-      is `local/open/<work-id>/manifest.yaml` plus an append-only staged event log.
+      Open work has a stable ID independent of batch and worker IDs. The native local
+      [registry](jazyk-folder.md#open-changeset-records) stores the manifest, full event
+      log and compact heartbeat lease under `local/open/<work-id>/`.
       Hosted work uses the host record store. Browser work uses its in-memory workspace;
       process-exit survival requires host persistence. Every accepted mutation is saved
       before the tool replies. TTL and heartbeat values belong in `limits.rs`.
@@ -231,7 +232,7 @@ sections:
       for explicit adoption or discard. Adoption changes the owner epoch atomically and
       records both identities. Active foreign work cannot be discarded. Resume requires
       the current owner's receipt. Discovery never refreshes expiry.
-    hash: ecae9b34a92c4e74
+    hash: 33d8a099dca44388
   /control-plane/workers-and-open-work:
     title: Workers and open work
     kind: heading
@@ -292,10 +293,6 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented control-plane behavior this section defines.
     claimedBy: g263
-  /control-plane/persisted-open-work:
-    state: covered
-    note: Quoted requirements capture the documented control-plane behavior this section defines.
-    claimedBy: g255
   /control-plane/workers-and-open-work:
     state: covered
     note: Quoted requirements capture the documented control-plane behavior this section defines.

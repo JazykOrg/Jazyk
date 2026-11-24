@@ -87,8 +87,10 @@ sections:
       `local/open/<work-id>/`, never in committed graph files. The manifest identifies
       the worker, client, conversation/session, host and PID where available, batch,
       goals, opening generation, ownership epoch, heartbeat and expiry. An append-only
-      event log retains accepted staging and lifecycle changes. Reads derive node locks
-      from these records. Expiry unlocks work without deleting it.
+      event log retains accepted staging and lifecycle changes. On native local
+      workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
+      periodic heartbeats. Reads derive node locks from the current work and its
+      effective expiry. Expiry unlocks work without deleting it.
 
       Staging a mutation on another live changeset's target succeeds with a warning.
       The warning names the work and staged changes, and says that a later commit will
@@ -107,7 +109,7 @@ sections:
       changed node receives a notice on its next reply and at `done`. Notices never
       drop staged work. Goal claims are revalidated on the current candidate graph;
       a previous resolution alone does not refuse a commit.
-    hash: 6f57225eedc1d6ea
+    hash: 379154de1355286d
   /graph-store/concurrency:
     title: Concurrency
     kind: heading
@@ -1321,7 +1323,19 @@ sections:
       session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
       target, and the reconciler derives no goal on a target with an open `goal-failed`
       diagnostic until a person answers or resolves it.
-    hash: 0b07afdf854b00cf
+
+      An accepted pair judgment writes the exact pair's verdict even if the pair
+      leaves the current ranking by commit time. Ranking changes only affect which
+      pairs are offered for review. A decision expires when either endpoint is
+      missing, redirected, or revised for review, or its statement hash no longer
+      matches.
+      A rebased review only writes a verdict when both endpoint statements still
+      match the review's snapshot.
+      A requirement merge leaves decisions between other requirements intact.
+      Decisions on the survivor remain valid when both endpoint statements still
+      match. A decision on the absorbed requirement is never retargeted to the
+      survivor. The resulting pair needs its own judgment if eligible.
+    hash: 16d1b6fcc289f15a
   /graph-store/what-needs-building/change-records/code-block-1:
     title: yaml
     kind: code-block
@@ -1350,10 +1364,6 @@ coverage:
     note: Quoted requirements and attached sources cover source mutation, authored persistence, or legacy field compatibility.
     claimedBy: g65
   /graph-store/changesets:
-    state: covered
-    note: Quoted requirements cover commit semantics, overlap detection, current-graph replay, and persisted work.
-    claimedBy: g54
-  /graph-store/changesets/commit-conflicts:
     state: covered
     note: Quoted requirements cover commit semantics, overlap detection, current-graph replay, and persisted work.
     claimedBy: g54
@@ -1453,7 +1463,3 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
-  /graph-store/what-needs-building/change-records:
-    state: covered
-    note: The quoted requirements cover local causes, findings, decision outcomes, and goal mapping.
-    claimedBy: g59

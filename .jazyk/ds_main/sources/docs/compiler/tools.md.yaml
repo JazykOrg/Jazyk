@@ -265,6 +265,8 @@ sections:
         `awaiting-release`. In a session's serving, which already holds its batch, the
         protocol line's `begin_goals({batch})` names that batch and answers with a short
         acknowledgement ([execution](./sessions.md#execution)).
+        [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
+        caller-selected set of pair goals with verified evidence fingerprints.
       - `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
         batch gates, commit atomically, write the journal entry with `resolved_goals` and
         `opened_goals`, re-derive the board, and return `{committed, next}` naming the next
@@ -275,7 +277,7 @@ sections:
         verdict and the generation rows that became ready.
       - `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
         derivable. Only an identity-only lifecycle receipt remains.
-    hash: ee92829f55030dc0
+    hash: 4ecdb8e07a194d43
   /tools/conversational-document-writes:
     title: Conversational document writes
     kind: heading
@@ -1431,8 +1433,8 @@ coverage:
     claimedBy: g448
   /tools/compilation-tools:
     state: covered
-    note: Quoted requirements req:tools-compilation-tools-hexy, req:tools-compilation-tools-n1hk, req:tools-compilation-tools-h7ff, req:tools-compilation-tools-62mb, req:tools-compilation-tools-421z cover the section’s stated behavior.
-    claimedBy: g300
+    note: The new Tools cross-reference quotes the existing exact pair opening requirement. The prior scheduled-batch and completion anchors remain intact.
+    claimedBy: g597
   /tools/conversational-document-writes:
     state: covered
     note: Quoted requirements req:tools-conversational-document-byyb, req:tools-conversational-document-g2gw, req:tools-conversational-document-sdt6 cover the section’s stated behavior.

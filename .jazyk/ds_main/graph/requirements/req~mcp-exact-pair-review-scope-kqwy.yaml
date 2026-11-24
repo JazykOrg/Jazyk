@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-kqwy
+statement: A mismatched exact scope returns per-goal mismatch reasons and individually valid entries. Clients can explicitly retry the valid subset or obtain fresh evidence for stale entries.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    `review-scope-mismatch` reports
+    `mismatches` by goal with a machine-readable `reason`. Its `validScope` contains
+    the requested entries that still passed individual validation. A client may
+    explicitly submit those entries in a new `begin_goals` call. A stale entry needs
+    a fresh `goals({reviewPairs: [...]})` read.

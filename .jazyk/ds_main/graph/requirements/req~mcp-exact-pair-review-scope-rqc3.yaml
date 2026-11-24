@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-rqc3
+statement: Begin accepts that evidence scope as an exclusive selector, opens exactly the requested pairs, and lets full request complete session instructions.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Pass the `reviewScope` entries to
+    `begin_goals({reviewScope})` to open exactly those pairs. `reviewScope` is an
+    exclusive selector. `full` can still request the full session instructions.
+- doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
+      caller-selected set of pair goals with verified evidence fingerprints.

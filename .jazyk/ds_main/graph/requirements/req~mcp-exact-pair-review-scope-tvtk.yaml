@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-tvtk
+statement: Preview and validation align documents in memory, with no store or open-work writes for invalid or empty requests.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Preview and validation align documents in memory. An invalid or empty request
+    leaves the store and open work unchanged.

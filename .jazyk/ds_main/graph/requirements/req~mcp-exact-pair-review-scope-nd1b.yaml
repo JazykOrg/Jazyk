@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-nd1b
+statement: A moved snapshot leaves no work open, reports review-snapshot-moved and allows retrying the same scope to revalidate its evidence.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    If the inputs move while the request is being checked, `review-snapshot-moved`
+    leaves no work open. Retry the same scope to check each fingerprint again.

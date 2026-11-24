@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-ztby
+statement: Exact review derives live readiness and validates one-batch tier, executor, locality and context packing under normal release and toolset gates.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    The serving derives current readiness and runs the scheduler's tier, executor,
+    locality and context packing on the requested pairs. All pairs must fit one
+    batch together. Exact review follows the normal release and toolset gates.

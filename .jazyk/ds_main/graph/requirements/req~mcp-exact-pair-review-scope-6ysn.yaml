@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-6ysn
+statement: Unscoped compile or chat previews one or more canonical rejudge-pair goal IDs, returning goal fingerprints and a deduplicated endpoint evidence dictionary.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    An unscoped compile or chat serving accepts `goals({reviewPairs: [...]})` with
+    one or more canonical `rejudge-pair` goal IDs. The read returns `reviewScope`,
+    an array of `{goal, fingerprint}` entries, and `reviewEndpoints`, the evidence
+    dictionary.

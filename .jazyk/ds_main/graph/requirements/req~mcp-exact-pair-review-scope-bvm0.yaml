@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-bvm0
+statement: A selection exceeding capacity refuses with scope-does-not-fit for every selected ID and needs a smaller explicit scope.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    When the selection exceeds the batch
+    budget, every selected ID is reported with `scope-does-not-fit` and the client
+    chooses a smaller scope for a new request.

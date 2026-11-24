@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-exact-pair-review-scope-whkn
+statement: Preview and opening both return review scope and evidence. Scope entries keep request order and the opening goals use scheduler order, so consumers match rows by goal ID.
+entities:
+- ent:mcp-server
+- ent:compile-goal
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Preview and a successful opening both return `reviewScope` and `reviewEndpoints`.
+    Each `reviewScope` follows its request's input order. The opening's `goals` rows
+    follow the scheduler's batch order and may appear in a different order. Match
+    `reviewScope[].goal` to `goals[].id` by goal ID.

@@ -264,3 +264,5 @@ must be checked against each criterion before recording a binding.
 - Generation 564 saved 75 exact ACP Agent judgments, with three held comparisons excluded. All persisted with no overwrite, rebase or notices. The checkpoint took 36.62 seconds, compacting the journal to 7,403 bytes. No ACP session was launched. Cumulative recorded verdicts reached 7,198.
 
 - Generation 565 persisted all 86 Relationship verdicts from parallel staging with ACP. Four held pairs remained open. The 28.34-second checkpoint replayed over g564 without expiry, recovery, notices, or overwrites. Cumulative recorded verdicts reached 7,284.
+
+- Generation 566 checkpointed all 76 exact State Machine judgments from parallel staging with Docsgen. All persisted with no expiry, rebase or overwrite. Four held pairs stayed open. The checkpoint took 43.25 seconds. Cumulative recorded verdicts reached 7,360.

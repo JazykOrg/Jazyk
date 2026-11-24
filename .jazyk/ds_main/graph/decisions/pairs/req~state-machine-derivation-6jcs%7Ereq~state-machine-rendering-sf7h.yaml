@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:state-machine-derivation-6jcs~req:state-machine-rendering-sf7h
+verdict: consistent
+statements:
+  req:state-machine-derivation-6jcs: f8a0d78405d25af2
+  req:state-machine-rendering-sf7h: 00e0fd29d9bf48f1

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-deferred-skills-vj1w~req:tools-conversational-document-sdt6
+verdict: consistent
+statements:
+  req:agent-workflows-deferred-skills-vj1w: a5824e9fea418d9a
+  req:tools-conversational-document-sdt6: 3f8414bc2c8b4c17

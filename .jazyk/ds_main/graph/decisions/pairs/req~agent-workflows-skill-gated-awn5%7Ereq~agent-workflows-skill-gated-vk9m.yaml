@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-skill-gated-awn5~req:agent-workflows-skill-gated-vk9m
+verdict: consistent
+statements:
+  req:agent-workflows-skill-gated-awn5: 98cbbc56130245f5
+  req:agent-workflows-skill-gated-vk9m: 456661046461f070

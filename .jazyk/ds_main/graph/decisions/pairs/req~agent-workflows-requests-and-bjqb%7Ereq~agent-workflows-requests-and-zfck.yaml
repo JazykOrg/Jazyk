@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-requests-and-bjqb~req:agent-workflows-requests-and-zfck
+verdict: consistent
+statements:
+  req:agent-workflows-requests-and-bjqb: 6ece1fb473f67771
+  req:agent-workflows-requests-and-zfck: 1a8a7607665f8c1d

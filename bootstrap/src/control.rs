@@ -557,6 +557,14 @@ impl BuildGuard {
         &self.claim.lease.worker
     }
 
+    pub(crate) fn output(&self) -> &Path {
+        &self.claim.out
+    }
+
+    pub(crate) fn owns_lease(&self, out: &Path, lease: &Lease) -> bool {
+        self.claim.out == out && same_claim(&self.claim.lease, lease)
+    }
+
     // The command the build runs for (`compile`, `generate`).
     pub fn stage(&self) -> &str {
         &self.stage

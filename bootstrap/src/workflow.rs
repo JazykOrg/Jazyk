@@ -358,8 +358,8 @@ pub async fn run(
         if let Some(state) = &progress.finished {
             let mut result = progress.result(state);
             if state != "cancelled" {
-                if let Ok(_lease) = crate::control::begin_internal_build(proj, &proj.out, "sweep") {
-                    let retired = crate::reconcile::sweep_tasks(proj, &proj.out, trace);
+                if let Ok(sweep) = crate::control::begin_internal_build(proj, &proj.out, "sweep") {
+                    let retired = crate::reconcile::sweep_tasks(proj, &sweep, trace);
                     if !retired.is_empty() {
                         result["retiredTasks"] = json!(retired);
                     }

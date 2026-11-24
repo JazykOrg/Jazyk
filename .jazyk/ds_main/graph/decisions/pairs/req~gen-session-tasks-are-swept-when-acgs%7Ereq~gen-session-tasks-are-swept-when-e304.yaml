@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:gen-session-tasks-are-swept-when-acgs~req:gen-session-tasks-are-swept-when-e304
-verdict: consistent
-statements:
-  req:gen-session-tasks-are-swept-when-acgs: c2145ef3a711a737
-  req:gen-session-tasks-are-swept-when-e304: f74d730ae3a6ccb8

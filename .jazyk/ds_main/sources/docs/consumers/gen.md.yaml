@@ -1382,8 +1382,10 @@ sections:
         that copies a supplied asset into the deliverable.
 
       Every set's ledger counts, and a build with `--out` counts its own ledger too. Every
-      task owned by another set with a session at work (an open batch or ledger row, or a
-      running build) counts as used, since that session may be about to bind it.
+      task owned by a set with work in progress (an open batch or ledger row, or a running
+      build) counts as used, since that worker may be about to bind it. The sweep ignores
+      only the closing build's own lease. Other active workers on the same output still
+      protect those tasks.
 
       The sweep runs once at the end of a build: when a standalone
       compile closes, or when a workflow job ends done or failed. A cancelled build does not
@@ -1404,7 +1406,7 @@ sections:
 
       The sweep makes no model call. A task whose last binding a session moved or pruned
       leaves the list when that build ends, so the task list converges with the ledger.
-    hash: 4cbb96d3b3325011
+    hash: 9a97a4243f347124
   /generation/the-ledger/status-is-derived-never-stored:
     title: Status is derived, never stored
     kind: heading
@@ -1790,8 +1792,8 @@ coverage:
     claimedBy: g117
   /generation/the-ledger/session-tasks-are-swept-when-unused:
     state: covered
-    note: 'Quoted requirements: req:gen-session-tasks-are-swept-when-s6sz, req:gen-session-tasks-are-swept-when-81hq, req:gen-session-tasks-are-swept-when-af12, req:gen-session-tasks-are-swept-when-acgs, req:gen-session-tasks-are-swept-when-be4m, req:gen-session-tasks-are-swept-when-e304, req:gen-session-tasks-are-swept-when-3tac. Examples illustrate task ownership, diagnostic traceability, and LLM test packaging.'
-    claimedBy: g117
+    note: req:gen-session-tasks-are-swept-when-acgs anchors the complete changed list item. The adjacent task ownership, used references and cleanup excerpts still locate.
+    claimedBy: g698
   /generation/the-ledger/status-is-derived-never-stored:
     state: covered
     note: 'Quoted requirements: req:gen-status-is-derived-never-bgfe, req:gen-status-is-derived-never-sfv6, req:gen-status-is-derived-never-btg2, req:gen-status-is-derived-never-x4jt, req:gen-status-is-derived-never-j08v, req:gen-status-is-derived-never-b08f, req:gen-status-is-derived-never-qt3m, req:gen-status-is-derived-never-ez74, req:gen-status-is-derived-never-kmx0, req:gen-status-is-derived-never-7yjw, req:gen-status-is-derived-never-7n3p. Examples illustrate referenced assets, ledger files, and derived verification status.'

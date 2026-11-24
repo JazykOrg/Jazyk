@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-rendering-z0pg~req:gui-api-8c7n
+verdict: consistent
+statements:
+  req:diagrams-rendering-z0pg: 7a08b2d1e66ff9c0
+  req:gui-api-8c7n: 5c9e7b2062164e74

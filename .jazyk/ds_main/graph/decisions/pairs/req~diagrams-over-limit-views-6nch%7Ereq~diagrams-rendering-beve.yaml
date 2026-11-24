@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-over-limit-views-6nch~req:diagrams-rendering-beve
+verdict: consistent
+statements:
+  req:diagrams-over-limit-views-6nch: 460f53c93f2c756e
+  req:diagrams-rendering-beve: 3f8d8baefc1a225f

@@ -7,3 +7,6 @@ mentions:
 - doc: docs/main.md
   section: /jazyk/architecture
   quote: Renderer["Renderer<br/>(diagrams)"];
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: 'On every commit the renderer emits one PlantUML file per view and renders it to SVG beside it. Emission is deterministic: the same store snapshot and the same view produce byte-identical `.puml`.'

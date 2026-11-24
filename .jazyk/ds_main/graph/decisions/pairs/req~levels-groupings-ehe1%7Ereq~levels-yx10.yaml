@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-groupings-ehe1~req:levels-yx10
+verdict: consistent
+statements:
+  req:levels-groupings-ehe1: 5f4e0b72e7b1a60c
+  req:levels-yx10: 7731663c4d211019

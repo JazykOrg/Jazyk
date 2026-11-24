@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-levels-eg5t~req:levels-levels-znea
+verdict: consistent
+statements:
+  req:levels-levels-eg5t: e2f54f6a4e629c12
+  req:levels-levels-znea: c855f938adde8f07

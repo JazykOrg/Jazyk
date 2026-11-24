@@ -445,3 +445,7 @@ The concurrent wave at g701–g703 recorded 181 verdicts across three scopes wit
 The new full board at g703 took 26.26 s and returned 13,627,595 bytes. It contained 3,205 ready pair judgments and 35 ready entity reviews, with no alignment or extraction goals, failed goals, or parked goals. Six mandatory diagram goals and 51 criteria goals waited on judgment or diagram readiness. Another 3,710 goals waited for generation release.
 
 Recorded 66 exact Generation verdicts. Preview took 11.45 s, opening 9.78 s, staging 0.51 s, readback 0.20 s, and the checkpoint 21.72 s. Verified all new shards and untouched prior graph. Kept twelve candidates involving two facts out of this wave. The toolchain-source rule says the first session establishes the reusable toolchain, which can be a binding session. The legacy pipeline's preliminary run-command check accepts a literal reference to the test artifact or the name. Actual execution evidence remains necessary to establish that the intended case ran.
+
+### Generation 705
+
+Recorded 48 exact Containment verdicts and held 12 potential restatements or mismatches. Verified 65 live endpoint tuples and 77 source anchors. Preview took 10.01 s, opening 9.99 s, staging 0.48 s, and the checkpoint 20.81 s. Rebased from g703 without overwrites or notices. Exactly 48 new shards landed. Only 29 of the original 60 candidates directly compared containment or grouping behavior. The rest compared judgment, tools, live preview, or general requirements.

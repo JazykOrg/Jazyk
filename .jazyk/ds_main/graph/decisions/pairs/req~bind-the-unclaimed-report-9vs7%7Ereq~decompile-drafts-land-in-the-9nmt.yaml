@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-unclaimed-report-9vs7~req:decompile-drafts-land-in-the-9nmt
+verdict: consistent
+statements:
+  req:bind-the-unclaimed-report-9vs7: 51bc526a0fd60a0c
+  req:decompile-drafts-land-in-the-9nmt: 89f5c68ec1ee67e9

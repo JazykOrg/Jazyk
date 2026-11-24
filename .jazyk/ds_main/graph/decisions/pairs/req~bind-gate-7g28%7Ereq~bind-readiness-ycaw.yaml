@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-gate-7g28~req:bind-readiness-ycaw
+verdict: consistent
+statements:
+  req:bind-gate-7g28: 3862c54ed1a38518
+  req:bind-readiness-ycaw: 55a28202f9ed622d

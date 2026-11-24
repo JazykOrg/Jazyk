@@ -206,3 +206,5 @@ must be checked against each criterion before recording a binding.
 - Generation 532 committed all 69 vetted Reconciler judgments, bringing cumulative recorded verdicts to 5,646. A scope fingerprinted at g530 opened with the same membership and evidence after the intervening Graph Store checkpoint. All 12 held pairs stayed out. Admission took 10.76 seconds, settling 0.50, and checkpoint 28.06; there were no conflicts or overwrites.
 
 - Generation 533 committed all 68 exact MCP Server verdicts, bringing cumulative recorded verdicts to 5,714. MCP and Graph Store staged disjoint scopes concurrently without busy refusals or notices. The first serialized checkpoint took 27.35 seconds, compacted its journal to 6,690 bytes, and preserved both held comparisons.
+
+- Generation 534 committed 60 exact Graph Store judgments staged concurrently with the MCP Server batch. The checkpoint rebased over g533 in 28.24 seconds with zero overwrites or notices, retained all 60 verdicts, and left eight held pairs open. Its journal compacted to 5,450 bytes. Cumulative recorded verdicts reached 5,774.

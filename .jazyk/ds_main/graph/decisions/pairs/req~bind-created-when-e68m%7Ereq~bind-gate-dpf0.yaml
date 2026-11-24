@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-created-when-e68m~req:bind-gate-dpf0
+verdict: consistent
+statements:
+  req:bind-created-when-e68m: 7ccc52ca17b25e61
+  req:bind-gate-dpf0: 2999840612e885e2

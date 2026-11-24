@@ -852,3 +852,62 @@ fn patterns_are_regexes_matched_case_insensitively() {
     // An invalid pattern is a check failure, never a silent pass.
     assert!(compile("(unclosed").is_err());
 }
+
+#[test]
+fn cross_document_duplicate_case_requires_both_sources_and_redirect() {
+    use crate::store::{Commit, Op};
+    let cases = parse_cases();
+    let case = cases
+        .iter()
+        .find(|c| c.name == "rejudge-pair-duplicate")
+        .unwrap();
+    let merge_check = case
+        .checks
+        .iter()
+        .find(|(kind, _)| kind == "requirementMerged")
+        .unwrap();
+    for (keep, absorb) in [
+        ("req:orders-1", "req:payment-1"),
+        ("req:payment-1", "req:orders-1"),
+    ] {
+        let tmp = own_dir("benchmark-duplicate-merge");
+        let (mut store, _) = seed_derived(case, &tmp).unwrap();
+        let check = |store: &Store| eval_check(&merge_check.0, &merge_check.1, store, 0);
+        assert!(check(&store).unwrap().contains("one live requirement"));
+
+        let report = store.apply(
+            vec![Op::MergeRequirements {
+                keep: keep.into(),
+                absorb: absorb.into(),
+                reason: "same confirmation obligation".into(),
+            }],
+            &Commit::store("session"),
+        );
+        assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+        for (kind, arg) in &case.checks {
+            assert_eq!(eval_check(kind, arg, &store, 1), None, "{kind}");
+        }
+
+        let target = store.graph.redirects.remove(absorb).unwrap();
+        assert!(check(&store).unwrap().contains("does not redirect"));
+        store.graph.redirects.insert(absorb.into(), target);
+
+        let sources = &mut store.graph.requirements.get_mut(keep).unwrap().sources;
+        let source = sources.pop().unwrap();
+        assert!(check(&store)
+            .unwrap()
+            .contains("missing its locating quote"));
+        store
+            .graph
+            .requirements
+            .get_mut(keep)
+            .unwrap()
+            .sources
+            .push(source.clone());
+        store.docs.remove(&source.doc);
+        assert!(check(&store)
+            .unwrap()
+            .contains("missing its locating quote"));
+        crate::vfs::remove_dir_all(&tmp).unwrap();
+    }
+}

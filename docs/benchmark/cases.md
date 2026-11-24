@@ -105,6 +105,10 @@ Graph checks:
   tombstoned or redirected.
 - `requirementExists {statementPattern, entity?}`: a requirement whose `statement`
   matches the pattern exists, referencing the entity when one is named.
+- `requirementMerged {ids, sources}`: exactly one of the two distinct original
+  requirement IDs survives. The absorbed ID redirects to the survivor. The survivor
+  retains each listed `{section, quote}` source, and each quote locates verbatim in
+  its section, ignoring whitespace.
 - `criteriaMatching {pattern, requirement?, min?, max?}`: the number of criteria whose
   own statement matches the pattern (of one requirement, when named) is within bounds.
   `max: 0` over a pattern names a kind of criterion that must not appear.

@@ -51,6 +51,59 @@ fn find_entity(store: &Store, ident: &str) -> Option<String> {
         .map(|(id, _)| id.clone())
 }
 
+// The absorbed original ID must resolve to the sole live original requirement.
+fn requirement_merge_failure(arg: &Value, store: &Store) -> Option<String> {
+    let Some(ids) = arg["ids"].as_array() else {
+        return Some("requirementMerged needs two original IDs".into());
+    };
+    let (Some(a), Some(b)) = (
+        ids.first().and_then(Value::as_str),
+        ids.get(1).and_then(Value::as_str),
+    ) else {
+        return Some("requirementMerged needs two original IDs".into());
+    };
+    if ids.len() != 2 || a == b || a.is_empty() || b.is_empty() {
+        return Some("requirementMerged needs two distinct original IDs".into());
+    }
+    let (survivor, absorbed, requirement) = match (
+        store.graph.requirements.get(a),
+        store.graph.requirements.get(b),
+    ) {
+        (Some(requirement), None) => (a, b, requirement),
+        (None, Some(requirement)) => (b, a, requirement),
+        _ => return Some(format!("expected one live requirement from {a} and {b}")),
+    };
+    if store.resolve_id(absorbed) != survivor || store.graph.redirects.contains_key(survivor) {
+        return Some(format!("{absorbed} does not redirect to live {survivor}"));
+    }
+    let Some(sources) = arg["sources"]
+        .as_array()
+        .filter(|sources| sources.len() >= 2)
+    else {
+        return Some("requirementMerged needs at least two source anchors".into());
+    };
+    let mut checked = Vec::new();
+    for value in sources {
+        let Some(source) = super::cases::source_ref(value).filter(|s| !s.quote.trim().is_empty())
+        else {
+            return Some("invalid requirementMerged source anchor".into());
+        };
+        if checked.contains(&source) {
+            return Some("requirementMerged source anchors must be distinct".into());
+        }
+        if !requirement.sources.contains(&source)
+            || !store.quote_locates(&source.doc, &source.section, &source.quote)
+        {
+            return Some(format!(
+                "{survivor} is missing its locating quote in {}#{}",
+                source.doc, source.section
+            ));
+        }
+        checked.push(source);
+    }
+    None
+}
+
 // Evaluate one check against the resulting store and the staged-mutation count.
 // Returns None on pass, or a short failure description.
 pub fn eval_check(kind: &str, arg: &Value, store: &Store, staged: usize) -> Option<String> {
@@ -201,6 +254,7 @@ pub fn eval_check(kind: &str, arg: &Value, store: &Store, staged: usize) -> Opti
                 .count();
             within(n, arg, "criteria")
         }
+        "requirementMerged" => requirement_merge_failure(arg, store),
         "requirementCount" => {
             let n = match arg["entity"].as_str() {
                 Some(ent) => {

@@ -556,7 +556,11 @@ Each goal batch retains its own open changeset between calls. The
 several are open. The compile lifecycle uses the following tools.
 
 - `goals({full?})` derives [the board](../compiler/reconciler.md#goal-derivation) from
-  disk. The default reply is compact: the counts, the batches the scheduler would form
+  disk. Both full and compact replies report `committedGeneration` from the loaded
+  store and `previewGeneration` from that same snapshot after synchronizing pending
+  documents in memory. `generation` remains equal to `previewGeneration`. Preview
+  synchronization can advance the board generation without advancing the committed
+  store. The default reply is compact: the counts, the batches the scheduler would form
   (each with its id, its resolved [executor](./acp.md#executors), and its goals as
   id, kind, target, `mandatory`), one line per ready goal outside a batch, and the
   goals that are not ready summarized by kind and by blocking reason with their ids,

@@ -114,6 +114,8 @@ impl McpServer {
         } else {
             board.answer_compact()
         };
+        v["committedGeneration"] = json!(board.committed_generation);
+        v["previewGeneration"] = json!(board.generation);
         if self.bridge.only.is_some() {
             if let Some(fin) = self.finished.lock().unwrap().as_ref() {
                 v["note"] = json!(format!(

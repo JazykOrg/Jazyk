@@ -606,6 +606,58 @@ fn benchmark_serving_commits_a_derived_goal_case() {
     assert!(fed.get("error").is_none(), "{}", fed);
 }
 
+#[test]
+fn goals_reports_generations_for_pending_documents_without_saving() {
+    let dir = bare_dir("goals-generations");
+    let doc = "docs/a.md";
+    crate::vfs::write(dir.join(doc), "# A\n\nThe original body.\n").unwrap();
+    let project = crate::project::Project::load(&dir);
+    let out = project.out.clone();
+    let (parsed, _) = crate::reconcile::parse_all(&project);
+    let mut store = Store::load(&out);
+    store.sync_docs_in_memory(&parsed);
+    store.save_for_test();
+    let committed = store.status.generation;
+    assert!(committed > 0);
+    let server = McpServer::new(project, out.clone(), vec!["compile".into()], false);
+    let goals = |arguments: Value| {
+        let reply = server
+            .handle(
+                "tools/call",
+                &json!({"name": "goals", "arguments": arguments}),
+            )
+            .unwrap();
+        assert_ne!(reply["isError"], true, "{reply}");
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+
+    for arguments in [json!({}), json!({"full": true})] {
+        let clean = goals(arguments);
+        assert_eq!(clean["committedGeneration"], committed, "{clean}");
+        assert_eq!(clean["previewGeneration"], committed, "{clean}");
+        assert_eq!(clean["generation"], clean["previewGeneration"]);
+    }
+
+    crate::vfs::write(
+        dir.join(doc),
+        "# A\n\nThe original body.\n\n## Pending\n\nThe new body.\n",
+    )
+    .unwrap();
+    let compact = goals(json!({}));
+    let full = goals(json!({"full": true}));
+    for reply in [&compact, &full] {
+        assert_eq!(reply["committedGeneration"], committed, "{reply}");
+        assert_eq!(reply["generation"], reply["previewGeneration"]);
+        assert!(reply["previewGeneration"].as_u64().unwrap() > committed);
+    }
+    assert_eq!(compact["previewGeneration"], full["previewGeneration"]);
+    assert_eq!(crate::store::read_generation(&out), committed);
+    let saved = Store::load(&out);
+    assert_eq!(saved.status.generation, committed);
+    assert_eq!(saved.docs[doc].content_hash, store.docs[doc].content_hash);
+    crate::vfs::remove_dir_all(dir).ok();
+}
+
 // The compile serving claims goal batches: begin_goals claims the next ready
 // batch under a per-batch lease naming its goals, done without a mark per
 // mandatory goal refuses with open-goal, and abandon_goals releases the claim.

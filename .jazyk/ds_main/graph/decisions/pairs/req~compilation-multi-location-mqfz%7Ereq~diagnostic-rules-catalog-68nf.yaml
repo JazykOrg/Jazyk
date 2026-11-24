@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-multi-location-mqfz~req:diagnostic-rules-catalog-68nf
+verdict: consistent
+statements:
+  req:compilation-multi-location-mqfz: c9432c569cc9d3e8
+  req:diagnostic-rules-catalog-68nf: ae86788840e34967

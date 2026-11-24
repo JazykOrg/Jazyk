@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-review-and-author-06g8~req:curate-view-hints-rcys
+verdict: consistent
+statements:
+  req:compilation-review-and-author-06g8: 9757c50c26108a82
+  req:curate-view-hints-rcys: 59afbab8fa94a937

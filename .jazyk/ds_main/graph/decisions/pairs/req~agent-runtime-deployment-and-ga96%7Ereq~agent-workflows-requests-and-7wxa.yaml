@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-deployment-and-ga96~req:agent-workflows-requests-and-7wxa
+verdict: consistent
+statements:
+  req:agent-runtime-deployment-and-ga96: 5d751fc2f7f8ff03
+  req:agent-workflows-requests-and-7wxa: eb98ad4a5aa93d3d

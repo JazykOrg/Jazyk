@@ -260,3 +260,5 @@ must be checked against each criterion before recording a binding.
 - Generation 562 persisted 62 Entity judgments and preserved 12 held comparisons. The checkpoint took 31.77 seconds and replayed over g561 with no owner expiry, notices, or overwrites. Cumulative recorded verdicts reached 7,079.
 
 - Generation 563 saved 44 Reconciler judgments and preserved 26 held comparisons. Preview took 20.72 seconds, opening 15.79, settling 0.48, and the checkpoint 36.46. Verified every durable decision with no refusals, expiry, conflict or overwrite. Cumulative recorded verdicts reached 7,123.
+
+- Generation 564 saved 75 exact ACP Agent judgments, with three held comparisons excluded. All persisted with no overwrite, rebase or notices. The checkpoint took 36.62 seconds, compacting the journal to 7,403 bytes. No ACP session was launched. Cumulative recorded verdicts reached 7,198.

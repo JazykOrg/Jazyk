@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-models-and-tools-ce1g~req:agent-runtime-models-and-tools-qpdz
+verdict: consistent
+statements:
+  req:agent-runtime-models-and-tools-ce1g: ee20c9d5eb30fdc8
+  req:agent-runtime-models-and-tools-qpdz: 4936aa3adfbc0ee2

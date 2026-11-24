@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-compaction-wazp~req:agent-workflows-validation-z86d
+verdict: consistent
+statements:
+  req:agent-runtime-compaction-wazp: fe0884bd360f2e26
+  req:agent-workflows-validation-z86d: 082a5195ea386540

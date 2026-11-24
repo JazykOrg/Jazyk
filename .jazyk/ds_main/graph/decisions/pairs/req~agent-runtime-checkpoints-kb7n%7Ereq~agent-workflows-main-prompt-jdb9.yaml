@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-checkpoints-kb7n~req:agent-workflows-main-prompt-jdb9
+verdict: consistent
+statements:
+  req:agent-runtime-checkpoints-kb7n: 6764c12a9332d659
+  req:agent-workflows-main-prompt-jdb9: 101edc676bd4e3ce

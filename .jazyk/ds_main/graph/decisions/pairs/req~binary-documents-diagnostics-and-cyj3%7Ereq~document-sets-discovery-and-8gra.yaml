@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-diagnostics-and-cyj3~req:document-sets-discovery-and-8gra
+verdict: consistent
+statements:
+  req:binary-documents-diagnostics-and-cyj3: 16d47055a71df7de
+  req:document-sets-discovery-and-8gra: fec0108952385ad8

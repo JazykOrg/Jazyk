@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-containment-4x2m~req:entity-containment-vrpa
+verdict: consistent
+statements:
+  req:entity-containment-4x2m: 4ae5510267a5c3d5
+  req:entity-containment-vrpa: deade06307888b8d

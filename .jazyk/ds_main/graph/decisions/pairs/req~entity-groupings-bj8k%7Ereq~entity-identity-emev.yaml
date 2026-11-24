@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-groupings-bj8k~req:entity-identity-emev
+verdict: consistent
+statements:
+  req:entity-groupings-bj8k: af9a00821fcc8370
+  req:entity-identity-emev: f320170a29cc9a3b

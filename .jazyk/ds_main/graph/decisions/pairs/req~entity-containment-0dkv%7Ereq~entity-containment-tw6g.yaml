@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-containment-0dkv~req:entity-containment-tw6g
+verdict: consistent
+statements:
+  req:entity-containment-0dkv: 54106a00ce4f6590
+  req:entity-containment-tw6g: d8713385626f3be4

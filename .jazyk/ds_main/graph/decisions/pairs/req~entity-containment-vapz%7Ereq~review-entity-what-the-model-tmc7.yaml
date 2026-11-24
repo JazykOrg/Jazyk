@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-containment-vapz~req:review-entity-what-the-model-tmc7
+verdict: consistent
+statements:
+  req:entity-containment-vapz: 0393d4a97ce03541
+  req:review-entity-what-the-model-tmc7: c053b1dd70412bfe

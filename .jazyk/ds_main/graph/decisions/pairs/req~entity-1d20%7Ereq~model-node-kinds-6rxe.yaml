@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-1d20~req:model-node-kinds-6rxe
+verdict: consistent
+statements:
+  req:entity-1d20: 33f542d4982c9fe7
+  req:model-node-kinds-6rxe: 94a2d2ed468b9d6e

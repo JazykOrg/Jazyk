@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:benchmark-runs-wba5~req:replays-where-replays-come-from-qps3
-verdict: consistent
-statements:
-  req:benchmark-runs-wba5: 2cd4e751999432da
-  req:replays-where-replays-come-from-qps3: b51817442efa5c18

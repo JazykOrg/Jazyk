@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-edit-effects-390z~req:benchmark-runs-wba5
-verdict: consistent
-statements:
-  req:acp-edit-effects-390z: 8d4314a1b16e4ef4
-  req:benchmark-runs-wba5: 2cd4e751999432da

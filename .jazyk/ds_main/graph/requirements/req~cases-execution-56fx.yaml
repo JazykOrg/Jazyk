@@ -4,9 +4,13 @@ id: req:cases-execution-56fx
 statement: Each case runs in a fresh sandbox seeded from its fixture and leaves the project graph untouched.
 entities:
 - ent:benchmark
+- ent:semantic-graph
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution
   quote: |-
     Each case runs in a fresh sandbox store seeded from `given`. The project graph is
       never touched.
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Cases never touch the project graph.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-decompilation-tools-x5f9~req:tools-efpw
+verdict: consistent
+statements:
+  req:tools-decompilation-tools-x5f9: 6799ea82fab7dadf
+  req:tools-efpw: 21d2c606a73408f8

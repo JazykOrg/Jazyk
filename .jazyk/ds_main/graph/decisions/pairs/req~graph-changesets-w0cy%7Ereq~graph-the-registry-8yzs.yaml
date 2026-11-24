@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-changesets-w0cy~req:graph-the-registry-8yzs
+verdict: consistent
+statements:
+  req:graph-changesets-w0cy: 6166d830c25e1538
+  req:graph-the-registry-8yzs: 5ed947b4b287223a

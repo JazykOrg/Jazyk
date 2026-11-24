@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-b6qb~req:identity-the-natural-key-under-j7bf
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-b6qb: 1731dd23b403273d
+  req:identity-the-natural-key-under-j7bf: bd333f5ea8e8bff5

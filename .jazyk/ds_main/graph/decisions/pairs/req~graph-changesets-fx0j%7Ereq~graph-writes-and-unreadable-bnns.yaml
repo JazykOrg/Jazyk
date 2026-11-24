@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-changesets-fx0j~req:graph-writes-and-unreadable-bnns
+verdict: consistent
+statements:
+  req:graph-changesets-fx0j: 0136cd9f4d57e5a6
+  req:graph-writes-and-unreadable-bnns: 3c0b029f898268b3

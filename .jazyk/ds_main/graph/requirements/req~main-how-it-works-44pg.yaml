@@ -20,3 +20,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/a-build
   quote: A rebuild with no changes derives zero goals and makes zero LLM calls.
+- doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: A rebuild with no changes derives zero goals and makes zero LLM calls.

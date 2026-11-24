@@ -485,6 +485,14 @@ coverage:
     state: covered
     note: Quoted requirements cover append conditions, data fields, curation, and the comparison UI.
     claimedBy: g12
+  /benchmark/offline-pair-ranking:
+    state: covered
+    note: The section records the executable benchmark requirements. JSON and shell snippets illustrate their schema and commands without requiring the example IDs, names or file paths.
+    claimedBy: g719
+  /benchmark/replays:
+    state: covered
+    note: For a same-snapshot performance comparison of decision-only pair judgments, see the [checkpoint benchmark](./decision-only-checkpoint.md). This new sentence navigates to the separate benchmark contract and adds no behavior to replays.
+    claimedBy: g719
   /benchmark/report:
     state: covered
     note: Covered scoring, verdicts, runtime metrics and unmeasured results.

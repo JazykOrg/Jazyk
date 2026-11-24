@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:renderer
 name: Renderer
+not_about:
+- req:distribution-installation-nta5
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

@@ -4,6 +4,7 @@ id: req:project-settings-environment-kr2x
 statement: JAZYK_PLANTUML selects an official renderer path for the process. Unset uses the in-process renderer.
 entities:
 - ent:jazyk
+- ent:renderer
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/environment-tuning

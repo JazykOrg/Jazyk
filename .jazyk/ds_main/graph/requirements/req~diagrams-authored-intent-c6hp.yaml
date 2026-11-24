@@ -4,6 +4,7 @@ id: req:diagrams-authored-intent-c6hp
 statement: Presentation groups form an acyclic forest independent of entity containment. Geometry belongs to the renderer, and hints use relative direction and grouping.
 entities:
 - ent:diagram
+- ent:renderer
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/authored-intent

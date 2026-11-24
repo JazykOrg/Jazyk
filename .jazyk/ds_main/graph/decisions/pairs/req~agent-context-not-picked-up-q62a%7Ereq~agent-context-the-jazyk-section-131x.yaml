@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-not-picked-up-q62a~req:agent-context-the-jazyk-section-131x
+verdict: consistent
+statements:
+  req:agent-context-not-picked-up-q62a: 43b8ea4490d86345
+  req:agent-context-the-jazyk-section-131x: 04b72bf5fd940c8f

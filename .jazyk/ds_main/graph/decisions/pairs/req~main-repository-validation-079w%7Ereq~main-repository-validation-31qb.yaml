@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-repository-validation-079w~req:main-repository-validation-31qb
+verdict: consistent
+statements:
+  req:main-repository-validation-079w: 420ae2d386c15e52
+  req:main-repository-validation-31qb: 1a3c352d4078d2f5

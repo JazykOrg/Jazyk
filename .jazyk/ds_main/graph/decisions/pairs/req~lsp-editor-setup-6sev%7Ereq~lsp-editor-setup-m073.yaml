@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:lsp-editor-setup-6sev~req:lsp-editor-setup-m073
+verdict: consistent
+statements:
+  req:lsp-editor-setup-6sev: afb86f8fa3f2d4f7
+  req:lsp-editor-setup-m073: 31098d622541a369

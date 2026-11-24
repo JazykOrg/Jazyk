@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:view-kinds-n9gq~req:view-membership-r06j
+verdict: consistent
+statements:
+  req:view-kinds-n9gq: e538ac91261fe77b
+  req:view-membership-r06j: 121b8a48db6ede69

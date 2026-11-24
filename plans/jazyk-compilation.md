@@ -328,3 +328,5 @@ must be checked against each criterion before recording a binding.
 - Generation 601 consolidated the repeated node limit-bump requirement into `req:graph-per-node-bumps-eq36`. Verified both exact source quotes, the absorbed redirect, the unchanged survivor statement and all existing survivor decisions. Only decisions tied to the absorbed ID were invalidated. The 42.45-second checkpoint reported no overwrite or notices. Cumulative recorded verdicts reached 8,773.
 
 - Generation 602 saved 79 exact Parser judgments with all prior decisions unchanged and five holds excluded. The 44.11-second checkpoint reported no rebase, recovery, retry, notice, or overwrite. Cumulative recorded verdicts reached 8,852.
+
+- Generation 603 saved 75 exact Diagram judgments after replay over g602. All intended additions and 8,768 prior decision hashes verified. Two held comparisons stayed open. Same-owner refresh took 0.44 seconds and checkpoint 24.51, with no overwritten graph work or conflict notices. Cumulative recorded verdicts reached 8,927.

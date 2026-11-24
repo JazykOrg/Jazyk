@@ -20,3 +20,8 @@ sources:
     sticky identity of `invented-choice` includes the choice sentence, so two choices over
     the same subjects never merge. The severity follows the scope of the
     invention:
+- doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Anything the deliverable needs that the documents do not state is an ambiguity; generation
+    chooses, records the choice, and raises it ([invented choices](#invented-choices)).

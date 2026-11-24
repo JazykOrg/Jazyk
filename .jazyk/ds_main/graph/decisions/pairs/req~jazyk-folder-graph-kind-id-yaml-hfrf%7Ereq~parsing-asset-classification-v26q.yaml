@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-graph-kind-id-yaml-hfrf~req:parsing-asset-classification-v26q
+verdict: consistent
+statements:
+  req:jazyk-folder-graph-kind-id-yaml-hfrf: e6cb56857bf6bfc0
+  req:parsing-asset-classification-v26q: 4d4929aadd2f7f25

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-operations-preserve-cdfa~req:identity-operations-preserve-khrm
+verdict: consistent
+statements:
+  req:identity-operations-preserve-cdfa: d90e8effbb2e2ef5
+  req:identity-operations-preserve-khrm: 2e656aae62dc4810

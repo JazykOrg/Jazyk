@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-files-from-earlier-6vhr~req:jazyk-folder-local-set-files-a02d
+verdict: consistent
+statements:
+  req:jazyk-folder-files-from-earlier-6vhr: cdc5a2dd95fdff54
+  req:jazyk-folder-local-set-files-a02d: 9314afdcba7aba5f

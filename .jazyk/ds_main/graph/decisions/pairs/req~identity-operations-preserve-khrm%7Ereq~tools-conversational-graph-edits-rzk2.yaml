@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-operations-preserve-khrm~req:tools-conversational-graph-edits-rzk2
+verdict: consistent
+statements:
+  req:identity-operations-preserve-khrm: 2e656aae62dc4810
+  req:tools-conversational-graph-edits-rzk2: 28b3ffbe67a313dd

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-the-natural-key-under-4008~req:identity-the-natural-key-under-a8w5
+verdict: consistent
+statements:
+  req:identity-the-natural-key-under-4008: 77da092c29f441e2
+  req:identity-the-natural-key-under-a8w5: 1c43585dc7b0cdf4

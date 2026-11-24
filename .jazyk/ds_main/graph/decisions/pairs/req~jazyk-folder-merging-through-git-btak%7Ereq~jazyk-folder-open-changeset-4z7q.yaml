@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-merging-through-git-btak~req:jazyk-folder-open-changeset-4z7q
+verdict: consistent
+statements:
+  req:jazyk-folder-merging-through-git-btak: 581daa162027a043
+  req:jazyk-folder-open-changeset-4z7q: fe8d751830e9813a

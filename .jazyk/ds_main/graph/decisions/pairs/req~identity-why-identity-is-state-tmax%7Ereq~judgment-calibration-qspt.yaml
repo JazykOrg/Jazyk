@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-why-identity-is-state-tmax~req:judgment-calibration-qspt
+verdict: consistent
+statements:
+  req:identity-why-identity-is-state-tmax: 6e43f78fefe918a4
+  req:judgment-calibration-qspt: 0bdd370ee79cf923

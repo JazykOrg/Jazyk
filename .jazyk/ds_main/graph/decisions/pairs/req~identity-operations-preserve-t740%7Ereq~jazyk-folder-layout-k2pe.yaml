@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-operations-preserve-t740~req:jazyk-folder-layout-k2pe
+verdict: consistent
+statements:
+  req:identity-operations-preserve-t740: b701319d2765fd25
+  req:jazyk-folder-layout-k2pe: 13af9bf03ede0e7f

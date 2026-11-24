@@ -190,3 +190,5 @@ must be checked against each criterion before recording a binding.
   `workflow_policy_and_skills_match_agents_mcp_acp_and_restricted_servings`.
 
 - Generation 526 reconciled the Tools scope correction to match the runtime-only MCP catalog. Alignment and extraction preserved `req:tools-read-tools-qtad` and its entities, replaced the source quote, and restored tier-two readiness with 6,998 pair and 55 entity review goals. The changed requirement invalidated an affected pair decision.
+
+- Generation 527 saved 65 Graph Store pair judgments with eight overlaps left open, bringing the cumulative recorded verdicts to 5,375. All 65 persisted. The checkpoint took 140.84 seconds with no rebase, overwrites, or notices. Paused graph writes at this durable boundary for a coordinated Jazyk binary upgrade.

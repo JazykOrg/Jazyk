@@ -531,3 +531,7 @@ Reconciled native Claude profile configuration and transcript forwarding. Preser
 ### Generation 724
 
 Reconciled Graph commit conflicts and change records. Updated the existing lease requirement, attached the ranking-independent retention and merge evidence to `2fte` with its prior statement and Reconciler source intact, and recorded the distinct snapshot-gated replay obligation as `s76q`. The g722 batch replayed in 35.42 s. Only six verdicts touching the revised lease statement expired. Both scoped sections resolved with no overwrite or notice.
+
+### Generation 725
+
+Reconciled the Sessions goal-block contract. The existing requirement now records that every entity review carries its own hints and other kinds still omit repeats. The complete exact quote covers the four new physical lines and the parent section is covered. The g722 batch replayed in 38.46 s, with one affected pair decision invalidated and 11,228 other decision hashes retained. No overwrites or notices.

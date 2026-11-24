@@ -1071,6 +1071,10 @@ coverage:
     state: covered
     note: 'Quotes cover the staged mutations contract: req:sessions-staged-mutations-43b7, req:sessions-staged-mutations-2g7e, req:sessions-staged-mutations-sxkk, req:sessions-staged-mutations-h6yt.'
     claimedBy: g102
+  /sessions/the-prompt:
+    state: covered
+    note: The existing goal block requirement now quotes the complete list item and records that review-entity renders all hints while other goal kinds deduplicate repeated hints.
+    claimedBy: g725
   /sessions/toolsets:
     state: covered
     note: 'Quotes cover the toolsets contract: req:sessions-toolsets-91fg, req:sessions-toolsets-t0px, req:sessions-toolsets-472p.'

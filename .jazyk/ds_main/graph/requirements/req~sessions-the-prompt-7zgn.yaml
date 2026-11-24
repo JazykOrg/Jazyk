@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:sessions-the-prompt-7zgn
-statement: The goal blocks include mandatory status, the kind contract once, a human-readable change, gate and deduplicated hints.
+statement: Each goal block states mandatory status, kind contract, human-readable change, gate and hints. Render each kind contract once. Render all hints for every review-entity goal, while other goal kinds omit hints already rendered verbatim earlier in the batch.
 entities:
 - ent:session
 sources:

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:gui-backends-and-capabilities-sjm6
-statement: Unserved backend routes return 501 with a reason, which the editor explains rather than rendering an empty panel. Missing capabilities hide their actions and explain what is needed.
+statement: The browser backend returns 501 with a reason for unsupported routes. A panel with a 501 read displays that reason without rendering empty or erroring. A missing capability hides its action and explains what is needed in the empty state without causing failure.
 entities:
 - ent:gui
 sources:

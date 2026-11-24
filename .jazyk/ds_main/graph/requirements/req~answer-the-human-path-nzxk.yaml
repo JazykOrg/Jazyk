@@ -4,6 +4,7 @@ id: req:answer-the-human-path-nzxk
 statement: All human answer frontends journal answer. LSP offers Apply/Answer at diagnostic quote, GUI has questions/options/freeform, chat records the person’s reply and CLI supports numbered or freeform answers.
 entities:
 - ent:jazyk
+- ent:gui
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path

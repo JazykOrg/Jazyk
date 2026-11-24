@@ -5,6 +5,7 @@ statement: Jazyk bridges the ACP client in an IDE or its GUI with a configured A
 entities:
 - ent:jazyk
 - ent:acp-agent
+- ent:gui
 sources:
 - doc: docs/frontends/acp.md
   section: /acp

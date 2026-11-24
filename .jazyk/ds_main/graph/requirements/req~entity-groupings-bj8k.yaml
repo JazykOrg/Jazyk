@@ -4,6 +4,7 @@ id: req:entity-groupings-bj8k
 statement: Group only entities with the same parent. The grouping takes that parent and an atomic changeset reparents the members under it.
 entities:
 - ent:entity
+- ent:grouping
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/groupings

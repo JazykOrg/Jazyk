@@ -4,6 +4,7 @@ id: req:benchmark-machine-wide-history-yh75
 statement: The GUI benchmarks tab supports configuring an endpoint, selecting a model, running benchmarks, and comparing grades.
 entities:
 - ent:benchmark
+- ent:gui
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/machine-wide-history

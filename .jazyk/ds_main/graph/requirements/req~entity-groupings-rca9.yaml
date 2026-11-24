@@ -4,6 +4,7 @@ id: req:entity-groupings-rca9
 statement: A grouping is a containment role, not a distinct node kind. An unstated grouping is derived from exactly its members and owns a definition plus existing stereotype vocabulary and scope. Stated container entities remain quoted and exempt from derived dissolution.
 entities:
 - ent:entity
+- ent:grouping
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/groupings

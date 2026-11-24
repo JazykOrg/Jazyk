@@ -5,6 +5,7 @@ statement: As an ACP client for native automated work and GUI ACP chat, Jazyk st
 entities:
 - ent:acp-agent
 - ent:session
+- ent:gui
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/roles

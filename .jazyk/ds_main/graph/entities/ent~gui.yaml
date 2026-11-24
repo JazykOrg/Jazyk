@@ -2,6 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:gui
 name: GUI
+definition: Jazyk's graphical editor presents project documents, the semantic graph, and work status through the capabilities of its active backend.
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

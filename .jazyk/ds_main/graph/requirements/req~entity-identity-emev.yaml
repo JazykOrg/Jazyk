@@ -4,6 +4,7 @@ id: req:entity-identity-emev
 statement: Merge transfers mentions, attributes, children and edges to the survivor and redirects absorbed ID. Dissolving a grouping redirects its ID to parent.
 entities:
 - ent:entity
+- ent:grouping
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/identity

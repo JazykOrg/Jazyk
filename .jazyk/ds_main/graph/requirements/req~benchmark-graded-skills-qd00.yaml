@@ -4,6 +4,7 @@ id: req:benchmark-graded-skills-qd00
 statement: Structure grades fan-out reduction, member-based grouping provenance and reuse of namesake groups.
 entities:
 - ent:benchmark
+- ent:grouping
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/graded-skills

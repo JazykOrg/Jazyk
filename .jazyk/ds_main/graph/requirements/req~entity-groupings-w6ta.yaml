@@ -4,6 +4,7 @@ id: req:entity-groupings-w6ta
 statement: A grouping owns no requirements; render its members' effects through lifting into authored views that show it.
 entities:
 - ent:entity
+- ent:grouping
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/groupings

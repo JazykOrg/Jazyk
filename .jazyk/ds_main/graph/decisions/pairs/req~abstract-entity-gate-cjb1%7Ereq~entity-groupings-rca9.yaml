@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-gate-cjb1~req:entity-groupings-rca9
+verdict: consistent
+statements:
+  req:abstract-entity-gate-cjb1: 2f4f9bdc7287893e
+  req:entity-groupings-rca9: d9986b0d053f5e0b

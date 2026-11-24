@@ -5,6 +5,7 @@ statement: jazyk agent serves the configured embedded GDK runtime over ACP stdio
 entities:
 - ent:acp-agent
 - ent:mcp-server
+- ent:agent-context
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent

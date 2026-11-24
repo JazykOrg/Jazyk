@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-mirroring-into-ides-eczy~req:acp-session-store-cjvy
+verdict: consistent
+statements:
+  req:acp-mirroring-into-ides-eczy: ac202b3b31b18347
+  req:acp-session-store-cjvy: d883a1dab096b846

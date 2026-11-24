@@ -2,6 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:graph-store
 name: Graph store
+definition: The compiler component that persists the semantic graph, its decisions, source trees and delivery ledger, and validates and commits staged changes.
 parent: ent:compiler
 mentions:
 - doc: docs/compiler/graph.md

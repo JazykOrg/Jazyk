@@ -5,6 +5,7 @@ statement: Grouping tools support abstraction by staging graph-level changesets 
 entities:
 - ent:mcp-server
 - ent:compiler
+- ent:grouping
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/write-tools/grouping-tools

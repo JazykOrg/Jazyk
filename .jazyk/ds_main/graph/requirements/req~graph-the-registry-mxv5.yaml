@@ -4,6 +4,7 @@ id: req:graph-the-registry-mxv5
 statement: Minimum derived grouping size is enforced by the sweep. Level views use standard structural member and edge limits.
 entities:
 - ent:graph-store
+- ent:grouping
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/the-registry

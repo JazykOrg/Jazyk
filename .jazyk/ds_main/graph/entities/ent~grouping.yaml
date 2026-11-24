@@ -4,6 +4,8 @@ id: ent:grouping
 name: Grouping
 not_about:
 - req:diagrams-authored-intent-c6hp
+- req:gen-the-entity-is-the-unit-of-sa4n
+- req:pm-graph-to-tracker-items-mbem
 definition: An entity that holds a containment level by grouping children under a shared parent.
 parent: ent:entity
 mentions:

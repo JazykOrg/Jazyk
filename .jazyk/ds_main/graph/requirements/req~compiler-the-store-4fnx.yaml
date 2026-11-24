@@ -4,6 +4,7 @@ id: req:compiler-the-store-4fnx
 statement: The graph store persists one YAML file per node, decisions, section coverage, a version marker, and a local journal.
 entities:
 - ent:semantic-graph
+- ent:graph-store
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components/the-store

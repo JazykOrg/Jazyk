@@ -4,6 +4,7 @@ id: req:reconciler-fan-out-3grm
 statement: Deterministic grouping proposes stable candidates. The model names or declines groups and uses graph tools to group or dissolve entities.
 entities:
 - ent:reconciler
+- ent:grouping
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/fan-out

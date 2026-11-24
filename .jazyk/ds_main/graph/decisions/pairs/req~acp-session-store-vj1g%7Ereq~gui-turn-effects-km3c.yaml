@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-session-store-vj1g~req:gui-turn-effects-km3c
+verdict: consistent
+statements:
+  req:acp-session-store-vj1g: d673bb4d032c5325
+  req:gui-turn-effects-km3c: 121c3f6602a681f8

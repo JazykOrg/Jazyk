@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-mb4b~req:agent-runtime-compaction-wazp
+verdict: consistent
+statements:
+  req:acp-slash-commands-mb4b: a66e145c82fa325c
+  req:agent-runtime-compaction-wazp: fe0884bd360f2e26

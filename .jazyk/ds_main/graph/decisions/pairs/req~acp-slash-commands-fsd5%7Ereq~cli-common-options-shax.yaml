@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-fsd5~req:cli-common-options-shax
+verdict: consistent
+statements:
+  req:acp-slash-commands-fsd5: 146db4c02165ec5c
+  req:cli-common-options-shax: acb4fcb4b091712b

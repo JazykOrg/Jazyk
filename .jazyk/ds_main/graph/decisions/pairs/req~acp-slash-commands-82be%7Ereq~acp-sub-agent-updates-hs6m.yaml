@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-82be~req:acp-sub-agent-updates-hs6m
+verdict: consistent
+statements:
+  req:acp-slash-commands-82be: e1b4cf93a35fe5d4
+  req:acp-sub-agent-updates-hs6m: c5302470fbd29e64

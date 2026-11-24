@@ -1048,6 +1048,14 @@ coverage:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.
     claimedBy: g150
+  /mcp/compilation-over-mcp:
+    state: covered
+    note: 'The exact staged quotes record the new behavior and refresh every flagged requirement in this section. These exact rewrapped lines include the new batch generation rule and retain the unchanged existing empty-board verdict and count behavior: "changes the generation used in newly scheduled IDs. When no goal is open the" "reply carries the verdict with its counts instead."'
+    claimedBy: g726
+  /mcp/exact-pair-review-scope:
+    state: covered
+    note: The exact staged quotes record the new behavior and refresh every flagged requirement in this section.
+    claimedBy: g726
   /mcp/generation-and-verification-over-mcp:
     state: covered
     note: Quoted requirements account for this section’s MCP workflow, operation and evidence rules.
@@ -1080,6 +1088,10 @@ coverage:
     state: covered
     note: Quoted requirements account for this section’s MCP workflow, operation and evidence rules.
     claimedBy: g101
+  /mcp/the-work-loop:
+    state: covered
+    note: The exact staged quotes record the new behavior and refresh every flagged requirement in this section.
+    claimedBy: g726
   /mcp/the-work-loop/watching-edits:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.

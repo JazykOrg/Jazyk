@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-compilation-over-mcp-en5p
-statement: A batch ID uses the board generation and batch index, and a commit re-derives the IDs.
+statement: A scheduled batch ID combines board generation and index and does not reserve that packing. Concurrent opens or closes can change the goals it names in the same generation. Commits advance the generation used for newly scheduled IDs.
 entities:
 - ent:mcp-server
 sources:

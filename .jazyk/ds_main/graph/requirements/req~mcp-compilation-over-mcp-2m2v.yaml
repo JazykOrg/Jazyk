@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-2m2v
+statement: Workspace opening replies set-qualify structured alignment and reevaluation IDs and preserve proposal text, section references and dirty lines verbatim. Packaged bridge openings carry goal IDs only.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Workspace serving set-qualifies `change.anchors`, `change.staleAnchors`, `alignmentProposals[].anchor`, and `pendingReevaluation`. Proposal text, section references, and dirty lines retain their exact values. Packaged bridge openings carry goal IDs only.

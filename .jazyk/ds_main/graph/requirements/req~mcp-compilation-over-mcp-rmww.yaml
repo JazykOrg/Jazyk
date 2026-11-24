@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-rmww
+statement: Ordinary structured place-anchors openings include change and alignmentProposals for their target document. A proposal carries its anchor, origin, quote, excerpt and candidates; each candidate has section, similarity, quoteLocates, excerpt and optional nearest.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Ordinary structured opening rows for these two kinds also carry `change` from the goal on the opening snapshot. A `place-anchors` row includes `alignmentProposals` for its target document. Each proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.

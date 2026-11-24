@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-generation-and-verification-fkks~req:mcp-the-work-loop-jqa3
-verdict: consistent
-statements:
-  req:mcp-generation-and-verification-fkks: 3a5a8979f2648db8
-  req:mcp-the-work-loop-jqa3: 712e1d8dabfcb087

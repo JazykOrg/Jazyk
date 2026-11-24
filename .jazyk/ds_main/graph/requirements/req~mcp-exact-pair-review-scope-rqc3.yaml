@@ -17,3 +17,9 @@ sources:
   quote: |-
     [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
       caller-selected set of pair goals with verified evidence fingerprints.
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: Exact pair review opens only the requested pairs.
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '[Exact pair review scope](#exact-pair-review-scope) is available by explicit selection.'

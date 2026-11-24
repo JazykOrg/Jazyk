@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-compilation-over-mcp-7edj~req:mcp-the-work-loop-jqa3
-verdict: consistent
-statements:
-  req:mcp-compilation-over-mcp-7edj: 25dec7edf4d4b8a0
-  req:mcp-the-work-loop-jqa3: 712e1d8dabfcb087

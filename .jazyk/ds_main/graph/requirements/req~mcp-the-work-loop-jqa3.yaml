@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-the-work-loop-jqa3
-statement: begin_goals opens the next ready batch, a batch by ID, or the scheduled batch containing all named goals. Ledger begin calls claim one row and return the corresponding package.
+statement: Ordinary begin_goals opens the next ready batch, a batch by ID, or the complete scheduled batch containing all named goals. Binding, generation and verification begin calls each claim one ledger row. Goal opening returns instructions and loaded-set package, and ledger opening returns its row package.
 entities:
 - ent:mcp-server
 sources:

@@ -535,3 +535,7 @@ Reconciled Graph commit conflicts and change records. Updated the existing lease
 ### Generation 725
 
 Reconciled the Sessions goal-block contract. The existing requirement now records that every entity review carries its own hints and other kinds still omit repeats. The complete exact quote covers the four new physical lines and the parent section is covered. The g722 batch replayed in 38.46 s, with one affected pair decision invalidated and 11,228 other decision hashes retained. No overwrites or notices.
+
+### Generation 726
+
+Reconciled all three MCP sections and completed level one. Kept ordinary named selection's whole scheduled batch separate from exact review, recorded bounded partial-preview evidence and structured alignment metadata, and re-used `rqc3` with its existing MCP and Tools sources intact. Three metadata duties gained exact source-backed requirements. The original Tools ordinary-opening requirement remained unchanged. The 15-operation batch replayed from g722 in 38.91 s with no coverage refusal, overwrite or notice. Its 206,705,618-byte open journal compacted to 1,633 bytes. Only 34 verdicts involving revised statements expired and all 11,172 other pair hashes matched.

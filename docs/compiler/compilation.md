@@ -306,8 +306,10 @@ Every check run journals a `checks` entry under its own generation.
   provenance walk does not end in a verbatim quote in a live section, or in `derived`
   or `decree` provenance with live upstream nodes and an open ratification proposal
   ([provenance](./model.md#provenance)).
-- Containment consistency: `containment-mismatch` when a `composition` edge and the
-  `parent` field disagree ([containment](./model/entity.md#containment)).
+- Containment consistency: `containment-mismatch` when the part of a `composition` edge
+  has a `parent` in a different containment branch from the whole. The part may have no
+  parent. Otherwise, its parent and the whole must be the same entity or one must
+  contain the other ([containment](./model/entity.md#containment)).
 - `level-shape` checks hard fan-out and derived groupings with fewer than two
   children. It never checks for a diagram. Missing diagram coverage becomes
   review work, not a structural consistency error.

@@ -1,11 +1,11 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:compilation-checks-fpqe
-statement: Containment mismatch detects disagreement between composition edges and parent fields.
+statement: Containment mismatch warns when a composition part has a parent in a different containment branch from the whole. A parentless part is consistent. A specified parent and the whole must be the same entity or one must be an ancestor of the other.
 entities:
 - ent:build
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks
-  quote: 'Containment consistency: `containment-mismatch` when a `composition` edge and the `parent` field disagree ([containment](./model/entity.md#containment)).'
+  quote: 'Containment consistency: `containment-mismatch` when the part of a `composition` edge has a `parent` in a different containment branch from the whole. The part may have no parent. Otherwise, its parent and the whole must be the same entity or one must contain the other ([containment](./model/entity.md#containment)).'

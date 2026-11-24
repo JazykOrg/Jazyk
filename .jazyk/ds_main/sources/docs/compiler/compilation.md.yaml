@@ -194,8 +194,10 @@ sections:
         provenance walk does not end in a verbatim quote in a live section, or in `derived`
         or `decree` provenance with live upstream nodes and an open ratification proposal
         ([provenance](./model.md#provenance)).
-      - Containment consistency: `containment-mismatch` when a `composition` edge and the
-        `parent` field disagree ([containment](./model/entity.md#containment)).
+      - Containment consistency: `containment-mismatch` when the part of a `composition` edge
+        has a `parent` in a different containment branch from the whole. The part may have no
+        parent. Otherwise, its parent and the whole must be the same entity or one must
+        contain the other ([containment](./model/entity.md#containment)).
       - `level-shape` checks hard fan-out and derived groupings with fewer than two
         children. It never checks for a diagram. Missing diagram coverage becomes
         review work, not a structural consistency error.
@@ -219,7 +221,7 @@ sections:
       staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy
       `uncovered-section` markers, including those for sections still awaiting processing.
       Unfinished work files no diagnostic: it is open work, and the verdict counts it.
-    hash: 9e2b4cc1cc597298
+    hash: 248c10c36162f1ab
   /compilation/compile-and-garbage-collection:
     title: Compile and garbage collection
     kind: heading
@@ -623,8 +625,8 @@ coverage:
     claimedBy: g13
   /compilation/checks:
     state: covered
-    note: Quoted requirements capture check execution, coverage, binding and criteria checks, graph invariants, link and document diagnostics, and settlement.
-    claimedBy: g18
+    note: req:compilation-checks-fpqe quotes the complete revised wording and preserves existing adjacent obligations.
+    claimedBy: g639
   /compilation/compile-and-garbage-collection:
     state: covered
     note: The quoted requirements cover the two goal classes, escalation, cone readiness, deterministic sweeping, tracing and compile/GC iteration. The trace example illustrates the burst format.

@@ -268,7 +268,7 @@ answer:
 | sessions, chat | `decision` | info, warning, or error | a choice the documents leave open, the `prompt` carrying the question and its options; unanswered, it opens the blocked `answer` goal |
 | [`conform-instance`](../goals/conform-instance.md) sessions, checks | `nonconformant-instance` | warning | an instance that does not conform to its type: an attribute name the type does not declare (mechanical), a value or a link the type's statements rule out (judged) |
 | `review-entity` sessions, [docsgen](../../consumers/docsgen.md#plain-english-lint) | `lint` | configurable | a project lint rule violated |
-| [checks](../compilation.md#checks) | `unused-entity` | warning | an entity no requirement references |
+| [checks](../compilation.md#checks) | `unused-entity` | warning | an entity with no referencing requirements and no children |
 | checks | `unreachable-entity` | warning | an entity not reachable from the declared roots |
 | checks | `stale-provenance` | warning | a `quote` that fails to locate in its section |
 | checks | `unstable-extraction` | warning | a natural key deleted and recreated across recent builds |

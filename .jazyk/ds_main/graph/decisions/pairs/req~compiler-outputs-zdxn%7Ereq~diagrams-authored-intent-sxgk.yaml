@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-zdxn~req:diagrams-authored-intent-sxgk
+verdict: consistent
+statements:
+  req:compiler-outputs-zdxn: 1a20a107941dd3b5
+  req:diagrams-authored-intent-sxgk: 0ee7e3c6e9557f1b

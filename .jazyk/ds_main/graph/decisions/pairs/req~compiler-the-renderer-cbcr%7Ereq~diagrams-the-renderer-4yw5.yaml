@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-renderer-cbcr~req:diagrams-the-renderer-4yw5
+verdict: consistent
+statements:
+  req:compiler-the-renderer-cbcr: df204eafa6e2a8a7
+  req:diagrams-the-renderer-4yw5: eb60cb70ab8bd2e5

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-acp-bridge-p53p~req:main-architecture-0d80
+verdict: consistent
+statements:
+  req:compiler-the-acp-bridge-p53p: c7809f274537e8c6
+  req:main-architecture-0d80: 978cc1f7e933d96f

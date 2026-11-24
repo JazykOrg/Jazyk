@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:customer
 name: Customer
+not_about:
+- req:task-runtime-runs-dc95
 stereotype: actor
 parent: ent:reference-output
 attributes:

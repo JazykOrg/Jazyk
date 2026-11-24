@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-the-work-loop-1mzt~req:tools-compilation-tools-n1hk
+verdict: consistent
+statements:
+  req:mcp-the-work-loop-1mzt: 528c6a7e23fe3ca5
+  req:tools-compilation-tools-n1hk: 32870cfb474df46b

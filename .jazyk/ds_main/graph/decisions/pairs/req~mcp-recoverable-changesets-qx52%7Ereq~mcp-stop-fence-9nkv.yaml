@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-recoverable-changesets-qx52~req:mcp-stop-fence-9nkv
+verdict: consistent
+statements:
+  req:mcp-recoverable-changesets-qx52: '7480600902052169'
+  req:mcp-stop-fence-9nkv: a8daa894ae47e5f6

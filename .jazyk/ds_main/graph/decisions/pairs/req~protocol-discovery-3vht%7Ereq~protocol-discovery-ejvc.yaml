@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:protocol-discovery-3vht~req:protocol-discovery-ejvc
+verdict: consistent
+statements:
+  req:protocol-discovery-3vht: 4cb2156453b18120
+  req:protocol-discovery-ejvc: 4643b2fe9882fce0

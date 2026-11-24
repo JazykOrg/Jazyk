@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-output-layout-76xm~req:diagrams-rendering-z0pg
+verdict: consistent
+statements:
+  req:diagrams-output-layout-76xm: 9f571c2be532be33
+  req:diagrams-rendering-z0pg: 7a08b2d1e66ff9c0

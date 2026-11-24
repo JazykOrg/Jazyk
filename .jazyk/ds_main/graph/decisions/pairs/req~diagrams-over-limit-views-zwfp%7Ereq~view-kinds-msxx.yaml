@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-over-limit-views-zwfp~req:view-kinds-msxx
+verdict: consistent
+statements:
+  req:diagrams-over-limit-views-zwfp: 3c0908964fc25086
+  req:view-kinds-msxx: e080d5794cf75243

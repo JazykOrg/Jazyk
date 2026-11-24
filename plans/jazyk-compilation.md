@@ -274,3 +274,5 @@ must be checked against each criterion before recording a binding.
 - Generation 568 was the first live checkpoint on the retention binary. Persisted 79 exact Docsgen verdicts, added exactly the expected files and removed none. The held rendering comparison remained open. The checkpoint took 32.28 seconds without overwrites or notices. Cumulative recorded verdicts reached 7,527.
 
 - Generation 569 saved 67 exact Criterion verdicts after replay over g568, with eight holds excluded. The checkpoint took 34.77 seconds with no drops of existing decision files, overwrites, conflict notices or lease recovery. Cumulative recorded verdicts reached 7,594.
+
+- Generation 570 saved all 77 exact Renderer judgments, adding exactly the intended files and removing none. Three held comparisons remained open. The 32.83-second checkpoint reported no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 7,671.

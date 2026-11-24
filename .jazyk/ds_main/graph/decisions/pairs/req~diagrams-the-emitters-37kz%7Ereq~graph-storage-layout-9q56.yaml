@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-the-emitters-37kz~req:graph-storage-layout-9q56
+verdict: consistent
+statements:
+  req:diagrams-the-emitters-37kz: 1099fd4f7763d51d
+  req:graph-storage-layout-9q56: ed5afe91439fd1fe

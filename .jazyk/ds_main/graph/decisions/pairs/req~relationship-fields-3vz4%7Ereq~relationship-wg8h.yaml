@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:relationship-fields-3vz4~req:relationship-wg8h
+verdict: consistent
+statements:
+  req:relationship-fields-3vz4: 67392b2cf50501ea
+  req:relationship-wg8h: bab6ba559519e657

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-batching-6dcn~req:declare-edges-sxpk
+verdict: consistent
+statements:
+  req:declare-edges-batching-6dcn: 1103712a7ef12770
+  req:declare-edges-sxpk: 9d9bacc3a3b2eb34

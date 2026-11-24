@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-created-when-27v9~req:declare-edges-gate-x2cp
+verdict: consistent
+statements:
+  req:declare-edges-created-when-27v9: 4e553abf78b6d090
+  req:declare-edges-gate-x2cp: 49775ab59ec689f0

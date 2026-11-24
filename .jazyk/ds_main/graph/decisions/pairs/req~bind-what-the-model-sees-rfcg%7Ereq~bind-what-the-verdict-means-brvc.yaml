@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-model-sees-rfcg~req:bind-what-the-verdict-means-brvc
+verdict: consistent
+statements:
+  req:bind-what-the-model-sees-rfcg: 3c2fe5a94946b56c
+  req:bind-what-the-verdict-means-brvc: 7daa79ca3327cb2f

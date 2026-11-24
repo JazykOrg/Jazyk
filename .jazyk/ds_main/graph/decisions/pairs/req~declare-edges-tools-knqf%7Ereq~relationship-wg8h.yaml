@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-tools-knqf~req:relationship-wg8h
+verdict: consistent
+statements:
+  req:declare-edges-tools-knqf: 118490b6f0da2e4f
+  req:relationship-wg8h: bab6ba559519e657

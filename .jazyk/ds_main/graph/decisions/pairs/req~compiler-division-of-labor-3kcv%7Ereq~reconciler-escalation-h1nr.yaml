@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-3kcv~req:reconciler-escalation-h1nr
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-3kcv: 67e1ea3ab24ac0bc
+  req:reconciler-escalation-h1nr: 072b80e2b3241273

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-7949~req:sessions-generation-sessions-mkrc
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-7949: efedfd0f071c3d6f
+  req:sessions-generation-sessions-mkrc: 36085c54faf38a26

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-snippets-from-a-real-3hae~req:replays-replay-format-amex
+verdict: consistent
+statements:
+  req:benchmark-snippets-from-a-real-3hae: b71e4048cb2a4c33
+  req:replays-replay-format-amex: e7d66a015a467f6a

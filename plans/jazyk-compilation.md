@@ -336,3 +336,5 @@ must be checked against each criterion before recording a binding.
 - Generation 605 saved 69 exact Renderer judgments, preserving five holds and all 8,837 prior pair decision hashes. Verified only intended additions. The 23.87-second checkpoint reported no recovery, rebase, overwrite, or notices. Cumulative recorded verdicts reached 8,998.
 
 - Generation 606 saved 28 exact Entity judgments after revalidating the historical scope. Excluded two merge-touched pairs and two no longer scheduled. Verified 28 additions and all 8,906 previous hashes unchanged. A local helper initially hid structured mismatch fields by raising only the error object, so the receipt does not establish a server-side diagnostic issue. The 27.31-second checkpoint reported no conflicts or overwrites. Cumulative recorded verdicts reached 9,026.
+
+- Generation 607 saved 65 exact Benchmark judgments, all prior files unchanged, with 14 holds excluded including the deliverable-root wording. The 26.95-second checkpoint reported no conflicts, overwrites, or notices. Cumulative recorded verdicts reached 9,091.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-runs-a6g8~req:benchmark-snippets-from-a-real-8htc
+verdict: consistent
+statements:
+  req:benchmark-runs-a6g8: ca37081331cf7ded
+  req:benchmark-snippets-from-a-real-8htc: 17c0243e195c4275

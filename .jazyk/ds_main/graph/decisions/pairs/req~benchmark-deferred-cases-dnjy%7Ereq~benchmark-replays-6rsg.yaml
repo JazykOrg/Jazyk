@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-deferred-cases-dnjy~req:benchmark-replays-6rsg
+verdict: consistent
+statements:
+  req:benchmark-deferred-cases-dnjy: 06fb47487b461b8e
+  req:benchmark-replays-6rsg: cf9cef22f989b087

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-deterministic-grading-eax6~req:benchmark-report-8zs6
+verdict: consistent
+statements:
+  req:benchmark-deterministic-grading-eax6: cbb96f6e87c5e82b
+  req:benchmark-report-8zs6: ccd04b4c11532261

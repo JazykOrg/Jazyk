@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-deterministic-grading-pcbb~req:cases-checks-behw
+verdict: consistent
+statements:
+  req:benchmark-deterministic-grading-pcbb: 9f675f1d892412ec
+  req:cases-checks-behw: 88e321cb4cb15b79

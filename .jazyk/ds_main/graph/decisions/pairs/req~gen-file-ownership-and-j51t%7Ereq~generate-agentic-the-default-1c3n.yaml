@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-j51t~req:generate-agentic-the-default-1c3n
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-j51t: 48db56583f65f014
+  req:generate-agentic-the-default-1c3n: 58cf67c774ab22f1

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-hg7a~req:generate-ys95
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-hg7a: cb5b01e7815ad964
+  req:generate-ys95: 51a16778321779c4

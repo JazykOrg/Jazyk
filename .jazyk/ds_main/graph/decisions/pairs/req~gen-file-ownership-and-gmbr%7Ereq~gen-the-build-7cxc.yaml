@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-gmbr~req:gen-the-build-7cxc
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-gmbr: 74775b26308b6b95
+  req:gen-the-build-7cxc: b90fb3d68f3226f1

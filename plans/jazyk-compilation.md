@@ -439,3 +439,9 @@ Recorded 65 exact Grouping verdicts and left six substantive holds outside the s
 Recorded 57 exact MCP verdicts after verifying fresh facts and source arrays for 69 endpoints. The preview listed one requested pair as no longer open after the Renderer CI revision. Six substantive holds also stayed out. The first client wrapper hid the structured partial preview on an error, so the lane repeated the call through its raw response path and used the returned valid scope. Opening took 11.35 s and staging 0.63 s. The same owner refreshed in 0.47 s and checkpointed in 23.41 s after replay from g700. No graph mutations, overwrites, or notices. Verified every new shard and all 11,020 prior shard hashes.
 
 The concurrent wave at g701–g703 recorded 181 verdicts across three scopes with no shared endpoints. The cumulative compilation record is 11,321 pair verdicts, including historical decisions later invalidated by requirement corrections or merges.
+
+### Generation 704
+
+The new full board at g703 took 26.26 s and returned 13,627,595 bytes. It contained 3,205 ready pair judgments and 35 ready entity reviews, with no alignment or extraction goals, failed goals, or parked goals. Six mandatory diagram goals and 51 criteria goals waited on judgment or diagram readiness. Another 3,710 goals waited for generation release.
+
+Recorded 66 exact Generation verdicts. Preview took 11.45 s, opening 9.78 s, staging 0.51 s, readback 0.20 s, and the checkpoint 21.72 s. Verified all new shards and untouched prior graph. Kept twelve candidates involving two facts out of this wave. The toolchain-source rule says the first session establishes the reusable toolchain, which can be a binding session. The legacy pipeline's preliminary run-command check accepts a literal reference to the test artifact or the name. Actual execution evidence remains necessary to establish that the intended case ran.

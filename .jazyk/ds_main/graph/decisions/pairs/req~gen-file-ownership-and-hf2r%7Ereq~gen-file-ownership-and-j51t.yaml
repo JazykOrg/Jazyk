@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-hf2r~req:gen-file-ownership-and-j51t
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-hf2r: c7ace45b23f0101e
+  req:gen-file-ownership-and-j51t: 48db56583f65f014

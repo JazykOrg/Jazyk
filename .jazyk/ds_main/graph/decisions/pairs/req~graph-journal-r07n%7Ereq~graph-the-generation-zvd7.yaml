@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-journal-r07n~req:graph-the-generation-zvd7
+verdict: consistent
+statements:
+  req:graph-journal-r07n: 7cbdd217ea85388f
+  req:graph-the-generation-zvd7: 4ac43361f0474345

@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/the-renderer
   quote: 'The official PlantUML native binary (a GraalVM build per platform, no Java runtime) is the authorized swap behind the seam: `JAZYK_PLANTUML=<path to native binary>` selects it for the process. The binary runs once per diagram with `-tsvg -pipe`, the `.puml` on stdin and the SVG on stdout; a non-zero exit is a `RenderError`. It runs under the command timeout ([budgets](./graph.md#budgets-and-thresholds)): a binary still running at the deadline is killed, and the kill is a `RenderError`.'
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: '`resvg` in process. On native targets, `JAZYK_PLANTUML` selects the official native PlantUML binary. See [the renderer](./diagrams.md#the-renderer).'

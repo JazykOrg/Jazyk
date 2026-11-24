@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-what-the-model-fd0f~req:entity-fields-95pe
+verdict: consistent
+statements:
+  req:conform-instance-what-the-model-fd0f: 1cc45abec27e5f4a
+  req:entity-fields-95pe: dc637fc093f59deb

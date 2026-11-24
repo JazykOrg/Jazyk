@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-created-when-7ncz~req:conform-instance-waa5
+verdict: consistent
+statements:
+  req:conform-instance-created-when-7ncz: 82817b117150221e
+  req:conform-instance-waa5: cfb9bd4b22217a2d

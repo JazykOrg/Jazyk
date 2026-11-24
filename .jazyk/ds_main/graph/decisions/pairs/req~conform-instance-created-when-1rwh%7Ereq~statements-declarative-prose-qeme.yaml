@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:conform-instance-created-when-1rwh~req:statements-declarative-prose-qeme
+verdict: consistent
+statements:
+  req:conform-instance-created-when-1rwh: 475bdea06976bea4
+  req:statements-declarative-prose-qeme: 1e6081f09409790c

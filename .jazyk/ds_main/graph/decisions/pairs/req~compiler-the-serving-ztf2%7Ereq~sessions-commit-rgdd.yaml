@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-ztf2~req:sessions-commit-rgdd
+verdict: consistent
+statements:
+  req:compiler-the-serving-ztf2: 0f0742bb38b579db
+  req:sessions-commit-rgdd: 57800af75b2aaa05

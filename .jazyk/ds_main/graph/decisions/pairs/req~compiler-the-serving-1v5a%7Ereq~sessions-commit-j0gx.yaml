@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-1v5a~req:sessions-commit-j0gx
+verdict: consistent
+statements:
+  req:compiler-the-serving-1v5a: 5b4a86a9889b6166
+  req:sessions-commit-j0gx: 7c46a34dbbdcdcaa

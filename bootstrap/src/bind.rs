@@ -69,18 +69,18 @@ fn bind_reason(
                 if t.criterion_hash != hash_hex(&c.statement) {
                     return Some("criterion-changed");
                 }
-                if t.test.kind == "llm"
-                    && crate::gen::validate_criteria_file(
-                        store,
-                        _rid,
-                        Some(&cid),
-                        &artifact_path(&store.out, gs, &t.test),
-                    )
-                    .is_err()
+                let artifact = artifact_path(&store.out, gs, &t.test);
+                if !artifact.vexists()
+                    || (t.test.kind == "programmatic"
+                        && !t.test.run.starts_with("task:")
+                        && !crate::verify::artifact_names(&artifact, &t.test.name))
                 {
                     return Some("artifact-gone");
                 }
-                if !artifact_path(&store.out, gs, &t.test).vexists() {
+                if t.test.kind == "llm"
+                    && crate::gen::validate_criteria_file(store, _rid, Some(&cid), &artifact)
+                        .is_err()
+                {
                     return Some("artifact-gone");
                 }
             }
@@ -739,7 +739,15 @@ pub fn record(
 // [gen] code globs when set, otherwise everything minus the standard exclusions.
 // Mirrors docs/consumers/bind.md#the-unclaimed-report.
 pub fn unclaimed(proj: &crate::project::Project, store: &Store, gs: &GenSettings) -> Vec<String> {
-    let ledger = Ledger::load(&store.out);
+    unclaimed_in(proj, &store.out, gs)
+}
+
+pub(crate) fn unclaimed_in(
+    proj: &crate::project::Project,
+    out_dir: &Path,
+    gs: &GenSettings,
+) -> Vec<String> {
+    let ledger = Ledger::load(out_dir);
     let mut claimed: BTreeSet<String> = BTreeSet::new();
     for e in ledger.entities.values() {
         claimed.extend(e.files.iter().cloned());
@@ -764,7 +772,7 @@ pub fn unclaimed(proj: &crate::project::Project, store: &Store, gs: &GenSettings
     // Docs are source, never unclaimed implementation.
     let docs: BTreeSet<std::path::PathBuf> = proj.doc_files().into_iter().collect();
     let mut all: Vec<std::path::PathBuf> = Vec::new();
-    collect_code_files(&gs.deliverable, &store.out, &mut all);
+    collect_code_files(&gs.deliverable, out_dir, &mut all);
     let mut out: Vec<String> = Vec::new();
     for f in all {
         if docs.contains(&f) {
@@ -1450,6 +1458,16 @@ mod tests {
         assert_eq!(row.tests.len(), 2);
         assert_eq!(row.test.name, n1);
         assert!(pending(&s, &gs).is_empty());
+        let artifact = gs.deliverable.join("tests/shop.sh");
+        crate::vfs::write(
+            &artifact,
+            format!("# {}\n# renamed_second_test\nexit 1\n", n1),
+        )
+        .unwrap();
+        let p = pending(&s, &gs);
+        assert_eq!(p.len(), 1);
+        assert_eq!(p[0]["reason"], "artifact-gone");
+        crate::vfs::write(&artifact, format!("# {}\n# {}\nexit 1\n", n1, n2)).unwrap();
         // A criterion moves: the row owes a bind again.
         s.graph.criteria.get_mut("crit:shop-2").unwrap().statement =
             "An empty shop prints nothing.".into();

@@ -70,6 +70,14 @@ A [replay](./replays.md) is a case whose tool calls are scripted: it grades the
 harness, not a model, and verifies a fix against the recorded scenario that exposed
 it in seconds. `jazyk replay extract` writes one from any session's trace.
 
+For a same-snapshot performance comparison of decision-only pair judgments, see the
+[checkpoint benchmark](./decision-only-checkpoint.md).
+
+## Offline pair ranking
+
+The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
+budgets against frozen requirement pairs and supplied gate-reviewed labels.
+
 ## Running a subset
 
 `jazyk benchmark [case...]` grades only the named cases (e.g. `jazyk benchmark
@@ -297,9 +305,10 @@ Review tier (one `review-entity` goal):
 - Lint application: a project lint rule is reported where it fires and nowhere else.
   See [review-lint](./cases/review-lint.md).
 - Pair judgment (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): two
-  statements that cannot both hold are filed as `contradiction` naming both, and one
-  obligation stated in two documents is filed as `duplicate-requirement` with both
-  requirements kept, never deleted. See [rejudge-pair](./cases/rejudge-pair.md).
+  statements that cannot both hold are filed as `contradiction` naming both, with both
+  requirements retained. One obligation stated in two documents merges under either
+  original ID, preserving both exact sources and redirecting the absorbed ID.
+  See [rejudge-pair](./cases/rejudge-pair.md).
 - Lookalike pair judgment (one
   [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md) goal): one concept
   under two names merges with the absorbed name kept as an alias, and two entities

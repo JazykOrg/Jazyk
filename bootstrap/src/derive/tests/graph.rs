@@ -34,11 +34,15 @@ fn relationships_group_per_direction_and_type() {
     );
     s.graph.requirements.insert(
         "req:t-3".into(),
-        req(vec![edge("ent:a", "ent:b", "dependency", None)]),
+        req(vec![edge("ent:a", "ent:b", "dependency", Some("1"))]),
     );
     s.graph.requirements.insert(
         "req:t-4".into(),
         req(vec![edge("ent:b", "ent:a", "association", Some("*"))]),
+    );
+    s.graph.requirements.insert(
+        "req:t-5".into(),
+        req(vec![edge("ent:b", "ent:a", "association", Some("1"))]),
     );
     recompute_relationships(&mut s);
     assert_eq!(s.graph.relationships.len(), 1);
@@ -46,6 +50,7 @@ fn relationships_group_per_direction_and_type() {
     assert_eq!(rel.contributions.len(), 2);
     let ab = rel.contributions.iter().find(|c| c.a == "ent:a").unwrap();
     assert_eq!(ab.r#type, "dependency");
+    assert_eq!(ab.cardinality.as_deref(), Some("1"));
     assert_eq!(
         ab.requirements,
         vec!["req:t-1".to_string(), "req:t-3".to_string()]

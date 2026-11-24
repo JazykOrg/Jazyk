@@ -100,13 +100,18 @@ impl McpServer {
                     tools.retain(|t| !LIFECYCLE.contains(&t["name"].as_str().unwrap_or_default()));
                     tools.push(json!({
                         "name": "goals",
-                        "description": "The goal board, compact: the counts, the batches the scheduler would form (each with its goals), the ready goals outside a batch, and the goals not ready summarized by kind and blocking reason with their ids. full: true lists every goal with its hints, change, cause, readiness, gated and claimedBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
-                        "inputSchema": {"type": "object", "properties": {"full": {"type": "boolean", "description": "every goal whole, hints included"}}, "additionalProperties": false}
+                        "description": "The goal board, compact by default: counts, scheduled batches, ready goals outside a batch, and summaries of blocked goals. full: true lists every goal with its hints, change, cause, readiness, gated and openBy. Zero open goals carries the build verdict with its counts. Next: begin_goals.",
+                        "inputSchema": {"type": "object", "properties": {
+                            "full": {"type": "boolean", "description": "every goal whole, hints included"},
+                            "reviewPairs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"},"description":"Preview exactly these rejudge-pair goal IDs on an unscoped serving. Returns reviewScope and full endpoint evidence."}
+                        }, "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "begin_goals",
                         "description": "Claim the named batch (batch, an id from goals), the named goals as one batch (goals, when one scheduled batch holds them all), or the next ready batch. Opens the changeset and returns the assembled session prompt as instructions and the initially loaded set as package. One batch open at a time.",
-                        "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))}}, "additionalProperties": false}
+                        "inputSchema": {"type": "object", "properties": {"batch": {"type": "string", "description": "a batch id from goals, e.g. b412-1"}, "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "goal ids sharing one locality and one executor"}, "workId":{"type":"string"},"ownerToken":{"type":"string"},"full": {"type": "boolean", "description": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-dispatch/repeat-the-agent-contract-and-the-skills-8b332.md"))},
+                            "reviewScope": {"type":"array","minItems":1,"description":"Open exactly the fingerprinted pairs returned by goals with reviewPairs. Exclusive selector on an unscoped serving.","items":{"type":"object","properties":{"goal":{"type":"string"},"fingerprint":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["goal","fingerprint"],"additionalProperties":false}}
+                        }, "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "done",
@@ -179,8 +184,8 @@ impl McpServer {
                 if !self.bridge.reader && self.modes.iter().any(|m| m == "chat") {
                     tools.push(json!({
                         "name": "revise_requirement",
-                        "description": "Change one requirement: the new prose replaces the old verbatim quote in its source document, and the graph node updates in the same atomic commit. Optional statement carries the new statement (defaults to keeping the old one).",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}}, "required": ["id", "new_text"], "additionalProperties": false}
+                        "description": "Replace the selected prose and requirement source in one atomic commit. Other sources remain attached. Optional statement carries the new statement.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "new_text": {"type": "string", "description": "the new prose sentence, written into the document"}, "statement": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "new_text"], "additionalProperties": false}
                     }));
                     tools.push(json!({
                         "name": "add_requirement",
@@ -189,8 +194,8 @@ impl McpServer {
                     }));
                     tools.push(json!({
                         "name": "retract_requirement",
-                        "description": "Remove one requirement: its sentence leaves the prose and the node leaves the graph, one atomic commit. The deletion writes its change records, so a view or instance that referenced it gets a retrace goal.",
-                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}}, "required": ["id", "reason"], "additionalProperties": false}
+                        "description": "Remove the selected prose and requirement source in one atomic commit. The requirement is deleted only when its last source is removed.",
+                        "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}, "reason": {"type": "string"}, "section": {"type": "string", "description": "doc#section of the selected source, required for multiple locations"}, "quote": {"type": "string", "description": "exact old source quote, required when the section alone is ambiguous"}}, "required": ["id", "reason"], "additionalProperties": false}
                     }));
                     if let Some(t) = crate::tools::catalog()
                         .into_iter()
@@ -258,6 +263,15 @@ impl McpServer {
             }
             "tools/call" => {
                 let name = params["name"].as_str().unwrap_or_default().to_string();
+                if super::review_scope::exact_call(params) {
+                    let reply = self.tool_call(&name, params, "");
+                    self.update_preview(
+                        &name,
+                        "",
+                        name == "begin_goals" && reply.as_ref().is_ok_and(|v| v["isError"] != true),
+                    );
+                    return reply;
+                }
                 let previous_config = (name == "update_tasks")
                     .then(|| {
                         crate::vfs::read_to_string(
@@ -407,12 +421,37 @@ impl McpServer {
                         return Ok(text_result(self.await_changes(params), false));
                     }
                     "goals" if self.modes.iter().any(|m| m == "compile" || m == "chat") => {
+                        if let Some(pairs) = params["arguments"].get("reviewPairs") {
+                            let result = if params["arguments"].get("reviewScope").is_some() {
+                                Err(super::review_scope::bad_request(
+                                    "goals accepts reviewPairs",
+                                ))
+                            } else {
+                                self.list_review_scope(pairs)
+                            };
+                            return Ok(match result {
+                                Ok(value) => text_result(value, false),
+                                Err(error) => text_result(error, true),
+                            });
+                        }
+                        if params["arguments"].get("reviewScope").is_some() {
+                            return Ok(text_result(
+                                super::review_scope::bad_request("goals accepts reviewPairs"),
+                                true,
+                            ));
+                        }
                         let full = params["arguments"]["full"].as_bool() == Some(true);
                         let v = self.goals_answer(full);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
                     }
                     "begin_goals" if self.modes.iter().any(|m| m == "compile" || m == "chat") => {
+                        if params["arguments"].get("reviewPairs").is_some() {
+                            return Ok(text_result(
+                                super::review_scope::bad_request("begin_goals accepts reviewScope"),
+                                true,
+                            ));
+                        }
                         let v = self.begin_goals(params);
                         let is_err = !v["error"].is_null();
                         return Ok(text_result(v, is_err));
@@ -449,6 +488,12 @@ impl McpServer {
                         if self.bridge.only.is_some()
                             && self.modes.iter().any(|m| m == "generate" || m == "verify") =>
                     {
+                        if super::review_scope::exact_call(params) {
+                            return Ok(text_result(
+                                json!({"error":{"rule":"wrong-target","message":"exact pair review requires an unscoped compile or chat serving"}}),
+                                true,
+                            ));
+                        }
                         let only = self.bridge.only.clone().unwrap_or_default();
                         let v = match name.as_str() {
                             "begin_goals" => json!({"batch": only,

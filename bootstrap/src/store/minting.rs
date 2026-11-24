@@ -7,10 +7,17 @@ impl Store {
     // A chain a store written before compaction still holds is followed to its end;
     // the hop bound only stops a cycle.
     pub fn resolve_id<'a>(&'a self, id: &'a str) -> &'a str {
+        Self::resolve_redirect(&self.graph.redirects, id)
+    }
+
+    pub(crate) fn resolve_redirect<'a>(
+        redirects: &'a BTreeMap<String, String>,
+        id: &'a str,
+    ) -> &'a str {
         let mut cur = id;
         let mut hops = 0;
-        while let Some(next) = self.graph.redirects.get(cur) {
-            if next.is_empty() || hops >= self.graph.redirects.len() {
+        while let Some(next) = redirects.get(cur) {
+            if next.is_empty() || hops >= redirects.len() {
                 return cur;
             }
             cur = next;

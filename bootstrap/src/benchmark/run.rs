@@ -12,6 +12,24 @@ pub fn run(llm: &Llm, out: &std::path::Path) -> i32 {
     run_filtered(llm, out, &[])
 }
 
+pub(super) fn apply_case_mutations(
+    store: &mut Store,
+    ops: Vec<crate::store::Op>,
+    commit: &crate::store::Commit,
+) -> Result<(), String> {
+    if ops.is_empty() {
+        return Ok(());
+    }
+    let report = store.apply(ops, commit);
+    if !report.skipped.is_empty() {
+        return Err(format!(
+            "benchmark commit refused staged mutations: {}",
+            report.skipped.join("; ")
+        ));
+    }
+    Ok(())
+}
+
 // A project copied whole into a sandbox, except what is never state: the repository,
 // build output, and installed packages.
 fn copy_tree(from: &std::path::Path, to: &std::path::Path) -> std::io::Result<()> {
@@ -416,6 +434,17 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
                     derived_goal.as_ref(),
                 );
                 let staged = staged_ops.len();
+                let failed = failed.or_else(|| {
+                    // A derived goal keeps the session's journal resolution.
+                    let commit = if derived_goal.is_some() {
+                        commit
+                    } else {
+                        item.commit(rounds_n, Some(0))
+                    };
+                    apply_case_mutations(&mut store, staged_ops, &commit)
+                        .err()
+                        .map(TurnFail::Abort)
+                });
                 match &failed {
                     // An aborted turn fails the case with the abort reason. Its checks
                     // are skipped and count as failed: an untouched fixture satisfying
@@ -434,18 +463,7 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
                         fail = Some(format!("goal marked failed: {}", reason));
                         aborted = true;
                     }
-                    None => {
-                        if staged > 0 {
-                            // A derived goal commits as the session did, its
-                            // resolution in the journal; an assembled one as the
-                            // legacy loop does.
-                            if derived_goal.is_some() {
-                                store.apply(staged_ops, &commit);
-                            } else {
-                                store.apply(staged_ops, &item.commit(rounds_n, Some(0)));
-                            }
-                        }
-                    }
+                    None => {}
                 }
                 (rounds_n, staged)
             };

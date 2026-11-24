@@ -21,7 +21,7 @@ pub const BUILD_LEASE: &str = "build";
 // ---------------------------------------------------------------------------
 // control.yaml: modes and releases.
 
-#[derive(Serialize, Deserialize, Default, Clone)]
+#[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
 #[serde(default)]
 pub struct Control {
     // auto | manual, defaulted from [workflow] in jazyk.toml when the file is absent.
@@ -32,7 +32,7 @@ pub struct Control {
     pub released: Released,
 }
 
-#[derive(Serialize, Deserialize, Default, Clone)]
+#[derive(Serialize, Deserialize, Default, Clone, PartialEq, Eq)]
 #[serde(default)]
 pub struct Released {
     // Document -> content hash approved for reconciliation.

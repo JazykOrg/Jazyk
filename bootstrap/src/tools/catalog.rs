@@ -12,7 +12,7 @@ fn obj(props: Value, required: &[&str]) -> Value {
 
 fn goal_claim_parameters() -> Value {
     obj(
-        json!({"goal": {"type": "string"}, "justification": {"type": "string"}, "evidence": {}}),
+        json!({"goal": {"type": "string"}, "justification": {"type": "string", "description": "One or two sentences justifying the outcome."}, "evidence": {}}),
         &["goal", "justification"],
     )
 }
@@ -663,7 +663,7 @@ pub fn catalog() -> Vec<ToolDef> {
                     "properties": {
                         "goal": {"type": "string"},
                         "verdict": {"type": "string", "enum": PAIR_VERDICTS},
-                        "justification": {"type": "string"},
+                        "justification": {"type": "string", "description": "One or two sentences justifying this verdict."},
                         "severity": {"type": "string", "enum": SEVERITIES},
                         "message": {"type": "string"},
                         "reasoning": {"type": "string"},

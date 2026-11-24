@@ -123,7 +123,15 @@ impl Board {
     }
 
     pub(super) fn form_batches(&self, store: &Store, proj: &Project) -> Vec<Batch> {
-        let ready: Vec<&Goal> = self.ready_goals();
+        self.pack_ready(store, proj, self.ready_goals())
+    }
+
+    pub(crate) fn pack_ready(
+        &self,
+        store: &Store,
+        proj: &Project,
+        ready: Vec<&Goal>,
+    ) -> Vec<Batch> {
         // Generation runs leaf first over the relationships and the containment tree:
         // every ready generate target's position in that order.
         // Mirrors docs/compiler/goals/generate.md#readiness.

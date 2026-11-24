@@ -493,7 +493,7 @@ impl Store {
 
     // The reconciler re-derives the board after a commit and records the goals the
     // commit opened on that generation's journal entry, under the lock.
-    pub fn record_opened_goals(&mut self, generation: u64, opened: Vec<OpenedGoal>) {
+    pub fn record_opened_goals(&self, generation: u64, opened: Vec<OpenedGoal>) {
         let _flock = FileLock::acquire(&self.out);
         let path = self.journal_path(generation);
         let Some(mut entry) = yaml_to::<JournalEntry>(&path) else {

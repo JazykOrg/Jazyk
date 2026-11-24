@@ -285,7 +285,7 @@ pub fn parse_cases() -> Vec<Case> {
     cases
 }
 
-fn source_ref(v: &Value) -> Option<SourceRef> {
+pub(super) fn source_ref(v: &Value) -> Option<SourceRef> {
     let full = v["section"].as_str()?;
     let (doc, section) = split_section_ref(full)?;
     Some(SourceRef {

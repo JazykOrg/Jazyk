@@ -506,20 +506,22 @@ Dual-write tools (see [ACP](../frontends/acp.md#dual-write-tools) and
 [edit paths](./compilation.md#edit-paths)): a quote-provenanced fact lives in the prose,
 so a chat edit moves the prose and the graph together, or not at all:
 
-- `revise_requirement({id, new_text, statement?})`: locate the requirement's verbatim
-  quote in its source section, stage an `edit_doc_prose` replacing it with `new_text`,
-  and stage the requirement update (`quote: new_text`, plus `statement` when given) in
-  the same changeset. Commits atomically; the document's stored hashes absorb the edit
-  ([mutations](./graph.md#mutations)), so the edit does not dirty the document it just
-  changed. A quote that no longer locates is rejected with the section's current text
-  as repair guidance.
+- `revise_requirement({id, new_text, statement?, section?, quote?})` replaces the
+  selected verbatim source and its prose in one changeset. A requirement with
+  multiple sources needs a `section` (`doc#section`). Give the exact `quote` when that
+  section has several sources. Other locations stay attached. The update stores
+  `new_text` as the selected source quote and updates the statement when supplied.
+  The document's stored hashes absorb the edit ([mutations](./graph.md#mutations)).
+  A stale quote is refused with the current section text as repair guidance.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`: insert
   `text` into the section (after the located `after_quote`, or at the section's end)
   and stage the requirement sourced from it. The entities must exist; search before
   naming them.
-- `retract_requirement({id, reason})`: remove the requirement's sentence from the prose
-  and delete the requirement, one changeset. `retrace` derives where a view or instance
-  referenced it.
+- `retract_requirement({id, reason, section?, quote?})` removes the selected
+  sentence and source in one changeset. A requirement with multiple sources needs
+  a `section` (`doc#section`). Give the exact `quote` when that section has several
+  sources. Other locations stay attached. Removing the last source from a quoted
+  requirement deletes it. `retrace` derives which views or instances referenced it.
 - `edit_fact({id, field, value, note?, source?})`: set one authored field on one node
   (`statement`, `edges`, `transition`, `definition`, `stereotype`, `parent`,
   an attribute's `type` or `value` as `attributes.<name>.type` or
@@ -660,7 +662,12 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   the `goals` reply), or the named goals as one batch (`goals`, when they share a
   locality and their kinds' executors agree), or with neither the next ready batch
   (the highest ready tier, one locality, filled to the context budget:
-  [batching](./reconciler.md#batching)). A `batch` the current board does not hold is
+  [batching](./reconciler.md#batching)). If supplied, `goals` must contain at least
+  one ID. An empty list opens no work. Omit `goals` and `batch` to select the next
+  ready batch. When no batch matches a named selection, the refusal lists unavailable
+  IDs and their blockers, if any. If all named goals are ready but no batch contains
+  them together, the refusal directs the caller to the current batches.
+  A `batch` the current board does not hold is
   refused, and the reply carries the current batches so the agent picks again without
   a second `goals` call. The claim reloads the store, syncs section trees in memory,
   opens a changeset, and returns the batch id, its goals, the assembled
@@ -673,6 +680,8 @@ serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
   `awaiting-release`. In a session's serving, which already holds its batch, the
   protocol line's `begin_goals({batch})` names that batch and answers with a short
   acknowledgement ([execution](./sessions.md#execution)).
+  [Exact pair review scope](../frontends/mcp.md#exact-pair-review-scope) opens a
+  caller-selected set of pair goals with verified evidence fingerprints.
 - `done({summary, beginNext?})`: the same tool as in [goal tools](#goal-tools): run the
   batch gates, commit atomically, write the journal entry with `resolved_goals` and
   `opened_goals`, re-derive the board, and return `{committed, next}` naming the next

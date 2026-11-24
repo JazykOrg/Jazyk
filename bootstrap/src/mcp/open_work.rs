@@ -27,6 +27,11 @@ impl McpServer {
         if self.modes.len() == 1 && self.modes[0] == "runtime" {
             return self.handle_local_inner(method, params);
         }
+        // Exact preview and validation have no metadata side effects. A successful
+        // exact begin persists its own receipt before it installs the batch.
+        if super::review_scope::exact_call(params) {
+            return self.handle_local_inner(method, params);
+        }
         let _lock = work::Lock::acquire(&self.out).map_err(|e| (-32603, e))?;
         let name = params["name"].as_str().unwrap_or_default();
         let args = &params["arguments"];
@@ -101,19 +106,7 @@ impl McpServer {
                 r.payload = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
                 r
             } else {
-                let mut token = [0u8; 24];
-                getrandom::fill(&mut token).map_err(|e| e.to_string())?;
-                let token = token.iter().map(|b| format!("{b:02x}")).collect::<String>();
-                let mut identity = json!({"workerId":self.worker_id(),"clientName":self.client.lock().unwrap().clone(),"session":o.session.caller.run,"batch":o.id,"pid":crate::sys::process_id(),"host":host_name(),"setId":self.project.set_id});
-                if let Some(extra) = self.identity.lock().unwrap().as_object() {
-                    identity.as_object_mut().unwrap().extend(extra.clone());
-                }
-                let r = work::create(
-                    &self.out,
-                    &token,
-                    identity,
-                    serde_json::to_value(&*o).map_err(|e| e.to_string())?,
-                )?;
+                let r = self.create_work_record(o)?;
                 o.work = Some(r.receipt.clone());
                 self.work_heartbeat(o);
                 r
@@ -156,6 +149,22 @@ impl McpServer {
             }
         }
         Ok(reply)
+    }
+
+    pub(super) fn create_work_record(&self, batch: &OpenBatch) -> Result<work::Record, String> {
+        let mut token = [0u8; 24];
+        getrandom::fill(&mut token).map_err(|e| e.to_string())?;
+        let token = token.iter().map(|b| format!("{b:02x}")).collect::<String>();
+        let mut identity = json!({"workerId":self.worker_id(),"clientName":self.client.lock().unwrap().clone(),"session":batch.session.caller.run,"batch":batch.id,"pid":crate::sys::process_id(),"host":host_name(),"setId":self.project.set_id});
+        if let Some(extra) = self.identity.lock().unwrap().as_object() {
+            identity.as_object_mut().unwrap().extend(extra.clone());
+        }
+        work::create(
+            &self.out,
+            &token,
+            identity,
+            serde_json::to_value(batch).map_err(|e| e.to_string())?,
+        )
     }
 
     fn open_work_tools(&self) -> Vec<Value> {
@@ -359,9 +368,9 @@ impl McpServer {
     }
 
     pub(super) fn work_notices(&self, r: &work::Record) -> Vec<Value> {
-        let s = Store::load(&self.out);
+        let generation = Store::committed_generation(&self.out);
         let mut notices = Vec::new();
-        for g in r.snapshot_generation + 1..=s.status.generation {
+        for g in r.snapshot_generation + 1..=generation {
             if let Some(e) =
                 crate::goals::read_journal_entry(&crate::layout::journal_file(&self.out, g), g)
             {
@@ -496,28 +505,32 @@ impl McpServer {
                 std::thread::sleep(std::time::Duration::from_secs(
                     crate::limits::OPEN_WORK_HEARTBEAT_SECS,
                 ));
-                if weak.upgrade().is_none()
-                    || cancel.as_ref().is_some_and(|p| crate::vfs::exists(p))
-                {
-                    break;
-                }
-                let Ok(_lock) = work::Lock::acquire(&out) else {
-                    break;
-                };
-                let Ok(mut r) = work::read(&out, &receipt.id) else {
-                    break;
-                };
-                if r.check(&receipt).is_err() {
-                    break;
-                }
-                let seq = r.sequence;
-                r.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS;
-                if work::save(&out, &mut r, Some(seq)).is_err() {
+                if !native_heartbeat_tick(&out, &receipt, || {
+                    weak.upgrade().is_none()
+                        || cancel.as_ref().is_some_and(|p| crate::vfs::exists(p))
+                }) {
                     break;
                 }
             });
         }
     }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+pub(super) fn native_heartbeat_tick(
+    out: &std::path::Path,
+    receipt: &Receipt,
+    stopped: impl Fn() -> bool,
+) -> bool {
+    if stopped() {
+        return false;
+    }
+    let _lock = match work::Lock::try_acquire(out) {
+        Ok(Some(lock)) => lock,
+        Ok(None) => return true,
+        Err(_) => return false,
+    };
+    work::renew_native_lease(out, receipt, stopped).is_ok()
 }
 
 fn host_name() -> Option<String> {

@@ -195,9 +195,32 @@ fn memo_key(proj: &Project, out: &Path) -> String {
 }
 
 impl Board {
+    pub(crate) fn release_stage(kind: &str) -> Option<&'static str> {
+        match kind {
+            "reconcile-section" | "place-anchors" => Some("compile"),
+            "bind" | "generate" => Some("generate"),
+            _ => None,
+        }
+    }
+
     // Derive the board from a store synced against the documents. Every process
     // computes the same board from the same disk state.
     pub fn derive(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, true)
+    }
+
+    // Exact selection uses readiness and packs only its own pairs. Lease and open
+    // work discovery serve display and batch numbering, and can sweep stale leases.
+    pub(crate) fn derive_for_selection(store: &Store, proj: &Project, control: &Control) -> Board {
+        Self::derive_inner(store, proj, control, false)
+    }
+
+    fn derive_inner(
+        store: &Store,
+        proj: &Project,
+        control: &Control,
+        discover_open: bool,
+    ) -> Board {
         // The per-goal scans answer from indices built once for this derivation.
         // Mirrors docs/compiler/graph.md#derived-data.
         let _scope = crate::store::ReadScope::enter(store);
@@ -325,7 +348,7 @@ impl Board {
         let mut gated: BTreeSet<String> = BTreeSet::new();
         if control.compile == "manual" {
             for g in goals.iter().filter(|g| is_open(g)) {
-                if !matches!(g.kind.as_str(), "reconcile-section" | "place-anchors") {
+                if Self::release_stage(&g.kind) != Some("compile") {
                     continue;
                 }
                 let Some(doc) = target_doc(&g.target) else {
@@ -343,17 +366,13 @@ impl Board {
         }
         if control.generate == "manual" && control.released.generate != store.status.generation {
             for g in goals.iter().filter(|g| is_open(g)) {
-                if matches!(g.kind.as_str(), "bind" | "generate") {
+                if Self::release_stage(&g.kind) == Some("generate") {
                     gated.insert(g.id.clone());
                 }
             }
         }
         for g in goals.iter_mut().filter(|g| gated.contains(&g.id)) {
-            let stage = if matches!(g.kind.as_str(), "bind" | "generate") {
-                "generate"
-            } else {
-                "compile"
-            };
+            let stage = Self::release_stage(&g.kind).expect("gated goal has a release stage");
             g.state = GoalState::Blocked {
                 on: format!("release: {}", stage),
             };
@@ -602,6 +621,9 @@ impl Board {
                 .readiness
                 .insert(id.clone(), Ready::Blocked("outside the selection".into()));
         }
+        if !discover_open {
+            return board;
+        }
         // Who has each goal open, for information: an open goal stays ready, since
         // nothing claims work and the first commit wins.
         // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
@@ -704,10 +726,19 @@ impl Board {
     }
 
     fn compute_uncached(proj: &Project, out: &Path) -> Board {
+        Self::compute_with_committed(proj, out, |_, _, _| ()).0
+    }
+
+    pub(crate) fn compute_with_committed<T>(
+        proj: &Project,
+        out: &Path,
+        read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
+    ) -> (Board, T) {
         let mut store = Store::load(out);
         let (parsed, _) = crate::reconcile::parse_all(proj);
-        store.sync_docs_in_memory(&parsed);
         let control = Control::load(proj, out);
-        Board::derive(&store, proj, &control)
+        let committed = read(&store, &parsed, &control);
+        store.sync_docs_in_memory(&parsed);
+        (Board::derive(&store, proj, &control), committed)
     }
 }

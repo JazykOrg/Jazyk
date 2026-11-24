@@ -188,8 +188,9 @@ retains job identity, budgets, input receipts and the event cursor.
 
 ## Persisted open work
 
-Open work has a stable ID independent of batch and worker IDs. The native registry
-is `local/open/<work-id>/manifest.yaml` plus an append-only staged event log.
+Open work has a stable ID independent of batch and worker IDs. The native local
+[registry](jazyk-folder.md#open-changeset-records) stores the manifest, full event
+log and compact heartbeat lease under `local/open/<work-id>/`.
 Hosted work uses the host record store. Browser work uses its in-memory workspace;
 process-exit survival requires host persistence. Every accepted mutation is saved
 before the tool replies. TTL and heartbeat values belong in `limits.rs`.

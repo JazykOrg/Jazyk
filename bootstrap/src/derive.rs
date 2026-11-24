@@ -62,24 +62,22 @@ pub fn recompute(store: &mut Store, build: &str, batch: &mut RecordBatch) {
 // dependency. Mirrors docs/compiler/model/relationship.md#recompute.
 pub fn recompute_relationships(store: &mut Store) {
     let mut rels: BTreeMap<String, Relationship> = BTreeMap::new();
+    let mut conflicting_cardinalities = BTreeSet::new();
     for (rid, r) in &store.graph.requirements {
         for e in &r.edges {
-            let a = store.resolve_id(&e.a).to_string();
-            let b = store.resolve_id(&e.b).to_string();
+            let a = store.resolve_id(&e.a);
+            let b = store.resolve_id(&e.b);
             if a == b
-                || !store.graph.entities.contains_key(&a)
-                || !store.graph.entities.contains_key(&b)
+                || !store.graph.entities.contains_key(a)
+                || !store.graph.entities.contains_key(b)
             {
                 continue;
             }
-            let (x, y) = if a <= b { (&a, &b) } else { (&b, &a) };
+            let (x, y) = if a <= b { (a, b) } else { (b, a) };
             let key = format!("rel:{}~{}", entity_slug(x), entity_slug(y));
-            let t = e
-                .rel_type
-                .clone()
-                .unwrap_or_else(|| DEFAULT_REL_TYPE.to_string());
+            let t = e.rel_type.as_deref().unwrap_or(DEFAULT_REL_TYPE);
             let rel = rels.entry(key).or_insert_with(|| Relationship {
-                members: vec![x.clone(), y.clone()],
+                members: vec![x.to_owned(), y.to_owned()],
                 contributions: Vec::new(),
             });
             match rel
@@ -91,20 +89,22 @@ pub fn recompute_relationships(store: &mut Store) {
                     if !c.requirements.contains(rid) {
                         c.requirements.push(rid.clone());
                     }
-                    // A group carries a cardinality only when every edge that states
-                    // one agrees.
+                    // A disagreement prevents later edges from supplying a group cardinality.
                     if let Some(card) = e.cardinality.as_ref() {
                         if c.cardinality.as_ref().is_some_and(|x| x != card) {
+                            conflicting_cardinalities.insert((a, b, t));
                             c.cardinality = None;
-                        } else if c.cardinality.is_none() && c.requirements.len() == 1 {
+                        } else if c.cardinality.is_none()
+                            && !conflicting_cardinalities.contains(&(a, b, t))
+                        {
                             c.cardinality = Some(card.clone());
                         }
                     }
                 }
                 None => rel.contributions.push(Contribution {
-                    a: a.clone(),
-                    b: b.clone(),
-                    r#type: t,
+                    a: a.to_owned(),
+                    b: b.to_owned(),
+                    r#type: t.to_owned(),
                     cardinality: e.cardinality.clone(),
                     requirements: vec![rid.clone()],
                 }),

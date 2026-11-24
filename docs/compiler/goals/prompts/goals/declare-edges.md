@@ -9,7 +9,9 @@ This goal decides the edges of one requirement that names several entities and d
 
 Load the requirement and read its statement and its verbatim quote; the extraction skill says how edges are typed.
 
-When the sentence ties two of its entities structurally, declare each pair with update_requirement, passing only id and edges (never section or quote, which re-anchor the provenance): each edge directional, a acting on b, with the type the sentence states (the whole is a of a composition, the realizer a of a realization, the instance a of an instantiation, the dependent a of a dependency, the specific a of a generalization, association for a plain link, aggregation for a shared part) and with cardinality (1, 0..1, 1..*, *) when the sentence states a count ("holds one or more order items" is 1..*).
+When the sentence ties two of its entities structurally, declare each pair with update_requirement, passing only id and edges (never section or quote, which re-anchor the provenance): each edge directional, a acting on b, with the type the sentence states (the whole is a of a composition, the realizer a of a realization, the instance a of an instantiation, the dependent a of a dependency, the specific a of a generalization, association for a plain link, aggregation for a shared part).
+
+Set `cardinality` when the sentence states the multiplicity of `b`. Use a string: `*`, a nonnegative integer such as `1` or `4`, or a range with a nonnegative lower bound and a nonnegative upper bound or `*`, such as `0..1`, `2..3`, or `1..*`. For example, "holds one or more order items" gives `1..*`.
 
 Always state the type: an untyped edge is refused under this goal, because judging the type is the goal.
 

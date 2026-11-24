@@ -376,8 +376,9 @@ Omit `filter` to inspect the board and its `readyCount`.
 1. Ask for work: `goals`, `binding_tasks`, `generation_tasks`, or
    `verification_tasks`. An empty answer is an answer, not an error; the board
    carries the build verdict when no goal is open.
-2. Begin: `begin_goals` opens the next ready batch, the named batch, or the named
-   goals as one batch; `begin_binding`, `begin_generation`, `begin_verification`
+2. Begin: `begin_goals` opens the next ready batch, the named batch, or the
+   scheduled batch containing all named goals. Exact pair review opens only the
+   requested pairs. `begin_binding`, `begin_generation`, and `begin_verification`
    claim one row each. The reply is the batch's contract: the assembled prompt as
    `instructions` and the loaded set as `package` for goals, the package for the
    rest.
@@ -490,6 +491,54 @@ The serving is a worker among workers, and says so:
   `gated` and `openBy` per goal, so an agent sees the whole board before
   opening work.
 
+## Exact pair review scope
+
+An unscoped compile or chat serving accepts `goals({reviewPairs: [...]})` with
+one or more canonical `rejudge-pair` goal IDs. The read returns `reviewScope`,
+an array of `{goal, fingerprint}` entries, and `reviewEndpoints`, the evidence
+dictionary. Pass the `reviewScope` entries to
+`begin_goals({reviewScope})` to open exactly those pairs. `reviewScope` is an
+exclusive selector. `full` can still request the full session instructions.
+
+The serving derives current readiness and runs the scheduler's tier, executor,
+locality and context packing on the requested pairs. All pairs must fit one
+batch together. Exact review follows the normal release and toolset gates.
+Batch numbering, store generation and unrelated packing changes have no bearing
+on the evidence fingerprints. A fingerprint covers both endpoint facts,
+including full source quotes, redirect targets, referenced entity context and
+open judged diagnostics on either side.
+
+Preview and validation align documents in memory. An invalid or empty request
+leaves the store and open work unchanged. `review-scope-mismatch` reports
+`mismatches` by goal with a machine-readable `reason`. Its `validScope` contains
+the requested entries that still passed individual validation. A preview with
+per-entry mismatches and a nonempty `validScope` also returns `reviewEndpoints`
+for those valid pairs, once per endpoint, when the serialized scope and endpoint
+dictionary fit the serving's context budget. A larger payload omits the endpoint
+dictionary and still returns `validScope` and `mismatches`. The preview reports
+a mismatch and opens no work. A client that accepts the valid subset may pass it
+directly as `reviewScope` in `begin_goals` without a second preview. Opening
+checks readiness, fingerprints, and batch fit again. A stale entry needs a fresh
+`goals({reviewPairs: [...]})` read. When the selection exceeds the batch budget,
+every selected ID is reported with `scope-does-not-fit` and the client chooses a
+smaller scope for a new request. All-invalid previews and batch-fit refusals omit
+`reviewEndpoints`.
+If the inputs move while the request is being checked, `review-snapshot-moved`
+leaves no work open. Retry the same scope to check each fingerprint again.
+
+Successful previews and openings return `reviewScope` and `reviewEndpoints`.
+The entries in `reviewScope` and `validScope` follow request order. The opening's
+`goals` rows follow the scheduler's batch order and may appear in a different
+order. Match `reviewScope[].goal` to `goals[].id` by goal ID.
+An opening also returns the regular batch instructions. The endpoint dictionary
+replaces the endpoint copies in the instructions' loaded context. Each entry in
+`reviewScope` refers to its endpoints
+through the pair target in its goal ID. `reviewEndpoints` holds each endpoint
+once, with its full statement and verbatim quotes, or a missing or redirected
+endpoint marker. The opening persists the exact goal set as recoverable work
+before returning its receipt. A successful opening can then persist pending
+document alignment. The work uses the ordinary pair tools and gates.
+
 ## Compilation over MCP
 
 A skill omitted because of the inline limit is not delivered. `load_skill`
@@ -532,13 +581,14 @@ serving; what it claims is a batch:
   compact form exists because a thirty-goal board with forty-five gated bind goals
   once answered with seventy-five thousand characters, most of them hints on goals
   the agent could not claim. A batch id is `b<generation>-<n>`: the
-  generation the board derives from and the batch's index within it. Batch ids are
-  derived with the board, so a commit re-derives both and an id from an earlier
-  generation names nothing. When no goal is open the reply carries the verdict with
-  its counts instead.
-- `begin_goals({batch?, goals?, full?})` claims the named batch, the named goals as
-  one batch when they share a locality and their kinds' executors agree, or (with
-  neither) the next ready batch (the highest ready tier, one locality, filled to the
+  generation the board derives from and an index assigned in that board. An ID in
+  a listing is not a reservation. Opening or closing another batch can change the
+  goals a listed ID names without changing the graph generation. A commit also
+  changes the generation used in newly scheduled IDs. When no goal is open the
+  reply carries the verdict with its counts instead.
+- `begin_goals({batch?, goals?, full?})` opens the named batch on the current board,
+  the entire scheduled batch containing all named `goals`, or (with neither)
+  the next ready batch (the highest ready tier, one locality, filled to the
   context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the
   current board does not hold is refused, and the reply carries the current
   batches so the agent picks again without a second `goals` call. The claim reloads
@@ -553,8 +603,20 @@ serving; what it claims is a batch:
   [`place-anchors`](../compiler/goals/place-anchors.md) goal carries the document's
   alignment proposals in its loaded set; a
   [`reconcile-section`](../compiler/goals/reconcile-section.md) goal stays blocked
-  while its document has pending alignment. The serving's toolset for the batch is
+  while its document has pending alignment. Ordinary structured opening rows for
+  these two kinds also carry `change` from the goal on the opening snapshot. A
+  `place-anchors` row includes `alignmentProposals` for its target document. Each
+  proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate
+  has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.
+  A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
+  `change.staleAnchors` that still have a reevaluation flag. A flagged quote can
+  already locate. An empty `pendingReevaluation` array means no flagged anchors
+  in that goal. Workspace serving set-qualifies `change.anchors`,
+  `change.staleAnchors`, `alignmentProposals[].anchor`, and `pendingReevaluation`.
+  Proposal text, section references, and dirty lines retain their exact values.
+  Packaged bridge openings carry goal IDs only. The serving's toolset for the batch is
   the union of its goal kinds' [toolsets](../compiler/sessions.md#toolsets).
+  [Exact pair review scope](#exact-pair-review-scope) is available by explicit selection.
 - The write tools stage into the changeset, validated by the same
   [gates](../compiler/graph.md#validation-gates) a session faces, scoped to the
   batch's locality the same way. A mutating reply previews the goals the mutation
@@ -580,7 +642,9 @@ serving; what it claims is a batch:
   `next` naming the next ready batch by id with its goals, and a `ratificationNote`
   when the commit landed derived facts, saying how many ratify goals they opened and
   that they wait on a human (a session once watched the blocked count climb from 17 to
-  46 across three criteria batches with no word why). `beginNext: true` claims
+  46 across three criteria batches with no word why). The opened goals and the
+  suggested next batch can come from the same board snapshot. A later claim
+  checks the current board. `beginNext: true` claims
   that batch in the same call and carries its `instructions` and `package` in the
   reply, saving a round trip per batch; the default reply only names it. A `beganNote`
   beside the claim says that `abandon_goals` releases the batch untouched, since a

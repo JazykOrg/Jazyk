@@ -1105,7 +1105,7 @@ impl GoalKind for ReconcileSection {
     fn prompt(&self) -> &'static str {
         include_str!(concat!(
             env!("OUT_DIR"),
-            "/payloads/goals/prompts/goals/reconcile-section.md"
+            "/payloads/goals/prompts/goals/reconcile-section.md.mustache"
         ))
     }
 }

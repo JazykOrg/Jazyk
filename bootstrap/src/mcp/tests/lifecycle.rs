@@ -1,5 +1,254 @@
 use super::*;
 
+fn anchor_opening_fixture(
+    tag: &str,
+    docs: &[(&str, &str)],
+) -> (std::path::PathBuf, crate::document_sets::Workspace, Store) {
+    let dir = bare_dir(tag);
+    let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+    let project = workspace.resolve(Some("ds_main")).unwrap();
+    let mut store = Store::load(&project.out);
+    store.status.generation = 7;
+    for &(doc, text) in docs {
+        crate::vfs::write(dir.join(doc), text).unwrap();
+        let sections = crate::md::parse_sections(text);
+        store.docs.insert(
+            doc.into(),
+            crate::model::DocRecord {
+                content_hash: crate::model::hash_hex(text),
+                coverage: sections
+                    .keys()
+                    .map(|section| {
+                        (
+                            section.clone(),
+                            crate::model::Coverage {
+                                state: "covered".into(),
+                                note: None,
+                                claimed_by: None,
+                            },
+                        )
+                    })
+                    .collect(),
+                sections,
+            },
+        );
+    }
+    crate::board::tests::control_auto().save(&project.out);
+    (dir, workspace, store)
+}
+
+fn workspace_anchor_opening(
+    workspace: &crate::document_sets::Workspace,
+    goal: &str,
+    packaged: bool,
+) -> Value {
+    let project = workspace.files_project();
+    let out = project.out.clone();
+    let server = McpServer::with_bridge(
+        project,
+        out,
+        vec!["compile".into()],
+        false,
+        BridgeFlags {
+            packaged,
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let call = |name: &str, arguments: Value| {
+        let reply = server
+            .handle("tools/call", &json!({"name": name, "arguments": arguments}))
+            .unwrap();
+        assert_ne!(reply["isError"], true, "{reply}");
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let opened = call("begin_goals", json!({"goals": [goal]}));
+    call(
+        "abandon_goals",
+        json!({"setId":"ds_main","reason":"Test complete"}),
+    );
+    opened
+}
+
+#[test]
+fn begin_goals_exposes_document_alignment_proposals_verbatim() {
+    use crate::model::{AnchorCandidate, AnchorProposal, DocAlignment};
+
+    let (dir, workspace, mut store) = anchor_opening_fixture(
+        "opening-alignment-evidence",
+        &[
+            ("docs/a.md", "# A\n\nreq:literal\n"),
+            ("docs/b.md", "# B\n\nOther prose.\n"),
+        ],
+    );
+    // Both documents have pending proposals. Opening A must render its own block.
+    for (doc, section, anchor, generation) in [
+        ("docs/a.md", "/a", "req:a", 6),
+        ("docs/b.md", "/b", "req:b", 7),
+    ] {
+        store.status.alignment.push(DocAlignment {
+            doc: doc.into(),
+            changes: Vec::new(),
+            proposals: vec![AnchorProposal {
+                anchor: anchor.into(),
+                from: format!("{doc}#{section}/old"),
+                quote: "req:literal".into(),
+                excerpt: "ent:literal".into(),
+                candidates: vec![AnchorCandidate {
+                    section: format!("{doc}#{section}"),
+                    similarity: 0.75,
+                    quote_locates: false,
+                    nearest: Some("view:literal".into()),
+                    excerpt: "crit:literal".into(),
+                }],
+            }],
+        });
+        crate::board::tests::record(
+            &mut store,
+            generation,
+            crate::store::CHANGE_ALIGNMENT_PENDING,
+            doc,
+            "alignment",
+            json!({"proposals":[anchor]}),
+        );
+    }
+    store.save_for_test();
+
+    let goal = "g:ds_main::place-anchors:docs/a.md";
+    let opened = workspace_anchor_opening(&workspace, goal, false);
+    let row = opened["goals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["id"] == goal)
+        .unwrap();
+    assert_eq!(
+        row["change"],
+        json!({"proposals": 1, "ops": {}, "anchors": ["req:ds_main::a"]})
+    );
+    let mut expected = json!(store.status.alignment[0].proposals);
+    expected[0]["anchor"] = json!("req:ds_main::a");
+    assert_eq!(row["alignmentProposals"], expected);
+    assert!(row.get("pendingReevaluation").is_none());
+
+    let packaged = workspace_anchor_opening(&workspace, goal, true);
+    let ids = packaged["goals"].as_array().unwrap();
+    assert!(ids.iter().all(Value::is_string));
+    assert!(ids.contains(&json!(goal)));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn begin_goals_exposes_pending_reevaluation_for_its_section() {
+    use crate::model::{Requirement, SourceRef};
+
+    let doc = "docs/a.md";
+    let (dir, workspace, mut store) = anchor_opening_fixture(
+        "opening-reevaluation-evidence",
+        &[(doc, "# A\n\nreq:literal\n\n## Other\n\nreq:elsewhere\n")],
+    );
+    // The first same-ID source already locates after placement. The second is
+    // stale by quote alone. The third owes reevaluation in another section.
+    for (id, section, quote) in [
+        ("req:flagged", "/a", "req:literal"),
+        ("req:stale", "/a", "req:missing"),
+        ("req:other", "/a/other", "req:elsewhere"),
+    ] {
+        store.graph.requirements.insert(
+            id.into(),
+            Requirement {
+                statement: format!("Statement for {id}."),
+                sources: vec![SourceRef {
+                    doc: doc.into(),
+                    section: section.into(),
+                    quote: quote.into(),
+                }],
+                ..Default::default()
+            },
+        );
+    }
+    assert!(store.quote_locates(doc, "/a", "req:literal"));
+    assert!(!store.quote_locates(doc, "/a", "req:missing"));
+    store.status.reevaluate = vec!["req:flagged".into(), "req:other".into()];
+    crate::board::tests::record(
+        &mut store,
+        7,
+        crate::store::CHANGE_SECTION_DIRTY,
+        "docs/a.md#/a",
+        "section",
+        json!({"added":1,"addedLines":["req:literal"],"removed":1,"removedLines":["req:missing"]}),
+    );
+    store.save_for_test();
+
+    let goal = "g:ds_main::reconcile-section:docs/a.md#/a";
+    let opened = workspace_anchor_opening(&workspace, goal, false);
+    let row = opened["goals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["id"] == goal)
+        .unwrap();
+    assert_eq!(
+        row["change"]["staleAnchors"],
+        json!(["req:ds_main::flagged", "req:ds_main::stale"])
+    );
+    assert_eq!(row["pendingReevaluation"], json!(["req:ds_main::flagged"]));
+    assert_eq!(row["change"]["dirty"]["addedLines"], json!(["req:literal"]));
+    assert_eq!(
+        row["change"]["dirty"]["removedLines"],
+        json!(["req:missing"])
+    );
+    assert!(row.get("alignmentProposals").is_none());
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn done_rechecks_compile_release_for_open_reconcile_batch() {
+    let dir = bare_dir("done-rechecks-release");
+    crate::vfs::write(dir.join("docs/a.md"), "# A\n\nNavigation index.\n").unwrap();
+    let project = crate::document_sets::Workspace::load(&dir)
+        .unwrap()
+        .resolve(Some("ds_main"))
+        .unwrap();
+    let out = project.out.clone();
+    let mut control = crate::control::Control::load(&project, &out);
+    control.compile = "manual".into();
+    control.save(&out);
+    crate::control::release(&project, &out, Some("compile"));
+    let server = McpServer::new(project.clone(), out.clone(), vec!["compile".into()], false);
+    let opened = server.begin_goals(&json!({"arguments": {}}));
+    assert!(opened["error"].is_null(), "{opened}");
+    let section = "docs/a.md#/a";
+    let goal = format!("g:reconcile-section:{section}");
+    {
+        let mut guard = server.open.lock().unwrap();
+        let batch = guard.as_mut().unwrap();
+        assert_eq!(batch.goals.len(), 1);
+        assert_eq!(batch.goals[0].id, goal);
+        batch
+            .session
+            .dispatch(
+                "set_coverage",
+                &json!({"section":section, "state":"non-normative", "note":"Navigation."}),
+            )
+            .unwrap();
+    }
+    let generation = crate::store::read_generation(&out);
+    let mut control = crate::control::Control::load(&project, &out);
+    assert!(control.released.compile.remove("docs/a.md").is_some());
+    control.save(&out);
+    let refused = server.done_batch(&json!({"arguments": {
+        "summary":"Recorded navigation coverage.",
+        "goals":[{"goal":goal,"justification":"The section is a navigation index and is marked non-normative."}],
+    }}));
+    assert_eq!(refused["error"]["rule"], "awaiting-release", "{refused}");
+    assert_eq!(refused["error"]["goals"], json!([goal]));
+    assert_eq!(crate::store::read_generation(&out), generation);
+    assert!(server.open.lock().unwrap().is_some());
+    server.abandon_goals(&json!({"arguments": {"reason":"test"}}));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn deferred_skills_are_only_marked_delivered_after_their_payload_is_read() {
     let dir = bare_dir("deferred-skill-delivery");
@@ -38,6 +287,39 @@ fn deferred_skills_are_only_marked_delivered_after_their_payload_is_read() {
         instructions.contains("Skills not inlined"),
         "{instructions}"
     );
+    let named = McpServer::with_bridge(
+        project.clone(),
+        project.out.clone(),
+        vec!["compile".into()],
+        true,
+        BridgeFlags {
+            ephemeral: true,
+            ..Default::default()
+        },
+    );
+    let goal_ids: Vec<&str> = opening["goals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|goal| goal["id"].as_str().unwrap())
+        .collect();
+    let named_call = |name: &str, args: Value| {
+        let reply = named
+            .handle("tools/call", &json!({"name": name, "arguments": args}))
+            .unwrap();
+        assert_ne!(reply["isError"], true, "{reply}");
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let named_opening = named_call("begin_goals", json!({"goals": goal_ids}));
+    assert_eq!(named_opening["goals"], opening["goals"]);
+    let named_instructions = named_opening["instructions"].as_str().unwrap();
+    let automatic_pointer = instructions.lines().next().unwrap();
+    assert!(automatic_pointer.contains("extraction"));
+    assert_eq!(named_instructions.lines().next(), Some(automatic_pointer));
+    let named_skill = named_call("load_skill", json!({"name": "extraction"}));
+    named.pause_open_work();
+    drop(named);
+
     assert!(!instructions.contains("extraction (active; delivered earlier)"));
     assert!(!server
         .delivered
@@ -47,6 +329,7 @@ fn deferred_skills_are_only_marked_delivered_after_their_payload_is_read() {
         .contains("extraction"));
     let read = call("load_skill", json!({"name":"extraction"}));
     assert!(read["payload"].as_str().is_some_and(|p| p.len() > 100));
+    assert_eq!(named_skill["payload"], read["payload"]);
     assert!(server
         .delivered
         .lock()
@@ -348,6 +631,17 @@ fn begin_goals_claims_the_next_batch_and_done_wants_marks() {
     control.save(&out);
     let server = McpServer::new(project, out.clone(), vec!["compile".into()], false);
 
+    let empty = server
+        .handle(
+            "tools/call",
+            &json!({"name": "begin_goals", "arguments": {"goals": []}}),
+        )
+        .unwrap();
+    assert_eq!(empty["isError"], true);
+    let error: Value = serde_json::from_str(empty["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(error["error"]["rule"], "empty-goal-selection");
+    assert!(server.open.lock().unwrap().is_none());
+
     let v = server.begin_goals(&json!({"arguments": {}}));
     assert!(v["error"].is_null(), "{}", v);
     // The batch id is b<generation>-<n>: the sync that absorbed the fresh
@@ -611,6 +905,7 @@ fn two_servings_overlap_warn_and_both_commit_with_recorded_overwrite() {
         .contains("commits first"));
     let read = call(&one, "graph_status", json!({}));
     assert_eq!(read["warnings"].as_array().unwrap().len(), 1, "{read}");
+    assert_eq!(read["conflictNotices"], json!([]), "{read}");
     let finish = |server: &McpServer| {
         let goals = server.open.lock().unwrap().as_ref().unwrap().goals.clone();
         let claims = goals
@@ -626,20 +921,19 @@ fn two_servings_overlap_warn_and_both_commit_with_recorded_overwrite() {
     let first = finish(&one);
     assert_eq!(first["committed"], true, "{first}");
     let noticed = call(&two, "graph_status", json!({}));
-    assert!(
-        !noticed["conflictNotices"].as_array().unwrap().is_empty(),
-        "{noticed}"
-    );
+    let notices = noticed["conflictNotices"].as_array().unwrap();
+    assert_eq!(notices.len(), 1, "{noticed}");
+    assert_eq!(notices[0]["generation"], first["generation"]);
+    assert_eq!(notices[0]["workId"], first["workId"]);
+    assert_eq!(notices[0]["targets"], json!(["docs/a.md#/a"]));
+    assert_eq!(notices[0]["overwrites"], json!([]));
     let second = finish(&two);
     assert_eq!(second["committed"], true, "{second}");
     assert!(
         !second["overwrites"].as_array().unwrap().is_empty(),
         "{second}"
     );
-    assert!(
-        !second["conflictNotices"].as_array().unwrap().is_empty(),
-        "{second}"
-    );
+    assert_eq!(second["conflictNotices"], noticed["conflictNotices"]);
     let generation = second["generation"].as_u64().unwrap();
     let entry = crate::goals::read_journal_entry(
         &crate::layout::journal_file(&out, generation),
@@ -672,8 +966,13 @@ fn a_disjoint_changeset_rebases_onto_a_later_commit() {
         "version = 1\n\n[[sets]]\nid = \"ds_main\"\nname = \"Main\"\ndocs = [\"docs/**/*.md\"]\nroots = [\"docs/a.md\", \"docs/b.md\"]\nsource = []\n",
     )
     .unwrap();
-    crate::vfs::write(dir.join("docs/a.md"), "# A\n\nNavigation index.\n").unwrap();
+    crate::vfs::write(
+        dir.join("docs/a.md"),
+        "# A\n\nNavigation index. See [C](c.md).\n",
+    )
+    .unwrap();
     crate::vfs::write(dir.join("docs/b.md"), "# B\n\nAnother index.\n").unwrap();
+    crate::vfs::write(dir.join("docs/c.md"), "# C\n\nLinked details.\n").unwrap();
     let project = crate::document_sets::Workspace::load(&dir)
         .unwrap()
         .resolve(Some("ds_main"))
@@ -711,7 +1010,23 @@ fn a_disjoint_changeset_rebases_onto_a_later_commit() {
     let (one, two) = (make(), make());
     let a_goals = goals_for("docs/a.md");
     let b_goals = goals_for("docs/b.md");
+    let c_goals = goals_for("docs/c.md");
+    assert!(!c_goals.is_empty());
+    let blocked = call(&one, "begin_goals", json!({"goals": c_goals}));
+    assert_eq!(blocked["error"]["rule"], "named-goals-unavailable");
+    let unavailable = &blocked["error"]["unavailableGoals"][0];
+    assert_eq!(unavailable["id"].as_str(), Some(c_goals[0].as_str()));
+    let board = crate::board::Board::compute(&project, &out);
+    let blocker = board.readiness[&c_goals[0]].reason().unwrap();
+    assert_eq!(unavailable["blockedBy"].as_str(), Some(blocker));
     assert!(!a_goals.is_empty() && !b_goals.is_empty());
+    let split = call(
+        &one,
+        "begin_goals",
+        json!({"goals": [&a_goals[0], &b_goals[0]]}),
+    );
+    assert_eq!(split["error"]["rule"], "no-ready-batch");
+    assert!(one.open.lock().unwrap().is_none());
     let a = call(&one, "begin_goals", json!({"goals": a_goals}));
     let b = call(&two, "begin_goals", json!({"goals": b_goals}));
     assert!(a["error"].is_null() && b["error"].is_null(), "{a} {b}");
@@ -796,6 +1111,320 @@ fn one_serving_holds_several_open_batches_and_calls_name_theirs() {
         .unwrap();
     assert!(done["inputSchema"]["properties"]["batch"].is_object());
     crate::vfs::remove_dir_all(&dir).ok();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn native_work_events_read_latest_and_recover_a_partial_tail() {
+    use crate::open_work as work;
+    use std::io::Write;
+
+    let dir = bare_dir("native-work-event-tail");
+    let lock = work::Lock::acquire(&dir).unwrap();
+    let mut record =
+        work::create(&dir, "owner", json!({}), json!({"body": "x".repeat(24576)})).unwrap();
+    let events = dir
+        .join("local/open")
+        .join(&record.receipt.id)
+        .join("events.jsonl");
+    // A full event supersedes history. The native reader only decodes that event.
+    let mut complete = b"unreadable prior history\n".to_vec();
+    complete.extend(std::fs::read(&events).unwrap());
+    std::fs::write(&events, &complete).unwrap();
+    let append = |bytes: &[u8]| {
+        std::fs::OpenOptions::new()
+            .append(true)
+            .open(&events)
+            .unwrap()
+            .write_all(bytes)
+            .unwrap();
+    };
+    append(&vec![0xff; 24577]);
+    let recovered = work::read(&dir, &record.receipt.id).unwrap();
+    assert_eq!(recovered.sequence, 0);
+    assert_eq!(recovered.payload, record.payload);
+    assert!(work::save(&dir, &mut record, Some(8)).is_err());
+    assert!(std::fs::read(&events).unwrap().ends_with(&[0xff]));
+    record.receipt.epoch += 1;
+    work::save(&dir, &mut record, Some(0)).unwrap();
+    let repaired = std::fs::read(&events).unwrap();
+    assert!(repaired.starts_with(&complete));
+    assert_eq!(repaired.iter().filter(|byte| **byte == b'\n').count(), 3);
+    assert!(!repaired.contains(&0xff));
+    let latest = work::read(&dir, &record.receipt.id).unwrap();
+    assert_eq!(latest.sequence, 1);
+    assert_eq!(latest.receipt.epoch, record.receipt.epoch);
+
+    record.state = "committed".into();
+    record.result = json!({"committed": true});
+    record.payload = Value::Null;
+    work::save(&dir, &mut record, Some(1)).unwrap();
+    let closed = work::read(&dir, &record.receipt.id).unwrap();
+    assert_eq!(closed.sequence, 2);
+    assert_eq!(closed.result, record.result);
+    assert!(closed.payload.is_null());
+    assert_eq!(
+        std::fs::read(&events)
+            .unwrap()
+            .iter()
+            .filter(|byte| **byte == b'\n')
+            .count(),
+        1
+    );
+
+    append(b"bad record\n");
+    assert!(work::read(&dir, &record.receipt.id)
+        .unwrap_err()
+        .starts_with("open-work-corrupt:"));
+    std::fs::write(&events, b"unterminated").unwrap();
+    assert!(work::read(&dir, &record.receipt.id)
+        .unwrap_err()
+        .contains("no complete event"));
+    drop(lock);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn native_heartbeat_renews_only_the_lease() {
+    use crate::open_work as work;
+
+    let dir = bare_dir("native-compact-heartbeat");
+    let lock = work::Lock::acquire(&dir).unwrap();
+    let mutation = json!({"op": "update_entity", "id": "ent:example"});
+    let mut record = work::create(
+        &dir,
+        "owner",
+        json!({}),
+        json!({"session": {"staged": [mutation]}, "body": "x".repeat(16384)}),
+    )
+    .unwrap();
+    record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
+    work::save(&dir, &mut record, Some(0)).unwrap();
+    let work_dir = dir.join("local/open").join(&record.receipt.id);
+    let files = [
+        work_dir.join("events.jsonl"),
+        work_dir.join("manifest.yaml"),
+        dir.join("local/journal/open-work.jsonl"),
+    ]
+    .map(|path| {
+        let bytes = std::fs::read(&path).unwrap();
+        (path, bytes)
+    });
+
+    assert!(work::renew_native_lease(&dir, &record.receipt, || true).is_err());
+    let lease = work_dir.join("lease.json");
+    assert!(!lease.exists());
+    for _ in 0..3 {
+        work::renew_native_lease(&dir, &record.receipt, || false).unwrap();
+    }
+    let lease_bytes = std::fs::read(&lease).unwrap();
+    assert!(lease_bytes.len() < 256);
+    let renewed = work::list(&dir).unwrap().pop().unwrap();
+    assert!(renewed.active());
+    assert!(renewed.heartbeat_at > record.heartbeat_at);
+    assert!(renewed.expires_at > record.expires_at);
+    let mut expected = record.clone();
+    expected.heartbeat_at = renewed.heartbeat_at;
+    expected.expires_at = renewed.expires_at;
+    assert_eq!(json!(renewed), json!(expected));
+    for (path, bytes) in files {
+        assert_eq!(std::fs::read(path).unwrap(), bytes);
+    }
+
+    // An interrupted replacement leaves the published lease readable.
+    let temp = work_dir.join(format!(".lease.json.{}.tmp", crate::sys::process_id()));
+    std::fs::write(&temp, b"{").unwrap();
+    assert_eq!(
+        work::read(&dir, &record.receipt.id).unwrap().expires_at,
+        renewed.expires_at
+    );
+    // An unpublished lease has no effect, even if its bytes form a complete record.
+    std::fs::write(temp, lease_bytes).unwrap();
+    std::fs::write(lease, b"{").unwrap();
+    assert_eq!(
+        work::read(&dir, &record.receipt.id).unwrap().expires_at,
+        record.expires_at
+    );
+    drop(lock);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn native_heartbeat_lease_is_fenced_by_full_events_and_owner_epoch() {
+    use crate::open_work as work;
+
+    let dir = bare_dir("native-compact-heartbeat-fence");
+    let lock = work::Lock::acquire(&dir).unwrap();
+    let mut record = work::create(&dir, "old-owner", json!({}), json!({})).unwrap();
+    record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
+    work::save(&dir, &mut record, Some(0)).unwrap();
+    let old_receipt = record.receipt.clone();
+    work::renew_native_lease(&dir, &old_receipt, || false).unwrap();
+    let lease = dir
+        .join("local/open")
+        .join(&old_receipt.id)
+        .join("lease.json");
+    let old_lease = std::fs::read(&lease).unwrap();
+
+    let sequence = record.sequence;
+    record.expires_at = 0;
+    work::save(&dir, &mut record, Some(sequence)).unwrap();
+    let expired = work::read(&dir, &old_receipt.id).unwrap();
+    assert_eq!(expired.expires_at, 0);
+    assert!(!expired.active());
+    assert!(work::renew_native_lease(&dir, &old_receipt, || false).is_err());
+    assert_eq!(std::fs::read(&lease).unwrap(), old_lease);
+
+    let sequence = record.sequence;
+    record.receipt.epoch += 1;
+    record.receipt.owner = "new-owner".into();
+    record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
+    work::save(&dir, &mut record, Some(sequence)).unwrap();
+    // Match the sequence and keep the old epoch to exercise the epoch fence alone.
+    let mut stale: Value = serde_json::from_slice(&old_lease).unwrap();
+    stale["sequence"] = json!(record.sequence);
+    std::fs::write(&lease, stale.to_string()).unwrap();
+    assert_eq!(
+        work::read(&dir, &record.receipt.id).unwrap().expires_at,
+        record.expires_at
+    );
+    assert!(work::renew_native_lease(&dir, &old_receipt, || false).is_err());
+    let mut wrong_owner = record.receipt.clone();
+    wrong_owner.owner = old_receipt.owner;
+    assert!(work::renew_native_lease(&dir, &wrong_owner, || false).is_err());
+    work::renew_native_lease(&dir, &record.receipt, || false).unwrap();
+    let renewed = work::read(&dir, &record.receipt.id).unwrap();
+    assert!(renewed.expires_at > record.expires_at);
+
+    let sequence = record.sequence;
+    record.state = "discarded".into();
+    record.payload = Value::Null;
+    work::save(&dir, &mut record, Some(sequence)).unwrap();
+    stale["sequence"] = json!(record.sequence);
+    stale["epoch"] = json!(record.receipt.epoch);
+    stale["heartbeatAt"] = json!(renewed.heartbeat_at);
+    stale["expiresAt"] = json!(renewed.expires_at);
+    std::fs::write(&lease, stale.to_string()).unwrap();
+    let closed = work::read(&dir, &record.receipt.id).unwrap();
+    assert_eq!(closed.state, "discarded");
+    assert_eq!(closed.expires_at, record.expires_at);
+    assert!(!closed.active());
+    assert!(work::renew_native_lease(&dir, &record.receipt, || false).is_err());
+    drop(lock);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn native_heartbeat_retries_busy_lock_without_reviving_work() {
+    use crate::mcp::open_work::native_heartbeat_tick;
+    use crate::open_work as work;
+
+    let dir = bare_dir("native-heartbeat-busy");
+    let lock = work::Lock::acquire(&dir).unwrap();
+    let mut record = work::create(&dir, "owner", json!({}), json!({})).unwrap();
+    record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
+    work::save(&dir, &mut record, Some(0)).unwrap();
+    let receipt = record.receipt.clone();
+    assert!(native_heartbeat_tick(&dir, &receipt, || false));
+    assert_eq!(
+        work::read(&dir, &receipt.id).unwrap().expires_at,
+        record.expires_at
+    );
+    assert!(!native_heartbeat_tick(&dir, &receipt, || true));
+    drop(lock);
+
+    let checks = std::cell::Cell::new(0);
+    assert!(!native_heartbeat_tick(&dir, &receipt, || {
+        checks.set(checks.get() + 1);
+        checks.get() == 2
+    }));
+    assert_eq!(checks.get(), 2);
+    assert_eq!(
+        work::read(&dir, &receipt.id).unwrap().expires_at,
+        record.expires_at
+    );
+    assert!(native_heartbeat_tick(&dir, &receipt, || false));
+    let renewed = work::read(&dir, &receipt.id).unwrap();
+    assert_eq!(renewed.sequence, record.sequence);
+    assert!(renewed.expires_at > record.expires_at);
+
+    let lock = work::Lock::acquire(&dir).unwrap();
+    let sequence = record.sequence;
+    record.expires_at = crate::sys::now_unix();
+    work::save(&dir, &mut record, Some(sequence)).unwrap();
+    assert!(native_heartbeat_tick(&dir, &receipt, || false));
+    drop(lock);
+    assert!(!native_heartbeat_tick(&dir, &receipt, || false));
+    let expired = work::read(&dir, &receipt.id).unwrap();
+    assert_eq!(expired.sequence, record.sequence);
+    assert!(!expired.active());
+
+    std::fs::create_dir_all(dir.join("broken/local/.open.lock")).unwrap();
+    assert!(!native_heartbeat_tick(
+        &dir.join("broken"),
+        &receipt,
+        || false
+    ));
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn native_work_replay_takes_precedence_over_the_lease() {
+    use crate::open_work as work;
+
+    let dir = bare_dir("native-heartbeat-replay");
+    let lock = work::Lock::acquire(&dir).unwrap();
+    let mut record = work::create(&dir, "owner", json!({}), json!({"staged": true})).unwrap();
+    record.expires_at = crate::sys::now_unix() + crate::limits::OPEN_WORK_TTL_SECS / 2;
+    work::save(&dir, &mut record, Some(0)).unwrap();
+    work::renew_native_lease(&dir, &record.receipt, || false).unwrap();
+    let work_dir = dir.join("local/open").join(&record.receipt.id);
+    let lease = std::fs::read(work_dir.join("lease.json")).unwrap();
+    let events = std::fs::read(work_dir.join("events.jsonl")).unwrap();
+
+    let entry = crate::model::JournalEntry {
+        work_id: Some(record.receipt.id.clone()),
+        build: "replay-test".into(),
+        generation: 1,
+        overwrites: vec![json!({"field": "title"})],
+        ..Default::default()
+    };
+    std::fs::write(
+        crate::layout::journal_file(&dir, 1),
+        serde_norway::to_string(&entry).unwrap(),
+    )
+    .unwrap();
+    std::fs::write(crate::layout::build_file(&dir), "generation: 1\n").unwrap();
+    let pending = dir.join("local/pending-commit.json");
+    std::fs::write(&pending, b"{}").unwrap();
+    let in_flight = work::read(&dir, &record.receipt.id).unwrap();
+    assert!(in_flight.active());
+    assert!(in_flight.expires_at > record.expires_at);
+
+    std::fs::remove_file(pending).unwrap();
+    let replayed = work::read(&dir, &record.receipt.id).unwrap();
+    assert_eq!(replayed.state, "committed");
+    assert_eq!(replayed.sequence, record.sequence);
+    assert_eq!(replayed.expires_at, record.expires_at);
+    assert_eq!(
+        replayed.result,
+        json!({
+            "committed": true, "generation": 1, "workId": record.receipt.id,
+            "overwrites": entry.overwrites, "replayed": true,
+        })
+    );
+    assert!(work::renew_native_lease(&dir, &record.receipt, || false).is_err());
+    assert_eq!(std::fs::read(work_dir.join("lease.json")).unwrap(), lease);
+    assert_eq!(
+        std::fs::read(work_dir.join("events.jsonl")).unwrap(),
+        events
+    );
+    drop(lock);
+    crate::vfs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

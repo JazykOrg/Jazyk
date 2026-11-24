@@ -61,7 +61,9 @@ When an enumeration selects opaque inputs, the membership quote includes the lin
 
 ## Obligation identity
 
-Search existing requirements before creating one. One obligation has one id and
-all supporting `sources`. Attach a matching source with `add_requirement_source`.
+Before creating a requirement, use `search` to find relevant entities by name or
+alias. `search` accepts entity and view kinds, not requirements. Use `get_entity`
+to inspect the entities' requirement IDs and statements. One obligation has one
+ID and all supporting `sources`. Attach a matching source with `add_requirement_source`.
 Quotes may span consecutive sentences within one section. Remove only obsolete
 locations. Merge duplicate obligations with `merge_requirements`, preserving sources.

@@ -1,4 +1,112 @@
 use super::*;
+use crate::model::SourceRef;
+use std::path::Path;
+
+fn select_requirement_source<'a>(
+    sources: &'a [SourceRef],
+    args: &Value,
+) -> Result<Option<&'a SourceRef>, Value> {
+    let section = args["section"].as_str();
+    let quote = args["quote"].as_str();
+    if section.is_none() && quote.is_none() && sources.len() <= 1 {
+        return Ok(sources.first());
+    }
+    let mut matches = sources.iter().filter(|source| {
+        section.is_some_and(|section| section == format!("{}#{}", source.doc, source.section))
+            && quote.is_none_or(|quote| quote == source.quote)
+    });
+    if let Some(source) = matches.next() {
+        if matches.next().is_none() {
+            return Ok(Some(source));
+        }
+    }
+    Err(json!({"error": {
+        "rule": "source-selection-required",
+        "message": "Select one source with section (doc#section) and its exact quote if the section has several sources.",
+        "sources": sources
+    }}))
+}
+
+fn source_prose_edit(root: &Path, source: &SourceRef, new_text: &str) -> Result<ProseEdit, Value> {
+    let file = root.join(&source.doc);
+    let old_full = crate::vfs::read_to_string(&file).map_err(
+        |e| json!({"error": {"rule": "read-failed", "message": format!("{}: {}", source.doc, e)}}),
+    )?;
+    let stale = || {
+        json!({"error": {"rule": "stale-anchor", "message": format!(
+            "the requirement's quote no longer locates in {}#{}; compile first",
+            source.doc, source.section
+        )}})
+    };
+    let sections = crate::md::parse_document_checked(&file, &old_full).map_err(|_| stale())?;
+    let section = sections.get(&source.section).ok_or_else(stale)?;
+    let [first_line, end_line] = section.lines;
+    if first_line >= end_line {
+        return Err(stale());
+    }
+    let mut offsets =
+        std::iter::once(0).chain(old_full.match_indices('\n').map(|(offset, _)| offset + 1));
+    let start = offsets.nth(first_line).ok_or_else(stale)?;
+    let end = offsets
+        .nth(end_line - first_line - 1)
+        .unwrap_or(old_full.len());
+    let body = &old_full[start..end];
+    let (begin, end) = crate::md::locate_bytes(body, &source.quote).ok_or_else(|| {
+        let mut error = stale();
+        error["error"]["message"] = json!(format!(
+            "{}. The section reads:\n{}",
+            error["error"]["message"].as_str().unwrap_or_default(),
+            section.raw
+        ));
+        error
+    })?;
+    if crate::md::locate_bytes(&body[..begin], &source.quote).is_some()
+        || crate::md::locate_bytes(&body[end..], &source.quote).is_some()
+    {
+        return Err(
+            json!({"error": {"rule": "ambiguous-anchor", "message": format!(
+                "the quote occurs more than once in {}#{}; use a more specific source quote",
+                source.doc, source.section
+            )}}),
+        );
+    }
+    let (mut begin, mut end) = (start + begin, start + end);
+    if new_text.is_empty() {
+        let line_start = old_full[..begin].rfind('\n').map_or(0, |offset| offset + 1);
+        let line_end = old_full[end..]
+            .find('\n')
+            .map_or(old_full.len(), |offset| end + offset);
+        if matches!(old_full[line_start..begin].trim(), "" | "-")
+            && old_full[end..line_end].trim().is_empty()
+        {
+            begin = line_start;
+            end = (line_end + 1).min(old_full.len());
+        }
+    }
+    let replacement = if old_full.contains("\r\n") {
+        new_text.replace("\r\n", "\n").replace('\n', "\r\n")
+    } else {
+        new_text.to_string()
+    };
+    let full = format!("{}{}{}", &old_full[..begin], replacement, &old_full[end..]);
+    if !new_text.is_empty() {
+        let updated = crate::md::parse_document_checked(&file, &full).map_err(|_| stale())?;
+        if !updated
+            .get(&source.section)
+            .is_some_and(|section| crate::store::text_contains(&section.raw, new_text))
+        {
+            return Err(stale());
+        }
+    }
+    Ok(ProseEdit {
+        doc: source.doc.clone(),
+        section: source.section.clone(),
+        old_text: source.quote.clone(),
+        new_text: new_text.to_string(),
+        old_full,
+        full,
+    })
+}
 
 // ---- the chat tools: dual writes and project setup ----
 // A requirement lives in the prose; a chat edit moves the document and the graph in
@@ -165,12 +273,14 @@ impl McpServer {
         }
     }
 
-    // Validate one graph call through the session gates against a snapshot that
-    // absorbed the edit, then commit the pair.
+    // Validate one graph call through the session gates, then commit the pair.
+    // A removal validates against the original document because it can remove the
+    // selected section itself.
     fn dual_commit(&self, edit: ProseEdit, graph_call: (&str, Value), target: &str) -> Value {
         let (parsed, _) = crate::reconcile::parse_all(&self.project);
-        let mut session = self.chat_session(&parsed, Some(&edit), target);
         let (name, args) = graph_call;
+        let post_edit = (name != "remove_requirement_source").then_some(&edit);
+        let mut session = self.chat_session(&parsed, post_edit, target);
         if let Err(e) = session.dispatch(name, &args) {
             return e.to_value();
         }
@@ -522,59 +632,25 @@ impl McpServer {
         let Some(r) = store.graph.requirements.get(&rid) else {
             return json!({"error": {"rule": "unknown-id", "message": format!("unknown requirement `{}`", rid)}});
         };
-        let selected = r.sources.iter().find(|source| {
-            args["section"]
-                .as_str()
-                .is_some_and(|section| section == format!("{}#{}", source.doc, source.section))
-                && args["quote"]
-                    .as_str()
-                    .is_none_or(|quote| quote == source.quote)
-        });
-        if r.sources.len() > 1 && selected.is_none() {
-            return json!({"error":{"rule":"source-selection-required", "message":"Select a source with section (doc#section) and quote before editing a requirement with multiple locations.", "sources": r.sources}});
-        }
-        let Some(src) = selected.or_else(|| r.sources.first()) else {
-            return json!({"error": {"rule": "not-quoted", "message": format!(
-                "{} has no sentence in the documents yet ({}); ratify or retract it instead of revising prose", rid, crate::session::provenance_line(r))}});
+        let src = match select_requirement_source(&r.sources, args) {
+            Ok(Some(src)) => src,
+            Ok(None) => {
+                return json!({"error": {"rule": "not-quoted", "message": format!(
+                "{} has no sentence in the documents yet ({}); ratify or retract it instead of revising prose", rid, crate::session::provenance_line(r))}})
+            }
+            Err(error) => return error,
         };
-        let (doc, section, old_quote) = (src.doc.clone(), src.section.clone(), src.quote.clone());
+        let edit = match source_prose_edit(&self.project.root, src, new_text) {
+            Ok(edit) => edit,
+            Err(error) => return error,
+        };
         let statement = args["statement"]
             .as_str()
-            .unwrap_or(&r.statement)
-            .to_string();
-        let section_raw = store
-            .docs
-            .get(&doc)
-            .and_then(|d| d.sections.get(&section))
-            .map(|s| s.raw.clone());
+            .filter(|text| !text.trim().is_empty())
+            .unwrap_or(&r.statement);
+        let graph_args = json!({"id": rid, "field": "statement", "value": statement, "source": src, "note": new_text});
         drop(store);
-        let path = self.project.root.join(&doc);
-        let old_full = match crate::vfs::read_to_string(&path) {
-            Ok(t) => t,
-            Err(e) => {
-                return json!({"error": {"rule": "read-failed", "message": format!("{}: {}", doc, e)}})
-            }
-        };
-        let edit = match ProseEdit::locate(
-            &doc,
-            &section,
-            section_raw.as_deref(),
-            &old_full,
-            &old_quote,
-            new_text,
-        ) {
-            Ok(e) => e,
-            Err(_) => {
-                return json!({"error": {"rule": "stale-anchor", "message": format!(
-                    "the requirement's quote no longer locates in {}#{}; compile first, then revise. The section reads:\n{}",
-                    doc, section, section_raw.unwrap_or_default())}})
-            }
-        };
-        self.dual_commit(
-            edit,
-            ("update_requirement", json!({"id": rid, "statement": statement, "section": format!("{}#{}", doc, section), "quote": new_text})),
-            &rid,
-        )
+        self.dual_commit(edit, ("edit_fact", graph_args), &rid)
     }
 
     pub(super) fn add_requirement(&self, args: &Value) -> Value {
@@ -659,59 +735,24 @@ impl McpServer {
         let Some(r) = store.graph.requirements.get(&rid) else {
             return json!({"error": {"rule": "unknown-id", "message": format!("unknown requirement `{}`", rid)}});
         };
-        let selected = r.sources.iter().find(|source| {
-            args["section"]
-                .as_str()
-                .is_some_and(|section| section == format!("{}#{}", source.doc, source.section))
-                && args["quote"]
-                    .as_str()
-                    .is_none_or(|quote| quote == source.quote)
-        });
-        if r.sources.len() > 1 && selected.is_none() {
-            return json!({"error":{"rule":"source-selection-required", "message":"Select a source with section (doc#section) and quote before editing a requirement with multiple locations.", "sources": r.sources}});
-        }
-        let Some(src) = selected.or_else(|| r.sources.first()) else {
-            return json!({"error": {"rule": "not-quoted", "message": format!(
-                "{} has no sentence in the documents ({}); retract the decree or derivation instead", rid, crate::session::provenance_line(r))}});
-        };
-        let (doc, section, old_quote) = (src.doc.clone(), src.section.clone(), src.quote.clone());
-        drop(store);
-        let path = self.project.root.join(&doc);
-        let old_full = match crate::vfs::read_to_string(&path) {
-            Ok(t) => t,
-            Err(e) => {
-                return json!({"error": {"rule": "read-failed", "message": format!("{}: {}", doc, e)}})
+        let src = match select_requirement_source(&r.sources, args) {
+            Ok(Some(src)) => src,
+            Ok(None) => {
+                return json!({"error": {"rule": "not-quoted", "message": format!(
+                "{} has no sentence in the documents ({}); retract the decree or derivation instead", rid, crate::session::provenance_line(r))}})
             }
+            Err(error) => return error,
         };
-        let Some((b, e)) = crate::md::locate_bytes(&old_full, &old_quote) else {
-            return json!({"error": {"rule": "stale-anchor", "message": format!(
-                "the requirement's quote no longer locates in {}; compile first", doc)}});
+        let edit = match source_prose_edit(&self.project.root, src, "") {
+            Ok(edit) => edit,
+            Err(error) => return error,
         };
-        // Take the sentence out; a bullet line loses its marker and trailing newline too.
-        let mut start = b;
-        let line_start = old_full[..b].rfind('\n').map(|i| i + 1).unwrap_or(0);
-        let lead = &old_full[line_start..b];
-        if lead.trim_start().starts_with("- ") || lead.trim().is_empty() {
-            start = line_start;
-        }
-        let mut end = e;
-        if old_full[e..].starts_with('\n') && start == line_start {
-            end = e + 1;
-        }
-        let full = format!("{}{}", &old_full[..start], &old_full[end..]);
-        let edit = ProseEdit {
-            doc,
-            section,
-            old_text: old_quote,
-            new_text: String::new(),
-            full,
-            old_full,
-        };
-        self.dual_commit(
-            edit.clone(),
-            ("remove_requirement_source", json!({"id": rid, "reason": reason, "section": format!("{}#{}", edit.doc, edit.section), "quote": edit.old_text})),
-            &rid,
-        )
+        let graph_args = json!({
+            "id": rid, "reason": reason,
+            "section": format!("{}#{}", src.doc, src.section), "quote": src.quote
+        });
+        drop(store);
+        self.dual_commit(edit, ("remove_requirement_source", graph_args), &rid)
     }
 
     #[cfg(not(target_arch = "wasm32"))]

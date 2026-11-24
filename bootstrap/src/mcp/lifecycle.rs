@@ -1,4 +1,61 @@
 use super::*;
+use std::path::Path;
+
+struct CheckpointBoard {
+    board: crate::board::Board,
+    config_hash: String,
+    doc_hashes: BTreeMap<String, String>,
+    control: crate::control::Control,
+}
+
+impl CheckpointBoard {
+    fn inputs_match(&self, project: &crate::project::Project, out: &Path) -> bool {
+        let _phase = crate::sys::CheckpointTrace::phase("post_commit_input_check");
+        Store::matches_committed_generation(out, self.board.generation)
+            && self.config_hash == project.config_hash
+            && self.control == crate::control::Control::load(project, out)
+            && self.doc_hashes == crate::control::current_doc_hashes(project)
+            && Store::matches_committed_generation(out, self.board.generation)
+    }
+}
+
+// The structured opening carries the same evidence as the session snapshot.
+// Mirrors docs/frontends/mcp.md#compilation-over-mcp.
+fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
+    let mut row = json!({"id": goal.id, "kind": goal.kind, "target": goal.target, "mandatory": goal.mandatory});
+    match goal.kind.as_str() {
+        "place-anchors" => {
+            row["change"] = goal.change.clone();
+            let proposals = store
+                .status
+                .alignment
+                .iter()
+                .find(|block| block.doc == goal.target)
+                .map(|block| block.proposals.as_slice())
+                .unwrap_or_default();
+            row["alignmentProposals"] = json!(proposals);
+        }
+        "reconcile-section" => {
+            row["change"] = goal.change.clone();
+            let pending: Vec<_> = goal.change["staleAnchors"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .filter(|id| {
+                    store
+                        .status
+                        .reevaluate
+                        .iter()
+                        .any(|pending| pending.as_str() == *id)
+                })
+                .collect();
+            row["pendingReevaluation"] = json!(pending);
+        }
+        _ => {}
+    }
+    row
+}
 
 impl McpServer {
     pub(crate) fn unfinished_work(&self) -> Option<Value> {
@@ -103,11 +160,30 @@ impl McpServer {
     }
 
     pub(super) fn begin_goals(&self, params: &Value) -> Value {
-        if let Some(o) = self.open.lock().unwrap().as_ref() {
+        let args = &params["arguments"];
+        let exact = args.get("reviewScope");
+        if exact.is_some() {
+            if let Err(error) = self.exact_review_allowed() {
+                return error;
+            }
+            if args.as_object().is_some_and(|args| {
+                args.keys()
+                    .any(|key| !matches!(key.as_str(), "reviewScope" | "full" | "setId"))
+            }) || args.get("full").is_some_and(|value| !value.is_boolean())
+            {
+                return super::review_scope::bad_request(
+                    "reviewScope is an exclusive selector; full may be a boolean",
+                );
+            }
+        } else if let Some(o) = self.open.lock().unwrap().as_ref() {
             return json!({"error": {"rule": "batch-open", "message": format!(
                 "batch `{}` is already open with {} staged mutation(s); done or abandon_goals first",
                 o.id, o.session.staged.len())}});
         }
+        let exact = match exact.map(super::review_scope::request_items).transpose() {
+            Ok(items) => items,
+            Err(error) => return error,
+        };
         // A scoped serving serves exactly one batch. Once it has committed, the goals
         // now open on the board belong to the next session; say so instead of the
         // wrong-target/stale refusal pair a confused agent bounces between.
@@ -118,13 +194,41 @@ impl McpServer {
             }
         }
         // The snapshot and the board derive from the same synced store.
-        let mut store = Store::load(&self.out);
-        let project = self.current_project();
-        let (parsed, _) = crate::reconcile::parse_all(&project);
-        store.sync_docs(&parsed);
-        let control = crate::control::Control::load(&project, &self.out);
-        let board = crate::board::Board::derive(&store, &project, &control);
-        let args = &params["arguments"];
+        let super::review_scope::ReviewSnapshot {
+            store,
+            project,
+            control,
+            board,
+            pending_docs,
+            inputs,
+        } = if exact.is_some() {
+            match self.review_snapshot() {
+                Ok(snapshot) => snapshot,
+                Err(error) => return error,
+            }
+        } else {
+            let mut store = Store::load(&self.out);
+            let project = self.current_project();
+            let (parsed, _) = crate::reconcile::parse_all(&project);
+            store.sync_docs(&parsed);
+            let control = crate::control::Control::load(&project, &self.out);
+            let board = crate::board::Board::derive(&store, &project, &control);
+            super::review_scope::ReviewSnapshot {
+                store,
+                project,
+                control,
+                board,
+                pending_docs: None,
+                inputs: None,
+            }
+        };
+        let review = match exact
+            .map(|items| super::review_scope::select(&store, &board, &project, items, None))
+            .transpose()
+        {
+            Ok(review) => review,
+            Err(error) => return error,
+        };
         let wanted_batch = args["batch"].as_str();
         let wanted_goals: Vec<String> = args["goals"]
             .as_array()
@@ -162,7 +266,9 @@ impl McpServer {
                 goals,
             })
         });
-        let selected = if let Some(b) = registered.as_ref() {
+        let selected = if let Some(review) = &review {
+            Some(&review.batch)
+        } else if let Some(b) = registered.as_ref() {
             Some(b)
         } else if let Some(bid) = wanted_batch {
             board.batches.iter().find(|b| b.id == bid)
@@ -183,6 +289,26 @@ impl McpServer {
         };
         let Some(batch) = selected else {
             let mut v = board.answer();
+            if wanted_batch.is_none() && !wanted_goals.is_empty() {
+                let unavailable: Vec<Value> = wanted_goals
+                    .iter()
+                    .filter_map(|id| match board.goal(id) {
+                        None => Some(json!({"id": id, "state": "unknown"})),
+                        Some(goal) if !board.open(id) || !board.is_ready(id) => {
+                            Some(board.goal_json(goal))
+                        }
+                        Some(_) => None,
+                    })
+                    .collect();
+                if !unavailable.is_empty() {
+                    v["error"] = json!({
+                        "rule": "named-goals-unavailable",
+                        "message": "some named goals are unavailable; review their state and blockers, then pick ready goals from the current batches",
+                        "unavailableGoals": unavailable,
+                    });
+                    return v;
+                }
+            }
             v["error"] = json!({"rule": "no-ready-batch", "message": match (wanted_batch, wanted_goals.is_empty()) {
                 (Some(b), _) => format!("`{}` is not a batch on the current board; pick from the batches above", b),
                 (None, false) => include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/the-named-goals-do-not-share-one-86eca.md")).to_string(),
@@ -190,7 +316,15 @@ impl McpServer {
             }});
             return v;
         };
-        let batch = batch.clone();
+        let mut batch = batch.clone();
+        if review.is_some() {
+            // This is a live opening, independent of the scheduler's transient ordinals.
+            let mut nonce = [0; 16];
+            if let Err(error) = getrandom::fill(&mut nonce) {
+                return json!({"error":{"rule":"open-work-persistence","message":error.to_string()}});
+            }
+            batch.id = format!("b{}-{}", board.generation, u128::from_le_bytes(nonce));
+        }
         let enabled = self.enabled_tools();
         if let Some(kind) = batch
             .goals
@@ -223,15 +357,13 @@ impl McpServer {
             return json!({"error": {"rule": "awaiting-release", "message": format!(
                 "batch `{}` is awaiting release: `jazyk release compile` (or the GUI) approves it", batch.id)}});
         }
-        if let Err(why) =
-            crate::control::claim_goals(&self.out, &batch.id, &self.worker_id(), &batch.goals)
-        {
-            return json!({"error": {"rule": "store-newer", "message": why}});
-        }
-        // The graph as this batch sees it, for replays (docs/compiler/sessions.md#snapshots).
-        crate::store::snapshot_graph(&self.out, &batch.id);
-        if let Some(h) = self.worker.lock().unwrap().as_mut() {
-            h.refresh(Some(&batch.id));
+        if review.is_none() {
+            if let Err(why) =
+                crate::control::claim_goals(&self.out, &batch.id, &self.worker_id(), &batch.goals)
+            {
+                return json!({"error": {"rule": "store-newer", "message": why}});
+            }
+            self.note_opening(&batch.id);
         }
         let goals: Vec<Goal> = batch
             .goals
@@ -248,7 +380,14 @@ impl McpServer {
         // The assembled prompt and the loaded set, before the store moves into the
         // session. The first batch of a serving ships the agent contract and the
         // skills in full; later batches elide what the agent already saw.
-        let (loaded, mut skills) = crate::session::initial_loaded(&store, &goals);
+        let (loaded, mut skills) = if let Some(review) = &review {
+            match review.initial_context(&store, &goals, self.context_budget) {
+                Ok(context) => context,
+                Err(error) => return error,
+            }
+        } else {
+            crate::session::initial_loaded(&store, &goals)
+        };
         let mut pb = crate::session::ProjectBlock::from_goals(
             &store,
             &board.goals,
@@ -314,11 +453,7 @@ impl McpServer {
                 body
             );
         }
-        {
-            let mut delivered = self.delivered.lock().unwrap();
-            delivered.contract = true;
-            delivered.skills.extend(skills.rendered_names());
-        }
+        let delivered_skills = skills.rendered_names();
         let pinned: BTreeSet<String> = goals.iter().map(|g| g.target.clone()).collect();
         let package = loaded.render_status(&skills.index_line(), skills.rendered_chars(), &pinned);
         let scope = WorkScope::for_batch(&batch.id, &goals);
@@ -333,19 +468,7 @@ impl McpServer {
                     && *t != crate::tools::SPEND_TOOL
             })
             .collect();
-        let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
-        session.loaded = loaded;
-        session.skills = skills;
-        session.gen = self.current_gen_settings();
-        session.lint = self.project.linting.clone();
-        session.caller = self.caller(&kinds.join("+"), &batch.id);
-        let goal_rows: Vec<Value> = goals
-            .iter()
-            .map(|g| {
-                json!({"id": g.id, "kind": g.kind, "target": g.target, "mandatory": g.mandatory})
-            })
-            .collect();
-        let reply = if self.bridge.packaged {
+        let mut reply = if self.bridge.packaged {
             // The bridge already delivered the contract as the session prompt.
             json!({
                 "batch": batch.id,
@@ -353,6 +476,10 @@ impl McpServer {
                 "note": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/changeset-open-stage-findings-with-the-write-a81e7.md")),
             })
         } else {
+            let goal_rows: Vec<_> = goals
+                .iter()
+                .map(|goal| opening_goal_row(goal, &store))
+                .collect();
             json!({
                 "batch": batch.id,
                 "goals": goal_rows,
@@ -365,7 +492,13 @@ impl McpServer {
                 "next": SERVING.get("begin-goals-next"),
             })
         };
-        *self.open.lock().unwrap() = Some(OpenBatch {
+        let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
+        session.loaded = loaded;
+        session.skills = skills;
+        session.gen = self.current_gen_settings();
+        session.lint = self.project.linting.clone();
+        session.caller = self.caller(&kinds.join("+"), &batch.id);
+        let mut opening = OpenBatch {
             work: None,
             heartbeat: None,
             config_hash: project.config_hash.clone(),
@@ -375,14 +508,82 @@ impl McpServer {
             known_open,
             session,
             rounds: 0,
-        });
+        };
+        if let Some(review) = review {
+            let work_lock = match crate::open_work::Lock::acquire(&self.out) {
+                Ok(lock) => lock,
+                Err(error) => return json!({"error":{"rule":"open-work-busy","message":error}}),
+            };
+            let current = self.current_project();
+            if !inputs.is_some_and(|(generation, hashes)| {
+                current.config_hash == project.config_hash
+                    && current.config_error == project.config_error
+                    && crate::control::Control::load(&current, &self.out) == control
+                    && crate::control::current_doc_hashes(&current) == hashes
+                    && Store::matches_committed_generation(&self.out, generation)
+            }) {
+                return json!({"error":{"rule":"review-snapshot-moved","message":"graph, release, or source inputs changed during exact selection; retry the same reviewScope to check each fingerprint again"}});
+            }
+            let worker = self.worker_id();
+            if let Err(why) =
+                crate::control::claim_goals(&self.out, &opening.id, &worker, &batch.goals)
+            {
+                return json!({"error":{"rule":"open-work-persistence","message":why}});
+            }
+            let record = match self.create_work_record(&opening) {
+                Ok(record) => record,
+                Err(error) => {
+                    crate::control::release_lease(&self.out, &opening.id, &worker);
+                    return json!({"error":{"rule":"open-work-persistence","message":error}});
+                }
+            };
+            if let Some((generation, parsed)) = pending_docs {
+                let mut current = Store::load_read_only(&self.out);
+                if current.load_errors.is_empty() && current.status.generation == generation {
+                    current.sync_docs(&parsed);
+                }
+            }
+            drop(work_lock);
+            reply["reviewScope"] = json!(review.scope);
+            reply["reviewEndpoints"] = json!(review.endpoints);
+            reply["workId"] = json!(record.receipt.id);
+            reply["ownerToken"] = json!(record.receipt.owner);
+            reply["epoch"] = json!(record.receipt.epoch);
+            reply["warnings"] = json!([]);
+            reply["conflictNotices"] = json!([]);
+            opening.work = Some(record.receipt);
+            self.work_heartbeat(&mut opening);
+            self.note_opening(&opening.id);
+            // Preserve the previous active batch until the new one is durable.
+            let mut open = self.open.lock().unwrap();
+            if let Some(previous) = open.replace(opening) {
+                self.parked
+                    .lock()
+                    .unwrap()
+                    .insert(previous.id.clone(), previous);
+            }
+        } else {
+            *self.open.lock().unwrap() = Some(opening);
+        }
+        let mut delivered = self.delivered.lock().unwrap();
+        delivered.contract = true;
+        delivered.skills.extend(delivered_skills);
         reply
+    }
+
+    fn note_opening(&self, batch: &str) {
+        // The graph as this batch sees it, for replays (docs/compiler/sessions.md#snapshots).
+        crate::store::snapshot_graph(&self.out, batch);
+        if let Some(h) = self.worker.lock().unwrap().as_mut() {
+            h.refresh(Some(batch));
+        }
     }
 
     // The `done` tool: run the batch gates, commit atomically, re-derive the board,
     // and run the deterministic tail when the board empties.
     // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
     pub(super) fn done_batch(&self, params: &Value) -> Value {
+        let _trace = crate::sys::CheckpointTrace::start();
         if let Some(v) = self.session_complete() {
             return v;
         }
@@ -399,7 +600,8 @@ impl McpServer {
             return v;
         }
         let batch_id = o.id.clone();
-        let mut reply = self.commit_open(&mut o);
+        let mut post_commit_board = None;
+        let mut reply = self.commit_open(&mut o, &mut post_commit_board);
         if !reply["error"].is_null() {
             *open = Some(o);
             return reply;
@@ -409,7 +611,6 @@ impl McpServer {
         // The consumer that empties the board of mandatory work runs the deterministic
         // tail; optional goals stand aside, as blocked ones do.
         // Mirrors docs/frontends/mcp.md#compilation-over-mcp.
-        let board = crate::board::Board::compute(&self.current_project(), &self.out);
         let graph_kinds = crate::board::Board::graph_kinds();
         let mandatory_ready = |b: &crate::board::Board| {
             b.ready_goals()
@@ -417,6 +618,18 @@ impl McpServer {
                 .filter(|g| g.mandatory && graph_kinds.contains(&g.kind.as_str()))
                 .count()
         };
+        let project = self.current_project();
+        let board = post_commit_board
+            .filter(|snapshot| {
+                params["arguments"]["beginNext"].as_bool() != Some(true)
+                    && mandatory_ready(&snapshot.board) > 0
+                    && snapshot.inputs_match(&project, &self.out)
+            })
+            .map(|snapshot| snapshot.board)
+            .unwrap_or_else(|| {
+                let _phase = crate::sys::CheckpointTrace::phase("next_board");
+                crate::board::Board::compute(&project, &self.out)
+            });
         if mandatory_ready(&board) == 0 {
             let mut s2 = Store::load(&self.out);
             let quiet = crate::session::Trace::stderr(crate::session::TraceLevel::Quiet);
@@ -541,15 +754,25 @@ impl McpServer {
     // the resolutions on the journal entry, clear the resolved goals' records,
     // persist the failed goals, un-park, and record the goals the commit opened.
     // Shared by `done` and the ephemeral end-of-input finish.
-    fn commit_open(&self, o: &mut OpenBatch) -> Value {
+    fn commit_open(
+        &self,
+        o: &mut OpenBatch,
+        post_commit_board: &mut Option<CheckpointBoard>,
+    ) -> Value {
+        let initial_load = crate::sys::CheckpointTrace::phase("initial_store_load");
         let current = Store::load(&self.out);
+        drop(initial_load);
         if !current.load_errors.is_empty() {
             return json!({"error":{"rule":"store-unreadable","message":current.load_errors.join("; ")}});
         }
-        let _work_lock = match crate::open_work::Lock::acquire(&self.out) {
+        let lock_wait = crate::sys::CheckpointTrace::phase("open_lock_wait");
+        let work_lock = crate::open_work::Lock::acquire(&self.out);
+        drop(lock_wait);
+        let _work_lock = match work_lock {
             Ok(lock) => lock,
             Err(error) => return json!({"error":{"rule":"open-work-busy","message":error}}),
         };
+        let _lock_held = crate::sys::CheckpointTrace::phase("open_lock_held");
         if let Some(receipt) = &o.work {
             match crate::open_work::read(&self.out, &receipt.id) {
                 Ok(record)
@@ -586,7 +809,12 @@ impl McpServer {
                 }
             }
         }
-        if self.bridge.build_token.is_none() {
+        if self.bridge.build_token.is_none()
+            && o.goals
+                .iter()
+                .any(|goal| crate::board::Board::release_stage(&goal.kind).is_some())
+        {
+            let _phase = crate::sys::CheckpointTrace::phase("release_check");
             let board = crate::board::Board::compute(&self.current_project(), &self.out);
             let gated: Vec<_> = o
                 .goals
@@ -637,7 +865,9 @@ impl McpServer {
         // stays open on the current generation. A writer landing between the check
         // and the commit makes the store refuse `store-moved`, and the check runs
         // again. Mirrors docs/compiler/graph.md#commit-conflicts.
+        let pre_apply_load = crate::sys::CheckpointTrace::phase("pre_apply_store_load");
         let mut s = Store::load(&self.out);
+        drop(pre_apply_load);
         for attempt in 0.. {
             if s.status.generation != since {
                 commit.rebased_from = Some(since);
@@ -647,7 +877,9 @@ impl McpServer {
             if staged.is_empty() && commit.resolved.is_empty() && failed.is_empty() {
                 break;
             }
+            let apply = crate::sys::CheckpointTrace::phase("apply");
             let report = s.apply_with_docs(staged.clone(), &commit, &parsed);
+            drop(apply);
             if report.skipped.len() == 1
                 && report.skipped[0].starts_with("store-moved")
                 && attempt < 4
@@ -711,7 +943,33 @@ impl McpServer {
         if !failed.is_empty() {
             reply["failed"] = json!(failed.iter().map(|(id, _)| id.clone()).collect::<Vec<_>>());
         }
-        let board = crate::board::Board::compute(&self.current_project(), &self.out);
+        let post_commit = crate::sys::CheckpointTrace::phase("post_commit_board");
+        let project = self.current_project();
+        let (board, (ratify_new, doc_hashes, control)) =
+            crate::board::Board::compute_with_committed(
+                &project,
+                &self.out,
+                |store, parsed, control| {
+                    let ratify_new = generation.map_or(0, |generation| {
+                        let build = format!("g{generation}");
+                        store
+                            .graph
+                            .diagnostics
+                            .values()
+                            .filter(|diagnostic| {
+                                diagnostic.rule == "ratification-pending"
+                                    && diagnostic.created.as_deref() == Some(build.as_str())
+                            })
+                            .count()
+                    });
+                    let doc_hashes = parsed
+                        .iter()
+                        .map(|(doc, (hash, _))| (doc.clone(), hash.clone()))
+                        .collect();
+                    (ratify_new, doc_hashes, control.clone())
+                },
+            );
+        drop(post_commit);
         let opened: Vec<OpenedGoal> = board
             .open_goals()
             .iter()
@@ -724,20 +982,6 @@ impl McpServer {
         // Derived facts this commit landed carry ratification proposals: the ratify goals
         // they open wait on a human and swell the blocked count, so the reply says so
         // (docs/frontends/mcp.md#compilation-over-mcp).
-        let ratify_new = generation
-            .map(|g| {
-                let build = format!("g{}", g);
-                Store::load(&self.out)
-                    .graph
-                    .diagnostics
-                    .values()
-                    .filter(|d| {
-                        d.rule == "ratification-pending"
-                            && d.created.as_deref() == Some(build.as_str())
-                    })
-                    .count()
-            })
-            .unwrap_or(0);
         if ratify_new > 0 {
             reply["ratificationNote"] = json!(format!(
                 "{} derived fact(s) this commit landed (criteria, groupings, sub-entities) carry ratification proposals: {} ratify goal(s) wait on a human and join the blocked count; nothing is wrong with them",
@@ -747,10 +991,15 @@ impl McpServer {
         if !opened.is_empty() {
             reply["opened"] = json!(opened.iter().map(|x| x.goal.clone()).collect::<Vec<_>>());
             if let Some(g) = generation {
-                let mut s2 = Store::load(&self.out);
-                s2.record_opened_goals(g, opened);
+                s.record_opened_goals(g, opened);
             }
         }
+        *post_commit_board = Some(CheckpointBoard {
+            board,
+            config_hash: project.config_hash,
+            doc_hashes,
+            control,
+        });
         reply
     }
 

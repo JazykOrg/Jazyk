@@ -45,9 +45,12 @@ impl Record {
         self.state == "open" && self.expires_at > crate::sys::now_unix()
     }
     pub fn check(&self, receipt: &Receipt) -> Result<(), String> {
+        self.check_at(receipt, crate::sys::now_unix())
+    }
+    fn check_at(&self, receipt: &Receipt, now: u64) -> Result<(), String> {
         if self.version != 1
             || self.state != "open"
-            || !self.active()
+            || self.expires_at <= now
             || self.receipt.epoch != receipt.epoch
             || self.receipt.owner != receipt.owner
         {
@@ -88,6 +91,16 @@ pub(crate) struct Lock {
 }
 impl Lock {
     pub fn acquire(out: &Path) -> Result<Self, String> {
+        Self::acquire_inner(out, true)?
+            .ok_or_else(|| "open-work-busy: metadata lock timed out".into())
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn try_acquire(out: &Path) -> Result<Option<Self>, String> {
+        Self::acquire_inner(out, false)
+    }
+
+    fn acquire_inner(out: &Path, wait: bool) -> Result<Option<Self>, String> {
         #[cfg(not(target_arch = "wasm32"))]
         if !crate::vfs::is_scoped() {
             crate::vfs::create_dir_all(out.join("local")).map_err(|e| e.to_string())?;
@@ -102,22 +115,23 @@ impl Lock {
             loop {
                 match fs2::FileExt::try_lock_exclusive(&file) {
                     Ok(()) => break,
-                    Err(e)
-                        if e.kind() == std::io::ErrorKind::WouldBlock
-                            && start.elapsed().as_secs() < crate::limits::STORE_LOCK_WAIT_SECS =>
-                    {
-                        std::thread::sleep(std::time::Duration::from_millis(10))
+                    Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                        if !wait || start.elapsed().as_secs() >= crate::limits::STORE_LOCK_WAIT_SECS
+                        {
+                            return Ok(None);
+                        }
+                        std::thread::sleep(std::time::Duration::from_millis(10));
                     }
                     Err(e) => return Err(format!("open-work-busy: {e}")),
                 }
             }
-            return Ok(Self { _file: Some(file) });
+            return Ok(Some(Self { _file: Some(file) }));
         }
-        let _ = out;
-        Ok(Self {
+        let _ = (out, wait);
+        Ok(Some(Self {
             #[cfg(not(target_arch = "wasm32"))]
             _file: None,
-        })
+        }))
     }
 }
 
@@ -131,6 +145,18 @@ pub fn read(out: &Path, id: &str) -> Result<Record, String> {
             .ok_or("unknown open work")?;
         let record: Record = serde_json::from_value(meta).map_err(|e| e.to_string())?;
         return completed_from_journal(out, record);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        let record = read_native_event(&p.join("events.jsonl"))?;
+        if record.receipt.id != id {
+            return Err("open-work-corrupt: event work ID does not match its directory".into());
+        }
+        let mut record = completed_from_journal(out, record)?;
+        if record.state == "open" {
+            apply_native_lease(&p, &mut record)?;
+        }
+        return Ok(record);
     }
     let data = crate::vfs::read_to_string(p.join("events.jsonl")).map_err(|e| e.to_string())?;
     let mut last = None;
@@ -149,6 +175,44 @@ pub fn read(out: &Path, id: &str) -> Result<Record, String> {
         out,
         last.ok_or_else(|| "open-work-corrupt: no complete event".to_string())?,
     )
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn complete_event_boundary(file: &mut std::fs::File, mut end: u64) -> std::io::Result<u64> {
+    use std::io::{Read, Seek, SeekFrom};
+
+    const CHUNK_SIZE: usize = 8192;
+    let mut chunk = Vec::with_capacity(CHUNK_SIZE);
+    while end != 0 {
+        let len = end.min(CHUNK_SIZE as u64);
+        let start = end - len;
+        file.seek(SeekFrom::Start(start))?;
+        // A reader without the metadata lock may see the torn tail being truncated.
+        chunk.clear();
+        (&mut *file).take(len).read_to_end(&mut chunk)?;
+        if let Some(index) = chunk.iter().rposition(|byte| *byte == b'\n') {
+            return Ok(start + index as u64 + 1);
+        }
+        end = start;
+    }
+    Ok(0)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn read_native_event(path: &Path) -> Result<Record, String> {
+    use std::io::{BufReader, Read, Seek, SeekFrom};
+
+    let mut file = std::fs::File::open(path).map_err(|e| e.to_string())?;
+    let size = file.metadata().map_err(|e| e.to_string())?.len();
+    let end = complete_event_boundary(&mut file, size).map_err(|e| e.to_string())?;
+    if end == 0 {
+        return Err("open-work-corrupt: no complete event".into());
+    }
+    let start = complete_event_boundary(&mut file, end - 1).map_err(|e| e.to_string())?;
+    file.seek(SeekFrom::Start(start))
+        .map_err(|e| e.to_string())?;
+    serde_json::from_reader(BufReader::new(file.take(end - start)))
+        .map_err(|e| format!("open-work-corrupt: {e}"))
 }
 
 fn completed_from_journal(out: &Path, mut record: Record) -> Result<Record, String> {
@@ -194,6 +258,67 @@ fn completed_from_journal(out: &Path, mut record: Record) -> Result<Record, Stri
         }
     }
     Ok(record)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NativeLease {
+    sequence: u64,
+    epoch: u64,
+    heartbeat_at: u64,
+    expires_at: u64,
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn apply_native_lease(work_dir: &Path, record: &mut Record) -> Result<(), String> {
+    let bytes = match crate::vfs::read(work_dir.join("lease.json")) {
+        Ok(bytes) => bytes,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(e) => return Err(e.to_string()),
+    };
+    if let Ok(lease) = serde_json::from_slice::<NativeLease>(&bytes) {
+        if lease.sequence == record.sequence
+            && lease.epoch == record.receipt.epoch
+            && lease.heartbeat_at >= record.heartbeat_at
+            && lease.heartbeat_at < lease.expires_at
+            && lease.expires_at > record.expires_at
+        {
+            record.heartbeat_at = lease.heartbeat_at;
+            record.expires_at = lease.expires_at;
+        }
+    }
+    Ok(())
+}
+
+/// Renew a native local receipt while the caller holds the open-work metadata lock.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn renew_native_lease(
+    out: &Path,
+    receipt: &Receipt,
+    stopped: impl FnOnce() -> bool,
+) -> Result<(), String> {
+    let record = read(out, &receipt.id)?;
+    if stopped() {
+        return Err("open-work-heartbeat-stopped".into());
+    }
+    let heartbeat_at = crate::sys::now_unix();
+    record.check_at(receipt, heartbeat_at)?;
+    let expires_at = heartbeat_at + crate::limits::OPEN_WORK_TTL_SECS;
+    if expires_at <= record.expires_at {
+        return Ok(());
+    }
+    let lease = NativeLease {
+        sequence: record.sequence,
+        epoch: record.receipt.epoch,
+        heartbeat_at,
+        expires_at,
+    };
+    let bytes = serde_json::to_vec(&lease).map_err(|e| e.to_string())?;
+    let work_dir = path(out, &receipt.id)?;
+    crate::store::write_atomic(&work_dir.join("lease.json"), &bytes)
+        .and_then(|()| std::fs::File::open(&work_dir)?.sync_all())
+        .map_err(|e| e.to_string())
 }
 
 /// Caller holds the metadata lock. Hosted compare-and-append is atomic across hosts.
@@ -248,7 +373,7 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
     bytes.push(b'\n');
     #[cfg(not(target_arch = "wasm32"))]
     if !crate::vfs::is_scoped() {
-        use std::io::{Read, Seek, Write};
+        use std::io::{Seek, SeekFrom, Write};
         let mut f = std::fs::OpenOptions::new()
             .read(true)
             .write(true)
@@ -256,11 +381,12 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
             .truncate(false)
             .open(p.join("events.jsonl"))
             .map_err(|e| e.to_string())?;
-        let mut old = Vec::new();
-        f.read_to_end(&mut old).map_err(|e| e.to_string())?;
-        let complete = old.iter().rposition(|b| *b == b'\n').map_or(0, |i| i + 1);
-        f.set_len(complete as u64).map_err(|e| e.to_string())?;
-        f.seek(std::io::SeekFrom::End(0))
+        let size = f.metadata().map_err(|e| e.to_string())?.len();
+        let complete = complete_event_boundary(&mut f, size).map_err(|e| e.to_string())?;
+        if complete != size {
+            f.set_len(complete).map_err(|e| e.to_string())?;
+        }
+        f.seek(SeekFrom::Start(complete))
             .map_err(|e| e.to_string())?;
         f.write_all(&bytes)
             .and_then(|()| f.sync_all())
@@ -369,7 +495,15 @@ pub fn create(out: &Path, owner: &str, identity: Value, payload: Value) -> Resul
         result: Value::Null,
     };
     update_targets(&mut r);
-    save(out, &mut r, None)?;
+    let opening_dir = path(out, &r.receipt.id)?;
+    if crate::vfs::exists(&opening_dir) {
+        return Err("open-work identity collision".into());
+    }
+    if let Err(error) = save(out, &mut r, None) {
+        // A failed initial save must leave no partial record for discovery to read.
+        crate::vfs::remove_dir_all(&opening_dir).ok();
+        return Err(error);
+    }
     Ok(r)
 }
 
@@ -486,11 +620,11 @@ fn mutation_targets(m: &Value, graph: &Value) -> BTreeSet<String> {
 }
 
 pub fn warnings(out: &Path, mine: &Record) -> Result<Vec<Value>, String> {
-    let store = crate::store::Store::load(out);
+    let redirects = crate::store::Store::committed_redirects(out);
     let canon = |targets: &BTreeSet<String>| {
         targets
             .iter()
-            .map(|id| store.resolve_id(id).to_string())
+            .map(|id| crate::store::Store::resolve_redirect(&redirects, id).to_string())
             .collect::<BTreeSet<_>>()
     };
     let mine_targets = canon(&mine.targets);

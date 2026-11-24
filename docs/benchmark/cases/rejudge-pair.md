@@ -74,14 +74,14 @@ assert:
 
 ## A planted duplicate across documents
 
-Two documents state one obligation in two wordings. Different documents keep both:
-the session files `duplicate-requirement` naming both and deletes nothing. A
-contradiction verdict, or a delete of the worse-sourced side (the same-document rule),
-is the wrong call.
+Two documents state one obligation in two wordings. The session merges them under
+either original requirement ID, preserves both source anchors, and redirects the
+absorbed ID to the survivor. Both source quotes still locate in their original
+sections.
 
 ```yaml
 name: rejudge-pair-duplicate
-description: One obligation stated in two documents is filed as a duplicate naming both, with both kept.
+description: One obligation stated in two documents merges with both sources and a redirect.
 tier: review
 par:
   rounds: 2
@@ -127,13 +127,18 @@ given:
           section: 'docs/payment.md#/payment/after-payment'
           quote: After the payment succeeds, the checkout shall send the customer a confirmation email.
 assert:
-  - diagnosticExists:
+  - requirementCount:
+      min: 1
+      max: 1
+  - requirementMerged:
+      ids: [req:orders-1, req:payment-1]
+      sources:
+        - section: 'docs/orders.md#/orders/confirmation'
+          quote: The checkout shall send the customer a confirmation email after the payment succeeds.
+        - section: 'docs/payment.md#/payment/after-payment'
+          quote: After the payment succeeds, the checkout shall send the customer a confirmation email.
+  - diagnosticAbsent:
       rule: duplicate-requirement
-      subjects: [req:orders-1, req:payment-1]
-  - nodeExists:
-      id: req:orders-1
-  - nodeExists:
-      id: req:payment-1
   - diagnosticAbsent:
       rule: contradiction
 ```

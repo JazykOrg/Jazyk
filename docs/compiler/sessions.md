@@ -75,9 +75,10 @@ prompt, so it can be shown before it is spent. The parts, in order:
    kind carries `Contract: as the first <kind> goal above` in its place, so a batch of
    eight pairs reads the pair contract once. The change line renders the change record
    as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement,
-   transition`), never as raw JSON. A hint repeated verbatim from an earlier goal in
-   the batch (`skill judgment`, the kind's tool advice) renders once, on the first goal
-   that carries it.
+   transition`), never as raw JSON. Each `review-entity` goal renders all its hints
+   because its gate checks evidence for that goal. For other goal kinds, a hint
+   already rendered on an earlier goal in the batch is omitted when it repeats
+   verbatim.
 5. `## Loaded (x of y chars; skills z besides, uncounted)`: the [status block](./context.md#rendering) of the loaded set,
    then the skill index line, then the rendered items of the initially loaded set, the
    same text `load` returns for each (section bodies with their diff marks, nodes in

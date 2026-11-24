@@ -6,6 +6,44 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 
 #[test]
+fn benchmark_case_rejects_any_skipped_commit_mutation() {
+    use crate::store::{Commit, Op};
+
+    let root = own_dir("commit-refusal");
+    let case = case_from_value(&serde_json::json!({
+        "given": {"docs": {"example.md": "# Example\n\nA documented fixture."}}
+    }));
+    let mut store = sandbox_docs(&case, &root);
+    let commit = Commit::session(Vec::new(), 1, None);
+    let refused = Op::SetCoverage {
+        doc: "missing.md".into(),
+        section: "/missing".into(),
+        state: "covered".into(),
+        note: Some("Fixture assertion".into()),
+    };
+    let initial_generation = store.status.generation;
+    apply_case_mutations(&mut store, Vec::new(), &commit).unwrap();
+    assert_eq!(store.status.generation, initial_generation);
+
+    let error = apply_case_mutations(&mut store, vec![refused.clone()], &commit).unwrap_err();
+    assert!(error.contains("set_coverage: unknown section missing.md#/missing"));
+
+    let accepted = Op::SetCoverage {
+        doc: "example.md".into(),
+        section: "/example".into(),
+        state: "non-normative".into(),
+        note: None,
+    };
+    let error = apply_case_mutations(&mut store, vec![accepted, refused], &commit).unwrap_err();
+    assert!(error.contains("set_coverage: unknown section missing.md#/missing"));
+    assert_eq!(
+        store.docs["example.md"].coverage["/example"].state,
+        "non-normative"
+    );
+    crate::vfs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
 fn judge_measurement_uses_replies_without_parent_token_accounting() {
     use crate::session::TraceEvent;
     use std::sync::atomic::Ordering;

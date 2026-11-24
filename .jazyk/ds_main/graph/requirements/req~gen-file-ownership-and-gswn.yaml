@@ -8,7 +8,7 @@ sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions
   quote: |-
-    - One toolchain per deliverable. The first session establishes it (the language, the test
-      runner, the build files); every later session reuses it. The goal package carries the
-      run commands already recorded in the ledger, so a worker sees the established
-      conventions and never introduces a second test runner.
+    - One toolchain per deliverable. The first generation or binding session that needs
+      the medium establishes its toolchain. Later sessions reuse the settled choice.
+      Generation packages carry the ledger's run commands, so a worker follows the
+      existing test runner and build conventions.

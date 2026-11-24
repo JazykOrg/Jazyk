@@ -467,3 +467,7 @@ Review of the held Generation pairs found two places where the wording obscured 
 ### Generations 707 and 708
 
 Released compilation for the approved changed documents. The preview reported derived generation 708 while the durable graph was still at 706. The first admitted alignment saved the input and alignment snapshots and made 708 durable. This checkpoint contains 13 source records, including both new benchmark documents. The existing facts, decisions and ledger are unchanged. The released board showed ten document alignment goals and 25 section reconciliations. Generation release remains pending downstream.
+
+### Generation 709
+
+Placed two exact updated Generation quotes in their existing file ownership section and requested reevaluation. Both requirement IDs and statements are unchanged at this checkpoint. No other graph facts, decisions, source records, or ledger rows changed. Opening took 11.29 s, each placement less than 0.4 s, and the checkpoint 30.39 s.

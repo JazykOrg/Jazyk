@@ -8,6 +8,7 @@ sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions
   quote: |-
-    - A programmatic run command must invoke the tests artifact and select the test: a
-      command that names neither the tests artifact nor the test name runs the product,
-      not the test, and is invalid. Same corrective retry, same `llm` fallback.
+    - A programmatic run command must execute its recorded test. The pipeline checks
+      for a literal reference to the artifact path, its file name, or the test name.
+      A command missing these signals gets one corrective retry, followed by `llm`
+      fallback if still invalid.

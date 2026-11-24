@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-pairs-wq2b~req:retrace-hints-bpnk
+verdict: consistent
+statements:
+  req:reconciler-pairs-wq2b: 5ca174fdab7fcc26
+  req:retrace-hints-bpnk: 970ece5af3accbf3

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-flip-detection-gyrx~req:reconciler-parked-and-failed-vhwh
+verdict: consistent
+statements:
+  req:reconciler-flip-detection-gyrx: 5886fd2fa9c7d14d
+  req:reconciler-parked-and-failed-vhwh: 97672ee212e97157

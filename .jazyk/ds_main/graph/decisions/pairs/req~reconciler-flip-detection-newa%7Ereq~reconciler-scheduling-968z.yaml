@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-flip-detection-newa~req:reconciler-scheduling-968z
+verdict: consistent
+statements:
+  req:reconciler-flip-detection-newa: 4df05cf7e5690f7a
+  req:reconciler-scheduling-968z: bea427709dafa3d8

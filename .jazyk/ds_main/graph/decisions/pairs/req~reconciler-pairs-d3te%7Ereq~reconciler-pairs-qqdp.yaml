@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-pairs-d3te~req:reconciler-pairs-qqdp
+verdict: consistent
+statements:
+  req:reconciler-pairs-d3te: 1f7c3efbc44de006
+  req:reconciler-pairs-qqdp: 8edd7b44b62e5b13

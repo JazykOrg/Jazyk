@@ -278,3 +278,5 @@ must be checked against each criterion before recording a binding.
 - Generation 570 saved all 77 exact Renderer judgments, adding exactly the intended files and removing none. Three held comparisons remained open. The 32.83-second checkpoint reported no rebase, conflicts, or overwrites. Cumulative recorded verdicts reached 7,671.
 
 - Generation 571 saved 68 exact Criterion judgments after replay over g570, with seven holds excluded and no old decisions removed. All verified on disk with no conflicts, recovery or overwrites. The checkpoint took 37.29 seconds. Cumulative recorded verdicts reached 7,739.
+
+- At the clean g571 checkpoint, upgraded all four MCP workers to the retention-plus-ACP release `0.2.2+204.gae4aa4c5.local.55573f6da35e` (SHA-256 `8727e3583a7e6688de8bb9125fd480e7ced74093ab370b8e2e85a22b0702f5cd`). The release passed 1,419 native tests with four ignored, formatting, Clippy, WASM and the locked release. The ACP adapter was verified offline. Independently checked the archived g571 board and all four live MCP catalogs. The live graph remained at g571 with 5,309 ready pairs and zero claims through the switch. Preserved both previous pins.

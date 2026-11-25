@@ -869,3 +869,7 @@ Recorded 50 ACP judgments across 58 live requirement tuples. Nine substantive ov
 ### Generation 803
 
 Reviewed Containment Level and Context Engine together in a six-goal batch. Saved three secondary references and three incidental word exclusions for Containment Level. Four other entity reviews remain open. Opening took 28.30 s during the parallel staging window. The 31.97 s partial checkpoint rebased from g799 without overwrites or notices. Verified exactly six changed graph paths and all 12,771 prior decisions unchanged from g802. The opening proof flagged the known g800 lookalike deletion before checkpoint; verification accepted only that already signed change. The pair lanes saved 158 judgments at generations 800 through 802.
+
+### Generation 804
+
+Consolidated the authored-view upsert rule (`xq6t` into `fyj8`). Both passages require kind and normalized title to identify a retried create. Existing implementation uses that key for persisted and staged views. The fuller survivor keeps its statement and provenance clauses, both verbatim sources, and all 14 survivor decisions. Four absorbed decisions expired, each with a matching survivor decision. The exact preview took 14.96 s and the independent graph transaction 7.29 s. Verified exactly eight changed paths, the redirect, all 12,735 retained pair hashes unchanged, and the expected MCP Server review expiry. No other facts or inputs changed.

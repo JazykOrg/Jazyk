@@ -1447,3 +1447,7 @@ Reconciled the failed-goal summary in place and restored coverage for Change rec
 ### Generation 942
 
 Recorded 57 Binding and Compiler verdicts, including seven comparisons for the corrected failed-goal requirement. All 78 live endpoint records matched the audited evidence. Eight potential overlaps stayed open, including the detailed failed-goal rule. The exact checkpoint added only the expected 57 verdicts, preserving every prior graph file with no conflict or overwrite.
+
+### Generation 943
+
+Recorded 50 Generation and Verify verdicts after checking 66 live requirement records. The exact scope excluded eight substantive overlaps, including the separate failure-reporting and final-generation build duties. The recovered receipt carried the entire staged roster. Only the 50 expected verdict files were added, with all prior data preserved.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-what-is-an-entity-jznn~req:model-node-kinds-mfk0
+verdict: consistent
+statements:
+  req:entity-what-is-an-entity-jznn: 4cb32381fa3f2fe7
+  req:model-node-kinds-mfk0: 6f6d5a294a6ea2e8

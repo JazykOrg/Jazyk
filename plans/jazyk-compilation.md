@@ -1137,3 +1137,7 @@ Reconciled Review Entity prompt-link coverage. The exact `gtzg` quote covered th
 ### Generation 866
 
 Reconciled Split View prompt-link coverage. The 30.89 s checkpoint rebased from g863 and changed only the document's coverage file. Every graph fact, review, and all 13,749 pair decisions remained intact. Release checking and post-commit board work took 9.40 s and 9.33 s. No overwrite occurred.
+
+### Generation 867
+
+Reconciled the final Rejudge Pair prompt-link section. The 30.75 s checkpoint rebased from g864, became durable after 17.53 s, and changed only the covered mark. The `69mv` requirement and all graph facts and decisions remained byte-identical. All 13 changed sections across the 11 documents now carry current coverage. The 13,749 pair files present after the Retrace statement correction survived every subsequent coverage checkpoint.

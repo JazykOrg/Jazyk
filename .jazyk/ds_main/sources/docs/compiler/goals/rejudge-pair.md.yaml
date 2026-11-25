@@ -446,3 +446,7 @@ coverage:
     state: covered
     note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-tools-ngy7, req:tools-goal-tools-a42g, req:rejudge-pair-tools-5te4, req:rejudge-pair-tools-86cj.
     claimedBy: g376
+  /the-rejudge-pair-goal/what-the-model-sees:
+    state: covered
+    note: The corrected link target and display label occur within the exact quote. The surrounding prompt contract retains its existing meaning.
+    claimedBy: g867

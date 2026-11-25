@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:retrace-2sd1~req:retrace-consolidated-jyx5
-verdict: consistent
-statements:
-  req:retrace-2sd1: 36ad3e53fc4617dd
-  req:retrace-consolidated-jyx5: 5594875bd36b0886

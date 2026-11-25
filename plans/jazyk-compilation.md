@@ -1097,3 +1097,7 @@ Placed the corrected Split View prompt quote on `7fga`. The 44.44 s checkpoint r
 ### Generation 856
 
 Placed the final Rejudge Pair prompt quote. The 55.35 s checkpoint became durable after 33.11 s and rebased from g853. It changed only the `69mv` quote, with all other graph fields and decisions intact. Release checking and post-commit board work took 12.69 s and 10.97 s. All 11 placements are now saved. Across the wave, the 14 anchors kept their requirement IDs and the 13,758 pair decision files remained unchanged.
+
+### Generation 857
+
+Reconciled both changed Retrace sections. The same `jyx5` requirement now distinguishes ledger, criteria, and view redirects from exact pair decision retention. The prompt quote was staged again to account for its changed line. Both sections are covered, the existing IDs and exact quotes are retained, and only nine pair decisions touching the revised statement expired. Verified all 11 expected paths, including the coverage file, with zero overwrite or notice. The four concurrent section stages opened Retrace in 15.91 s and its serialized checkpoint took 36.54 s. Release checking and rebuilding the board took 11.09 s and 10.55 s.

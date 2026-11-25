@@ -363,6 +363,10 @@ coverage:
     state: covered
     note: Quoted requirements req:retrace-fw0c, req:retrace-2sd1 cover the section’s stated behavior.
     claimedBy: g355
+  /the-retrace-goal/consolidated-requirements:
+    state: covered
+    note: The one existing requirement quotes the corrected merge rule, including preserved survivor decisions, absorbed decision expiry, and the unchanged source removal rule.
+    claimedBy: g857
   /the-retrace-goal/created-when:
     state: covered
     note: Quoted requirements req:retrace-created-when-agc2, req:retrace-created-when-3teb, req:retrace-created-when-ta5x cover the section’s stated behavior.
@@ -383,3 +387,7 @@ coverage:
     state: covered
     note: Quoted requirements req:retrace-tools-5hc0, req:retrace-tools-9y1z cover the section’s stated behavior.
     claimedBy: g363
+  /the-retrace-goal/what-the-model-sees:
+    state: covered
+    note: The existing requirement quotes the corrected prompt link. Its statement and the surrounding contract are unchanged.
+    claimedBy: g857

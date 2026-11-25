@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:binding
 name: Binding
+not_about:
+- req:cases-checks-cj69
+- req:decompile-the-self-check-35bc
 mentions:
 - doc: docs/consumers/bind.md
   section: /binding

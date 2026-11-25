@@ -1327,3 +1327,7 @@ Recorded 49 Graph Store, hosted graph proof, and requirement source and sweep ju
 ### Generation 913
 
 Recorded 48 Renderer, diagram, and criteria judgments across 68 live requirement records. The 23.52 s preview and 23.00 s opening returned the full exact scope. Settlement took 0.44 s. Seven possible overlaps stayed open. The 40.32 s checkpoint rebased from g911 and added exactly 48 decision files. All prior graph, source, and ledger files stayed unchanged, with no overwrites or notices.
+
+### Generation 914
+
+Reviewed Binding against 72 exact source quotes. Added four secondary references for selected binding executors, release authorization, and binding the original implementation after decompilation. Excluded two word matches whose obligations concern benchmark checks and interpretation of decompile diagnostics. The change preserved previous exclusions and altered only the four requirement references, the Binding entity, and its review. ACP Agent and Benchmark remain open. The 47.89 s checkpoint rebased from g911 and kept all 14,922 prior decisions, with no overwrite or notice.

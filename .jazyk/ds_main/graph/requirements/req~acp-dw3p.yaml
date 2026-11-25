@@ -5,6 +5,7 @@ statement: The configured ACP profile or executor override selects the agent for
 entities:
 - ent:acp-agent
 - ent:session
+- ent:binding
 sources:
 - doc: docs/frontends/acp.md
   section: /acp

@@ -4,6 +4,7 @@ id: req:decompile-the-self-check-wjre
 statement: New obligations reconciled from decompiled prose start unbound. Binding verifies the original implementation against the extracted behavior.
 entities:
 - ent:decompilation
+- ent:binding
 sources:
 - doc: docs/consumers/decompile.md
   section: /decompilation/the-self-check

@@ -4,6 +4,7 @@ id: req:bind-created-when-kx6j
 statement: Derive bind from a computed ledger-stale disagreement, including an absent row, changed statement, missing artifact or changed Source selection.
 entities:
 - ent:binding
+- ent:statement
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/created-when

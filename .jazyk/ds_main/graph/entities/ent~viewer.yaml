@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:viewer
 name: Viewer
+not_about:
+- req:binary-documents-projection-sm5j
+- req:site-hosting-fnt9
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

@@ -4,6 +4,7 @@ id: req:bind-created-when-e68m
 statement: Use the relevant statement or deliverable edit as cause when available. Recompute ledger freshness every derivation, settle immediately after current evidence lands, and prune rows for deleted requirements.
 entities:
 - ent:binding
+- ent:statement
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/created-when

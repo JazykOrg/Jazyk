@@ -5,6 +5,7 @@ statement: ACP registration records agent name, command and arguments globally. 
 entities:
 - ent:acp-agent
 - ent:cli
+- ent:session
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/registration

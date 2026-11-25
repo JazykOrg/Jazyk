@@ -2,6 +2,11 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:session
 name: Session
+not_about:
+- req:abstract-entity-what-the-model-exev
+- req:acp-claude-code-b1h0
+- req:acp-claude-transcript-forwarding-jjwy
+- req:acp-mirroring-into-ides-7dvg
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

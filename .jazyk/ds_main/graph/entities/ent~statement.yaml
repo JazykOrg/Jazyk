@@ -2,6 +2,10 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:statement
 name: Statement
+not_about:
+- req:benchmark-agent-run-benchmarks-x33h
+- req:bind-the-bind-goal-85q0
+- req:bind-the-bind-goal-r3w1
 parent: ent:requirement
 mentions:
 - doc: docs/compiler/concepts/statements.md

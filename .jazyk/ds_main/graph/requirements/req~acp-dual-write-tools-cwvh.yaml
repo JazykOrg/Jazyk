@@ -6,6 +6,7 @@ entities:
 - ent:acp-agent
 - ent:requirement
 - ent:section
+- ent:statement
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/dual-write-tools

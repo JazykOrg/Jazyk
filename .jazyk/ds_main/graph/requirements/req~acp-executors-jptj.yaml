@@ -5,6 +5,7 @@ statement: Per-kind and per-class token costs are kept in build.yaml. Session tr
 entities:
 - ent:acp-agent
 - ent:build
+- ent:session
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/executors

@@ -829,3 +829,7 @@ Recorded 56 Reconciler and Build judgments across 75 live endpoint tuples, keepi
 ### Generation 793
 
 Recorded 51 ACP judgments, keeping six held comparisons and three reserved endpoint comparisons out. Preview took 12.35 s, opening 11.91 s, and settlement 0.37 s. The 55.26 s checkpoint replayed from g790 after a same-owner refresh, with exactly 51 new shards and all 16,283 prior graph, source, and ledger hashes unchanged. A two-second sample inside `verify_publication` found 810 decision-file-read frames, including 621 file-open frames. I sent the measured publication reload cost to Feedback. The three pair lanes recorded 162 judgments.
+
+### Generation 794
+
+Reviewed Session, Statement, and Viewer together after auditing 320 exact source anchors. Saved six secondary references, nine word-match exclusions, and three review records. Reconciler was the fourth batch member and remains open. The exact 23.64 s checkpoint replayed from g790 with all 12,462 prior decision hashes unchanged and no overwrite, conflict notice, or recovery warning.

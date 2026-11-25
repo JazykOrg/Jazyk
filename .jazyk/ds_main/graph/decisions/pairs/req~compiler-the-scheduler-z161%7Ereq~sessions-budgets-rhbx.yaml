@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compiler-the-scheduler-z161~req:sessions-budgets-rhbx
-verdict: consistent
-statements:
-  req:compiler-the-scheduler-z161: 12a96b2015879e76
-  req:sessions-budgets-rhbx: 425186a0b819cb4a

@@ -1725,3 +1725,7 @@ Placed the complete corrected scheduling quote on the existing Reconciler requir
 ### Generation 1010
 
 Reconciled the compile-and-GC readiness statement against the current cone gate and independent cone scheduling. The scheduler trace requirement and both exact quotes stayed intact. The checkpoint restored exact section coverage. It expired 7 statement-dependent pair verdicts and kept the other 16,331.
+
+### Generation 1011
+
+Reconciled the scheduler summary with the GC cone gate and preserved the statement about alternating compile and GC bursts. The existing exact quote and concurrency context stayed intact. The checkpoint restored exact section coverage. It expired 9 statement-dependent pair verdicts and kept the other 16,322.

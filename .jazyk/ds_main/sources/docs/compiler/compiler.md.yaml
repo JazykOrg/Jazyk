@@ -341,6 +341,10 @@ coverage:
     state: covered
     note: Quoted requirements cover the component responsibilities and behavior described in this section.
     claimedBy: g25
+  /compiler/components/the-scheduler:
+    state: covered
+    note: The exact placed quote covers all added lines. The existing requirement now refers to the blockers defined by GC gating and preserves the neighboring duty.
+    claimedBy: g1011
   /compiler/components/the-serving:
     state: covered
     note: The existing registry requirement quotes the full edited transport passage. The wrap line "over stdio. The serving" ends the replacement source quote and starts the unchanged loaded-set sentence. The line wrap adds no separate obligation.

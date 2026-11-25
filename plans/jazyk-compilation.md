@@ -1685,3 +1685,7 @@ Recorded 22 source-lifecycle and alignment verdicts against 26 exact requirement
 ### Generation 1000
 
 Recorded 20 Reconciler and graph verdicts against 24 exact requirements and 27 quotes. A GC summary comparison stays held pending qualification of its cone rule. The checkpoint added only the exact expected pair files and preserved all other graph records.
+
+### Generation 1001
+
+Recorded 35 Distribution and diagram verdicts against 43 exact current requirements. One unavailable pair and nine substantive overlaps stayed out. All source tuples matched. The checkpoint preserved all prior graph records and added only the intended decisions.

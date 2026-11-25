@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-gkfy~req:document-sets-discovery-and-brsp
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-gkfy: 8ba865dbc9554bed
+  req:document-sets-discovery-and-brsp: 7fd801c397f2cd44

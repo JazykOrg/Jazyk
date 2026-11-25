@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-ptt7~req:hosted-runtime-execution-profile-xazs
+verdict: consistent
+statements:
+  req:control-plane-ptt7: 9dc0ba9611980f50
+  req:hosted-runtime-execution-profile-xazs: 1a2cec40e55b6da8

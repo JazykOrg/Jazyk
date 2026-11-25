@@ -1857,3 +1857,7 @@ Recorded 39 cross-document audit 1 judgments against 50 exact requirements. The 
 ### Generation 1043
 
 Recorded 39 cross-document audit 2 judgments against 51 exact requirements. The source audits used four independent assignments. Shared requirement endpoints were grouped together before exact admission, making all three live read sets disjoint. The original sealed roster was preserved. Checkpoint took 30.16 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1044
+
+Recorded 40 cross-document audit 3 judgments against 34 exact requirements. The source audits used four independent assignments. Shared requirement endpoints were grouped together before exact admission, making all three live read sets disjoint. The original sealed roster was preserved. Checkpoint took 57.34 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

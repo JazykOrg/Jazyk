@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-vz8h~req:diagnostic-lifecycle-and-triage-04fp
+verdict: consistent
+statements:
+  req:answer-vz8h: 8400f0beebb657d9
+  req:diagnostic-lifecycle-and-triage-04fp: 2d22818d6fba6575

@@ -1395,3 +1395,7 @@ Recorded 45 frontend workflow and coordination judgments across 61 current requi
 ### Generation 930
 
 Reviewed Benchmark against 175 exact source quotes. Added five references to benchmark grading, commands, and output obligations. Recorded distribution packaging of benchmark fixtures as a word-match exclusion. The checkpoint saved only those references, the Benchmark exclusion, and the review. It preserved all preceding decision records and left ACP Agent open.
+
+### Generation 931
+
+Recorded 45 Context, Control Plane, and Reconciler comparisons against 55 live endpoint records. Five potential duplicate comparisons stayed open for a separate proof. The exact checkpoint added only the expected 45 decision files and preserved every prior graph record, with no overwrite or notice.

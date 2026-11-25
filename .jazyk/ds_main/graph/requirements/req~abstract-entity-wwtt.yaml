@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:abstract-entity-wwtt
-statement: Abstract-entity is GC. It is optional above soft and mandatory above hard. The unit is one entity or a fan-out scope root. It waits for compile work in the target cone.
+statement: The abstract-entity goal is GC, optional above the soft threshold and mandatory above the hard threshold, targeting one entity or a fan-out scope root. It is ready when no open or parked compile work blocks its target cone under the GC gating rule. The entity cone includes its containment subtree, requirements, related views, and anchoring sections, so the session sees the final counts from settled upstream work.
 entities:
 - ent:entity
 sources:

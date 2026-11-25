@@ -1491,3 +1491,7 @@ Placed both exact Abstract Entity quotes under their existing requirement IDs. T
 ### Generation 952
 
 Reconciled the Reconciler Tiers and GC gating sections in one checkpoint. The tier requirement now identifies mandatory abstraction on the diagram's own area. The GC requirement keeps its ordinary cone rule and adds the exact source describing the exception for a mandatory abstraction's dependent diagram and ledger work. Both IDs and their existing evidence were preserved. Exactly 25 related verdicts expired, leaving 15,647 prior pair files intact. No conflict or overwrite was reported.
+
+### Generation 953
+
+Reconciled both Abstract Entity sections under their existing IDs. The general and fan-out rules refer to the corrected GC admission checks while retaining their thresholds, scope, and leaf ordering. The exact placed quotes and entity references were preserved. Eighteen affected pair verdicts expired, with every other prior file retained apart from the two statements and their section coverage. Diagram Coverage Readiness is next.

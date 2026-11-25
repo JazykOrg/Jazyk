@@ -773,6 +773,10 @@ sections:
         back.
     hash: 81df887e7f632438
 coverage:
+  /the-abstract-entity-goal:
+    state: covered
+    note: The exact placed quote covers the linked GC gating rule and preserved goal-specific readiness and scope.
+    claimedBy: g953
   /the-abstract-entity-goal/created-when:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-created-when-6hpd, req:abstract-entity-created-when-hgvf.
@@ -837,6 +841,10 @@ coverage:
     state: covered
     note: The existing requirement quotes the corrected prompt link and preserves its statement.
     claimedBy: g858
+  /the-abstract-entity-goal/the-fan-out-variant/when-it-derives:
+    state: covered
+    note: The exact placed quote covers the linked GC gating rule and preserved goal-specific readiness and scope.
+    claimedBy: g953
   /the-abstract-entity-goal/tools:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-tools-90bt, req:abstract-entity-tools-eecy.

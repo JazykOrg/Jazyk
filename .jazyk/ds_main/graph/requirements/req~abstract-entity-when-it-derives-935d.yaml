@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:abstract-entity-when-it-derives-935d
-statement: Fan-out counts children or scope roots against soft nine and hard fifteen. Derive optional and mandatory work accordingly, with stable scope root targeting and no unsettled local compile work.
+statement: Fan-out counts direct children or parentless entities in a scope against soft nine and hard fifteen, deriving optional and mandatory work respectively and ending it below soft. It targets the parent or a stable scope root; the cone is the subtree or whole scope, and readiness follows the GC gating rule for open or parked compile blockers. Leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review afterward.
 entities:
 - ent:grouping
 sources:

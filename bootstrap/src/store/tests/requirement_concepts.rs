@@ -245,6 +245,68 @@ fn requirement_duplicate_merge_redirects_and_reparents_criteria() {
 }
 
 #[test]
+fn requirement_merge_preserves_word_only_exclusions() {
+    let mut s = concept_store();
+    s.graph.requirements.insert("req:kept".into(), concept());
+    s.graph.requirements.insert("req:detail".into(), concept());
+    let mut absorbed = concept();
+    absorbed.sources = vec![mention("b.md", "/b", "The background uses #1E40AF.")];
+    absorbed.entities = vec!["ent:old-palette".into()];
+    s.graph.requirements.insert("req:absorbed".into(), absorbed);
+    s.redirect("ent:old-palette", "ent:palette");
+    s.redirect("req:old", "req:absorbed");
+
+    let cases: [(&str, &[&str], &[&str]); 6] = [
+        (
+            "ent:background",
+            &["req:absorbed", "req:detail"],
+            &["req:detail", "req:kept"],
+        ),
+        ("ent:keeper-only", &["req:kept"], &["req:kept"]),
+        ("ent:both", &["req:absorbed", "req:kept"], &["req:kept"]),
+        ("ent:cart", &["req:absorbed", "req:detail"], &["req:detail"]),
+        ("ent:palette", &["req:detail", "req:kept"], &["req:detail"]),
+        (
+            "ent:unrelated",
+            &["req:detail", "req:old"],
+            &["req:detail", "req:old"],
+        ),
+    ];
+    for &(id, before, _) in &cases {
+        let mut e = entity(id.strip_prefix("ent:").unwrap());
+        e.not_about = before.iter().map(|rid| (*rid).into()).collect();
+        s.graph.entities.insert(id.into(), e);
+    }
+    assert_eq!(
+        crate::goals::unreferenced_statements(&s, "ent:background"),
+        vec![("req:kept".to_string(), concept().statement)]
+    );
+
+    let report = s.apply(
+        vec![Op::MergeRequirements {
+            keep: "req:kept".into(),
+            absorb: "req:absorbed".into(),
+            reason: "same color obligation".into(),
+        }],
+        &session(),
+    );
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    assert!(!report.touched_entities.contains("ent:background"));
+
+    let persisted = Store::load(&s.out);
+    for store in [&s, &persisted] {
+        for &(id, _, expected) in &cases {
+            assert_eq!(
+                store.graph.entities[id].not_about.as_slice(),
+                expected,
+                "{id}"
+            );
+        }
+        assert!(crate::goals::unreferenced_statements(store, "ent:background").is_empty());
+    }
+}
+
+#[test]
 fn requirement_v5_single_source_loads_and_serializes_only_sources() {
     let r: Requirement = serde_norway::from_str("statement: Color is blue\nentities: []\nsource: {doc: a.md, section: /a, quote: Color is blue}\n").unwrap();
     assert_eq!(r.sources.len(), 1);

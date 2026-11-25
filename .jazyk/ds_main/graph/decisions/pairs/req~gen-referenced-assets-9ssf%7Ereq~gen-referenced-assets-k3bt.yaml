@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-referenced-assets-9ssf~req:gen-referenced-assets-k3bt
+verdict: consistent
+statements:
+  req:gen-referenced-assets-9ssf: 3b222f56b27cf6c4
+  req:gen-referenced-assets-k3bt: 19079665fe531441

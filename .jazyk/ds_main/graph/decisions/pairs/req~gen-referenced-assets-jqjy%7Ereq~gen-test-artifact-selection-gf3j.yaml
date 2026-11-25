@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-referenced-assets-jqjy~req:gen-test-artifact-selection-gf3j
+verdict: consistent
+statements:
+  req:gen-referenced-assets-jqjy: d1a0cd202bc19398
+  req:gen-test-artifact-selection-gf3j: 998678efe8e65251

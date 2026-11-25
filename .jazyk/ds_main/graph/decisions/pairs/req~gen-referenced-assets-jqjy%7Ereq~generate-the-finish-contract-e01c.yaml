@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-referenced-assets-jqjy~req:generate-the-finish-contract-e01c
+verdict: consistent
+statements:
+  req:gen-referenced-assets-jqjy: d1a0cd202bc19398
+  req:generate-the-finish-contract-e01c: 444479f9541f8f2d

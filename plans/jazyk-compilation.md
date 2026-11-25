@@ -619,3 +619,7 @@ Merged the duplicate initial input fingerprint requirement `agxf` into the fulle
 ### Generation 744
 
 Merged the identical immutable-ID minting requirement `m5e1` into `mvk9` under exact pair review. Both verbatim sources and all three survivor decisions stayed intact, including the previously duplicated neighbor decision. Only the absorbed shard expired, and the redirect was saved. The checkpoint took 33.13 s during concurrent release validation. Resolving the duplicate first removed two absorbed-endpoint candidates from the prepared Graph Store scope before staging.
+
+### Generation 745
+
+Recorded 66 exact Generation judgments for asset identity, scope, tool access, and ledger behavior. Excluded four substantive comparisons and two already unavailable candidates. Preview accepted the all-valid scope in 10.31 s, opening took 12.51 s, staging 0.53 s, and the checkpoint 22.47 s. Verified exactly the new pair shards and an otherwise unchanged graph.

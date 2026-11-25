@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-hanb~req:gen-tests-tie-criteria-to-the-pwbf
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-hanb: 11c3617535860557
+  req:gen-tests-tie-criteria-to-the-pwbf: 82b7eebc77ba4196

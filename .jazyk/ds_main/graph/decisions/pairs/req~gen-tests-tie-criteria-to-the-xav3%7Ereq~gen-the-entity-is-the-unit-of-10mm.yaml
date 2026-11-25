@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-xav3~req:gen-the-entity-is-the-unit-of-10mm
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-xav3: b5ed4f7205928a68
+  req:gen-the-entity-is-the-unit-of-10mm: 25d53f974ccc82cd

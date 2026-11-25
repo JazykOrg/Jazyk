@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-ledger-10b9~req:gen-the-unattached-remainder-8d9q
+verdict: consistent
+statements:
+  req:gen-the-ledger-10b9: 9b93c2c4cda81f43
+  req:gen-the-unattached-remainder-8d9q: 512577d7cd87a1f4

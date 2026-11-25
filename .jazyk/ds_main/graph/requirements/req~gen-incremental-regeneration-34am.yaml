@@ -19,3 +19,6 @@ sources:
     without an entity fingerprint. That entity generates once to establish its input
     baseline. `jazyk gen` names the reason for
     every entity it skips: unchanged, or current adopted rows with no generation work.
+- doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/created-when
+  quote: '- `referenced-inputs`: an adopted entity names local input assets but has no entity fingerprint. Generate once to establish the input baseline, even when its bindings already pass. Later input path or byte changes use `facts-changed`.'

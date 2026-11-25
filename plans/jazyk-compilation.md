@@ -611,3 +611,7 @@ Recorded 64 exact Grouping verdicts after checking 62 live endpoints and their q
 ### Generation 742
 
 Recorded 68 exact CLI verdicts after matching 69 live endpoint statements and source arrays. The transcript-format overlap remains held. Preview took 9.91 s, opening 10.18 s, and staging 0.49 s. The g739 stage replayed in 21.47 s, with 68 exact new shards and all 15,098 prior graph-file hashes preserved. No overwrites or notices. The three-lane wave recorded 193 verdicts, bringing the historical pair total to 11,687.
+
+### Generation 743
+
+Merged the duplicate initial input fingerprint requirement `agxf` into the fuller generation skip requirement `34am`. The survivor retains its statement, two exact sources, and all six of its prior neighbor decisions. The separate byte and path invalidation requirement stayed identical. The merge wrote the redirect and expired only the absorbed endpoint's one prior pair decision, leaving 11,351 unchanged pair hashes. The exact checkpoint took 23.56 s. That one expired verdict was recorded in the preceding review wave, illustrating why resolving well-supported duplicates first can avoid re-review of their neighbors.

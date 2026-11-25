@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-concurrent-work-b0mx~req:workflows-execution-ape7
+verdict: consistent
+statements:
+  req:control-plane-concurrent-work-b0mx: a1e750322ba23c2e
+  req:workflows-execution-ape7: edd5cfff0f5208ba

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-executors-kjsg~req:project-settings-acp-kd56
+verdict: consistent
+statements:
+  req:control-plane-executors-kjsg: 6bfa26a18cd6cfb9
+  req:project-settings-acp-kd56: 83afc50869f19695

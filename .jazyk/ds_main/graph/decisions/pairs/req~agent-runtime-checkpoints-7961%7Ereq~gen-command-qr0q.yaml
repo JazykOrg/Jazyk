@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-checkpoints-7961~req:gen-command-qr0q
+verdict: consistent
+statements:
+  req:agent-runtime-checkpoints-7961: c5806181a72b9fe5
+  req:gen-command-qr0q: 7f7f96291ff79656

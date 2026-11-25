@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-build-w4pw~req:gen-the-ledger-8v1g
+verdict: consistent
+statements:
+  req:gen-the-build-w4pw: 69753dfe00c73bbb
+  req:gen-the-ledger-8v1g: 96b9ca205ae5471e

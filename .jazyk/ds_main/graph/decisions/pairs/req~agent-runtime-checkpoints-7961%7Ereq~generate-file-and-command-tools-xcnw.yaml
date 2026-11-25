@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-checkpoints-7961~req:generate-file-and-command-tools-xcnw
+verdict: consistent
+statements:
+  req:agent-runtime-checkpoints-7961: c5806181a72b9fe5
+  req:generate-file-and-command-tools-xcnw: 0ae6f46cf476316d

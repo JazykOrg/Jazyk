@@ -1503,3 +1503,7 @@ Attached the exact Diagram Coverage Readiness paragraph to the existing tier req
 ### Generation 955
 
 Recorded 52 Compiler, Reconciler, MCP, and task runtime verdicts against 65 live requirements and 66 exact source quotes. Six substantive holds stayed out. Preview took 10.31 s, opening 9.06 s and staging 0.30 s. The checkpoint added only the expected pair files and preserved all prior records.
+
+### Generation 956
+
+Recorded 39 Generation, Verification, and Docsgen verdicts. All 51 endpoint records and quotes matched the prepared audit. Twelve substantive overlaps stayed open. Preview took 10.49 s, opening 8.51 s and staging 0.29 s. The checkpoint added only the expected pair files and preserved all prior records.

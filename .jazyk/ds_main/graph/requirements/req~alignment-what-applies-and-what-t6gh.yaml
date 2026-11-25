@@ -5,6 +5,7 @@ statement: A homeless anchor stays stale in a surviving section. The sweep remov
 entities:
 - ent:reconciler
 - ent:graph-store
+- ent:requirement
 sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed

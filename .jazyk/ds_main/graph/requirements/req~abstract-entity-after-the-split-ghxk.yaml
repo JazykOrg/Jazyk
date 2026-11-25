@@ -4,6 +4,7 @@ id: req:abstract-entity-after-the-split-ghxk
 statement: A committed split opens changed entities, moved requirement judgment and ledger work as applicable. Recompute relationships and machines; expose new containment levels and consider diagram review after graph reviews.
 entities:
 - ent:entity
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate/after-the-split

@@ -789,3 +789,7 @@ Recorded 52 Build Selection judgments against 64 live endpoints. The entire prop
 ### Generation 783
 
 Recorded 59 further ACP judgments after checking 64 endpoint facts and holding five overlapping operations. Preview took 11.44 s, opening 12.79 s, and settlement 0.30 s. The 22.53 s checkpoint replayed from g780 after a same-owner refresh, preserving all 15,933 prior graph, source and ledger hashes. The three pair scopes added 176 records in this wave.
+
+### Generation 784
+
+Reviewed Requirement against 129 attached facts and 144 exact quotes, adding five supported secondary references and recording one word-match exclusion. The batch also contained MCP Server, Parser and Project Management, which remain open. The exact 25.32 s partial checkpoint replayed from g780 and preserved all 12,120 earlier decision hashes with no conflict or recovery warning.

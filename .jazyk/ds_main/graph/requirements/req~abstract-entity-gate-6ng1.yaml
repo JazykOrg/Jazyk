@@ -4,6 +4,7 @@ id: req:abstract-entity-gate-6ng1
 statement: Re-point detail without dropping unrelated entity references. State splits move transition subjects and preserve all original states across resulting machines. The original target survives and every requirement retains an entity.
 entities:
 - ent:entity
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate

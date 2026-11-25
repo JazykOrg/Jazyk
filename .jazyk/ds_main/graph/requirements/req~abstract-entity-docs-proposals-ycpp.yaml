@@ -4,6 +4,7 @@ id: req:abstract-entity-docs-proposals-ycpp
 statement: Make one proposal per derived fact. An optional whole-part requirement can use parent and children as sources and explicitly declare composition edges.
 entities:
 - ent:entity
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate/docs-proposals

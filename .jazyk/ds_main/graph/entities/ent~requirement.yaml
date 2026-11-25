@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:requirement
 name: Requirement
+not_about:
+- req:abstract-entity-the-fan-out-x3kj
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

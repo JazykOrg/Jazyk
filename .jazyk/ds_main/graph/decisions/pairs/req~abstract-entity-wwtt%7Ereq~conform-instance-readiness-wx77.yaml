@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-wwtt~req:conform-instance-readiness-wx77
+verdict: consistent
+statements:
+  req:abstract-entity-wwtt: b5abbdfcdd644413
+  req:conform-instance-readiness-wx77: 8a2cf8f2a6f8549a

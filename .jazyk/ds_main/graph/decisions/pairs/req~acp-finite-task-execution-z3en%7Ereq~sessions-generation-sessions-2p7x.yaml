@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-finite-task-execution-z3en~req:sessions-generation-sessions-2p7x
+verdict: consistent
+statements:
+  req:acp-finite-task-execution-z3en: 9208d5f9d3d28400
+  req:sessions-generation-sessions-2p7x: 7430be4a3774e3dc

@@ -861,3 +861,7 @@ Recorded 58 Generation, Verification, and View judgments across 75 live requirem
 ### Generation 801
 
 Recorded 50 Reconciler judgments from the exact b795-39 subset, with four substantive comparisons left open. The live scope verified 57 requirement tuples. Preview took 13.93 s, opening 19.36 s, settlement 0.50 s, and durable readback 0.28 s. The 39.04 s checkpoint rebased from g799 without overwrites or notices. Verified exactly 50 new decisions, every prior shard unchanged, and all four holds absent.
+
+### Generation 802
+
+Recorded 50 ACP judgments across 58 live requirement tuples. Nine substantive overlaps and two cross-lane endpoint reservations stayed out. Preview took 18.16 s, opening 15.17 s, settlement 0.45 s, and same-owner refresh 0.36 s. The 22.27 s checkpoint rebased from g799 without overwrites. Verified exactly 50 new decisions and all 16,593 prior graph, source, and ledger hashes unchanged. Two held ACP pairs have independently testable requirements: client filesystem capability alongside proxy orchestration, and native-tool provider admission alongside connection survival when a turn fails. Their source and implementation checks support retaining both requirements in each pair.

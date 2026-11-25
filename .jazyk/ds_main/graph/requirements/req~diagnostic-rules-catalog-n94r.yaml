@@ -4,7 +4,11 @@ id: req:diagnostic-rules-catalog-n94r
 statement: Warn on section size over 6000 chars, document size over 40 sections, empty matched files and relative links to missing documents in supported formats. Ignore links escaping the project root.
 entities:
 - ent:diagnostic
+- ent:build
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/rules-catalog
   quote: '| checks | `section-too-large` | warning | a section body over 6000 chars; split it | | checks | `doc-too-large` | warning | a document over 40 sections; split it | | checks | `empty-file` | warning | a matched file with no content | | checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root |'
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Document quality, prose problems a human can fix, surfaced where the human writes ([LSP](../frontends/lsp.md) shows them inline): `section-too-large` (a body over 6000 chars), `doc-too-large` (over 40 sections), `empty-file` (a matched file with no content), `broken-link` (a relative link to a missing document in a supported format).'

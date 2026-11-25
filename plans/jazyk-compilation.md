@@ -697,3 +697,7 @@ Reviewed Reconciler against 220 attached requirements, 233 exact quotes, and the
 ### Generation 762
 
 Merged `5d15` into `7khj` for saved judgment hashes and decision families, and `ryn2` into `b7z7` for journaled goal resolutions and causes. Kept the two fuller statements, their original entities and every survivor decision. Four original quotes and two redirects were verified. Exactly ten absorbed-side verdicts expired, with no retargeted judgments or unrelated file changes. The exact two-pair scope opened in 10.78 s and checkpointed in 22.16 s with no overwrites or notices.
+
+### Generation 763
+
+Consolidated the duplicate document-quality check list `a71s` into `n94r`. Both exact sources cover the same four checks. The survivor retains the specific warning and link exclusions, keeps Diagnostic as lead, and adds the source-supported Build reference. Only the survivor, absorbed fact, and redirect changed. The 24.82 s checkpoint preserved all 11,620 prior pair shards. The g756 board had eight candidates on the absorbed ID, so the merge resolves that overlap before spending any further judgment on the old requirement.

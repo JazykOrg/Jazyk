@@ -2,6 +2,12 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:criterion
 name: Criterion
+not_about:
+- req:bind-readiness-ycaw
+- req:bind-the-bind-goal-7kbg
+- req:bind-the-bind-goal-85q0
+- req:bind-the-bind-goal-fdst
+- req:bind-the-bind-goal-q9f7
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/model/criterion.md

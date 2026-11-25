@@ -5,6 +5,7 @@ statement: An answer goal settles once the handling session lands. A browser tab
 entities:
 - ent:acp-agent
 - ent:session
+- ent:build
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/answer-sessions

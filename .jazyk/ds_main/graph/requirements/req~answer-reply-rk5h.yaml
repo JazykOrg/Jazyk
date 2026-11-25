@@ -4,6 +4,7 @@ id: req:answer-reply-rk5h
 statement: Browser keeps replies in handling until next build runs the answer session before any batch. Journal session changes under answer and cause newly derived goals from its generation.
 entities:
 - ent:jazyk
+- ent:build
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/reply

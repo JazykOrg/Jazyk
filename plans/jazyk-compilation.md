@@ -899,3 +899,7 @@ Recorded 87 Agent Context judgments from 93 audited comparisons and 41 live requ
 ### Generation 810
 
 Recorded 50 Graph Store judgments from 62 live requirement tuples, with eight substantive comparisons held. Exact preview took 15.35 s, opening 16.85 s, settlement 0.30 s, and readback 0.16 s. The 26.07 s checkpoint rebased from g808 without overwrites or notices. A read-only timer observed the durable generation marker at 10.59 s and the response 15.48 s later. Verified exactly 50 additions and all prior paths unchanged.
+
+### Generation 811
+
+Reviewed Build and Criterion within the Build, CLI, Compiler, and Criterion batch. Saved three exact references, nine word-match exclusions, two review records, and the restored Build and Build Selection `separate` decision at the current 0.54 score. The two Build source additions did not change that rounded score. CLI and Compiler remain open. The 32.77 s checkpoint rebased from g808 after a 0.21 s readback, with no overwrite, notice, or recovery. Verified eight graph changes and all 13,077 prior decisions unchanged, including both Documentation Generation lookalike records.

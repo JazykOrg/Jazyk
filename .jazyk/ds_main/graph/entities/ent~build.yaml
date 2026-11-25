@@ -2,6 +2,11 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:build
 name: Build
+not_about:
+- req:acp-roles-g9fm
+- req:agent-workflows-requests-and-9z15
+- req:agent-workflows-validation-1922
+- req:benchmark-runs-3ts4
 parent: ent:jazyk
 mentions:
 - doc: docs/compiler/compilation.md

@@ -4,6 +4,7 @@ id: req:bind-the-bind-goal-k1xb
 statement: Criterion tests are recorded separately in a requirement row. Saved task runs can share a suite and use an exact JUnit case; legacy commands identify one test by exit status.
 entities:
 - ent:binding
+- ent:criterion
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-bind-goal

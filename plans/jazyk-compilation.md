@@ -577,3 +577,7 @@ Integrated signed source `06612e4a0f1b479f7217b3cd0cedf14304ab6ffb` at `58b8c6a5
 On an isolated signed g733 copy, candidate SHA-256 `05b1296283bb833f6a0f65f5e7a5a79a3cfa4c08102cdc084d910e15492202f6` reported the independent interaction count of 30 and 109 tools. Its exact three-pair checkpoint took 21.89 s and preserved all 11,159 old pair hashes. The live registry had no active or expired work. All four compile workers switched together and the next live reply identified both generations as 733. The previous pinned artifact remains available for coordinated rollback. The worker restart also refreshed the generated AGENTS source summary for the previously approved `scripts/**` setting, committed as `7627bc24`.
 
 The clean pre-handoff board contained 3,340 ready pair judgments and 35 ready entity reviews. The new source reconciliation covers distinct committed and preview generation fields and the surviving original section excerpt for alignment proposals.
+
+### Generations 734 and 735
+
+The new live board accurately reported committed generation 733 and preview generation 735 for the two unsaved documentation snapshots. The compile release was recorded at 733, then the first admitted alignment saved the source records for Alignment and MCP. No authored graph, decision or ledger files changed during intake.

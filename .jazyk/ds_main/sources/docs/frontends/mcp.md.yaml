@@ -141,7 +141,11 @@ sections:
       several are open. The compile lifecycle uses the following tools.
 
       - `goals({full?})` derives [the board](../compiler/reconciler.md#goal-derivation) from
-        disk. The default reply is compact: the counts, the batches the scheduler would form
+        disk. Both full and compact replies report `committedGeneration` from the loaded
+        store and `previewGeneration` from that same snapshot after synchronizing pending
+        documents in memory. `generation` remains equal to `previewGeneration`. Preview
+        synchronization can advance the board generation without advancing the committed
+        store. The default reply is compact: the counts, the batches the scheduler would form
         (each with its id, its resolved [executor](./acp.md#executors), and its goals as
         id, kind, target, `mandatory`), one line per ready goal outside a batch, and the
         goals that are not ready summarized by kind and by blocking reason with their ids,
@@ -194,6 +198,13 @@ sections:
         `place-anchors` row includes `alignmentProposals` for its target document. Each
         proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate
         has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.
+        If the exact `from` section exists on the opening snapshot, the proposal also
+        includes `originalSection` with `section` (the `from` reference) and `excerpt`
+        (verbatim current section text). The excerpt starts on the line matching the
+        opening words of the best same-section candidate's `nearest` text. It falls
+        back to the original quote's opening words, then to the start of the section.
+        It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
+        boundary. This excerpt is heuristic context for judging the anchor's placement.
         A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
         `change.staleAnchors` that still have a reevaluation flag. A flagged quote can
         already locate. An empty `pendingReevaluation` array means no flagged anchors
@@ -273,7 +284,7 @@ sections:
         read "converged, 15 blocked" as a contradiction. A refused status write (the
         verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
         the refusal ([concurrency](../compiler/graph.md#concurrency)).
-    hash: 5bf489c896dbc132
+    hash: 3695b1454e1cffaa
   /mcp/exact-pair-review-scope:
     title: Exact pair review scope
     kind: heading
@@ -1048,10 +1059,6 @@ coverage:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.
     claimedBy: g150
-  /mcp/compilation-over-mcp:
-    state: covered
-    note: 'The exact staged quotes record the new behavior and refresh every flagged requirement in this section. These exact rewrapped lines include the new batch generation rule and retain the unchanged existing empty-board verdict and count behavior: "changes the generation used in newly scheduled IDs. When no goal is open the" "reply carries the verdict with its counts instead."'
-    claimedBy: g726
   /mcp/exact-pair-review-scope:
     state: covered
     note: The exact staged quotes record the new behavior and refresh every flagged requirement in this section.

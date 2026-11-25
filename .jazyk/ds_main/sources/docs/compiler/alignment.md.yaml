@@ -194,8 +194,10 @@ sections:
 
       Proposals are never stored. Every derivation runs the deterministic pass again and
       computes the same proposals, each carrying the old location, the old quote, an excerpt
-      of the old section around it, and its candidates. That holds because `sources/` moves
-      only when the work it implies commits:
+      of the old section around it, and its candidates. A structured
+      [MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+      the original reference when that section survives. Proposals stay repeatable
+      because `sources/` moves only when the work it implies commits:
 
       - An exact move rewrites the anchors and the document's entry in `sources/` at once.
       - A document with proposals keeps its old sections in `sources/` until its
@@ -205,7 +207,7 @@ sections:
 
       So a build that stops before the decision loses nothing: the next derivation finds the
       same proposals and the same dirty sections ([what needs building](./graph.md#what-needs-building)).
-    hash: afb3bb89d8e2a612
+    hash: da1ba722cdcbbe6a
   /alignment/the-place-anchors-goal:
     title: The place-anchors goal
     kind: heading
@@ -268,10 +270,6 @@ coverage:
     state: covered
     note: Quoted requirements req:alignment-phases-fb95, req:alignment-phases-8pc7, req:alignment-phases-tyea, req:alignment-phases-c0ve cover the section’s stated behavior.
     claimedBy: g238
-  /alignment/the-deterministic-pass/what-applies-and-what-is-proposed:
-    state: covered
-    note: The existing requirement quotes the complete changed paragraph and states the separate lifetime of each requirement source location.
-    claimedBy: g464
   /alignment/the-place-anchors-goal:
     state: covered
     note: Quoted requirements req:alignment-the-place-anchors-goal-2qgg, req:alignment-the-place-anchors-goal-k7vg, req:alignment-the-place-anchors-goal-bpm3, req:alignment-the-place-anchors-goal-8m0s cover the section’s stated behavior.

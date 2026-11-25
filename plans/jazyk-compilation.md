@@ -615,3 +615,7 @@ Recorded 68 exact CLI verdicts after matching 69 live endpoint statements and so
 ### Generation 743
 
 Merged the duplicate initial input fingerprint requirement `agxf` into the fuller generation skip requirement `34am`. The survivor retains its statement, two exact sources, and all six of its prior neighbor decisions. The separate byte and path invalidation requirement stayed identical. The merge wrote the redirect and expired only the absorbed endpoint's one prior pair decision, leaving 11,351 unchanged pair hashes. The exact checkpoint took 23.56 s. That one expired verdict was recorded in the preceding review wave, illustrating why resolving well-supported duplicates first can avoid re-review of their neighbors.
+
+### Generation 744
+
+Merged the identical immutable-ID minting requirement `m5e1` into `mvk9` under exact pair review. Both verbatim sources and all three survivor decisions stayed intact, including the previously duplicated neighbor decision. Only the absorbed shard expired, and the redirect was saved. The checkpoint took 33.13 s during concurrent release validation. Resolving the duplicate first removed two absorbed-endpoint candidates from the prepared Graph Store scope before staging.

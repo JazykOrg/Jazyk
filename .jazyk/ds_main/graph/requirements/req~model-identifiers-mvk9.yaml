@@ -9,3 +9,8 @@ sources:
 - doc: docs/compiler/model.md
   section: /model/identifiers
   quote: The graph store mints every id at node creation. Ids are immutable. See [identity](./concepts/identity.md).
+- doc: docs/compiler/concepts/identity.md
+  section: /identity
+  quote: |-
+    The graph store mints every id at node creation and never changes it. An id is immutable
+    for the node's lifetime. See [identifiers](../model.md#identifiers).

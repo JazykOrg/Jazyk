@@ -1247,3 +1247,7 @@ Consolidated the summary of recurring-goal parking into the precise per-build se
 ### Generation 893
 
 Clarified the existing binding completion requirement. Opening can inspect an unbound requirement, as exercised by the passing `chat_release_unblocks_binding_and_empty_generation_names_prerequisites` test. The current ledger row is the resolution gate. The revised `7g28` statement retains the exact hash check, current Source scope, test artifact and selector checks, and LLM criteria-file rule. Existing prose and implementation agree. The 27.09 s graph transaction preserved the requirement ID, exact source, and Binding entity. Verified only the statement and 20 dependent pair decisions changed, with all 18,153 other files unchanged.
+
+### Generation 894
+
+Recorded 54 CLI and binding judgments. The live preview classified one reviewed comparison as `not-open`, so the exact valid scope excluded it and retained its validated 54 entries. The corrected binding requirement remains reserved for its own new evidence. Preview took 27.63 s, opening 24.97 s, and settlement 0.45 s. The 99.09 s checkpoint added exactly 54 records and preserved all 18,155 prior files. Post-commit board computation took 38.53 s and the pre-apply load took 18.37 s. The open-work lock was held for 73.55 s and waited for 62 microseconds. No overwrite occurred.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-ng7a~req:ratify-the-proposal-4j5x
+verdict: consistent
+statements:
+  req:binary-documents-ng7a: 12e76e9ff0d48648
+  req:ratify-the-proposal-4j5x: 0ee7b8418eb952cb

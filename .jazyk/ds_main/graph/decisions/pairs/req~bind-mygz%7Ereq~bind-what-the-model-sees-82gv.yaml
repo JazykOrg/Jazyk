@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-mygz~req:bind-what-the-model-sees-82gv
+verdict: consistent
+statements:
+  req:bind-mygz: a394c3c336ff5b1f
+  req:bind-what-the-model-sees-82gv: 9f03bb0e255d1f95

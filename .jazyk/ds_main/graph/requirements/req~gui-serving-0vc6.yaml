@@ -4,6 +4,7 @@ id: req:gui-serving-0vc6
 statement: The LSP WebSocket has one language server thread per connection and a 1024-frame bounded queue. A full queue drops the frame and logs once per connection.
 entities:
 - ent:gui
+- ent:language-server
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

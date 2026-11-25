@@ -945,3 +945,7 @@ Recorded 60 Renderer, Distribution, and Release judgments from 65 comparisons an
 ### Generation 821
 
 Recorded 62 Session and Split View judgments across 51 live requirement tuples. Three substantive overlaps and three smoke comparisons remain open. Preview took 11.49 s, opening 11.66 s, settlement 0.36 s, and readback 0.21 s. Generation became durable at 9.10 s and the response arrived at 27.27 s. Verified exactly 62 new decisions and all prior files unchanged after a clean rebase from g819. No overwrite or notice.
+
+### Generation 822
+
+Reviewed Grouping and Language Server together, leaving Jazyk open. Grouping needed no fact edits. Language Server gained one exact secondary reference, and both reviews saved. A proactive same-owner refresh took 0.34 s, readback 0.19 s, and partial checkpoint 28.07 s. Verified three changed paths and all 13,518 prior decision hashes unchanged, with no overwrite, conflict, or recovery warning. Generations 820 through 822 recorded 122 more pair judgments and two entity reviews.

@@ -7,3 +7,6 @@ mentions:
 - doc: docs/main.md
   section: /jazyk/how-it-works
   quote: Compile goals
+- doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: '`review-scope-mismatch` reports `mismatches` by goal with a machine-readable `reason`. Its `validScope` contains the requested entries that still passed individual validation. A preview with per-entry mismatches and a nonempty `validScope` also returns `reviewEndpoints` for those valid pairs, once per endpoint, when the serialized scope and endpoint dictionary fit the serving''s context budget. A larger payload omits the endpoint dictionary and still returns `validScope` and `mismatches`. The preview reports a mismatch and opens no work. A client that accepts the valid subset may pass it directly as `reviewScope` in `begin_goals` without a second preview. Opening checks readiness, fingerprints, and batch fit again. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.'

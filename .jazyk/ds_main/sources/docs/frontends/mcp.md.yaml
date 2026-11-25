@@ -1077,6 +1077,10 @@ coverage:
     state: covered
     note: Quoted requirements account for this section’s MCP workflow, operation and evidence rules.
     claimedBy: g101
+  /mcp/mcp-into-acp-sessions:
+    state: covered
+    note: The revised MCP quote covers all three changed lines and states the advertised HTTP capability condition.
+    claimedBy: g882
   /mcp/mcp-over-http:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.

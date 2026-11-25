@@ -1141,3 +1141,9 @@ Reconciled Split View prompt-link coverage. The 30.89 s checkpoint rebased from 
 ### Generation 867
 
 Reconciled the final Rejudge Pair prompt-link section. The 30.75 s checkpoint rebased from g864, became durable after 17.53 s, and changed only the covered mark. The `69mv` requirement and all graph facts and decisions remained byte-identical. All 13 changed sections across the 11 documents now carry current coverage. The 13,749 pair files present after the Retrace statement correction survived every subsequent coverage checkpoint.
+
+### Generation 868
+
+Resumed judgments after the source pass. The g867 board confirmed zero placement and section goals, 1,696 ready pairs, 15 ready entity reviews, and no failures or parked goals. The ready endpoints' waiting counts bound the pair queue at 2,294–2,892, including 598–1,196 waiting comparisons. The generation release still gates 3,684 bind and 55 generate goals.
+
+Recorded 43 exact ACP judgments, including all seven ready comparisons involving the revised Answer clauses in this scope. Preview took 9.47 s, opening 9.66 s, and settlement 0.30 s during parallel independent staging. The 21.50 s checkpoint added exactly 43 files and preserved all 17,666 prior graph, source, and ledger hashes. Post-commit board work took 9.38 s with an open-work lock wait of 41 microseconds. No overwrite occurred.

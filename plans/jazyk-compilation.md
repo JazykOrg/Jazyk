@@ -1777,3 +1777,7 @@ Merged the two strict scope-root duplicates into 4x2m and 935d. Both original ke
 ### Generation 1023
 
 Recorded 40 GC readiness and criterion judgments against 45 exact requirements. Merged two independent offline audits into one verified admission and excluded peer endpoints before scheduling. Preview and admission took 30.75 s and staging and readback 0.60 s. The original sealed roster was preserved. Checkpoint took 46.35 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1024
+
+Recorded 35 compiler and reconciliation judgments against 41 exact requirements. The worker matched the complete proof and the live scope. Preview and admission took 26.93 s and staging and readback 0.98 s. The original sealed roster was preserved. Checkpoint took 36.98 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

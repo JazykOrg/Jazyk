@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-fpqe~req:review-entity-hints-t6pe
+verdict: consistent
+statements:
+  req:compilation-checks-fpqe: d9eb46fb25d16f82
+  req:review-entity-hints-t6pe: 25fe4cabe9b784b5

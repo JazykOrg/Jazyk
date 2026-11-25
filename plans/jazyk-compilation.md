@@ -1713,3 +1713,7 @@ Placed both exact Compilation quotes. The cone readiness requirement remains que
 ### Generation 1007
 
 Placed the exact GC Goals quote on the existing Graph Store requirement. Its current statement refers to the target cone, and its revised source links the canonical gate. The checkpoint preserved all 16,338 pair verdicts.
+
+### Generation 1008
+
+Placed the exact bottom-up Levels quote on its existing requirement and queued the fan-out wording for reevaluation. The checkpoint preserved all 16,338 pair verdicts. Changed source evidence reopened the Containment Level reviews.

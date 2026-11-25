@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-gitignore-d32g~req:jazyk-folder-jazyk-toml-n82q
+verdict: consistent
+statements:
+  req:jazyk-folder-gitignore-d32g: a44c563c09a11b53
+  req:jazyk-folder-jazyk-toml-n82q: 63141f4aa0d63b0a

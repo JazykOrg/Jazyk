@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-workspace-m2m6~req:task-runtime-results-and-a45g
+verdict: consistent
+statements:
+  req:hosted-runtime-workspace-m2m6: 89f98b25221e5b88
+  req:task-runtime-results-and-a45g: 3f964cd0565353aa

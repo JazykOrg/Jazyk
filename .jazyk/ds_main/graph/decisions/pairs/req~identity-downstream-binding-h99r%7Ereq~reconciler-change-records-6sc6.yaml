@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-downstream-binding-h99r~req:reconciler-change-records-6sc6
+verdict: consistent
+statements:
+  req:identity-downstream-binding-h99r: eb34fbf884be1afc
+  req:reconciler-change-records-6sc6: 1bade1248e45f3b0

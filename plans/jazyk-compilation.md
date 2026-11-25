@@ -623,3 +623,7 @@ Merged the identical immutable-ID minting requirement `m5e1` into `mvk9` under e
 ### Generation 745
 
 Recorded 66 exact Generation judgments for asset identity, scope, tool access, and ledger behavior. Excluded four substantive comparisons and two already unavailable candidates. Preview accepted the all-valid scope in 10.31 s, opening took 12.51 s, staging 0.53 s, and the checkpoint 22.47 s. Verified exactly the new pair shards and an otherwise unchanged graph.
+
+### Generation 746
+
+Recorded 59 Graph Store judgments staged from g744, after excluding two candidates on the absorbed immutable-ID endpoint and four substantive holds. Verified 64 endpoint statements and sources. Preview took 11.60 s, opening 11.74 s, staging 0.57 s, and checkpoint 24.34 s. The replay preserved every prior decision and produced exactly the new 59 shards with no overwrite or notice.

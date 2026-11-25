@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-identity-of-derived-pj3q~req:view-membership-zb59
+verdict: consistent
+statements:
+  req:identity-identity-of-derived-pj3q: 02e62c8701dee582
+  req:view-membership-zb59: 57691ad6263ecc7b

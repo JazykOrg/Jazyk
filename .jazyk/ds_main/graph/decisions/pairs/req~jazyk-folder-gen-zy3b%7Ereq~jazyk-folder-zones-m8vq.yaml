@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-gen-zy3b~req:jazyk-folder-zones-m8vq
+verdict: consistent
+statements:
+  req:jazyk-folder-gen-zy3b: 01ca30d047551ccf
+  req:jazyk-folder-zones-m8vq: 6aa0cb5d39c2f3e7

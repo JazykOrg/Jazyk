@@ -4,6 +4,7 @@ id: req:agent-workflows-transport-parity-7rhj
 statement: The compiler strips its managed block when reading project rule files to avoid duplicate injection and preserves human instructions. Hosted updates require the corresponding Cloud compiler revision.
 entities:
 - ent:acp-agent
+- ent:compiler
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/transport-parity

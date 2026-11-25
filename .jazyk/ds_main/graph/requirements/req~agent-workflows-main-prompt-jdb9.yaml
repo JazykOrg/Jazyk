@@ -4,6 +4,7 @@ id: req:agent-workflows-main-prompt-jdb9
 statement: Report ambiguity or contradiction, edit compiler state only through tools, and load a relevant workflow skill before its procedure. Use current packages and gates.
 entities:
 - ent:acp-agent
+- ent:compiler
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/main-prompt

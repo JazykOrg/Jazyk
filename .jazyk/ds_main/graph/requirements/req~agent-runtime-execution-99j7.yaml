@@ -4,6 +4,7 @@ id: req:agent-runtime-execution-99j7
 statement: GDK events feed traces, updates and usage. Hosts drain and bound queues so slow clients cannot block the compiler or build unlimited retained events.
 entities:
 - ent:acp-agent
+- ent:compiler
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/execution

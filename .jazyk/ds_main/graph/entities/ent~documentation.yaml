@@ -7,6 +7,8 @@ not_about:
 - req:decompile-draft-goals-zx58
 - req:diagrams-rendering-bx9v
 - req:docsgen-m9kb
+- req:mcp-the-work-loop-e0wx
+- req:site-home-2mdg
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

@@ -5,6 +5,8 @@ name: Compiler
 not_about:
 - req:acp-native-chat-sign-in-pt3c
 - req:acp-slash-commands-p76z
+- req:acp-switching-agents-8p07
+- req:cli-jazyk-monitor-mz3z
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

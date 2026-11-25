@@ -1451,3 +1451,7 @@ Recorded 57 Binding and Compiler verdicts, including seven comparisons for the c
 ### Generation 943
 
 Recorded 50 Generation and Verify verdicts after checking 66 live requirement records. The exact scope excluded eight substantive overlaps, including the separate failure-reporting and final-generation build duties. The recovered receipt carried the entire staged roster. Only the 50 expected verdict files were added, with all prior data preserved.
+
+### Generation 944
+
+Reviewed Compiler and Documentation together against 139 exact source quotes. Added six supported secondary references and four word-match exclusions, preserving the previous exclusions. The separate Documentation Generation verdict and its 0.55 score stayed intact. The checkpoint saved exactly six requirement updates, two entity updates, and two review records. All prior decisions were preserved, and Jazyk's review is still open.

@@ -5,6 +5,7 @@ statement: Compiler findings are actionable against natural language documentati
 entities:
 - ent:compiler
 - ent:requirement
+- ent:documentation
 sources:
 - doc: docs/compiler/concepts/judgment.md
   section: /judgment/calibration

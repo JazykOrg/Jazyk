@@ -5,6 +5,7 @@ statement: The compiler reconciles documentation into the semantic graph.
 entities:
 - ent:compiler
 - ent:semantic-graph
+- ent:documentation
 sources:
 - doc: docs/main.md
   section: /jazyk/compiler

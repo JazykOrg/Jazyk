@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-the-lookalike-t4ya~req:distribution-additional-package-fn6r
+verdict: consistent
+statements:
+  req:dedupe-candidates-the-lookalike-t4ya: 46bc3d57e96c6d2e
+  req:distribution-additional-package-fn6r: 90de7a2b97c9f8af

@@ -1251,3 +1251,7 @@ Clarified the existing binding completion requirement. Opening can inspect an un
 ### Generation 894
 
 Recorded 54 CLI and binding judgments. The live preview classified one reviewed comparison as `not-open`, so the exact valid scope excluded it and retained its validated 54 entries. The corrected binding requirement remains reserved for its own new evidence. Preview took 27.63 s, opening 24.97 s, and settlement 0.45 s. The 99.09 s checkpoint added exactly 54 records and preserved all 18,155 prior files. Post-commit board computation took 38.53 s and the pre-apply load took 18.37 s. The open-work lock was held for 73.55 s and waited for 62 microseconds. No overwrite occurred.
+
+### Generation 895
+
+Recorded 44 Compiler and goal-tool judgments. The recurring-goal comparison preserves the explicit per-build threshold and the separate changed-evidence reset. Both original sources agree on the second-cycle behavior. A proactive 0.42 s same-owner refresh verified the durable scope after the longer preceding checkpoint. The 28.99 s checkpoint rebased from g893 and added exactly 44 decisions, preserving every prior byte. No overwrite or notice occurred.

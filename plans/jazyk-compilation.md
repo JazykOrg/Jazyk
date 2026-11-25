@@ -989,3 +989,7 @@ The exact-scope tests prove request-order subset responses, no writes on preview
 ### Generation 831
 
 The fresh g830 board confirmed no placement, parsing, or section reconciliation remained. It showed 1,903 pair judgments and 16 entity reviews ready, with no parked or failed goals. Recorded 47 Entity and Abstraction judgments from the audited source scope, leaving seven substantive holds and eight changed ACP answer comparisons assigned to a separate lane. Preview took 16.99 s, opening 17.72 s, settlement 0.53 s, and readback 0.27 s. The 25.14 s checkpoint added exactly 47 decision files without any authored change, overwrite, or notice. Its trace measured 10.79 s building the post-commit board and 17.73 s total holding the open-work lock. The combined compiler stayed pinned across this checkpoint.
+
+### Generation 832
+
+Recorded 60 Answer, Session, and ACP judgments, including all 15 reviewed comparisons involving the corrected reply timing. The combined explicit scope fit and verified 70 live requirement tuples. Preview took 19.52 s, opening 26.84 s, settlement 0.47 s, and readback 0.27 s. The clean rebase from g830 saved exactly these 60 decisions and retained all prior files. The durable marker appeared after 11.43 s and the reply arrived after 31.94 s. Trace measured 13.42 s in post-commit board work and 20.65 s holding the open-work lock, with 74 microseconds of lock wait. Eight held or reserved comparisons remain untouched.

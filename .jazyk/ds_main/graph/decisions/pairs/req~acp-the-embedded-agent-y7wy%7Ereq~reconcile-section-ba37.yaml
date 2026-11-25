@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-y7wy~req:reconcile-section-ba37
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-y7wy: 033028e71bf7e270
+  req:reconcile-section-ba37: 4241d4e9ea6edcd4

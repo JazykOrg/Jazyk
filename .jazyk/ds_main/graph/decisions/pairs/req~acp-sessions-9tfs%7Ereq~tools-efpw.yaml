@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sessions-9tfs~req:tools-efpw
+verdict: consistent
+statements:
+  req:acp-sessions-9tfs: d2c3309ffb6d0bab
+  req:tools-efpw: 21d2c606a73408f8

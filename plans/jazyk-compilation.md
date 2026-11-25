@@ -1479,3 +1479,7 @@ Aligned the Reconciler tier table and both Abstract goal passages with the valid
 ### Generation 949
 
 Released the three readiness documents after confirming exactly two placement goals and five changed sections. Intake modified only their three source records. The Reconciler placement admitted the existing tier-three requirement and staged its exact revised table quote with reevaluation requested. The separate Abstract placement still holds its two known anchors.
+
+### Generation 950
+
+Placed the exact revised tier-three and unchanged tier-four table rows on the current readiness requirement. The statement and all seven associated verdicts stayed intact. The Reconciler review expired because the source evidence changed. The next ready placement is the separate Abstract Entity batch.

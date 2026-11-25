@@ -1081,3 +1081,7 @@ Placed the corrected Conform Instance prompt quote under `fd0f`. The refreshed s
 ### Generation 852
 
 Placed the corrected Dedupe Candidates prompt quote. The 45.09 s checkpoint rebased from g849 and changed only `09ge`'s source quote. All 13,758 pair decisions and the remaining entity reviews stayed intact. Release checking and post-commit board work took 11.62 s and 11.67 s. The same-owner refresh took 0.39 s and there were no overwrites.
+
+### Generation 853
+
+Placed the exact Reconcile Section quote linking to its compiled prompt template. Only the `24e4` quote changed and every decision stayed intact. The checkpoint became durable after 21.21 s and returned after 35.13 s, with 10.95 s in release checking and 9.59 s in post-commit board work. No rebase, overwrite, or notice occurred.

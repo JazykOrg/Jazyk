@@ -1283,3 +1283,7 @@ Recorded 45 exact MCP judgments. Preview took 78.15 s during elevated host load,
 ### Generation 902
 
 Recorded 59 Context, Control Plane, and Executor judgments against 72 exact endpoint records. Kept loaded-context order separate from prompt assembly, configured dispatch choices separate from the runtime fallback, and optional executor configuration separate from routing. Left the criteria-file overlap open for closer review. Preview took 29.93 s, opening 15.41 s, and settlement 0.36 s. The 0.54 s same-owner refresh preserved all staged verdicts. The 58.10 s checkpoint added exactly the 59 expected decision files and changed no prior file. No overwrite or notice was reported.
+
+### Generation 903
+
+Recorded 54 ACP verdicts, including grouping below two members and attributed subagent output. Verified 80 exact quotes across 79 endpoints. The scope combined two scheduled batches and kept seven unresolved overlaps out. Preview took 26.94 s, opening 21.79 s, and settlement 0.40 s. The 40.06 s checkpoint rebased from g901 without an overwrite. It wrote exactly 54 new records and preserved every prior file.

@@ -585,3 +585,7 @@ The new live board accurately reported committed generation 733 and preview gene
 ### Generation 736
 
 Placed the revised Alignment proposal text on existing `w395`. The live opening showed a 458-byte verbatim excerpt from the surviving original section alongside its ranked candidate. Exact source-only change and prior decisions verified. The checkpoint took 30.27 s with no overwrite or notice.
+
+### Generation 737
+
+Placed updated board and opening quotes on existing MCP requirements `7r8c` and `sdc0`. The new opening showed exact original excerpts of 590 and 320 bytes, within the seven-line and 1,024-byte limits. Both source-only placements replayed from g735 in 30.65 s. The 11,159 previous pair hashes stayed identical and no overwrite or notice occurred.

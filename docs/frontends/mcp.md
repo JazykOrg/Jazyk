@@ -200,9 +200,9 @@ instructions do not advertise graph mutations or an unavailable long poll.
 
 The injected serving reaches the agent over one of two transports. Stdio is the
 default: the `session/new` entry names the `jazyk mcp` command and the agent spawns
-it. An agent that speaks MCP only over HTTP gets the same serving over
-[MCP over HTTP](#mcp-over-http) instead; the choice is made per agent from its
-`initialize` reply ([worker sessions](./acp.md#worker-sessions)).
+it. An agent that advertises `mcpCapabilities.http` in its `initialize` reply gets
+the same serving over [MCP over HTTP](#mcp-over-http) by default
+([worker sessions](./acp.md#worker-sessions)).
 
 ## Workflow skills
 

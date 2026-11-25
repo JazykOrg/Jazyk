@@ -1073,3 +1073,7 @@ Placed the corrected Declare Edges prompt quote under the same requirement. The 
 ### Generation 850
 
 Placed the corrected Place Anchors prompt quote. Only the `74p9` quote changed. Its statement and every decision stayed intact. Opening took 12.44 s, followed by a 0.45 s mutation and 0.21 s readback. The 38.02 s checkpoint became durable after 22.34 s, with 11.28 s in release checking and 11.04 s in post-commit board work. No rebase, overwrite, or notice occurred.
+
+### Generation 851
+
+Placed the corrected Conform Instance prompt quote under `fd0f`. The refreshed same-owner receipt and durable readback confirmed the single quote-only operation. The 49.94 s checkpoint changed only that requirement's quote, preserving the statement, entity references, and all 13,803 decisions. No overwrite or notice occurred.

@@ -1468,3 +1468,7 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
+  /graph-store/what-needs-building/change-records:
+    state: covered
+    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
+    claimedBy: g774

@@ -743,3 +743,7 @@ Placed the revised Diagrams Levels quote on `8y7q`, keeping the navigation state
 ### Generation 773
 
 Reaffirmed the navigation statement on `8y7q` and attached the exact optional-diagram sentence to existing level requirement `6twp`. This keeps the prior level source and both statements. Coverage and the companion source were the only saved differences. The exact 43.06 s checkpoint occurred during concurrent release validation, and preserved all prior decisions with no notices or overwrites.
+
+### Generation 774
+
+Reconciled `46c3` in place to reflect goal-specific failure suppression and reopening on qualifying evidence. The 43.53 s checkpoint replayed the exact statement and coverage from g772. Exactly eleven judgments against the old statement expired, including five from the recent Graph Store wave. All other decisions and unrelated files stayed unchanged, with no overwrite or notice. Both corrected documents are reconciled.

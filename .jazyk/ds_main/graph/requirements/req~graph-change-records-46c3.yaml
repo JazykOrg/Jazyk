@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:graph-change-records-46c3
-statement: An explicitly failed goal records goal-failed against its target, blocking derivation until a human answers or resolves it.
+statement: An explicitly failed goal records a goal-failed diagnostic on its target. The diagnostic blocks the matching goal while the failure stands. A human answer or resolution can clear it, and qualifying evidence changes reopen the work.
 entities:
 - ent:graph-store
 - ent:reconciler

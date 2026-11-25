@@ -332,6 +332,105 @@ fn a_separate_review_verdict_suppresses_the_dedupe_goal() {
     crate::vfs::remove_dir_all(&t.out).ok();
 }
 
+#[test]
+fn a_separate_review_keeps_the_score_of_same_commit_requirement_references() {
+    let mut s = lookalike_store("review-reference-docs");
+    let a = "ent:backend";
+    let b = "ent:backend-system";
+    let quote = "The backend system is deployed nightly.";
+    let refs = [
+        ("req:requests", "The backend serves requests."),
+        ("req:deployment", quote),
+    ];
+    for (id, statement) in refs {
+        s.graph.requirements.insert(
+            id.into(),
+            Requirement {
+                statement: statement.into(),
+                entities: vec![a.into()],
+                sources: vec![SourceRef {
+                    doc: "api.md".into(),
+                    section: "/x".into(),
+                    quote: statement.into(),
+                }],
+                ..Default::default()
+            },
+        );
+    }
+    s.apply(vec![], &store::Commit::store("edit"));
+    let out = s.out.clone();
+    let mut s = Store::load(&out);
+    assert_eq!(lookalike_pair_score(&s, a, b), 0.5);
+
+    let add_references = refs
+        .into_iter()
+        .map(|(id, _)| Op::UpdateRequirement {
+            id: id.into(),
+            entities: Some(vec![a.into(), b.into()]),
+            statement: None,
+            source: None,
+            provenance: None,
+            edges: None,
+            transition: None,
+        })
+        .collect();
+    let review = session_resolving(
+        "g:review-entity:ent:backend-system",
+        json!({
+            "definition": "current",
+            "lookalikes": [
+                {"id": a, "verdict": "separate", "reason": "The deployment unit is separate from the backend."}
+            ],
+        }),
+    );
+    let report = s.apply(add_references, &review);
+    assert_eq!(report.applied, 2, "{:?}", report.skipped);
+    assert_eq!(s.status.lookalike(PAIR).unwrap().score, 0.63);
+    let decision_path = crate::layout::decisions_dir(&out, "lookalikes")
+        .join(format!("{}.yaml", store::node_stem(PAIR).0));
+    let decision = crate::vfs::read(&decision_path).unwrap();
+
+    let mut reloaded = Store::load(&out);
+    let verdict = reloaded.status.lookalike(PAIR).unwrap();
+    assert_eq!(verdict.verdict, "separate");
+    assert_eq!(verdict.score, lookalike_pair_score(&reloaded, a, b));
+    assert!(!reloaded.status.has_change(CHANGE_LOOKALIKE, PAIR));
+    assert!(DedupeCandidates
+        .derive_goals(&reloaded, &gen_settings())
+        .is_empty());
+
+    let generation = reloaded.status.generation;
+    let report = reloaded.apply(vec![], &store::Commit::store("checks"));
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    assert_eq!(report.generation, generation + 1);
+    assert_eq!(crate::vfs::read(&decision_path).unwrap(), decision);
+    let mut reloaded = Store::load(&out);
+    assert_eq!(reloaded.status.lookalike(PAIR).unwrap().score, 0.63);
+    assert!(!reloaded.status.has_change(CHANGE_LOOKALIKE, PAIR));
+
+    // A real source addition changes the document overlap and reopens the pair.
+    let report = reloaded.apply(
+        vec![Op::AddRequirementSource {
+            id: "req:deployment".into(),
+            source: SourceRef {
+                doc: "deploy.md".into(),
+                section: "/x".into(),
+                quote: quote.into(),
+            },
+        }],
+        &store::Commit::store("edit"),
+    );
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    let reloaded = Store::load(&out);
+    assert!(reloaded.status.lookalike(PAIR).is_none());
+    assert!(!crate::vfs::exists(&decision_path));
+    let goals = DedupeCandidates.derive_goals(&reloaded, &gen_settings());
+    assert_eq!(goals.len(), 1);
+    assert_eq!(goals[0].id, DEDUPE);
+    assert_eq!(goals[0].change["score"], 0.75);
+    crate::vfs::remove_dir_all(&out).unwrap();
+}
+
 // The score moves (a new mention document here): the entry drops at that commit,
 // the name index writes a fresh record, and the pair is judged again with the new
 // commit as its cause. Mirrors docs/compiler/goals/dedupe-candidates.md#verdicts-are-remembered.

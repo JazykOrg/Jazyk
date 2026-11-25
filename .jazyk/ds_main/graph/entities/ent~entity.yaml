@@ -5,6 +5,12 @@ name: Entity
 not_about:
 - req:benchmark-graded-skills-ksqe
 - req:bind-the-bind-goal-fdst
+- req:bind-the-bind-goal-q9f7
+- req:bind-the-bind-goal-r3w1
+- req:bind-the-unclaimed-report-4g20
+- req:bind-what-the-model-sees-82gv
+- req:bind-when-binding-runs-wec7
+- req:cases-case-format-a590
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

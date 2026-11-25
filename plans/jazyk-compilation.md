@@ -1523,3 +1523,7 @@ Recorded 61 Document Set and project settings verdicts. Verified the exact endpo
 ### Generation 960
 
 Recorded 54 verdicts from the Benchmark scheduler group against 66 exact requirements and 69 source quotes. Ten substantive overlaps stayed open. Exact preview and admission each took 8.10 s and staging took 0.28 s. The checkpoint added only the expected pair files and preserved all former decisions.
+
+### Generation 961
+
+Reviewed Entity, Grouping and Reconciler after the readiness changes. The scheduler combined the three targets, so the review worker resumed the original empty receipt with the same owner and epoch. It added six Entity exclusions for Binding or Benchmark context-only matches while preserving two existing exclusions. Grouping and Reconciler needed only review outcomes. Verified three review files and the Entity metadata, with all prior pair records intact.

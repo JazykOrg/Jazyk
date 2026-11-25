@@ -8,4 +8,9 @@ entities:
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/what-needs-building/change-records
-  quote: A goal a session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its target, and the reconciler derives no goal on a target with an open `goal-failed` diagnostic until a person answers or resolves it.
+  quote: |-
+    A goal a
+    session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
+    target. The diagnostic blocks the matching goal while the failure stands. A person
+    can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
+    under [parked and failed](./reconciler.md#parked-and-failed).

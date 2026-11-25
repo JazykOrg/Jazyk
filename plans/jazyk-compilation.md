@@ -731,3 +731,7 @@ I had held the immediate failed-goal comparison without reserving its requiremen
 ### Generation 770
 
 Released the two exact document corrections after verifying the board had only the two expected placements and two reconciliation targets. The first alignment opening advanced g768 to the previewed g770. Its deterministic intake changed only the Graph and Diagrams source YAML records.
+
+### Generation 771
+
+Placed the corrected failed-goal scope quote on `46c3` with reevaluation requested, retaining its statement and all eleven existing pair decisions. The 35.72 s checkpoint expired the Reconciler entity review because its fact hash includes exact requirement sources, and opened a fresh review. All other graph and decision files stayed unchanged. The verifier was corrected after checking the saved receipt and the source-inclusive hash rule.

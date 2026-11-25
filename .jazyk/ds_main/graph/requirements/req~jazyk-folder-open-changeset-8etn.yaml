@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-open-changeset-8etn
+statement: Maintain the full event format for older readers, which derive expiry from full events alone. Coordinate restart of all native local processes serving the same document set when switching to or from compact leases.
+entities:
+- ent:graph-store
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    The full event format stays compatible with older readers. Older processes see
+    expiry from full events alone. Coordinate a restart of all native local processes
+    serving the same document set when switching to or from compact leases.

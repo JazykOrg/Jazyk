@@ -1239,6 +1239,10 @@ coverage:
     state: covered
     note: Quoted requirements req:jazyk-folder-obsolete-fp1a cover the section’s stated behavior.
     claimedBy: g276
+  /the-jazyk-folder/open-changeset-records:
+    state: covered
+    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
+    claimedBy: g728
   /the-jazyk-folder/project-files-jazyk/gitattributes:
     state: covered
     note: Quoted requirements req:jazyk-folder-gitattributes-zap6 cover the section’s stated behavior.

@@ -545,3 +545,7 @@ The MCP checkpoint also projected three source mentions onto Compile Goal and MC
 ### Generation 727
 
 Reconciled the checkpoint benchmark's introduction, input contract and invocation. Recorded eight exact obligations for same-snapshot execution, the 80 reviewed outcomes, manual controls, no extra publication, tooling, and isolated bounded trials. Each persisted quote and statement matched the audited local implementation and source. All prior decisions remained byte-identical. The checkpoint took 31.60 s.
+
+### Generation 728
+
+Reconciled native open changeset persistence. Preserved `4z7q` for manifest, journal and audit behavior and recorded four distinct obligations for latest complete event recovery, fenced heartbeat writes, effective lease overlay, and coordinated compatibility. The g726 batch replayed in 32.26 s. Only eight pair decisions involving the revised `4z7q` statement expired. The rest of the graph was verified against the scoped receipt and no overwrite or notice occurred.

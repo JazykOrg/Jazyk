@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:jazyk-folder-open-changeset-4z7q~req:place-anchors-gate-s8vz
-verdict: consistent
-statements:
-  req:jazyk-folder-open-changeset-4z7q: fe8d751830e9813a
-  req:place-anchors-gate-s8vz: 30b8c0b0c49c8b7d

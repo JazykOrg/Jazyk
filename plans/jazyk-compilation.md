@@ -1625,3 +1625,7 @@ Merged the duplicate read-tool requirement w78w into jeqx. The keeper retains it
 ### Source-order and merge-exclusion integration
 
 Merged signed source a3eff5a2 for the live 03421084 binary. The combined release passed 1,448 native tests, focused regression checks, formatting, Clippy, WASM and the isolated release build. The source update preserves the existing source slot when a quote is replaced in the same section. It also preserves applicable word-only exclusions across a requirement merge and clears exclusions for entities attached to the survivor. The current checkpoint is signed with both code fixes. The updated Requirement Identity and Reconcile Section Gate prose is ready for alignment and section reconciliation.
+
+### Generation 986
+
+Released compilation for the two integrated source documents. The exact preview showed two placement goals and two section reconciliations. Intake saved only Requirement and Reconcile Section source snapshots and staged the existing wording requirement’s replacement quote. No authored graph changed in intake.

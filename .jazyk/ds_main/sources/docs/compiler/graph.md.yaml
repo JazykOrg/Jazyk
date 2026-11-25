@@ -1472,3 +1472,7 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
+  /graph-store/what-needs-building/change-records:
+    state: covered
+    note: The exact placed rows cover the clarified entity review fingerprint and adjoining unchanged conformance route.
+    claimedBy: g981

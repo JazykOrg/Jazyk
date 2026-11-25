@@ -316,3 +316,7 @@ coverage:
     state: covered
     note: Quoted requirements req:place-anchors-tools-kqa5, req:place-anchors-tools-d2bd cover the section’s stated behavior.
     claimedBy: g352
+  /the-place-anchors-goal/what-the-model-sees:
+    state: covered
+    note: The corrected link target and display label occur within the exact quote. The surrounding prompt contract retains its existing meaning.
+    claimedBy: g863

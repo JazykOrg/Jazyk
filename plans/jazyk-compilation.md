@@ -1121,3 +1121,7 @@ Reconciled Conform Instance prompt-link coverage. The 48.18 s checkpoint added o
 ### Generation 862
 
 Reconciled Dedupe Candidates prompt-link coverage. Only the source coverage record changed. The 33.73 s checkpoint rebased from g860 and preserved all 13,749 pair files and the other graph records. Release checking took 10.49 s and post-commit board work took 10.12 s. No overwrite occurred.
+
+### Generation 863
+
+Reconciled Place Anchors prompt-link coverage. The 32.55 s checkpoint rebased from g860 and changed only that document's coverage record. All graph facts and decisions remained intact. The checkpoint became durable after 18.69 s. Release checking took 10.22 s, and post-commit board work took 9.44 s.

@@ -1463,3 +1463,7 @@ Recorded 58 Compiler, Reconciler, and Task Runtime verdicts against 50 live endp
 ### Generation 946
 
 Recorded 60 Generation, Docsgen, and retrieval verdicts against 75 verified live endpoints. The built-output test duty and named written-artifact tracking remain separate. The recovered scope added exactly 60 new files and preserved every prior record.
+
+### Generation 947
+
+Reviewed Reconciler and Semantic Graph against 406 exact source anchors after the failure rule correction and duplicate merges. The existing requirements and definitions supported both reviews. No fact mutations were needed. The single checkpoint added only the two review records and preserved every prior decision.

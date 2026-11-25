@@ -5,6 +5,7 @@ statement: Jazyk writes global ACP agent configuration entries for Zed, JetBrain
 entities:
 - ent:acp-agent
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/registration

@@ -5,6 +5,7 @@ statement: The IDE spawns jazyk acp over stdio as an ACP agent. Jazyk proxies to
 entities:
 - ent:acp-agent
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/roles

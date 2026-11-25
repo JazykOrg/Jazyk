@@ -5,6 +5,7 @@ statement: Jazyk supplies setup snippets for Neovim, Emacs, Obsidian and marimo.
 entities:
 - ent:acp-agent
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/registration

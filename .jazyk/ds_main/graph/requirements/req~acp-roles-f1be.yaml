@@ -6,6 +6,7 @@ entities:
 - ent:acp-agent
 - ent:session
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/roles

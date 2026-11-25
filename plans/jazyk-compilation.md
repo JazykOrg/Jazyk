@@ -1543,3 +1543,7 @@ Recorded 50 ACP and IDE proxy verdicts with 65 exact endpoints. Six substantive 
 ### Threshold and alignment source integration
 
 Merged the signed threshold fix and alignment excerpt clarification from c611dc1d, the source of the validated a9110353 binary. The threshold record key now distinguishes each crossed limit on the same entity. One mandatory abstraction goal still combines both crossings. The MCP contract now names the proposal's saved evidence and the current excerpt at its original reference. The signed source changes four Rust files and three source documents. The live graph at g964 remains the starting point for reconciling those three documents.
+
+### Generation 966
+
+Released compilation for the three integrated documents. Intake opened exactly two placement goals and three section reconciliations. The first placement saved only the Graph, Reconciler, and MCP source records. It staged the exact revised finding-folding quote with reevaluation requested. No authored graph or decision file changed during intake.

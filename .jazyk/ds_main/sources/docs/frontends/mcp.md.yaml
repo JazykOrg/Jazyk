@@ -196,12 +196,14 @@ sections:
         while its document has pending alignment. Ordinary structured opening rows for
         these two kinds also carry `change` from the goal on the opening snapshot. A
         `place-anchors` row includes `alignmentProposals` for its target document. Each
-        proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate
-        has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.
-        If the exact `from` section exists on the opening snapshot, the proposal also
-        includes `originalSection` with `section` (the `from` reference) and `excerpt`
-        (verbatim current section text). The excerpt starts on the line matching the
-        opening words of the best same-section candidate's `nearest` text. It falls
+        proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. At the
+        proposal level, `quote` is the saved anchor quote and `excerpt` is context from
+        the saved section text. A candidate has `section`, `similarity`, `quoteLocates`,
+        `excerpt`, and optional `nearest`. If the exact `from` reference still resolves
+        on the opening snapshot, `originalSection.section` is that reference and
+        `originalSection.excerpt` is verbatim text from the current section at that
+        reference. The current excerpt starts on the line matching the opening words
+        of the best same-section candidate's `nearest` text. It falls
         back to the original quote's opening words, then to the start of the section.
         It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
         boundary. This excerpt is heuristic context for judging the anchor's placement.
@@ -284,7 +286,7 @@ sections:
         read "converged, 15 blocked" as a contradiction. A refused status write (the
         verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
         the refusal ([concurrency](../compiler/graph.md#concurrency)).
-    hash: 3695b1454e1cffaa
+    hash: 98e887448b0fa7d5
   /mcp/exact-pair-review-scope:
     title: Exact pair review scope
     kind: heading
@@ -1065,10 +1067,6 @@ coverage:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.
     claimedBy: g150
-  /mcp/compilation-over-mcp:
-    state: covered
-    note: The exact staged sources cover both generation fields and the bounded heuristic original-section evidence. The existing compact reply and alignment tool contracts remain intact.
-    claimedBy: g738
   /mcp/exact-pair-review-scope:
     state: covered
     note: Existing requirements quote the added lines and reflect the revised guard.

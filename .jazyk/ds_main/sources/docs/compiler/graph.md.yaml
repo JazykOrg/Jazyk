@@ -1269,6 +1269,10 @@ sections:
       local commit cause are re-derived in memory. Open records caused by local commits
       persist in `local/run.yaml`.
 
+      Each `threshold-crossed` record names one limit on its subject. The limit is part
+      of the record identity. Refreshing or clearing one crossing leaves the records
+      for the subject's other limits intact.
+
       ```yaml
       kind: section-dirty
       subject: docs/system.md#/platform
@@ -1336,7 +1340,7 @@ sections:
       Decisions on the survivor remain valid when both endpoint statements still
       match. A decision on the absorbed requirement is never retargeted to the
       survivor. The resulting pair needs its own judgment if eligible.
-    hash: 561142fa701c413d
+    hash: 8290bc1f979bcded
   /graph-store/what-needs-building/change-records/code-block-1:
     title: yaml
     kind: code-block
@@ -1468,7 +1472,3 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
-  /graph-store/what-needs-building/change-records:
-    state: covered
-    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
-    claimedBy: g774

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-generation-and-verification-3vgq
-statement: Graph mutations outside a batch are refused with the relevant workflow context. Test-proven contradictions in a binding reach the author through its failing-binding check.
+statement: For MCP binding and generation without a staged graph batch, the serving refuses graph mutations and identifies the workflow channel. Once the binding row is recorded, the failing-binding check surfaces contradictions the tests expose.
 entities:
 - ent:mcp-server
 sources:

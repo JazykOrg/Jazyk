@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-generation-and-verification-3vgq~req:mcp-the-work-loop-smb3
-verdict: consistent
-statements:
-  req:mcp-generation-and-verification-3vgq: 117fdc368df0bf79
-  req:mcp-the-work-loop-smb3: 571ff9cc8ab95f21

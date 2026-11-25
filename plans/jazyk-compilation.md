@@ -797,3 +797,7 @@ Reviewed Requirement against 129 attached facts and 144 exact quotes, adding fiv
 ### Generation 785
 
 Consolidated project opening of configured document sets (`he9g` into `v0da`) and the derived goal-board rule (`2g4z` into `t6n5`). Both fuller statements, all six exact source anchors, and every survivor pair decision were verified. Four absorbed-side pair files expired. Preflight predicted the exact Reconciler review expiry from its changed attached requirements and sources, and the checkpoint confirmed it. The two exact merges committed together in 43.15 s without conflicts or overwrites. Reconciler is reserved for a later review when its planned consolidations settle.
+
+### Generation 786
+
+Corrected the extracted `3vgq` statement to scope no-batch graph-write refusals to MCP binding and generation. The original exact quote already scoped the behavior, and the dispatch permits independent conversational graph writes through its own channel. The same-ID statement-only repair preserved the source, entity references and prose, and retained the `failing-binding` evidence path. One independent graph transaction took 5.62 s and expired only the five decisions scoped to the prior statement. MCP Server review was already pending, and 15,982 other graph, source and ledger hashes stayed identical.

@@ -1511,3 +1511,7 @@ Recorded 39 Generation, Verification, and Docsgen verdicts. All 51 endpoint reco
 ### Generation 957
 
 Reviewed Jazyk against 453 exact source quotes across 20 documents. Added six secondary references for supported ACP launch, profile, shadow, filesystem, permissions, and proxy obligations. Their lead entities, source quotes, and pair verdicts stayed intact. Admission took 9.69 s. The checkpoint changed only six requirement reference lists and the Jazyk review.
+
+### Generation 958
+
+Recorded 28 exact pair verdicts for the corrected readiness requirements, including the reciprocal dependency between mandatory abstraction and its own downstream diagram review. Verified 30 current requirements and their exact source evidence. Held the diagram-order overlap and two comparisons for the fan-out summary because its requirement omits the qualifier that points to the GC rule. Preview took 9.78 s, admission 8.12 s, staging 0.27 s and checkpoint 14.77 s. The checkpoint added precisely the intended pair files with no conflicts or overwrites.

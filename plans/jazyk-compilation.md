@@ -1411,3 +1411,7 @@ Reviewed ACP Agent against 280 exact source quotes. Attached the embedded-agent 
 ### Generation 934
 
 Consolidated duplicate requirements for the persistent semantic graph and the ratification proposal carried by derived or decreed facts. Kept the compiler's graph requirement as the survivor because Documentation's existing exclusion names that ID. The alternate direction would have left an absorbed ID in the exclusion list. Sent the exact case to the Feedback agent. Both survivors kept their statements and gained the other exact source quote and relevant references. The checkpoint added two redirects, retired five absorbed pair verdicts and three affected entity reviews, and kept all 15,345 surviving pair verdicts and the Documentation exclusion. No overwrite or notice was reported.
+
+### Performance build at generation 934
+
+Integrated the signed pair-ranking reuse change from `da114ced`. The isolated release passed 1,443 native tests, formatting, strict Clippy, and WASM checks. Its two signed replays preserved verdict hashes, opened goals, readiness, and waiting counts. An independent smoke on a copy of generation 934 exposed 109 MCP tools, matched the reported interaction count, saved exactly three audited verdicts, and preserved all 15,345 prior pair files. The live checkpoint had zero active or expired work. The approved compile-worker artifact is `0.2.2+587.gda114ce`, SHA-256 `e554bfefcab06a27581b2ccc85b5e9aa6c47ebbf0516ed01f1a42b4f068ca9a2`.

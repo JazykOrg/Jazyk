@@ -429,7 +429,7 @@ fn snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners() {
             .map(|index| format!("req:{index}"))
             .collect::<Vec<_>>()
     );
-    assert_eq!(scoring.ranked.borrow().len(), 1);
+    assert_eq!(scoring.shared.ranked.lock().unwrap().len(), 1);
     let before = crate::store::neighbors::PAIR_SCORINGS.get();
     store.add_findings();
     assert_eq!(crate::store::neighbors::PAIR_SCORINGS.get() - before, 1);
@@ -935,4 +935,133 @@ fn snapshot_pair_inputs_preserve_neighbor_scores_order_and_sticky_partners() {
         crate::store::neighbors::PAIR_SCORINGS.with(|count| count.get()) - scorings,
         1
     );
+
+    let scorings = crate::store::neighbors::PAIR_SCORINGS.get();
+    crate::store::with_pair_scoring_reuse(|| {
+        let before = store.pair_scoring();
+        assert_eq!(
+            store
+                .pair_review_neighbors_with("req:subject", &before)
+                .len(),
+            7
+        );
+        // A different committed generation uses the same ranking. Sticky partners
+        // still come from the current diagnostic state.
+        let mut committed = store.clone();
+        committed.status.generation += 1;
+        committed.graph.diagnostics.clear();
+        let after = committed.pair_scoring();
+        assert_eq!(
+            committed.pair_review_neighbors_with("req:subject", &after),
+            (0..6)
+                .map(|index| format!("req:{index}"))
+                .collect::<Vec<_>>()
+        );
+        assert_eq!(crate::store::neighbors::PAIR_SCORINGS.get() - scorings, 1);
+    });
+    store.pair_scoring();
+    assert_eq!(crate::store::neighbors::PAIR_SCORINGS.get() - scorings, 2);
+}
+
+#[test]
+fn checkpoint_pair_scoring_rejects_changed_rank_inputs_at_the_same_generation() {
+    let mut baseline = Store::default();
+    baseline
+        .graph
+        .entities
+        .insert("ent:queue".into(), entity("Queue"));
+    baseline
+        .graph
+        .entities
+        .insert("ent:replacement".into(), entity("Dispatch"));
+    let text =
+        "# Queue\n\nDispatch requests reliably.\n\n## Steps\n\nDispatch requests promptly.\n";
+    baseline.docs.insert(
+        "queue.md".into(),
+        DocRecord {
+            sections: crate::md::parse_sections(text),
+            ..Default::default()
+        },
+    );
+    for (id, section, statement) in [
+        ("req:a", "/queue", "Dispatch requests reliably."),
+        ("req:b", "/queue/steps", "Dispatch requests promptly."),
+    ] {
+        baseline.graph.requirements.insert(
+            id.into(),
+            Requirement {
+                statement: statement.into(),
+                entities: vec!["ent:queue".into()],
+                sources: vec![mention("queue.md", section, statement)],
+                transition: Some(Transition {
+                    subject: "ent:queue".into(),
+                    from: "Idle".into(),
+                    to: "Running".into(),
+                    trigger: None,
+                    guard: None,
+                }),
+                ..Default::default()
+            },
+        );
+    }
+    let changes: [(&str, fn(&mut Store)); 6] = [
+        ("statement", |store| {
+            store.graph.requirements.get_mut("req:b").unwrap().statement =
+                "Audit cancelled requests.".into();
+        }),
+        ("entity reference", |store| {
+            store.graph.requirements.get_mut("req:b").unwrap().entities =
+                vec!["ent:replacement".into()];
+        }),
+        ("entity alias", |store| {
+            store.graph.entities.get_mut("ent:queue").unwrap().aliases =
+                vec!["Dispatch requests".into()];
+        }),
+        ("redirect", |store| {
+            store
+                .graph
+                .redirects
+                .insert("ent:queue".into(), "ent:replacement".into());
+        }),
+        ("transition", |store| {
+            store
+                .graph
+                .requirements
+                .get_mut("req:b")
+                .unwrap()
+                .transition
+                .as_mut()
+                .unwrap()
+                .to = "Failed".into();
+        }),
+        ("first source placement", |store| {
+            store
+                .docs
+                .get_mut("queue.md")
+                .unwrap()
+                .sections
+                .get_mut("/queue/steps")
+                .unwrap()
+                .order += 1;
+        }),
+    ];
+    for (change, update) in changes {
+        let mut changed = baseline.clone();
+        update(&mut changed);
+        let expected = changed.requirement_neighbors_scored("req:a");
+        let scorings = crate::store::neighbors::PAIR_SCORINGS.get();
+        crate::store::with_pair_scoring_reuse(|| {
+            assert!(!baseline.requirement_neighbors_scored("req:a").is_empty());
+            assert_eq!(
+                changed.requirement_neighbors_scored("req:a"),
+                expected,
+                "{change}"
+            );
+            assert_eq!(
+                crate::store::neighbors::PAIR_SCORINGS.get() - scorings,
+                2,
+                "{change}"
+            );
+        });
+    }
 }

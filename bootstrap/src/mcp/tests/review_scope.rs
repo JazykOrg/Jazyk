@@ -399,6 +399,70 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
 }
 
 #[test]
+fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
+    let mut f = Fixture::new("exact-pair-checkpoint-refill");
+    let fanned = crate::goals::tests::fanned_store();
+    f.store.graph = fanned.graph;
+    f.store.status.changes = fanned.status.changes;
+    for requirement in f.store.graph.requirements.values_mut() {
+        requirement.sources.push(SourceRef {
+            doc: "docs/a.md".into(),
+            section: "/a".into(),
+            quote: "req:literal".into(),
+        });
+    }
+    f.store.save_for_test();
+    let server = f.server();
+    let settled = "g:rejudge-pair:req:hub~req:p01";
+    let refilled = "g:rejudge-pair:req:hub~req:p08";
+    let prior = crate::board::Board::compute(&f.project, &f.project.out);
+    assert!(prior.is_ready(settled));
+    assert!(prior.waiting.contains_key(refilled));
+    let preview = call(&server, "goals", json!({"reviewPairs":[settled]}));
+    let opening = call(
+        &server,
+        "begin_goals",
+        json!({"reviewScope":preview["reviewScope"]}),
+    );
+    assert_eq!(opening["goals"][0]["id"], settled, "{opening}");
+    let result = call(
+        &server,
+        "settle_pairs",
+        json!({"verdicts":[{"goal":settled,"verdict":"consistent","justification":"The requirements describe distinct compatible gateway duties."}]}),
+    );
+    assert_eq!(result["settled"], json!([settled]), "{result}");
+    let done = call(
+        &server,
+        "done",
+        json!({"summary":"Finish the exact verdict."}),
+    );
+    assert_eq!(done["committed"], true, "{done}");
+    assert_eq!(done["applied"], 0);
+    assert_eq!(done["resolved"], json!([settled]));
+    assert_eq!(done["opened"], json!([refilled]));
+
+    let generation = done["generation"].as_u64().unwrap();
+    let entry = crate::goals::read_journal_entry(
+        &crate::layout::journal_file(&f.project.out, generation),
+        generation,
+    )
+    .unwrap();
+    assert_eq!(entry.work_id.as_deref(), opening["workId"].as_str());
+    assert!(entry.mutations.is_empty());
+    assert_eq!(entry.resolved_goals[0].goal, settled);
+    let after = crate::board::Board::compute(&f.project, &f.project.out);
+    assert!(after.is_ready(refilled));
+    assert!(!after.open(settled));
+    assert!(!after.waiting.contains_key(refilled));
+    assert_eq!(entry.opened_goals.len(), 1);
+    assert_eq!(entry.opened_goals[0].goal, refilled);
+    assert_eq!(
+        Some(&entry.opened_goals[0].cause),
+        after.goal(refilled).unwrap().cause.as_ref()
+    );
+}
+
+#[test]
 fn exact_partial_preview_requires_the_full_initial_context_to_fit() {
     let f = Fixture::new("exact-preview-retry-budget");
     let mut server = f.server();

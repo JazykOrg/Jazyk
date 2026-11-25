@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-what-applies-and-what-w395~req:reconcile-section-gate-n7y0
-verdict: consistent
-statements:
-  req:alignment-what-applies-and-what-w395: 64086e992253d29c
-  req:reconcile-section-gate-n7y0: 21034264e8bcef22

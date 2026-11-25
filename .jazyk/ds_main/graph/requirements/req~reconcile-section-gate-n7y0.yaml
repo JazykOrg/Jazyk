@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:reconcile-section-gate-n7y0
-statement: Covered prose needs an anchored requirement or criterion. An added normative line needs overlapping exact quote evidence staged in the current session, even if prior placement already saved the quote. A statement-only update supplies no quote. A non-normative added line needs its exact text and a reason in the coverage note.
+statement: Covered prose needs an anchored requirement or criterion. Each added normative line needs overlapping exact quote evidence staged in the current session. If an attached quote covers the added text, stage its unchanged section and verbatim quote with add_requirement_source on the existing ID to supply evidence while preserving the source list. Use a statement-only update_requirement if the statement needs revision, then mark the section covered. A statement-only update supplies no quote. A non-normative added line needs its exact text and a reason in the coverage note.
 entities:
 - ent:compile-goal
 - ent:reconciler

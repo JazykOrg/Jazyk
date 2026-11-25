@@ -1637,3 +1637,7 @@ Placed the exact updated Identity quote on the existing wording requirement. Its
 ### Generation 988
 
 Placed both exact Reconcile Section Gate sources on the existing requirements. Only the quote-evidence requirement needs semantic reevaluation. The quote-only checkpoint reopened the Compile Goal review and preserved all 16,095 pair files. No conflict, overwrite, or unrelated graph change was reported.
+
+### Generation 989
+
+Recorded the exact attached-quote coverage technique on the existing Gate requirement. The precise statement now distinguishes quote reaffirmation, statement revision, and section coverage. Both current exact quotes stayed put. The source-replacement requirement stayed byte-identical. Only the changed statement, section coverage, and its 13 dependent pair records changed. All 16,082 surviving pair verdicts were preserved.

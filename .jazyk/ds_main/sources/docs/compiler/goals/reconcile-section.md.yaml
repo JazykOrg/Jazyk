@@ -502,6 +502,9 @@ coverage:
     state: covered
     note: Existing requirements quote the added lines and reflect the revised guard.
     claimedBy: g754
+  /the-reconcile-section-goal/gate:
+    state: covered
+    claimedBy: g989
   /the-reconcile-section-goal/hints:
     state: covered
     note: Quoted requirements req:reconcile-section-hints-fkz3 cover the section’s stated behavior.

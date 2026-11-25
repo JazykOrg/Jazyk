@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-the-fan-out-gate-v5hs~req:levels-groupings-54gm
+verdict: consistent
+statements:
+  req:abstract-entity-the-fan-out-gate-v5hs: 0d0e02f6a1f1352a
+  req:levels-groupings-54gm: fe7e98d3ce5d4340

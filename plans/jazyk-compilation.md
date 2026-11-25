@@ -603,3 +603,7 @@ The resumed Generation review held the package-versus-entry-check comparison `n5
 ### Generation 740
 
 Resumed judgment with 61 exact Generation verdicts, verified against 59 current endpoint shards and original sources. Excluded seven substantive comparisons and four candidates absent from the earlier board. The live preview accepted every requested pair in 9.71 s, the opening took 9.92 s, staging 0.42 s, and the checkpoint 22.11 s. Exactly 61 new decision shards landed, with no change to existing graph files, overwrite or notice.
+
+### Generation 741
+
+Recorded 64 exact Grouping verdicts after checking 62 live endpoints and their quotes. Five substantive holds stayed outside the scope. Preview and opening each took about 10 s, and staging took 0.53 s. The g739 batch replayed in 21.59 s without overwrite or notice. Exactly 64 new shards and all previously tracked decisions were verified.

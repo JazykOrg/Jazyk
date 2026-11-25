@@ -785,3 +785,7 @@ Recorded 65 Generation judgments about build commands, criteria, test reuse, and
 ### Generation 782
 
 Recorded 52 Build Selection judgments against 64 live endpoints. The entire proposed absorbed endpoint stayed reserved, keeping one otherwise eligible pair alongside ten substantive holds. Preview took 12.20 s, opening 20.69 s, settlement 0.40 s, and checkpoint 29.76 s with clean replay from g780. Only the exact 52 new shards landed.
+
+### Generation 783
+
+Recorded 59 further ACP judgments after checking 64 endpoint facts and holding five overlapping operations. Preview took 11.44 s, opening 12.79 s, and settlement 0.30 s. The 22.53 s checkpoint replayed from g780 after a same-owner refresh, preserving all 15,933 prior graph, source and ledger hashes. The three pair scopes added 176 records in this wave.

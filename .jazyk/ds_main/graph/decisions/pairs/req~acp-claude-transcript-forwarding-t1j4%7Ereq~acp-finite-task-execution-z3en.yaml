@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-transcript-forwarding-t1j4~req:acp-finite-task-execution-z3en
+verdict: consistent
+statements:
+  req:acp-claude-transcript-forwarding-t1j4: 16b35696e601954a
+  req:acp-finite-task-execution-z3en: 9208d5f9d3d28400

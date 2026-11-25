@@ -631,3 +631,13 @@ Recorded 59 Graph Store judgments staged from g744, after excluding two candidat
 ### Generation 747
 
 Recorded 56 CLI judgments staged from g744, keeping eight substantive comparisons and the earlier transcript comparison outside the scope. Matched 68 live endpoint statements and sources. Preview took 12.56 s, opening 10.52 s, staging 0.58 s, and checkpoint 21.77 s after a same-owner refresh. The resulting changes were exactly the 56 new shards, preserving all 15,289 prior graph file hashes without overwrites or notices. The wave added 181 verdicts and raised the historical pair total to 11,870, with 11,531 current pair shards.
+
+### Combined binary handoff at generation 747
+
+The full board showed 3,113 ready pairs and 35 entity reviews, with no active or expired open work. Compared with g739, 384 pair IDs left the visible board and 151 appeared, for a net reduction of 233. Only seven of the newly visible pairs touch the two merge survivors. I sent the measured change to the Feedback agent to investigate how the board can distinguish ready work from deferred candidates.
+
+Validated source `1c69eac9` combines the built-medium artifact identity repair with exact reconciliation guidance and the single-event work opening. Formatting, Clippy with warnings denied, pinned WASM, locked release and 1,432 native tests passed. Four tests were ignored. The signed live source merge `4e0725a4` preserves the graph and configuration tree.
+
+The checkpoint copy used binary SHA-256 `2f16ffdbe4b2aae86644bbdc23ad95da07e32ed55f468455df930e4f128b688e`. Status matched the independent count of 30 entities without interaction evidence. Exact opening wrote one receipt-bearing event of 10,177,959 bytes. Three settlements advanced the copy to g748 in 22.31 s and preserved all 11,531 existing pair shards. All four live MCP children were restarted together on the exact artifact and independently returned 109 tools and committed and preview generations both at g747. The global launcher was left alone.
+
+The Requirement identity prose now separates redirecting references from retaining pair decisions. The existing implementation and saved merge receipts show that valid survivor decisions remain tied to their exact endpoints, while decisions on the absorbed requirement expire. The next reconciliation retains the broad `msf4` requirement on its ID and adds the exact pair wording to existing keeper `2fte`.

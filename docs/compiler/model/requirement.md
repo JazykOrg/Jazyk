@@ -135,5 +135,7 @@ interaction evidence without classifying the statement.
   requirement and its criteria. Derived and decreed facts have no quote sources.
 - `merge_requirements` unions sources, entities and edges, reparents criteria,
   and redirects the loser to the survivor. Conflicting transitions require an explicit
-  reconciliation before merging. Ledger rows, views, diagnostics, derived references,
-  and pair decisions follow redirects. Changed obligation hashes retain no false pass.
+  reconciliation before merging. Ledger rows, views, diagnostics and derived references
+  follow redirects. Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
+  remain tied to their exact live endpoints. A merge preserves valid decisions already
+  recorded for the survivor. Decisions on the absorbed requirement expire.

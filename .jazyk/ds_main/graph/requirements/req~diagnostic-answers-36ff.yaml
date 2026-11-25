@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:diagnostic-answers-36ff
-statement: Record reply answers as handling and dispatch context to the conversation or a standalone answer session. Record handled or failure, and keep deterministic retract separate. A refused retract records no answer.
+statement: Record non-edit replies as handling in the answer journal. A chat agent handles its reply, and a native reply uses a standalone session when it has neither a chat handler nor accepted input to a named active conversation. The handler resolves or re-prompts, and a standalone session records handled or failed. Deterministic retract remains separate and refusal records no answer.
 entities:
 - ent:diagnostic
 sources:

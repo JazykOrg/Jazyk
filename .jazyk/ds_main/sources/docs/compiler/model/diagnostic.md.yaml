@@ -545,6 +545,10 @@ coverage:
     state: covered
     note: Diagnostic behavior covered by verbatim sources for req:model-node-kinds-xq9z, req:diagnostic-8shb, req:diagnostic-jent.
     claimedBy: g264
+  /diagnostic/answers:
+    state: covered
+    note: The placed answer-routing quote covers the changed lines. The requirement distinguishes chat, accepted active-conversation input, standalone handling and deterministic retract.
+    claimedBy: g1052
   /diagnostic/answers-during-a-conversation:
     state: covered
     note: Diagnostic behavior covered by verbatim sources for req:diagnostic-answers-during-a-qj2v.

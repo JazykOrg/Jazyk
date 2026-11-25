@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-edit-paths-3bn7~req:diagnostic-answers-36ff
-verdict: consistent
-statements:
-  req:compilation-edit-paths-3bn7: be3dfff845b532c4
-  req:diagnostic-answers-36ff: da33513156d671ca

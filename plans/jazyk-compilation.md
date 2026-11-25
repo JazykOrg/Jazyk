@@ -1403,3 +1403,7 @@ Recorded 45 Context, Control Plane, and Reconciler comparisons against 55 live e
 ### Generation 932
 
 Recorded 54 Generation and Verify comparisons after checking 67 live requirement records against their exact sources. Seven near-overlaps remained held. Recovered the same durable owner and all outcomes before saving the full scope. The checkpoint added exactly 54 decision files, with no overwrite or notice and no change to prior files.
+
+### Generation 933
+
+Reviewed ACP Agent against 280 exact source quotes. Attached the embedded-agent startup and stdio requirement and recorded executor precedence as a word-match exclusion. Generation was deferred. The saved delta is the one reference edit, one entity exclusion, and one review record. All prior decisions stayed byte-identical.

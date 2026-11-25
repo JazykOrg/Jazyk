@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:acp-agent
 name: ACP agent
+not_about:
+- req:control-plane-executors-ah9m
 parent: ent:jazyk
 mentions:
 - doc: docs/compiler/compiler.md

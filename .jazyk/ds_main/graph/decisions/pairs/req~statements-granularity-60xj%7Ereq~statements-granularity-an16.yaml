@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-granularity-60xj~req:statements-granularity-an16
+verdict: consistent
+statements:
+  req:statements-granularity-60xj: ec670908ae453492
+  req:statements-granularity-an16: f55168301cf1c1e8

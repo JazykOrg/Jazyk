@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:generate-agentic-the-default-ar7s~req:generate-readiness-r6cq
+verdict: consistent
+statements:
+  req:generate-agentic-the-default-ar7s: 0a69ca1d911f9cc2
+  req:generate-readiness-r6cq: 45eccd8776f195e4

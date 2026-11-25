@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-the-subject-is-ak72~req:statements-the-subject-is-yg6g
+verdict: consistent
+statements:
+  req:statements-the-subject-is-ak72: 7a62c461707acedc
+  req:statements-the-subject-is-yg6g: e7588452262f2f35

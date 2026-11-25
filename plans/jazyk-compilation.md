@@ -1231,3 +1231,7 @@ Reviewed Scheduler against the exact scoped MCP admission rules. Added Scheduler
 ### Generation 889
 
 Recorded 46 exact ACP judgments. The g888 board exposed 1,502 ready pair goals and 11 entity reviews. Its per-endpoint counts bound additional waiting pairs at 454–908. Preview took 19.66 s, opening 26.88 s, and settlement 0.38 s. The 38.44 s checkpoint added exactly 46 records and preserved all 18,087 earlier graph, source, and ledger bytes. Post-commit board work took 13.44 s. No overwrite occurred.
+
+### Generation 890
+
+Recorded 43 Compiler, Reconciler, and requirement judgments. The exact scope included the re-audited settings and containment comparisons, whose source paragraphs support distinct clauses. Preview took 26.11 s, opening 17.88 s, and settlement 0.38 s. The 27.04 s checkpoint rebased from g888 and became durable after 11.48 s. Verified precisely 43 new records and every prior byte, including the 46 ACP verdicts. No overwrite or notice occurred.

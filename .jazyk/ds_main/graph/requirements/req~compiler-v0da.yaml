@@ -36,3 +36,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation
   quote: Graph operations address one set explicitly.
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: A project opens all [document sets](./document-sets.md).

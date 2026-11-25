@@ -793,3 +793,7 @@ Recorded 59 further ACP judgments after checking 64 endpoint facts and holding f
 ### Generation 784
 
 Reviewed Requirement against 129 attached facts and 144 exact quotes, adding five supported secondary references and recording one word-match exclusion. The batch also contained MCP Server, Parser and Project Management, which remain open. The exact 25.32 s partial checkpoint replayed from g780 and preserved all 12,120 earlier decision hashes with no conflict or recovery warning.
+
+### Generation 785
+
+Consolidated project opening of configured document sets (`he9g` into `v0da`) and the derived goal-board rule (`2g4z` into `t6n5`). Both fuller statements, all six exact source anchors, and every survivor pair decision were verified. Four absorbed-side pair files expired. Preflight predicted the exact Reconciler review expiry from its changed attached requirements and sources, and the checkpoint confirmed it. The two exact merges committed together in 43.15 s without conflicts or overwrites. Reconciler is reserved for a later review when its planned consolidations settle.

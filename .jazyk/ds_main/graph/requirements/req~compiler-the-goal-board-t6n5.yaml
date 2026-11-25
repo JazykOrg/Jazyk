@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components/the-goal-board
   quote: 'The board is the set of goals derived from disk: the documents, the graph, its decisions and sources, and the ledger. It is never stored.'
+- doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: Work to do is computed by every derivation, never stored ([what needs building](./graph.md#what-needs-building)).

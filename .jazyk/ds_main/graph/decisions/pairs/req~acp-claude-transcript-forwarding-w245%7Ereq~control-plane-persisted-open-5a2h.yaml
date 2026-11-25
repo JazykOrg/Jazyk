@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-transcript-forwarding-w245~req:control-plane-persisted-open-5a2h
+verdict: consistent
+statements:
+  req:acp-claude-transcript-forwarding-w245: 3eafe67bf6ba376a
+  req:control-plane-persisted-open-5a2h: ff8beeb6e32255a7

@@ -1579,3 +1579,7 @@ Recorded 23 hosted runtime, task and project-setting judgments against 36 exact 
 ### Generation 974
 
 Recorded 15 MCP and Binding verdicts against 17 exact requirements and 18 source quotes. Seven pairs compared the corrected MCP alignment requirement. Four substantive overlaps stayed open. The checkpoint preserved all prior graph records and added only the intended decisions.
+
+### Generation 975
+
+Recorded 41 ACP, Answer and Control judgments after verifying 51 current requirements and 15 source files. The checkpoint recovered exactly the prior staged outcomes, kept one likely same-duty overlap and one reserved cross-lane pair out, and preserved all prior decision files.

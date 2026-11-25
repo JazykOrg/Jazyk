@@ -1133,3 +1133,7 @@ Reconciled Reconcile Section prompt-link coverage. The exact quote covered the c
 ### Generation 865
 
 Reconciled Review Entity prompt-link coverage. The exact `gtzg` quote covered the changed line. The 36.63 s checkpoint rebased from g863 and added only the covered mark. The requirement and all 13,794 prior decisions remained byte-identical, with no overwrite or notice.
+
+### Generation 866
+
+Reconciled Split View prompt-link coverage. The 30.89 s checkpoint rebased from g863 and changed only the document's coverage file. Every graph fact, review, and all 13,749 pair decisions remained intact. Release checking and post-commit board work took 9.40 s and 9.33 s. No overwrite occurred.

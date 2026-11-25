@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-dirty-state-and-jktp~req:hosted-runtime-conversation-pqtw
+verdict: consistent
+statements:
+  req:document-sets-dirty-state-and-jktp: 2d1d51ecb06aaced
+  req:hosted-runtime-conversation-pqtw: 64278207ed644401

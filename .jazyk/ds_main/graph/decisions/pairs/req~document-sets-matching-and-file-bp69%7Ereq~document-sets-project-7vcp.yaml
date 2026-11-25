@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-matching-and-file-bp69~req:document-sets-project-7vcp
+verdict: consistent
+statements:
+  req:document-sets-matching-and-file-bp69: bec1a04b764f663f
+  req:document-sets-project-7vcp: 8d03fb64ad2e035f

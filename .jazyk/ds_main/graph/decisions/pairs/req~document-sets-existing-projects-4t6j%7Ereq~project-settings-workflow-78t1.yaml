@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-existing-projects-4t6j~req:project-settings-workflow-78t1
+verdict: consistent
+statements:
+  req:document-sets-existing-projects-4t6j: b485e252fd59c719
+  req:project-settings-workflow-78t1: 6169888a50c83cba

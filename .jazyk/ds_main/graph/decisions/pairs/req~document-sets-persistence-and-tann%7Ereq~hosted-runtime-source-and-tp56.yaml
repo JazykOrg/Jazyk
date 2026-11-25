@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-tann~req:hosted-runtime-source-and-tp56
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-tann: af4a77b6fc0b82b2
+  req:hosted-runtime-source-and-tp56: e4d586a9a80f2c8f

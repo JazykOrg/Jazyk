@@ -837,3 +837,7 @@ Reviewed Session, Statement, and Viewer together after auditing 320 exact source
 ### Generation 795
 
 Consolidated entity creation-time ID and rename rules (`74rj` into `5gyr`). The fuller survivor keeps the collision suffix rule, exact original statement and entities, all three survivor verdicts, and both source passages. After a 12.92 s exact ready preview, the authorized independent graph transaction took 6.40 s. It saved the redirect and expected Semantic Graph review expiry while preserving all 12,435 prior pair files. Only the four predicted graph paths changed.
+
+### Generation 796
+
+Recorded 60 Benchmark and Answer judgments from an audit of 67 comparisons, 77 requirements, and 79 exact quotes. Seven substantive overlaps remain open. The exact preview took 10.19 s, opening 18.71 s, settlement 0.33 s, and initial durable readback 0.17 s. The 26.88 s checkpoint had no overwrites or conflict notices. Verified all 60 saved verdicts and only the 60 expected new pair files.

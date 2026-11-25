@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-deterministic-grading-pcbb~req:decision-only-checkpoint-prepare-c17j
+verdict: consistent
+statements:
+  req:benchmark-deterministic-grading-pcbb: 9f675f1d892412ec
+  req:decision-only-checkpoint-prepare-c17j: a137204a0601fcf2

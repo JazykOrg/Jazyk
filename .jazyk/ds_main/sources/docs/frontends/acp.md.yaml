@@ -1249,6 +1249,9 @@ coverage:
     state: covered
     note: Quoted requirements req:acp-chat-sessions-z1z9 cover the section’s stated behavior.
     claimedBy: g183
+  /acp/chat-sessions/answer-sessions:
+    state: covered
+    claimedBy: g1050
   /acp/chat-sessions/dual-write-tools:
     state: covered
     note: Updated exact quotes on the existing requirements for selected-source revision and retargeted retraction.

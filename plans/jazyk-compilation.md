@@ -1881,3 +1881,7 @@ Placed 3 exact revised source anchors in docs/compiler/goals/answer.md on their 
 ### Generation 1049
 
 Placed 1 exact revised source anchors in docs/compiler/model/diagnostic.md on their original IDs and sections. Queued the normalized statements for the constrained routing reevaluation. All 16,591 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.
+
+### Generation 1050
+
+Reconciled 1 existing requirements in docs/frontends/acp.md and restored coverage in 1 exact sections. Preserved the original IDs, roles and ordered exact quotes. The new statements distinguish accepted active conversation input from standalone handling and its terminal status. Expired 22 statement-dependent judgments and preserved the other 16,569.

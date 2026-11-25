@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:acp-answer-sessions-wvdc
-statement: A non-edit reply arriving outside chat gets a focused answer session with the diagnostic, related context, and human reply. Recording the reply sets persistent answer status to handling. The status moves to handled or failed when the session finishes.
+statement: Recording a non-edit reply sets persistent answer status to handling. A native reply without a chat handler or accepted named-conversation input uses one focused standalone session with the diagnostic, related context and reply. The standalone session records handled or failed.
 entities:
 - ent:acp-agent
 - ent:session

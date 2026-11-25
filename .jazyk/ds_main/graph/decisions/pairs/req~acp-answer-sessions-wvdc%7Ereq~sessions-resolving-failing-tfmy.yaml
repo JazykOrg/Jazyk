@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-answer-sessions-wvdc~req:sessions-resolving-failing-tfmy
-verdict: consistent
-statements:
-  req:acp-answer-sessions-wvdc: 0aee465f53059af4
-  req:sessions-resolving-failing-tfmy: 41576727f793a29e

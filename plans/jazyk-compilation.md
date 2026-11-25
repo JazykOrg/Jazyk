@@ -1101,3 +1101,7 @@ Placed the final Rejudge Pair prompt quote. The 55.35 s checkpoint became durabl
 ### Generation 857
 
 Reconciled both changed Retrace sections. The same `jyx5` requirement now distinguishes ledger, criteria, and view redirects from exact pair decision retention. The prompt quote was staged again to account for its changed line. Both sections are covered, the existing IDs and exact quotes are retained, and only nine pair decisions touching the revised statement expired. Verified all 11 expected paths, including the coverage file, with zero overwrite or notice. The four concurrent section stages opened Retrace in 15.91 s and its serialized checkpoint took 36.54 s. Release checking and rebuilding the board took 11.09 s and 10.55 s.
+
+### Generation 858
+
+Reconciled both Abstract Entity prompt-link sections. The exact quotes covered both changed lines. The 34.12 s checkpoint rebased from g856 and restored only two coverage entries in the document's source metadata. Requirement files and all 13,794 decisions from signed g857 remained byte-identical. No overwrite or notice occurred.

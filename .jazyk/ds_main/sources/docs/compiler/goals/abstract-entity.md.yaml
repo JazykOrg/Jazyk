@@ -836,6 +836,10 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-gate-dfws, req:abstract-entity-the-fan-out-gate-v5hs, req:abstract-entity-the-fan-out-gate-x0aq.
     claimedBy: g397
+  /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt:
+    state: covered
+    note: The existing requirement quotes the corrected prompt link and preserves its statement.
+    claimedBy: g858
   /the-abstract-entity-goal/the-fan-out-variant/when-it-derives:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-when-it-derives-935d, req:abstract-entity-when-it-derives-0b14.
@@ -844,6 +848,10 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-tools-90bt, req:abstract-entity-tools-eecy.
     claimedBy: g390
+  /the-abstract-entity-goal/what-the-model-sees:
+    state: covered
+    note: The existing requirement quotes the corrected prompt link and preserves its statement.
+    claimedBy: g858
   /the-abstract-entity-goal/what-the-model-sees/splitting:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-splitting-bx6x, req:abstract-entity-splitting-axf7, req:abstract-entity-splitting-cpcb.

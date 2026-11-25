@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:reconcile-section-ba37
+statement: The batch prompt omits whole-file blob instructions when all reconcile targets are known non-blob sections. It retains them if any target is a blob or its kind is unknown.
+entities:
+- ent:reconciler
+- ent:session
+sources:
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal
+  quote: |-
+    The shared batch prompt omits whole-file blob instructions when all reconcile
+    targets are known non-blob sections. It retains them when any reconcile target
+    is a blob or its kind cannot be determined.

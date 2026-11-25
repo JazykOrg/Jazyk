@@ -549,3 +549,7 @@ Reconciled the checkpoint benchmark's introduction, input contract and invocatio
 ### Generation 728
 
 Reconciled native open changeset persistence. Preserved `4z7q` for manifest, journal and audit behavior and recorded four distinct obligations for latest complete event recovery, fenced heartbeat writes, effective lease overlay, and coordinated compatibility. The g726 batch replayed in 32.26 s. Only eight pair decisions involving the revised `4z7q` statement expired. The rest of the graph was verified against the scoped receipt and no overwrite or notice occurred.
+
+### Generation 729
+
+Reconciled the blob-prompt predicate as `ba37` with its exact three-line quote. The prose-only batch omits blob instructions and an unknown or blob target retains them. Both earlier reconciliation requirements and all 11,186 existing decision hashes were preserved. The g726 batch replayed in 36.51 s with no overwrites or notices.

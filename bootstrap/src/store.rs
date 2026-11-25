@@ -591,7 +591,7 @@ impl RecordBatch {
         if self
             .records
             .iter()
-            .any(|c| c.kind == kind && c.subject == subject && c.detail["limit"] == detail["limit"])
+            .any(|c| c.matches_finding(kind, subject, &detail))
         {
             return false;
         }

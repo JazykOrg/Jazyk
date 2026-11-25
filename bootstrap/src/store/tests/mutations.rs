@@ -814,3 +814,130 @@ fn threshold_crossed_on_the_fifty_first_requirement_and_cleared_by_a_bump() {
         70
     );
 }
+
+#[test]
+fn simultaneous_hard_thresholds_survive_reload_as_one_abstraction_goal() {
+    const ORDER: &str = "ent:order";
+    const CHILDREN: &str = crate::limits::CHILDREN_PER_ENTITY;
+    const REQUIREMENTS: &str = "requirements-per-entity";
+    let (child_soft, child_hard) = crate::limits::threshold(CHILDREN, None).unwrap();
+    let (req_soft, req_hard) = crate::limits::threshold(REQUIREMENTS, None).unwrap();
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let mut text = String::from("# T\nThe order owns its parts.\n");
+    let mut ops = vec![Op::CreateEntity {
+        id: ORDER.into(),
+        entity: stated("Order", "The order owns its parts.", None),
+    }];
+    for i in 0..=child_hard {
+        let name = format!("Part {i}");
+        let quote = format!("The order contains {name}.");
+        text.push_str(&quote);
+        text.push('\n');
+        ops.push(Op::CreateEntity {
+            id: format!("ent:part-{i}"),
+            entity: stated(&name, &quote, Some(ORDER)),
+        });
+    }
+    for i in 0..=req_hard {
+        let statement = format!("The order validates field {i}.");
+        text.push_str(&statement);
+        text.push('\n');
+        ops.push(Op::CreateRequirement {
+            id: format!("req:field-{i}"),
+            requirement: Requirement {
+                sources: vec![mention("t.md", "/t", &statement)],
+                statement,
+                entities: vec![ORDER.into()],
+                ..Default::default()
+            },
+        });
+    }
+    seed_doc(&mut s, "t.md", &text);
+
+    let crossings = |records: &[ChangeRecord]| {
+        let mut records: Vec<_> = records
+            .iter()
+            .filter(|c| c.kind == CHANGE_THRESHOLD_CROSSED && c.subject == ORDER)
+            .cloned()
+            .collect();
+        records.sort_by(|a, b| a.detail["limit"].as_str().cmp(&b.detail["limit"].as_str()));
+        records
+    };
+    let abstraction = |s: &Store| {
+        let goals = crate::goals::kind("abstract-entity")
+            .unwrap()
+            .derive_goals(s, &crate::gen::GenSettings::from_out(&s.out));
+        assert_eq!(goals.len(), 1, "{goals:?}");
+        let goal = &goals[0];
+        assert_eq!(goal.id, "g:abstract-entity:ent:order");
+        assert!(goal.mandatory);
+        goal.change.clone()
+    };
+
+    let report = s.apply(ops, &session());
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    let emitted = crossings(&report.changes);
+    assert_eq!(emitted.len(), 2, "the commit emitted both crossings");
+
+    let mut s = Store::load(&s.out);
+    let persisted = crossings(&s.status.changes);
+    assert_eq!(persisted, emitted, "both emitted crossings survive reload");
+    let children = &persisted[0];
+    let requirements = &persisted[1];
+    assert_eq!(children.detail["limit"], CHILDREN);
+    assert_eq!(requirements.detail["limit"], REQUIREMENTS);
+    assert_ne!(children.id, requirements.id);
+    let combined = abstraction(&s);
+    assert_eq!(combined["fan_out"], child_hard + 1);
+    assert_eq!(
+        combined["limit"],
+        serde_json::json!({"soft": child_soft, "hard": child_hard})
+    );
+    assert_eq!(
+        combined["limits"],
+        serde_json::json!([{
+            "limit": REQUIREMENTS, "count": req_hard + 1,
+            "soft": req_soft, "hard": req_hard, "level": "hard"
+        }])
+    );
+
+    // Recreate the one-record state through the store API, keeping the graph intact.
+    s.clear_changes(std::slice::from_ref(&requirements.id));
+    let mut s = Store::load(&s.out);
+    assert_eq!(crossings(&s.status.changes), vec![children.clone()]);
+    let report = s.apply(vec![], &session());
+    assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+    let regenerated = crossings(&report.changes);
+    assert_eq!(regenerated.len(), 1);
+    assert_eq!(regenerated[0].detail, requirements.detail);
+    assert_eq!(regenerated[0].generation, report.generation);
+    assert_ne!(regenerated[0].id, requirements.id);
+    let mut s = Store::load(&s.out);
+    assert_eq!(
+        crossings(&s.status.changes),
+        vec![children.clone(), regenerated[0].clone()]
+    );
+
+    let report = s.apply(
+        vec![Op::BumpLimit {
+            id: ORDER.into(),
+            limit: REQUIREMENTS.into(),
+            value: req_hard + 1,
+            provenance: Provenance::Decree {
+                author: "owner".into(),
+                at: "now".into(),
+                note: Some("The order owns these validations.".into()),
+            },
+        }],
+        &Commit::store("decree"),
+    );
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    let s = Store::load(&s.out);
+    assert_eq!(crossings(&s.status.changes), vec![children.clone()]);
+    let fan_out = abstraction(&s);
+    assert_eq!(fan_out["fan_out"], child_hard + 1);
+    assert!(fan_out.get("limits").is_none());
+}

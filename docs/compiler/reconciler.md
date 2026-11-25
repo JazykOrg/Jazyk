@@ -160,8 +160,9 @@ graph decisions, counts, name index, ledger comparison, and
 [checks](./compilation.md#checks). Open [change records](./graph.md#change-records)
 caused by local commits persist in `local/run.yaml` and carry the local cause.
 
-- One finding per kind and subject. Several findings on one target with the same goal
-  kind fold into one goal whose `change` merges their details.
+- One finding per kind and subject, with one `threshold-crossed` finding per limit on
+  the subject. Several findings on one target with the same goal kind fold into one
+  goal whose `change` merges their details.
 - A goal is resolved when its finding stops: the session's commit changes the graph
   (the section is reconciled and its source synced, the dead member is retraced) or
   writes the decision the kind's gate asks for. The decision a resolved goal writes:

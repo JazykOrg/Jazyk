@@ -1539,3 +1539,7 @@ Recorded 46 Binary Documents and Distribution verdicts against 53 exact source q
 ### Generation 964
 
 Recorded 50 ACP and IDE proxy verdicts with 65 exact endpoints. Six substantive overlaps and two pairs sharing a reserved Engine endpoint stayed out. Preview and admission took 8.15 s and 8.01 s. The original receipt preserved the exact durable outcomes across peer checkpoints. Verified precisely the intended additions and no change to prior records.
+
+### Threshold and alignment source integration
+
+Merged the signed threshold fix and alignment excerpt clarification from c611dc1d, the source of the validated a9110353 binary. The threshold record key now distinguishes each crossed limit on the same entity. One mandatory abstraction goal still combines both crossings. The MCP contract now names the proposal's saved evidence and the current excerpt at its original reference. The signed source changes four Rust files and three source documents. The live graph at g964 remains the starting point for reconciling those three documents.

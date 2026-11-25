@@ -534,7 +534,7 @@ impl Store {
         self.save_status();
     }
 
-    // Land a batch of records in status.yaml (superseding same-kind same-subject ones).
+    // Land a batch of records, superseding older records for the same findings.
     pub(super) fn commit_records(&mut self, batch: RecordBatch) -> Vec<ChangeRecord> {
         let records = batch.records;
         for r in &records {

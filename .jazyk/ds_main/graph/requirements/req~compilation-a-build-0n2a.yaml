@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/a-build
   quote: A goal the board re-derives with the same `change` it was just resolved under is a cycle (the commit left the finding behind it true); the second cycle in one build parks the goal ([parked and failed](./reconciler.md#parked-and-failed)), so one goal never spends the build cap.
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'The bound stays finite: goal ids are finite, and a goal that keeps coming back parks on its reopen cycle ([parked and failed](./reconciler.md#parked-and-failed)).'

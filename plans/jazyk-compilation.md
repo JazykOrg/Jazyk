@@ -1239,3 +1239,7 @@ Recorded 43 Compiler, Reconciler, and requirement judgments. The exact scope inc
 ### Generation 891
 
 Reviewed Relationship and Requirement. Added three source-backed secondary references and nine word-match exclusions across the two entities, preserving their earlier exclusions. Semantic Graph remains open. The 27.32 s checkpoint rebased from g888, changed only the seven expected graph records, and preserved all 14,303 previous decisions, including the 89 parallel pair verdicts. No overwrite or notice occurred.
+
+### Generation 892
+
+Consolidated the summary of recurring-goal parking into the precise per-build second-cycle rule. The surviving `0n2a` statement and both exact source locations are retained, and `d5et` redirects to it. The 27.97 s checkpoint retired two absorbed verdicts and the Build review. All 14,252 other pair decisions, including six survivor verdicts, remained byte-identical. No overwrite or notice occurred.

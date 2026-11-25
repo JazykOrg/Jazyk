@@ -8,3 +8,6 @@ sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop
   quote: '2. Begin: `begin_goals` opens the next ready batch, the named batch, or the scheduled batch containing all named goals. Exact pair review opens only the requested pairs. `begin_binding`, `begin_generation`, and `begin_verification` claim one row each. The reply is the batch''s contract: the assembled prompt as `instructions` and the loaded set as `package` for goals, the package for the rest.'
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '- `begin_goals({batch?, goals?, full?})` opens the named batch on the current board, the entire scheduled batch containing all named `goals`, or (with neither) the next ready batch (the highest ready tier, one locality, filled to the context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the current board does not hold is refused, and the reply carries the current batches so the agent picks again without a second `goals` call.'

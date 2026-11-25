@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-compilation-over-mcp-bhmx~req:mcp-mcp-into-acp-sessions-199r
-verdict: consistent
-statements:
-  req:mcp-compilation-over-mcp-bhmx: 0f4a2b62a11252c5
-  req:mcp-mcp-into-acp-sessions-199r: 177d100322ec1ec5

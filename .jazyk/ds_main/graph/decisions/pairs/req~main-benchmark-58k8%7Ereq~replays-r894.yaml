@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:main-benchmark-58k8~req:replays-r894
-verdict: consistent
-statements:
-  req:main-benchmark-58k8: 1d4afd514b3e0d50
-  req:replays-r894: 913a2c96057d6c03

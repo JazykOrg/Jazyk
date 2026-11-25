@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-compilation-over-mcp-bhmx~req:tools-compilation-tools-h7ff
-verdict: consistent
-statements:
-  req:mcp-compilation-over-mcp-bhmx: 0f4a2b62a11252c5
-  req:tools-compilation-tools-h7ff: 92e58267a6c04815

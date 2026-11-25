@@ -5,7 +5,11 @@ statement: The benchmark assesses whether the agent profile can drive compilatio
 entities:
 - ent:benchmark
 - ent:acp-agent
+- ent:compiler
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark
   quote: The benchmark decides whether a specific configuration (an agent profile, and for the embedded agent a model and endpoint) is capable of doing so.
+- doc: docs/main.md
+  section: /jazyk/benchmark
+  quote: The benchmark grades whether a given [agent](./frontends/acp.md#agents) and model are capable of powering compilation.

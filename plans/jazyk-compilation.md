@@ -1191,3 +1191,7 @@ Refreshed Grouping's review after incorporating the flat-level source. Its relat
 ### MCP transport source correction after generation 878
 
 Changed the MCP guide to select HTTP by the agent's advertised `mcpCapabilities.http` in `initialize`, with stdio as the ordinary default. The prior HTTP-only wording made a distinction the host handshake does not expose. The existing ACP worker contract covers the explicit transport pin, bearer token, and server lifetime. Implementation and the passing `transport_follows_the_advertised_capability_unless_pinned` test already agree. Verified the guarded write changed only this paragraph. The graph remains at g878 until the source is placed and reconciled.
+
+### Generation 880
+
+The transport correction produced one placement and one section reconciliation. The placement covers the existing `sw8p` anchor. Released compilation and opened the exact named placement in 16.14 s. Intake changed only the MCP source metadata file. The exact revised quote is staged for reevaluation and the requirement has not changed yet.

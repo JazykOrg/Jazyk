@@ -4,6 +4,7 @@ id: req:abstract-entity-declining-csv3
 statement: Fail an honestly flat level with a concrete reason. A human can authorize a bump or author grouping prose. Mandatory failures block convergence.
 entities:
 - ent:grouping
+- ent:containment-level
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/declining

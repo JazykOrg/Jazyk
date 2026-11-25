@@ -865,3 +865,7 @@ Recorded 50 Reconciler judgments from the exact b795-39 subset, with four substa
 ### Generation 802
 
 Recorded 50 ACP judgments across 58 live requirement tuples. Nine substantive overlaps and two cross-lane endpoint reservations stayed out. Preview took 18.16 s, opening 15.17 s, settlement 0.45 s, and same-owner refresh 0.36 s. The 22.27 s checkpoint rebased from g799 without overwrites. Verified exactly 50 new decisions and all 16,593 prior graph, source, and ledger hashes unchanged. Two held ACP pairs have independently testable requirements: client filesystem capability alongside proxy orchestration, and native-tool provider admission alongside connection survival when a turn fails. Their source and implementation checks support retaining both requirements in each pair.
+
+### Generation 803
+
+Reviewed Containment Level and Context Engine together in a six-goal batch. Saved three secondary references and three incidental word exclusions for Containment Level. Four other entity reviews remain open. Opening took 28.30 s during the parallel staging window. The 31.97 s partial checkpoint rebased from g799 without overwrites or notices. Verified exactly six changed graph paths and all 12,771 prior decisions unchanged from g802. The opening proof flagged the known g800 lookalike deletion before checkpoint; verification accepted only that already signed change. The pair lanes saved 158 judgments at generations 800 through 802.

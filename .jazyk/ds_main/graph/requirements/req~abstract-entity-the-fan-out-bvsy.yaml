@@ -4,6 +4,7 @@ id: req:abstract-entity-the-fan-out-bvsy
 statement: An oversized child level is grouped under the same node rather than split into node details. Create stable named grouping entities with derived provenance from members, a definition, the shared former parent, and no mentions.
 entities:
 - ent:grouping
+- ent:containment-level
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant

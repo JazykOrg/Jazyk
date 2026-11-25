@@ -4,6 +4,7 @@ id: req:abstract-entity-fd47
 statement: Abstract an overloaded entity by moving coherent details into derived children or grouping an oversized child level. Retain coarse views by lifting, and send new structural claims through ratification.
 entities:
 - ent:entity
+- ent:containment-level
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal

@@ -1833,3 +1833,7 @@ Reviewed ACP Agent, CLI and Compiler in a named scope staged alongside the disjo
 ### Generation 1037
 
 Recorded 39 binding and graph scope judgments against 44 exact requirements. Combined 15 Binding comparisons and 24 Engine comparisons in a single exact scope. Preview and admission took 43.55 s and staging and validation 0.90 s. The original sealed roster was preserved. Checkpoint took 24.21 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1038
+
+Recorded 16 benchmark and CLI residual judgments against 18 exact requirements. Combined eight Front and eight Model comparisons. All exact source tuples matched. Preview and admission took 43.28 s and staging and readback 0.79 s. The original sealed roster was preserved. Checkpoint took 21.22 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

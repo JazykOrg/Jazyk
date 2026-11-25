@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-snippets-from-a-real-ksfc~req:cases-execution-7rck
+verdict: consistent
+statements:
+  req:benchmark-snippets-from-a-real-ksfc: 42ab4cf93615fdad
+  req:cases-execution-7rck: df0b05ab8647d72b

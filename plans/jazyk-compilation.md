@@ -1219,3 +1219,7 @@ Reviewed Containment Level after the two consolidations. Added the two audited r
 ### Generation 886
 
 Recorded 20 exact MCP verdicts, including all seven ready comparisons involving the revised transport statement. The default capability rule is compatible with the distinct ACP pin, token, and session-lifetime duties. Preview took 18.53 s, opening 12.38 s, and settlement 0.41 s. The 39.60 s checkpoint added only these 20 records and preserved all 18,016 prior graph, source, and ledger hashes. Post-commit board work took 14.93 s. No rebase or overwrite occurred.
+
+### Generation 887
+
+Recorded 50 Document Set, structural, and MCP lifecycle judgments. Preview took 16.02 s, opening 12.64 s, and settlement 0.48 s. The 39.61 s checkpoint rebased from g885 and added exactly 50 decisions. All prior bytes, including the 20 transport comparisons, stayed intact. A postflight assertion still expected two historical smoke IDs to be absent. Those decisions were already in the signed baseline and verified unchanged without replay. Post-commit board work took 16.40 s. No overwrite or notice occurred.

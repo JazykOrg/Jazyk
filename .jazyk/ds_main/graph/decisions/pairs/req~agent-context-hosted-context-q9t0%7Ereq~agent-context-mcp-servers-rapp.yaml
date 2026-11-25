@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-hosted-context-q9t0~req:agent-context-mcp-servers-rapp
+verdict: consistent
+statements:
+  req:agent-context-hosted-context-q9t0: 74b578f18536ed0b
+  req:agent-context-mcp-servers-rapp: 1cd5bdcb4608d1e8

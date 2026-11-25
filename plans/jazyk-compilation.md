@@ -891,3 +891,7 @@ Recorded 59 ACP judgments, including the two held comparisons re-audited for ind
 ### Generation 808
 
 Reviewed Diagnostic and Documentation Generation in an eight-goal batch. Saved five exact Diagnostic references, one incidental word exclusion, two review records, and two distinct lookalike decisions. Documentation and Documentation Generation scored 0.56. Documentation Generation and Generation scored 0.57. Neither score's inputs changed in the transaction. The 84.62 s checkpoint rebased from g804 without overwrites, notices, or recovery. Verified ten graph paths and all 12,936 prior decisions unchanged. The graph delta appeared before the RPC response, and the idle sample taken after completion did not identify the cause of this latency. Six other entity reviews remain open.
+
+### Generation 809
+
+Recorded 87 Agent Context judgments from 93 audited comparisons and 41 live requirement tuples. Six substantive overlaps remain open. Sharing endpoints let the exact scope open in 11.04 s after a 10.82 s preview. Settlement took 0.31 s and readback 0.16 s. The 79.56 s checkpoint verified all 87 new decisions, with no authored mutation, overwrite, notice, or tracked file change. After the durable g809 marker, a two-second sample of the waiting response showed 1,601 frames under the post-commit board reload and 1,423 under pair-neighbor scoring. I sent Feedback the sampled post-commit cost and the 87-pair scope fit.

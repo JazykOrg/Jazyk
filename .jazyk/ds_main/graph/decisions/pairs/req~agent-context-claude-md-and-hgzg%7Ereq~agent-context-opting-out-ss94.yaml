@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-claude-md-and-hgzg~req:agent-context-opting-out-ss94
+verdict: consistent
+statements:
+  req:agent-context-claude-md-and-hgzg: 11ad1dfc20c67e16
+  req:agent-context-opting-out-ss94: dc43bea89e9fc176

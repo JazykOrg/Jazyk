@@ -387,6 +387,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
     claimedBy: g384
+  /the-dedupe-candidates-goal/what-the-model-sees:
+    state: covered
+    note: The exact source quotes preserve the existing prompt contract and point to its current payload.
+    claimedBy: g862
   /the-dedupe-candidates-goal/what-the-model-sees/verdicts:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.

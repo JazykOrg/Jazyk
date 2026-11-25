@@ -1117,3 +1117,7 @@ Reconciled Declare Edges prompt-link coverage. The changed line was inside the o
 ### Generation 861
 
 Reconciled Conform Instance prompt-link coverage. The 48.18 s checkpoint added only the covered mark for the exact changed line. The `fd0f` requirement and all 13,794 prior decisions remained byte-identical. There was no overwrite or notice.
+
+### Generation 862
+
+Reconciled Dedupe Candidates prompt-link coverage. Only the source coverage record changed. The 33.73 s checkpoint rebased from g860 and preserved all 13,749 pair files and the other graph records. Release checking took 10.49 s and post-commit board work took 10.12 s. No overwrite occurred.

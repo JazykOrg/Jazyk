@@ -5,6 +5,7 @@ statement: An invalid exact preview opens no work. Per-entry mismatches carry ma
 entities:
 - ent:mcp-server
 - ent:compile-goal
+- ent:scheduler
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/exact-pair-review-scope

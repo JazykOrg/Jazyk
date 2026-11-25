@@ -1207,3 +1207,7 @@ Reconciled the MCP transport default under the existing `sw8p` ID. The current e
 ### Generation 883
 
 Recorded 45 exact Compiler and Project Settings judgments. The reviewed Answer comparison preserves two separate facts: the human goal uses no executor, and recorded replies can have an ACP follow-up session. Preview took 28.98 s and opening 24.89 s during elevated host load. Settlement took 0.33 s. The 27.24 s checkpoint became durable in 10.85 s, added exactly 45 files, and preserved every prior graph, source, and ledger byte. No overwrite or notice occurred.
+
+### Generation 884
+
+Recorded 51 exact ACP and MCP comparisons. Preview took 33.77 s, opening 25.07 s, and settlement 0.36 s. The 36.95 s checkpoint rebased from g882 and added exactly 51 decisions. It retained all 17,963 previous graph, source, and ledger hashes, including the 45 Compiler judgments. Post-commit board work took 11.65 s and open-work lock wait was 50 microseconds. No overwrite occurred.

@@ -7,4 +7,10 @@ entities:
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/gate
-  quote: 'Applying the answer is not part of the gate. An `edit` option applies in the same entry (a dual write); an `answer` option or a freeform reply is applied by an answer session that follows (below). A session that fails leaves `answer.status: failed` on the node with the error; the goal does not derive again, because the compiler never re-asks a question a person already answered. The failure surfaces where questions surface ([on status surfaces](#on-status-surfaces)), and running the reply again is a new answer session over the same recorded text.'
+  quote: |-
+    Applying the answer is separate from the gate. An `edit` option applies in the same
+    entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).
+    A standalone answer session failure leaves `answer.status: failed` and the error on
+    the node. The recorded answer keeps the goal closed. The failure surfaces where
+    questions surface ([on status surfaces](#on-status-surfaces)). Running the reply
+    again uses a new answer session over the same recorded text.

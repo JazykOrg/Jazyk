@@ -8,4 +8,18 @@ entities:
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/reply
-  quote: 'Choosing an `answer` option or replying freeform records the text on the node with `answer.status: handling` and resolves the goal. A model then acts on it: - In a chat session, the session''s own agent acts on the reply with the chat serving''s tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question and leaves it open (`update_diagnostic`). - Anywhere else (an LSP code action, the GUI panel, `jazyk answer`), jazyk spawns an [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker session, the `chat` serving injected, the prompt carrying the diagnostic, the question, the reply, and the subjects in the loaded set, with the contract to act on the reply and then resolve or re-prompt. It runs without a goal batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency). The recorded answer is its cause.'
+  quote: |-
+    Choosing an `answer` option or replying freeform records the text on the node with
+    `answer.status: handling` and resolves the goal. A model then acts on it:
+
+    - In a chat session, the session's own agent acts on the reply with the chat serving's
+      tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question
+      and leaves it open (`update_diagnostic`).
+    - A native reply uses a standalone [answer session](../../frontends/acp.md#answer-sessions)
+      when it has neither a chat handler nor
+      [accepted input to a named active conversation](../model/diagnostic.md#answers-during-a-conversation).
+      It has the same shape as a worker session with the `chat` serving injected. Its
+      prompt carries the diagnostic, question, reply and subjects in the loaded set.
+      The handler acts on the reply and resolves or re-prompts. It runs without a goal
+      batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+      The recorded answer is its cause.

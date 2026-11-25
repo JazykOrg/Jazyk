@@ -7,4 +7,9 @@ entities:
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/reply
-  quote: '`answer.status` moves to `handled` when the session lands, or `failed` with the session error. Every frontend shows the same progress from the store. - A re-prompt is a new question: the refined prompt carries no answer yet, and a new `answer` goal derives for it.'
+  quote: |-
+    A standalone answer session records `answer.status: handled` when it lands,
+      or `failed` with its session error. Every frontend reads the same progress from
+      the store.
+    - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
+      `answer` goal derives for it.

@@ -809,3 +809,7 @@ Recorded 62 exact Benchmark and Review judgments. Kept six substantive overlaps 
 ### Generation 788
 
 Recorded 65 Compile Goal judgments against 61 live endpoint tuples, keeping three substantive placement overlaps open. Preview took 19.23 s, opening 15.62 s, settlement 0.48 s, and checkpoint 32.84 s with a clean replay from g786. Verified exactly 65 new shards and all prior hashes.
+
+### Generation 789
+
+Recorded 59 ACP judgments after matching 72 current endpoint facts and excluding three substantive protocol overlaps. Preview took 22.25 s and opening 33.56 s under current host load, then settlement took 0.63 s. The 44.14 s rebase checkpoint saved exactly the intended shards after a same-owner refresh and preserved all 16,110 prior graph, source and ledger hashes. The three pair lanes added 186 verdicts in this wave.

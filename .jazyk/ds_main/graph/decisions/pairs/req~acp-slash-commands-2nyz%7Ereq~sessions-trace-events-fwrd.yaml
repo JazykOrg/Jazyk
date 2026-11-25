@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-slash-commands-2nyz~req:sessions-trace-events-fwrd
+verdict: consistent
+statements:
+  req:acp-slash-commands-2nyz: 3244bc18aa4da457
+  req:sessions-trace-events-fwrd: ce0c2d9e9cc9d608

@@ -4,6 +4,7 @@ id: req:bind-generation-makes-bound-6s8d
 statement: Binding owns the tests and generation owns the product. An entity owes generation after its facts change or an unimplemented bound row appears.
 entities:
 - ent:binding
+- ent:entity
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/generation-makes-bound-tests-pass

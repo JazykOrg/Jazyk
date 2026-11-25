@@ -4,6 +4,7 @@ id: req:abstract-entity-fan-out-tools-g3g6
 statement: Dissolve derived mention-free groupings by reparenting children and redirecting the dissolved entity. Reject stated entities. Single moves use update_entity parent.
 entities:
 - ent:grouping
+- ent:entity
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-tools

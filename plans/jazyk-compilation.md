@@ -1151,3 +1151,7 @@ Recorded 43 exact ACP judgments, including all seven ready comparisons involving
 ### Generation 869
 
 Recorded 44 exact reconciliation and input-tool comparisons, including the source-checked cases involving the revised section trigger and the consolidated `inspect_input` requirement. Preview took 9.36 s, opening 9.78 s, settlement 0.32 s, and readback 0.16 s. The 28.21 s checkpoint rebased from g867 and became durable after 14.05 s. Verified 44 additions and all prior files, including the 43 ACP records retained. No overwrite or notice occurred.
+
+### Generation 870
+
+Reviewed Diagram and Entity using their existing source requirements. Added six supported secondary references and recorded six incidental word matches. The named batch also offered Compile Goal, which remains open. Opening took 9.62 s, the same-owner refresh 0.34 s, and the 21.41 s checkpoint rebased from g867 without overwrite or notice. Verified six requirement files, two entity files, and two review records. All 13,881 prior decision hashes, including the 87 pair verdicts from the two parallel stages, stayed intact. The terminal journal compacted from 109,693,400 bytes to 1,160 bytes.

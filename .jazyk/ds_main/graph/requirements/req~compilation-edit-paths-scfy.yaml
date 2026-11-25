@@ -4,6 +4,7 @@ id: req:compilation-edit-paths-scfy
 statement: Editing a quote-provenanced fact via diagram, inspector, or chat uses the requirement and fact dual-write tools.
 entities:
 - ent:semantic-graph
+- ent:diagram
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/edit-paths

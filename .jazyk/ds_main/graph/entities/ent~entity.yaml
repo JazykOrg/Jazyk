@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:entity
 name: Entity
+not_about:
+- req:benchmark-graded-skills-ksqe
+- req:bind-the-bind-goal-fdst
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

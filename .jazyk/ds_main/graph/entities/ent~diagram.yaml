@@ -2,6 +2,11 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:diagram
 name: Diagram
+not_about:
+- req:abstract-entity-after-the-split-ghxk
+- req:bind-readiness-ycaw
+- req:cli-jazyk-docsgen-f49h
+- req:compilation-a-build-40dv
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

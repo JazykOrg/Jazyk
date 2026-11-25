@@ -4,6 +4,7 @@ id: req:bind-adoption-6jp5
 statement: Mixed existing and new functionality can coexist without annotations. An adopted entity with all rows verified opens no generation.
 entities:
 - ent:binding
+- ent:entity
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/adoption

@@ -4,6 +4,7 @@ id: req:abstract-entity-grouping-e6n8
 statement: Stage groups atomically and use reparent/dissolve for existing entities as appropriate. Keep lifting for coarse views. After commit, expose stable navigation and diagram views, reopen affected reviews and recalculate ancestor counts.
 entities:
 - ent:grouping
+- ent:diagram
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/grouping

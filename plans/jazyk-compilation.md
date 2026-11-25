@@ -801,3 +801,7 @@ Consolidated project opening of configured document sets (`he9g` into `v0da`) an
 ### Generation 786
 
 Corrected the extracted `3vgq` statement to scope no-batch graph-write refusals to MCP binding and generation. The original exact quote already scoped the behavior, and the dispatch permits independent conversational graph writes through its own channel. The same-ID statement-only repair preserved the source, entity references and prose, and retained the `failing-binding` evidence path. One independent graph transaction took 5.62 s and expired only the five decisions scoped to the prior statement. MCP Server review was already pending, and 15,982 other graph, source and ledger hashes stayed identical.
+
+### Generation 787
+
+Recorded 62 exact Benchmark and Review judgments. Kept six substantive overlaps open and reserved three otherwise compatible pairs for an entity write or potential source-preserving merges. Exact preview took 20.69 s, opening 15.63 s, settlement 0.47 s, and checkpoint 39.27 s. Verified the exact added shards and preservation of all prior tracked files. No overwrites or notices.

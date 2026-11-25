@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-inventory-b2jx~req:tools-decompilation-tools-1vag
+verdict: consistent
+statements:
+  req:decompile-inventory-b2jx: 44ffe8fded7e5871
+  req:tools-decompilation-tools-1vag: 884747aba7c8077f

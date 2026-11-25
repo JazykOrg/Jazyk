@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decision-only-checkpoint-prepare-gkg3~req:pair-ranking-compare-review-9m4g
+verdict: consistent
+statements:
+  req:decision-only-checkpoint-prepare-gkg3: b41a2b86128774b4
+  req:pair-ranking-compare-review-9m4g: 0e81dee03911e6ce

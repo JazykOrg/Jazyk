@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-hints-rcys~req:curate-view-what-the-model-sees-109w
+verdict: consistent
+statements:
+  req:curate-view-hints-rcys: 59afbab8fa94a937
+  req:curate-view-what-the-model-sees-109w: 834b0b7e6e728f3d

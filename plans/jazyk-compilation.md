@@ -993,3 +993,7 @@ The fresh g830 board confirmed no placement, parsing, or section reconciliation 
 ### Generation 832
 
 Recorded 60 Answer, Session, and ACP judgments, including all 15 reviewed comparisons involving the corrected reply timing. The combined explicit scope fit and verified 70 live requirement tuples. Preview took 19.52 s, opening 26.84 s, settlement 0.47 s, and readback 0.27 s. The clean rebase from g830 saved exactly these 60 decisions and retained all prior files. The durable marker appeared after 11.43 s and the reply arrived after 31.94 s. Trace measured 13.42 s in post-commit board work and 20.65 s holding the open-work lock, with 74 microseconds of lock wait. Eight held or reserved comparisons remain untouched.
+
+### Generation 833
+
+Recorded 49 ACP judgments and verified 57 current requirement tuples. The new artifact returned one `not-open` mismatch and the fitting subset with complete endpoint evidence. Opening used that verified `validScope` directly. Preview took 15.84 s, opening 17.50 s, settlement 0.97 s, and same-owner refresh 0.40 s. The 29.39 s checkpoint rebased from g830 without overwrites or notices. Verified 49 exact new records and all 17,436 prior graph, source, and ledger hashes unchanged. Trace measured 14.06 s in post-commit board work and 21.06 s holding the open-work lock, with 92 microseconds of lock wait.

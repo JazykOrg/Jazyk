@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-c90c~req:acp-dual-write-tools-cwvh
+verdict: consistent
+statements:
+  req:acp-claude-code-c90c: 519b25f3387007b5
+  req:acp-dual-write-tools-cwvh: 6e3a09aacc216396

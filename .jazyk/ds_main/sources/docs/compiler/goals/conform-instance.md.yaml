@@ -370,3 +370,7 @@ coverage:
     state: covered
     note: Instance conformance behavior covered by verbatim sources for req:conform-instance-tools-h2w1, req:conform-instance-tools-sbps, req:conform-instance-tools-avrk.
     claimedBy: g346
+  /the-conform-instance-goal/what-the-model-sees:
+    state: covered
+    note: The existing requirement quotes the corrected prompt link and preserves its statement.
+    claimedBy: g861

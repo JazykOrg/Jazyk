@@ -1113,3 +1113,7 @@ Reconciled the binding section containing both corrected prompt paths. Its two s
 ### Generation 860
 
 Reconciled Declare Edges prompt-link coverage. The changed line was inside the original requirement's refreshed quote. The 48.05 s checkpoint rebased from g856 and changed only the document's coverage record, with every graph fact and decision preserved. It became durable after 21.68 s. Release checking took 9.83 s, the post-commit board 12.65 s, and no overwrite or notice occurred.
+
+### Generation 861
+
+Reconciled Conform Instance prompt-link coverage. The 48.18 s checkpoint added only the covered mark for the exact changed line. The `fd0f` requirement and all 13,794 prior decisions remained byte-identical. There was no overwrite or notice.

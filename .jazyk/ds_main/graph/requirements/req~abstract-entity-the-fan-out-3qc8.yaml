@@ -7,4 +7,24 @@ entities:
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt
-  quote: 'The goal block carries the fan-out paragraph of [`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the change in one line, the gate in one line, and the hints. E.g.: ```text - [g:abstract-entity:scope:public] optional This level is over its fan-out limit. Load the target and its children; the cone is quiet, so the level is final for this build. A grouping is a concept a reader of the documents would recognize and name, never a coupling artifact: the candidates are boundaries to accept, adjust with reasons, or decline. Prefer a name the documents use for the area; search before creating. Stage each grouping with group_entities (name, a one-sentence definition of its responsibility, members, a stereotype from the existing vocabulary or none, reasoning). A flat level fails with that reason. Change: fan-out 12 > 9 (children-per-entity, soft 9, hard 15) (g431). Gate: children at or under the limit; every grouping with two or more members, a definition, derived provenance naming its members, and this node as parent. Hints: load scope:public; candidate [ent:cart, ent:pricing, ent:checkout, ent:discount] (weight 14); candidate [ent:shipment, ent:carrier, ent:tracking] (weight 9); member ent:cart «component» (orders.md); skill abstraction. ```'
+  quote: |-
+    The goal block carries the fan-out paragraph of
+    [`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the change in one line,
+    the gate in one line, and the hints. E.g.:
+
+    ```text
+    - [g:abstract-entity:scope:public] optional
+      This level is over its fan-out limit. Load the target and its children; the cone is
+      quiet, so the level is final for this build. A grouping is a concept a reader of the
+      documents would recognize and name, never a coupling artifact: the candidates are
+      boundaries to accept, adjust with reasons, or decline. Prefer a name the documents
+      use for the area; search before creating. Stage each grouping with group_entities
+      (name, a one-sentence definition of its responsibility, members, a stereotype from
+      the existing vocabulary or none, reasoning). A flat level fails with that reason.
+      Change: fan-out 12 > 9 (children-per-entity, soft 9, hard 15) (g431).
+      Gate: children at or under the limit; every grouping with two or more members, a
+      definition, derived provenance naming its members, and this node as parent.
+      Hints: load scope:public; candidate [ent:cart, ent:pricing, ent:checkout,
+      ent:discount] (weight 14); candidate [ent:shipment, ent:carrier, ent:tracking]
+      (weight 9); member ent:cart «component» (orders.md); skill abstraction.
+    ```

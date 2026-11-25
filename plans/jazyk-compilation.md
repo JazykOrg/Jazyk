@@ -1057,3 +1057,7 @@ The preview listed precisely 11 placement goals and 13 changed sections across t
 ### Generation 846
 
 Placed the two Retrace anchors in their original sections. The changed merge rule is pending reevaluation, while the prompt link replacement preserves the statement. Named opening took 18.33 s. The private receipt refresh and durable readback verified both operations before the 51.54 s checkpoint. Exactly two source quotes changed and the Compile Goal and Requirement entity reviews expired as their source-backed fact hashes changed. All pair decisions and unrelated graph paths stayed intact. Release checking took 14.58 s and post-commit board work took 13.60 s under 38.87 s of open-work lock hold.
+
+### Generation 847
+
+Placed the two corrected Abstract Entity prompt anchors. The scope contained only that document, and both replacements preserve their statements. Opening took 21.38 s during three concurrent placement stages. The 82.99 s checkpoint preserved all 13,804 other decisions and changed only the two quotes and the expected Grouping review record. Trace measured 13.41 s for release checking, 32.55 s for post-commit board work, and 74.22 s holding the open-work lock. The host's one-minute load average exceeded 200 near completion, so these timings are not a matched comparison.

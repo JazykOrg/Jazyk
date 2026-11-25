@@ -7,4 +7,24 @@ entities:
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/what-the-model-sees
-  quote: 'The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract paragraph from [`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the change in one line, the gate in one line, and the hints. E.g.: ```text - [g:abstract-entity:ent:order] optional This entity is over a limit. Load it in full with every requirement on it before deciding anything; the counts are final for this build, so abstract once. Group the requirements by cohesion; a group is a sub-entity only when the documents already have a noun for it. Search before creating. Introduce each sub-entity with upsert_entity (parent this entity, the definition written as the sentence the docs should gain), move the grouped statements with update_requirement passing only id and entities, keep the statements about the whole on this entity. At the top of the tree, file a decision prompt. Never invent a concept the documents cannot support. Change: 54 requirements > 50 (requirements-per-entity, soft 50, hard 80) (g420). Gate: sub-entities with parent and derived provenance, detail moved, proposals staged, count within the limit. Hints: load ent:order; group pricing (9 requirements, /orders/pricing); group fulfillment (7 requirements, /orders/fulfillment); skill abstraction. ```'
+  quote: |-
+    The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
+    paragraph from [`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the
+    change in one line, the gate in one line, and the hints. E.g.:
+
+    ```text
+    - [g:abstract-entity:ent:order] optional
+      This entity is over a limit. Load it in full with every requirement on it before
+      deciding anything; the counts are final for this build, so abstract once. Group the
+      requirements by cohesion; a group is a sub-entity only when the documents already
+      have a noun for it. Search before creating. Introduce each sub-entity with
+      upsert_entity (parent this entity, the definition written as the sentence the docs
+      should gain), move the grouped statements with update_requirement passing only id
+      and entities, keep the statements about the whole on this entity. At the top of the
+      tree, file a decision prompt. Never invent a concept the documents cannot support.
+      Change: 54 requirements > 50 (requirements-per-entity, soft 50, hard 80) (g420).
+      Gate: sub-entities with parent and derived provenance, detail moved, proposals
+      staged, count within the limit.
+      Hints: load ent:order; group pricing (9 requirements, /orders/pricing); group
+      fulfillment (7 requirements, /orders/fulfillment); skill abstraction.
+    ```

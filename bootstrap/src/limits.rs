@@ -196,6 +196,9 @@ pub const ALIGN_SPLIT_COVERAGE: f64 = 0.6;
 // The candidates kept per relocated anchor, by descending similarity: what the
 // place-anchors session sees (`alignment-candidates`).
 pub const ALIGN_CANDIDATES: usize = 3;
+// Current original-section evidence in a structured MCP opening.
+pub const ALIGN_ORIGINAL_SECTION_EXCERPT_LINES: usize = 7;
+pub const ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES: usize = 1024;
 
 // The most one shell command runs (a recorded build or test) before the harness
 // kills it and records exit 124.

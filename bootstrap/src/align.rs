@@ -223,24 +223,54 @@ fn lcs(needle: &[String], hay: &[String]) -> (usize, Option<(usize, usize)>) {
     (len, Some((first, last)))
 }
 
+fn excerpt_match_line<'a>(mut lines: impl Iterator<Item = &'a str>, probe: &str) -> Option<usize> {
+    let head: Vec<String> = probe
+        .split_whitespace()
+        .map(normalize_word)
+        .filter(|token| !token.is_empty())
+        .take(3)
+        .collect();
+    if head.is_empty() {
+        None
+    } else {
+        lines.position(|line| {
+            let (_, tokens) = tokenize(line);
+            tokens.windows(head.len()).any(|w| w == head.as_slice())
+        })
+    }
+}
+
 // An excerpt of `raw` around the first line holding `probe` (normalized compare), with
 // context lines on either side. Falls back to the head of the section.
 fn excerpt_around(raw: &str, probe: &str) -> String {
     let lines: Vec<&str> = raw.lines().collect();
-    let (_, probe_tokens) = tokenize(probe);
-    let head: Vec<String> = probe_tokens.into_iter().take(3).collect();
-    let hit = if head.is_empty() {
-        None
-    } else {
-        lines.iter().position(|l| {
-            let (_, t) = tokenize(l);
-            t.windows(head.len()).any(|w| w == head.as_slice())
-        })
-    };
-    let center = hit.unwrap_or(0);
+    let center = excerpt_match_line(lines.iter().copied(), probe).unwrap_or(0);
     let start = center.saturating_sub(EXCERPT_CONTEXT);
     let end = (center + EXCERPT_CONTEXT + 1).min(lines.len());
     lines[start..end].join("\n")
+}
+
+pub(crate) fn original_section_excerpt<'a>(raw: &'a str, proposal: &AnchorProposal) -> &'a str {
+    use crate::limits::{
+        ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES, ALIGN_ORIGINAL_SECTION_EXCERPT_LINES,
+    };
+
+    let line = proposal
+        .candidates
+        .iter()
+        .find(|candidate| candidate.section == proposal.from)
+        .and_then(|candidate| candidate.nearest.as_deref())
+        .and_then(|nearest| excerpt_match_line(raw.lines(), nearest))
+        .or_else(|| excerpt_match_line(raw.lines(), &proposal.quote))
+        .unwrap_or(0);
+    let mut lines = raw.split_inclusive('\n');
+    let start: usize = lines.by_ref().take(line).map(str::len).sum();
+    let len: usize = lines
+        .take(ALIGN_ORIGINAL_SECTION_EXCERPT_LINES)
+        .map(str::len)
+        .sum();
+    let excerpt = &raw[start..start + len];
+    &excerpt[..excerpt.floor_char_boundary(ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES)]
 }
 
 struct Candidate {
@@ -710,6 +740,20 @@ pub fn target_doc(p: &AnchorProposal) -> String {
 mod tests {
     use super::*;
     use crate::md::parse_sections;
+
+    #[test]
+    fn original_section_excerpt_respects_utf8_byte_cap() {
+        let prefix = "x".repeat(crate::limits::ALIGN_ORIGINAL_SECTION_EXCERPT_BYTES - 1);
+        let raw = format!("{prefix}é tail");
+        let proposal = AnchorProposal {
+            anchor: "req:old".into(),
+            from: "docs/a.md#/a".into(),
+            quote: "No match here".into(),
+            excerpt: String::new(),
+            candidates: Vec::new(),
+        };
+        assert_eq!(original_section_excerpt(&raw, &proposal), prefix);
+    }
 
     fn docs(files: &[(&str, &str)]) -> crate::reconcile::ParsedDocs {
         files

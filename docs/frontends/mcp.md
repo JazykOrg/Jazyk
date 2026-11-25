@@ -613,6 +613,13 @@ several are open. The compile lifecycle uses the following tools.
   `place-anchors` row includes `alignmentProposals` for its target document. Each
   proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate
   has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.
+  If the exact `from` section exists on the opening snapshot, the proposal also
+  includes `originalSection` with `section` (the `from` reference) and `excerpt`
+  (verbatim current section text). The excerpt starts on the line matching the
+  opening words of the best same-section candidate's `nearest` text. It falls
+  back to the original quote's opening words, then to the start of the section.
+  It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
+  boundary. This excerpt is heuristic context for judging the anchor's placement.
   A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
   `change.staleAnchors` that still have a reevaluation flag. A flagged quote can
   already locate. An empty `pendingReevaluation` array means no flagged anchors

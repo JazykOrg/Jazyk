@@ -1343,3 +1343,7 @@ Recorded 56 Generation verdicts across 60 exact live endpoint records. Kept curr
 ### Generation 917
 
 Reviewed CLI after the transcript consolidation. Rechecked 196 exact quotes and added five secondary references for release, decompilation, answers, version output, and discovery. Excluded the mention of precedence that supplies flags to a document-set operation. Binding had added a reference to an existing CLI requirement, so the preflight refreshed that attached fact and discarded a redundant scratch proposal before opening. The 48.46 s checkpoint changed exactly seven files and preserved all 15,023 prior decisions. Generation remains open. No overwrite or notice was reported.
+
+### Orphan anchor source correction after generation 917
+
+Corrected the Tools specification to distinguish removing a vanished source from deleting the requirement. The sweep waits for a pending placement protecting that location and journals requirement deletion only after the last source is removed and no independent provenance remains. The existing multi-source sweep and orphan placement tests passed in the validated binary suite. The guarded MCP write changed one paragraph and only one source on the existing orphan-anchor requirement needs reconciliation.

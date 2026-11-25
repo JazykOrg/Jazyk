@@ -619,7 +619,16 @@ impl McpServer {
         }
         let batch_id = o.id.clone();
         let mut post_commit_board = None;
-        let mut reply = self.commit_open(&mut o, &mut post_commit_board);
+        let reuse_pair_scoring = o.session.staged.is_empty()
+            && !o.goals.is_empty()
+            && o.goals.iter().all(|goal| goal.kind == "rejudge-pair")
+            && o.session.failed_goals().is_empty();
+        let mut commit = || self.commit_open(&mut o, &mut post_commit_board);
+        let mut reply = if reuse_pair_scoring {
+            crate::store::with_pair_scoring_reuse(commit)
+        } else {
+            commit()
+        };
         if !reply["error"].is_null() {
             *open = Some(o);
             return reply;

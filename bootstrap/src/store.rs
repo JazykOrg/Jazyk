@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
 
 mod apply;
 mod files;
@@ -444,14 +445,19 @@ pub fn scope_root_target(scope: &str) -> String {
 // each entity's statement and token counts, and the requirements naming each entity
 // (resolved), so a requirement's candidates are the union over its entities rather
 // than a walk of every requirement. Mirrors docs/compiler/reconciler.md#pairs.
+#[derive(Clone)]
 pub struct PairScoring {
+    shared: Arc<PairScoringData>,
+}
+
+struct PairScoringData {
     hub: Option<String>,
     counts: BTreeMap<String, (usize, BTreeMap<String, usize>)>,
     by_entity: BTreeMap<String, Vec<String>>,
     // Each requirement's content tokens, stemmed once.
     tokens: BTreeMap<String, BTreeSet<String>>,
     opening_sections: BTreeMap<String, String>,
-    ranked: std::cell::RefCell<RankedNeighbors>,
+    ranked: Mutex<RankedNeighbors>,
 }
 
 type RankedNeighbors = BTreeMap<String, Vec<(usize, String)>>;

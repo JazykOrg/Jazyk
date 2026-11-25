@@ -1371,3 +1371,7 @@ Recorded 51 Generation and Verify verdicts across 59 live endpoint records. Four
 ### Generation 924
 
 Reviewed GUI after the transcript consolidation against 258 exact source quotes. Added six secondary references for preview, context, dispatch, and release behavior, including the shared release obligation that already names CLI. Saved only those references and the new GUI review, with Generation deferred. The coordinator recovered the existing durable batch and verified the same owner, epoch, and staged operations before completing it. The checkpoint preserved all 15,115 prior decisions with no overwrite or notice.
+
+### Generation 925
+
+Recorded 42 MCP Server and compiler-control judgments across 56 verified live endpoints. Rejudged the corrected orphan-anchor obligation against alignment and sweep behavior. Preserved separate duties for Dedupe uncertainty, contradictory definitions, and the CLI and GUI project discovery rules. The 27.10 s checkpoint added exactly 42 verdicts and preserved every prior graph file. No overwrite or notice was reported.

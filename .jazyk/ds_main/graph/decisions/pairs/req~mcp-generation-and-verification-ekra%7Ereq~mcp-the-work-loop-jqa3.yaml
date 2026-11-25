@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-ekra~req:mcp-the-work-loop-jqa3
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-ekra: efb2bfcd3c285bba
+  req:mcp-the-work-loop-jqa3: 0d34f1a4a713361a

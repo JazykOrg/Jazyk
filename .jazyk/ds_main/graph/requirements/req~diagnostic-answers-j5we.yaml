@@ -4,6 +4,7 @@ id: req:diagnostic-answers-j5we
 statement: A human diagnostic answer can arrive over LSP, Chat, GUI or CLI and is recorded on the diagnostic with choice, text, state and optional failure reason.
 entities:
 - ent:diagnostic
+- ent:cli
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/answers

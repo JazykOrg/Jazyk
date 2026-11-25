@@ -4,6 +4,7 @@ id: req:decompile-triggering-5sbd
 statement: The decompile CLI or GUI records a scope release and runs or dispatches the configured worker. With no CLI scope, selection covers the whole unclaimed set.
 entities:
 - ent:decompilation
+- ent:cli
 sources:
 - doc: docs/consumers/decompile.md
   section: /decompilation/triggering

@@ -4,6 +4,7 @@ id: ent:cli
 name: CLI
 not_about:
 - req:acp-project-tools-x2qk
+- req:document-sets-project-4fpf
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

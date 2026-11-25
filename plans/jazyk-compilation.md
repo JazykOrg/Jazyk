@@ -1339,3 +1339,7 @@ Recorded 44 Benchmark and Binary Documents verdicts across 56 live endpoint reco
 ### Generation 916
 
 Recorded 56 Generation verdicts across 60 exact live endpoint records. Kept current test evidence, invalid-manifest retry, file ownership and promotion, asset checks, and session identity as separate obligations. Nine overlaps stayed open. Preview took 13.18 s, opening 12.95 s, and settlement 0.34 s. The 47.27 s checkpoint rebased from g914 and added exactly 56 decision files, with every preceding graph file preserved and no overwrite.
+
+### Generation 917
+
+Reviewed CLI after the transcript consolidation. Rechecked 196 exact quotes and added five secondary references for release, decompilation, answers, version output, and discovery. Excluded the mention of precedence that supplies flags to a document-set operation. Binding had added a reference to an existing CLI requirement, so the preflight refreshed that attached fact and discarded a redundant scratch proposal before opening. The 48.46 s checkpoint changed exactly seven files and preserved all 15,023 prior decisions. Generation remains open. No overwrite or notice was reported.

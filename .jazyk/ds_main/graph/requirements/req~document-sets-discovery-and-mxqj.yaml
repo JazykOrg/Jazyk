@@ -4,6 +4,7 @@ id: req:document-sets-discovery-and-mxqj
 statement: CLI discovers nearest .jazyk/jazyk.toml. GUI uses chosen folder and offers its ancestor project, while explicit nested projects are allowed. LSP tracks each workspace and detects first config.
 entities:
 - ent:jazyk
+- ent:cli
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/discovery-and-opening

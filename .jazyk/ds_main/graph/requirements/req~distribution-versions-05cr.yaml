@@ -4,6 +4,7 @@ id: req:distribution-versions-05cr
 statement: One version string is reported by the CLI, API ping, MCP/LSP serverInfo and Cloud.
 entities:
 - ent:jazyk
+- ent:cli
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/versions

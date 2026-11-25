@@ -293,6 +293,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented control-plane behavior this section defines.
     claimedBy: g263
+  /control-plane/persisted-open-work:
+    state: covered
+    note: The existing requirement quotes the native registry manifest, event log and compact heartbeat lease, preserving the hosted and browser distinctions.
+    claimedBy: g730
   /control-plane/workers-and-open-work:
     state: covered
     note: Quoted requirements capture the documented control-plane behavior this section defines.

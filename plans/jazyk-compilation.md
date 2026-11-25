@@ -553,3 +553,7 @@ Reconciled native open changeset persistence. Preserved `4z7q` for manifest, jou
 ### Generation 729
 
 Reconciled the blob-prompt predicate as `ba37` with its exact three-line quote. The prose-only batch omits blob instructions and an unknown or blob target retains them. Both earlier reconciliation requirements and all 11,186 existing decision hashes were preserved. The g726 batch replayed in 36.51 s with no overwrites or notices.
+
+### Generation 730
+
+Reconciled Control Plane persisted work. The original requirement now includes the native compact lease while retaining the hosted and browser persistence distinctions. Exact coverage and adjacent requirements verified. The g726 batch replayed in 34.03 s without overwrite or notice. Five verdicts touching the revised statement expired, with all 11,159 other pair hashes preserved.

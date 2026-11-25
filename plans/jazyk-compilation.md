@@ -765,3 +765,7 @@ Recorded 72 Generation judgment comparisons on mechanism, ownership, verificatio
 ### Generation 777
 
 Recorded 56 exact Graph Store and Build judgments in one verified scope. Kept eleven overlapping or reserved comparisons out and matched 75 current endpoint tuples. Preview took 17.04 s, opening 15.42 s, settlement 0.39 s, and the replayed checkpoint 34.72 s. All prior graph paths and judgments were preserved. No overwrite or notice.
+
+### Generation 778
+
+Recorded 56 exact ACP judgments. The partial preview supplied fresh evidence for all eligible endpoints and identified one no-longer-open pair without a second preview. Opening took 16.77 s and settlement 0.65 s. The 27.00 s checkpoint replayed from g775 after a same-owner refresh and added exactly the 56 shards. All 15,761 prior graph, source and ledger hashes remained identical. The three pair lanes added 184 judgments in this wave.

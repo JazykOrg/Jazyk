@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-vk8x~req:acp-claude-code-mz2r
+verdict: consistent
+statements:
+  req:acp-agents-vk8x: 84554e07ac6b0129
+  req:acp-claude-code-mz2r: 8c9432e77e882fe7

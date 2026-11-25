@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-mz2r~req:acp-claude-transcript-forwarding-t1j4
+verdict: consistent
+statements:
+  req:acp-claude-code-mz2r: 8c9432e77e882fe7
+  req:acp-claude-transcript-forwarding-t1j4: 16b35696e601954a

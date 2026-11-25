@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-tools-90bt~req:graph-mutations-c16c
+verdict: consistent
+statements:
+  req:abstract-entity-tools-90bt: 1409ffd36e34cc14
+  req:graph-mutations-c16c: 6051137e6497c196

@@ -7,4 +7,7 @@ entities:
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records
-  quote: 'No goal derives on a target an open `goal-failed` diagnostic names ([parked and failed](#parked-and-failed)): the derivation keeps the finding and renders the goal `blocked {on: goal-failed}`.'
+  quote: |-
+    An open `goal-failed` diagnostic blocks the matching goal kind on its named target
+    while the failure still applies ([parked and failed](#parked-and-failed)). The board
+    retains the finding and shows that goal `blocked {on: goal-failed}`.

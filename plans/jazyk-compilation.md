@@ -1435,3 +1435,7 @@ Corrected the Reconciler summary to match the goal-specific failure rule already
 ### Generation 939
 
 Released the Reconciler correction and verified intake changed only its Change records section. The single placement opened for the existing failed-goal summary source. The new exact quote was staged with reevaluation requested, with all other sections and graph files preserved.
+
+### Generation 940
+
+Placed the corrected failed-goal quote under the current requirement ID. The quote changed and the Reconciler review expired because it includes that source evidence. The original statement and all four associated pair verdicts survived placement. The exact Change records reconciliation is ready.

@@ -1769,3 +1769,7 @@ Reviewed the exact Renderer and Scheduler scopes. Renderer stayed coherent. Sche
 ### Generation 1021
 
 Consolidated benchmark capability, binding freshness and ordinary MCP batch selection into wj2e, e68m and jqa3. Preserved the keeper statements, the ordered quote and entity unions, and the historical coverage note. Three redirects replaced absorbed IDs. Exactly 23 absorbed pair judgments and seven affected review records expired, with all 16,401 surviving pair shards byte-identical. All three fit one exact admission. Preview took 39.58 s, admission 20.26 s and checkpoint 54.28 s. There were no conflicts or overwrites.
+
+### Generation 1022
+
+Merged the two strict scope-root duplicates into 4x2m and 935d. Both original keeper statements and ordered evidence unions were retained. The k64m historical redirect was flattened through the survivor. The existing Diagram exclusion for 935d remained intact. Thirteen absorbed verdicts and four affected reviews expired. All 16,388 surviving pair files were verified unchanged. The first outcome was refused on sentence count and recovered on the original receipt before any commit. The final checkpoint took 40.86 s with no overwrite or conflict.

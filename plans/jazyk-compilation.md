@@ -1315,3 +1315,7 @@ Recorded 54 frontend and generation evidence judgments across 71 verified live r
 ### Generation 910
 
 Reviewed MCP Server against 379 exact quotes across 364 requirements. The singleton scope needed no fact edits, exclusions, or diagnostic changes. Opening took 11.93 s, and the rendered review payload was 111,213 bytes. The 47.30 s checkpoint added only the MCP Server review record. All prior graph, source, and ledger files stayed byte-identical. No overwrite or notice was reported.
+
+### Generation 911
+
+Consolidated two source-confirmed duplicate requirements in one exact MCP scope. The CLI transcript requirement (6j2q) kept the GUI-compatible format, command list, source metadata, and quiet-mode behavior while adding the GUI quote (f4g9). The detailed deliverable-medium requirement (nphq) retained the first generation-or-binding decision, ledger persistence, and its production fields while adding the consumer quote (wc78). Both survivor statements stayed unchanged. The 33.22 s checkpoint added two redirects, expired exactly nine pair verdicts attached to the absorbed IDs and the CLI and GUI entity reviews, and preserved all 14,781 surviving pair verdicts. No overwrite or notice was reported.

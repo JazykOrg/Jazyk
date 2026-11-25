@@ -8,3 +8,16 @@ sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/the-medium-decision
   quote: 'Once per deliverable, before any generation: a one-shot completion whose system prompt is one line ("You decide what a deliverable is made of. Answer with one JSON object and nothing else.") and whose user message carries the graph''s statements and asks for `{"form", "produced": "written"|"built", "toolchain", "artifact"}`. The answer is recorded in the ledger, every later package restates it as settled, and a [bind](./bind.md) session that runs first makes the same decision the same way. See [the medium](../../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated).'
+- doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    What the deliverable is made of is one decision for the whole deliverable, not a
+    judgment each session repeats. A per-session decision is where the substitution above
+    creeps in: asked to write "the About slide", a generator writes prose about a slide,
+    because nothing in front of it said the deliverable is a file a tool must produce.
+
+    So the first session that needs the medium decides it first, in its own step, and records
+    it in [the ledger](#the-ledger). Usually that is the first generation run; on a
+    deliverable that is bound before anything is generated, the first
+    [bind goal](./bind.md#the-bind-goal) makes the same decision the same way, because a
+    test is written in the medium's toolchain:

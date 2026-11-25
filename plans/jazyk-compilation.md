@@ -929,3 +929,7 @@ Recorded 45 Reconciler judgments across 55 live requirement tuples. Three substa
 ### Generation 817
 
 Recorded 75 Distribution, Package, and Release judgments across 55 shared live requirement tuples. Five substantive overlaps remain open. Confirmed the exact scope excluded both the Session lane's IDs and all reserved source-change and smoke endpoints. Preview took 13.16 s, opening 24.42 s during concurrent validation, settlement 0.85 s, and readback 0.33 s. The 51.48 s checkpoint saved only the 75 expected pair decisions with no authored mutations, overwrites, or notices.
+
+### Generation 818
+
+Recorded all 61 audited Session judgments across 61 live requirement tuples. Four substantive holds and the three smoke candidates remain open. The accepted exact scope preview took 15.16 s, opening 17.82 s, settlement 0.32 s, and readback 0.16 s. The durable marker appeared after 8.97 s and the reply arrived after 23.38 s. The clean rebase from g816 saved exactly 61 new decisions and preserved every prior file, with no overwrite or notice.

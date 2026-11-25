@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-budgets-y8bh~req:sessions-generation-sessions-6h55
+verdict: consistent
+statements:
+  req:sessions-budgets-y8bh: 379d176f712b036c
+  req:sessions-generation-sessions-6h55: 4691263100fc3b04

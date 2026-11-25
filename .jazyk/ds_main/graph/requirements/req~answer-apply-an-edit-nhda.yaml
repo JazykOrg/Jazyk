@@ -4,6 +4,7 @@ id: req:answer-apply-an-edit-nhda
 statement: A changed requirement opens pair judgment and binding as usual. An accepted invented-choice sentence becomes documented input for later extraction.
 entities:
 - ent:jazyk
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/apply-an-edit

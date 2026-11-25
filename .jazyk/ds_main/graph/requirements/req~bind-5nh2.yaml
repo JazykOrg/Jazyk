@@ -4,6 +4,7 @@ id: req:bind-5nh2
 statement: Binding runs during generation or explicitly on existing source. A requirement enters the graph independently of implementation.
 entities:
 - ent:binding
+- ent:requirement
 sources:
 - doc: docs/consumers/bind.md
   section: /binding

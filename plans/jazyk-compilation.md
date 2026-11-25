@@ -1235,3 +1235,7 @@ Recorded 46 exact ACP judgments. The g888 board exposed 1,502 ready pair goals a
 ### Generation 890
 
 Recorded 43 Compiler, Reconciler, and requirement judgments. The exact scope included the re-audited settings and containment comparisons, whose source paragraphs support distinct clauses. Preview took 26.11 s, opening 17.88 s, and settlement 0.38 s. The 27.04 s checkpoint rebased from g888 and became durable after 11.48 s. Verified precisely 43 new records and every prior byte, including the 46 ACP verdicts. No overwrite or notice occurred.
+
+### Generation 891
+
+Reviewed Relationship and Requirement. Added three source-backed secondary references and nine word-match exclusions across the two entities, preserving their earlier exclusions. Semantic Graph remains open. The 27.32 s checkpoint rebased from g888, changed only the seven expected graph records, and preserved all 14,303 previous decisions, including the 89 parallel pair verdicts. No overwrite or notice occurred.

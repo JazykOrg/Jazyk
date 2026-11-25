@@ -4,3 +4,8 @@ id: ent:relationship
 name: Relationship
 not_about:
 - req:binary-documents-projection-3eb1
+- req:diagrams-the-emitters-4e6n
+- req:docsgen-entity-cards-1yr3
+- req:docsgen-navigation-without-rd0w
+- req:docsgen-the-requirements-55pe
+- req:gen-order-from-relationships-jt34

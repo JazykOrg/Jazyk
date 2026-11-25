@@ -1077,3 +1077,7 @@ Placed the corrected Place Anchors prompt quote. Only the `74p9` quote changed. 
 ### Generation 851
 
 Placed the corrected Conform Instance prompt quote under `fd0f`. The refreshed same-owner receipt and durable readback confirmed the single quote-only operation. The 49.94 s checkpoint changed only that requirement's quote, preserving the statement, entity references, and all 13,803 decisions. No overwrite or notice occurred.
+
+### Generation 852
+
+Placed the corrected Dedupe Candidates prompt quote. The 45.09 s checkpoint rebased from g849 and changed only `09ge`'s source quote. All 13,758 pair decisions and the remaining entity reviews stayed intact. Release checking and post-commit board work took 11.62 s and 11.67 s. The same-owner refresh took 0.39 s and there were no overwrites.

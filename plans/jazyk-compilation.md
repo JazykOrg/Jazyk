@@ -1174,4 +1174,8 @@ Recorded 60 Docsgen and Document Set comparisons. Preview took 9.26 s, opening 9
 
 ### Generation 875
 
-Refreshed Compile Goal's review after the source and Retrace corrections. The named batch also offered Generation, which remains open. Only the review record was added and no fact changed. The preflight accounted for the four intended earlier flat-level decision expiries, then confirmed the eight intervening graph paths and 60 new pair records stayed intact. The 43.70 s checkpoint rebased from g872, preserved all 14,012 prior decision hashes, and compacted its journal from 32,869,244 bytes to 847 bytes. No overwrite or notice occurred.
+Refreshed Compile Goal's review after the source and Retrace corrections. The named batch also offered Generation, which remains open. Only the review record was added and no fact changed. The preflight accounted for the four intended earlier flat-level decision expiries, then verified the current signed baseline, including the 60 new pair records. The 43.70 s checkpoint rebased from g872, preserved all 14,012 prior decision hashes, and compacted its journal from 32,869,244 bytes to 847 bytes. No overwrite or notice occurred.
+
+### Generation 876
+
+Consolidated the duplicate scope-root membership requirements. The `k64m` statement still defines the parentless top level and keeps all three exact source locations, including the diagrams description. `5hw6` redirects to it. Both shared neighbors had matching consistent verdicts. The 24.01 s checkpoint retired exactly the two absorbed verdicts, preserved all five survivor verdicts and the other 17,881 prior hashes, and left the existing review records intact. No overwrite or notice occurred.

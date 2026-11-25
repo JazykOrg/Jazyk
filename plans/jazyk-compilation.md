@@ -1729,3 +1729,7 @@ Reconciled the compile-and-GC readiness statement against the current cone gate 
 ### Generation 1011
 
 Reconciled the scheduler summary with the GC cone gate and preserved the statement about alternating compile and GC bursts. The existing exact quote and concurrency context stayed intact. The checkpoint restored exact section coverage. It expired 9 statement-dependent pair verdicts and kept the other 16,322.
+
+### Generation 1012
+
+Reaffirmed the exact current Graph GC Goals source and restored section coverage. The goal catalog statement and sibling limits requirement remain supported by their existing quotes. The checkpoint restored exact section coverage. It preserved all 16,322 prior pair verdicts.

@@ -1388,6 +1388,9 @@ coverage:
     state: covered
     note: Quoted requirements cover the sweep, source preservation, and goal-driven restructuring.
     claimedBy: g62
+  /graph-store/garbage-collection/gc-goals:
+    state: covered
+    claimedBy: g1012
   /graph-store/garbage-collection/the-sweep:
     state: covered
     note: Quoted requirements cover the sweep, source preservation, and goal-driven restructuring.

@@ -6,6 +6,7 @@ entities:
 - ent:binding
 - ent:gui
 - ent:decompilation
+- ent:build
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-unclaimed-report

@@ -1287,3 +1287,7 @@ Recorded 59 Context, Control Plane, and Executor judgments against 72 exact endp
 ### Generation 903
 
 Recorded 54 ACP verdicts, including grouping below two members and attributed subagent output. Verified 80 exact quotes across 79 endpoints. The scope combined two scheduled batches and kept seven unresolved overlaps out. Preview took 26.94 s, opening 21.79 s, and settlement 0.40 s. The 40.06 s checkpoint rebased from g901 without an overwrite. It wrote exactly 54 new records and preserved every prior file.
+
+### Generation 904
+
+Reviewed Build against 172 exact source quotes. Added Build as a secondary entity on the whole-build report requirement and excluded five word matches. Kept Build Selection separate at its existing score of 0.54. The Build and Generation batch recorded only the Build review, so Generation remains open. The 39.39 s checkpoint rebased from g901 and preserved all 14,603 prior decision files byte for byte. It changed exactly the Build entity, the requirement's references, and the new review record. No overwrite or notice was reported.

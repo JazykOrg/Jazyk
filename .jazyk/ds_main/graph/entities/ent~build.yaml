@@ -7,6 +7,11 @@ not_about:
 - req:agent-workflows-requests-and-9z15
 - req:agent-workflows-validation-1922
 - req:benchmark-runs-3ts4
+- req:benchmark-runs-8vrx
+- req:benchmark-v2ff
+- req:bind-the-bind-goal-r3w1
+- req:bind-the-unclaimed-report-1q4e
+- req:cases-execution-z0g8
 parent: ent:jazyk
 mentions:
 - doc: docs/compiler/compilation.md

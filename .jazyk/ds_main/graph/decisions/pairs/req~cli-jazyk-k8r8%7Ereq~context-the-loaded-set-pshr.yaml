@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-k8r8~req:context-the-loaded-set-pshr
+verdict: consistent
+statements:
+  req:cli-jazyk-k8r8: f8e05297a8701650
+  req:context-the-loaded-set-pshr: 38785859b1ce2f1f

@@ -1295,3 +1295,7 @@ Reviewed Build against 172 exact source quotes. Added Build as a secondary entit
 ### Generation 905
 
 Recorded 58 Document Sets verdicts on routing, dirty state, recovery, and path matching. The 46 live endpoint records matched the audited statements and source locations. Kept the overlapping project discovery comparison out pending separate review. Preview took 14.66 s, opening 11.87 s, and settlement 0.32 s. The 35.17 s checkpoint held the open-work lock for 19.62 s, including 3.74 s of pre-apply loading. The response spent 11.43 s deriving the board. It added exactly 58 decision files, preserving all prior files with no overwrites or notices.
+
+### Generation 906
+
+Recorded 59 frontend verdicts across 74 verified endpoint records, including CLI and GUI launch, transport and event handling, human answer surfaces, and exact MCP preview and publication. The 12.22 s preview returned the full audited scope, opening took 11.48 s, and settlement took 0.33 s. The 29.39 s checkpoint rebased from g904 and added exactly 59 decision files. Every previous file stayed unchanged, and no overwrite or notice was reported.

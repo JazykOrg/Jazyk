@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-the-human-path-nzxk~req:gui-api-q2y8
+verdict: consistent
+statements:
+  req:answer-the-human-path-nzxk: 1ecbb02ee152627f
+  req:gui-api-q2y8: a01feebfee7dfdc8

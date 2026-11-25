@@ -581,3 +581,7 @@ The clean pre-handoff board contained 3,340 ready pair judgments and 35 ready en
 ### Generations 734 and 735
 
 The new live board accurately reported committed generation 733 and preview generation 735 for the two unsaved documentation snapshots. The compile release was recorded at 733, then the first admitted alignment saved the source records for Alignment and MCP. No authored graph, decision or ledger files changed during intake.
+
+### Generation 736
+
+Placed the revised Alignment proposal text on existing `w395`. The live opening showed a 458-byte verbatim excerpt from the surviving original section alongside its ranked candidate. Exact source-only change and prior decisions verified. The checkpoint took 30.27 s with no overwrite or notice.

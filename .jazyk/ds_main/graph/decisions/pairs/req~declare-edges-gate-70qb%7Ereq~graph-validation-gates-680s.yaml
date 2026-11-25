@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-gate-70qb~req:graph-validation-gates-680s
+verdict: consistent
+statements:
+  req:declare-edges-gate-70qb: c4cb0f611ffb71e2
+  req:graph-validation-gates-680s: 724f248fb636803d

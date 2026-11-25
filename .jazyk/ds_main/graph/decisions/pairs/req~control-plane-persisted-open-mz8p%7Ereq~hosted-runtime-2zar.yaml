@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-persisted-open-mz8p~req:hosted-runtime-2zar
+verdict: consistent
+statements:
+  req:control-plane-persisted-open-mz8p: fbef7f9d024a9588
+  req:hosted-runtime-2zar: 9d8ba6efa83229f2

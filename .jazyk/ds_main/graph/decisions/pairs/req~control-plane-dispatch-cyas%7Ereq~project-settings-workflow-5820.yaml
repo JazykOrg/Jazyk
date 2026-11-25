@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-dispatch-cyas~req:project-settings-workflow-5820
+verdict: consistent
+statements:
+  req:control-plane-dispatch-cyas: 4fd7640a8e039de9
+  req:project-settings-workflow-5820: 5c58aaa3162dd7eb

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-inventory-1b3g~req:project-settings-generation-8yq7
+verdict: consistent
+statements:
+  req:decompile-inventory-1b3g: 79e7a63f6349967d
+  req:project-settings-generation-8yq7: 9ad4718b1ab52bb5

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decompile-scope-and-iteration-d3ba~req:project-settings-generation-8yq7
+verdict: consistent
+statements:
+  req:decompile-scope-and-iteration-d3ba: 6f8cf59128bdcf4f
+  req:project-settings-generation-8yq7: 9ad4718b1ab52bb5

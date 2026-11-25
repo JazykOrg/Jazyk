@@ -969,3 +969,7 @@ After verifying zero open and expired work at signed g824, restarted all four li
 ### Generation 827
 
 Placed five exact sources in the changed MCP section. Three requirement anchors retain their IDs and need reevaluation. The two independent entity mentions moved to their exact current quotations without reevaluation. Same-owner refresh took 0.52 s, pre-checkpoint readback 0.40 s, and checkpoint 60.92 s. Verified only those five graph files and the expected Compile Goal review expiry, with all 13,491 other decisions, including every pair, unchanged. The source intake files were already saved at g826. The live trace measured 21.43 s for release checking before apply.
+
+### Generation 828
+
+Placed the two exact Generation test-evidence sources on `18tq` and `e1e6` and marked them for reevaluation. `ehgq` and the other source bytes stayed unchanged. Opening took 11.69 s, placement 0.41–0.45 s, readback 0.19 s, and checkpoint 34.65 s. Verified the two quote shards as the only changed paths and every prior decision unchanged. Both document placement stages are settled.

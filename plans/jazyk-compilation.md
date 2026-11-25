@@ -569,3 +569,11 @@ Reconciled the offline ranking introduction, frozen input, and sample and label 
 ### Generation 733
 
 Completed all 25 changed sections from the compiler-source handoff. The final ranking section records five obligations for the comparison CLI, ordering and cutoff behavior, known-label metrics, evidence limitations, and local tests. All 11,159 prior pair shards and entity files were preserved. The final section checkpoint took 30.34 s. The larger compilation proceeds to pair and entity review.
+
+### Feedback handoff at generation 733
+
+Integrated signed source `06612e4a0f1b479f7217b3cd0cedf14304ab6ffb` at `58b8c6a5`. It descends from `48dde5da` and includes the prior task and discovery repairs. The signed source diff independently reproduced build digest `2e3a7387ed2304bd76c56bd7cad443fa19ec3c34f81f96b48c1acd39ddc72898`. The release was built before signing and reports `0.2.2+464.g072e99d.local.2e3a7387ed23`. Validation passed formatting, 1,430 native tests, Clippy, WASM, locked release, and signature checks. Four tests were ignored. A filesystem-watcher test missed one event on the first run and passed in isolation and on the complete rerun.
+
+On an isolated signed g733 copy, candidate SHA-256 `05b1296283bb833f6a0f65f5e7a5a79a3cfa4c08102cdc084d910e15492202f6` reported the independent interaction count of 30 and 109 tools. Its exact three-pair checkpoint took 21.89 s and preserved all 11,159 old pair hashes. The live registry had no active or expired work. All four compile workers switched together and the next live reply identified both generations as 733. The previous pinned artifact remains available for coordinated rollback. The worker restart also refreshed the generated AGENTS source summary for the previously approved `scripts/**` setting, committed as `7627bc24`.
+
+The clean pre-handoff board contained 3,340 ready pair judgments and 35 ready entity reviews. The new source reconciliation covers distinct committed and preview generation fields and the surviving original section excerpt for alignment proposals.

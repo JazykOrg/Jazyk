@@ -4,6 +4,7 @@ id: req:bind-when-binding-runs-yw4w
 statement: A current binding closes the goal. Removing the requirement prunes its row.
 entities:
 - ent:binding
+- ent:requirement
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/when-binding-runs

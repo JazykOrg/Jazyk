@@ -4,6 +4,7 @@ id: req:criterion-fields-fgy6
 statement: Changing a requirement statement makes its derived criteria stale for derivation. Editing a criterion clears staleness, and quoted criteria remain grounded in their own sources.
 entities:
 - ent:criterion
+- ent:statement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/fields

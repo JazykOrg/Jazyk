@@ -4,6 +4,7 @@ id: req:bind-the-bind-goal-fdst
 statement: A bind goal targets one requirement with at least one criterion. Its loaded context includes requirement semantics, its quote, criteria, and its defining entity stub.
 entities:
 - ent:binding
+- ent:requirement
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-bind-goal

@@ -4,8 +4,13 @@ id: ent:statement
 name: Statement
 not_about:
 - req:benchmark-agent-run-benchmarks-x33h
+- req:bind-gate-7g28
 - req:bind-the-bind-goal-85q0
 - req:bind-the-bind-goal-r3w1
+- req:bind-the-bind-goal-r8er
+- req:bind-when-binding-runs-ycmx
+- req:compilation-checks-asxt
+- req:consolidate-requirements-z778
 parent: ent:requirement
 mentions:
 - doc: docs/compiler/concepts/statements.md

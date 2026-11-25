@@ -1661,3 +1661,7 @@ Recorded 40 Distribution, project settings and diagram verdicts, preserving all 
 ### Generation 994
 
 Recorded 11 ACP, Answer and Control judgments against 18 exact requirements and 11 source file hashes, including five previously held distinct pairs. The checkpoint recovered the exact original roster and preserved every prior decision file.
+
+### Generation 995
+
+Reviewed Requirement and Statement against 173 exact quote entries. Added four secondary Requirement references for binding intake, criterion rows and lifecycle invalidation, and one Statement reference for derived criterion staleness. Added two Requirement and five Statement word-only exclusions, preserving existing exclusions. The scheduler renumbered the unchanged two-goal roster, so the original receipt and exact recorded hints were verified before marking both reviews. The checkpoint preserved all 16,216 prior pair verdicts and reported no conflict or overwrite.

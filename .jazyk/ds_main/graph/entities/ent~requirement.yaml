@@ -12,6 +12,8 @@ not_about:
 - req:bind-gqt2
 - req:bind-hints-60tz
 - req:bind-the-bind-goal-85q0
+- req:bind-the-bind-goal-r8er
+- req:bind-what-the-model-sees-82gv
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

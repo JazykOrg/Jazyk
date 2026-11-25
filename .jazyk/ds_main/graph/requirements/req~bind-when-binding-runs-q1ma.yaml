@@ -4,6 +4,7 @@ id: req:bind-when-binding-runs-q1ma
 statement: A missing row or changed requirement statement hash opens binding.
 entities:
 - ent:binding
+- ent:requirement
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/when-binding-runs

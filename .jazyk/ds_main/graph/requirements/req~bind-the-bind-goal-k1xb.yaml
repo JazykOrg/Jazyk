@@ -5,6 +5,7 @@ statement: Criterion tests are recorded separately in a requirement row. Saved t
 entities:
 - ent:binding
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-bind-goal

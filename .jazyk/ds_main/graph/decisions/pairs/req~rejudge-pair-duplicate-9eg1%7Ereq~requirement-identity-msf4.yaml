@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:rejudge-pair-duplicate-9eg1~req:requirement-identity-msf4
+verdict: consistent
+statements:
+  req:rejudge-pair-duplicate-9eg1: b91f34b38bf3a840
+  req:requirement-identity-msf4: 5fb2219daa3e589d

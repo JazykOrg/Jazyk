@@ -921,3 +921,7 @@ Reviewed CLI and Compiler in a five-goal batch. Verified nine exact secondary re
 ### Generation 815
 
 Recorded 57 Benchmark Ranking, Placement, and Settings judgments after auditing 64 comparisons and 73 exact quotes. Seven substantive overlaps remain open. Offline dispatch excluded all peer-staged IDs and reserved write endpoints before reading evidence. The exact preview took 12.98 s, opening 16.00 s, settlement 0.33 s, and initial readback 0.18 s. The 34.26 s checkpoint produced exactly 57 new decisions and no tracked graph, source, or ledger changes and reported no overwrite or notice.
+
+### Generation 816
+
+Recorded 45 Reconciler judgments across 55 live requirement tuples. Three substantive holds and three independently audited smoke candidates remain open. Preview took 14.80 s, opening 15.01 s, settlement 0.36 s, and readback 0.22 s. Jazyk published the generation at 11.02 s and replied at 24.70 s. Rebase from g814 reported no overwrites or notices. Verified exactly 45 new rules and all prior paths unchanged, with all six exclusions absent. Generations 813 through 816 saved another 153 pair judgments and two entity reviews.

@@ -1105,3 +1105,7 @@ Reconciled both changed Retrace sections. The same `jyx5` requirement now distin
 ### Generation 858
 
 Reconciled both Abstract Entity prompt-link sections. The exact quotes covered both changed lines. The 34.12 s checkpoint rebased from g856 and restored only two coverage entries in the document's source metadata. Requirement files and all 13,794 decisions from signed g857 remained byte-identical. No overwrite or notice occurred.
+
+### Generation 859
+
+Reconciled the binding section containing both corrected prompt paths. Its two stored quotes accounted for both changed lines. The 36.23 s checkpoint rebased from g856 and added only the covered mark. All 13,749 pair decisions and other graph records stayed intact. Release checking took 9.95 s and post-commit board work took 10.90 s. No overwrite occurred.

@@ -301,3 +301,7 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-tools-yc9k, req:bind-tools-kahc, req:bind-tools-nv2s.
     claimedBy: g307
+  /the-bind-goal/what-the-model-sees:
+    state: covered
+    note: The exact source quotes preserve the existing prompt contract and point to its current payload.
+    claimedBy: g859

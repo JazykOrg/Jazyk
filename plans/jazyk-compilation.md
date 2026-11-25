@@ -1351,3 +1351,7 @@ Corrected the Tools specification to distinguish removing a vanished source from
 ### Generation 919
 
 Released the one changed Tools document for compilation. The exact placement opening brought in the new Write tools section and cleared only that section's prior coverage. No other source or graph file changed. The single orphan-anchor location was staged with its full exact current quote and reevaluation requested.
+
+### Generation 920
+
+Placed the full exact orphan-anchor quote under the existing requirement ID. This checkpoint updated its source location and expired the MCP Server and Requirement reviews that use that evidence. It retained the requirement's statement and references and every existing pair verdict. The 51.86 s checkpoint left a single ready Write tools section reconciliation.

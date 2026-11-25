@@ -12,6 +12,7 @@ sources:
     `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
       on its old document while that section still exists, for the
       [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
-      delete. An anchor whose section is gone has nothing to stay on: the
-      [sweep](./graph.md#the-sweep) behind the commit deletes a requirement anchor
-      (`requirement-deleted`, journaled) and prunes a mention anchor. Same `id` rule.
+      delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
+      location once no pending placement protects it. It records `requirement-deleted`
+      only when no other source or independent provenance remains. The sweep also
+      prunes vanished mention anchors. Same `id` rule.

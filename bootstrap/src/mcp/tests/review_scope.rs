@@ -332,6 +332,7 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
     let before = files(&f.project.out);
     let all_invalid = call(&server, "goals", json!({"reviewPairs":[waiting]}));
     assert_eq!(all_invalid["validScope"], json!([]));
+    assert!(all_invalid.get("eligibleScope").is_none());
     assert!(all_invalid.get("reviewEndpoints").is_none());
 
     let response = server
@@ -354,6 +355,7 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
         json!([{"index":1,"goal":waiting,"reason":"waiting"}])
     );
     let scope = refused["validScope"].as_array().unwrap();
+    assert!(refused.get("eligibleScope").is_none());
     assert_eq!(
         scope
             .iter()
@@ -397,34 +399,180 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
 }
 
 #[test]
-fn exact_preview_retry_omits_endpoints_over_the_evidence_budget() {
+fn exact_partial_preview_requires_the_full_initial_context_to_fit() {
     let f = Fixture::new("exact-preview-retry-budget");
     let mut server = f.server();
     let args = json!({"reviewPairs":[AB, XY, AC]});
     let before = files(&f.project.out);
     let preview = call(&server, "goals", args.clone());
+    assert_eq!(
+        preview["mismatches"],
+        json!([{"index":1,"goal":XY,"reason":"not-open"}])
+    );
     assert!(preview["reviewEndpoints"].is_object(), "{preview}");
     let bytes = serde_json::to_vec(&(&preview["validScope"], &preview["reviewEndpoints"]))
         .unwrap()
         .len();
-    server.context_budget = bytes - 1;
+
+    // Use the admission path to measure the boundary, including the shared stub and skills.
+    let snapshot = server.review_snapshot().unwrap();
+    let review = crate::mcp::review_scope::select(
+        &snapshot.store,
+        &snapshot.board,
+        &snapshot.project,
+        preview["validScope"].as_array().unwrap(),
+        None,
+    )
+    .unwrap();
+    let goals: Vec<_> = review
+        .batch
+        .goals
+        .iter()
+        .map(|id| snapshot.board.goal(id).unwrap().clone())
+        .collect();
+    let (loaded, skills) = review
+        .initial_context(&snapshot.store, &goals, server.context_budget)
+        .unwrap();
+    let full_context = bytes + loaded.used() + skills.rendered_chars();
+    assert!(full_context > bytes);
+    server.context_budget = full_context - 1;
+    for (index, pair) in [AB, AC].into_iter().enumerate() {
+        let single = call(&server, "goals", json!({"reviewPairs":[pair]}));
+        assert_eq!(
+            single["reviewScope"],
+            json!([preview["validScope"][index]]),
+            "{single}"
+        );
+    }
+
     let limited = call(&server, "goals", args.clone());
-    assert_eq!(limited["error"], preview["error"]);
-    assert_eq!(limited["mismatches"], preview["mismatches"]);
-    assert_eq!(limited["validScope"], preview["validScope"]);
-    assert!(limited.get("reviewEndpoints").is_none());
-    let over_capacity = call(&server, "goals", json!({"reviewPairs":[AB, AC]}));
+    assert_eq!(limited["error"]["rule"], "review-scope-mismatch");
+    assert!(limited["error"]["message"]
+        .as_str()
+        .unwrap()
+        .contains("choose a smaller scope"));
     assert_eq!(
-        over_capacity["mismatches"][0]["reason"],
-        "scope-does-not-fit"
+        limited["mismatches"],
+        json!([
+            {"index":0,"goal":AB,"reason":"scope-does-not-fit"},
+            {"index":1,"goal":XY,"reason":"not-open"},
+            {"index":2,"goal":AC,"reason":"scope-does-not-fit"}
+        ])
+    );
+    assert_eq!(limited["validScope"], json!([]));
+    assert_eq!(limited["eligibleScope"], preview["validScope"]);
+    assert!(limited.get("reviewEndpoints").is_none());
+
+    let over_capacity = call(
+        &server,
+        "begin_goals",
+        json!({"reviewScope":limited["eligibleScope"]}),
+    );
+    assert_eq!(
+        over_capacity["mismatches"],
+        json!([
+            {"goal":AB,"reason":"scope-does-not-fit"},
+            {"goal":AC,"reason":"scope-does-not-fit"}
+        ])
     );
     assert_eq!(over_capacity["validScope"], json!([]));
     assert!(over_capacity.get("reviewEndpoints").is_none());
 
-    server.context_budget = bytes;
+    server.context_budget = bytes - 1;
+    assert_eq!(call(&server, "goals", args.clone()), limited);
+    server.context_budget = full_context;
     assert_eq!(call(&server, "goals", args), preview);
     assert_eq!(files(&f.project.out), before);
     f.assert_no_work(&server);
+
+    server.context_budget = full_context - 1;
+    let smaller = json!([limited["eligibleScope"][1]]);
+    let opened = call(&server, "begin_goals", json!({"reviewScope":smaller}));
+    assert!(opened["error"].is_null(), "{opened}");
+    assert_eq!(opened["reviewScope"], smaller);
+    assert_eq!(opened["goals"].as_array().unwrap().len(), 1);
+    assert_eq!(opened["goals"][0]["id"], AC);
+    let abandoned = call(
+        &server,
+        "abandon_goals",
+        json!({"reason":"Fixture cleanup"}),
+    );
+    assert_eq!(abandoned["abandoned"], opened["batch"]);
+}
+
+#[test]
+fn exact_partial_preview_reports_scheduler_fit_through_workspace() {
+    let mut f = Fixture::new("exact-preview-retry-packing");
+    for (id, pad) in [("req:b", "x"), ("req:c", "y")] {
+        let statement = &mut f.store.graph.requirements.get_mut(id).unwrap().statement;
+        statement.push(' ');
+        statement.push_str(&pad.repeat(crate::limits::CONTEXT_BUDGET / 2));
+    }
+    f.store.save_for_test();
+    let control = crate::board::tests::control_auto();
+    let board = crate::board::Board::derive_for_selection(&f.store, &f.project, &control);
+    let ready = [AB, AC]
+        .into_iter()
+        .map(|id| board.goal(id).unwrap())
+        .collect();
+    assert_eq!(board.pack_ready(&f.store, &f.project, ready).len(), 2);
+
+    let server = McpServer::new(
+        crate::document_sets::Workspace::load(&f.root)
+            .unwrap()
+            .files_project(),
+        f.project.out.clone(),
+        vec!["compile".into()],
+        false,
+    );
+    let first = "g:ds_main::rejudge-pair:req:a~req:c";
+    let missing = "g:ds_main::rejudge-pair:req:x~req:y";
+    let last = "g:ds_main::rejudge-pair:req:a~req:b";
+    let before = files(&f.project.out);
+    let eligible: Vec<_> = [first, last]
+        .into_iter()
+        .map(|pair| {
+            let single = call(&server, "goals", json!({"reviewPairs":[pair]}));
+            assert_eq!(single["reviewScope"][0]["goal"], pair, "{single}");
+            single["reviewScope"][0].clone()
+        })
+        .collect();
+    let refused = call(
+        &server,
+        "goals",
+        json!({"reviewPairs":[first, missing, last]}),
+    );
+    assert_eq!(
+        refused["error"]["rule"], "review-scope-mismatch",
+        "{refused}"
+    );
+    assert_eq!(
+        refused["mismatches"],
+        json!([
+            {"index":0,"goal":first,"reason":"scope-does-not-fit"},
+            {"index":1,"goal":missing,"reason":"not-open"},
+            {"index":2,"goal":last,"reason":"scope-does-not-fit"}
+        ])
+    );
+    assert_eq!(refused["eligibleScope"], json!(eligible));
+    assert_eq!(refused["validScope"], json!([]));
+    assert!(refused.get("reviewEndpoints").is_none());
+    assert_eq!(files(&f.project.out), before);
+    assert!(server.children.lock().unwrap().is_empty());
+    f.assert_no_work(&server);
+
+    let smaller = json!([refused["eligibleScope"][0]]);
+    let opened = call(&server, "begin_goals", json!({"reviewScope":smaller}));
+    assert!(opened["error"].is_null(), "{opened}");
+    assert_eq!(opened["reviewScope"], smaller);
+    assert_eq!(opened["goals"].as_array().unwrap().len(), 1);
+    assert_eq!(opened["goals"][0]["id"], first);
+    let abandoned = call(
+        &server,
+        "abandon_goals",
+        json!({"setId":"ds_main","reason":"Fixture cleanup"}),
+    );
+    assert_eq!(abandoned["abandoned"], opened["batch"]);
 }
 
 #[test]

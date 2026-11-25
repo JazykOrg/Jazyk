@@ -597,6 +597,39 @@ pub(super) fn reference_sources(graph: &Graph) -> BTreeMap<String, Vec<SourceRef
     out
 }
 
+fn stale_reference(docs: &BTreeMap<String, DocRecord>, source: &SourceRef) -> bool {
+    docs.get(&source.doc)
+        .and_then(|doc| doc.sections.get(&source.section))
+        .is_some_and(|section| !text_contains(&section.raw, &source.quote))
+}
+
+impl Store {
+    // The mention documents reconstructed from the saved entity and requirement files.
+    // Lookalike scoring uses these even while a changeset changes the references.
+    pub(crate) fn persisted_mention_docs(&self) -> BTreeMap<String, BTreeSet<String>> {
+        let by_reference = reference_sources(&self.graph);
+        self.graph
+            .entities
+            .iter()
+            .map(|(id, entity)| {
+                let refs = by_reference.get(id).map(Vec::as_slice).unwrap_or(&[]);
+                let mut docs: BTreeSet<_> = entity
+                    .mentions
+                    .iter()
+                    .filter(|source| !refs.contains(source))
+                    .map(|source| source.doc.clone())
+                    .collect();
+                for source in refs {
+                    if !docs.contains(&source.doc) && !stale_reference(&self.docs, source) {
+                        docs.insert(source.doc.clone());
+                    }
+                }
+                (id.clone(), docs)
+            })
+            .collect()
+    }
+}
+
 // The canonical order of an entity's mentions: the ones it states itself first, in
 // their stated order, then the ones requirements add by reference, in document order
 // (link level from the stamped roots, then path, then position).
@@ -610,11 +643,6 @@ pub(super) fn normalize_mentions(
     roots: &[String],
     add: bool,
 ) {
-    let stale = |m: &SourceRef| {
-        docs.get(&m.doc)
-            .and_then(|d| d.sections.get(&m.section))
-            .is_some_and(|s| !text_contains(&s.raw, &m.quote))
-    };
     // Link levels cost a pass over every section's links: computed once, and only when
     // some entity holds by-reference mentions from more than one document.
     let levels: std::cell::OnceCell<BTreeMap<String, usize>> = std::cell::OnceCell::new();
@@ -646,7 +674,7 @@ pub(super) fn normalize_mentions(
             .partition(|m| !derived.contains(m));
         if add {
             for src in derived {
-                if !by_ref.contains(src) && !stale(src) {
+                if !by_ref.contains(src) && !stale_reference(docs, src) {
                     by_ref.push(src.clone());
                 }
             }

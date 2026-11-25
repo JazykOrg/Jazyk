@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/a-fresh-checkout
   quote: A document edited outside Jazyk (on GitHub, in another editor) holds sections that hash differently from its committed record under `sources/`. The next sync marks those sections dirty, and only they reconcile ([dirty set](./reconciler.md#dirty-set)). A document without a local content hash is compared section by section; one whose sections all match dirties nothing.
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`docs`: map of document path → the content hash of the source file at last reconcile. A document without an entry (a fresh checkout, a document another branch changed) takes part in [alignment](./alignment.md) as changed. Its unchanged sections match their records exactly, so nothing dirties.'

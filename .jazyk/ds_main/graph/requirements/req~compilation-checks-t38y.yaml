@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks
   quote: 'The checks also settle stranded diagnostics: every open judged diagnostic whose subjects are all missing from the graph is resolved and journaled (`settle-diagnostics`), so a store deleted into a stranded state heals at the next build or board poll instead of staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy `uncovered-section` markers, including those for sections still awaiting processing.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: '- A judged diagnostic whose subjects are all gone from the graph is resolved by the checks and journaled as `settle-diagnostics`.'

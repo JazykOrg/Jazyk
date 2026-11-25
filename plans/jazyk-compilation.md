@@ -1845,3 +1845,7 @@ Recorded 53 promoted exact comparisons judgments against 60 exact requirements. 
 ### Generation 1040
 
 Reviewed Containment Level, Diagnostic, Diagram, Entity, GC Goal and Grouping in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 108 added judgments since the review opened at generation 1036. Added 17 sourced secondary references and 7 exclusions. Preserved all 16,565 prior pair files, authored statements, source records and ledger. Checkpoint took 167.09 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1041
+
+Consolidated eight exact duplicate rules for binding triggers and unclaimed files, stranded diagnostics, checkout alignment, renderer evaluation, Claude launch and fan-out expiry. Six keepers kept their text. The two revised keepers retain summarized thinking and automatic threshold clearing without a session. Entity’s unclaimed-report exclusion now points to the surviving requirement. Diagram’s exclusion for the revised fan-out statement expired by its normal lifetime rule. All exact source tuples and retained entity order were verified. The commit expired 92 endpoint-dependent verdicts and 10 affected reviews, preserving all 16,473 other verdict files byte-identically. Checkpoint 65.56 s with no conflict or overwrite.

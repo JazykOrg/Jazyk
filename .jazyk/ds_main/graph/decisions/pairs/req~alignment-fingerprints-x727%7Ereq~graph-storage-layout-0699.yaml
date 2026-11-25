@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-fingerprints-x727~req:graph-storage-layout-0699
-verdict: consistent
-statements:
-  req:alignment-fingerprints-x727: a33f86192f6ced1d
-  req:graph-storage-layout-0699: 9f0445bdc942bcf6

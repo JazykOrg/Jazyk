@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-claude-code-etns~req:acp-steering-adapter-v0e1
-verdict: consistent
-statements:
-  req:acp-claude-code-etns: fe076f7267b49472
-  req:acp-steering-adapter-v0e1: 1f10f9d6a702b898

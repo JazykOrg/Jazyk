@@ -4,7 +4,6 @@ id: ent:diagram
 name: Diagram
 not_about:
 - req:abstract-entity-after-the-split-ghxk
-- req:abstract-entity-when-it-derives-935d
 - req:bind-readiness-ycaw
 - req:cli-jazyk-docsgen-f49h
 - req:compilation-a-build-40dv

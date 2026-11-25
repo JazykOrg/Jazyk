@@ -12,3 +12,9 @@ sources:
     The inverse query, deliverable files no binding names, is the
     [unclaimed report](./bind.md#the-unclaimed-report), and its per-entity slice is the
     `files` part of the [unattached remainder](#the-unattached-remainder).
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: '- Its per-entity slice is the `files` part of the [unattached remainder](./gen.md#the-unattached-remainder) generation measures.'
+- doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: 'The inverse of coverage. Every binding names its files; the deliverable files named by no binding are unclaimed: behavior the code carries that no requirement describes.'

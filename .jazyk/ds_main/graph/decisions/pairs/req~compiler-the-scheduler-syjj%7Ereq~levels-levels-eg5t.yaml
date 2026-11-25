@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compiler-the-scheduler-syjj~req:levels-levels-eg5t
-verdict: consistent
-statements:
-  req:compiler-the-scheduler-syjj: 1924e60e0342d89d
-  req:levels-levels-eg5t: e2f54f6a4e629c12

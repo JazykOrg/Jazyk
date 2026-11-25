@@ -5,6 +5,7 @@ statement: A computed ledger-stale disagreement opens binding and carries the re
 entities:
 - ent:binding
 - ent:statement
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/created-when
@@ -12,3 +13,6 @@ sources:
 - doc: docs/consumers/bind.md
   section: /binding/when-binding-runs
   quote: 'The board derives a `bind` goal from a `ledger-stale` change whose `detail.goal` is `bind`, computed at derivation (never stored) whenever the ledger and the graph disagree about a requirement ([goal derivation](../compiler/reconciler.md#goal-derivation)). Nothing invokes binding by name; the board notices the gap, with the reason in the finding''s `detail`:'
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: '- `unbound`: the requirement has no row. It is new (just extracted), or the whole ledger is (an adopted project). - `requirement-changed`: the `statement` hash moved. The requirement was reworded, so the recorded test judges a sentence the graph does not hold.'

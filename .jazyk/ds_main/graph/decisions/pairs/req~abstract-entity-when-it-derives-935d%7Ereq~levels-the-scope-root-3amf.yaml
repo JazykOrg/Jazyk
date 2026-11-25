@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:abstract-entity-when-it-derives-935d~req:levels-the-scope-root-3amf
-verdict: consistent
-statements:
-  req:abstract-entity-when-it-derives-935d: ba0054a8dbc32255
-  req:levels-the-scope-root-3amf: b3b22603a248b11e

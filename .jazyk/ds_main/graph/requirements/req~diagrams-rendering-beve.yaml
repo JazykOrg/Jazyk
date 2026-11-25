@@ -4,6 +4,7 @@ id: req:diagrams-rendering-beve
 statement: On each commit, the renderer computes deterministic PlantUML for each authored view from its store snapshot and view. It writes the PlantUML and attempts to render the adjacent SVG when the PlantUML differs from its saved file or either output is missing. It skips SVG rendering when the emitted PlantUML matches disk and the SVG exists.
 entities:
 - ent:renderer
+- ent:diagram
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/rendering
@@ -18,3 +19,6 @@ sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/rendering
   quote: The renderer is skipped for a view whose emitted `.puml` equals the file already on disk and whose `.svg` exists. Most commits touch few views, so most renders are skipped.
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: The [renderer](./diagrams.md) evaluates every view on each commit and regenerates changed output.

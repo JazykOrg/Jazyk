@@ -1215,3 +1215,7 @@ Recorded 51 exact ACP and MCP comparisons. Preview took 33.77 s, opening 25.07 s
 ### Generation 885
 
 Reviewed Containment Level after the two consolidations. Added the two audited references and appended four word-match exclusions while preserving the three existing exclusions. The initial readback compared the full exclusion set with the additions. Corrected that check without replaying the checkpoint. Verified only the four expected graph files changed and all 14,142 prior decisions, including both parallel judgment scopes, stayed intact. The 34.75 s checkpoint reported no overwrite or notice.
+
+### Generation 886
+
+Recorded 20 exact MCP verdicts, including all seven ready comparisons involving the revised transport statement. The default capability rule is compatible with the distinct ACP pin, token, and session-lifetime duties. Preview took 18.53 s, opening 12.38 s, and settlement 0.41 s. The 39.60 s checkpoint added only these 20 records and preserved all 18,016 prior graph, source, and ledger hashes. Post-commit board work took 14.93 s. No rebase or overwrite occurred.

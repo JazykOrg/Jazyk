@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-cones-j8zc~req:retrace-created-when-ta5x
+verdict: consistent
+statements:
+  req:reconciler-cones-j8zc: a53e762e2a6261e6
+  req:retrace-created-when-ta5x: 678abf9f748f8b4e

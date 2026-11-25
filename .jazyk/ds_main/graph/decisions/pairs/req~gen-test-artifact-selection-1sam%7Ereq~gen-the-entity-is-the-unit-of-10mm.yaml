@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-test-artifact-selection-1sam~req:gen-the-entity-is-the-unit-of-10mm
+verdict: consistent
+statements:
+  req:gen-test-artifact-selection-1sam: 65b0396f2e31d60f
+  req:gen-the-entity-is-the-unit-of-10mm: 25d53f974ccc82cd

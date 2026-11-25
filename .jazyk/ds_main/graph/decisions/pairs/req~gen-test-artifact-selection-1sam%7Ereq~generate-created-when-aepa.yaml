@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-test-artifact-selection-1sam~req:generate-created-when-aepa
+verdict: consistent
+statements:
+  req:gen-test-artifact-selection-1sam: 65b0396f2e31d60f
+  req:generate-created-when-aepa: d82d0a93a2ee438f

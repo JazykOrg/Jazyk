@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-referenced-assets-ffkk~req:gen-the-medium-is-decided-once-zbc1
+verdict: consistent
+statements:
+  req:gen-referenced-assets-ffkk: d3d42428872b3a31
+  req:gen-the-medium-is-decided-once-zbc1: e22509e12dc05a18

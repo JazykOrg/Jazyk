@@ -649,3 +649,7 @@ Released the four changed documents after confirming three alignment jobs and fi
 ### Generation 750
 
 Placed the sole revised Requirement identity quote on `msf4` with reevaluation requested. Verified the old saved quote independently and checked the exact 528-byte current section excerpt. The checkpoint took 33.26 s and changed only that requirement source. Its statement and all saved pair verdicts remained unchanged.
+
+### Generation 751
+
+Placed the three revised Reconcile-section quotes on `nzzt`, `n7y0`, and `bpqb` for reevaluation. The saved proposal excerpts matched prior prose and all three opening excerpts matched the current file. Staging and readback verified three mutations. The checkpoint took 31.76 s, changed only those quote shards and preserved every prior decision hash.

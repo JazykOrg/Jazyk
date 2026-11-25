@@ -20,9 +20,10 @@ sources:
       goal's `change`, still in the body, prose only: not a heading, a fence, or a line
       without a letter or digit). A line is accounted for when a quote staged in this
       session for the section overlaps it (the quote sits inside the line, or the line
-      inside the quote), or when the coverage note repeats the line, saying why it states
-      nothing. A requirement recorded before the edit never accounts for an added line:
-      that is the claim the gate exists to stop (`added-line-unaccounted`). A section
+      inside the quote). For a genuinely non-normative line, repeat the exact line in
+      the `set_coverage` note and explain why it imposes no obligation. For a normative
+      line, stage the quote in this session even when a prior placement already saved
+      it. A statement-only update supplies no quote (`added-line-unaccounted`). A section
       edited by adding "Written as separate paragraphs:" above three quoted paragraphs was
       once marked covered with the note "no new or changed sentences", and the deliverable
       kept one paragraph per sentence.

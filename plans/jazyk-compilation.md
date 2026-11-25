@@ -1689,3 +1689,7 @@ Recorded 20 Reconciler and graph verdicts against 24 exact requirements and 27 q
 ### Generation 1001
 
 Recorded 35 Distribution and diagram verdicts against 43 exact current requirements. One unavailable pair and nine substantive overlaps stayed out. All source tuples matched. The checkpoint preserved all prior graph records and added only the intended decisions.
+
+### Generation 1002
+
+Recorded 45 Jazyk, ACP and runtime verdicts against 53 exact requirements and 15 source documents. One unavailable pair and six substantive overlaps stayed out. The same original receipt preserved the exact staged roster.

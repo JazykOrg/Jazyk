@@ -665,3 +665,7 @@ Reconciled Generation Build on `w4pw`, the only ready section at link level one.
 ### Generation 754
 
 Reconciled Created when and Gate on `nzzt`, `n7y0`, and `bpqb`. The changes keep pending reevaluation explicit, require current staged quote evidence for normative additions, and preserve sibling source quotes through the multi-source write path. The exact staged quotes independently account for all five Created when lines and all fourteen Gate lines from the board. Staged concurrently with the independent Folder batch. The 32.41 s checkpoint expired only the 19 prior decisions tied to the three changed statements, preserving all other decision hashes and unrelated graph files.
+
+### Generation 755
+
+Added `jt71` for the single receipt-bearing fresh MCP event, receipt-backed resume, subsequent event appends, and quiet openings without staged targets. The exact Folder paragraph and coverage committed in 32.52 s. Although the scheduler repacked the numeric batch label during the parallel opening, the named section stayed exact. Replay from g753 preserved all prior requirements and judgments, with no changes to persisted entity shards, overwrites or notices.

@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:jazyk-folder-open-changeset-jt71
+statement: A fresh MCP opening persists a single full event at sequence 0 with its receipt, opening snapshot and staged state. Resume restores ownership from the event receipt, and subsequent accepted staging appends full events. Work with no staged targets emits no overlap warnings or conflict notices.
+entities:
+- ent:graph-store
+- ent:mcp-server
+sources:
+- doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    A fresh MCP opening persists one full event at sequence `0`. It carries the
+    receipt, opening snapshot and staged state. Resume restores ownership from the
+    event receipt. Later accepted staged calls append full events. Work with no
+    staged targets has no overlap warnings or conflict notices.

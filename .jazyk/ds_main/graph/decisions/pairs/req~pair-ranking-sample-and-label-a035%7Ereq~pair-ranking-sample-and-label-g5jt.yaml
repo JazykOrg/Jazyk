@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pair-ranking-sample-and-label-a035~req:pair-ranking-sample-and-label-g5jt
+verdict: consistent
+statements:
+  req:pair-ranking-sample-and-label-a035: 728dabb4cfb888ed
+  req:pair-ranking-sample-and-label-g5jt: a24731d29451e6af

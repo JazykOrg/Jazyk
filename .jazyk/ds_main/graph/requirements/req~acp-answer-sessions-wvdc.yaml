@@ -10,11 +10,12 @@ sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/answer-sessions
   quote: |-
-    Answers arriving outside a chat session (an LSP code action, the GUI panel) still
-    need a model when they are not suggested edits. Jazyk spawns one focused session for
-    the answer, the same shape as a worker session: the `chat` serving injected, the
-    prompt carrying the diagnostic, the loaded set for its subjects, the question, and
-    the human's reply, with the contract to act on the reply and then resolve or
-    re-prompt the diagnostic. Recording the reply sets `answer.status` to `handling`.
-    The status moves to `handled` or `failed` when the session lands. Every frontend
+    Non-edit replies need model handling. A native reply uses one focused standalone
+    answer session when it has neither a chat handler nor
+    [accepted input to a named active conversation](../compiler/model/diagnostic.md#answers-during-a-conversation).
+    The standalone session has the same shape as a worker session with the `chat` serving
+    injected. Its prompt carries the diagnostic, the loaded set for its subjects, the
+    question and the human's reply. The handler acts on the reply and resolves or
+    re-prompts the diagnostic. Recording the reply sets `answer.status` to `handling`.
+    The standalone session records `handled` or `failed` when it lands. Every frontend
     reads its progress from the store.

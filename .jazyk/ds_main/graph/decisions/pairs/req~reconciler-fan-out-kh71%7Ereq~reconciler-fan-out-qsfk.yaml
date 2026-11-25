@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-fan-out-kh71~req:reconciler-fan-out-qsfk
+verdict: consistent
+statements:
+  req:reconciler-fan-out-kh71: a541abbb3aa9a30e
+  req:reconciler-fan-out-qsfk: c33b3ee42acd36cf

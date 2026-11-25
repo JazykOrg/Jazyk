@@ -4,6 +4,8 @@ use super::*;
 
 pub struct DedupeCandidates;
 
+pub(crate) type MentionDocuments = BTreeMap<String, BTreeSet<String>>;
+
 // The weight of one name token: its inverse document frequency over the graph's entity
 // token sets, 1 for a token held by `lookalike-distinctive-holders` entities or fewer,
 // falling from there. Mirrors docs/compiler/goals/dedupe-candidates.md#the-lookalike-score.
@@ -150,22 +152,17 @@ fn score_pair(
 // Mirrors docs/compiler/goals/dedupe-candidates.md and
 // docs/compiler/graph.md#derived-data.
 pub fn lookalike_scores(store: &Store) -> Vec<Lookalike> {
+    lookalike_scores_with_docs(store, &store.persisted_mention_docs())
+}
+
+fn lookalike_scores_with_docs(store: &Store, docs: &MentionDocuments) -> Vec<Lookalike> {
     let tied = tied_pairs(store);
     let ids: Vec<&String> = store.graph.entities.keys().collect();
     let tokens: Vec<BTreeSet<String>> = ids
         .iter()
         .map(|id| name_tokens(&store.graph.entities[*id]))
         .collect();
-    let docs: Vec<BTreeSet<String>> = ids
-        .iter()
-        .map(|id| {
-            store.graph.entities[*id]
-                .mentions
-                .iter()
-                .map(|m| m.doc.clone())
-                .collect()
-        })
-        .collect();
+    let docs: Vec<_> = ids.iter().map(|id| &docs[*id]).collect();
     let weights = token_weights(&tokens);
     let mut by_token: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
     for (i, ts) in tokens.iter().enumerate() {
@@ -185,7 +182,7 @@ pub fn lookalike_scores(store: &Store) -> Vec<Lookalike> {
         .into_iter()
         .filter_map(|(i, j)| {
             lookalike_of(
-                store, &tied, &weights, ids[i], &tokens[i], &docs[i], ids[j], &tokens[j], &docs[j],
+                store, &tied, &weights, ids[i], &tokens[i], docs[i], ids[j], &tokens[j], docs[j],
             )
         })
         .collect()
@@ -198,16 +195,15 @@ pub(crate) fn lookalike_scores_scan(store: &Store) -> Vec<Lookalike> {
     let tied = tied_pairs(store);
     let weights = token_weights(&all_name_tokens(store));
     let ids: Vec<&String> = store.graph.entities.keys().collect();
+    let docs = store.persisted_mention_docs();
     let mut out = Vec::new();
     for i in 0..ids.len() {
         for j in i + 1..ids.len() {
             let (a, b) = (ids[i], ids[j]);
             let (ea, eb) = (&store.graph.entities[a], &store.graph.entities[b]);
-            let docs_a: BTreeSet<String> = ea.mentions.iter().map(|m| m.doc.clone()).collect();
-            let docs_b: BTreeSet<String> = eb.mentions.iter().map(|m| m.doc.clone()).collect();
             let (ta, tb) = (name_tokens(ea), name_tokens(eb));
             out.extend(lookalike_of(
-                store, &tied, &weights, a, &ta, &docs_a, b, &tb, &docs_b,
+                store, &tied, &weights, a, &ta, &docs[a], b, &tb, &docs[b],
             ));
         }
     }
@@ -218,14 +214,21 @@ pub(crate) fn lookalike_scores_scan(store: &Store) -> Vec<Lookalike> {
 // remembered verdict records and is compared against. 0 when the names share no token.
 // Mirrors docs/compiler/goals/dedupe-candidates.md#verdicts-are-remembered.
 pub fn lookalike_pair_score(store: &Store, a: &str, b: &str) -> f64 {
+    lookalike_pair_score_with_docs(store, a, b, &store.persisted_mention_docs())
+}
+
+pub(crate) fn lookalike_pair_score_with_docs(
+    store: &Store,
+    a: &str,
+    b: &str,
+    docs: &MentionDocuments,
+) -> f64 {
     let (Some(ea), Some(eb)) = (store.graph.entities.get(a), store.graph.entities.get(b)) else {
         return 0.0;
     };
     let (ta, tb) = (name_tokens(ea), name_tokens(eb));
-    let docs_a: BTreeSet<String> = ea.mentions.iter().map(|m| m.doc.clone()).collect();
-    let docs_b: BTreeSet<String> = eb.mentions.iter().map(|m| m.doc.clone()).collect();
     let weights = token_weights(&all_name_tokens(store));
-    score_pair(&weights, &ta, &docs_a, &tb, &docs_b)
+    score_pair(&weights, &ta, &docs[a], &tb, &docs[b])
         .map(|(score, _, _, _)| score)
         .unwrap_or(0.0)
 }
@@ -235,6 +238,13 @@ pub fn lookalike_pair_score(store: &Store, a: &str, b: &str) -> f64 {
 // creation note told apart. The name index writes records for exactly these.
 // Mirrors docs/compiler/goals/dedupe-candidates.md#created-when.
 pub fn pending_lookalikes(store: &Store) -> Vec<Lookalike> {
+    pending_lookalikes_with_docs(store, &store.persisted_mention_docs())
+}
+
+pub(crate) fn pending_lookalikes_with_docs(
+    store: &Store,
+    docs: &MentionDocuments,
+) -> Vec<Lookalike> {
     let told_apart = |x: &str, y: &str| {
         store
             .graph
@@ -242,7 +252,7 @@ pub fn pending_lookalikes(store: &Store) -> Vec<Lookalike> {
             .get(x)
             .is_some_and(|e| e.distinct_from.contains_key(y))
     };
-    lookalike_scores(store)
+    lookalike_scores_with_docs(store, docs)
         .into_iter()
         .filter(|l| {
             let remembered = store

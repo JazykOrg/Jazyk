@@ -156,8 +156,10 @@ impl Store {
         batch: &mut RecordBatch,
     ) {
         use crate::goals::{
-            lookalike_pair_score, pair_members, pair_target, pending_lookalikes, CHANGE_LOOKALIKE,
+            lookalike_pair_score_with_docs, pair_members, pair_target,
+            pending_lookalikes_with_docs, CHANGE_LOOKALIKE,
         };
+        let docs = self.persisted_mention_docs();
         let is_separate = |v: &serde_json::Value| {
             v.as_str().or_else(|| v["verdict"].as_str()) == Some(LOOKALIKE_SEPARATE)
         };
@@ -191,7 +193,7 @@ impl Store {
                 continue;
             }
             let pair = pair_target(&a, &b);
-            let score = lookalike_pair_score(self, &a, &b);
+            let score = lookalike_pair_score_with_docs(self, &a, &b, &docs);
             self.status.lookalikes.retain(|l| l.pair != pair);
             self.status.lookalikes.push(LookalikeVerdict {
                 pair: pair.clone(),
@@ -207,7 +209,7 @@ impl Store {
                 .is_some_and(|(a, b)| entities.contains_key(a) && entities.contains_key(b))
         });
         self.status.lookalikes.sort_by(|x, y| x.pair.cmp(&y.pair));
-        let pending = pending_lookalikes(self);
+        let pending = pending_lookalikes_with_docs(self, &docs);
         let mut subjects: BTreeSet<String> = BTreeSet::new();
         for l in &pending {
             let pair = pair_target(&l.a, &l.b);

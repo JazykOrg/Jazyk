@@ -1263,3 +1263,7 @@ Completed the standalone Semantic Graph review. The 29.41 s checkpoint rebased f
 ### Generation 897
 
 Consolidated the identical read-only diagram listing rule from Dedupe Candidates, Ratify, and Split View. Both absorbed requirements redirect to unchanged `jeqx`, which retains all three source locations. The exact session staged both independent merges and both duplicate outcomes together. The 28.48 s checkpoint became durable in 9.55 s and changed precisely six graph paths. The one absorbed verdict expired and all 14,329 surviving prior pair hashes, including both keeper verdicts, stayed unchanged. No overwrite or notice occurred.
+
+### Generation 898
+
+Recorded 11 exact binding judgments, including all eight ready comparisons involving the corrected completion requirement. The compiler and consumer gates cover compatible Source and criteria-file duties. The same-owner refresh took 0.43 s. The 32.37 s checkpoint rebased from g896 and preserved all 18,253 prior graph, source, and ledger bytes, including the diagram-listing merge. Post-commit board work took 12.68 s. No overwrite occurred.

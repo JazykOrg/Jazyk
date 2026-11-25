@@ -1335,3 +1335,7 @@ Reviewed Binding against 72 exact source quotes. Added four secondary references
 ### Generation 915
 
 Recorded 44 Benchmark and Binary Documents verdicts across 56 live endpoint records. Kept three potential overlaps out for independent review, including failed-case scoring and agent capability reporting. Preview took 14.12 s, opening 13.10 s, and settlement 0.47 s. The checkpoint added exactly 44 decision files and preserved all prior canonical data. The existing specs and benchmark implementation supplied the evidence.
+
+### Generation 916
+
+Recorded 56 Generation verdicts across 60 exact live endpoint records. Kept current test evidence, invalid-manifest retry, file ownership and promotion, asset checks, and session identity as separate obligations. Nine overlaps stayed open. Preview took 13.18 s, opening 12.95 s, and settlement 0.34 s. The 47.27 s checkpoint rebased from g914 and added exactly 56 decision files, with every preceding graph file preserved and no overwrite.

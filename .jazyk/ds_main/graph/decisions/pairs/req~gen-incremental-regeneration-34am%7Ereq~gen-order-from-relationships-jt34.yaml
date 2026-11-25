@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-incremental-regeneration-34am~req:gen-order-from-relationships-jt34
+verdict: consistent
+statements:
+  req:gen-incremental-regeneration-34am: 77da83e40bb04c74
+  req:gen-order-from-relationships-jt34: c9ea3a586937a11f

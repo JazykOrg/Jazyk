@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-dense-entities-generate-in-79mm~req:gen-file-ownership-and-m4dj
+verdict: consistent
+statements:
+  req:gen-dense-entities-generate-in-79mm: 1011fc01b6621157
+  req:gen-file-ownership-and-m4dj: fc40e8e1d91e4c5e

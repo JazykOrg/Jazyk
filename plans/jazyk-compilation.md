@@ -1599,3 +1599,7 @@ Placed the Graph Store fingerprint summary on the existing review and conformanc
 ### Generation 979
 
 Placed the exact fan-out readiness paragraph on the existing Reconciler requirement and queued semantic reevaluation. The first checkpoint request needed an explicit goal outcome. The original receipt preserved the staged placement, then the marked goal committed with no replay, notice, or overwrite. Only its source quote changed, preserving all 16,119 prior pair files.
+
+### Generation 980
+
+Placed both exact Review Entity anchors on their existing requirements. Only the fingerprint requirement was marked for reevaluation. The final-hash requirement kept its statement and unchanged supporting tail. The checkpoint changed both quotes and expired the Entity review, with all 16,119 pair records intact.

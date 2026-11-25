@@ -933,3 +933,7 @@ Recorded 75 Distribution, Package, and Release judgments across 55 shared live r
 ### Generation 818
 
 Recorded all 61 audited Session judgments across 61 live requirement tuples. Four substantive holds and the three smoke candidates remain open. The accepted exact scope preview took 15.16 s, opening 17.82 s, settlement 0.32 s, and readback 0.16 s. The durable marker appeared after 8.97 s and the reply arrived after 23.38 s. The clean rebase from g816 saved exactly 61 new decisions and preserved every prior file, with no overwrite or notice.
+
+### Generation 819
+
+Reviewed Loaded Set separately after the fresh board repacked Language Server into another batch. Saved two exact secondary references, four incidental word exclusions, and the review. MCP Server stayed open. The initial completion refused an expired owner without publishing anything. Same-owner resume took 0.36 s and preserved exactly all three staged operations and the accepted outcome. Readback took 0.22 s and successful checkpoint 35.72 s. Verified exactly four changed graph paths and all 13,395 prior decision hashes unchanged. The g816 wave recorded 136 pair judgments and this entity review.

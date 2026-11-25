@@ -6,6 +6,7 @@ entities:
 - ent:jazyk
 - ent:session
 - ent:semantic-graph
+- ent:loaded-set
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

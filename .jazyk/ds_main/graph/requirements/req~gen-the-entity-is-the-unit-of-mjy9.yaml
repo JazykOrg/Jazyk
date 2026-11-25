@@ -4,6 +4,7 @@ id: req:gen-the-entity-is-the-unit-of-mjy9
 statement: An entity derives one generation goal. Its loaded set contains the entity, containment, requirements, edges, transitions, derived relationships and its derived machine when present.
 entities:
 - ent:generation
+- ent:loaded-set
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation

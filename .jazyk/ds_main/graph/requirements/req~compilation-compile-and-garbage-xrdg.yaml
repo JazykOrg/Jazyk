@@ -8,4 +8,6 @@ entities:
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/compile-and-garbage-collection
-  quote: As each cone's compile goals settle, its GC goals become ready and the scheduler runs them right there, often in the session that just finished the cone ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst.
+  quote: |-
+    The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
+    ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst.

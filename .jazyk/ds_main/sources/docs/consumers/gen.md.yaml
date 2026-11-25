@@ -335,8 +335,11 @@ sections:
       - The manifest must agree with the artifacts. The harness scans the tests artifact for
         the suggested test names and hands the found list to the manifest step. A manifest
         that contradicts the artifact (a declared programmatic test whose name is absent
-        from it, or a present test left undeclared) gets one corrective retry; rows still
-        wrong after the retry fall back to `llm` with a criteria file.
+        from it, or a present test left undeclared) gets one corrective manifest retry.
+        A missing or invalid test row after the retry fails generation with the
+        requirement ID and repair detail. Use an explicit `llm` row only for behavior
+        that requires judgment. A known executable test or an existing programmatic
+        declaration cannot change to `llm` during the retry.
       - The suggested test name is a suggestion. What the harness requires is that the name
         the manifest declares for a requirement is really in the tests artifact and that the
         command selects it; a generator that named its test its own way has still written a
@@ -344,14 +347,15 @@ sections:
         nowhere in the artifact is a contradiction.
       - A programmatic run command must execute its recorded test. The pipeline checks
         for a literal reference to the artifact path, its file name, or the test name.
-        A command missing these signals gets one corrective retry, followed by `llm`
-        fallback if still invalid.
+        A command missing these signals gets one corrective manifest retry. If the
+        command remains invalid, generation fails and names the requirement, test
+        artifact, and declared selector.
       - Recording enforces the shape for every worker: `record_generation` rejects a
         programmatic row whose `artifact` or `run` is empty, naming the row and the missing
         field. An empty artifact resolves to the deliverable directory itself and fails at
         run time with a path that explains nothing; the rejection at record time says what
         to fix.
-    hash: fd08ec3489427eb8
+    hash: 5ea82041babe95c8
   /generation/incremental-regeneration:
     title: Incremental regeneration
     kind: heading
@@ -1713,10 +1717,6 @@ coverage:
     state: covered
     note: 'Quoted requirements: req:gen-dense-entities-generate-in-79mm, req:gen-dense-entities-generate-in-pwc2, req:gen-dense-entities-generate-in-4qtq. Examples illustrate staged generation, current test evidence, and implementation traceability.'
     claimedBy: g103
-  /generation/file-ownership-and-conventions:
-    state: covered
-    note: Both existing requirements now capture the revised toolchain and literal test-command obligations in their exact source quotes.
-    claimedBy: g721
   /generation/incremental-regeneration:
     state: covered
     note: 'Quoted requirements: req:gen-incremental-regeneration-34am, req:gen-incremental-regeneration-wwvf, req:gen-incremental-regeneration-cz1q, req:gen-incremental-regeneration-gc94, req:gen-incremental-regeneration-2z78, req:gen-incremental-regeneration-ncbf. Examples illustrate runner evidence, audit recovery, and incremental generation.'

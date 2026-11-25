@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-apply-an-edit-dg4g~req:compiler-division-of-labor-rqkc
+verdict: consistent
+statements:
+  req:answer-apply-an-edit-dg4g: 4b3c636de90ac410
+  req:compiler-division-of-labor-rqkc: af1dc38b173e85e1

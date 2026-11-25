@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-reply-rk5h~req:compilation-incremental-builds-0txx
+verdict: consistent
+statements:
+  req:answer-reply-rk5h: 5824fba4b22dcb5e
+  req:compilation-incremental-builds-0txx: 813b5a25da9d23ad

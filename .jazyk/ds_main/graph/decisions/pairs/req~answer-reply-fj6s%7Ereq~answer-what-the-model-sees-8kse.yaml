@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-reply-fj6s~req:answer-what-the-model-sees-8kse
+verdict: consistent
+statements:
+  req:answer-reply-fj6s: 45a09ed5a7a2f346
+  req:answer-what-the-model-sees-8kse: 6ffaf1a02ed5bf8d

@@ -1535,3 +1535,7 @@ At signed g961 the four MCP bridges switched together to validated Jazyk 0.2.2+5
 ### Generation 963
 
 Recorded 46 Binary Documents and Distribution verdicts against 53 exact source quotes. The proof fixture and production hash rules retain their distinct historical and current scopes. Two overlaps stayed open. Preview took 7.95 s, opening 8.07 s and staging 0.27 s. Verified both the exact file additions and preservation of every prior decision.
+
+### Generation 964
+
+Recorded 50 ACP and IDE proxy verdicts with 65 exact endpoints. Six substantive overlaps and two pairs sharing a reserved Engine endpoint stayed out. Preview and admission took 8.15 s and 8.01 s. The original receipt preserved the exact durable outcomes across peer checkpoints. Verified precisely the intended additions and no change to prior records.

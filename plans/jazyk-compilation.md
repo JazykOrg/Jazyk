@@ -1821,3 +1821,7 @@ Recorded 36 renderer and navigation judgments against 34 exact requirements. Che
 ### Generation 1034
 
 Recorded 29 reference impact judgments against 41 exact requirements. The worker recovered one refused justification without replaying any accepted entries. Exact statements and source tuples matched. The original sealed roster was preserved. Checkpoint took 24.45 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1035
+
+Recorded 22 ACP and answer evidence judgments against 23 exact requirements. The shared Claude launch rule with the summarized-thinking qualifier stayed out. Checked the exact 23-endpoint scope after correcting an offline helper filter. The original sealed roster was preserved. Checkpoint took 34.60 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

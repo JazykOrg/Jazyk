@@ -1259,3 +1259,7 @@ Recorded 44 Compiler and goal-tool judgments. The recurring-goal comparison pres
 ### Generation 896
 
 Completed the standalone Semantic Graph review. The 29.41 s checkpoint rebased from g893 and added only the review record, preserving all 14,380 prior decisions including the 98 newly saved verdicts. No facts changed. The same-owner refresh preserved the outstanding outcome and the journal compacted to 819 bytes. No overwrite or notice occurred.
+
+### Generation 897
+
+Consolidated the identical read-only diagram listing rule from Dedupe Candidates, Ratify, and Split View. Both absorbed requirements redirect to unchanged `jeqx`, which retains all three source locations. The exact session staged both independent merges and both duplicate outcomes together. The 28.48 s checkpoint became durable in 9.55 s and changed precisely six graph paths. The one absorbed verdict expired and all 14,329 surviving prior pair hashes, including both keeper verdicts, stayed unchanged. No overwrite or notice occurred.

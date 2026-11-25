@@ -747,3 +747,9 @@ Reaffirmed the navigation statement on `8y7q` and attached the exact optional-di
 ### Generation 774
 
 Reconciled `46c3` in place to reflect goal-specific failure suppression and reopening on qualifying evidence. The 43.53 s checkpoint replayed the exact statement and coverage from g772. Exactly eleven judgments against the old statement expired, including five from the recent Graph Store wave. All other decisions and unrelated files stayed unchanged, with no overwrite or notice. Both corrected documents are reconciled.
+
+### Fenced-section coverage handoff at generation 774
+
+Feedback reproduced a discrepancy only on a copied project. Moving a behavioral line into a fence put the line on the parent goal, but the prompt and coverage gate did not share that owning-section lookup. The previously handled g753 lines were ordinary parent prose and were fully quoted. Signed source `f2387d4e` shares section ownership between the board, prompt and gate. The copied regression now refuses the uncovered line and accepts the exact quote. The signed integration `7a5b791e` changes only four Rust files and preserves the complete `.jazyk` tree.
+
+The immutable binary `b2b86ab6e9cf2905dcd2a9b935f16db8c1c191c22fd78cddb10dc7330417c0c1` reports `0.2.2+513.gf2387d4`. Formatting, Clippy with warnings denied, pinned WASM, release, macOS signature, and 1,434 native tests passed. Four tests were ignored. The release emitted a nonblocking compact unwind linker warning. The copied g774 smoke matched status and 109 tools, saved one receipt-bearing opening event, and checkpointed three exact judgments in 24.88 s at isolated g775, preserving all 11,743 prior pair shards. The four live MCP children restarted together and each independently reported g774 and 2,961 ready goals. Rollback pin `2f16ffdbe4b2aae86644bbdc23ad95da07e32ed55f468455df930e4f128b688e` remained available.

@@ -2,6 +2,12 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:extraction
 name: Extraction
+not_about:
+- req:benchmark-graded-skills-5brs
+- req:benchmark-graded-skills-bjjg
+- req:benchmark-graded-skills-sdjw
+- req:benchmark-graded-skills-x9tf
+- req:binary-documents-document-api-jw2t
 parent: ent:compiler
 mentions:
 - doc: docs/compiler/concepts/statements.md

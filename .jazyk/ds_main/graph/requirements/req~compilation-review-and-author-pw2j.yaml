@@ -4,6 +4,7 @@ id: req:compilation-review-and-author-pw2j
 statement: Compilation proceeds through extraction, requirement and structure review, diagram review, criteria and implementation, verification, and final checks.
 entities:
 - ent:build
+- ent:extraction
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/review-and-author-diagrams

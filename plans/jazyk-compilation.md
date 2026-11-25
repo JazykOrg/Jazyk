@@ -997,3 +997,7 @@ Recorded 60 Answer, Session, and ACP judgments, including all 15 reviewed compar
 ### Generation 833
 
 Recorded 49 ACP judgments and verified 57 current requirement tuples. The new artifact returned one `not-open` mismatch and the fitting subset with complete endpoint evidence. Opening used that verified `validScope` directly. Preview took 15.84 s, opening 17.50 s, settlement 0.97 s, and same-owner refresh 0.40 s. The 29.39 s checkpoint rebased from g830 without overwrites or notices. Verified 49 exact new records and all 17,436 prior graph, source, and ledger hashes unchanged. Trace measured 14.06 s in post-commit board work and 21.06 s holding the open-work lock, with 92 microseconds of lock wait.
+
+### Generation 834
+
+Completed the Extraction and Garbage Collection Goal entity reviews. Added Extraction as a secondary entity on the existing authoring requirement and recorded five reviewed word-match exclusions. The other five reviews in the scheduled batch remain open. The same-owner refresh took 0.34 s and readback took 0.19 s. The 31.33 s checkpoint rebased from g830 without overwrites or conflicts. Verified the four expected graph files, all 13,613 prior decision hashes, and terminal journal compaction from 54,994,806 to 1,090 bytes. The graph contains 13,569 pair decision shards.

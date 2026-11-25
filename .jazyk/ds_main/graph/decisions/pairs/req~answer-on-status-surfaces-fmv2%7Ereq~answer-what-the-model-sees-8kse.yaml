@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-on-status-surfaces-fmv2~req:answer-what-the-model-sees-8kse
+verdict: consistent
+statements:
+  req:answer-on-status-surfaces-fmv2: aa3b552722ee7b8f
+  req:answer-what-the-model-sees-8kse: 6ffaf1a02ed5bf8d

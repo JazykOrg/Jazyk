@@ -895,3 +895,7 @@ Reviewed Diagnostic and Documentation Generation in an eight-goal batch. Saved f
 ### Generation 809
 
 Recorded 87 Agent Context judgments from 93 audited comparisons and 41 live requirement tuples. Six substantive overlaps remain open. Sharing endpoints let the exact scope open in 11.04 s after a 10.82 s preview. Settlement took 0.31 s and readback 0.16 s. The 79.56 s checkpoint verified all 87 new decisions, with no authored mutation, overwrite, notice, or tracked file change. After the durable g809 marker, a two-second sample of the waiting response showed 1,601 frames under the post-commit board reload and 1,423 under pair-neighbor scoring. I sent Feedback the sampled post-commit cost and the 87-pair scope fit.
+
+### Generation 810
+
+Recorded 50 Graph Store judgments from 62 live requirement tuples, with eight substantive comparisons held. Exact preview took 15.35 s, opening 16.85 s, settlement 0.30 s, and readback 0.16 s. The 26.07 s checkpoint rebased from g808 without overwrites or notices. A read-only timer observed the durable generation marker at 10.59 s and the response 15.48 s later. Verified exactly 50 additions and all prior paths unchanged.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-xwzk~req:jazyk-folder-open-changeset-ffbd
+verdict: consistent
+statements:
+  req:graph-storage-layout-xwzk: d6f1270f902c637a
+  req:jazyk-folder-open-changeset-ffbd: f80a8d8a0fd88672

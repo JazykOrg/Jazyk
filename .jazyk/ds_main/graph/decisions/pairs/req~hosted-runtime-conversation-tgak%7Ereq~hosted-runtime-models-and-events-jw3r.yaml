@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-tgak~req:hosted-runtime-models-and-events-jw3r
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-tgak: 178533818c3b49e5
+  req:hosted-runtime-models-and-events-jw3r: e6122d57b4022686

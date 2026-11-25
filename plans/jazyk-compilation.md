@@ -761,3 +761,7 @@ Consolidated the second-reparent parking restatement `2cv1` into `x0aq`. The ful
 ### Generation 776
 
 Recorded 72 Generation judgment comparisons on mechanism, ownership, verification and ledger evidence. Verified 60 current endpoint tuples and kept four substantive lifecycle overlaps open. The parallel-stage window took 15.48 s to preview and 20.34 s to open, followed by 0.59 s settlement. The 31.22 s exact checkpoint added only the 72 expected decision shards with no overwrite or notice.
+
+### Generation 777
+
+Recorded 56 exact Graph Store and Build judgments in one verified scope. Kept eleven overlapping or reserved comparisons out and matched 75 current endpoint tuples. Preview took 17.04 s, opening 15.42 s, settlement 0.39 s, and the replayed checkpoint 34.72 s. All prior graph paths and judgments were preserved. No overwrite or notice.

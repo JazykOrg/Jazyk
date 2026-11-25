@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-source-and-tp56~req:project-settings-mcp-servers-7410
+verdict: consistent
+statements:
+  req:hosted-runtime-source-and-tp56: e4d586a9a80f2c8f
+  req:project-settings-mcp-servers-7410: 794d41f96fc2b11e

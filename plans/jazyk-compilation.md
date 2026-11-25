@@ -1275,3 +1275,7 @@ Reviewed Graph Store against 326 exact source quotes. The sole review record was
 ### Generation 900
 
 Recorded 53 Context, Control Plane, and Executor judgments. During high host load, preview took 78.87 s and opening 16.70 s. The proactive 1.56 s same-owner refresh retained the entire durable scope. The 88.56 s checkpoint became durable after 36.77 s and added exactly 53 files, with all prior bytes unchanged. Pre-apply loading took 20.83 s, post-commit board work took 28.79 s, and open-work lock wait was 51 microseconds. There was no overwrite or notice.
+
+### Generation 901
+
+Recorded 45 exact MCP judgments. Preview took 78.15 s during elevated host load, opening took 20.77 s, and settlement took 0.98 s. The 0.49 s same-owner refresh preserved the staged roster across the preceding long checkpoint. The 46.83 s checkpoint rebased from g899 and added exactly 45 files, with all 18,318 prior paths byte-identical. Post-commit board work took 17.57 s. No overwrite occurred.

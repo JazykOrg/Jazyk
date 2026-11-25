@@ -1155,3 +1155,7 @@ Recorded 44 exact reconciliation and input-tool comparisons, including the sourc
 ### Generation 870
 
 Reviewed Diagram and Entity using their existing source requirements. Added six supported secondary references and recorded six incidental word matches. The named batch also offered Compile Goal, which remains open. Opening took 9.62 s, the same-owner refresh 0.34 s, and the 21.41 s checkpoint rebased from g867 without overwrite or notice. Verified six requirement files, two entity files, and two review records. All 13,881 prior decision hashes, including the 87 pair verdicts from the two parallel stages, stayed intact. The terminal journal compacted from 109,693,400 bytes to 1,160 bytes.
+
+### Generation 871
+
+Recorded 29 exact Retrace and related judgments, including all eight ready comparisons involving the corrected merge statement. The revisions remain compatible with the separate transition, criteria, evidence, and source removal contracts. Preview took 10.81 s, opening 9.33 s, and settlement 0.33 s. The 22.68 s checkpoint became durable after 9.23 s, added precisely the 29 known records, and retained all prior bytes. No conflict or overwrite occurred.

@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:scheduler
 name: Scheduler
+not_about:
+- req:mcp-compilation-over-mcp-4ffz
+- req:mcp-exact-pair-review-scope-whkn
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

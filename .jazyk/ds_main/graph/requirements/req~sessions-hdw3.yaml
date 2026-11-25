@@ -4,6 +4,7 @@ id: req:sessions-hdw3
 statement: One focused session runs one scheduler-selected batch against its resolved ACP executor.
 entities:
 - ent:session
+- ent:scheduler
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions

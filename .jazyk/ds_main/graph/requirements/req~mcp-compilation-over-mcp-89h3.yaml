@@ -4,6 +4,7 @@ id: req:mcp-compilation-over-mcp-89h3
 statement: The MCP scheduler uses the internal GC ordering when a ready GC batch matches the locality just committed.
 entities:
 - ent:mcp-server
+- ent:scheduler
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

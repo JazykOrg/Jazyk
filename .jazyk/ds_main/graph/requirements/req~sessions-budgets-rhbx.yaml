@@ -4,6 +4,7 @@ id: req:sessions-budgets-rhbx
 statement: Near the build cap, the scheduler stops opening GC bursts before compile batches. Exhaustion parks remaining open goals.
 entities:
 - ent:session
+- ent:scheduler
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

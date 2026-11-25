@@ -717,3 +717,7 @@ Recorded 57 exact Graph Store compatibility judgments after verifying 64 live en
 ### Generation 767
 
 Recorded 57 combined MCP and Browser judgments, including eight held in the preceding wave while the Reconciler reference was being added. Fresh exact endpoints preserved the same statements and sources, and Scheduler requirements stayed outside this scope. Preview took 12.49 s, opening 12.84 s, settlement 0.31 s, and the replayed checkpoint 25.42 s after a same-owner refresh. Exactly 57 records were added, leaving all 15,592 prior graph, source and ledger hashes unchanged. The three pair lanes added 147 records in this wave.
+
+### Generation 768
+
+Reviewed Scheduler against 15 attached requirements, five candidate references, and 22 exact source quotes. Recorded the three supported secondary references and two word-match exclusions. The outcome generated one staged entity mutation for the two exclusions in addition to the three explicit reference writes. The exact checkpoint saved Scheduler alone in 24.06 s after replay from g764. The other four named entity reviews remain open. All 11,777 previous decision hashes stayed identical, with no warning, conflict or overwrite.

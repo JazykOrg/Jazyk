@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-tvtk~req:mcp-exact-pair-review-scope-whkn
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-tvtk: badf1f68a26943b4
+  req:mcp-exact-pair-review-scope-whkn: 05bdd6dad70e04e3

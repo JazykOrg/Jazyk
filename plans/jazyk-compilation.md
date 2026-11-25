@@ -845,3 +845,7 @@ Recorded 60 Benchmark and Answer judgments from an audit of 67 comparisons, 77 r
 ### Generation 797
 
 Recorded 32 Graph Store judgments across 46 live requirements. The earlier mixed preview marked 59 of 60 pairs individually valid, then opening refused all 59 because the scope exceeded the context budget. That attempt created no owner or staged work. The smaller exact preview took 15.94 s, opening 18.73 s, and settlement 0.63 s. The 29.57 s checkpoint rebased from g795 without overwrites or notices. Verified 32 new decision files, all prior decisions unchanged, and 14 held or excluded pairs still absent. I sent Feedback the raw refusals and the successful smaller retry.
+
+### Generation 798
+
+Recorded 54 MCP judgments from 61 live endpoint tuples. Seven substantive overlaps remain open. Exact preview took 11.95 s, opening 11.36 s, settlement 0.35 s, and the same-owner refresh 0.41 s. The 26.66 s checkpoint rebased from g795 with no overwrites. Verified all 54 expected additions and all 16,428 prior graph, source, and ledger hashes unchanged. The three pair lanes saved 146 judgments in this wave.

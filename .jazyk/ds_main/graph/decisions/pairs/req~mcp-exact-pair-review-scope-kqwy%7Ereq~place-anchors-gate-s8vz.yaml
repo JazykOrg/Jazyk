@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-kqwy~req:place-anchors-gate-s8vz
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-kqwy: 471bb32b3847df10
+  req:place-anchors-gate-s8vz: 30b8c0b0c49c8b7d

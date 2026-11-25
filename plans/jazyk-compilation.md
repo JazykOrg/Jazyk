@@ -677,3 +677,7 @@ Reconciled Requirement identity on `msf4` and attached the exact pair retention 
 ### Generation 757
 
 Consolidated `0e7f` into `614v` for per-set output and separate logs, and `14jb` into `v0da` for explicit graph routing to one set and opening all project sets. Exact preview and opening took 10.03 s and 10.74 s. Verified the two source unions and redirects without changing either survivor statement. The 22.06 s checkpoint preserved all 11,505 pair shards, including the judgment shared by the two survivors. No rebase, notice, or overwrite.
+
+### Generation 758
+
+Recorded 55 Diagnostic and Diagram judgments on the combined binary, with 11 substantive overlaps held. The exact preview admitted 61 source-backed endpoints in 10.00 s, opening took 10.07 s, and settlement took 0.31 s. The 22.14 s checkpoint saved exactly the 55 new verdict shards and preserved every existing graph file without an overwrite or notice. Three other disjoint workers staged in the same wave, with commit calls serialized.

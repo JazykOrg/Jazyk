@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-n405~req:gen-the-cascade-9ax8
+verdict: consistent
+statements:
+  req:gen-n405: d5cb72058b0a2160
+  req:gen-the-cascade-9ax8: cd06d314a5fcce0e

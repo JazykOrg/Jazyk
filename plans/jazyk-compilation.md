@@ -1375,3 +1375,7 @@ Reviewed GUI after the transcript consolidation against 258 exact source quotes.
 ### Generation 925
 
 Recorded 42 MCP Server and compiler-control judgments across 56 verified live endpoints. Rejudged the corrected orphan-anchor obligation against alignment and sweep behavior. Preserved separate duties for Dedupe uncertainty, contradictory definitions, and the CLI and GUI project discovery rules. The 27.10 s checkpoint added exactly 42 verdicts and preserved every prior graph file. No overwrite or notice was reported.
+
+### Generation 926
+
+Recorded 58 Generation and Verify verdicts across 55 verified live endpoints. The worker recovered its original receipt after the lease expired and checked the exact staged roster before saving. No verdict needed restaging. The checkpoint rebased from g924, added only the expected 58 records, and preserved all prior graph files. No conflict or overwrite was reported.

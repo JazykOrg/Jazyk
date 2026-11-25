@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-identity-xd3t~req:tools-write-tools-85gv
+verdict: consistent
+statements:
+  req:requirement-identity-xd3t: 6cd6e10ff92c94ce
+  req:tools-write-tools-85gv: ef8a64c43ce9f36f

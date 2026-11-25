@@ -1677,3 +1677,7 @@ Reviewed MCP Server and Reconciler against 617 requirement quotes and five entit
 ### Generation 998
 
 Reviewed Jazyk against 459 exact quotes across 20 source documents. Added six supported secondary references for ACP effects, IDE mirroring, permissions and launcher or registration behavior. The lead roles, all earlier references and each exact source stayed intact. The checkpoint preserved all 16,216 prior pair verdicts and reported no conflict or overwrite.
+
+### Generation 999
+
+Recorded 22 source-lifecycle and alignment verdicts against 26 exact requirements. The new primary-source, word-only exclusion and coverage-evidence rules have distinct responsibilities and preserve existing stable IDs. The checkpoint preserved every prior graph record and reported no overwrite or conflict.

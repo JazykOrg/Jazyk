@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-identity-f232~req:requirement-identity-msf4
+verdict: consistent
+statements:
+  req:requirement-identity-f232: aac5021d60d43e88
+  req:requirement-identity-msf4: 5fb2219daa3e589d

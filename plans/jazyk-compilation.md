@@ -1519,3 +1519,7 @@ Recorded 28 exact pair verdicts for the corrected readiness requirements, includ
 ### Generation 959
 
 Recorded 61 Document Set and project settings verdicts. Verified the exact endpoints and source evidence for set identity, discovery, scope edits, native routing and persistence. Held five overlapping obligations. The checkpoint added only the expected pair records and reported no notice or overwrite.
+
+### Generation 960
+
+Recorded 54 verdicts from the Benchmark scheduler group against 66 exact requirements and 69 source quotes. Ten substantive overlaps stayed open. Exact preview and admission each took 8.10 s and staging took 0.28 s. The checkpoint added only the expected pair files and preserved all former decisions.

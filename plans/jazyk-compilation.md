@@ -653,3 +653,7 @@ Placed the sole revised Requirement identity quote on `msf4` with reevaluation r
 ### Generation 751
 
 Placed the three revised Reconcile-section quotes on `nzzt`, `n7y0`, and `bpqb` for reevaluation. The saved proposal excerpts matched prior prose and all three opening excerpts matched the current file. Staging and readback verified three mutations. The checkpoint took 31.76 s, changed only those quote shards and preserved every prior decision hash.
+
+### Generation 752
+
+Placed the revised Build quote for `w4pw` at its existing identity and requested reevaluation. The 9.98 s opening returned the exact prior proposal and current excerpt, and one mutation was verified before the 32.03 s checkpoint. Only its quote shard changed and all earlier decisions remain in place. The three T0 batches account for five anchor replacements across three documents.

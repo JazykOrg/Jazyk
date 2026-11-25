@@ -720,6 +720,233 @@ fn an_added_line_rides_the_record_and_gates_the_covered_claim() {
 }
 
 #[test]
+fn fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate() {
+    use crate::goals::{GoalKind, ReconcileSection};
+    use serde_json::json;
+
+    let doc = "t.md";
+    let section = "/exporter";
+    let target = "t.md#/exporter";
+    let block = "t.md#/exporter/code-block-1";
+    let goal_id = "g:reconcile-section:t.md#/exporter";
+    let retained = "The exporter retains monthly archives for ten days.";
+    let checksum = "Reject an archive whose checksum is missing.";
+    let document = |outside: &str, inside: &str| {
+        format!(
+            "# Exporter\n\n{retained}\n\n```text\nCheck the archive.\n{inside}```\n\n{outside}\n"
+        )
+    };
+    let plain = document("", "");
+    let outside = document(checksum, "");
+    let inside = document("", &format!("{checksum}\n"));
+    let parse = |text: &str| {
+        BTreeMap::from([(
+            doc.into(),
+            (hash_hex(text), crate::md::parse_sections(text)),
+        )])
+    };
+    let coverage = |state: &str, note: Option<&str>| Op::SetCoverage {
+        doc: doc.into(),
+        section: section.into(),
+        state: state.into(),
+        note: note.map(String::from),
+    };
+    let requirement = |quote: &str| Requirement {
+        statement: quote.into(),
+        entities: vec!["ent:exporter".into()],
+        sources: vec![mention(doc, section, quote)],
+        ..Default::default()
+    };
+    let derive = |s: &Store| {
+        crate::board::Board::derive(
+            s,
+            &crate::board::tests::project_for(s),
+            &crate::board::tests::control_auto(),
+        )
+    };
+
+    for (case, before, after, added, removed, changed_block) in [
+        ("move in", &outside, &inside, vec![checksum], vec![], true),
+        ("move out", &inside, &outside, vec![], vec![checksum], true),
+        ("new inside", &plain, &inside, vec![checksum], vec![], true),
+        (
+            "new outside",
+            &plain,
+            &outside,
+            vec![checksum],
+            vec![],
+            false,
+        ),
+    ] {
+        let mut s = Store {
+            out: tmp(),
+            ..Default::default()
+        };
+        s.sync_docs(&parse(before));
+        s.graph
+            .entities
+            .insert("ent:exporter".into(), entity("Exporter"));
+        s.graph
+            .requirements
+            .insert("req:retention".into(), requirement(retained));
+        let initial = s.apply(vec![coverage("covered", None)], &session());
+        assert_eq!(initial.applied, 1, "{case}: {:?}", initial.skipped);
+        assert!(derive(&s).goal(goal_id).is_none(), "{case}");
+
+        s.sync_docs(&parse(after));
+        let parent_record = s
+            .status
+            .changes
+            .iter()
+            .find(|c| c.kind == CHANGE_SECTION_DIRTY && c.subject == target)
+            .unwrap();
+        let block_record = s
+            .status
+            .changes
+            .iter()
+            .find(|c| c.kind == CHANGE_SECTION_DIRTY && c.subject == block)
+            .unwrap();
+        assert_eq!(
+            block_record.generation == parent_record.generation,
+            changed_block,
+            "{case}"
+        );
+        if case.starts_with("move ") {
+            assert_eq!(parent_record.detail["addedLines"], json!([]), "{case}");
+            assert_eq!(parent_record.detail["removedLines"], json!([]), "{case}");
+        }
+        let block_record_id = block_record.id.clone();
+
+        if case == "move in" {
+            // The parent diff is empty. The child record can stand on its own.
+            s.status.changes.retain(|c| c.subject != target);
+        }
+        let board = derive(&s);
+        let goal = board.goal(goal_id).unwrap();
+        assert_eq!(goal.change["dirty"]["addedLines"], json!(added), "{case}");
+        assert_eq!(
+            goal.change["dirty"]["removedLines"],
+            json!(removed),
+            "{case}"
+        );
+        assert!(board
+            .goal(&format!("g:reconcile-section:{block}"))
+            .is_none());
+        assert!(
+            board.records_of(goal_id).contains(&block_record_id),
+            "{case}"
+        );
+        assert!(!board.lapsed.contains(&block_record_id), "{case}");
+        let mut context = crate::context::LoadedSet::new(20_000);
+        let text = context.load(&s, target, 1).unwrap();
+        assert_eq!(
+            text.contains(&format!("+ {checksum}")),
+            !added.is_empty(),
+            "{case}"
+        );
+        assert_eq!(
+            text.contains(&format!("- {checksum}")),
+            !removed.is_empty(),
+            "{case}"
+        );
+
+        let cover = coverage("covered", None);
+        let unquoted = ReconcileSection.gates(&s, std::slice::from_ref(&cover));
+        if added.is_empty() {
+            assert!(unquoted.is_empty(), "{case}: {unquoted:?}");
+        } else {
+            assert_eq!(unquoted.len(), 1, "{case}: {unquoted:?}");
+            assert_eq!(unquoted[0].rule, "added-line-unaccounted", "{case}");
+            assert!(unquoted[0].message.contains(checksum), "{case}");
+        }
+        let mut staged = Vec::new();
+        if !added.is_empty() {
+            staged.push(Op::CreateRequirement {
+                id: "req:checksum".into(),
+                requirement: requirement(checksum),
+            });
+        }
+        staged.push(cover);
+        let violations = ReconcileSection.gates(&s, &staged);
+        assert!(violations.is_empty(), "{case}: {violations:?}");
+        let expected = staged.len();
+        let report = s.apply(staged, &session());
+        assert_eq!(report.applied, expected, "{case}: {:?}", report.skipped);
+
+        // The coverage generation answers even a child record still on disk.
+        let s = Store::load(&s.out);
+        assert!(
+            s.status.changes.iter().any(|c| c.id == block_record_id),
+            "{case}"
+        );
+        assert!(derive(&s).goal(goal_id).is_none(), "{case}");
+        assert!(
+            crate::goals::section_diff(&s, doc, section).is_none(),
+            "{case}"
+        );
+        assert!(
+            ReconcileSection
+                .gates(&s, &[coverage("covered", None)])
+                .is_empty(),
+            "{case}"
+        );
+        crate::vfs::remove_dir_all(s.out).unwrap();
+    }
+}
+
+#[test]
+fn diagram_dirt_keeps_its_own_coverage_gate() {
+    use crate::goals::{GoalKind, ReconcileSection};
+
+    let doc = "t.md";
+    let parent = "/t";
+    let diagram = "/t/diagram-1";
+    let arrow = "Cart --> Item";
+    let before = "# T\nCart --> Item\n\n```plantuml\n@startuml\n@enduml\n```\n";
+    let after = "# T\n\n```plantuml\n@startuml\nCart --> Item\n@enduml\n```\n";
+    let parse = |text: &str| {
+        BTreeMap::from([(
+            doc.into(),
+            (hash_hex(text), crate::md::parse_sections(text)),
+        )])
+    };
+    let mut s = Store::default();
+    s.sync_docs_in_memory(&parse(before));
+    s.sync_docs_in_memory(&parse(after));
+    assert!(crate::goals::section_added_lines(&s, doc, parent).is_empty());
+    assert_eq!(
+        crate::goals::section_added_lines(&s, doc, diagram),
+        vec![arrow]
+    );
+    let board = crate::board::Board::derive_for_selection(
+        &s,
+        &crate::board::tests::project_for(&s),
+        &crate::board::tests::control_auto(),
+    );
+    let diagram_goal = "g:reconcile-section:t.md#/t/diagram-1";
+    let parent_goal = "g:reconcile-section:t.md#/t";
+    let records = board.records_of(diagram_goal);
+    assert_eq!(records.len(), 1);
+    assert!(!board.records_of(parent_goal).contains(&records[0]));
+    let note = |note: Option<&str>| Op::SetCoverage {
+        doc: doc.into(),
+        section: diagram.into(),
+        state: "non-normative".into(),
+        note: note.map(String::from),
+    };
+    assert!(ReconcileSection
+        .gates(
+            &s,
+            &[note(Some("This diagram illustrates sample topology."))]
+        )
+        .is_empty());
+    assert_eq!(
+        ReconcileSection.gates(&s, &[note(None)])[0].rule,
+        "note-required"
+    );
+}
+
+#[test]
 fn dirty_section_checks_entity_mention_quotes() {
     let mut s = Store {
         out: tmp(),

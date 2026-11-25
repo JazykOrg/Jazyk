@@ -379,13 +379,19 @@ impl Board {
         }
 
         // Records the goals stand on, and the ones whose evidence lapsed. The records
-        // are indexed by subject once; a goal's list keeps the records' own order.
-        let mut by_subject: BTreeMap<&str, Vec<(usize, &ChangeRecord)>> = BTreeMap::new();
+        // are indexed by goal target; a goal's list keeps the records' own order.
+        let mut by_target: BTreeMap<std::borrow::Cow<'_, str>, Vec<(usize, &ChangeRecord)>> =
+            BTreeMap::new();
         for (i, c) in store.status.changes.iter().enumerate() {
-            by_subject
-                .entry(c.subject.as_str())
-                .or_default()
-                .push((i, c));
+            let target = if c.kind == crate::store::CHANGE_SECTION_DIRTY {
+                let Some((doc, owner, _)) = goals::dirty_record_owner(store, c) else {
+                    continue;
+                };
+                std::borrow::Cow::Owned(format!("{doc}#{owner}"))
+            } else {
+                std::borrow::Cow::Borrowed(c.subject.as_str())
+            };
+            by_target.entry(target).or_default().push((i, c));
         }
         let mut records: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for g in &goals {
@@ -396,7 +402,7 @@ impl Board {
             };
             let mut hits: Vec<(usize, &str)> = subjects
                 .iter()
-                .flat_map(|s| by_subject.get(s).into_iter().flatten())
+                .flat_map(|&s| by_target.get(s).into_iter().flatten())
                 .filter(|(_, c)| kinds.contains(&c.kind.as_str()))
                 .map(|(i, c)| (*i, c.id.as_str()))
                 .collect();

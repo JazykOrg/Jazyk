@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-checks-ff2g~req:decision-only-checkpoint-what-6kcy
+verdict: consistent
+statements:
+  req:cases-checks-ff2g: c5a1391a44ab3892
+  req:decision-only-checkpoint-what-6kcy: 3c274aa541212f01

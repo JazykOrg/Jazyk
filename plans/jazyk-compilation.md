@@ -607,3 +607,7 @@ Resumed judgment with 61 exact Generation verdicts, verified against 59 current 
 ### Generation 741
 
 Recorded 64 exact Grouping verdicts after checking 62 live endpoints and their quotes. Five substantive holds stayed outside the scope. Preview and opening each took about 10 s, and staging took 0.53 s. The g739 batch replayed in 21.59 s without overwrite or notice. Exactly 64 new shards and all previously tracked decisions were verified.
+
+### Generation 742
+
+Recorded 68 exact CLI verdicts after matching 69 live endpoint statements and source arrays. The transcript-format overlap remains held. Preview took 9.91 s, opening 10.18 s, and staging 0.49 s. The g739 stage replayed in 21.47 s, with 68 exact new shards and all 15,098 prior graph-file hashes preserved. No overwrites or notices. The three-lane wave recorded 193 verdicts, bringing the historical pair total to 11,687.

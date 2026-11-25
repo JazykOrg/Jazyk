@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-case-format-qvrd~req:pair-ranking-sample-and-label-g22h
+verdict: consistent
+statements:
+  req:cases-case-format-qvrd: 1a1494f5fa50d740
+  req:pair-ranking-sample-and-label-g22h: 70ccfed8c7e6fa5c

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-derived-goals-twy1~req:decision-only-checkpoint-prepare-1beg
+verdict: consistent
+statements:
+  req:cases-derived-goals-twy1: 01190b976ec04e75
+  req:decision-only-checkpoint-prepare-1beg: 80dbab43f0c0fdda

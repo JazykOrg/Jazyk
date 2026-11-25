@@ -641,3 +641,7 @@ Validated source `1c69eac9` combines the built-medium artifact identity repair w
 The checkpoint copy used binary SHA-256 `2f16ffdbe4b2aae86644bbdc23ad95da07e32ed55f468455df930e4f128b688e`. Status matched the independent count of 30 entities without interaction evidence. Exact opening wrote one receipt-bearing event of 10,177,959 bytes. Three settlements advanced the copy to g748 in 22.31 s and preserved all 11,531 existing pair shards. All four live MCP children were restarted together on the exact artifact and independently returned 109 tools and committed and preview generations both at g747. The global launcher was left alone.
 
 The Requirement identity prose now separates redirecting references from retaining pair decisions. The existing implementation and saved merge receipts show that valid survivor decisions remain tied to their exact endpoints, while decisions on the absorbed requirement expire. The next reconciliation retains the broad `msf4` requirement on its ID and adds the exact pair wording to existing keeper `2fte`.
+
+### Generation 749
+
+Released the four changed documents after confirming three alignment jobs and five reconcile sections. The first named alignment opening advanced the committed generation from 747 to the previewed 749. The intake updated only the four source records. Its fresh journal held one complete event at sequence 0 with the opening receipt, zero mutations, and no warnings or notices.

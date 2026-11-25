@@ -907,6 +907,11 @@ sections:
       deletes it. Explicit discard removes staged payload and retains a small lifecycle
       audit receipt.
 
+      A fresh MCP opening persists one full event at sequence `0`. It carries the
+      receipt, opening snapshot and staged state. Resume restores ownership from the
+      event receipt. Later accepted staged calls append full events. Work with no
+      staged targets has no overlap warnings or conflict notices.
+
       Native local readers scan backward in bounded chunks for the latest
       newline-terminated event and deserialize that event alone. An unterminated tail
       is ignored on read and removed before the next append. Reads fail if the log has
@@ -931,7 +936,7 @@ sections:
       The full event format stays compatible with older readers. Older processes see
       expiry from full events alone. Coordinate a restart of all native local processes
       serving the same document set when switching to or from compact leases.
-    hash: ac8b77789e0376bd
+    hash: b41015f89af65be9
   /the-jazyk-folder/project-files-jazyk:
     title: 'Project files: `.jazyk/`'
     kind: heading
@@ -1239,10 +1244,6 @@ coverage:
     state: covered
     note: Quoted requirements req:jazyk-folder-obsolete-fp1a cover the section’s stated behavior.
     claimedBy: g276
-  /the-jazyk-folder/open-changeset-records:
-    state: covered
-    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
-    claimedBy: g728
   /the-jazyk-folder/project-files-jazyk/gitattributes:
     state: covered
     note: Quoted requirements req:jazyk-folder-gitattributes-zap6 cover the section’s stated behavior.

@@ -162,9 +162,11 @@ sections:
         requirement and its criteria. Derived and decreed facts have no quote sources.
       - `merge_requirements` unions sources, entities and edges, reparents criteria,
         and redirects the loser to the survivor. Conflicting transitions require an explicit
-        reconciliation before merging. Ledger rows, views, diagnostics, derived references,
-        and pair decisions follow redirects. Changed obligation hashes retain no false pass.
-    hash: 205fe92d99fe166d
+        reconciliation before merging. Ledger rows, views, diagnostics and derived references
+        follow redirects. Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
+        remain tied to their exact live endpoints. A merge preserves valid decisions already
+        recorded for the survivor. Decisions on the absorbed requirement expire.
+    hash: 44eaa7ce50207da2
   /requirement/observable-criteria:
     title: Observable criteria
     kind: heading
@@ -232,10 +234,6 @@ coverage:
     state: covered
     note: Requirement model behavior covered by verbatim sources for req:requirement-fields-taxk, req:model-provenance-cxrd, req:requirement-fields-nrxk, req:requirement-fields-95ks.
     claimedBy: g240
-  /requirement/identity:
-    state: covered
-    note: Requirement model behavior covered by verbatim sources for req:statements-wording-6r4d, req:statements-obligations-and-vwmm, req:requirement-identity-a8gt, req:requirement-identity-znba, req:requirement-identity-k00g, req:requirement-identity-ba48, req:requirement-identity-msf4.
-    claimedBy: g244
   /requirement/observable-criteria:
     state: covered
     note: Requirement model behavior covered by verbatim sources for req:requirement-observable-criteria-mqq8.

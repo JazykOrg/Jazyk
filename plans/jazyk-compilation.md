@@ -713,3 +713,7 @@ Recorded 33 Diagnostic and Build pair judgments after checking 45 live endpoints
 ### Generation 766
 
 Recorded 57 exact Graph Store compatibility judgments after verifying 64 live endpoints. Six substantive overlaps stayed open, including the failed-goal documentation discrepancy. Preview took 11.23 s, opening 12.93 s, settlement 0.31 s, and checkpoint 24.39 s. Replay preserved every prior file and added exactly the 57 pair records. No overwrites or notices.
+
+### Generation 767
+
+Recorded 57 combined MCP and Browser judgments, including eight held in the preceding wave while the Reconciler reference was being added. Fresh exact endpoints preserved the same statements and sources, and Scheduler requirements stayed outside this scope. Preview took 12.49 s, opening 12.84 s, settlement 0.31 s, and the replayed checkpoint 25.42 s after a same-owner refresh. Exactly 57 records were added, leaving all 15,592 prior graph, source and ledger hashes unchanged. The three pair lanes added 147 records in this wave.

@@ -1559,3 +1559,7 @@ Placed the exact revised MCP quotes on two existing requirements and an independ
 ### Generation 969
 
 Recorded the exact Graph Store threshold paragraph as one requirement. Its rule gives each crossed limit a separate record and preserves sibling crossings during refresh or clear. The checkpoint added the requirement, restored the Graph section coverage, and invalidated the Graph Store review. All 16,010 pair records stayed intact. The next section will attach the Reconciler source to the same ID.
+
+### Generation 970
+
+Attached the exact Reconciler finding rule to the existing threshold-identity requirement. Its Graph source, statement, and entity references stayed intact. Reaffirmed the unchanged finding-folding requirement with the full revised quote and restored Reconciler section coverage. The checkpoint changed just the new requirement’s source list and the section’s coverage, and preserved all 16,010 pair decisions.

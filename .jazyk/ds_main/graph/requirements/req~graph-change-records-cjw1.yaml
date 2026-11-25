@@ -12,3 +12,8 @@ sources:
     Each `threshold-crossed` record names one limit on its subject. The limit is part
     of the record identity. Refreshing or clearing one crossing leaves the records
     for the subject's other limits intact.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: |-
+    - One finding per kind and subject, with one `threshold-crossed` finding per limit on
+      the subject.

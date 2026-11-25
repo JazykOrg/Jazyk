@@ -1158,6 +1158,10 @@ coverage:
     state: covered
     note: Quoted obligations cover deterministic reconciliation, its dirty inputs and goal representation. The YAML example illustrates goal shape.
     claimedBy: g78
+  /reconciler/goal-derivation/change-records:
+    state: covered
+    note: The full exact current bullet covers every changed line including the fold rule. Its per-limit prefix also corroborates the existing Graph threshold identity requirement.
+    claimedBy: g970
   /reconciler/goal-derivation/fan-out:
     state: covered
     note: Quoted claims cover the normative scheduling and goal catalog rules in the section.

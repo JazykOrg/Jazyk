@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:reconciler-tiers-nycg
-statement: Diagram review waits for settled upstream extraction, judgment and structural review in its area. Ledger work waits until upstream compile tiers settle.
+statement: Diagram coverage waits for upstream extraction and judgment to settle and for any open or parked mandatory abstract-entity goal in its area. Tier-four criteria, binding, generation, verification, ratification and answer work wait while a tier-zero, one or two goal is open or parked.
 entities:
 - ent:reconciler
 sources:

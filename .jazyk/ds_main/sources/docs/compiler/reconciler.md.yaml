@@ -1193,6 +1193,10 @@ coverage:
     state: covered
     note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
     claimedBy: g95
+  /reconciler/readiness/gc-gating:
+    state: covered
+    note: The existing GC rule and exact new paragraph cover ordinary cone gating and the mandatory abstraction exception.
+    claimedBy: g952
   /reconciler/readiness/link-levels:
     state: covered
     note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
@@ -1201,6 +1205,10 @@ coverage:
     state: covered
     note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
     claimedBy: g95
+  /reconciler/readiness/tiers:
+    state: covered
+    note: The exact updated tier rows cover the diagram and ledger readiness conditions.
+    claimedBy: g952
   /reconciler/requirement-consolidation:
     state: covered
     note: Quoted claims cover the written rules in this section and distinguish the illustrative cases.

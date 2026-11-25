@@ -1487,3 +1487,7 @@ Placed the exact revised tier-three and unchanged tier-four table rows on the cu
 ### Generation 951
 
 Placed both exact Abstract Entity quotes under their existing requirement IDs. The statements and all 15,672 pair verdicts were preserved. The Entity and Grouping reviews expired because their source evidence changed. Both placement goals are settled, and the Reconciler Tiers and GC gating sections are ready together.
+
+### Generation 952
+
+Reconciled the Reconciler Tiers and GC gating sections in one checkpoint. The tier requirement now identifies mandatory abstraction on the diagram's own area. The GC requirement keeps its ordinary cone rule and adds the exact source describing the exception for a mandatory abstraction's dependent diagram and ledger work. Both IDs and their existing evidence were preserved. Exactly 25 related verdicts expired, leaving 15,647 prior pair files intact. No conflict or overwrite was reported.

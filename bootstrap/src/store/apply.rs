@@ -1378,7 +1378,24 @@ impl Store {
                     for v in self.graph.views.values_mut() {
                         rewire_provenance(&mut v.provenance);
                     }
-                    for e in self.graph.entities.values_mut() {
+                    // An attachment overrides a word-only exclusion on either
+                    // merged id. Mirrors docs/compiler/model/requirement.md#identity.
+                    let attached_entities: BTreeSet<_> = self.graph.requirements[&keep]
+                        .entities
+                        .iter()
+                        .map(|id| Self::resolve_redirect(&self.graph.redirects, id))
+                        .collect();
+                    for (id, e) in &mut self.graph.entities {
+                        let mut had_exclusion = false;
+                        e.not_about.retain(|rid| {
+                            let merged = rid == &keep || rid == &absorb;
+                            had_exclusion |= merged;
+                            !merged
+                        });
+                        if had_exclusion && !attached_entities.contains(id.as_str()) {
+                            e.not_about.push(keep.clone());
+                            e.not_about.sort();
+                        }
                         rewire_provenance(&mut e.provenance);
                         for attr in &mut e.attributes {
                             if let Provenance::Derived { from, .. } = &mut attr.provenance {

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-fqzm~req:gen-the-ledger-h2nm
+verdict: consistent
+statements:
+  req:gen-fqzm: d842f331b73d37f4
+  req:gen-the-ledger-h2nm: 42d919ab1fa16352

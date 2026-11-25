@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-grouping-by-component-aacf~req:gen-grouping-by-component-s07w
+verdict: consistent
+statements:
+  req:gen-grouping-by-component-aacf: e48e21a7cc341c43
+  req:gen-grouping-by-component-s07w: 5395273db6ca06f2

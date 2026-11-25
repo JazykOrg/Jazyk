@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-incremental-regeneration-wwvf~req:gen-the-build-px2f
+verdict: consistent
+statements:
+  req:gen-incremental-regeneration-wwvf: a7941bba2335831e
+  req:gen-the-build-px2f: 2bd6ba43ee1ba6ac

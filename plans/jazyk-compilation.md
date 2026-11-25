@@ -1125,3 +1125,7 @@ Reconciled Dedupe Candidates prompt-link coverage. Only the source coverage reco
 ### Generation 863
 
 Reconciled Place Anchors prompt-link coverage. The 32.55 s checkpoint rebased from g860 and changed only that document's coverage record. All graph facts and decisions remained intact. The checkpoint became durable after 18.69 s. Release checking took 10.22 s, and post-commit board work took 9.44 s.
+
+### Generation 864
+
+Reconciled Reconcile Section prompt-link coverage. The exact quote covered the corrected template path. The 34.20 s checkpoint became durable after 19.84 s and modified only the document's coverage record. The `24e4` requirement and all graph records remained byte-identical. No overwrite or notice occurred.

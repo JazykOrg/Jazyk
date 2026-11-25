@@ -517,6 +517,10 @@ coverage:
     state: covered
     note: Quoted requirements req:reconcile-section-tools-rnjp, req:reconcile-section-tools-a9dv cover the section’s stated behavior.
     claimedBy: g375
+  /the-reconcile-section-goal/what-the-model-sees:
+    state: covered
+    note: The corrected link target and display label occur within the exact quote. The surrounding prompt contract retains its existing meaning.
+    claimedBy: g864
   /the-reconcile-section-goal/whole-file-inputs:
     state: covered
     note: Quoted requirements req:reconcile-section-whole-file-b5mw, req:reconcile-section-whole-file-5a1b cover the section’s stated behavior.

@@ -4,6 +4,7 @@ id: req:gui-backends-and-capabilities-sjm6
 statement: The browser backend returns 501 with a reason for unsupported routes. A panel with a 501 read displays that reason without rendering empty or erroring. A missing capability hides its action and explains what is needed in the empty state without causing failure.
 entities:
 - ent:gui
+- ent:browser-backend
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/backends-and-capabilities

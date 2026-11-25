@@ -5,6 +5,7 @@ statement: A GC goal requires no open or parked compile goal in its cone. Compil
 entities:
 - ent:scheduler
 - ent:garbage-collection-goal
+- ent:compile-goal
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components/the-scheduler

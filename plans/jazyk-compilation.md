@@ -849,3 +849,7 @@ Recorded 32 Graph Store judgments across 46 live requirements. The earlier mixed
 ### Generation 798
 
 Recorded 54 MCP judgments from 61 live endpoint tuples. Seven substantive overlaps remain open. Exact preview took 11.95 s, opening 11.36 s, settlement 0.35 s, and the same-owner refresh 0.41 s. The 26.66 s checkpoint rebased from g795 with no overwrites. Verified all 54 expected additions and all 16,428 prior graph, source, and ledger hashes unchanged. The three pair lanes saved 146 judgments in this wave.
+
+### Generation 799
+
+Reviewed Browser Backend, Build Selection, and Compile Goal together. Six requirements gained exact secondary references. Four incidental word matches were excluded from Build Selection. The separate Build and Build Selection verdict records the distinction between build execution and selecting its scope. Build and CLI reviews remain open. Opening took 18.29 s, pre-checkpoint readback 0.73 s, and checkpoint 45.24 s. Jazyk rebased from g795 with no overwrite or notice. The initial postflight expected only the three review records and omitted the lookalike record. A corrected read-only check verified exactly eleven changed paths and all 12,610 prior decisions unchanged.

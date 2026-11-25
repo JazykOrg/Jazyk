@@ -4,6 +4,7 @@ id: req:reconciler-cones-j8zc
 statement: A compile goal reaches a cone through target nodes, pair membership, or section and document anchoring.
 entities:
 - ent:reconciler
+- ent:compile-goal
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/cones

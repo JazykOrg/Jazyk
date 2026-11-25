@@ -4,6 +4,7 @@ id: req:gui-backends-and-capabilities-xp7n
 statement: The editor chooses a server, demo, or browser backend when opening the project and renders against one capability descriptor.
 entities:
 - ent:gui
+- ent:browser-backend
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/backends-and-capabilities

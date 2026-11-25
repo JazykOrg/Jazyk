@@ -7,4 +7,8 @@ entities:
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/fan-out
-  quote: '- The cone is the node''s subtree, the downward walk from the node ([cones](#cones)). The root form''s cone is the whole scope. The goal is ready under the GC rule, when no compile goal is open or parked in the cone ([GC gating](#gc-gating)), so a level is regrouped once, over settled children.'
+  quote: |-
+    - The cone is the node's subtree, the downward walk from the node ([cones](#cones)).
+      The root form's cone is the whole scope. The goal is ready once the open or parked
+      compile work that blocks its cone under [GC gating](#gc-gating) has settled.
+      A level is regrouped over settled children.

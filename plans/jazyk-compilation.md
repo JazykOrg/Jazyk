@@ -1595,3 +1595,7 @@ Released the three corrected documents and admitted their expected source change
 ### Generation 978
 
 Placed the Graph Store fingerprint summary on the existing review and conformance routing requirement. The statement and exact conformance row stayed intact. The checkpoint changed only the quote and preserved all 16,119 prior pair verdicts.
+
+### Generation 979
+
+Placed the exact fan-out readiness paragraph on the existing Reconciler requirement and queued semantic reevaluation. The first checkpoint request needed an explicit goal outcome. The original receipt preserved the staged placement, then the marked goal committed with no replay, notice, or overwrite. Only its source quote changed, preserving all 16,119 prior pair files.

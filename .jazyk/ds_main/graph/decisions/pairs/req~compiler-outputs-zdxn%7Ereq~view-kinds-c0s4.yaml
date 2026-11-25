@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compiler-outputs-zdxn~req:view-kinds-c0s4
-verdict: consistent
-statements:
-  req:compiler-outputs-zdxn: 1a20a107941dd3b5
-  req:view-kinds-c0s4: f744af65b3904707

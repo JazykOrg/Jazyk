@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-node-files-tabp~req:view-membership-vjsb
-verdict: consistent
-statements:
-  req:graph-node-files-tabp: c32a997393ac9411
-  req:view-membership-vjsb: 7315a7ac81bfbfd8

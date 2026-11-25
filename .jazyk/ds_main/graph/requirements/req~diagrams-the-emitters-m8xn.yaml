@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/the-emitters
   quote: '`state`: the derived state machine of the view''s subject entity: `[*] -->` the initial state, one `from --> to : trigger [guard]` line per transition. An authored state view selects the entity whose machine it shows ([derivation](./model/state-machine.md#derivation)). E.g.:'
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `state` | one entity | the subject''s derived [state machine](./state-machine.md) | states (on the subject) |'

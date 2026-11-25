@@ -1741,3 +1741,7 @@ Reconciled bottom-up grouping with the GC cone gate. The existing Levels require
 ### Generation 1014
 
 Reconciled the scheduling requirement against the qualified GC cone gate and preserved the executor concurrency limit. The exact current quote stays on the existing requirement. The section is covered, with five expected statement-dependent verdict expiries and all other 16,315 prior decisions intact. All five readiness summaries now have their matching sources and requirements. Tier 2 resumes.
+
+### Generation 1015
+
+Merged the state-view subject duplicate into m8xn and the query-curation duplicate into 6fwh. Both surviving statements and all four exact source quotes were preserved, with two redirects. Eleven verdicts involving absorbed IDs and two affected entity reviews expired. All 16,304 surviving pair files were byte-identical. Both exact pairs fit together. Preview took 11.34 s, admission 11.57 s, and checkpoint 35.04 s. The staged journal reached 53.5 MB and compacted to 1,112 bytes. No overwrite or conflict was reported.

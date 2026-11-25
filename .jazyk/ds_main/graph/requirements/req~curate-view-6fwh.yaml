@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/goals/curate-view.md
   section: /the-curate-view-goal
   quote: Review an authored structural diagram's query matches. The query already expands membership at commit. The model keeps each matched entity or excludes it with a reason. No query creates a diagram.
+- doc: docs/compiler/model/view.md
+  section: /authored-diagrams/membership
+  quote: Queries expand only an existing authored node. Query matches ask curate-view for judgment.

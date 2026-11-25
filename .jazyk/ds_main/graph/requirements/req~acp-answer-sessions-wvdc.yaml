@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:acp-answer-sessions-wvdc
-statement: A non-edit reply arriving outside chat opens a focused answer session with the diagnostic, related context and human reply. Persistent answer status moves from handling to handled or failed.
+statement: A non-edit reply arriving outside chat gets a focused answer session with the diagnostic, related context, and human reply. Recording the reply sets persistent answer status to handling. The status moves to handled or failed when the session finishes.
 entities:
 - ent:acp-agent
 - ent:session
@@ -14,6 +14,6 @@ sources:
     the answer, the same shape as a worker session: the `chat` serving injected, the
     prompt carrying the diagnostic, the loaded set for its subjects, the question, and
     the human's reply, with the contract to act on the reply and then resolve or
-    re-prompt the diagnostic. The `answer.status` on the node moves `handling` on spawn
-    and `handled` or `failed` when the session lands, so every frontend shows the same
-    progress from the store.
+    re-prompt the diagnostic. Recording the reply sets `answer.status` to `handling`.
+    The status moves to `handled` or `failed` when the session lands. Every frontend
+    reads its progress from the store.

@@ -953,3 +953,7 @@ Reviewed Grouping and Language Server together, leaving Jazyk open. Grouping nee
 ### Generation 823
 
 Corrected the ACP answer lifecycle in prose and on `q2fw` with one `revise_requirement` dual write. The implementation records the human reply as `handling`, and answer goal derivation excludes a diagnostic as soon as it has an answer. The browser still runs handling in its next build. The saved statement and quote preserve the same requirement ID and entity refs. The 13.14 s edit expired 14 decisions whose old hash named this requirement, preserved every other pair byte, and refreshed the existing Build and Session review hashes. The initial verifier used the wrong source file path. Corrected the read-only check against the actual saved path without replaying the edit.
+
+### Generation 824
+
+Aligned the neighboring ACP status paragraph and `wvdc` with the same implementation. Recording the non-edit reply persists `handling` immediately. A handling session finishes the status as `handled` or `failed`. The 14.03 s dual write preserved the requirement ID and entity refs and refreshed the Session review hash. Fourteen remaining pair decisions with the old statement hash expired. The shared `q2fw` pair had already expired at g823. The revision also clears the old Diagnostic word-match exclusion for this exact changed requirement. The original postflight flagged that additional effect, and a read-only follow-up verified it was the only changed entity field. No replay was needed. The two edits preserved every other prior pair decision.

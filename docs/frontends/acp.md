@@ -631,9 +631,9 @@ need a model when they are not suggested edits. Jazyk spawns one focused session
 the answer, the same shape as a worker session: the `chat` serving injected, the
 prompt carrying the diagnostic, the loaded set for its subjects, the question, and
 the human's reply, with the contract to act on the reply and then resolve or
-re-prompt the diagnostic. The `answer.status` on the node moves `handling` on spawn
-and `handled` or `failed` when the session lands, so every frontend shows the same
-progress from the store. Recording a human reply resolves the `answer` goal.
+re-prompt the diagnostic. Recording the reply sets `answer.status` to `handling`.
+The status moves to `handled` or `failed` when the session lands. Every frontend
+reads its progress from the store. Recording a human reply resolves the `answer` goal.
 A browser tab runs the handling session in its next build
 ([the Inbox in a tab](./wasm.md#the-inbox)).
 

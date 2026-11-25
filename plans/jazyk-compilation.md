@@ -1641,3 +1641,7 @@ Placed both exact Reconcile Section Gate sources on the existing requirements. O
 ### Generation 989
 
 Recorded the exact attached-quote coverage technique on the existing Gate requirement. The precise statement now distinguishes quote reaffirmation, statement revision, and section coverage. Both current exact quotes stayed put. The source-replacement requirement stayed byte-identical. Only the changed statement, section coverage, and its 13 dependent pair records changed. All 16,082 surviving pair verdicts were preserved.
+
+### Generation 990
+
+Recorded the exact Requirement Identity duties for first-source placement and word-only exclusions during requirement merges. Added two stable source-backed obligations and restored Identity section coverage. All eight existing Identity requirements and 16,082 prior pair decisions stayed intact. The combined release’s prose and graph follow-through is complete. Tier 2 is ready again.

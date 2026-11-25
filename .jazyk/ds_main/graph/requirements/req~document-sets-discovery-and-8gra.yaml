@@ -4,6 +4,7 @@ id: req:document-sets-discovery-and-8gra
 statement: When modern config is absent, read legacy paths only as Add document set suggestions. Persist only a deliberate typed save, never use root config as runtime configuration.
 entities:
 - ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/discovery-and-opening

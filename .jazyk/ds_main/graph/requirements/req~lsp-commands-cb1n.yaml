@@ -4,6 +4,7 @@ id: req:lsp-commands-cb1n
 statement: Compile selects exactly one document set. Omitting setId is valid only with one set; multi-set omissions refuse without starting. The reply immediately identifies the selected set.
 entities:
 - ent:language-server
+- ent:document-set
 sources:
 - doc: docs/frontends/lsp.md
   section: /lsp/commands

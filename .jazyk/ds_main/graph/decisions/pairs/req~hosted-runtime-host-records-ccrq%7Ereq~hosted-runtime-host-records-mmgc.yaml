@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-host-records-ccrq~req:hosted-runtime-host-records-mmgc
+verdict: consistent
+statements:
+  req:hosted-runtime-host-records-ccrq: f5a840b331660072
+  req:hosted-runtime-host-records-mmgc: 2a43b9e07fa9164d

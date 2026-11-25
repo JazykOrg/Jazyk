@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-models-and-events-fptp~req:project-settings-native-tool-cgf1
+verdict: consistent
+statements:
+  req:hosted-runtime-models-and-events-fptp: 76fbfb991513c7cb
+  req:project-settings-native-tool-cgf1: 96822e502297bef9

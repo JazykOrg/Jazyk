@@ -1499,3 +1499,7 @@ Reconciled both Abstract Entity sections under their existing IDs. The general a
 ### Generation 954
 
 Attached the exact Diagram Coverage Readiness paragraph to the existing tier requirement and covered the new section. This finishes the five-section reconciliation for the readiness fix. The requirement statement and its prior tier table source stayed intact. The 26.05 s checkpoint changed only the requirement and section coverage files, preserved all 15,629 prior pair decisions, and reported no notice or overwrite. The worker recovered its original receipt after its preflight expected an added-lines field on a new section.
+
+### Generation 955
+
+Recorded 52 Compiler, Reconciler, MCP, and task runtime verdicts against 65 live requirements and 66 exact source quotes. Six substantive holds stayed out. Preview took 10.31 s, opening 9.06 s and staging 0.30 s. The checkpoint added only the expected pair files and preserved all prior records.

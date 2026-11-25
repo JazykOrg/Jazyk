@@ -739,3 +739,7 @@ Placed the corrected failed-goal scope quote on `46c3` with reevaluation request
 ### Generation 772
 
 Placed the revised Diagrams Levels quote on `8y7q`, keeping the navigation statement and every prior decision. The original source and current excerpt matched the exact alignment package. The 36.98 s checkpoint changed only that requirement shard and left the section pending for reevaluation.
+
+### Generation 773
+
+Reaffirmed the navigation statement on `8y7q` and attached the exact optional-diagram sentence to existing level requirement `6twp`. This keeps the prior level source and both statements. Coverage and the companion source were the only saved differences. The exact 43.06 s checkpoint occurred during concurrent release validation, and preserved all prior decisions with no notices or overwrites.

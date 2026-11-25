@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/concepts/levels.md
   section: /levels
   quote: Each level can have authored diagrams describing its entities and behavior. Digging into an entity shows the level below it.
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/levels
+  quote: Each level can have authored diagrams.

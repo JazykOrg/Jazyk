@@ -709,3 +709,7 @@ Consolidated `ebbx` into `ecrf` for inline-claim rollback and retained earlier s
 ### Generation 765
 
 Recorded 33 Diagnostic and Build pair judgments after checking 45 live endpoints and their exact source evidence. Reserved all changed check-list endpoints, remaining substantive comparisons, and the Scheduler review requirements. Exact preview took 11.03 s, opening 10.21 s, settlement 0.34 s, and checkpoint 22.83 s. The graph delta was exactly 33 added verdict shards with no conflict or overwrite.
+
+### Generation 766
+
+Recorded 57 exact Graph Store compatibility judgments after verifying 64 live endpoints. Six substantive overlaps stayed open, including the failed-goal documentation discrepancy. Preview took 11.23 s, opening 12.93 s, settlement 0.31 s, and checkpoint 24.39 s. Replay preserved every prior file and added exactly the 57 pair records. No overwrites or notices.

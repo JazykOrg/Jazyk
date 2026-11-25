@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-fmwr~req:reconciler-fan-out-nrw3
+verdict: consistent
+statements:
+  req:graph-change-records-fmwr: 52ad1a014a9ea7a5
+  req:reconciler-fan-out-nrw3: 52e31637483d1274

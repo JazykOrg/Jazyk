@@ -727,3 +727,7 @@ Reviewed Scheduler against 15 attached requirements, five candidate references, 
 The Graph overview now restricts `goal-failed` suspension to the matching goal and links to the existing evidence-reopening rules. The implementation already matches by goal ID and reevaluates failure evidence, so this is a documentation and graph correction. Diagrams now says each containment level can have authored diagrams and preserves drill-down navigation. This matches Level views and the existing no-automatic-view behavior. Both edits used guarded exact document writes.
 
 I had held the immediate failed-goal comparison without reserving its requirement endpoint. Five other `46c3` judgments landed before the corrected wording, so the upcoming statement update will expire those five and six older records. Future wave reservations will cover every endpoint scheduled for a statement revision before admitting compatible siblings.
+
+### Generation 770
+
+Released the two exact document corrections after verifying the board had only the two expected placements and two reconciliation targets. The first alignment opening advanced g768 to the previewed g770. Its deterministic intake changed only the Graph and Diagrams source YAML records.

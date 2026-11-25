@@ -1321,8 +1321,9 @@ sections:
       `lookalikes/<a~b>` with its score. A human edit through a dual write or an accepted
       ratification writes the entity's review the same way: the person reviewed it. A goal a
       session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
-      target, and the reconciler derives no goal on a target with an open `goal-failed`
-      diagnostic until a person answers or resolves it.
+      target. The diagnostic blocks the matching goal while the failure stands. A person
+      can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
+      under [parked and failed](./reconciler.md#parked-and-failed).
 
       An accepted pair judgment writes the exact pair's verdict even if the pair
       leaves the current ranking by commit time. Ranking changes only affect which
@@ -1335,7 +1336,7 @@ sections:
       Decisions on the survivor remain valid when both endpoint statements still
       match. A decision on the absorbed requirement is never retargeted to the
       survivor. The resulting pair needs its own judgment if eligible.
-    hash: 16d1b6fcc289f15a
+    hash: 561142fa701c413d
   /graph-store/what-needs-building/change-records/code-block-1:
     title: yaml
     kind: code-block
@@ -1467,7 +1468,3 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
-  /graph-store/what-needs-building/change-records:
-    state: covered
-    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
-    claimedBy: g724

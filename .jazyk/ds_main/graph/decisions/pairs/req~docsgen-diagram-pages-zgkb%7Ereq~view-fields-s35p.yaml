@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-diagram-pages-zgkb~req:view-fields-s35p
+verdict: consistent
+statements:
+  req:docsgen-diagram-pages-zgkb: e29c1ce8d4df825d
+  req:view-fields-s35p: 65cff33c67c4f82b

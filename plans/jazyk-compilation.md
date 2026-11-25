@@ -1789,3 +1789,7 @@ Recorded 41 ACP and frontend judgments against 60 exact requirements. Two indepe
 ### Generation 1026
 
 Recorded 35 compiler and benchmark scope judgments against 42 exact requirements. Combined the independently vetted engine and benchmark tasks after intersecting exact readiness and reserving peer endpoints. The original sealed roster was preserved. Checkpoint took 34.90 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1027
+
+Recorded 20 entity reference frontier judgments against 26 exact requirements. Twenty exact judgments shared one scope. The first settle call accepted nineteen. The worker fixed only the refused justification and verified all outcomes on the same durable receipt. The original sealed roster was preserved. Checkpoint took 39.32 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

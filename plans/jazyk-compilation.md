@@ -1431,3 +1431,7 @@ Reviewed Generation against 247 exact quotes and added six references for releas
 ### Failed-goal scope correction after generation 937
 
 Corrected the Reconciler summary to match the goal-specific failure rule already recorded in Graph Store and the detailed Reconciler section. The board matches failed entries by goal ID and checks whether the failure still applies to current evidence. The existing failed placement and abstraction tests passed in the validated binary suite. The guarded MCP edit changed one paragraph. The source and statement for the existing summary requirement need reconciliation.
+
+### Generation 939
+
+Released the Reconciler correction and verified intake changed only its Change records section. The single placement opened for the existing failed-goal summary source. The new exact quote was staged with reevaluation requested, with all other sections and graph files preserved.

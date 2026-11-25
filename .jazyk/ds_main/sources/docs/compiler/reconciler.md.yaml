@@ -447,9 +447,9 @@ sections:
       | `lookalike` | entity pair | the name index over the threshold, no `lookalikes/` decision at or above the score | `dedupe-candidates` |
       | `query-match` | view | the view's query against its `curation/` decision | `curate-view` |
 
-      No goal derives on a target an open `goal-failed` diagnostic names
-      ([parked and failed](#parked-and-failed)): the derivation keeps the finding and renders
-      the goal `blocked {on: goal-failed}`.
+      An open `goal-failed` diagnostic blocks the matching goal kind on its named target
+      while the failure still applies ([parked and failed](#parked-and-failed)). The board
+      retains the finding and shows that goal `blocked {on: goal-failed}`.
 
       `via` names how dirtiness reached the subject. The set is closed here, and every goal
       page draws its values from it:
@@ -491,7 +491,7 @@ sections:
       A `failing` row (a `fail` verdict on implementing files) is a finding for the author,
       a diagnostic and never a goal. `reconcile-section` also derives from coverage: every
       section with a body of its own whose coverage is `unprocessed`.
-    hash: ef29c0d8fc522d5d
+    hash: 98f353f371e0b18c
   /reconciler/goal-derivation/code-block-1:
     title: yaml
     kind: code-block
@@ -1151,10 +1151,6 @@ coverage:
     state: covered
     note: Quoted obligations cover deterministic reconciliation, its dirty inputs and goal representation. The YAML example illustrates goal shape.
     claimedBy: g78
-  /reconciler/goal-derivation/change-records:
-    state: covered
-    note: Quoted requirements cover the active registry, computed findings and recorded evidence, or ordered judgment candidates.
-    claimedBy: g81
   /reconciler/goal-derivation/fan-out:
     state: covered
     note: Quoted claims cover the normative scheduling and goal catalog rules in the section.

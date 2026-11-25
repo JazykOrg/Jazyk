@@ -949,3 +949,7 @@ Recorded 62 Session and Split View judgments across 51 live requirement tuples. 
 ### Generation 822
 
 Reviewed Grouping and Language Server together, leaving Jazyk open. Grouping needed no fact edits. Language Server gained one exact secondary reference, and both reviews saved. A proactive same-owner refresh took 0.34 s, readback 0.19 s, and partial checkpoint 28.07 s. Verified three changed paths and all 13,518 prior decision hashes unchanged, with no overwrite, conflict, or recovery warning. Generations 820 through 822 recorded 122 more pair judgments and two entity reviews.
+
+### Generation 823
+
+Corrected the ACP answer lifecycle in prose and on `q2fw` with one `revise_requirement` dual write. The implementation records the human reply as `handling`, and answer goal derivation excludes a diagnostic as soon as it has an answer. The browser still runs handling in its next build. The saved statement and quote preserve the same requirement ID and entity refs. The 13.14 s edit expired 14 decisions whose old hash named this requirement, preserved every other pair byte, and refreshed the existing Build and Session review hashes. The initial verifier used the wrong source file path. Corrected the read-only check against the actual saved path without replaying the edit.

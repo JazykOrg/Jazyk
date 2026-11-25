@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-x3bw~req:gen-rows-recorded-over-an-open-4vz5
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-x3bw: 5780200d8edab1bb
+  req:gen-rows-recorded-over-an-open-4vz5: 4813586af3b47d61

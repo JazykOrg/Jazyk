@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-r3w1~req:gen-file-ownership-and-gswn
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-r3w1: 901433ec23318f99
+  req:gen-file-ownership-and-gswn: 9899aabefa9c7ee8

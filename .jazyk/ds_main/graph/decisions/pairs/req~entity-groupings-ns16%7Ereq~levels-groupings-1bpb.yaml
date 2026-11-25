@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-groupings-ns16~req:levels-groupings-1bpb
+verdict: consistent
+statements:
+  req:entity-groupings-ns16: afb923d1fd7cd4de
+  req:levels-groupings-1bpb: d7b65145f6e72862

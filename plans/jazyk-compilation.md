@@ -1459,3 +1459,7 @@ Reviewed Compiler and Documentation together against 139 exact source quotes. Ad
 ### Generation 945
 
 Recorded 58 Compiler, Reconciler, and Task Runtime verdicts against 50 live endpoint records. Three substantive overlaps and ten deferred comparisons stayed out. The checkpoint added only the 58 expected files and preserved all prior graph records, with no overwrite or notice.
+
+### Generation 946
+
+Recorded 60 Generation, Docsgen, and retrieval verdicts against 75 verified live endpoints. The built-output test duty and named written-artifact tracking remain separate. The recovered scope added exactly 60 new files and preserved every prior record.

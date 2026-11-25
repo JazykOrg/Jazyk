@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-plans-1m6g~req:bind-the-unclaimed-report-9vs7
+verdict: consistent
+statements:
+  req:acp-plans-1m6g: 067c2045c6b4a240
+  req:bind-the-unclaimed-report-9vs7: 51bc526a0fd60a0c

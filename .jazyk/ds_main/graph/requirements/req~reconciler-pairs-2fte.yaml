@@ -35,3 +35,9 @@ sources:
     Decisions on the survivor remain valid when both endpoint statements still
     match. A decision on the absorbed requirement is never retargeted to the
     survivor. The resulting pair needs its own judgment if eligible.
+- doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: |-
+    [Pair decisions](../graph.md#change-records)
+      remain tied to their exact live endpoints. A merge preserves valid decisions already
+      recorded for the survivor. Decisions on the absorbed requirement expire.

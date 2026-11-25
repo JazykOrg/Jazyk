@@ -234,6 +234,10 @@ coverage:
     state: covered
     note: Requirement model behavior covered by verbatim sources for req:requirement-fields-taxk, req:model-provenance-cxrd, req:requirement-fields-nrxk, req:requirement-fields-95ks.
     claimedBy: g240
+  /requirement/identity:
+    state: covered
+    note: Exact quotes cover the revised source and preserve the existing obligations where they recur.
+    claimedBy: g756
   /requirement/observable-criteria:
     state: covered
     note: Requirement model behavior covered by verbatim sources for req:requirement-observable-criteria-mqq8.

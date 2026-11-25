@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:requirement-identity-msf4~req:requirement-observable-criteria-mqq8
-verdict: consistent
-statements:
-  req:requirement-identity-msf4: 2c256aedfe1ff2ad
-  req:requirement-observable-criteria-mqq8: 2a2cf5bb3fdbe0c1

@@ -669,3 +669,7 @@ Reconciled Created when and Gate on `nzzt`, `n7y0`, and `bpqb`. The changes keep
 ### Generation 755
 
 Added `jt71` for the single receipt-bearing fresh MCP event, receipt-backed resume, subsequent event appends, and quiet openings without staged targets. The exact Folder paragraph and coverage committed in 32.52 s. Although the scheduler repacked the numeric batch label during the parallel opening, the named section stayed exact. Replay from g753 preserved all prior requirements and judgments, with no changes to persisted entity shards, overwrites or notices.
+
+### Generation 756
+
+Reconciled Requirement identity on `msf4` and attached the exact pair retention wording to existing requirement `2fte`. The latter keeps its statement and all three previous sources. Broad merge, redirect, and evidence duties remain on `msf4`. The 32.34 s checkpoint invalidated precisely the seven previous judgments on the revised statement. No overwrites, notices, or additional graph-file changes. The four changed documents have now completed five placements and five reconciled sections on the combined binary.

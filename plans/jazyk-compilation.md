@@ -1427,3 +1427,7 @@ Recorded 49 Generation and Verify verdicts across 55 verified live endpoints. Th
 ### Generation 937
 
 Reviewed Generation against 247 exact quotes and added six references for releases, executors, file handling, session packages, recovery, and invented-choice reporting. The extra document references moved the existing Documentation Generation lookalike score from 0.57 to 0.55. The two entities remain separate based on their distinct obligations. The checkpoint saved six reference edits, one score refresh, and one review, preserving all other decisions. Compiler and Documentation are still open.
+
+### Failed-goal scope correction after generation 937
+
+Corrected the Reconciler summary to match the goal-specific failure rule already recorded in Graph Store and the detailed Reconciler section. The board matches failed entries by goal ID and checks whether the failure still applies to current evidence. The existing failed placement and abstraction tests passed in the validated binary suite. The guarded MCP edit changed one paragraph. The source and statement for the existing summary requirement need reconciliation.

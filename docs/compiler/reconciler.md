@@ -202,9 +202,9 @@ The kinds, what each is computed from, and what derives from it:
 | `lookalike` | entity pair | the name index over the threshold, no `lookalikes/` decision at or above the score | `dedupe-candidates` |
 | `query-match` | view | the view's query against its `curation/` decision | `curate-view` |
 
-No goal derives on a target an open `goal-failed` diagnostic names
-([parked and failed](#parked-and-failed)): the derivation keeps the finding and renders
-the goal `blocked {on: goal-failed}`.
+An open `goal-failed` diagnostic blocks the matching goal kind on its named target
+while the failure still applies ([parked and failed](#parked-and-failed)). The board
+retains the finding and shows that goal `blocked {on: goal-failed}`.
 
 `via` names how dirtiness reached the subject. The set is closed here, and every goal
 page draws its values from it:

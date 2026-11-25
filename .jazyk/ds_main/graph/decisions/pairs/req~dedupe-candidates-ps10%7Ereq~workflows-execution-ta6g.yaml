@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-ps10~req:workflows-execution-ta6g
+verdict: consistent
+statements:
+  req:dedupe-candidates-ps10: e24e5848db11eb7f
+  req:workflows-execution-ta6g: 82e193537d78eb07

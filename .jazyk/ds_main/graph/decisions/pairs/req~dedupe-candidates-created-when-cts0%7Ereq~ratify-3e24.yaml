@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-created-when-cts0~req:ratify-3e24
+verdict: consistent
+statements:
+  req:dedupe-candidates-created-when-cts0: e4d650966adf0c11
+  req:ratify-3e24: f6d74b6a11cda773

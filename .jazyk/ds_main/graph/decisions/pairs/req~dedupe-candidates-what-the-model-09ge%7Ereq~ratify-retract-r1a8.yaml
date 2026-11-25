@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-what-the-model-09ge~req:ratify-retract-r1a8
+verdict: consistent
+statements:
+  req:dedupe-candidates-what-the-model-09ge: e976faab68835962
+  req:ratify-retract-r1a8: 115e24c7f8fdef84

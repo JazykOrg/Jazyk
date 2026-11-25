@@ -1645,3 +1645,7 @@ Recorded the exact attached-quote coverage technique on the existing Gate requir
 ### Generation 990
 
 Recorded the exact Requirement Identity duties for first-source placement and word-only exclusions during requirement merges. Added two stable source-backed obligations and restored Identity section coverage. All eight existing Identity requirements and 16,082 prior pair decisions stayed intact. The combined release’s prose and graph follow-through is complete. Tier 2 is ready again.
+
+### Generation 991
+
+Recorded 28 entity deduplication and related workflow verdicts against 30 verified requirements. One uncertain duplicate-diagnostic overlap stayed open. The checkpoint preserved every prior graph record and reported no overwrite or conflict.

@@ -1,0 +1,4 @@
+# Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/review.json
+id: ent:garbage-collection-goal
+facts: d3ce9a4c813ee541

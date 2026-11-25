@@ -4,6 +4,7 @@ id: req:docsgen-level-pages-261n
 statement: Generated level pages cover every nonempty containment level, including single-child levels, and show breadcrumb, definition and child links without a diagram.
 entities:
 - ent:documentation-generation
+- ent:containment-level
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/level-pages

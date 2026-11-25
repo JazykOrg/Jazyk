@@ -4,6 +4,7 @@ id: req:docsgen-entity-cards-1yr3
 statement: Cards preserve children, level links and relationship summaries without an authored diagram. A card marks a leaf only when the entity lacks children.
 entities:
 - ent:documentation-generation
+- ent:diagram
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/entity-cards

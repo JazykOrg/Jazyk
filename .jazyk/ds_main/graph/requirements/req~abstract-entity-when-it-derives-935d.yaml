@@ -4,6 +4,7 @@ id: req:abstract-entity-when-it-derives-935d
 statement: Fan-out counts direct children or parentless entities in a scope against soft nine and hard fifteen, deriving optional and mandatory work respectively and ending it below soft. It targets the parent or a stable scope root; the cone is the subtree or whole scope, and readiness follows the GC gating rule for open or parked compile blockers. Leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review afterward.
 entities:
 - ent:grouping
+- ent:containment-level
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives

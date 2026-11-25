@@ -4,6 +4,7 @@ id: req:entity-containment-4x2m
 statement: A node's level is its direct children. A scope root contains the parentless entities of the scope and uses scope:<scope> in goal or view targets.
 entities:
 - ent:entity
+- ent:containment-level
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/containment

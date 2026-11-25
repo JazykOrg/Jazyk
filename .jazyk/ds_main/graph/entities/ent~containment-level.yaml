@@ -12,6 +12,9 @@ not_about:
 - req:decompile-inventory-1b3g
 - req:diagrams-drill-down-gdd9
 - req:diagrams-lifting-and-collapse-ccnd
+- req:docsgen-entity-cards-1yr3
+- req:docsgen-the-requirements-28f0
+- req:entity-containment-vrpa
 parent: ent:entity
 mentions:
 - doc: docs/compiler/concepts/levels.md

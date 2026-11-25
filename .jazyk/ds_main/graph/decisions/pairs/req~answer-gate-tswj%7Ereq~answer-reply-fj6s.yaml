@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-gate-tswj~req:answer-reply-fj6s
-verdict: consistent
-statements:
-  req:answer-gate-tswj: 8fc0075ca20c005f
-  req:answer-reply-fj6s: 45a09ed5a7a2f346

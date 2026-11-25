@@ -331,6 +331,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g353
+  /the-answer-goal/gate:
+    state: covered
+    note: The existing requirements quote the changed lines and record current answer routing and status.
+    claimedBy: g1051
   /the-answer-goal/hints:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
@@ -347,6 +351,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g359
+  /the-answer-goal/the-human-path/reply:
+    state: covered
+    note: The existing requirements quote the changed lines and record current answer routing and status.
+    claimedBy: g1051
   /the-answer-goal/tools:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.

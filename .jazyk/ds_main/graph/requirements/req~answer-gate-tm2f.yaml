@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-gate-tm2f
-statement: Apply edit options atomically on answer; handle non-edit replies separately. A failed handler leaves failed status and error without rederiving the goal. A rerun uses the saved reply.
+statement: Apply edit options atomically on answer and route non-edit replies through conversation handling or an answer session. A failed standalone session records failed status and its error without reopening the answer goal. A rerun uses the saved reply.
 entities:
 - ent:jazyk
 sources:

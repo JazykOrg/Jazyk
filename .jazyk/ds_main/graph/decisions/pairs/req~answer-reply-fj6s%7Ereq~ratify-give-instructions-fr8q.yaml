@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-reply-fj6s~req:ratify-give-instructions-fr8q
-verdict: consistent
-statements:
-  req:answer-reply-fj6s: 45a09ed5a7a2f346
-  req:ratify-give-instructions-fr8q: 516a9f3f65317bff

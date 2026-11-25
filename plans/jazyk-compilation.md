@@ -1885,3 +1885,7 @@ Placed 1 exact revised source anchors in docs/compiler/model/diagnostic.md on th
 ### Generation 1050
 
 Reconciled 1 existing requirements in docs/frontends/acp.md and restored coverage in 1 exact sections. Preserved the original IDs, roles and ordered exact quotes. The new statements distinguish accepted active conversation input from standalone handling and its terminal status. Expired 22 statement-dependent judgments and preserved the other 16,569.
+
+### Generation 1051
+
+Reconciled 3 existing requirements in docs/compiler/goals/answer.md and restored coverage in 2 exact sections. Preserved the original IDs, roles and ordered exact quotes. The new statements distinguish accepted active conversation input from standalone handling and its terminal status. Expired 62 statement-dependent judgments and preserved the other 16,507.

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-reply-eb1k
-statement: Record non-edit replies as handling and close the goal. Chat agents act with serving tools and resolve or re-prompt. Other frontends use a dedicated answer session with diagnostic, question, reply and subjects. It has no goal batch/tools and follows ordinary commit rules; the saved answer is its cause.
+statement: Record non-edit replies as handling and close the goal. Chat agents act through their tools and resolve or re-prompt. A native reply without a chat handler or accepted ordered input to a named active conversation uses a standalone session with diagnostic, question, reply and subjects. It follows ordinary commit rules without a goal batch or goal tools and uses the saved answer as its cause.
 entities:
 - ent:jazyk
 - ent:diagnostic

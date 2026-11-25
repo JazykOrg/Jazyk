@@ -171,3 +171,7 @@ coverage:
     state: covered
     note: The section records the executable benchmark requirements. JSON and shell snippets illustrate their schema and commands without requiring the example IDs, names or file paths.
     claimedBy: g727
+  /decision-only-checkpoint-benchmark/what-each-trial-measures:
+    state: covered
+    note: The section records the executable benchmark requirements. JSON and shell snippets illustrate their schema and commands without requiring the example IDs, names or file paths.
+    claimedBy: g731

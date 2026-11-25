@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-vjma
+statement: The zero-outcome control times the empty-checkpoint refusal then abandons the batch, proving that generation, decisions, journal files and ready goals are unchanged.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    - **0 outcomes.** Claim the same batch, skip `settle_pairs`, and time the expected
+      `empty-checkpoint` refusal from `done(checkpoint: true)`. Abandon the unchanged
+      batch outside the timed calls. The control requires unchanged generation, pair
+      decisions, journal files, and ready goal IDs. Its `done` duration measures a
+      rejected no-op request.

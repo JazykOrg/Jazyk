@@ -1,0 +1,12 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-6b66
+statement: The checkpoint benchmark has a local Python test command that exercises the runner over stdio against test doubles.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    Run the lightweight tests with `python3 -B scripts/benchmark-review-checkpoint.test.py`.
+    The tests exercise the runner against local stdio test doubles.

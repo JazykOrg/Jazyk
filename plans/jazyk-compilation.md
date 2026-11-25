@@ -557,3 +557,7 @@ Reconciled the blob-prompt predicate as `ba37` with its exact three-line quote. 
 ### Generation 730
 
 Reconciled Control Plane persisted work. The original requirement now includes the native compact lease while retaining the hosted and browser persistence distinctions. Exact coverage and adjacent requirements verified. The g726 batch replayed in 34.03 s without overwrite or notice. Five verdicts touching the revised statement expired, with all 11,159 other pair hashes preserved.
+
+### Generation 731
+
+Completed the checkpoint benchmark document. Recorded seven sourced duties for control and committed trial counts, timed round trips, peer staging, independent durable verification, phase tracing, and local tests. Verified every new quote and all retained decisions. The checkpoint took 35.25 s.

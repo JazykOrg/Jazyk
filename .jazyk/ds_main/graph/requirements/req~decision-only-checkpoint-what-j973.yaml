@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-what-j973
+statement: A fresh serving verifies exact ready goal changes, durable verdict keys and hashes, and exact journal evidence. All samples must match semantically, and the report identifies binary, snapshot and outcome digests.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    After the measured process exits, a fresh serving reads the ready goal IDs from the
+    trial's disk state. The benchmark compares the initial and final ready IDs across
+    binaries, verifies that settled goals disappeared, and checks the exact durable
+    pair identities, `consistent` verdicts, and both statement hashes. It checks the
+    journal's exact goal IDs, justifications, and evidence. The report fails on any
+    semantic mismatch, including a mismatch between repetitions. Binary SHA-256s and
+    snapshot and outcome fingerprints identify the inputs to the comparison.

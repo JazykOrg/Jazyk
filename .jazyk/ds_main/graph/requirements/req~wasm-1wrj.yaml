@@ -4,6 +4,7 @@ id: req:wasm-1wrj
 statement: The wasm32 compiler library shares graph, reconciler, board, goals, tools and MCP serving with native execution. This repository owns the portable engine and its JavaScript bridge.
 entities:
 - ent:browser-backend
+- ent:reconciler
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend

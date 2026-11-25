@@ -689,3 +689,7 @@ Recorded 52 Graph Store pair judgments after verifying 69 endpoints and excludin
 ### Generation 760
 
 Recorded 18 Browser judgments, with eight source-checked pairs sharing `wasm-1wrj` held for the concurrent Reconciler review. The exact preview checked 26 endpoints in 9.98 s, opening took 10.46 s, and settlement took 0.31 s. After a same-owner refresh, the 26.54 s checkpoint replayed from g757 and verified 18 new shards with all 15,506 prior graph, source, and ledger hashes unchanged. The three independent pair lanes saved 125 judgments in this wave.
+
+### Generation 761
+
+Reviewed Reconciler against 220 attached requirements, 233 exact quotes, and the current lint rule. Added supported secondary Reconciler references to `2am8`, `2zar`, and `1wrj`, preserving their leads, statements, and quote anchors. The exact opening contained four entity reviews. The checkpoint saved only Reconciler in 22.39 s after replay from g757, leaving Requirement, Scheduler, and Semantic Graph open. All 11,652 previous decision hashes were preserved and no recovery warning, notice or overwrite occurred.

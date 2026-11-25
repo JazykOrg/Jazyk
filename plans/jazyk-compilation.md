@@ -1323,3 +1323,7 @@ Consolidated two source-confirmed duplicate requirements in one exact MCP scope.
 ### Generation 912
 
 Recorded 49 Graph Store, hosted graph proof, and requirement source and sweep judgments. Rechecked 46 exact live endpoints and kept two potential duplicate pairs open. Preview took 19.73 s, opening 27.58 s, and settlement 0.42 s. The checkpoint added exactly 49 decision files and retained every prior graph file. Post-commit board computation took 31.51 s, the main cost between the durable checkpoint and the response.
+
+### Generation 913
+
+Recorded 48 Renderer, diagram, and criteria judgments across 68 live requirement records. The 23.52 s preview and 23.00 s opening returned the full exact scope. Settlement took 0.44 s. Seven possible overlaps stayed open. The 40.32 s checkpoint rebased from g911 and added exactly 48 decision files. All prior graph, source, and ledger files stayed unchanged, with no overwrites or notices.

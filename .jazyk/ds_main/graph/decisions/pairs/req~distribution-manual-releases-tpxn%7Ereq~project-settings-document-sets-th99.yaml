@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-manual-releases-tpxn~req:project-settings-document-sets-th99
+verdict: consistent
+statements:
+  req:distribution-manual-releases-tpxn: b29d82a13449fdeb
+  req:project-settings-document-sets-th99: 4174f87464f95cbf

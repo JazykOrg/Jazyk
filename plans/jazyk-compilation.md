@@ -735,3 +735,7 @@ Released the two exact document corrections after verifying the board had only t
 ### Generation 771
 
 Placed the corrected failed-goal scope quote on `46c3` with reevaluation requested, retaining its statement and all eleven existing pair decisions. The 35.72 s checkpoint expired the Reconciler entity review because its fact hash includes exact requirement sources, and opened a fresh review. All other graph and decision files stayed unchanged. The verifier was corrected after checking the saved receipt and the source-inclusive hash rule.
+
+### Generation 772
+
+Placed the revised Diagrams Levels quote on `8y7q`, keeping the navigation statement and every prior decision. The original source and current excerpt matched the exact alignment package. The 36.98 s checkpoint changed only that requirement shard and left the section pending for reevaluation.

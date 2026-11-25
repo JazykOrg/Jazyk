@@ -8,4 +8,7 @@ entities:
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/levels
-  quote: Each level gets its own diagrams, and digging into a member shows the level below it ([drill-down](./concepts/levels.md#drill-down)).
+  quote: |-
+    Each level can have authored diagrams.
+    Opening a diagram member shows the level below it
+    ([drill-down](./concepts/levels.md#drill-down)).

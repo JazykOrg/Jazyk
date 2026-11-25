@@ -1195,3 +1195,7 @@ Changed the MCP guide to select HTTP by the agent's advertised `mcpCapabilities.
 ### Generation 880
 
 The transport correction produced one placement and one section reconciliation. The placement covers the existing `sw8p` anchor. Released compilation and opened the exact named placement in 16.14 s. Intake changed only the MCP source metadata file. The exact revised quote is staged for reevaluation and the requirement has not changed yet.
+
+### Generation 881
+
+Placed the exact transport quote under `sw8p` with reevaluation pending. The 34.68 s checkpoint changed only that source quote. The existing statement, the separate ACP transport requirement, and all 14,005 pair hashes remained unchanged. No overwrite or notice occurred.

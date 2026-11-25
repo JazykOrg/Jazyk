@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-gate-7g28~req:bind-when-binding-runs-mf83
-verdict: consistent
-statements:
-  req:bind-gate-7g28: 3862c54ed1a38518
-  req:bind-when-binding-runs-mf83: 3676b0046ad0ec0d

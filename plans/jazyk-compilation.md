@@ -1243,3 +1243,7 @@ Reviewed Relationship and Requirement. Added three source-backed secondary refer
 ### Generation 892
 
 Consolidated the summary of recurring-goal parking into the precise per-build second-cycle rule. The surviving `0n2a` statement and both exact source locations are retained, and `d5et` redirects to it. The 27.97 s checkpoint retired two absorbed verdicts and the Build review. All 14,252 other pair decisions, including six survivor verdicts, remained byte-identical. No overwrite or notice occurred.
+
+### Generation 893
+
+Clarified the existing binding completion requirement. Opening can inspect an unbound requirement, as exercised by the passing `chat_release_unblocks_binding_and_empty_generation_names_prerequisites` test. The current ledger row is the resolution gate. The revised `7g28` statement retains the exact hash check, current Source scope, test artifact and selector checks, and LLM criteria-file rule. Existing prose and implementation agree. The 27.09 s graph transaction preserved the requirement ID, exact source, and Binding entity. Verified only the statement and 20 dependent pair decisions changed, with all 18,153 other files unchanged.

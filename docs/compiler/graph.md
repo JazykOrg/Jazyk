@@ -636,6 +636,10 @@ subject, and the evidence, which becomes the goal's `change`. Findings without a
 local commit cause are re-derived in memory. Open records caused by local commits
 persist in `local/run.yaml`.
 
+Each `threshold-crossed` record names one limit on its subject. The limit is part
+of the record identity. Refreshing or clearing one crossing leaves the records
+for the subject's other limits intact.
+
 ```yaml
 kind: section-dirty
 subject: docs/system.md#/platform

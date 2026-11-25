@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-additional-package-t81w~req:document-sets-api-and-agents-hjwm
+verdict: consistent
+statements:
+  req:distribution-additional-package-t81w: c7f6d55f585a30e8
+  req:document-sets-api-and-agents-hjwm: f8542c045a68dd7b

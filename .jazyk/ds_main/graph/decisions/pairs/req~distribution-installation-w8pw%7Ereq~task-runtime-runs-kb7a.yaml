@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-installation-w8pw~req:task-runtime-runs-kb7a
+verdict: consistent
+statements:
+  req:distribution-installation-w8pw: 6ce42e609e5f6388
+  req:task-runtime-runs-kb7a: 0efd35cfc4005888

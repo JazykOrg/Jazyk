@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-editor-adapters-njkw~req:distribution-versions-tcxe
+verdict: consistent
+statements:
+  req:distribution-editor-adapters-njkw: 4f5768ea33728aab
+  req:distribution-versions-tcxe: c8da9a2b2ee3c8dc

@@ -925,3 +925,7 @@ Recorded 57 Benchmark Ranking, Placement, and Settings judgments after auditing 
 ### Generation 816
 
 Recorded 45 Reconciler judgments across 55 live requirement tuples. Three substantive holds and three independently audited smoke candidates remain open. Preview took 14.80 s, opening 15.01 s, settlement 0.36 s, and readback 0.22 s. Jazyk published the generation at 11.02 s and replied at 24.70 s. Rebase from g814 reported no overwrites or notices. Verified exactly 45 new rules and all prior paths unchanged, with all six exclusions absent. Generations 813 through 816 saved another 153 pair judgments and two entity reviews.
+
+### Generation 817
+
+Recorded 75 Distribution, Package, and Release judgments across 55 shared live requirement tuples. Five substantive overlaps remain open. Confirmed the exact scope excluded both the Session lane's IDs and all reserved source-change and smoke endpoints. Preview took 13.16 s, opening 24.42 s during concurrent validation, settlement 0.85 s, and readback 0.33 s. The 51.48 s checkpoint saved only the 75 expected pair decisions with no authored mutations, overwrites, or notices.

@@ -4,6 +4,7 @@ id: req:acp-agents-44v8
 statement: Built-in profiles expose the embedded agent via jazyk agent, Claude via its 0.99.0 adapter with CLAUDECODE cleared, Codex via its 2.4.0 adapter, and OpenCode via opencode acp.
 entities:
 - ent:acp-agent
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/agents

@@ -5,6 +5,7 @@ statement: For adapter-routed file reads and writes, the host advertises ACP fil
 entities:
 - ent:acp-agent
 - ent:mcp-server
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/agents/claude-code

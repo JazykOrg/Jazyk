@@ -5,6 +5,7 @@ statement: Claude adapter tool permissions go through the client. Jazyk workers 
 entities:
 - ent:acp-agent
 - ent:session
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/agents/claude-code

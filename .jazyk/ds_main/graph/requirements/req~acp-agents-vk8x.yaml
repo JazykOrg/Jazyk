@@ -4,6 +4,7 @@ id: req:acp-agents-vk8x
 statement: An ACP profile table with a command shadows its built-in launch, while a table that only sets options keeps it. jazyk init and jazyk acp report the settings file that shadows a built-in profile.
 entities:
 - ent:acp-agent
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/agents

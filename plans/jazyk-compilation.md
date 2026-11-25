@@ -1507,3 +1507,7 @@ Recorded 52 Compiler, Reconciler, MCP, and task runtime verdicts against 65 live
 ### Generation 956
 
 Recorded 39 Generation, Verification, and Docsgen verdicts. All 51 endpoint records and quotes matched the prepared audit. Twelve substantive overlaps stayed open. Preview took 10.49 s, opening 8.51 s and staging 0.29 s. The checkpoint added only the expected pair files and preserved all prior records.
+
+### Generation 957
+
+Reviewed Jazyk against 453 exact source quotes across 20 documents. Added six secondary references for supported ACP launch, profile, shadow, filesystem, permissions, and proxy obligations. Their lead entities, source quotes, and pair verdicts stayed intact. Admission took 9.69 s. The checkpoint changed only six requirement reference lists and the Jazyk review.

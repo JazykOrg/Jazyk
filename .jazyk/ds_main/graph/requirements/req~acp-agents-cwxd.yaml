@@ -4,6 +4,7 @@ id: req:acp-agents-cwxd
 statement: The ACP settings select a named downstream profile, default embedded. Profiles define the command, arguments, environment, and whether Jazyk serves file tools.
 entities:
 - ent:acp-agent
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/agents

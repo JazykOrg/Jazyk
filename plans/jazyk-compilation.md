@@ -1319,3 +1319,7 @@ Reviewed MCP Server against 379 exact quotes across 364 requirements. The single
 ### Generation 911
 
 Consolidated two source-confirmed duplicate requirements in one exact MCP scope. The CLI transcript requirement (6j2q) kept the GUI-compatible format, command list, source metadata, and quiet-mode behavior while adding the GUI quote (f4g9). The detailed deliverable-medium requirement (nphq) retained the first generation-or-binding decision, ledger persistence, and its production fields while adding the consumer quote (wc78). Both survivor statements stayed unchanged. The 33.22 s checkpoint added two redirects, expired exactly nine pair verdicts attached to the absorbed IDs and the CLI and GUI entity reviews, and preserved all 14,781 surviving pair verdicts. No overwrite or notice was reported.
+
+### Generation 912
+
+Recorded 49 Graph Store, hosted graph proof, and requirement source and sweep judgments. Rechecked 46 exact live endpoints and kept two potential duplicate pairs open. Preview took 19.73 s, opening 27.58 s, and settlement 0.42 s. The checkpoint added exactly 49 decision files and retained every prior graph file. Post-commit board computation took 31.51 s, the main cost between the durable checkpoint and the response.

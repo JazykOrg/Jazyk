@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-unattached-remainder-wse3~req:generate-file-and-command-tools-v79k
+verdict: consistent
+statements:
+  req:gen-the-unattached-remainder-wse3: 5db445a64a58bd14
+  req:generate-file-and-command-tools-v79k: 13889946508fb114

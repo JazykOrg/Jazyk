@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-execution-profile-xazs~req:project-settings-tasks-0wv8
+verdict: consistent
+statements:
+  req:hosted-runtime-execution-profile-xazs: 1a2cec40e55b6da8
+  req:project-settings-tasks-0wv8: 110af134647fc808

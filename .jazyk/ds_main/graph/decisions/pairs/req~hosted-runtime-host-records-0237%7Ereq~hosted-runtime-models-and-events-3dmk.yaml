@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-host-records-0237~req:hosted-runtime-models-and-events-3dmk
+verdict: consistent
+statements:
+  req:hosted-runtime-host-records-0237: cd5870d6e454f7ba
+  req:hosted-runtime-models-and-events-3dmk: 2f37cdc3f0f7bb66

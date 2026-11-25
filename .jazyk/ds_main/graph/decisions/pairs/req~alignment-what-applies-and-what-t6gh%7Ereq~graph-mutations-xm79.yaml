@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-what-applies-and-what-t6gh~req:graph-mutations-xm79
+verdict: consistent
+statements:
+  req:alignment-what-applies-and-what-t6gh: c2d159fc59c38a6a
+  req:graph-mutations-xm79: 01acface4b5cd3c7

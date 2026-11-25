@@ -1129,3 +1129,7 @@ Reconciled Place Anchors prompt-link coverage. The 32.55 s checkpoint rebased fr
 ### Generation 864
 
 Reconciled Reconcile Section prompt-link coverage. The exact quote covered the corrected template path. The 34.20 s checkpoint became durable after 19.84 s and modified only the document's coverage record. The `24e4` requirement and all graph records remained byte-identical. No overwrite or notice occurred.
+
+### Generation 865
+
+Reconciled Review Entity prompt-link coverage. The exact `gtzg` quote covered the changed line. The 36.63 s checkpoint rebased from g863 and added only the covered mark. The requirement and all 13,794 prior decisions remained byte-identical, with no overwrite or notice.

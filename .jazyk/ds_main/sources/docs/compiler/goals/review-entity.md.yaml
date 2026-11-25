@@ -464,3 +464,7 @@ coverage:
     state: covered
     note: Entity review behavior covered by verbatim sources for req:review-entity-tools-kg0d, req:review-entity-tools-htea, req:review-entity-tools-g9by, req:review-entity-tools-wq3n.
     claimedBy: g357
+  /the-review-entity-goal/what-the-model-sees:
+    state: covered
+    note: The existing requirement quotes the corrected prompt link and preserves its statement.
+    claimedBy: g865

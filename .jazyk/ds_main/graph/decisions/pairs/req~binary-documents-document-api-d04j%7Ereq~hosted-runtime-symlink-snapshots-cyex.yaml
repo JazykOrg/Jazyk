@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-document-api-d04j~req:hosted-runtime-symlink-snapshots-cyex
+verdict: consistent
+statements:
+  req:binary-documents-document-api-d04j: c9fbc7d773cb00b5
+  req:hosted-runtime-symlink-snapshots-cyex: 4307853f6cef4a67

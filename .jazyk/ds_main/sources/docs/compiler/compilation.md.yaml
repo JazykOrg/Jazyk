@@ -626,6 +626,10 @@ coverage:
     state: covered
     note: The revised `broken-link` wording is quoted in req:compilation-checks-a71s and covers the changed lines. Adjacent warning predicates and source excerpts stay intact. The line `Link checks read current matched documents through the filesystem` rewraps the existing quoted filesystem rule.
     claimedBy: g683
+  /compilation/compile-and-garbage-collection:
+    state: covered
+    note: Both exact quotes cover the changed cone readiness rule and preserve the separate scheduler trace duty.
+    claimedBy: g1010
   /compilation/convergence:
     state: covered
     note: Quoted requirements cover checks before verdict, convergence and incomplete criteria, reporting, caps, diagnostics, costs, and containment shape.

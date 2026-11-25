@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:compilation-compile-and-garbage-q8xk
-statement: GC goals require no open compile goal in the target cone. Cones can become ready independently.
+statement: A GC goal becomes ready when the open or parked compile work blocking its target cone under GC gating has settled. Each cone can become ready independently.
 entities:
 - ent:garbage-collection-goal
 - ent:compile-goal

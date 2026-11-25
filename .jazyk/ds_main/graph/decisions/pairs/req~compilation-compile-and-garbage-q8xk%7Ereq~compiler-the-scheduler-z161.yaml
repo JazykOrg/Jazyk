@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-compile-and-garbage-q8xk~req:compiler-the-scheduler-z161
-verdict: consistent
-statements:
-  req:compilation-compile-and-garbage-q8xk: d81d040fd81789e7
-  req:compiler-the-scheduler-z161: 12a96b2015879e76

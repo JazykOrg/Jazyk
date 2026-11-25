@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-executors-4763~req:ratify-skkz
+verdict: consistent
+statements:
+  req:project-settings-executors-4763: eead4fb14b8f66f9
+  req:ratify-skkz: 72a80ce6327b62d5

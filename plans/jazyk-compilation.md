@@ -1587,3 +1587,7 @@ Recorded 41 ACP, Answer and Control judgments after verifying 51 current require
 ### Review fingerprint and fan-out wording
 
 Aligned the Review Entity contract and Graph Store summary with the saved fingerprint and local change-record paths. Exact requirement sources and provenance are part of the fingerprint. Local parent-only moves and edge-only edits retain the existing targeted triggers. Keeping those paths separate preserves ordinary review scheduling and the shared instance fingerprint. Reconciler now refers fan-out readiness to the existing cone gate, including the mandatory abstraction exception. These are prose corrections to the validated implementation. The affected sources will be placed and reconciled on their existing requirement IDs.
+
+### Generation 977
+
+Released the three corrected documents and admitted their expected source changes. The first Graph placement saved only the Graph, Reconciler, and Review Entity source snapshots. It staged the exact corrected review-fingerprint row and preserved the adjacent conformance row. No authored graph or decision file changed during intake.

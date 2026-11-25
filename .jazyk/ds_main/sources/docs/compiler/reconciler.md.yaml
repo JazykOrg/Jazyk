@@ -541,9 +541,9 @@ sections:
         proposes. A finding for another limit on the same node folds into the same goal, as
         findings do ([change records](#change-records)).
       - The cone is the node's subtree, the downward walk from the node ([cones](#cones)).
-        The root form's cone is the whole scope. The goal is ready under the GC rule, when no
-        compile goal is open or parked in the cone ([GC gating](#gc-gating)), so a level is
-        regrouped once, over settled children.
+        The root form's cone is the whole scope. The goal is ready once the open or parked
+        compile work that blocks its cone under [GC gating](#gc-gating) has settled.
+        A level is regrouped over settled children.
       - Hints: the fan-out count, the candidate partitions with their cohesion scores, the
         members' stereotypes, the section of the node's own document that lists each
         member and the document each member is mentioned in most (documents and
@@ -579,7 +579,7 @@ sections:
       a grouping, and the model never counts. A grouping lands through `group_entities` and
       undoes through `dissolve_entity` ([write tools](./tools.md#write-tools)); a level that
       is genuinely flat fails the goal with that reason rather than gaining invented tiers.
-    hash: 26624e2a888322e6
+    hash: b5dd832e4043c02c
   /reconciler/goal-derivation/pairs:
     title: Pairs
     kind: heading
@@ -1162,10 +1162,6 @@ coverage:
     state: covered
     note: The full exact current bullet covers every changed line including the fold rule. Its per-limit prefix also corroborates the existing Graph threshold identity requirement.
     claimedBy: g970
-  /reconciler/goal-derivation/fan-out:
-    state: covered
-    note: Quoted claims cover the normative scheduling and goal catalog rules in the section.
-    claimedBy: g84
   /reconciler/goal-derivation/pairs:
     state: covered
     note: The revised pair decision paragraph and lexical eligibility bullet are fully quoted on their existing requirements. The separate review merge clause supports the existing source-preserving review obligation.

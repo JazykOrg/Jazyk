@@ -5,6 +5,7 @@ statement: Explicit CLI and GUI workflow actions or authorized chat requests app
 entities:
 - ent:jazyk
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

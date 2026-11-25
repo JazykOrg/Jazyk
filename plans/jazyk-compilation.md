@@ -1367,3 +1367,7 @@ Recorded 47 Diagnostic, Answer, and Reconciler verdicts across 63 exact live end
 ### Generation 923
 
 Recorded 51 Generation and Verify verdicts across 59 live endpoint records. Four suspected overlaps stayed open. Preview took 22.22 s, opening 13.76 s, and settlement 0.33 s. The 69.07 s checkpoint rebased from g921, added exactly the 51 expected files, and preserved all prior files. Post-commit board computation took 26.59 s. No conflict or overwrite was reported.
+
+### Generation 924
+
+Reviewed GUI after the transcript consolidation against 258 exact source quotes. Added six secondary references for preview, context, dispatch, and release behavior, including the shared release obligation that already names CLI. Saved only those references and the new GUI review, with Generation deferred. The coordinator recovered the existing durable batch and verified the same owner, epoch, and staged operations before completing it. The checkpoint preserved all 15,115 prior decisions with no overwrite or notice.

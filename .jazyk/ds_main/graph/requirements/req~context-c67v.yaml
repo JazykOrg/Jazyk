@@ -5,6 +5,7 @@ statement: The shared context engine serves compiler sessions, MCP, LSP, CLI con
 entities:
 - ent:context-engine
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/compiler/context.md
   section: /context

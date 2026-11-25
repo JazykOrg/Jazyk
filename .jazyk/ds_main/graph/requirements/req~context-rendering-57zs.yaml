@@ -5,6 +5,7 @@ statement: LSP hover, GUI inspector, and CLI context use the same rendering.
 entities:
 - ent:context-engine
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/compiler/context.md
   section: /context/rendering

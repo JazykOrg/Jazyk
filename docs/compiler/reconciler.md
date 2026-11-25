@@ -615,6 +615,12 @@ stream of partial states. Nothing waits for a global phase: as each cone settles
 goals become ready and run right there, while the graph is loaded. Mandatory GC goals
 run before optional ones within a burst.
 
+A mandatory `abstract-entity` goal excludes its downstream diagram reviews from
+its cone blockers. It also excludes criteria, binding, generation, and verification
+that wait on one of those mandatory reviews. Independent diagram reviews and other
+open or parked compile work in the cone still block it. Optional abstraction uses
+the ordinary cone rule.
+
 One GC goal yields to another: a [`split-view`](./goals/split-view.md) goal on a
 level view or on a lifted flow view of a level is blocked while an
 [`abstract-entity`](./goals/abstract-entity.md) goal on that level is open or parked,

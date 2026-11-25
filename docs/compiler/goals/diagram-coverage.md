@@ -7,6 +7,13 @@ area. Optional advice does not block implementation. Explicit obligations cannot
 be silently suppressed. The [plan](../../../plans/authored-diagrams.md) defines
 kind selection, initial thresholds, schema, and test scenarios.
 
+## Readiness
+
+Diagram review waits for upstream extraction and judgment. A review for an area
+also waits for an open or parked mandatory `abstract-entity` goal on that area.
+Optional abstraction does not delay diagram review. See
+[GC gating](../reconciler.md#gc-gating).
+
 ## Gate
 
 Every finding is covered by live compatible diagrams or a current suppression.

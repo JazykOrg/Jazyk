@@ -491,8 +491,20 @@ impl Board {
         // Each cone then looks its blockers up instead of testing every goal, and
         // the list keeps the goals' order.
         let mut compile_by_key: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+        let mut mandatory_diagrams_by_area: BTreeMap<&str, Vec<&Goal>> = BTreeMap::new();
         for (i, o) in goals.iter().enumerate() {
-            if o.class != "compile" || !is_open(o) || outside.contains(&o.id) {
+            if o.class != "compile" || !is_open(o) {
+                continue;
+            }
+            if o.kind == "diagram-coverage" && o.mandatory {
+                if let Some(target) = o.change["target"].as_str() {
+                    mandatory_diagrams_by_area
+                        .entry(target)
+                        .or_default()
+                        .push(o);
+                }
+            }
+            if outside.contains(&o.id) {
                 continue;
             }
             match goals::pair_members(&o.target) {
@@ -527,6 +539,31 @@ impl Board {
             }
             hits.sort_unstable();
             hits.dedup();
+            if g.kind == "abstract-entity" && g.mandatory && is_open(g) {
+                // A diagram on this area waits for the abstraction. Its dependent
+                // compile goals cannot also hold the abstraction's cone.
+                // Mirrors docs/compiler/reconciler.md#gc-gating.
+                let diagrams = mandatory_diagrams_by_area
+                    .get(g.target.as_str())
+                    .map(Vec::as_slice)
+                    .unwrap_or_default();
+                hits.retain(|&i| {
+                    let blocker = &goals[i];
+                    let subject = match blocker.kind.as_str() {
+                        "diagram-coverage" => {
+                            return blocker.change["target"].as_str() != Some(g.target.as_str());
+                        }
+                        "derive-criteria" | "generate" => blocker.target.as_str(),
+                        "bind" | "verify" => {
+                            blocker.change["entity"].as_str().unwrap_or(&blocker.target)
+                        }
+                        _ => return true,
+                    };
+                    !diagrams.iter().any(|diagram| {
+                        super::readiness::mandatory_diagram_touches(diagram, subject)
+                    })
+                });
+            }
             let blockers: Vec<String> = hits.into_iter().map(|i| goals[i].id.clone()).collect();
             cone_blockers.insert(g.id.clone(), blockers);
         }

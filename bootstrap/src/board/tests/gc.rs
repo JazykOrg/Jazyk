@@ -1,6 +1,193 @@
 // GC gating and escalation.
 use super::*;
 
+const AREA_ABSTRACTION: &str = "g:abstract-entity:ent:area";
+const AREA_DIAGRAM: &str = "g:diagram-coverage:structure:ent:area";
+const AREA_CRITERIA: &str = "g:derive-criteria:ent:area";
+
+fn refresh_threshold_crossings(s: &mut Store) {
+    let mut batch = RecordBatch::new(s.status.generation);
+    crate::derive::record_threshold_crossings(s, &mut batch);
+    for r in batch.records() {
+        s.status.record_change(r.clone());
+    }
+}
+
+fn abstraction_cycle_fixture() -> (Store, Project) {
+    let mut s = Store::default();
+    s.status.generation = 3;
+    let text = "# Area\n\nThe project contains an area.\nThe area accepts requests.\n";
+    let sections = crate::md::parse_sections(text);
+    let coverage = sections
+        .keys()
+        .map(|id| {
+            (
+                id.clone(),
+                Coverage {
+                    state: "covered".into(),
+                    note: None,
+                    claimed_by: Some("g3".into()),
+                },
+            )
+        })
+        .collect();
+    s.docs.insert(
+        "area.md".into(),
+        DocRecord {
+            content_hash: hash_hex(text),
+            sections,
+            coverage,
+        },
+    );
+    let source = SourceRef {
+        doc: "area.md".into(),
+        section: "/area".into(),
+        quote: "The area accepts requests.".into(),
+    };
+    s.graph.entities.insert(
+        "ent:project".into(),
+        Entity {
+            name: "Project".into(),
+            ..Default::default()
+        },
+    );
+    s.graph.entities.insert(
+        "ent:area".into(),
+        Entity {
+            name: "Area".into(),
+            parent: Some("ent:project".into()),
+            mentions: vec![source.clone()],
+            ..Default::default()
+        },
+    );
+    for i in 0..=limits::CHILDREN_PER_ENTITY_HARD {
+        s.graph.entities.insert(
+            format!("ent:part-{i}"),
+            Entity {
+                name: format!("Part {i}"),
+                parent: Some("ent:area".into()),
+                ..Default::default()
+            },
+        );
+    }
+    s.graph.requirements.insert(
+        "req:accept".into(),
+        Requirement {
+            statement: source.quote.clone(),
+            entities: vec!["ent:area".into()],
+            sources: vec![source],
+            ..Default::default()
+        },
+    );
+    refresh_threshold_crossings(&mut s);
+    let project = Project {
+        gen_deliverable: Some(".".into()),
+        gen_code: vec!["src/**".into()],
+        ..project_for(&s)
+    };
+    (s, project)
+}
+
+#[test]
+fn mandatory_abstraction_runs_before_its_diagram_and_criteria() {
+    let (mut s, project) = abstraction_cycle_fixture();
+    let board = |s: &Store| Board::derive_for_selection(s, &project, &control_auto());
+    let b = board(&s);
+    assert!((0..=2).all(|tier| b.tier_open(tier) == 0));
+    for id in [AREA_ABSTRACTION, AREA_DIAGRAM, AREA_CRITERIA] {
+        assert!(b.goal(id).expect(id).mandatory, "{id}");
+    }
+    assert!(!b.is_ready(AREA_DIAGRAM));
+    assert!(
+        b.readiness[AREA_CRITERIA]
+            .reason()
+            .is_some_and(|reason| reason.contains(AREA_DIAGRAM)),
+        "{:?}",
+        b.readiness[AREA_CRITERIA]
+    );
+    assert!(
+        b.is_ready(AREA_ABSTRACTION),
+        "{:?}",
+        b.readiness[AREA_ABSTRACTION]
+    );
+
+    // A limit bump clears abstraction without changing the diagram's candidates.
+    s.graph.entities.get_mut("ent:area").unwrap().limits.insert(
+        limits::CHILDREN_PER_ENTITY.into(),
+        LimitBump {
+            value: limits::CHILDREN_PER_ENTITY_HARD + 1,
+        },
+    );
+    refresh_threshold_crossings(&mut s);
+    let b = board(&s);
+    assert!(b.goal(AREA_ABSTRACTION).is_none());
+    assert!(b.is_ready(AREA_DIAGRAM));
+    assert!(!b.is_ready(AREA_CRITERIA));
+
+    let finding = crate::diagrams::findings(&s)
+        .into_iter()
+        .find(|f| f.id == "structure:ent:area")
+        .unwrap();
+    let mut decision = finding.value();
+    decision["ruleVersion"] = json!(1);
+    decision["reason"] = json!("Fixture diagram review completed");
+    s.decisions.diagram_coverage.insert(finding.id, decision);
+    let b = board(&s);
+    assert!(b.goal(AREA_DIAGRAM).is_none());
+    assert!(b.is_ready(AREA_CRITERIA));
+}
+
+#[test]
+fn abstraction_cycle_keeps_independent_blockers_and_optional_priority() {
+    let (mut s, project) = abstraction_cycle_fixture();
+    let board = |s: &Store| Board::derive_for_selection(s, &project, &control_auto());
+    record(
+        &mut s,
+        3,
+        store::CHANGE_ENTITY,
+        "ent:area",
+        "fields",
+        json!({}),
+    );
+    let b = board(&s);
+    assert!(b.is_ready("g:review-entity:ent:area"));
+    assert!(!b.is_ready(AREA_ABSTRACTION));
+    s.status.changes.retain(|r| r.kind != store::CHANGE_ENTITY);
+
+    // The parent is in the abstraction's cone and outside the diagram's area.
+    s.graph.requirements.insert(
+        "req:project".into(),
+        Requirement {
+            statement: "The project contains an area.".into(),
+            entities: vec!["ent:project".into()],
+            sources: vec![SourceRef {
+                doc: "area.md".into(),
+                section: "/area".into(),
+                quote: "The project contains an area.".into(),
+            }],
+            ..Default::default()
+        },
+    );
+    let b = board(&s);
+    assert!(b.is_ready("g:derive-criteria:ent:project"));
+    assert!(!b.is_ready(AREA_ABSTRACTION));
+    s.graph.requirements.remove("req:project");
+
+    s.graph.entities.get_mut("ent:area").unwrap().limits.insert(
+        limits::CHILDREN_PER_ENTITY.into(),
+        LimitBump {
+            value: limits::CHILDREN_PER_ENTITY_HARD,
+        },
+    );
+    refresh_threshold_crossings(&mut s);
+    let b = board(&s);
+    assert!(!b.goal(AREA_ABSTRACTION).unwrap().mandatory);
+    assert!(!b.is_ready(AREA_ABSTRACTION));
+    assert!(b.goal(AREA_DIAGRAM).unwrap().mandatory);
+    assert!(b.is_ready(AREA_DIAGRAM));
+    assert!(!b.is_ready(AREA_CRITERIA));
+}
+
 #[test]
 fn a_gc_goal_waits_for_the_compile_goal_in_its_cone() {
     let mut s = settled_store();

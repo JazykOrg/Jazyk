@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:reconcile-section-gate-n7y0~req:reconciler-cones-5cm6
-verdict: consistent
-statements:
-  req:reconcile-section-gate-n7y0: c01164460c389e84
-  req:reconciler-cones-5cm6: 907ec400e704e183

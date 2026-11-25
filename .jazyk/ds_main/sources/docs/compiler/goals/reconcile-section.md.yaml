@@ -493,6 +493,14 @@ coverage:
     state: covered
     note: Quoted requirements req:reconcile-section-concept-mxct cover the section’s stated behavior.
     claimedBy: g379
+  /the-reconcile-section-goal/created-when:
+    state: covered
+    note: Existing requirements quote the added lines and reflect the revised guard.
+    claimedBy: g754
+  /the-reconcile-section-goal/gate:
+    state: covered
+    note: Existing requirements quote the added lines and reflect the revised guard.
+    claimedBy: g754
   /the-reconcile-section-goal/hints:
     state: covered
     note: Quoted requirements req:reconcile-section-hints-fkz3 cover the section’s stated behavior.

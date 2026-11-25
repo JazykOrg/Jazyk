@@ -661,3 +661,7 @@ Placed the revised Build quote for `w4pw` at its existing identity and requested
 ### Generation 753
 
 Reconciled Generation Build on `w4pw`, the only ready section at link level one. Its existing ID now records the bounded readable part contents, exact ledger test-artifact exclusions, and the file-stem check with one corrective reply. The different `n56n` file-to-statement mapping and every prior pair shard stayed intact. The exact quote and coverage committed in 33.45 s after a 13.47 s opening, without notices or overwrites.
+
+### Generation 754
+
+Reconciled Created when and Gate on `nzzt`, `n7y0`, and `bpqb`. The changes keep pending reevaluation explicit, require current staged quote evidence for normative additions, and preserve sibling source quotes through the multi-source write path. The exact staged quotes independently account for all five Created when lines and all fourteen Gate lines from the board. Staged concurrently with the independent Folder batch. The 32.41 s checkpoint expired only the 19 prior decisions tied to the three changed statements, preserving all other decision hashes and unrelated graph files.

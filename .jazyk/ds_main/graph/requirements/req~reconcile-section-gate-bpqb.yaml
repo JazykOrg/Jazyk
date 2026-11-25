@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:reconcile-section-gate-bpqb
-statement: Coverage rejects generic unsupported rationales. Every stale source must be refreshed, revised or removed while preserving exact whitespace-insensitive provenance on the correct document.
+statement: The coverage gate rejects unsupported generic reasons. Refresh, revise, or remove stale requirement anchors by immutable ID. To replace a sole target-section source, pass the exact section and current quote to `update_requirement`, supplying a statement only if it changes and preserving sources elsewhere. For multiple sources in that section, stage each retained quote with `add_requirement_source` and use a statement-only update if the statement changes. Refresh stale mentions or sweep dead mentions. Staged quotes must locate whitespace-insensitively in the claimed document section.
 entities:
 - ent:compile-goal
 - ent:reconciler

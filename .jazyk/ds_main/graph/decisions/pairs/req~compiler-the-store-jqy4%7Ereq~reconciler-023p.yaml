@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-store-jqy4~req:reconciler-023p
+verdict: consistent
+statements:
+  req:compiler-the-store-jqy4: dd7592eea8a81d58
+  req:reconciler-023p: 68d2bd30dbcaa637

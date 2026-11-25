@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-23eq~req:model-provenance-4sys
+verdict: consistent
+statements:
+  req:compilation-edit-paths-23eq: b58990d06496a9fc
+  req:model-provenance-4sys: ba4c14fd6f78d209

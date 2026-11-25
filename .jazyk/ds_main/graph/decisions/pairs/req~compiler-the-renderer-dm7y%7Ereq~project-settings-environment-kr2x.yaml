@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-renderer-dm7y~req:project-settings-environment-kr2x
+verdict: consistent
+statements:
+  req:compiler-the-renderer-dm7y: 1d2f74ba18a5ce2c
+  req:project-settings-environment-kr2x: 032790408dc34e8d

@@ -821,3 +821,7 @@ Reviewed MCP Server, Parser, and Project Management in a single exact named batc
 ### Generation 791
 
 Recorded 55 exact binding, generation and browser parity judgments, reserving requirements with planned reference edits and holding eight substantive overlaps. Preview took 10.06 s, opening 11.89 s, settlement 0.30 s, and checkpoint 68.39 s. Only the 55 exact pair records were added, preserving prior files without conflicts or overwrites.
+
+### Generation 792
+
+Recorded 56 Reconciler and Build judgments across 75 live endpoint tuples, keeping fourteen substantive overlaps open. The exact preview took 11.06 s, opening 12.48 s, settlement 0.31 s, and checkpoint 31.84 s. Verified only the 56 new shards and clean replay from g790.

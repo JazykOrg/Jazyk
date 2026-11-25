@@ -14,3 +14,6 @@ sources:
 - doc: docs/compiler/goals/split-view.md
   section: /the-split-view-goal/tools
   quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/tools
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

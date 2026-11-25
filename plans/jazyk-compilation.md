@@ -1615,3 +1615,9 @@ Revised the existing fan-out requirement to use the GC cone gate for a subtree o
 ### Generation 983
 
 Reconciled the existing Review Entity requirement to distinguish the persisted fact hash from the local rules that open reviews. Reaffirmed both exact current quotes to cover all 16 changed lines and restored section coverage. The adjacent final-hash requirement and its six verdicts stayed intact. Only the fingerprint statement, coverage, and ten statement-dependent pair decisions changed. All 16,100 other pair records survived, and Tier 2 is ready again.
+
+### Generation 984
+
+At signed g983, switched all four verified MCP bridges to Jazyk 0.2.2+593.ga3eff5a, SHA-256 034210842624ad6ccda4fa052d5d3aaa920871128a3830e13b0c55dddce7f670. The independent signed archive smoke used 109 tools and saved three exact copied verdicts in 16.67 s. It preserved all 16,100 prior pair records and both threshold IDs and counts. The previous a9110353 artifact remains available.
+
+Merged the duplicate read-tool requirement w78w into jeqx. The keeper retains its identity, statement, all four source locations and the two existing incoming redirects. Added the absorbed ID redirect and expired only its five verdicts and the Jazyk review. Verified all 16,095 surviving pair hashes, including four on the keeper, and exactly nine graph paths. The first live checkpoint on the new binary took 20.08 s with no conflict, overwrite or recovery notice.

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-tools-w78w~req:split-view-tools-k61c
-verdict: consistent
-statements:
-  req:answer-tools-w78w: 1873c0ae920e08ee
-  req:split-view-tools-k61c: b0c1d165f952b02e

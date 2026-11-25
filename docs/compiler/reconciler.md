@@ -561,7 +561,7 @@ and wait for their cone instead.
 | 0 | `place-anchors` | always |
 | 1 | `reconcile-section` | no tier 0 goal is open or parked; the document's link level is reached; the document has no `alignment-pending` finding |
 | 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | no tier 0 or 1 goal is open or parked |
-| 3 | `diagram-coverage` | upstream extraction, judgment and structural review in the area settled |
+| 3 | `diagram-coverage` | upstream extraction and judgment settled, and no open or parked mandatory `abstract-entity` goal in the area |
 | 4 | `derive-criteria`, `bind`, `generate`, `verify`, `ratify`, `answer` | no tier 0, 1, or 2 goal is open or parked |
 
 - Open and parked goals hold the later tiers. Blocked goals do not, a goal blocked on a

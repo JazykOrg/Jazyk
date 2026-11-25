@@ -1471,3 +1471,7 @@ Reviewed Reconciler and Semantic Graph against 406 exact source anchors after th
 ### Readiness fix at generation 947
 
 Integrated signed commit `39e64787` after the Feedback agent reproduced the scheduling cycle in an isolated fixture with tiers zero through two settled. Mandatory abstraction can now precede its dependent mandatory diagram and ledger work while keeping independent cone blockers. Optional abstraction allows diagram review to proceed. The release passed all 1,445 native tests, strict Clippy, formatting, and WASM checks. The independent g947 copy smoke verified 109 MCP tools and three exact verdicts while preserving all 15,672 prior pair records. The live store had zero active or expired work before the swap. The new compile-worker artifact is `0.2.2+588.g39e6478`, SHA-256 `3cf5c0525f0488b83cc01472df61dbd6a8f826ac1d71e5dba254197efbf6b53f`. The accompanying Reconciler and diagram-readiness prose changes still need source reconciliation.
+
+### Readiness specification follow-through
+
+Aligned the Reconciler tier table and both Abstract goal passages with the validated scheduling rule. Diagram readiness names mandatory abstraction on its own area. Both abstraction variants refer to the cone checks and exceptions defined in GC gating. The guarded edits preserve the surrounding scope and ordering rules. These changes will reconcile with the signed Diagram coverage and Reconciler specification updates in the same compile release.

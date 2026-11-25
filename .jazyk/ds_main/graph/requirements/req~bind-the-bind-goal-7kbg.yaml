@@ -4,6 +4,7 @@ id: req:bind-the-bind-goal-7kbg
 statement: Requirement IDs remain stable within a graph. IDs and hashes help discover tests; binding inspects how they judge the criterion, preserves valid names and selectors, and uses suggested names for new tests.
 entities:
 - ent:binding
+- ent:requirement
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-bind-goal

@@ -1379,3 +1379,7 @@ Recorded 42 MCP Server and compiler-control judgments across 56 verified live en
 ### Generation 926
 
 Recorded 58 Generation and Verify verdicts across 55 verified live endpoints. The worker recovered its original receipt after the lease expired and checked the exact staged roster before saving. No verdict needed restaging. The checkpoint rebased from g924, added only the expected 58 records, and preserved all prior graph files. No conflict or overwrite was reported.
+
+### Generation 927
+
+Reviewed MCP Server and Requirement together after the orphan-anchor correction. The MCP Server review used the current 383 source anchors and needed no fact changes. Requirement used 152 exact quotes, added two secondary references for identity and source-location stability, and excluded four binding-only word matches. The single checkpoint saved the two review records, two reference edits, and one entity exclusion update. All prior decisions stayed byte-identical, with no overwrite or notice.

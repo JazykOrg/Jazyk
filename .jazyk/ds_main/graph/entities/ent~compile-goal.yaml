@@ -9,4 +9,22 @@ mentions:
   quote: Compile goals
 - doc: docs/frontends/mcp.md
   section: /mcp/exact-pair-review-scope
-  quote: '`review-scope-mismatch` reports `mismatches` by goal with a machine-readable `reason`. Its `validScope` contains the requested entries that still passed individual validation. A preview with per-entry mismatches and a nonempty `validScope` also returns `reviewEndpoints` for those valid pairs, once per endpoint, when the serialized scope and endpoint dictionary fit the serving''s context budget. A larger payload omits the endpoint dictionary and still returns `validScope` and `mismatches`. The preview reports a mismatch and opens no work. A client that accepts the valid subset may pass it directly as `reviewScope` in `begin_goals` without a second preview. Opening checks readiness, fingerprints, and batch fit again. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.'
+  quote: |-
+    `review-scope-mismatch` reports
+    `mismatches` by goal with a machine-readable `reason`. For a partial preview,
+    the individually eligible entries must fit together in one scheduler batch and
+    within the serving's initial context budget, including loaded context, skills,
+    and endpoint evidence. A fitting subset is returned as `validScope` with
+    `reviewEndpoints` for those pairs, once per endpoint. The client can explicitly
+    submit that subset as `reviewScope` without a second preview.
+
+    If the eligible subset fails either fit check, the partial preview returns an
+    empty `validScope` and the eligible IDs and fingerprints in `eligibleScope`.
+    It reports `scope-does-not-fit` for those entries at their original request
+    indices alongside the original per-entry reasons, in request order. The reply
+    omits `reviewEndpoints`. The client explicitly chooses a smaller `reviewScope`
+    from `eligibleScope`. An all-invalid preview also omits `reviewEndpoints`.
+
+    Opening checks readiness, fingerprints, and fit again. An opening with
+    per-entry mismatches returns the entries that passed individual validation in
+    `validScope`. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.

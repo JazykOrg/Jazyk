@@ -9,6 +9,5 @@ sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/exact-pair-review-scope
   quote: |-
-    When the selection exceeds the batch
-    budget, every selected ID is reported with `scope-does-not-fit` and the client
-    chooses a smaller scope for a new request.
+    When an otherwise valid selection fails to fit, every selected ID is reported
+    with `scope-does-not-fit` and the client chooses a smaller scope for a new request.

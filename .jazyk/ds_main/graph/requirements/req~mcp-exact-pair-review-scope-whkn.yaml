@@ -8,4 +8,8 @@ entities:
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/exact-pair-review-scope
-  quote: Successful previews and openings return `reviewScope` and `reviewEndpoints`. The entries in `reviewScope` and `validScope` follow request order. The opening's `goals` rows follow the scheduler's batch order and may appear in a different order. Match `reviewScope[].goal` to `goals[].id` by goal ID.
+  quote: |-
+    Successful previews and openings return `reviewScope` and `reviewEndpoints`.
+    The entries in `reviewScope`, `validScope`, and `eligibleScope` follow request order.
+    The opening's `goals` rows follow the scheduler's batch order and may appear in a
+    different order. Match `reviewScope[].goal` to `goals[].id` by goal ID.

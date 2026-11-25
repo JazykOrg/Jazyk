@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:reconciler-scheduling-ejh9
-statement: GC requires a quiet compile cone. Each executor independently caps concurrent sessions.
+statement: A GC goal is ready when open or parked compile work that blocks its cone under the linked GC gating rule has settled. Each executor profile independently caps concurrent sessions.
 entities:
 - ent:reconciler
 sources:

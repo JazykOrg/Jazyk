@@ -1737,3 +1737,7 @@ Reaffirmed the exact current Graph GC Goals source and restored section coverage
 ### Generation 1013
 
 Reconciled bottom-up grouping with the GC cone gate. The existing Levels requirement preserves its ordered references, exact quote and diagram readiness relationship. The checkpoint restored exact section coverage. It expired 2 statement-dependent pair verdicts and kept the other 16,320.
+
+### Generation 1014
+
+Reconciled the scheduling requirement against the qualified GC cone gate and preserved the executor concurrency limit. The exact current quote stays on the existing requirement. The section is covered, with five expected statement-dependent verdict expiries and all other 16,315 prior decisions intact. All five readiness summaries now have their matching sources and requirements. Tier 2 resumes.

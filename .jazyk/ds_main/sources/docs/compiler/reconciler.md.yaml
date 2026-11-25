@@ -1215,3 +1215,7 @@ coverage:
     state: covered
     note: Quoted claims cover the written rules in this section and distinguish the illustrative cases.
     claimedBy: g106
+  /reconciler/scheduling:
+    state: covered
+    note: The exact placed quote covers all added lines. The existing requirement now refers to the blockers defined by GC gating and preserves the neighboring duty.
+    claimedBy: g1014

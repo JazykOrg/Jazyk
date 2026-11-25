@@ -693,3 +693,7 @@ Recorded 18 Browser judgments, with eight source-checked pairs sharing `wasm-1wr
 ### Generation 761
 
 Reviewed Reconciler against 220 attached requirements, 233 exact quotes, and the current lint rule. Added supported secondary Reconciler references to `2am8`, `2zar`, and `1wrj`, preserving their leads, statements, and quote anchors. The exact opening contained four entity reviews. The checkpoint saved only Reconciler in 22.39 s after replay from g757, leaving Requirement, Scheduler, and Semantic Graph open. All 11,652 previous decision hashes were preserved and no recovery warning, notice or overwrite occurred.
+
+### Generation 762
+
+Merged `5d15` into `7khj` for saved judgment hashes and decision families, and `ryn2` into `b7z7` for journaled goal resolutions and causes. Kept the two fuller statements, their original entities and every survivor decision. Four original quotes and two redirects were verified. Exactly ten absorbed-side verdicts expired, with no retargeted judgments or unrelated file changes. The exact two-pair scope opened in 10.78 s and checkpointed in 22.16 s with no overwrites or notices.

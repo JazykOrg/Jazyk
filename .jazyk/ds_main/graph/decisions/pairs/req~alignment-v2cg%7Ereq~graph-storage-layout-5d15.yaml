@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-v2cg~req:graph-storage-layout-5d15
-verdict: consistent
-statements:
-  req:alignment-v2cg: 9c258fcc41f3a9ce
-  req:graph-storage-layout-5d15: 95a69155068327ca

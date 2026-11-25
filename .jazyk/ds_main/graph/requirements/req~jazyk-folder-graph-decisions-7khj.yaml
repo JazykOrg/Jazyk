@@ -21,3 +21,6 @@ sources:
     | `conformance/<id>.yaml` | An instance was checked against its type ([conform-instance](./goals/conform-instance.md)). | The instance or its type changes. |
     | `structure/<id>.yaml` | A requirement naming several entities states no structural link between them ([declare-edges](./goals/declare-edges.md)). | The statement changes. |
     | `curation/<id>.yaml` | The nodes a curated view's query matched were reviewed: kept or excluded ([curate-view](./goals/curate-view.md)). | The query matches a node it does not list. |
+- doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`graph/decisions/<kind>/<file id>.yaml`: one judgment made on purpose so no later build asks again: two similar entities kept apart (`lookalikes/`), two requirements judged against each other (`pairs/`), an entity reviewed (`reviews/`), an instance checked against its type (`conformance/`), a requirement judged not structural (`structure/`), a curated view''s query matches reviewed (`curation/`). Each records a hash of what it judged and lapses when that changes ([the .jazyk folder](./jazyk-folder.md#graphdecisionskindidyaml)).'

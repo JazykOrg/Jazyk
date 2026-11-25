@@ -1531,3 +1531,7 @@ Reviewed Entity, Grouping and Reconciler after the readiness changes. The schedu
 ### Generation 962
 
 At signed g961 the four MCP bridges switched together to validated Jazyk 0.2.2+590.gc611dc1, SHA-256 a9110353e4c2eecce8cdbbea48963142adb6df66a375b679e25d12908abab5f7. Both independent archive smokes preserved all 15,863 prior pair files. The smoke carrying the prior run state also preserved the old child-count crossing. On the first live checkpoint, 51 hosted runtime and project verdicts committed exactly, preserving prior graph records. Recomputed local work restored the 429-led-requirement crossing alongside 28 direct children, with two record IDs and the original child-count ID intact. Nine substantive holds stayed out. The earlier binary remains available and the launcher was untouched.
+
+### Generation 963
+
+Recorded 46 Binary Documents and Distribution verdicts against 53 exact source quotes. The proof fixture and production hash rules retain their distinct historical and current scopes. Two overlaps stayed open. Preview took 7.95 s, opening 8.07 s and staging 0.27 s. Verified both the exact file additions and preservation of every prior decision.

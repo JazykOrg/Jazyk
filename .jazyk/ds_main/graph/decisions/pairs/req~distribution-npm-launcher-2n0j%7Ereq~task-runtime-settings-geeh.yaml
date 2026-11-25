@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-npm-launcher-2n0j~req:task-runtime-settings-geeh
+verdict: consistent
+statements:
+  req:distribution-npm-launcher-2n0j: 0d8ec61afa2256f4
+  req:task-runtime-settings-geeh: 756bdb8aa3c53ff1

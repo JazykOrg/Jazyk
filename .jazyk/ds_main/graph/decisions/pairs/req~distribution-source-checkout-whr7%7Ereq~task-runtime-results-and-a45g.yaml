@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-source-checkout-whr7~req:task-runtime-results-and-a45g
+verdict: consistent
+statements:
+  req:distribution-source-checkout-whr7: e7847d170473cee0
+  req:task-runtime-results-and-a45g: 3f964cd0565353aa

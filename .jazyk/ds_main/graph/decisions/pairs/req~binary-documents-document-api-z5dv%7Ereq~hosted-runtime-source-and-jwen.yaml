@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-document-api-z5dv~req:hosted-runtime-source-and-jwen
+verdict: consistent
+statements:
+  req:binary-documents-document-api-z5dv: 22dd29a71e4915a8
+  req:hosted-runtime-source-and-jwen: 02e1ce0fa299886e

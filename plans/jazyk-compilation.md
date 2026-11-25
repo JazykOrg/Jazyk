@@ -817,3 +817,7 @@ Recorded 59 ACP judgments after matching 72 current endpoint facts and excluding
 ### Generation 790
 
 Reviewed MCP Server, Parser, and Project Management in a single exact named batch. The independently audited MCP proof covered 364 facts and 382 locating anchors after the `3vgq` correction. Parser and Project Management each gained one supported secondary reference, and Parser recorded three word-match exclusions. All three review records and the three verified graph edits committed in 23.36 s with clean replay from g786, preserving all 12,297 earlier decision hashes.
+
+### Generation 791
+
+Recorded 55 exact binding, generation and browser parity judgments, reserving requirements with planned reference edits and holding eight substantive overlaps. Preview took 10.06 s, opening 11.89 s, settlement 0.30 s, and checkpoint 68.39 s. Only the 55 exact pair records were added, preserving prior files without conflicts or overwrites.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-47m2~req:bind-requirement-locations-s16f
+verdict: consistent
+statements:
+  req:bind-47m2: 558de9e64b276851
+  req:bind-requirement-locations-s16f: 6981a36d00c33a0c

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-p6fx~req:gen-the-deliverable-dcfa
+verdict: consistent
+statements:
+  req:compiler-outputs-p6fx: 7ad552862eaa6082
+  req:gen-the-deliverable-dcfa: c05a7edd934e98d3

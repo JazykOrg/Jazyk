@@ -645,3 +645,7 @@ The Requirement identity prose now separates redirecting references from retaini
 ### Generation 749
 
 Released the four changed documents after confirming three alignment jobs and five reconcile sections. The first named alignment opening advanced the committed generation from 747 to the previewed 749. The intake updated only the four source records. Its fresh journal held one complete event at sequence 0 with the opening receipt, zero mutations, and no warnings or notices.
+
+### Generation 750
+
+Placed the sole revised Requirement identity quote on `msf4` with reevaluation requested. Verified the old saved quote independently and checked the exact 528-byte current section excerpt. The checkpoint took 33.26 s and changed only that requirement source. Its statement and all saved pair verdicts remained unchanged.

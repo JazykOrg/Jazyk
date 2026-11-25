@@ -48,11 +48,26 @@ A sentence that marks, sets, or puts the subject in a state records a transition
 
 Before creating a requirement, check the requirements already sourced from this section in the loaded body. Use `search` to find the relevant entities by name or alias (`search` looks up entities and views, not requirements). Call `get_entity` with each relevant entity ID and compare the returned requirement statements with the obligation being extracted.
 
-If this section already supplies a current quote for the same obligation, leave it alone. If another section or document states the same obligation, use `add_requirement_source` with the existing requirement ID, this section, and its verbatim quote. Do not create a sibling for an equivalent statement, even when the wording differs.
+If this section already supplies a current quote for the same obligation, leave it alone when no reevaluation is pending and no added line needs its quote staged. If another section or document states the same obligation, use `add_requirement_source` with the existing requirement ID, this section, and its verbatim quote. Do not create a sibling for an equivalent statement, even when the wording differs.
 
 For a stale quote, attach the fresh quote to the existing requirement when the obligation is unchanged, then remove the obsolete quote with `remove_requirement_source`. If the obligation itself changed, use `update_requirement` when it has no other source that still states the old obligation. Otherwise remove only this section's obsolete source and record the changed obligation separately. If this section no longer states an obligation, remove only its obsolete source; removing the last source deletes the requirement.
 
 Stale anchors are a contract: for each one listed, re-record it when the document still states the fact, revise it when the fact changed, delete it when the fact is gone; an untouched anchor parks the goal and drops the section's coverage mark with it.
+
+`place_anchor` with `reevaluate: true` can save a quote that already locates. A structured opening lists these requirements in `pendingReevaluation`. Read the quote in context to decide what the text now requires. If the obligation stays on the same requirement ID, stage its exact current quote in this reconcile batch. Include `statement` only when it needs revision. A statement-only update supplies no quote for `added-line-unaccounted`.
+
+For example, if the existing hold expiry changes from 21 to 14 days, the requirement has exactly one source in this section, and no other source still states 21 days, call `update_requirement` with these arguments.
+
+```json
+{
+  "id": "req:held-order-expiry",
+  "statement": "The system expires held orders after 14 days.",
+  "section": "docs/orders.md#/orders/holds",
+  "quote": "Held orders expire after 14 days."
+}
+```
+
+Passing `section` and `quote` replaces this requirement's sources in that section and preserves its sources elsewhere. For multiple sources in the section, stage each retained exact quote with `add_requirement_source`. If those sources support a revised statement, pair the quote calls with a statement-only `update_requirement` on the same ID.
 
 Search before creating an entity, reuse under another wording with an alias, mint only what statements are directly about, record a stereotype, parent, or attribute only when the section states it, and read "the system" as the root system, the same way in every document: the entity the front door names as the product (the «system» stereotype, Orderly, the Warehouse ERP), never the page's own subject (an Order does not reserve Stock, the system does on the Order's behalf), and never a second entity minted under the document's own heading.
 
@@ -72,13 +87,13 @@ A code block of steps is covered only when each behavioral step has a requiremen
 
 The coverage note and the goal justification account for each normative sentence by the requirement that carries it, by id when the id is known and by the statement's opening words when the mark rides in the same reply as the upserts that mint the ids: a justification claiming an extraction names a statement staged in this session or already recorded, and claiming a sentence extracted while staging nothing for it is a dishonest mark.
 
-Every line marked + in the body is new since the last reconcile, and the requirements already sourced here were extracted before it existed, so they never carry it: extract what each added line states (a lead-in that says how the content after it is written or laid out is a requirement on that layout), or, when an added line truly states nothing, repeat it in the coverage note and say why.
+For each normative line marked +, stage a verbatim quote that overlaps the line in this section, even when placement already saved that quote. A lead-in that says how the content after it is written or laid out is a requirement on that layout. For a genuinely non-normative added line, repeat the exact line in the `set_coverage` note and explain why it imposes no obligation.
 
-When the section already yielded everything it states, stage nothing, set the mark, and mark the goal done.
+When the section already yielded everything it states and no stale anchor or added line needs work, set the coverage mark and mark the goal done.
 
 ## Completion gate
 
-The gate: a coverage mark is staged or recorded for the section, every stale anchor on it is addressed, every staged quote locates in the section it names, a covered claim has a requirement sourced from the section behind it, and every added line is overlapped by a quote staged in this session or repeated in the coverage note.
+The gate checks the section's coverage mark, every stale anchor, and whether each staged quote locates in the section it names. For `covered`, a requirement or criterion must be sourced from the section, and every added prose line must be accounted for by a staged quote or by repeating a genuinely non-normative line in the `set_coverage` note with its reason.
 
 {{#include_blob}}
 For a whole-file blob, a coverage note cannot substitute for a quoted reference.

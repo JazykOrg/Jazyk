@@ -181,16 +181,14 @@ build:
   returns it updated so the artifact includes its part too. The convention the entry
   uses to include a part (a function it calls, a list it reads) is the generator's,
   visible to every later session in the entry itself.
-- A session that rewrites the entry sees what it is calling. Under a built medium the
-  package carries the other entities' part files with their content, not just their
-  paths and the statements they hold: an entry is a call site, and a call site needs
-  the name of the thing it calls. Without it a session guesses, and the build dies on a
-  function that does not exist.
-- The entry is checked against the parts, not trusted: every generated file the parts
-  live in must be named in it. An entry that re-implements a part instead of calling
-  it, or that quietly drops one, gets the same corrective retry a contradicted
-  manifest gets. This is the one composition rule the harness can enforce without
-  knowing the medium: whether the entry mentions the files at all.
+- Under a built medium, the goal package adds readable text from previously generated
+  part files to their paths and statements. It includes up to 4,000 characters per file
+  and adds a truncation marker when it shortens the content. Files identified by the
+  ledger as headline or criterion test artifacts do not supply part content.
+- The stepwise pipeline checks a built medium's entry when it can identify the path and
+  read the content. It looks for the file stem of the current product and each recorded
+  part, excluding the entry itself and ledger test artifacts. A missing stem requests one
+  corrective manifest reply.
 - A generation run whose selected groups all complete ends by running the build. A built deliverable is not generated
   until the artifact exists, so `jazyk gen` produces it as its last step and reports
   it; a failure there is recorded like any other, which is what the next run reads.

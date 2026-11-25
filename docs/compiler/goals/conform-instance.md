@@ -153,7 +153,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/conform-instance.md`](./prompts/conform-instance.md): load the instance and
+[`prompts/goals/conform-instance.md`](./prompts/goals/conform-instance.md): load the instance and
 its type in full and compare; every value names an attribute the type declares with a
 compatible type, every link corresponds to a relationship the type has with the linked
 entity's type, every mandatory whole-part is satisfied; conform the instance when the

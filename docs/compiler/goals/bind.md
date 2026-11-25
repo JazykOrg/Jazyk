@@ -116,7 +116,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's:
 the agent contract, the project block, the goals block, the loaded set. The goal
 block for a `bind` goal carries the contract paragraph from
-[`prompts/bind.md`](./prompts/bind.md) (claim the requirement with `begin_binding`,
+[`prompts/goals/bind.md`](./prompts/goals/bind.md) (claim the requirement with `begin_binding`,
 follow the package, record the row, never touch implementation files), the change in
 one line, the gate in one line, and the hints. The last hint names the resolving
 calls: `begin_binding`, then `record_binding`. The loaded set holds the requirement
@@ -134,7 +134,7 @@ standalone serving carries both contracts in the reply. The binding rules and pa
 fields stay the same.
 
 1. `begin_binding({requirement})` answers with
-   [`prompts/bind-contract.md`](./prompts/bind-contract.md) as `instructions`
+   [`prompts/generation/10-bind-contract.md.mustache`](./prompts/generation/10-bind-contract.md.mustache) as `instructions`
    (search before write, both directions get a test, the two test kinds,
    falsifiability, the naming scheme) and the package:
 

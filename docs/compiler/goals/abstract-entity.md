@@ -265,7 +265,7 @@ The hint computer emits, per goal:
 ## What the model sees
 
 The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-paragraph from [`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the
+paragraph from [`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the
 change in one line, the gate in one line, and the hints. E.g.:
 
 ```text
@@ -488,7 +488,7 @@ The hint computer emits, per fan-out goal:
 ### The fan-out prompt
 
 The goal block carries the fan-out paragraph of
-[`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the change in one line,
+[`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the change in one line,
 the gate in one line, and the hints. E.g.:
 
 ```text

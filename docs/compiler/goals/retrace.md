@@ -149,7 +149,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/retrace.md`](./prompts/retrace.md): load the target in full and find every
+[`prompts/goals/retrace.md`](./prompts/goals/retrace.md): load the target in full and find every
 place it still points at the dead node; decide per reference between repair (point at
 the surviving node that states the same thing, or at a merge's redirect target),
 re-derive (a view member replaced by the requirement that carries the step under a new
@@ -242,8 +242,10 @@ justification died ends the cascade by deleting the fact, and
 
 ## Consolidated requirements
 
-A requirement merge follows redirects for ledger rows, pair decisions, criteria,
-and view members. Source removal alone requires no retrace while other sources survive.
+A requirement merge moves ledger rows, criteria, and view references to the survivor.
+The merge preserves matching [pair decisions](../graph.md#change-records) already
+recorded for the survivor. Decisions on the absorbed requirement expire.
+Source removal alone requires no retrace while other sources survive.
 
 Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
 

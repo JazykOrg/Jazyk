@@ -238,7 +238,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/reconcile-section.md`](./prompts/reconcile-section.md): apply the extraction
+[`prompts/goals/reconcile-section.md.mustache`](./prompts/goals/reconcile-section.md.mustache): apply the extraction
 skill to every sentence, code block step, test case, and list item; record each
 obligation as one atomic `statement` in clear wording with its entities, edges,
 transition and a verbatim quote; leave an unchanged statement alone,

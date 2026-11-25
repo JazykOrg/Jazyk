@@ -1043,3 +1043,9 @@ Re-reviewed Compile Goal after the section-trigger correction and reviewed Docum
 ### Generation 843
 
 Consolidated the two identical `inspect_input` obligations quoted by Split View and Dedupe Candidates. The precise `k61c` statement and both independently located source quotes remain under the survivor. `vjxf` redirects to it. The exact one-goal MCP scope verified one merge and one duplicate outcome before commit. Preview took 17.66 s, opening 18.23 s, and the checkpoint 36.57 s. Exactly the keeper, absorbed requirement, redirect, and one absorbed pair decision changed. Verified all 13,758 other pair hashes and no overwrite or notice.
+
+### Source repair after generation 843
+
+Updated Retrace to match the tested merge contract. Ledger rows, criteria, and view references move to the survivor. A matching decision already recorded on the survivor stays valid, and decisions on the absorbed requirement expire. The existing merge-retention and criterion-reparenting tests passed on the pinned source. The prior Retrace paragraph conflicted with the Reconciler, graph store, and requirement identity specifications.
+
+Fixed 13 missing prompt targets across 11 goal documents after verifying their actual payload paths, including the Reconcile Section and binding contract templates. The verified guarded writes changed only the links and their labels, plus the Retrace merge paragraph. All 14 affected requirement source quotes locate in the new text. Graph placement and reflection follow through MCP. The graph remains at g843 at this source checkpoint.

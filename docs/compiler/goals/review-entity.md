@@ -226,7 +226,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/review-entity.md`](./prompts/review-entity.md): read the requirements as a
+[`prompts/goals/review-entity.md`](./prompts/goals/review-entity.md): read the requirements as a
 whole; refresh the definition, stereotype, and parent only when the statements support
 it; set the part's `parent` where a stated composition leaves it unset; judge every
 listed lookalike, merging name variants and synonyms and keeping

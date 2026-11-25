@@ -184,7 +184,7 @@ Computed by the harness and rendered under the goal block:
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/rejudge-pair.md`](./prompts/rejudge-pair.md): ground the verdict in the
+[`prompts/goals/rejudge-pair.md`](./prompts/goals/rejudge-pair.md): ground the verdict in the
 quotes as much as the statements, repairing a drifted statement first; decide exactly
 one verdict. Merge equivalent requirements while retaining their sources, regardless
 of which documents they quote. A shared topic is insufficient evidence of equivalence.

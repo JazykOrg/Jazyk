@@ -117,7 +117,7 @@ The hint computer emits, per goal:
 ## What the model sees
 
 The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-paragraph from [`./prompts/declare-edges.md`](./prompts/declare-edges.md), the change in
+paragraph from [`prompts/goals/declare-edges.md`](./prompts/goals/declare-edges.md), the change in
 one line, the gate in one line, and the hints. E.g.:
 
 ```text

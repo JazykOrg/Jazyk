@@ -178,7 +178,7 @@ The hint computer emits, per goal:
 ## What the model sees
 
 The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-paragraph from [`./prompts/dedupe-candidates.md`](./prompts/dedupe-candidates.md), the
+paragraph from [`prompts/goals/dedupe-candidates.md`](./prompts/goals/dedupe-candidates.md), the
 change in one line, the gate in one line, and the hints. E.g.:
 
 ```text

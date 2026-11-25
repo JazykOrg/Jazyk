@@ -1717,6 +1717,10 @@ coverage:
     state: covered
     note: 'Quoted requirements: req:gen-dense-entities-generate-in-79mm, req:gen-dense-entities-generate-in-pwc2, req:gen-dense-entities-generate-in-4qtq. Examples illustrate staged generation, current test evidence, and implementation traceability.'
     claimedBy: g103
+  /generation/file-ownership-and-conventions:
+    state: covered
+    note: Existing requirements quote the added lines and reflect the revised guard.
+    claimedBy: g829
   /generation/incremental-regeneration:
     state: covered
     note: 'Quoted requirements: req:gen-incremental-regeneration-34am, req:gen-incremental-regeneration-wwvf, req:gen-incremental-regeneration-cz1q, req:gen-incremental-regeneration-gc94, req:gen-incremental-regeneration-2z78, req:gen-incremental-regeneration-ncbf. Examples illustrate runner evidence, audit recovery, and incremental generation.'

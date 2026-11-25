@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:gen-file-ownership-and-18tq
-statement: The manifest must match tests present in the artifact. One retry corrects mismatches; unresolved rows fall back to LLM verification with criteria files.
+statement: The stepwise pipeline scans the tests artifact for suggested selectors and passes the found list to the manifest step. A contradiction gets one corrective manifest retry. A still missing or invalid row fails generation with its requirement ID and repair detail. Explicit LLM rows are for judgment; known executable evidence or an existing programmatic declaration cannot switch to LLM during correction.
 entities:
 - ent:generation
 sources:

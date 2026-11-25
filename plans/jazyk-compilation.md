@@ -973,3 +973,9 @@ Placed five exact sources in the changed MCP section. Three requirement anchors 
 ### Generation 828
 
 Placed the two exact Generation test-evidence sources on `18tq` and `e1e6` and marked them for reevaluation. `ehgq` and the other source bytes stayed unchanged. Opening took 11.69 s, placement 0.41–0.45 s, readback 0.19 s, and checkpoint 34.65 s. Verified the two quote shards as the only changed paths and every prior decision unchanged. Both document placement stages are settled.
+
+### Generation 829
+
+Reconciled the Generation test-evidence section on the same `18tq` and `e1e6` IDs. Their exact sources cover all eight changed lines. `ehgq` remains unchanged. The new statements require the declared executable selector, one manifest correction, and an actionable failure if the required evidence is still invalid. Explicit judgment-only LLM tests remain available. Opening took 15.62 s and checkpoint 36.90 s. Verified the two requirement files, processed source coverage, exactly eight predicted pair expiries, and all 13,483 other decisions unchanged. No rebase, overwrite, or notice.
+
+The five `gen::steps::tests` regressions validate required rows, declared-selector precedence, supported command references, protected executable-test intent across correction, and explicit judgment-only entries. Their assertions are validator-level evidence. End-to-end retry count, recorded failure behavior, and real command execution still need direct evidence before binding those particular obligations.

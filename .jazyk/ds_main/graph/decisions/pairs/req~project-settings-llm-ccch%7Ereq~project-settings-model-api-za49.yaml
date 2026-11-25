@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-llm-ccch~req:project-settings-model-api-za49
+verdict: consistent
+statements:
+  req:project-settings-llm-ccch: b0cf96083bc6e700
+  req:project-settings-model-api-za49: b36f3d5665721b30

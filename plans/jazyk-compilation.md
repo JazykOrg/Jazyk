@@ -857,3 +857,7 @@ Reviewed Browser Backend, Build Selection, and Compile Goal together. Six requir
 ### Generation 800
 
 Recorded 58 Generation, Verification, and View judgments across 75 live requirement tuples. Of 64 audited comparisons, five substantive overlaps were held and the exact preview excluded one WASM trace pair that was no longer open. Preview took 12.28 s, opening 23.04 s, settlement 0.96 s, and checkpoint 25.33 s. Jazyk reported zero authored mutations, overwrites, or conflict notices. The postflight found exactly 58 expected pair additions and an unexpected deletion of the Build and Build Selection lookalike shard. Every other tracked graph fact, decision, source, and ledger file was unchanged. The signed g799 commit preserves the deleted decision and its evidence. I sent the exact repro to Feedback. A possible cause is scoring before the previous entity review's new reference-derived mention documents were materialized. The two entities remain separate and their verdict needs to be recorded at the current score once the cause is verified.
+
+### Generation 801
+
+Recorded 50 Reconciler judgments from the exact b795-39 subset, with four substantive comparisons left open. The live scope verified 57 requirement tuples. Preview took 13.93 s, opening 19.36 s, settlement 0.50 s, and durable readback 0.28 s. The 39.04 s checkpoint rebased from g799 without overwrites or notices. Verified exactly 50 new decisions, every prior shard unchanged, and all four holds absent.

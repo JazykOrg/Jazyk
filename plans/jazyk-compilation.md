@@ -1717,3 +1717,7 @@ Placed the exact GC Goals quote on the existing Graph Store requirement. Its cur
 ### Generation 1008
 
 Placed the exact bottom-up Levels quote on its existing requirement and queued the fan-out wording for reevaluation. The checkpoint preserved all 16,338 pair verdicts. Changed source evidence reopened the Containment Level reviews.
+
+### Generation 1009
+
+Placed the complete corrected scheduling quote on the existing Reconciler requirement, preserving the separate executor concurrency duty. The exact quote reopened the Reconciler review for source evidence. All 16,338 prior pair files survived. The five placements are settled and their section reconciliations follow.

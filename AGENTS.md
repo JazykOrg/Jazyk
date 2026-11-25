@@ -311,7 +311,7 @@ state the concrete missing capability once. With no Jazyk MCP connection, use
 
 Document sets:
 
-- `ds_main` (Main): docs `docs/**/*.md` (5 exclusions), roots `docs/main.md`, source `bootstrap/**`, `docs/compiler/goals/prompts/**`, `docs/compiler/skills/**`, `runtime-worker/**`, `npm/jazyk/**`, `scripts/release/**`, `site/**`, `.github/workflows/**` (10 exclusions)
+- `ds_main` (Main): docs `docs/**/*.md` (5 exclusions), roots `docs/main.md`, source `bootstrap/**`, `docs/compiler/goals/prompts/**`, `docs/compiler/skills/**`, `runtime-worker/**`, `npm/jazyk/**`, `scripts/**`, `site/**`, `.github/workflows/**` (10 exclusions)
 
 `.jazyk/jazyk.toml` is authoritative. Use `list_document_sets` when a set-local
 operation needs an ID. Do not guess an ambiguous set or reuse IDs across sets.

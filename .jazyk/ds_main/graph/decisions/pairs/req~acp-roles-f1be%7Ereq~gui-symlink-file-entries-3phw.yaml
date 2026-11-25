@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-roles-f1be~req:gui-symlink-file-entries-3phw
+verdict: consistent
+statements:
+  req:acp-roles-f1be: 683c8fab75c76388
+  req:gui-symlink-file-entries-3phw: 8609e6df26a9f006

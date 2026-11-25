@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-mirroring-into-ides-gp4x~req:sessions-budgets-63y5
+verdict: consistent
+statements:
+  req:acp-mirroring-into-ides-gp4x: ee259b27604ecb1c
+  req:sessions-budgets-63y5: a5061776371507e0

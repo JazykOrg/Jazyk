@@ -825,3 +825,7 @@ Recorded 55 exact binding, generation and browser parity judgments, reserving re
 ### Generation 792
 
 Recorded 56 Reconciler and Build judgments across 75 live endpoint tuples, keeping fourteen substantive overlaps open. The exact preview took 11.06 s, opening 12.48 s, settlement 0.31 s, and checkpoint 31.84 s. Verified only the 56 new shards and clean replay from g790.
+
+### Generation 793
+
+Recorded 51 ACP judgments, keeping six held comparisons and three reserved endpoint comparisons out. Preview took 12.35 s, opening 11.91 s, and settlement 0.37 s. The 55.26 s checkpoint replayed from g790 after a same-owner refresh, with exactly 51 new shards and all 16,283 prior graph, source, and ledger hashes unchanged. A two-second sample inside `verify_publication` found 810 decision-file-read frames, including 621 file-open frames. I sent the measured publication reload cost to Feedback. The three pair lanes recorded 162 judgments.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-project-tools-p85r~req:tools-chat-tools-decm
+verdict: consistent
+statements:
+  req:acp-project-tools-p85r: ceaf8dea49625c9f
+  req:tools-chat-tools-decm: f2db34796f619a28

@@ -1291,3 +1291,7 @@ Recorded 54 ACP verdicts, including grouping below two members and attributed su
 ### Generation 904
 
 Reviewed Build against 172 exact source quotes. Added Build as a secondary entity on the whole-build report requirement and excluded five word matches. Kept Build Selection separate at its existing score of 0.54. The Build and Generation batch recorded only the Build review, so Generation remains open. The 39.39 s checkpoint rebased from g901 and preserved all 14,603 prior decision files byte for byte. It changed exactly the Build entity, the requirement's references, and the new review record. No overwrite or notice was reported.
+
+### Generation 905
+
+Recorded 58 Document Sets verdicts on routing, dirty state, recovery, and path matching. The 46 live endpoint records matched the audited statements and source locations. Kept the overlapping project discovery comparison out pending separate review. Preview took 14.66 s, opening 11.87 s, and settlement 0.32 s. The 35.17 s checkpoint held the open-work lock for 19.62 s, including 3.74 s of pre-apply loading. The response spent 11.43 s deriving the board. It added exactly 58 decision files, preserving all prior files with no overwrites or notices.

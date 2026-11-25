@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-dirty-state-and-5n2k~req:document-sets-project-tnwe
+verdict: consistent
+statements:
+  req:document-sets-dirty-state-and-5n2k: c2b0b8a26fb4d635
+  req:document-sets-project-tnwe: cac96e1d087f73f3

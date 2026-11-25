@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-invented-choices-j70f~req:gen-n405
+verdict: consistent
+statements:
+  req:gen-invented-choices-j70f: 389e384efcfa443e
+  req:gen-n405: d5cb72058b0a2160

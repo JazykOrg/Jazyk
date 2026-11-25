@@ -1399,3 +1399,7 @@ Reviewed Benchmark against 175 exact source quotes. Added five references to ben
 ### Generation 931
 
 Recorded 45 Context, Control Plane, and Reconciler comparisons against 55 live endpoint records. Five potential duplicate comparisons stayed open for a separate proof. The exact checkpoint added only the expected 45 decision files and preserved every prior graph record, with no overwrite or notice.
+
+### Generation 932
+
+Recorded 54 Generation and Verify comparisons after checking 67 live requirement records against their exact sources. Seven near-overlaps remained held. Recovered the same durable owner and all outcomes before saving the full scope. The checkpoint added exactly 54 decision files, with no overwrite or notice and no change to prior files.

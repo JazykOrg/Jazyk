@@ -769,3 +769,7 @@ Recorded 56 exact Graph Store and Build judgments in one verified scope. Kept el
 ### Generation 778
 
 Recorded 56 exact ACP judgments. The partial preview supplied fresh evidence for all eligible endpoints and identified one no-longer-open pair without a second preview. Opening took 16.77 s and settlement 0.65 s. The 27.00 s checkpoint replayed from g775 after a same-owner refresh and added exactly the 56 shards. All 15,761 prior graph, source and ledger hashes remained identical. The three pair lanes added 184 judgments in this wave.
+
+### Generation 779
+
+Checkpointed two entity reviews together after verifying exact Reconciler, Requirement and Semantic Graph batch membership. Refreshed Reconciler against 223 attached facts and the corrected `46c3` evidence. The Semantic Graph review checked 143 facts and recorded only the `pm-gwk0` word-match exclusion. Requirement remains open. Both outcomes saved in one 27.96 s checkpoint rebased from g775 with all 11,945 earlier decision hashes retained. No overwrite, notice, or recovery warning.

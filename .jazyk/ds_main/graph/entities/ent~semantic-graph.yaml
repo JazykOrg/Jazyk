@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:semantic-graph
 name: Semantic graph
+not_about:
+- req:pm-gwk0
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

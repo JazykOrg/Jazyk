@@ -1861,3 +1861,7 @@ Recorded 39 cross-document audit 2 judgments against 51 exact requirements. The 
 ### Generation 1044
 
 Recorded 40 cross-document audit 3 judgments against 34 exact requirements. The source audits used four independent assignments. Shared requirement endpoints were grouped together before exact admission, making all three live read sets disjoint. The original sealed roster was preserved. Checkpoint took 57.34 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Answer routing source correction
+
+Reconciled an overbroad description of non-edit replies against the native GUI routing in `bootstrap/src/gui/api.rs`. An accepted ordered input to a named active conversation uses that conversation. If admission is unavailable or refused, native reply handling uses a standalone answer session. Standalone completion records handled or failed. The browser still defers handling until the next build. Updated the Answer, ACP and Diagnostic prose and preserved the existing precise named-conversation rule. The implementation already routes these branches. The source edit follows 118 exact pair verdict checkpoints through generation 1044. Five affected requirement anchors will be reconciled on their existing IDs.

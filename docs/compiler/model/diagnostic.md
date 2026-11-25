@@ -207,16 +207,15 @@ answer:
   opens no `rejudge-pair` goal for that pair. Every other goal it opens stays: pairs with the revised
   requirement's other neighbors, `review-entity`, `declare-edges`, `derive-criteria`,
   so a conflict the rewrite creates elsewhere is still caught.
-- Choosing an `answer` option or replying freeform records the text
-  (`status: handling`) and applies it in an answer session over
-  [ACP](../../frontends/acp.md#answer-sessions) (journal entry `answer`): in a chat
-  session the session's own agent acts on it with its tools; elsewhere jazyk spawns an
-  answer session. The answer session resolves the diagnostic (or updates its prompt and
-  leaves it open); `status` moves to `handled`, or `failed` with the error in
-  `error`. The retract
-  option of a ratification proposal is the exception: it is deterministic, and no model
-  runs; a retract the store refuses records no answer
-  ([retract](../goals/ratify.md#retract)).
+- Choosing an `answer` option or replying freeform journals an `answer` entry
+  and records the text with `status: handling`. The chat's agent handles the reply
+  with its tools. A native reply uses a standalone
+  [answer session](../../frontends/acp.md#answer-sessions) when it has neither a chat
+  handler nor [accepted input to a named active conversation](#answers-during-a-conversation).
+  The handler resolves the diagnostic or updates its prompt and leaves it open.
+  The standalone session records `handled` or `failed` with the failure in `error`.
+  The retract option of a ratification proposal runs deterministically without a model.
+  A refused retract records no answer ([retract](../goals/ratify.md#retract)).
 - An `answer` is a human record, like `triage`: the compiler never overwrites it, and
   a re-detected condition on a node that carries one is not re-asked. A rejected
   suggestion stays rejected across rebuilds.

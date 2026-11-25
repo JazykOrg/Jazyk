@@ -93,13 +93,12 @@ The diagnostic now carries an answer, so the goal is gone. Nothing a session doe
 `mark_goal_done` is never accepted for this kind, because no batch ever carries it, and
 `answer_diagnostic` is a chat tool absent from every goal toolset.
 
-Applying the answer is not part of the gate. An `edit` option applies in the same entry
-(a dual write); an `answer` option or a freeform reply is applied by an answer session
-that follows (below). A session that fails leaves `answer.status: failed` on the node
-with the error; the goal does not derive again, because the compiler never re-asks a
-question a person already answered. The failure surfaces where questions surface
-([on status surfaces](#on-status-surfaces)), and running the reply again is a new
-answer session over the same recorded text.
+Applying the answer is separate from the gate. An `edit` option applies in the same
+entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).
+A standalone answer session failure leaves `answer.status: failed` and the error on
+the node. The recorded answer keeps the goal closed. The failure surfaces where
+questions surface ([on status surfaces](#on-status-surfaces)). Running the reply
+again uses a new answer session over the same recorded text.
 
 Declining is the other way out. Setting `triage` to `suppressed` or `wontfix` on the
 prompted diagnostic journals a `triage` entry, and a triaged prompt derives no goal: the
@@ -177,12 +176,13 @@ Choosing an `answer` option or replying freeform records the text on the node wi
 - In a chat session, the session's own agent acts on the reply with the chat serving's
   tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question
   and leaves it open (`update_diagnostic`).
-- Anywhere else (an LSP code action, the GUI panel, `jazyk answer`), jazyk spawns an
-  [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker
-  session, the `chat` serving injected, the prompt carrying the diagnostic, the
-  question, the reply, and the subjects in the loaded set, with the contract to act on
-  the reply and then resolve or re-prompt. It runs without a goal batch or goal
-  tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+- A native reply uses a standalone [answer session](../../frontends/acp.md#answer-sessions)
+  when it has neither a chat handler nor
+  [accepted input to a named active conversation](../model/diagnostic.md#answers-during-a-conversation).
+  It has the same shape as a worker session with the `chat` serving injected. Its
+  prompt carries the diagnostic, question, reply and subjects in the loaded set.
+  The handler acts on the reply and resolves or re-prompts. It runs without a goal
+  batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
   The recorded answer is its cause.
 - In a browser tab nothing runs in the background: the reply waits with `handling`,
   and the next build runs the answer session before its first batch
@@ -191,8 +191,9 @@ Choosing an `answer` option or replying freeform records the text on the node wi
   mutations it staged; every goal those mutations open carries that generation as
   its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade
   at the human's reply.
-- `answer.status` moves to `handled` when the session lands, or `failed` with the
-  session error. Every frontend shows the same progress from the store.
+- A standalone answer session records `answer.status: handled` when it lands,
+  or `failed` with its session error. Every frontend reads the same progress from
+  the store.
 - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
   `answer` goal derives for it.
 

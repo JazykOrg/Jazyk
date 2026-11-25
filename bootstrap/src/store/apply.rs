@@ -1117,12 +1117,21 @@ impl Store {
                     }
 
                     if let Some(s) = &source {
-                        // Same rule as the create fold: a re-anchored quote that
-                        // changed in substance marks the statement revised. A quote
-                        // landing on a derived or decreed fact makes it quoted.
-                        r.sources
-                            .retain(|old| old.doc != s.doc || old.section != s.section);
-                        r.sources.push(s.clone());
+                        // Replace the section's anchors at its first slot so other
+                        // sections keep their order. The quote supersedes derived
+                        // or decree provenance.
+                        let mut replacement = Some(s.clone());
+                        r.sources.retain_mut(|old| {
+                            if old.doc != s.doc || old.section != s.section {
+                                return true;
+                            }
+                            let Some(source) = replacement.take() else {
+                                return false;
+                            };
+                            *old = source;
+                            true
+                        });
+                        r.sources.extend(replacement);
                         r.provenance = None;
                     } else if let Some(p) = &provenance {
                         // A decree or derivation over the fact: the quote gives way.
@@ -1378,7 +1387,24 @@ impl Store {
                     for v in self.graph.views.values_mut() {
                         rewire_provenance(&mut v.provenance);
                     }
-                    for e in self.graph.entities.values_mut() {
+                    // An attachment overrides a word-only exclusion on either
+                    // merged id. Mirrors docs/compiler/model/requirement.md#identity.
+                    let attached_entities: BTreeSet<_> = self.graph.requirements[&keep]
+                        .entities
+                        .iter()
+                        .map(|id| Self::resolve_redirect(&self.graph.redirects, id))
+                        .collect();
+                    for (id, e) in &mut self.graph.entities {
+                        let mut had_exclusion = false;
+                        e.not_about.retain(|rid| {
+                            let merged = rid == &keep || rid == &absorb;
+                            had_exclusion |= merged;
+                            !merged
+                        });
+                        if had_exclusion && !attached_entities.contains(id.as_str()) {
+                            e.not_about.push(keep.clone());
+                            e.not_about.sort();
+                        }
                         rewire_provenance(&mut e.provenance);
                         for attr in &mut e.attributes {
                             if let Provenance::Derived { from, .. } = &mut attr.provenance {

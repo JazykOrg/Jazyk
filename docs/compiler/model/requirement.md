@@ -114,6 +114,10 @@ interaction evidence without classifying the statement.
 
 - A requirement is one obligation, independent of the sentences that state it.
   Its immutable id survives statement edits, source attachment, and source removal.
+- The first source places the requirement in [document order](./view.md#membership).
+  When `update_requirement` replaces the sources in a document section, the
+  replacement takes the first matching slot. Sources in other sections keep their
+  relative order. A source for a new section appends to the list.
 - The quoted natural key is the punctuation-insensitive statement within its entity
   scopes. Source locations do not participate. Operators, signs, and decimals remain
   significant. An upsert unions sources on the matching requirement.
@@ -139,3 +143,8 @@ interaction evidence without classifying the statement.
   follow redirects. Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
   remain tied to their exact live endpoints. A merge preserves valid decisions already
   recorded for the survivor. Decisions on the absorbed requirement expire.
+  A word-only `not_about` exclusion for either live id carries to the survivor
+  when the entity is outside the union of attached entities. Membership in that
+  union follows entity redirects. The merge removes the absorbed id from all
+  exclusion lists and clears the survivor's exclusion on attached entities. The
+  survivor appears at most once in each sorted list. Unrelated exclusions remain.

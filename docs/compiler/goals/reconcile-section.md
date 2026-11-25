@@ -160,8 +160,13 @@ what the session has staged:
   inside the quote). For a genuinely non-normative line, repeat the exact line in
   the `set_coverage` note and explain why it imposes no obligation. For a normative
   line, stage the quote in this session even when a prior placement already saved
-  it. A statement-only update supplies no quote (`added-line-unaccounted`). A section
-  edited by adding "Written as separate paragraphs:" above three quoted paragraphs was
+  it. If an attached quote covers the added text, stage the same `section` and
+  verbatim `quote` with `add_requirement_source` on the existing ID. This supplies
+  staged evidence and preserves the source list. Use
+  `update_requirement({id, statement})` if the statement needs revision, then call
+  `set_coverage({section, state: "covered"})`. A statement-only update supplies no
+  quote (`added-line-unaccounted`). A section edited by adding "Written as separate
+  paragraphs:" above three quoted paragraphs was
   once marked covered with the note "no new or changed sentences", and the deliverable
   kept one paragraph per sentence.
 - A `non-normative` note is not one of the three rejected reasons ("it states a fact,
@@ -172,10 +177,10 @@ what the session has staged:
   `upsert_requirement` with a fresh verbatim quote (the natural key resolves to the
   anchor and updates it in place, [identity](../model/requirement.md#identity)), revised
   through `update_requirement` on the same `id`, or deleted with `delete_requirement`.
-  If the requirement has exactly one source in the target section, pass the exact
-  `section` and current verbatim `quote` to `update_requirement`. Include `statement`
-  only when it needs revision. This form replaces the requirement's sources in the
-  named section and preserves its sources elsewhere. For multiple sources in the
+  To replace a sole source in the target section, pass the exact `section` and
+  current verbatim `quote` to `update_requirement`. Include `statement` only when
+  it needs revision. This form replaces the requirement's sources in the named
+  section and preserves its sources elsewhere. For multiple sources in the
   section, stage each retained exact quote with `add_requirement_source`. If those
   sources support a revised statement, pair the quote calls with a statement-only
   `update_requirement` on the same ID. A stale mention is refreshed by an

@@ -1059,6 +1059,10 @@ coverage:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.
     claimedBy: g150
+  /mcp/compilation-over-mcp:
+    state: covered
+    note: The exact staged sources cover both generation fields and the bounded heuristic original-section evidence. The existing compact reply and alignment tool contracts remain intact.
+    claimedBy: g738
   /mcp/exact-pair-review-scope:
     state: covered
     note: The exact staged quotes record the new behavior and refresh every flagged requirement in this section.

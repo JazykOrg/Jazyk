@@ -589,3 +589,7 @@ Placed the revised Alignment proposal text on existing `w395`. The live opening 
 ### Generation 737
 
 Placed updated board and opening quotes on existing MCP requirements `7r8c` and `sdc0`. The new opening showed exact original excerpts of 590 and 320 bytes, within the seven-line and 1,024-byte limits. Both source-only placements replayed from g735 in 30.65 s. The 11,159 previous pair hashes stayed identical and no overwrite or notice occurred.
+
+### Generation 738
+
+Reconciled the MCP board and structured alignment opening. Reaffirmed the existing compact board and alignment opening statements with their exact revised anchors. Updated `rmww` for bounded current text at the surviving original section and recorded the independent committed, preview and legacy generation fields as `n8dy`. The MCP Server source mention added by the checkpoint is included in this commit. All 11,159 previous pair hashes matched. The checkpoint took 29.77 s with no coverage refusal, overwrite or notice.

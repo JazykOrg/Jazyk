@@ -1,0 +1,10 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-compilation-over-mcp-n8dy
+statement: Full and compact goals replies report committedGeneration from the loaded store and previewGeneration from the same snapshot after in-memory document synchronization. The legacy generation field equals previewGeneration. Pending documents can advance previewGeneration alone.
+entities:
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Both full and compact replies report `committedGeneration` from the loaded store and `previewGeneration` from that same snapshot after synchronizing pending documents in memory. `generation` remains equal to `previewGeneration`. Preview synchronization can advance the board generation without advancing the committed store.

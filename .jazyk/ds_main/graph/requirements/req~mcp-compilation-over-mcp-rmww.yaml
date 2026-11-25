@@ -1,10 +1,10 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-compilation-over-mcp-rmww
-statement: Ordinary structured place-anchors openings include change and alignmentProposals for their target document. A proposal carries its anchor, origin, quote, excerpt and candidates; each candidate has section, similarity, quoteLocates, excerpt and optional nearest.
+statement: Ordinary structured place-anchors openings include change and alignmentProposals for the target document. Proposals carry anchor, origin, quote, excerpt and candidates with section, similarity, quoteLocates, excerpt and optional nearest. If the exact original section still exists, originalSection includes its reference and verbatim current text starting at the best same-section nearest match, then the original quote match, then section start. This heuristic excerpt is capped at seven lines and 1024 bytes on a UTF-8 boundary.
 entities:
 - ent:mcp-server
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
-  quote: Ordinary structured opening rows for these two kinds also carry `change` from the goal on the opening snapshot. A `place-anchors` row includes `alignmentProposals` for its target document. Each proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.
+  quote: Ordinary structured opening rows for these two kinds also carry `change` from the goal on the opening snapshot. A `place-anchors` row includes `alignmentProposals` for its target document. Each proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`. If the exact `from` section exists on the opening snapshot, the proposal also includes `originalSection` with `section` (the `from` reference) and `excerpt` (verbatim current section text). The excerpt starts on the line matching the opening words of the best same-section candidate's `nearest` text. It falls back to the original quote's opening words, then to the start of the section. It includes at most seven lines and 1024 bytes, ending on a UTF-8 character boundary. This excerpt is heuristic context for judging the anchor's placement.

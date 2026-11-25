@@ -13,3 +13,6 @@ mentions:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
   quote: The reply is `{committed, next}`, `next` naming the next ready batch by id with its goals, and a `ratificationNote` when the commit landed derived facts, saying how many ratify goals they opened and that they wait on a human (a session once watched the blocked count climb from 17 to 46 across three criteria batches with no word why).
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Ordinary structured opening rows for these two kinds also carry `change` from the goal on the opening snapshot. A `place-anchors` row includes `alignmentProposals` for its target document. Each proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-cli-and-lsp-rmjs~req:document-sets-persistence-and-7pqb
+verdict: consistent
+statements:
+  req:document-sets-cli-and-lsp-rmjs: 31624d285dcd5a4e
+  req:document-sets-persistence-and-7pqb: 8a2f56bf66f16192

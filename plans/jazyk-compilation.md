@@ -1567,3 +1567,7 @@ Attached the exact Reconciler finding rule to the existing threshold-identity re
 ### Generation 971
 
 Clarified the existing MCP alignment requirement: the proposal carries the saved anchor quote and saved section context, while the optional original-section excerpt is verbatim current text at that reference. The existing exact sources stayed in their prior order. Reaffirmed the current MCP quote and restored section coverage. Only the statement, coverage, and ten statement-dependent pair decisions changed. The 25.66 s checkpoint reported no conflicts or overwrites.
+
+### Generation 972
+
+Recorded 40 independently supported Document Set comparisons. One comparison about cross-set qualification in LSP and native APIs stayed open for closer review. The checkpoint preserved every prior graph record and reported no overwrite or conflict.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-dirty-state-and-cwxt~req:task-runtime-settings-rz7b
+verdict: consistent
+statements:
+  req:document-sets-dirty-state-and-cwxt: a516451e27990ef8
+  req:task-runtime-settings-rz7b: b343090c548506d5

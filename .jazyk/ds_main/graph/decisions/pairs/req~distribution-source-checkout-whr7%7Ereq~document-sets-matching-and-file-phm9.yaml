@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-source-checkout-whr7~req:document-sets-matching-and-file-phm9
+verdict: consistent
+statements:
+  req:distribution-source-checkout-whr7: e7847d170473cee0
+  req:document-sets-matching-and-file-phm9: 53d9673fe96ffa8a

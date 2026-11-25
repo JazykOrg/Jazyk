@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagrams-the-emitters-ddzx~req:diagrams-the-emitters-rr38
-verdict: consistent
-statements:
-  req:diagrams-the-emitters-ddzx: ddea41964aa2e061
-  req:diagrams-the-emitters-rr38: 84ac46749adae051

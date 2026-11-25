@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:acp-agents-44v8
-statement: Built-in profiles expose the embedded agent via jazyk agent, Claude via its 0.99.0 adapter with CLAUDECODE cleared, Codex via its 2.4.0 adapter, and OpenCode via opencode acp.
+statement: The default downstream ACP profile is embedded and launches jazyk agent with file serving enabled. Built-in Claude launches its 0.99.0 adapter with CLAUDECODE cleared, Codex launches its 2.4.0 adapter, and OpenCode launches opencode acp.
 entities:
 - ent:acp-agent
 - ent:jazyk
@@ -17,3 +17,6 @@ sources:
     | `claude` | Claude Code | `npx --yes @agentclientprotocol/claude-agent-acp@0.99.0`, with `CLAUDECODE` cleared |
     | `codex` | Codex | `npx --yes @agentclientprotocol/codex-acp@2.4.0` |
     | `opencode` | OpenCode | `opencode acp` |
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: '`agent`: the name of the profile to use. `embedded` is built in: it runs `jazyk agent` with `serve_files = true` and needs no profile. `claude`, `codex`, and `opencode` are built in too ([agents](../frontends/acp.md#agents)).'

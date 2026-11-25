@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-agents-vk8x~req:document-sets-persistence-and-hg2r
-verdict: consistent
-statements:
-  req:acp-agents-vk8x: 84554e07ac6b0129
-  req:document-sets-persistence-and-hg2r: e5f8fea85365f78d

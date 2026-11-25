@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagnostic-answers-0sdb~req:graph-the-sweep-a4qs
-verdict: consistent
-statements:
-  req:diagnostic-answers-0sdb: f1c1e3b322e73dfd
-  req:graph-the-sweep-a4qs: 900bd5bb71e0cc15

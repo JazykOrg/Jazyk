@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagnostic-answers-0sdb~req:diagnostic-prompts-x0v5
-verdict: consistent
-statements:
-  req:diagnostic-answers-0sdb: f1c1e3b322e73dfd
-  req:diagnostic-prompts-x0v5: 1cee5ec1f157b603

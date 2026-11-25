@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:levels-6twp
-statement: Each level may have authored diagrams, and opening an entity shows the level below it.
+statement: Each level may have authored diagrams. Opening an entity, including by selecting a diagram member, shows its level below.
 entities:
 - ent:containment-level
 - ent:diagram
@@ -12,3 +12,9 @@ sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/levels
   quote: Each level can have authored diagrams.
+- doc: docs/compiler/diagrams.md
+  section: /diagrams/levels
+  quote: |-
+    Each level can have authored diagrams.
+    Opening a diagram member shows the level below it
+    ([drill-down](./concepts/levels.md#drill-down)).

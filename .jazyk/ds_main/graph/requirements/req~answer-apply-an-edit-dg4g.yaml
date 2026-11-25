@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-apply-an-edit-dg4g
-statement: Apply an edit option without inference. Write document and graph in one changeset, absorb section hashes, re-anchor surviving statements and mechanically update compatible wording. Mark nonlocatable quotes stale. Resolve diagnostic with applied status and option label.
+statement: When a human accepts an edit option, apply it deterministically without a model in one prose-and-graph changeset and absorb the affected section hashes. Re-anchor rewritten quotes and mechanically replace matching verbatim statement text, leaving unresolved anchors stale for reconciliation. Ordinary answers resolve the finding with applied status and option label. Journal answer edits as answer, ratification edits as ratify, and chat dual writes as dual-write.
 entities:
 - ent:jazyk
 - ent:diagnostic
@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/apply-an-edit
   quote: 'Choosing an `edit` option is deterministic: no model runs. The serving applies it as a dual write ([edit paths](../compilation.md#edit-paths)): - The replacement lands in the document. - The section hashes are absorbed in the same changeset, so the edit does not dirty the document it just changed. - A requirement whose own quoted sentence the edit rewrites is re-anchored in the same changeset, its `statement` mechanically updated when the replaced text appears in it verbatim. Anchors that cannot be re-anchored mechanically go stale, and [`reconcile-section`](./reconcile-section.md) addresses them next build. - The diagnostic resolves with the option''s label as the reason (`answer.status: applied`); the goal is gone.'
+- doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: '- Choosing an `edit` option applies it as a dual write, journaled as `answer` (the entry carries the prose replacement and the graph mutation), or as `ratify` for a ratification proposal; `dual-write` is the kind the [chat dual-write tools](../../frontends/acp.md#dual-write-tools) land. See [journal](../graph.md#journal). The file changes on disk, the section hashes are absorbed in the same changeset (no recompile owed), and the diagnostic resolves immediately with the option''s label as the reason (`status: applied`). A requirement whose own quoted sentence the edit rewrites is re-anchored in the same changeset, its statement mechanically updated when the replaced text appears in it verbatim. Anchors the engine cannot re-anchor mechanically go stale normally and the next build reconciles them.'

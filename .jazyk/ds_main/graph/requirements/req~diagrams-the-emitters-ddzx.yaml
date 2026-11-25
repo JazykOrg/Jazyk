@@ -1,10 +1,14 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:diagrams-the-emitters-ddzx
-statement: Each view kind has a pure deterministic emitter using only the graph snapshot and view.
+statement: Each view kind has a pure deterministic emitter that computes PlantUML using only the store snapshot and view.
 entities:
 - ent:renderer
+- ent:diagram
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/the-emitters
   quote: 'One emitter per view kind. Each is a pure function of the store snapshot and the view: no LLM, no state, no reads outside the snapshot.'
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-renderer
+  quote: changed output. One [emitter](./diagrams.md#the-emitters) per view kind computes PlantUML from the store snapshot and the view.

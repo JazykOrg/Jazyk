@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:project-settings-acp-kd56~req:task-runtime-results-and-aqca
-verdict: consistent
-statements:
-  req:project-settings-acp-kd56: 83afc50869f19695
-  req:task-runtime-results-and-aqca: 3bde63cea13d6b51

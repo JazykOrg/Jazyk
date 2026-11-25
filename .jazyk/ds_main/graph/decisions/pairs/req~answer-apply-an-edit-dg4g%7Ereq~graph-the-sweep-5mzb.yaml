@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-apply-an-edit-dg4g~req:graph-the-sweep-5mzb
-verdict: consistent
-statements:
-  req:answer-apply-an-edit-dg4g: 4b3c636de90ac410
-  req:graph-the-sweep-5mzb: 15bbaa845433758c

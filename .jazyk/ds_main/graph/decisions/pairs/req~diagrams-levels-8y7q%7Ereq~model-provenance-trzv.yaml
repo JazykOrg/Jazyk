@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagrams-levels-8y7q~req:model-provenance-trzv
-verdict: consistent
-statements:
-  req:diagrams-levels-8y7q: 4928efec3460d111
-  req:model-provenance-trzv: 43ce025bc3566694

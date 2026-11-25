@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:project-settings-acp-kd56~req:project-settings-handlers-djf5
-verdict: consistent
-statements:
-  req:project-settings-acp-kd56: 83afc50869f19695
-  req:project-settings-handlers-djf5: 16a09b6e87c7bded

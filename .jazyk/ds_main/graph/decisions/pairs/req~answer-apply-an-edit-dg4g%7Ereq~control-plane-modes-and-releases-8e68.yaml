@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-apply-an-edit-dg4g~req:control-plane-modes-and-releases-8e68
-verdict: consistent
-statements:
-  req:answer-apply-an-edit-dg4g: 4b3c636de90ac410
-  req:control-plane-modes-and-releases-8e68: 05d7a158453ce31a

@@ -5,6 +5,7 @@ statement: ACP Paseo install registers the current Jazyk executable in the selec
 entities:
 - ent:acp-agent
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/registration

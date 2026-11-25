@@ -5,6 +5,7 @@ statement: ACP effects use edit kind, diff content for reconstructed full files 
 entities:
 - ent:acp-agent
 - ent:session
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/edit-effects

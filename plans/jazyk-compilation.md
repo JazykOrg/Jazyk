@@ -1673,3 +1673,7 @@ Reviewed Compile Goal, Entity and Graph Store against 581 exact quote entries. A
 ### Generation 997
 
 Reviewed MCP Server and Reconciler against 617 requirement quotes and five entity mentions. The ready roster had both goals, and the scheduler assigned a new label on admission. Resumed the original receipt and committed the two review files without fact mutations. The checkpoint preserved all 16,216 prior pair verdicts and reported no conflict or overwrite.
+
+### Generation 998
+
+Reviewed Jazyk against 459 exact quotes across 20 source documents. Added six supported secondary references for ACP effects, IDE mirroring, permissions and launcher or registration behavior. The lead roles, all earlier references and each exact source stayed intact. The checkpoint preserved all 16,216 prior pair verdicts and reported no conflict or overwrite.

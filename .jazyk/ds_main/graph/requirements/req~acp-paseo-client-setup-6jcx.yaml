@@ -5,6 +5,7 @@ statement: The Paseo launcher choice registers an ACP provider and reloads the c
 entities:
 - ent:acp-agent
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/paseo-client-setup

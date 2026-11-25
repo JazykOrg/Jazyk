@@ -5,6 +5,7 @@ statement: ACP worker permissions allow Jazyk tools and scoped reads while rejec
 entities:
 - ent:acp-agent
 - ent:session
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/permissions

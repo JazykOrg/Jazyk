@@ -1069,6 +1069,10 @@ coverage:
     state: covered
     note: The exact staged sources cover both generation fields and the bounded heuristic original-section evidence. The existing compact reply and alignment tool contracts remain intact.
     claimedBy: g738
+  /mcp/exact-pair-review-scope:
+    state: covered
+    note: Existing requirements quote the added lines and reflect the revised guard.
+    claimedBy: g830
   /mcp/generation-and-verification-over-mcp:
     state: covered
     note: Quoted requirements account for this section’s MCP workflow, operation and evidence rules.

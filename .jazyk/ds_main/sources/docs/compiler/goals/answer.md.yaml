@@ -127,20 +127,19 @@ sections:
       `mark_goal_done` is never accepted for this kind, because no batch ever carries it, and
       `answer_diagnostic` is a chat tool absent from every goal toolset.
 
-      Applying the answer is not part of the gate. An `edit` option applies in the same entry
-      (a dual write); an `answer` option or a freeform reply is applied by an answer session
-      that follows (below). A session that fails leaves `answer.status: failed` on the node
-      with the error; the goal does not derive again, because the compiler never re-asks a
-      question a person already answered. The failure surfaces where questions surface
-      ([on status surfaces](#on-status-surfaces)), and running the reply again is a new
-      answer session over the same recorded text.
+      Applying the answer is separate from the gate. An `edit` option applies in the same
+      entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).
+      A standalone answer session failure leaves `answer.status: failed` and the error on
+      the node. The recorded answer keeps the goal closed. The failure surfaces where
+      questions surface ([on status surfaces](#on-status-surfaces)). Running the reply
+      again uses a new answer session over the same recorded text.
 
       Declining is the other way out. Setting `triage` to `suppressed` or `wontfix` on the
       prompted diagnostic journals a `triage` entry, and a triaged prompt derives no goal: the
       prompt stays on the node unanswered, the finding stands, and the compiler never asks
       again.
       `acknowledged` says seen, not declined: the goal stands.
-    hash: c7406944b6759cc7
+    hash: 5feada8bf4fbc5dd
   /the-answer-goal/hints:
     title: Hints
     kind: heading
@@ -253,12 +252,13 @@ sections:
       - In a chat session, the session's own agent acts on the reply with the chat serving's
         tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question
         and leaves it open (`update_diagnostic`).
-      - Anywhere else (an LSP code action, the GUI panel, `jazyk answer`), jazyk spawns an
-        [answer session](../../frontends/acp.md#answer-sessions): the same shape as a worker
-        session, the `chat` serving injected, the prompt carrying the diagnostic, the
-        question, the reply, and the subjects in the loaded set, with the contract to act on
-        the reply and then resolve or re-prompt. It runs without a goal batch or goal
-        tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+      - A native reply uses a standalone [answer session](../../frontends/acp.md#answer-sessions)
+        when it has neither a chat handler nor
+        [accepted input to a named active conversation](../model/diagnostic.md#answers-during-a-conversation).
+        It has the same shape as a worker session with the `chat` serving injected. Its
+        prompt carries the diagnostic, question, reply and subjects in the loaded set.
+        The handler acts on the reply and resolves or re-prompts. It runs without a goal
+        batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
         The recorded answer is its cause.
       - In a browser tab nothing runs in the background: the reply waits with `handling`,
         and the next build runs the answer session before its first batch
@@ -267,8 +267,9 @@ sections:
         mutations it staged; every goal those mutations open carries that generation as
         its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade
         at the human's reply.
-      - `answer.status` moves to `handled` when the session lands, or `failed` with the
-        session error. Every frontend shows the same progress from the store.
+      - A standalone answer session records `answer.status: handled` when it lands,
+        or `failed` with its session error. Every frontend reads the same progress from
+        the store.
       - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
         `answer` goal derives for it.
 
@@ -280,7 +281,7 @@ sections:
         with the ruling, and the requirement's row is the deliverable's debt; the bound test
         encodes the pinned value, and the row's verdict says whether the code caught up
         ([the cascade](../../consumers/gen.md#the-cascade)).
-    hash: 6eb7e56cb21a2dcb
+    hash: 15adf52927c2aaca
   /the-answer-goal/tools:
     title: Tools
     kind: heading
@@ -330,10 +331,6 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g353
-  /the-answer-goal/gate:
-    state: covered
-    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
-    claimedBy: g353
   /the-answer-goal/hints:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
@@ -347,10 +344,6 @@ coverage:
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g358
   /the-answer-goal/the-human-path/apply-an-edit:
-    state: covered
-    note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
-    claimedBy: g359
-  /the-answer-goal/the-human-path/reply:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g359

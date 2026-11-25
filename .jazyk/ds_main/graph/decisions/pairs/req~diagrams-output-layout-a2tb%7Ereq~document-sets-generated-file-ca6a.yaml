@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-output-layout-a2tb~req:document-sets-generated-file-ca6a
+verdict: consistent
+statements:
+  req:diagrams-output-layout-a2tb: 985beeade74df4c6
+  req:document-sets-generated-file-ca6a: 6883c68d6d8d51be

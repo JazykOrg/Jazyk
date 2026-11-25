@@ -1849,3 +1849,7 @@ Reviewed Containment Level, Diagnostic, Diagram, Entity, GC Goal and Grouping in
 ### Generation 1041
 
 Consolidated eight exact duplicate rules for binding triggers and unclaimed files, stranded diagnostics, checkout alignment, renderer evaluation, Claude launch and fan-out expiry. Six keepers kept their text. The two revised keepers retain summarized thinking and automatic threshold clearing without a session. Entity’s unclaimed-report exclusion now points to the surviving requirement. Diagram’s exclusion for the revised fan-out statement expired by its normal lifetime rule. All exact source tuples and retained entity order were verified. The commit expired 92 endpoint-dependent verdicts and 10 affected reviews, preserving all 16,473 other verdict files byte-identically. Checkpoint 65.56 s with no conflict or overwrite.
+
+### Generation 1042
+
+Recorded 39 cross-document audit 1 judgments against 50 exact requirements. The source audits used four independent assignments. Shared requirement endpoints were grouped together before exact admission, making all three live read sets disjoint. The original sealed roster was preserved. Checkpoint took 53.54 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

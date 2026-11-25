@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-acp-tjby~req:project-settings-llm-0m9b
+verdict: consistent
+statements:
+  req:project-settings-acp-tjby: 962e3b0566c63ab0
+  req:project-settings-llm-0m9b: df343e16574cfd72

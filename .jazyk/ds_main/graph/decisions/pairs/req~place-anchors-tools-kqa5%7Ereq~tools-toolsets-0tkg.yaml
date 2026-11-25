@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-tools-kqa5~req:tools-toolsets-0tkg
+verdict: consistent
+statements:
+  req:place-anchors-tools-kqa5: bcb9756bf513a84c
+  req:tools-toolsets-0tkg: b54c2abc2b3df509

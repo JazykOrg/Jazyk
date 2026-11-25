@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-what-the-model-2yrb~req:reconciler-scheduling-968z
+verdict: consistent
+statements:
+  req:place-anchors-what-the-model-2yrb: 69326f963902c205
+  req:reconciler-scheduling-968z: bea427709dafa3d8

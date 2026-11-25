@@ -805,3 +805,7 @@ Corrected the extracted `3vgq` statement to scope no-batch graph-write refusals 
 ### Generation 787
 
 Recorded 62 exact Benchmark and Review judgments. Kept six substantive overlaps open and reserved three otherwise compatible pairs for an entity write or potential source-preserving merges. Exact preview took 20.69 s, opening 15.63 s, settlement 0.47 s, and checkpoint 39.27 s. Verified the exact added shards and preservation of all prior tracked files. No overwrites or notices.
+
+### Generation 788
+
+Recorded 65 Compile Goal judgments against 61 live endpoint tuples, keeping three substantive placement overlaps open. Preview took 19.23 s, opening 15.62 s, settlement 0.48 s, and checkpoint 32.84 s with a clean replay from g786. Verified exactly 65 new shards and all prior hashes.

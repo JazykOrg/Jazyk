@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-f44y~req:docsgen-ratification-proposals-g4g0
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-f44y: 66b98d634137eef4
+  req:docsgen-ratification-proposals-g4g0: 4f761bdace0621b5

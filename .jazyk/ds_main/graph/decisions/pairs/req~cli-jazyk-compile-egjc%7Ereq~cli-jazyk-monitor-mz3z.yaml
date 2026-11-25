@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-egjc~req:cli-jazyk-monitor-mz3z
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-egjc: 9a85e0e3a6c3a7d1
+  req:cli-jazyk-monitor-mz3z: 62944567742f4dfe

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-watch-pyjd~req:compiler-the-control-plane-w1e2
+verdict: consistent
+statements:
+  req:cli-jazyk-watch-pyjd: 8f784663529604e6
+  req:compiler-the-control-plane-w1e2: 895f611a55f41c85

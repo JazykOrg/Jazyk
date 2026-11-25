@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-common-options-n81g~req:hosted-runtime-execution-profile-vgbz
+verdict: consistent
+statements:
+  req:cli-common-options-n81g: 02b3323c3c9bf0fa
+  req:hosted-runtime-execution-profile-vgbz: 0b60c141730b8227

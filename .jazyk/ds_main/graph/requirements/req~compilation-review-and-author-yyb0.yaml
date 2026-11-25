@@ -5,6 +5,7 @@ statement: Missing diagrams open review work. Level-shape checks fan-out and inv
 entities:
 - ent:diagram
 - ent:diagnostic
+- ent:containment-level
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/review-and-author-diagrams

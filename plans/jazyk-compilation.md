@@ -1211,3 +1211,7 @@ Recorded 45 exact Compiler and Project Settings judgments. The reviewed Answer c
 ### Generation 884
 
 Recorded 51 exact ACP and MCP comparisons. Preview took 33.77 s, opening 25.07 s, and settlement 0.36 s. The 36.95 s checkpoint rebased from g882 and added exactly 51 decisions. It retained all 17,963 previous graph, source, and ledger hashes, including the 45 Compiler judgments. Post-commit board work took 11.65 s and open-work lock wait was 50 microseconds. No overwrite occurred.
+
+### Generation 885
+
+Reviewed Containment Level after the two consolidations. Added the two audited references and appended four word-match exclusions while preserving the three existing exclusions. The initial readback compared the full exclusion set with the additions. Corrected that check without replaying the checkpoint. Verified only the four expected graph files changed and all 14,142 prior decisions, including both parallel judgment scopes, stayed intact. The 34.75 s checkpoint reported no overwrite or notice.

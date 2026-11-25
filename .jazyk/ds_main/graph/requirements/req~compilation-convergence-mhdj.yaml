@@ -5,6 +5,7 @@ statement: A failed genuinely flat level remains diagnostic until the limit is b
 entities:
 - ent:build
 - ent:diagnostic
+- ent:containment-level
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

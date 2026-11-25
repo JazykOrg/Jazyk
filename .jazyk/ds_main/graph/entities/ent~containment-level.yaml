@@ -8,6 +8,10 @@ not_about:
 - req:abstract-entity-the-fan-out-x3kj
 - req:binary-documents-projection-wzk2
 - req:bind-the-bind-goal-r8er
+- req:cli-jazyk-docsgen-f49h
+- req:decompile-inventory-1b3g
+- req:diagrams-drill-down-gdd9
+- req:diagrams-lifting-and-collapse-ccnd
 parent: ent:entity
 mentions:
 - doc: docs/compiler/concepts/levels.md

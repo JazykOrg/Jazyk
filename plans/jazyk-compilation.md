@@ -1829,3 +1829,7 @@ Recorded 22 ACP and answer evidence judgments against 23 exact requirements. The
 ### Generation 1036
 
 Reviewed ACP Agent, CLI and Compiler in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 87 added judgments since the review opened at generation 1032. Added five sourced secondary references and seven exclusions. Preserved all 16,457 prior pair files, authored statements, source records and ledger. Checkpoint took 60.45 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1037
+
+Recorded 39 binding and graph scope judgments against 44 exact requirements. Combined 15 Binding comparisons and 24 Engine comparisons in a single exact scope. Preview and admission took 43.55 s and staging and validation 0.90 s. The original sealed roster was preserved. Checkpoint took 24.21 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

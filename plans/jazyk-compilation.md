@@ -1629,3 +1629,7 @@ Merged signed source a3eff5a2 for the live 03421084 binary. The combined release
 ### Generation 986
 
 Released compilation for the two integrated source documents. The exact preview showed two placement goals and two section reconciliations. Intake saved only Requirement and Reconcile Section source snapshots and staged the existing wording requirement’s replacement quote. No authored graph changed in intake.
+
+### Generation 987
+
+Placed the exact updated Identity quote on the existing wording requirement. Its statement, entity references, primary location and independent Statements quote were preserved. The source evidence change reopened the Requirement and Statement reviews. All 16,095 prior pair records survived, including the nine on this requirement.

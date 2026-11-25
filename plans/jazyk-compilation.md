@@ -1419,3 +1419,7 @@ Integrated the signed pair-ranking reuse change from `da114ced`. The isolated re
 ### Generation 935
 
 The first live checkpoint on the new pair-ranking binary recorded 57 Reconciler, MCP, Sessions, and task runtime verdicts. All 64 live endpoint records matched the audited evidence. Six potential duplicates and the failed-goal wording correction stayed out. The checkpoint preserved every prior graph file, added exactly the expected 57 verdicts, and reported no overwrite or notice.
+
+### Generation 936
+
+Recorded 49 Generation and Verify verdicts across 55 verified live endpoints. The recovered original receipt carried all exact outcomes. Nine overlaps remained held. The checkpoint added exactly the expected 49 files while preserving every previously saved record. No overwrite or notice was reported.

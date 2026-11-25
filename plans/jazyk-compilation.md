@@ -1571,3 +1571,7 @@ Clarified the existing MCP alignment requirement: the proposal carries the saved
 ### Generation 972
 
 Recorded 40 independently supported Document Set comparisons. One comparison about cross-set qualification in LSP and native APIs stayed open for closer review. The checkpoint preserved every prior graph record and reported no overwrite or conflict.
+
+### Generation 973
+
+Recorded 23 hosted runtime, task and project-setting judgments against 36 exact current requirements and source quotes. Held one overlapping renderer-setting obligation. The checkpoint added only the exact expected pair files and preserved all other graph records.

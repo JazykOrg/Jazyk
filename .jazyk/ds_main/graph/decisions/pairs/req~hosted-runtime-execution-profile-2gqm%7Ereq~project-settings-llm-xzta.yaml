@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-execution-profile-2gqm~req:project-settings-llm-xzta
+verdict: consistent
+statements:
+  req:hosted-runtime-execution-profile-2gqm: 29cdfd32976ba250
+  req:project-settings-llm-xzta: d9a8328a35d98f12

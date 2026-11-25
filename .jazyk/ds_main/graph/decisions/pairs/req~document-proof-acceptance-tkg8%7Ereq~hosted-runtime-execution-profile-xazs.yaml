@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-proof-acceptance-tkg8~req:hosted-runtime-execution-profile-xazs
+verdict: consistent
+statements:
+  req:document-proof-acceptance-tkg8: 4a6219497a3bbabb
+  req:hosted-runtime-execution-profile-xazs: 1a2cec40e55b6da8

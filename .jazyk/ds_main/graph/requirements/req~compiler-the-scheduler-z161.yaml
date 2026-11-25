@@ -9,4 +9,8 @@ entities:
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components/the-scheduler
-  quote: A GC goal is ready only when no compile goal is open or parked in its target's cone ([GC gating](./reconciler.md#gc-gating)), so restructuring sees settled content and the two classes interleave in bursts.
+  quote: |-
+    A GC goal is ready
+    when the open or parked compile work that blocks its cone under
+    [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
+    synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)).

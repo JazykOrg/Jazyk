@@ -1391,3 +1391,7 @@ Recorded 44 Diagnostic and Answer judgments across 52 live requirement records. 
 ### Generation 929
 
 Recorded 45 frontend workflow and coordination judgments across 61 current requirements. The live preview matched all audited evidence, with nine possible overlaps held. The original owner recovered the staged exact roster. The checkpoint added only the 45 expected decision files and preserved all prior files. No overwrite or notice was reported.
+
+### Generation 930
+
+Reviewed Benchmark against 175 exact source quotes. Added five references to benchmark grading, commands, and output obligations. Recorded distribution packaging of benchmark fixtures as a word-match exclusion. The checkpoint saved only those references, the Benchmark exclusion, and the review. It preserved all preceding decision records and left ACP Agent open.

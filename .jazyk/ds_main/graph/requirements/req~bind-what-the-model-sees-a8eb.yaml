@@ -4,6 +4,7 @@ id: req:bind-what-the-model-sees-a8eb
 statement: Benchmark, native generation and external MCP share binding contract. Preview renders assembled prompt before execution.
 entities:
 - ent:binding
+- ent:benchmark
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/what-the-model-sees

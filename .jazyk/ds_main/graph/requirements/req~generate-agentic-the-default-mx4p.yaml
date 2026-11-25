@@ -4,6 +4,7 @@ id: req:generate-agentic-the-default-mx4p
 statement: Develop code and tests, run and repair the build and record generation evidence. Benchmark, native and external MCP executions use the same package and support preview.
 entities:
 - ent:generation
+- ent:benchmark
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/what-the-model-sees/agentic-the-default

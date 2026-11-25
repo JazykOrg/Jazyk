@@ -4,6 +4,7 @@ id: req:jazyk-folder-logs-t1cb
 statement: Local log paths distinguish set transcript, chat, feedback, opt-in replay, benchmark and project-wide transcript artifacts.
 entities:
 - ent:graph-store
+- ent:benchmark
 sources:
 - doc: docs/compiler/jazyk-folder.md
   section: /the-jazyk-folder/logs

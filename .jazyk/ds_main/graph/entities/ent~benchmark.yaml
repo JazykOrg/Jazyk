@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:benchmark
 name: Benchmark
+not_about:
+- req:distribution-additional-package-hwp5
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

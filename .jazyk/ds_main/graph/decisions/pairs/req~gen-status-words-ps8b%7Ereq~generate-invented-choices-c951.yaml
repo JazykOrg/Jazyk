@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-words-ps8b~req:generate-invented-choices-c951
+verdict: consistent
+statements:
+  req:gen-status-words-ps8b: 32f15d299e82a054
+  req:generate-invented-choices-c951: c0e7689a1b056286

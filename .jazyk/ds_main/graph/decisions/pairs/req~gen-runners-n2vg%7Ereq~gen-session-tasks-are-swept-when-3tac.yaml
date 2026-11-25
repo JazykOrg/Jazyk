@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-n2vg~req:gen-session-tasks-are-swept-when-3tac
+verdict: consistent
+statements:
+  req:gen-runners-n2vg: f8cb3217abe53712
+  req:gen-session-tasks-are-swept-when-3tac: 38006789c73f8ec5

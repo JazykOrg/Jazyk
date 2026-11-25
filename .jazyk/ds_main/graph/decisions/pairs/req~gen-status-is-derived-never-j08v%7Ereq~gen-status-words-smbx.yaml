@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-j08v~req:gen-status-words-smbx
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-j08v: da651614801d7ae0
+  req:gen-status-words-smbx: 5d744164f4d310a7

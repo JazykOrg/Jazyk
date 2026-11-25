@@ -757,3 +757,7 @@ The immutable binary `b2b86ab6e9cf2905dcd2a9b935f16db8c1c191c22fd78cddb10dc73304
 ### Generation 775
 
 Consolidated the second-reparent parking restatement `2cv1` into `x0aq`. The fuller keeper preserved its statement, entity list, and three saved pair decisions, and gained the exact Levels quote and absorbed-ID redirect. Four absorbed-side pair records expired. The merge also reopened Grouping review because its requirement identities and sources changed. The original readback guard expected only the four pair expiries and was corrected against the saved receipt and entity fact hash. All 11,739 survivor pair hashes and 15,631 unrelated graph, source and ledger hashes persisted. The exact done selector returned no notices or overwrites.
+
+### Generation 776
+
+Recorded 72 Generation judgment comparisons on mechanism, ownership, verification and ledger evidence. Verified 60 current endpoint tuples and kept four substantive lifecycle overlaps open. The parallel-stage window took 15.48 s to preview and 20.34 s to open, followed by 0.59 s settlement. The 31.22 s exact checkpoint added only the 72 expected decision shards with no overwrite or notice.

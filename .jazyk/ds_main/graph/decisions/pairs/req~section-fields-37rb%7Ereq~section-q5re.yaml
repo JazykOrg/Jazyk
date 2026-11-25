@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:section-fields-37rb~req:section-q5re
+verdict: consistent
+statements:
+  req:section-fields-37rb: 78d225afbeff2b50
+  req:section-q5re: 4550eb0dd09a87a9

@@ -1163,3 +1163,7 @@ Recorded 29 exact Retrace and related judgments, including all eight ready compa
 ### Generation 872
 
 Recorded 44 MCP and runtime judgments. Preview took 9.29 s, opening 9.35 s, and settlement 0.31 s. The 21.40 s checkpoint rebased from g870 and added precisely 44 files. All 17,784 prior graph, source, and ledger hashes, including the 29 Retrace judgments, stayed unchanged. Rebuilding the post-commit board took 9.27 s. No overwrite occurred.
+
+### Generation 873
+
+Consolidated the duplicate condition for declining a genuinely flat level. The richer `csv3` statement preserves the exact source text for both documents and all three existing entity references. `mwcc` redirects to it. Verified exactly two absorbed pair decisions and the Containment Level and Scheduler reviews expired, while both existing survivor verdicts and all 17,822 other saved hashes stayed unchanged. The 21.63 s checkpoint reported no overwrite or notice.

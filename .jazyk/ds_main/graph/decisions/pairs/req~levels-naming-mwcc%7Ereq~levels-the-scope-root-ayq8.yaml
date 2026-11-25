@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:levels-naming-mwcc~req:levels-the-scope-root-ayq8
-verdict: consistent
-statements:
-  req:levels-naming-mwcc: 5d2e6db278935e27
-  req:levels-the-scope-root-ayq8: ef3bb91118ccca13

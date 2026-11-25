@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-scheduler-z161~req:tools-compilation-tools-62mb
+verdict: consistent
+statements:
+  req:compiler-the-scheduler-z161: 506077cdccf8cbdb
+  req:tools-compilation-tools-62mb: fe7d5e32e7d7c4c4

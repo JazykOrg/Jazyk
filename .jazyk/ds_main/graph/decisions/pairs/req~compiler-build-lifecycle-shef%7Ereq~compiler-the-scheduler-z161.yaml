@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-build-lifecycle-shef~req:compiler-the-scheduler-z161
+verdict: consistent
+statements:
+  req:compiler-build-lifecycle-shef: 50661b80bf65f775
+  req:compiler-the-scheduler-z161: 506077cdccf8cbdb

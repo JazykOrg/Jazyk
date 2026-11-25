@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-q8xk~req:graph-gc-goals-h7wh
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-q8xk: 4b1c873fe477f1d3
+  req:graph-gc-goals-h7wh: 365f932a850ff453

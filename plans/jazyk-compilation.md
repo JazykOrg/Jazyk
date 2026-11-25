@@ -1423,3 +1423,7 @@ The first live checkpoint on the new pair-ranking binary recorded 57 Reconciler,
 ### Generation 936
 
 Recorded 49 Generation and Verify verdicts across 55 verified live endpoints. The recovered original receipt carried all exact outcomes. Nine overlaps remained held. The checkpoint added exactly the expected 49 files while preserving every previously saved record. No overwrite or notice was reported.
+
+### Generation 937
+
+Reviewed Generation against 247 exact quotes and added six references for releases, executors, file handling, session packages, recovery, and invented-choice reporting. The extra document references moved the existing Documentation Generation lookalike score from 0.57 to 0.55. The two entities remain separate based on their distinct obligations. The checkpoint saved six reference edits, one score refresh, and one review, preserving all other decisions. Compiler and Documentation are still open.

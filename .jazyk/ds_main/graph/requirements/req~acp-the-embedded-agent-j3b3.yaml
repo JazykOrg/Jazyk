@@ -4,6 +4,7 @@ id: req:acp-the-embedded-agent-j3b3
 statement: Embedded agents prefer guarded edits, preserve unrelated file bytes, and write complete rewrites in one call. Append is limited to append-oriented artifacts or oversized new output. Generation keeps its buffered FILE reply contract.
 entities:
 - ent:acp-agent
+- ent:generation
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent

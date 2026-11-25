@@ -5,6 +5,7 @@ statement: ACP graph workers receive the assembled batch prompt and a packaged b
 entities:
 - ent:acp-agent
 - ent:session
+- ent:generation
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/worker-sessions

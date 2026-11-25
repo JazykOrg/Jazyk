@@ -4,6 +4,7 @@ id: req:answer-created-when-d0cd
 statement: Checks can enumerate remedies as prompts; generation can file invented-choice options and chat can file or refine the same question LSP presents.
 entities:
 - ent:jazyk
+- ent:generation
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/created-when

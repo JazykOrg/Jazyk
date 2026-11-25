@@ -4,6 +4,7 @@ id: req:abstract-entity-the-decision-at-88pf
 statement: Respect manual generation release when a pending structural decision affects regrouped deliverables. The owner can retain the split, retract and bump the whole, or choose an alternative.
 entities:
 - ent:entity
+- ent:generation
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree

@@ -137,10 +137,9 @@ GC also names the store's deterministic sweep at commit (orphaned facts deleted,
 tombstone redirects left, stranded diagnostics settled): the sweep is the mechanical
 half, the GC goals the judgment half ([garbage collection](./graph.md#garbage-collection)).
 
-One rule ties the classes together: a GC goal becomes ready only when no compile goal is
-open in its target's [cone](./reconciler.md#cones). Nothing waits for a global phase. As
-each cone's compile goals settle, its GC goals become ready and the scheduler runs them
-right there, often in the session that just finished the cone
+[GC gating](./reconciler.md#gc-gating) ties the classes together. A GC goal becomes
+ready when the open or parked compile work that blocks its cone has settled. Cones
+become ready independently. The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
 ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst. E.g.:
 
 ```

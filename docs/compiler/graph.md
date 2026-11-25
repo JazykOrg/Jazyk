@@ -915,9 +915,9 @@ data simply recomputes. See [edit paths](./compilation.md#edit-paths).
 The judgment half restructures: decoupling, splitting, combining. The kinds are
 [`declare-edges`](./goals/declare-edges.md), [`dedupe-candidates`](./goals/dedupe-candidates.md),
 [`curate-view`](./goals/curate-view.md), [`split-view`](./goals/split-view.md), and
-[`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready only when no
-compile goal is open in its target's cone, so restructuring always sees settled content;
-the build interleaves the classes in bursts
+[`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready when the open or
+parked compile work blocking its cone under [GC gating](./reconciler.md#gc-gating)
+has settled. The build interleaves the classes in bursts
 ([compile and garbage collection](./compilation.md#compile-and-garbage-collection),
 [readiness](./reconciler.md#readiness)). GC mutations are ordinary changesets: they open
 compile goals like any other commit, and [flip detection](./reconciler.md#flip-detection)

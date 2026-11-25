@@ -1693,3 +1693,7 @@ Recorded 35 Distribution and diagram verdicts against 43 exact current requireme
 ### Generation 1002
 
 Recorded 45 Jazyk, ACP and runtime verdicts against 53 exact requirements and 15 source documents. One unavailable pair and six substantive overlaps stayed out. The same original receipt preserved the exact staged roster.
+
+### GC readiness summaries
+
+Qualified five summaries that stated the ordinary cone check as an unconditional rule. Compiler, Compilation, Reconciler, Levels, and Graph Store now refer the blocking-work decision to the canonical GC gate. This follows the implemented mandatory abstraction exception and preserves independent cone blockers and bottom-up grouping. The two nearby descriptions of a settled or quiet cone already fit the canonical rule. The next compilation pass will reanchor the affected requirements and revise their statements where they repeated the absolute condition.

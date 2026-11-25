@@ -509,7 +509,8 @@ one batch ([concurrent work](./control-plane.md#concurrent-work)); with
   ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)), whatever a board derived
   after another session's commit numbers them. The build refreshes the entry while
   the session runs and removes it when the session ends.
-- A GC goal is ready when no compile goal is open or in flight in its cone.
+- A GC goal is ready once the open or parked compile work that blocks its cone under
+  [GC gating](#gc-gating) has settled.
 - Each executor runs at most its `max_sessions` sessions at once. Slots are counted
   per executor profile, so a cheap extraction profile and a strong GC profile fill
   their own slots.

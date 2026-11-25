@@ -99,9 +99,8 @@ rest). GC goals restructure it ([`split-view`](./goals/split-view.md),
 The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness),
 open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
 neighborhood, one view), filled until the context budget says stop. A GC goal is ready
-only when no compile goal is open or parked in its target's cone
-([GC gating](./reconciler.md#gc-gating)), so restructuring sees settled content and the
-two classes interleave in bursts. Sessions run concurrently,
+when the open or parked compile work that blocks its cone under
+[GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
 synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)). Hard thresholds
 [escalate](./reconciler.md#escalation) optional goals to mandatory. Exhausted budgets
 [park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.

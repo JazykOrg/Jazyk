@@ -1255,3 +1255,7 @@ Recorded 54 CLI and binding judgments. The live preview classified one reviewed 
 ### Generation 895
 
 Recorded 44 Compiler and goal-tool judgments. The recurring-goal comparison preserves the explicit per-build threshold and the separate changed-evidence reset. Both original sources agree on the second-cycle behavior. A proactive 0.42 s same-owner refresh verified the durable scope after the longer preceding checkpoint. The 28.99 s checkpoint rebased from g893 and added exactly 44 decisions, preserving every prior byte. No overwrite or notice occurred.
+
+### Generation 896
+
+Completed the standalone Semantic Graph review. The 29.41 s checkpoint rebased from g893 and added only the review record, preserving all 14,380 prior decisions including the 98 newly saved verdicts. No facts changed. The same-owner refresh preserved the outstanding outcome and the journal compacted to 819 bytes. No overwrite or notice occurred.

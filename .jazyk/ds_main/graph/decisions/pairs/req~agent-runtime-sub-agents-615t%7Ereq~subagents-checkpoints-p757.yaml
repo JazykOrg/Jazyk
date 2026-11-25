@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-sub-agents-615t~req:subagents-checkpoints-p757
+verdict: consistent
+statements:
+  req:agent-runtime-sub-agents-615t: 2a9c31ff7ef01686
+  req:subagents-checkpoints-p757: dc411531bc5d727b

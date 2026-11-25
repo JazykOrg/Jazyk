@@ -1227,3 +1227,7 @@ Recorded 50 Document Set, structural, and MCP lifecycle judgments. Preview took 
 ### Generation 888
 
 Reviewed Scheduler against the exact scoped MCP admission rules. Added Scheduler as a secondary entity on the batch-fit requirement. Recorded the response-projection statement as a word-match exclusion and retained the prior exclusion. The 27.47 s checkpoint rebased from g885 and changed only the requirement reference, Scheduler record, and review. It preserved all 14,213 prior decision hashes, including the 70 intervening pair verdicts. No overwrite or notice occurred.
+
+### Generation 889
+
+Recorded 46 exact ACP judgments. The g888 board exposed 1,502 ready pair goals and 11 entity reviews. Its per-endpoint counts bound additional waiting pairs at 454–908. Preview took 19.66 s, opening 26.88 s, and settlement 0.38 s. The 38.44 s checkpoint added exactly 46 records and preserved all 18,087 earlier graph, source, and ledger bytes. Post-commit board work took 13.44 s. No overwrite occurred.

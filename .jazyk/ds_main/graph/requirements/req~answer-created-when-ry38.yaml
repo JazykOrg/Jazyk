@@ -4,6 +4,7 @@ id: req:answer-created-when-ry38
 statement: Derive unanswered prompt records per open eligible diagnostic and retain its filing cause. Judgment sessions file prompt-bearing contradiction, ambiguity, duplicate or design decisions.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/created-when

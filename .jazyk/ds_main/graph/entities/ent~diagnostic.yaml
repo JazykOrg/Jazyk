@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:diagnostic
 name: Diagnostic
+not_about:
+- req:acp-answer-sessions-wvdc
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

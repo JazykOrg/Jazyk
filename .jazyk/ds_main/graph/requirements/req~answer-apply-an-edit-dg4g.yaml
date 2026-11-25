@@ -4,6 +4,7 @@ id: req:answer-apply-an-edit-dg4g
 statement: Apply an edit option without inference. Write document and graph in one changeset, absorb section hashes, re-anchor surviving statements and mechanically update compatible wording. Mark nonlocatable quotes stale. Resolve diagnostic with applied status and option label.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/apply-an-edit

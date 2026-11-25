@@ -4,6 +4,7 @@ id: req:answer-created-when-1d3q
 statement: One diagnostic and goal represent a persistent condition by rule and subjects. Upsert/refine prompts in place and refresh change evidence. Closing, settling or condition disappearance removes the goal; if no answer was given a returning condition can ask again.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/created-when

@@ -887,3 +887,7 @@ Recorded 57 Session judgments across 50 live requirements, with one substantive 
 ### Generation 807
 
 Recorded 59 ACP judgments, including the two held comparisons re-audited for independent obligations. Verified 67 live requirement tuples and five remaining holds. Parallel-wave preview took 46.90 s, opening 33.82 s, settlement 0.52 s, and same-owner refresh 0.38 s. The 23.93 s checkpoint rebased from g804 with no overwrites. Verified exactly 59 new decisions, with all 16,749 prior graph, source, and ledger hashes unchanged. Generations 805 through 807 saved 168 pair judgments.
+
+### Generation 808
+
+Reviewed Diagnostic and Documentation Generation in an eight-goal batch. Saved five exact Diagnostic references, one incidental word exclusion, two review records, and two distinct lookalike decisions. Documentation and Documentation Generation scored 0.56. Documentation Generation and Generation scored 0.57. Neither score's inputs changed in the transaction. The 84.62 s checkpoint rebased from g804 without overwrites, notices, or recovery. Verified ten graph paths and all 12,936 prior decisions unchanged. The graph delta appeared before the RPC response, and the idle sample taken after completion did not identify the cause of this latency. Six other entity reviews remain open.

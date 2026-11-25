@@ -4,6 +4,7 @@ id: req:answer-gate-yqp0
 statement: A recorded human option or freeform reply resolves the answer goal and journals its label or first line as justification. No goal session can mark it done and answer_diagnostic is chat-only.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/gate

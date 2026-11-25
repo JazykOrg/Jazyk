@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-manual-releases-sw63~req:document-sets-discovery-and-brsp
+verdict: consistent
+statements:
+  req:distribution-manual-releases-sw63: c78f61186f56bdf2
+  req:document-sets-discovery-and-brsp: 7fd801c397f2cd44

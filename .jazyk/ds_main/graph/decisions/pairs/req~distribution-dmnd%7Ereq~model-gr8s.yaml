@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-dmnd~req:model-gr8s
+verdict: consistent
+statements:
+  req:distribution-dmnd: fc76619873f69f43
+  req:model-gr8s: 3fdbed9a4bf6927a

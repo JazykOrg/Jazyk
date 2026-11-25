@@ -937,3 +937,7 @@ Recorded all 61 audited Session judgments across 61 live requirement tuples. Fou
 ### Generation 819
 
 Reviewed Loaded Set separately after the fresh board repacked Language Server into another batch. Saved two exact secondary references, four incidental word exclusions, and the review. MCP Server stayed open. The initial completion refused an expired owner without publishing anything. Same-owner resume took 0.36 s and preserved exactly all three staged operations and the accepted outcome. Readback took 0.22 s and successful checkpoint 35.72 s. Verified exactly four changed graph paths and all 13,395 prior decision hashes unchanged. The g816 wave recorded 136 pair judgments and this entity review.
+
+### Generation 820
+
+Recorded 60 Renderer, Distribution, and Release judgments from 65 comparisons and 52 locating quotes. Five prior substantive holds were skipped. Preview took 12.29 s, opening 11.94 s, settlement 0.33 s, and readback 0.17 s. The 23.90 s checkpoint published only the 60 verified pair records, with no authored fact changes, overwrites, or notices. Before this wave, the signed g819 snapshot was copied after MCP verified zero active or expired work. The three audited smoke comparisons are all ready in that unchanged-source snapshot and stay reserved in live work.

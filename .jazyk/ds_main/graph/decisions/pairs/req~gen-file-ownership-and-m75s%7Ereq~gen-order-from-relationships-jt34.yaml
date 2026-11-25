@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-m75s~req:gen-order-from-relationships-jt34
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-m75s: 2f81123ed66611b1
+  req:gen-order-from-relationships-jt34: c9ea3a586937a11f

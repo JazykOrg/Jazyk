@@ -4,6 +4,7 @@ id: req:gen-the-deliverable-dcfa
 statement: Documentation uses the configured docs selection. Generation metadata lives outside it. Built-in LLM criteria files live under gen/criteria in the set output; external criteria paths may be under the deliverable and resolve against both locations. Criteria files are excluded from doc input.
 entities:
 - ent:generation
+- ent:documentation
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-deliverable

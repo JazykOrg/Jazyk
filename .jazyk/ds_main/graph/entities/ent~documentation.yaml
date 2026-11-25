@@ -2,6 +2,11 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:documentation
 name: Documentation
+not_about:
+- req:compiler-3pzy
+- req:decompile-draft-goals-zx58
+- req:diagrams-rendering-bx9v
+- req:docsgen-m9kb
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

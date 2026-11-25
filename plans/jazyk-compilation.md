@@ -1011,3 +1011,7 @@ The g834 board showed 1,827 ready pair judgments and 14 ready entity reviews. Al
 ### Generation 836
 
 Recorded 47 Project Settings and Reconcile comparisons. The g834 exact scope reopened with identical evidence after the intervening MCP commit. Preview took 13.61 s, opening 12.11 s, settlement 0.30 s, and readback 0.16 s. The checkpoint became durable in 11.10 s and replied in 30.47 s. It added exactly 47 records and preserved all prior graph, source, and ledger hashes. The server spent 14.60 s on the post-commit board and held the open-work lock for 21.64 s. Two held comparisons remain open: store output exclusion differs from deliverable root exclusion, and the source-backed section trigger statement needs its own-body and change-payload qualifications.
+
+### Generation 837
+
+Reviewed Compile Goal and Documentation. Two quoted requirements now reference Documentation as a secondary entity, and four incidental mentions are recorded as word matches. The DocsGen concept remains separate from Documentation. Its decision score changed from 0.56 to 0.55 using the mention documents added in the same commit, as predicted by the pinned scoring repair. Named opening took 31.63 s while the independent Engine scope was staging. The 24.43 s checkpoint rebased from g835 with no overwrites or conflicts. Verified six expected graph files and all 13,718 other decision hashes. Diagram, Document Set, and Entity remain open.

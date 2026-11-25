@@ -1359,3 +1359,7 @@ Placed the full exact orphan-anchor quote under the existing requirement ID. Thi
 ### Generation 921
 
 Reconciled the corrected orphan-anchor contract under the same requirement ID and restored coverage for Write tools. The canonical statement now records protection during a pending placement, preservation of requirements with other provenance, and pruning of vanished mentions. The exact quote and references stayed intact. The 44.12 s checkpoint expired only the five old verdicts on that statement, kept every unrelated graph file, and restored Tier 2 readiness.
+
+### Generation 922
+
+Recorded 47 Diagnostic, Answer, and Reconciler verdicts across 63 exact live endpoints. Kept the corrected orphan-anchor requirement and the two reserved GUI facts outside this scope. Preview took 17.47 s, opening 13.44 s, and settlement 0.41 s. The 26.45 s checkpoint added exactly 47 records while preserving all prior files. The g921 CLI and MCP snapshots agreed on full coverage of 831 sections, with 974 ready pairs, 366 waiting pairs, and no failed or parked work.

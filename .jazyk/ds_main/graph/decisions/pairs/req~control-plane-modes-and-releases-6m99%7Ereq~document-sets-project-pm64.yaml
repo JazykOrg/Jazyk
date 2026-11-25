@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-6m99~req:document-sets-project-pm64
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-6m99: 602869d3f038fb7b
+  req:document-sets-project-pm64: 84cb33d9c787e92a

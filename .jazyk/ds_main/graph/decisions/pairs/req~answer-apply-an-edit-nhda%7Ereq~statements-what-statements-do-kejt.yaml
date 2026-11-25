@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-apply-an-edit-nhda~req:statements-what-statements-do-kejt
+verdict: consistent
+statements:
+  req:answer-apply-an-edit-nhda: da8b6837c8aa5aea
+  req:statements-what-statements-do-kejt: aa89ffe5d0fbca1d

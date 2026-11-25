@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-q8xk~req:reconciler-cones-j8zc
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-q8xk: d81d040fd81789e7
+  req:reconciler-cones-j8zc: a53e762e2a6261e6

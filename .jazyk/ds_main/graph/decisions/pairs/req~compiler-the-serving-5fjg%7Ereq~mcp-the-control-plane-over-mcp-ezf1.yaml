@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-5fjg~req:mcp-the-control-plane-over-mcp-ezf1
+verdict: consistent
+statements:
+  req:compiler-the-serving-5fjg: 0f3c21e72111ca93
+  req:mcp-the-control-plane-over-mcp-ezf1: d79b3419d5e1efc1

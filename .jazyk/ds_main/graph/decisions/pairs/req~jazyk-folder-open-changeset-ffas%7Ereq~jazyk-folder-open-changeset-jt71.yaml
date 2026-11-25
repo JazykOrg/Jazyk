@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-open-changeset-ffas~req:jazyk-folder-open-changeset-jt71
+verdict: consistent
+statements:
+  req:jazyk-folder-open-changeset-ffas: 0be01da6e1354fe7
+  req:jazyk-folder-open-changeset-jt71: c30ba21704cb01f9

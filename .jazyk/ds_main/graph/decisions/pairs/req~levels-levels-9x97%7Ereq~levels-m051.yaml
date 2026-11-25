@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-levels-9x97~req:levels-m051
+verdict: consistent
+statements:
+  req:levels-levels-9x97: affa852fafd8b061
+  req:levels-m051: 8674f267ff068a51

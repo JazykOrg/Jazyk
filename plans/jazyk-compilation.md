@@ -1001,3 +1001,9 @@ Recorded 49 ACP judgments and verified 57 current requirement tuples. The new ar
 ### Generation 834
 
 Completed the Extraction and Garbage Collection Goal entity reviews. Added Extraction as a secondary entity on the existing authoring requirement and recorded five reviewed word-match exclusions. The other five reviews in the scheduled batch remain open. The same-owner refresh took 0.34 s and readback took 0.19 s. The 31.33 s checkpoint rebased from g830 without overwrites or conflicts. Verified the four expected graph files, all 13,613 prior decision hashes, and terminal journal compaction from 54,994,806 to 1,090 bytes. The graph contains 13,569 pair decision shards.
+
+### Generation 835
+
+Recorded 57 exact MCP pair judgments, including all 18 comparisons involving the three revised preview and selection requirements. One comparison sharing an endpoint with the Engine scope was reserved for later. Preview and opening took 10.50 s and 10.51 s. Settlement took 0.30 s, and the 38.60 s checkpoint verified 57 additions and 17,487 prior graph, source, and ledger hashes unchanged. The server spent 14.57 s on the post-commit board and held the open-work lock for 26.44 s.
+
+The g834 board showed 1,827 ready pair judgments and 14 ready entity reviews. All 156 pair IDs that left the g830 ready set matched new decisions. The 80 newly ready pairs all shared an endpoint with a completed judgment. This follows the scheduler's per-requirement capacity rule. Sent the Feedback agent the counts, snapshot timings, and the case for exposing the waiting pair count alongside the ready count.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-report-r7nc~req:decision-only-checkpoint-prepare-1beg
+verdict: consistent
+statements:
+  req:benchmark-report-r7nc: 5afb498e8bbc19f2
+  req:decision-only-checkpoint-prepare-1beg: 80dbab43f0c0fdda

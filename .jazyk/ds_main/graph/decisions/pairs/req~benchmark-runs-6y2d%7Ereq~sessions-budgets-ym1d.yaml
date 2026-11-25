@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-runs-6y2d~req:sessions-budgets-ym1d
+verdict: consistent
+statements:
+  req:benchmark-runs-6y2d: 62cccc24f49fa98a
+  req:sessions-budgets-ym1d: bdc3ec6ab7693494

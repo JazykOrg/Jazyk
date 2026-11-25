@@ -1331,3 +1331,7 @@ Recorded 48 Renderer, diagram, and criteria judgments across 68 live requirement
 ### Generation 914
 
 Reviewed Binding against 72 exact source quotes. Added four secondary references for selected binding executors, release authorization, and binding the original implementation after decompilation. Excluded two word matches whose obligations concern benchmark checks and interpretation of decompile diagnostics. The change preserved previous exclusions and altered only the four requirement references, the Binding entity, and its review. ACP Agent and Benchmark remain open. The 47.89 s checkpoint rebased from g911 and kept all 14,922 prior decisions, with no overwrite or notice.
+
+### Generation 915
+
+Recorded 44 Benchmark and Binary Documents verdicts across 56 live endpoint records. Kept three potential overlaps out for independent review, including failed-case scoring and agent capability reporting. Preview took 14.12 s, opening 13.10 s, and settlement 0.47 s. The checkpoint added exactly 44 decision files and preserved all prior canonical data. The existing specs and benchmark implementation supplied the evidence.

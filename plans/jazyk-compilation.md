@@ -1179,3 +1179,7 @@ Refreshed Compile Goal's review after the source and Retrace corrections. The na
 ### Generation 876
 
 Consolidated the duplicate scope-root membership requirements. The `k64m` statement still defines the parentless top level and keeps all three exact source locations, including the diagrams description. `5hw6` redirects to it. Both shared neighbors had matching consistent verdicts. The 24.01 s checkpoint retired exactly the two absorbed verdicts, preserved all five survivor verdicts and the other 17,881 prior hashes, and left the existing review records intact. No overwrite or notice occurred.
+
+### Generation 877
+
+Recorded 40 exact Compiler and Reconciler judgments. Preview took 12.25 s, opening 11.87 s, and settlement 0.30 s. The 27.89 s checkpoint rebased from g875 and became durable in 10.58 s. Verified exactly 40 additions and retained every prior byte, including the scope-root merge. Post-commit board work took 10.64 s with 66 microseconds of open-work lock wait. No overwrite or notice occurred.

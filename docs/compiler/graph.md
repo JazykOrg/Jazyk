@@ -688,8 +688,9 @@ structural writes `structure/<requirement>`, a `curate-view` resolved writes
 `lookalikes/<a~b>` with its score. A human edit through a dual write or an accepted
 ratification writes the entity's review the same way: the person reviewed it. A goal a
 session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
-target, and the reconciler derives no goal on a target with an open `goal-failed`
-diagnostic until a person answers or resolves it.
+target. The diagnostic blocks the matching goal while the failure stands. A person
+can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
+under [parked and failed](./reconciler.md#parked-and-failed).
 
 An accepted pair judgment writes the exact pair's verdict even if the pair
 leaves the current ranking by commit time. Ranking changes only affect which

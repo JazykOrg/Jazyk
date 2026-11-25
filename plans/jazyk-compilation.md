@@ -721,3 +721,9 @@ Recorded 57 combined MCP and Browser judgments, including eight held in the prec
 ### Generation 768
 
 Reviewed Scheduler against 15 attached requirements, five candidate references, and 22 exact source quotes. Recorded the three supported secondary references and two word-match exclusions. The outcome generated one staged entity mutation for the two exclusions in addition to the three explicit reference writes. The exact checkpoint saved Scheduler alone in 24.06 s after replay from g764. The other four named entity reviews remain open. All 11,777 previous decision hashes stayed identical, with no warning, conflict or overwrite.
+
+### Documentation corrections after generation 768
+
+The Graph overview now restricts `goal-failed` suspension to the matching goal and links to the existing evidence-reopening rules. The implementation already matches by goal ID and reevaluates failure evidence, so this is a documentation and graph correction. Diagrams now says each containment level can have authored diagrams and preserves drill-down navigation. This matches Level views and the existing no-automatic-view behavior. Both edits used guarded exact document writes.
+
+I had held the immediate failed-goal comparison without reserving its requirement endpoint. Five other `46c3` judgments landed before the corrected wording, so the upcoming statement update will expire those five and six older records. Future wave reservations will cover every endpoint scheduled for a statement revision before admitting compatible siblings.

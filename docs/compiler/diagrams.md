@@ -238,8 +238,8 @@ A ..> B
 
 A node's level is its set of direct children, and the scope root (the parentless
 entities of a scope) is the top level ([levels](./concepts/levels.md#levels),
-[the scope root](./concepts/levels.md#the-scope-root)). Each level gets its own diagrams,
-and digging into a member shows the level below it
+[the scope root](./concepts/levels.md#the-scope-root)). Each level can have authored diagrams.
+Opening a diagram member shows the level below it
 ([drill-down](./concepts/levels.md#drill-down)). The tree is as deep as the documents and
 the model's judgment make it; nothing here fixes a depth.
 

@@ -1551,3 +1551,7 @@ Released compilation for the three integrated documents. Intake opened exactly t
 ### Generation 967
 
 Placed the exact revised finding-folding quote on the existing Reconciler requirement. Its statement and references stayed intact. Source evidence invalidated the prior Reconciler review. The checkpoint preserved all 16,010 pair decisions and reported no overwrite or notice. MCP placement is next.
+
+### Generation 968
+
+Placed the exact revised MCP quotes on two existing requirements and an independent MCP Server mention. Only the alignment evidence requirement needs reevaluation. Opening exposed the saved quote separately from the current text at the original section. The checkpoint changed exactly those three graph files and expired the MCP Server review. It preserved all 16,010 pair decisions and reported no conflict or overwrite.

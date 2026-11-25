@@ -1495,3 +1495,7 @@ Reconciled the Reconciler Tiers and GC gating sections in one checkpoint. The ti
 ### Generation 953
 
 Reconciled both Abstract Entity sections under their existing IDs. The general and fan-out rules refer to the corrected GC admission checks while retaining their thresholds, scope, and leaf ordering. The exact placed quotes and entity references were preserved. Eighteen affected pair verdicts expired, with every other prior file retained apart from the two statements and their section coverage. Diagram Coverage Readiness is next.
+
+### Generation 954
+
+Attached the exact Diagram Coverage Readiness paragraph to the existing tier requirement and covered the new section. This finishes the five-section reconciliation for the readiness fix. The requirement statement and its prior tier table source stayed intact. The 26.05 s checkpoint changed only the requirement and section coverage files, preserved all 15,629 prior pair decisions, and reported no notice or overwrite. The worker recovered its original receipt after its preflight expected an added-lines field on a new section.

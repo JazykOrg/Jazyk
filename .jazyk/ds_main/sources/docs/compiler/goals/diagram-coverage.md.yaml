@@ -97,6 +97,10 @@ coverage:
     state: covered
     note: Diagram coverage goal behavior covered by verbatim sources for req:diagram-coverage-gate-jbg4.
     claimedBy: g279
+  /the-diagram-coverage-goal/readiness:
+    state: covered
+    note: The exact readiness paragraph supports the existing upstream extraction, judgment and mandatory abstraction prerequisite.
+    claimedBy: g954
   /the-diagram-coverage-goal/source-diagrams:
     state: covered
     note: Diagram coverage goal behavior covered by verbatim sources for req:diagram-coverage-source-diagrams-wp8q.

@@ -561,3 +561,7 @@ Reconciled Control Plane persisted work. The original requirement now includes t
 ### Generation 731
 
 Completed the checkpoint benchmark document. Recorded seven sourced duties for control and committed trial counts, timed round trips, peer staging, independent durable verification, phase tracing, and local tests. Verified every new quote and all retained decisions. The checkpoint took 35.25 s.
+
+### Generation 732
+
+Reconciled the offline ranking introduction, frozen input, and sample and label contracts. Recorded seven exact requirements, attached the introductory comparison to `n649` with its original statement and source preserved, and covered all three sections. The graph distinguishes the reviewer who verifies accepted gate evidence from the evaluator's structural checks on the supplied reference, digest, and pair ID. The checkpoint took 31.63 s and preserved all 11,159 prior pair hashes. No overwrites or notices.

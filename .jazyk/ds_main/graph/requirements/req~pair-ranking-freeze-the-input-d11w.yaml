@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-freeze-the-input-d11w
+statement: Freeze one UTF-8 JSON Lines row per unordered live pair with score, locality, evidence, source revision and export method from the same snapshot before judgments or edits.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/freeze-the-input
+  quote: |-
+    Prepare a small UTF-8 JSON Lines export with one row per unordered pair of live
+    requirements. Take the score, locality, and evidence from the same pre-review
+    snapshot. Preserve the candidate list and both sides' evidence as they stood
+    before judging, merging, or editing either side. Keep the source revision and
+    export method with the dataset so the candidate set can be reproduced.

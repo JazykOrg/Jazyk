@@ -10,3 +10,9 @@ sources:
   quote: |-
     The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
     budgets against frozen requirement pairs and supplied gate-reviewed labels.
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation
+  quote: |-
+    This evaluator compares review orderings for a frozen set of `rejudge-pair`
+    candidates. It takes the candidate set as input and models reviewing a prefix of
+    each ordering at the same budgets.

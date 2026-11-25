@@ -189,3 +189,16 @@ sections:
       {"pair_id":"req:a~req:b","snapshot_sha256":"<digest from sample>","outcome":"contradiction","gate_ref":"<accepted gate evidence reference>","review_seconds":29}
       ```
     hash: a05ac17c06fe2c96
+coverage:
+  /offline-pair-ranking-evaluation:
+    state: covered
+    note: The exact requirement quotes cover this section’s contract.
+    claimedBy: g732
+  /offline-pair-ranking-evaluation/freeze-the-input:
+    state: covered
+    note: The exact requirement quotes cover this section’s contract.
+    claimedBy: g732
+  /offline-pair-ranking-evaluation/sample-and-label:
+    state: covered
+    note: The exact requirement quotes cover this section’s contract.
+    claimedBy: g732

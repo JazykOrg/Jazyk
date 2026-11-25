@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-sample-and-label-a035
+statement: Reviewers record the frozen pair label only after checking that accepted gate evidence refers to that pair and those statements, with a caller-supplied gate reference. The evaluator validates the snapshot digest, pair ID and presence of that reference, and semantic correctness requires separate review.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/sample-and-label
+  quote: |-
+    Give reviewers the `review_rows` with the frozen evidence. Record labels in a
+    separate JSON Lines file only after checking that the accepted gate evidence
+    refers to the same pair and frozen statements. Copy `snapshot_sha256` from the
+    sample. Preserve the exact candidate file bytes after labeling. The evaluator
+    checks the digest and pair ID and requires a `gate_ref` for traceability. The
+    reference is a caller-supplied pointer to a previously checked gate result or
+    carrier. [Pair judgment gates](../compiler/goals/rejudge-pair.md#gate) check that
+    a judgment has backing. Semantic correctness requires separate review.

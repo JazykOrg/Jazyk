@@ -4,6 +4,7 @@ id: req:relationship-recompute-g298
 statement: Loaded related context traverses every relationship including instantiation. Generation sorts entities topologically by type direction and project management maps containment and blocking groups.
 entities:
 - ent:relationship
+- ent:project-management
 sources:
 - doc: docs/compiler/model/relationship.md
   section: /relationship/recompute

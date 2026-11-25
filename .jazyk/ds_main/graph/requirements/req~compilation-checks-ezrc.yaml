@@ -5,6 +5,7 @@ statement: Source reads and LSP report live links using the same parser and reso
 entities:
 - ent:build
 - ent:diagnostic
+- ent:parser
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks

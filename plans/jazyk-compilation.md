@@ -813,3 +813,7 @@ Recorded 65 Compile Goal judgments against 61 live endpoint tuples, keeping thre
 ### Generation 789
 
 Recorded 59 ACP judgments after matching 72 current endpoint facts and excluding three substantive protocol overlaps. Preview took 22.25 s and opening 33.56 s under current host load, then settlement took 0.63 s. The 44.14 s rebase checkpoint saved exactly the intended shards after a same-owner refresh and preserved all 16,110 prior graph, source and ledger hashes. The three pair lanes added 186 verdicts in this wave.
+
+### Generation 790
+
+Reviewed MCP Server, Parser, and Project Management in a single exact named batch. The independently audited MCP proof covered 364 facts and 382 locating anchors after the `3vgq` correction. Parser and Project Management each gained one supported secondary reference, and Parser recorded three word-match exclusions. All three review records and the three verified graph edits committed in 23.36 s with clean replay from g786, preserving all 12,297 earlier decision hashes.

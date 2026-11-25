@@ -2,6 +2,10 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:parser
 name: Parser
+not_about:
+- req:control-plane-modes-and-releases-khbv
+- req:diagrams-the-renderer-67e7
+- req:sessions-generation-sessions-6h55
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

@@ -1307,3 +1307,7 @@ Reviewed Reconciler against 234 exact source quotes without changing any fact. T
 ### Generation 908
 
 Recorded 59 Control Plane, Dedupe, and evidence lifecycle verdicts across 51 verified live endpoints. Kept tests keyed by criterion and stored under the criteria directory distinct from verification consuming the artifacts created by generation or binding. The Dedupe uncertainty comparison stayed outside this scope. The g907 archive showed full source coverage at 831 of 831 sections, with 1,165 ready pair goals and 452 waiting under the degree cap. Sent the missing aggregate waiting count in MCP board responses to the Feedback agent with the matching CLI status evidence. The checkpoint added exactly 59 decision files and preserved all prior graph bytes.
+
+### Generation 909
+
+Recorded 54 frontend and generation evidence judgments across 71 verified live requirements. Kept existing binding identity, programmatic selectors, criteria paths, and judgment evidence distinct. Preview took 30.06 s, opening 18.97 s, and settlement 0.34 s. The 29.24 s checkpoint rebased from g907 and preserved every prior graph, source, and ledger file. It added exactly 54 decision files with no overwrites.

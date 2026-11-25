@@ -245,10 +245,9 @@ sections:
       tombstone redirects left, stranded diagnostics settled): the sweep is the mechanical
       half, the GC goals the judgment half ([garbage collection](./graph.md#garbage-collection)).
 
-      One rule ties the classes together: a GC goal becomes ready only when no compile goal is
-      open in its target's [cone](./reconciler.md#cones). Nothing waits for a global phase. As
-      each cone's compile goals settle, its GC goals become ready and the scheduler runs them
-      right there, often in the session that just finished the cone
+      [GC gating](./reconciler.md#gc-gating) ties the classes together. A GC goal becomes
+      ready when the open or parked compile work that blocks its cone has settled. Cones
+      become ready independently. The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
       ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst. E.g.:
 
       ```
@@ -261,7 +260,7 @@ sections:
       and the statements it moved meet new neighbors without a pair decision, so the next
       derivation finds compile work in that cone and the loop returns to it. [Flip detection](./reconciler.md#flip-detection) and the budgets
       bound the alternation; compile outranks GC when the build budget is tight.
-    hash: 2231835b3aadf58f
+    hash: 62fce796c4ba9cd4
   /compilation/compile-and-garbage-collection/code-block-1:
     title: ''
     kind: code-block
@@ -627,10 +626,6 @@ coverage:
     state: covered
     note: The revised `broken-link` wording is quoted in req:compilation-checks-a71s and covers the changed lines. Adjacent warning predicates and source excerpts stay intact. The line `Link checks read current matched documents through the filesystem` rewraps the existing quoted filesystem rule.
     claimedBy: g683
-  /compilation/compile-and-garbage-collection:
-    state: covered
-    note: The quoted requirements cover the two goal classes, escalation, cone readiness, deterministic sweeping, tracing and compile/GC iteration. The trace example illustrates the burst format.
-    claimedBy: g14
   /compilation/convergence:
     state: covered
     note: Quoted requirements cover checks before verdict, convergence and incomplete criteria, reporting, caps, diagnostics, costs, and containment shape.

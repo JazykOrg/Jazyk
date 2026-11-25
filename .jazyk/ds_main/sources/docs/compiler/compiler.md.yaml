@@ -173,14 +173,13 @@ sections:
       The scheduler picks the next batch: the highest ready [tier](./reconciler.md#readiness),
       open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
       neighborhood, one view), filled until the context budget says stop. A GC goal is ready
-      only when no compile goal is open or parked in its target's cone
-      ([GC gating](./reconciler.md#gc-gating)), so restructuring sees settled content and the
-      two classes interleave in bursts. Sessions run concurrently,
+      when the open or parked compile work that blocks its cone under
+      [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
       synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)). Hard thresholds
       [escalate](./reconciler.md#escalation) optional goals to mandatory. Exhausted budgets
       [park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.
       [Flip detection](./reconciler.md#flip-detection) parks oscillation for a human.
-    hash: 3c179c46e0ba337a
+    hash: 51585216c9c5d4cb
   /compiler/components/the-serving:
     title: The serving
     kind: heading
@@ -342,10 +341,6 @@ coverage:
     state: covered
     note: Quoted requirements cover the component responsibilities and behavior described in this section.
     claimedBy: g25
-  /compiler/components/the-scheduler:
-    state: covered
-    note: Quoted requirements cover the component responsibilities and behavior described in this section.
-    claimedBy: g24
   /compiler/components/the-serving:
     state: covered
     note: The existing registry requirement quotes the full edited transport passage. The wrap line "over stdio. The serving" ends the replacement source quote and starts the unchanged loaded-set sentence. The line wrap adds no separate obligation.

@@ -243,16 +243,16 @@ sections:
       The judgment half restructures: decoupling, splitting, combining. The kinds are
       [`declare-edges`](./goals/declare-edges.md), [`dedupe-candidates`](./goals/dedupe-candidates.md),
       [`curate-view`](./goals/curate-view.md), [`split-view`](./goals/split-view.md), and
-      [`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready only when no
-      compile goal is open in its target's cone, so restructuring always sees settled content;
-      the build interleaves the classes in bursts
+      [`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready when the open or
+      parked compile work blocking its cone under [GC gating](./reconciler.md#gc-gating)
+      has settled. The build interleaves the classes in bursts
       ([compile and garbage collection](./compilation.md#compile-and-garbage-collection),
       [readiness](./reconciler.md#readiness)). GC mutations are ordinary changesets: they open
       compile goals like any other commit, and [flip detection](./reconciler.md#flip-detection)
       bounds the alternation: a natural key flipping between the classes, or a child
       reparented back and forth between the same two parents (the reparent flip, which
       `group_entities`, `dissolve_entity`, and the sweep's dissolve can all cause).
-    hash: 3dcf291e5c20846e
+    hash: 96e3e0647590dc9e
   /graph-store/garbage-collection/the-sweep:
     title: The sweep
     kind: heading
@@ -1385,10 +1385,6 @@ coverage:
     note: Quoted requirements account for the section’s derivation and persistence rules.
     claimedBy: g55
   /graph-store/garbage-collection:
-    state: covered
-    note: Quoted requirements cover the sweep, source preservation, and goal-driven restructuring.
-    claimedBy: g62
-  /graph-store/garbage-collection/gc-goals:
     state: covered
     note: Quoted requirements cover the sweep, source preservation, and goal-driven restructuring.
     claimedBy: g62

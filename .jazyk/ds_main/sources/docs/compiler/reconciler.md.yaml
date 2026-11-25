@@ -1085,7 +1085,8 @@ sections:
         ([`--only`](../frontends/mcp.md#mcp-into-acp-sessions)), whatever a board derived
         after another session's commit numbers them. The build refreshes the entry while
         the session runs and removes it when the session ends.
-      - A GC goal is ready when no compile goal is open or in flight in its cone.
+      - A GC goal is ready once the open or parked compile work that blocks its cone under
+        [GC gating](#gc-gating) has settled.
       - Each executor runs at most its `max_sessions` sessions at once. Slots are counted
         per executor profile, so a cheap extraction profile and a strong GC profile fill
         their own slots.
@@ -1124,7 +1125,7 @@ sections:
       ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)). The trace shows each
       step as `batchStart`, `sessionStart`, `goal`, and `gcBurst` events
       ([trace events](./sessions.md#trace-events)).
-    hash: b29cf0d84954210c
+    hash: de857a340e02d408
 coverage:
   /reconciler:
     state: covered
@@ -1214,7 +1215,3 @@ coverage:
     state: covered
     note: Quoted claims cover the written rules in this section and distinguish the illustrative cases.
     claimedBy: g106
-  /reconciler/scheduling:
-    state: covered
-    note: Quoted claims cover the normative scheduling and goal catalog rules in the section.
-    claimedBy: g84

@@ -1697,3 +1697,7 @@ Recorded 45 Jazyk, ACP and runtime verdicts against 53 exact requirements and 15
 ### GC readiness summaries
 
 Qualified five summaries that stated the ordinary cone check as an unconditional rule. Compiler, Compilation, Reconciler, Levels, and Graph Store now refer the blocking-work decision to the canonical GC gate. This follows the implemented mandatory abstraction exception and preserves independent cone blockers and bottom-up grouping. The two nearby descriptions of a settled or quiet cone already fit the canonical rule. The next compilation pass will reanchor the affected requirements and revise their statements where they repeated the absolute condition.
+
+### Generation 1004
+
+Confirmed five prescribed placements and five section reconciliations for the GC summary corrections. Released compilation for those source files. Intake saved only their five source snapshots. The first Compiler placement is durably staged against its existing requirement, with authoring changes still limited to the agreed passages.

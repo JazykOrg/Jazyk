@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:reconciler-fan-out-qsfk
-statement: Fan-out waits until its subtree or scope cone has no open or parked compile work.
+statement: Fan-out readiness follows the GC cone gate. The cone is the target subtree or the whole scope for a scope root. Open or parked compile work blocks fan-out under that gate, and a level is regrouped over settled children.
 entities:
 - ent:reconciler
 sources:

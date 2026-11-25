@@ -1607,3 +1607,7 @@ Placed both exact Review Entity anchors on their existing requirements. Only the
 ### Generation 981
 
 Reaffirmed the exact Graph review and conformance routing quote. Both statements remain supported. Only section coverage changed in the checkpoint. All 16,119 prior pair records remained byte-identical.
+
+### Generation 982
+
+Revised the existing fan-out requirement to use the GC cone gate for a subtree or scope root. Reaffirmed its exact current quote and restored section coverage. The expected nine statement-dependent verdicts expired, and every other pair record stayed byte-identical. The checkpoint reported no overwrite or notice.

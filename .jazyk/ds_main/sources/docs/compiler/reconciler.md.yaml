@@ -1162,6 +1162,10 @@ coverage:
     state: covered
     note: The full exact current bullet covers every changed line including the fold rule. Its per-limit prefix also corroborates the existing Graph threshold identity requirement.
     claimedBy: g970
+  /reconciler/goal-derivation/fan-out:
+    state: covered
+    note: The exact paragraph applies the GC cone rule to subtree and scope-root fan-out.
+    claimedBy: g982
   /reconciler/goal-derivation/pairs:
     state: covered
     note: The revised pair decision paragraph and lexical eligibility bullet are fully quoted on their existing requirements. The separate review merge clause supports the existing source-preserving review obligation.

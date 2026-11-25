@@ -17,10 +17,10 @@ sources:
       `upsert_requirement` with a fresh verbatim quote (the natural key resolves to the
       anchor and updates it in place, [identity](../model/requirement.md#identity)), revised
       through `update_requirement` on the same `id`, or deleted with `delete_requirement`.
-      If the requirement has exactly one source in the target section, pass the exact
-      `section` and current verbatim `quote` to `update_requirement`. Include `statement`
-      only when it needs revision. This form replaces the requirement's sources in the
-      named section and preserves its sources elsewhere. For multiple sources in the
+      To replace a sole source in the target section, pass the exact `section` and
+      current verbatim `quote` to `update_requirement`. Include `statement` only when
+      it needs revision. This form replaces the requirement's sources in the named
+      section and preserves its sources elsewhere. For multiple sources in the
       section, stage each retained exact quote with `add_requirement_source`. If those
       sources support a revised statement, pair the quote calls with a statement-only
       `update_requirement` on the same ID. A stale mention is refreshed by an

@@ -1633,3 +1633,7 @@ Released compilation for the two integrated source documents. The exact preview 
 ### Generation 987
 
 Placed the exact updated Identity quote on the existing wording requirement. Its statement, entity references, primary location and independent Statements quote were preserved. The source evidence change reopened the Requirement and Statement reviews. All 16,095 prior pair records survived, including the nine on this requirement.
+
+### Generation 988
+
+Placed both exact Reconcile Section Gate sources on the existing requirements. Only the quote-evidence requirement needs semantic reevaluation. The quote-only checkpoint reopened the Compile Goal review and preserved all 16,095 pair files. No conflict, overwrite, or unrelated graph change was reported.

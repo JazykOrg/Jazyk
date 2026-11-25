@@ -23,7 +23,12 @@ sources:
       inside the quote). For a genuinely non-normative line, repeat the exact line in
       the `set_coverage` note and explain why it imposes no obligation. For a normative
       line, stage the quote in this session even when a prior placement already saved
-      it. A statement-only update supplies no quote (`added-line-unaccounted`). A section
-      edited by adding "Written as separate paragraphs:" above three quoted paragraphs was
+      it. If an attached quote covers the added text, stage the same `section` and
+      verbatim `quote` with `add_requirement_source` on the existing ID. This supplies
+      staged evidence and preserves the source list. Use
+      `update_requirement({id, statement})` if the statement needs revision, then call
+      `set_coverage({section, state: "covered"})`. A statement-only update supplies no
+      quote (`added-line-unaccounted`). A section edited by adding "Written as separate
+      paragraphs:" above three quoted paragraphs was
       once marked covered with the note "no new or changed sentences", and the deliverable
       kept one paragraph per sentence.

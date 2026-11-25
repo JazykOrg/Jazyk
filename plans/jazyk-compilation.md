@@ -1681,3 +1681,7 @@ Reviewed Jazyk against 459 exact quotes across 20 source documents. Added six su
 ### Generation 999
 
 Recorded 22 source-lifecycle and alignment verdicts against 26 exact requirements. The new primary-source, word-only exclusion and coverage-evidence rules have distinct responsibilities and preserve existing stable IDs. The checkpoint preserved every prior graph record and reported no overwrite or conflict.
+
+### Generation 1000
+
+Recorded 20 Reconciler and graph verdicts against 24 exact requirements and 27 quotes. A GC summary comparison stays held pending qualification of its cone rule. The checkpoint added only the exact expected pair files and preserved all other graph records.

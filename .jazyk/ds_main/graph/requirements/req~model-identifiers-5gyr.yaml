@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/model.md
   section: /model/identifiers
   quote: 'Entity: `ent:<slug>`, the id slug of the name at creation time. When that id is taken, `ent:<slug>-<hash>`, with a hash seeded by the name. E.g. `ent:shopping-cart`, `ent:shopping-cart-4f7a`. A rename keeps the id, so the slug can go stale. That is expected.'
+- doc: docs/compiler/model/entity.md
+  section: /entity/identity
+  quote: '- The id `ent:<slug>` is minted at creation and never changes. A rename keeps the id, so the slug can go stale. That is expected. See [identifiers](../model.md#identifiers).'

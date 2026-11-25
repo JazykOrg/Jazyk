@@ -833,3 +833,7 @@ Recorded 51 ACP judgments, keeping six held comparisons and three reserved endpo
 ### Generation 794
 
 Reviewed Session, Statement, and Viewer together after auditing 320 exact source anchors. Saved six secondary references, nine word-match exclusions, and three review records. Reconciler was the fourth batch member and remains open. The exact 23.64 s checkpoint replayed from g790 with all 12,462 prior decision hashes unchanged and no overwrite, conflict notice, or recovery warning.
+
+### Generation 795
+
+Consolidated entity creation-time ID and rename rules (`74rj` into `5gyr`). The fuller survivor keeps the collision suffix rule, exact original statement and entities, all three survivor verdicts, and both source passages. After a 12.92 s exact ready preview, the authorized independent graph transaction took 6.40 s. It saved the redirect and expected Semantic Graph review expiry while preserving all 12,435 prior pair files. Only the four predicted graph paths changed.

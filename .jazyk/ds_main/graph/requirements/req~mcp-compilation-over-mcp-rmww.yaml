@@ -8,3 +8,9 @@ sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
   quote: Ordinary structured opening rows for these two kinds also carry `change` from the goal on the opening snapshot. A `place-anchors` row includes `alignmentProposals` for its target document. Each proposal has `anchor`, `from`, `quote`, `excerpt`, and `candidates`. A candidate has `section`, `similarity`, `quoteLocates`, `excerpt`, and optional `nearest`. If the exact `from` section exists on the opening snapshot, the proposal also includes `originalSection` with `section` (the `from` reference) and `excerpt` (verbatim current section text). The excerpt starts on the line matching the opening words of the best same-section candidate's `nearest` text. It falls back to the original quote's opening words, then to the start of the section. It includes at most seven lines and 1024 bytes, ending on a UTF-8 character boundary. This excerpt is heuristic context for judging the anchor's placement.
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    A structured
+    [MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+    the original reference when that section survives.

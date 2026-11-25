@@ -593,3 +593,9 @@ Placed updated board and opening quotes on existing MCP requirements `7r8c` and 
 ### Generation 738
 
 Reconciled the MCP board and structured alignment opening. Reaffirmed the existing compact board and alignment opening statements with their exact revised anchors. Updated `rmww` for bounded current text at the surviving original section and recorded the independent committed, preview and legacy generation fields as `n8dy`. The MCP Server source mention added by the checkpoint is included in this commit. All 11,159 previous pair hashes matched. The checkpoint took 29.77 s with no coverage refusal, overwrite or notice.
+
+### Generation 739
+
+Completed the Alignment companion section. Reaffirmed the deterministic proposal requirement unchanged and attached the exact surviving-section sentence to the existing MCP evidence requirement `rmww`. Kept its statement and original MCP source. Both new documents are reconciled, all existing decisions and entities were preserved, and the checkpoint took 30.40 s with no overwrite or notice.
+
+The resumed Generation review held the package-versus-entry-check comparison `n56n~w4pw`. Inspection found that the package provides readable part content capped at 4,000 characters and the stepwise pipeline checks lexical file stems before one correction. Both currently guess test roles from the substring `test`; the manifest already records exact headline and criterion test artifacts. An isolated repair will use those recorded identities and document the actual bounded behavior. The package's file-to-statement mapping remains a separate obligation.

@@ -1753,3 +1753,7 @@ Recorded 40 Binding, Benchmark and Criteria judgments from 54 exact requirements
 ### Generation 1017
 
 Saved 36 Graph, Reconciler and abstraction judgments from 44 exact requirements. All prior decisions and facts were preserved. The original owner and epoch matched after rebasing. Exact preview, admission and durable staging took 20.62 s, 25.51 s and 1.35 s respectively. The checkpoint took 36.23 s.
+
+### Generation 1018
+
+Recorded 44 comparisons audited independently by the model and frontend workers, with 64 exact endpoints in 18 documents. One exact admission accepted both source rosters, 31 model and 13 frontend goals. Preview and admission took 50.19 s, while staging and readback took 0.54 s. The staged journal reached 21.56 MB. The rebased checkpoint preserved all prior graph facts and verdicts.

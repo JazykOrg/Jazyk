@@ -69,6 +69,8 @@ For example, if the existing hold expiry changes from 21 to 14 days, the require
 
 Passing `section` and `quote` replaces this requirement's sources in that section and preserves its sources elsewhere. For multiple sources in the section, stage each retained exact quote with `add_requirement_source`. If those sources support a revised statement, pair the quote calls with a statement-only `update_requirement` on the same ID.
 
+If an already attached quote covers the added text, stage the same `section` and verbatim `quote` with `add_requirement_source` on the same ID before `set_coverage`. This supplies staged evidence and preserves the source list. Use a statement-only `update_requirement` if the supported statement needs revision.
+
 Search before creating an entity, reuse under another wording with an alias, mint only what statements are directly about, record a stereotype, parent, or attribute only when the section states it, and read "the system" as the root system, the same way in every document: the entity the front door names as the product (the «system» stereotype, Orderly, the Warehouse ERP), never the page's own subject (an Order does not reserve Stock, the system does on the Order's behalf), and never a second entity minted under the document's own heading.
 
 The page subject (the primarySubject when the loaded set names one, else the entity the document's title names) is what the page's own noun, "it", and "this component" refer to; a statement the system makes about the page subject lists both.

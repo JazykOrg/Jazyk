@@ -114,6 +114,10 @@ interaction evidence without classifying the statement.
 
 - A requirement is one obligation, independent of the sentences that state it.
   Its immutable id survives statement edits, source attachment, and source removal.
+- The first source places the requirement in [document order](./view.md#membership).
+  When `update_requirement` replaces the sources in a document section, the
+  replacement takes the first matching slot. Sources in other sections keep their
+  relative order. A source for a new section appends to the list.
 - The quoted natural key is the punctuation-insensitive statement within its entity
   scopes. Source locations do not participate. Operators, signs, and decimals remain
   significant. An upsert unions sources on the matching requirement.

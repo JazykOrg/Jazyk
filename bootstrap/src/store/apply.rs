@@ -1117,12 +1117,21 @@ impl Store {
                     }
 
                     if let Some(s) = &source {
-                        // Same rule as the create fold: a re-anchored quote that
-                        // changed in substance marks the statement revised. A quote
-                        // landing on a derived or decreed fact makes it quoted.
-                        r.sources
-                            .retain(|old| old.doc != s.doc || old.section != s.section);
-                        r.sources.push(s.clone());
+                        // Replace the section's anchors at its first slot so other
+                        // sections keep their order. The quote supersedes derived
+                        // or decree provenance.
+                        let mut replacement = Some(s.clone());
+                        r.sources.retain_mut(|old| {
+                            if old.doc != s.doc || old.section != s.section {
+                                return true;
+                            }
+                            let Some(source) = replacement.take() else {
+                                return false;
+                            };
+                            *old = source;
+                            true
+                        });
+                        r.sources.extend(replacement);
                         r.provenance = None;
                     } else if let Some(p) = &provenance {
                         // A decree or derivation over the fact: the quote gives way.

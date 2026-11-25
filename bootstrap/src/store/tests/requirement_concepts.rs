@@ -62,6 +62,87 @@ fn requirement_sources_union_on_retry_and_preserve_statement_hash() {
 }
 
 #[test]
+fn update_requirement_replaces_section_sources_in_the_first_matching_slot() {
+    const ID: &str = "req:background";
+    let mut s = concept_store();
+    seed_doc(
+        &mut s,
+        "a.md",
+        concat!(
+            "# A\nThe background is blue. Use #1E40AF for it.\n",
+            "The background color is #1E40AF.\n",
+            "Set the background to #1E40AF.\n\n",
+            "## Preview\nThe preview background uses #1E40AF.\n\n",
+            "## Print\nThe print background uses #1E40AF.\n",
+        ),
+    );
+    seed_doc(
+        &mut s,
+        "b.md",
+        "# A\nThe background uses #1E40AF.\nThe palette sets the background to #1E40AF.\n",
+    );
+
+    let prefix = mention("b.md", "/a", "The background uses #1E40AF.");
+    let preview = mention("a.md", "/a/preview", "The preview background uses #1E40AF.");
+    let mut requirement = concept();
+    requirement.sources.insert(0, prefix.clone());
+    requirement.sources.extend([
+        preview.clone(),
+        mention("a.md", "/a", "The background color is #1E40AF."),
+    ]);
+    assert!(requirement.sources.iter().all(|src| s.quote_locates(
+        &src.doc,
+        &src.section,
+        &src.quote
+    )));
+    let report = s.apply(
+        vec![Op::CreateRequirement {
+            id: ID.into(),
+            requirement,
+        }],
+        &session(),
+    );
+    assert_eq!(report.applied, 1, "{:?}", report.skipped);
+    let mut s = Store::load(&s.out);
+
+    let replacement = mention("a.md", "/a", "Set the background to #1E40AF.");
+    let print = mention("a.md", "/a/print", "The print background uses #1E40AF.");
+    let replaced = vec![prefix, replacement.clone(), preview];
+    let mut appended = replaced.clone();
+    appended.push(print.clone());
+    let primary = mention("b.md", "/a", "The palette sets the background to #1E40AF.");
+    let mut primary_replaced = appended.clone();
+    primary_replaced[0] = primary.clone();
+    for (step, source, expected) in [
+        (
+            "replace and coalesce",
+            replacement.clone(),
+            replaced.clone(),
+        ),
+        ("retry the exact source", replacement, replaced),
+        ("append a new section", print, appended),
+        ("replace the primary source", primary, primary_replaced),
+    ] {
+        assert!(s.quote_locates(&source.doc, &source.section, &source.quote));
+        let report = s.apply(
+            vec![Op::UpdateRequirement {
+                id: ID.into(),
+                statement: None,
+                entities: None,
+                edges: None,
+                transition: None,
+                source: Some(source),
+                provenance: None,
+            }],
+            &session(),
+        );
+        assert!(report.skipped.is_empty(), "{step}: {:?}", report.skipped);
+        s = Store::load(&s.out);
+        assert_eq!(s.graph.requirements[ID].sources, expected, "{step}");
+    }
+}
+
+#[test]
 fn requirement_partial_source_removal_preserves_concept_until_last_location() {
     let mut s = concept_store();
     let mut r = concept();

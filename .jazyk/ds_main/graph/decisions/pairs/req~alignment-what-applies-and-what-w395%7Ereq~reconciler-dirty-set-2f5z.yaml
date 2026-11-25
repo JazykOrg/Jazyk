@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-what-applies-and-what-w395~req:reconciler-dirty-set-2f5z
-verdict: consistent
-statements:
-  req:alignment-what-applies-and-what-w395: 64086e992253d29c
-  req:reconciler-dirty-set-2f5z: 6e55d72473eb35db

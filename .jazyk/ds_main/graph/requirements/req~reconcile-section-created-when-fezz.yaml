@@ -22,3 +22,6 @@ sources:
       lines left out, twenty of each at most). `sources/` keeps the section's old text
       until the goal resolves, so the diff is computed again, the same, by every derivation
       until then.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- added or changed section → dirty, - moved section (same title and body, new reference) → not dirty; the store rewrites anchored references mechanically,'

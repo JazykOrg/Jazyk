@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compiler-division-of-labor-aj2h~req:reconciler-change-records-0rm6
-verdict: consistent
-statements:
-  req:compiler-division-of-labor-aj2h: f0137d02bfefc3b4
-  req:reconciler-change-records-0rm6: 3c0ed3d15441b134

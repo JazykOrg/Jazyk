@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:tools-grouping-tools-c65n~req:tools-read-tools-dv94
-verdict: consistent
-statements:
-  req:tools-grouping-tools-c65n: 0045ba9f6b499d14
-  req:tools-read-tools-dv94: 1d87894020b2b7ef

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:abstract-entity-created-when-6hpd~req:context-axes-03dz
-verdict: consistent
-statements:
-  req:abstract-entity-created-when-6hpd: 4cbe156ea6771be4
-  req:context-axes-03dz: 10ef57d147660367

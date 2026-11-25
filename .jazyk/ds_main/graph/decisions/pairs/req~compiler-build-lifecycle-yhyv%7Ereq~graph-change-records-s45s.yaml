@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compiler-build-lifecycle-yhyv~req:graph-change-records-s45s
-verdict: consistent
-statements:
-  req:compiler-build-lifecycle-yhyv: f6693d2737df396d
-  req:graph-change-records-s45s: 4359f855eea924c6

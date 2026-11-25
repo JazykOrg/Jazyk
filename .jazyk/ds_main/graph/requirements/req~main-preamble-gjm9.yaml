@@ -8,3 +8,6 @@ sources:
 - doc: docs/main.md
   section: /jazyk/preamble
   quote: This project introduces a new higher-level programming language that allows developers to define software in natural language.
+- doc: docs/main.md
+  section: /jazyk
+  quote: Natural language as a programming language.

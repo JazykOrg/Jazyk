@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:tools-generation-tools-qbdx~req:tools-grouping-tools-c65n
-verdict: consistent
-statements:
-  req:tools-generation-tools-qbdx: ad144e3b6ff45873
-  req:tools-grouping-tools-c65n: 0045ba9f6b499d14

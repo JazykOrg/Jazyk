@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-change-records-46c3~req:reconciler-escalation-0n5z
-verdict: consistent
-statements:
-  req:graph-change-records-46c3: 51b9df4877bde45c
-  req:reconciler-escalation-0n5z: a7d11687e85061ce

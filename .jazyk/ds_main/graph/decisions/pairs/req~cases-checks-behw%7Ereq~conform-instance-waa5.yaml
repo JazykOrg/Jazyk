@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-checks-behw~req:conform-instance-waa5
+verdict: consistent
+statements:
+  req:cases-checks-behw: 88e321cb4cb15b79
+  req:conform-instance-waa5: cfb9bd4b22217a2d

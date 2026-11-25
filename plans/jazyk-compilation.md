@@ -1745,3 +1745,7 @@ Reconciled the scheduling requirement against the qualified GC cone gate and pre
 ### Generation 1015
 
 Merged the state-view subject duplicate into m8xn and the query-curation duplicate into 6fwh. Both surviving statements and all four exact source quotes were preserved, with two redirects. Eleven verdicts involving absorbed IDs and two affected entity reviews expired. All 16,304 surviving pair files were byte-identical. Both exact pairs fit together. Preview took 11.34 s, admission 11.57 s, and checkpoint 35.04 s. The staged journal reached 53.5 MB and compacted to 1,112 bytes. No overwrite or conflict was reported.
+
+### Generation 1016
+
+Recorded 40 Binding, Benchmark and Criteria judgments from 54 exact requirements in 18 source documents. The audited roster omits five comparisons sharing peer endpoints. Preview and admission took 46.42 s together, compared with 0.78 s for staging and durable readback. The checkpoint added only the exact decision shards and applied no semantic mutations.

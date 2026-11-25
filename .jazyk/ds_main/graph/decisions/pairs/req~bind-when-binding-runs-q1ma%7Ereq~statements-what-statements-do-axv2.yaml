@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-when-binding-runs-q1ma~req:statements-what-statements-do-axv2
+verdict: consistent
+statements:
+  req:bind-when-binding-runs-q1ma: a5a2b7f96ce4b624
+  req:statements-what-statements-do-axv2: 1a9db2b57a5b4cbe

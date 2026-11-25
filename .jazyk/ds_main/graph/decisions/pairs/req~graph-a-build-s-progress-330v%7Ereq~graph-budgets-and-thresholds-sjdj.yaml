@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-a-build-s-progress-330v~req:graph-budgets-and-thresholds-sjdj
+verdict: consistent
+statements:
+  req:graph-a-build-s-progress-330v: ff9d5fcefa54c82c
+  req:graph-budgets-and-thresholds-sjdj: 74501722750513f2

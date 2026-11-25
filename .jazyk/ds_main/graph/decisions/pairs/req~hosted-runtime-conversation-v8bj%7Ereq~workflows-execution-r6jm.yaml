@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-v8bj~req:workflows-execution-r6jm
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-v8bj: e7f3a860262a8a62
+  req:workflows-execution-r6jm: c7c7ae1806574596

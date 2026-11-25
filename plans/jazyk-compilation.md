@@ -841,3 +841,7 @@ Consolidated entity creation-time ID and rename rules (`74rj` into `5gyr`). The 
 ### Generation 796
 
 Recorded 60 Benchmark and Answer judgments from an audit of 67 comparisons, 77 requirements, and 79 exact quotes. Seven substantive overlaps remain open. The exact preview took 10.19 s, opening 18.71 s, settlement 0.33 s, and initial durable readback 0.17 s. The 26.88 s checkpoint had no overwrites or conflict notices. Verified all 60 saved verdicts and only the 60 expected new pair files.
+
+### Generation 797
+
+Recorded 32 Graph Store judgments across 46 live requirements. The earlier mixed preview marked 59 of 60 pairs individually valid, then opening refused all 59 because the scope exceeded the context budget. That attempt created no owner or staged work. The smaller exact preview took 15.94 s, opening 18.73 s, and settlement 0.63 s. The 29.57 s checkpoint rebased from g795 without overwrites or notices. Verified 32 new decision files, all prior decisions unchanged, and 14 held or excluded pairs still absent. I sent Feedback the raw refusals and the successful smaller retry.

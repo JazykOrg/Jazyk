@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-xwmb~req:task-runtime-results-and-ybeb
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-xwmb: 89bf43aa8fa15cfc
+  req:task-runtime-results-and-ybeb: 454553af9fb758c8

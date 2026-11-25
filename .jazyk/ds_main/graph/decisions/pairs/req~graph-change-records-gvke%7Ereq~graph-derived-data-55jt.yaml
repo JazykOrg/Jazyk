@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-gvke~req:graph-derived-data-55jt
+verdict: consistent
+statements:
+  req:graph-change-records-gvke: 13c699221bca7ec4
+  req:graph-derived-data-55jt: 6c8079ed65aaee3c

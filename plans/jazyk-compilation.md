@@ -701,3 +701,7 @@ Merged `5d15` into `7khj` for saved judgment hashes and decision families, and `
 ### Generation 763
 
 Consolidated the duplicate document-quality check list `a71s` into `n94r`. Both exact sources cover the same four checks. The survivor retains the specific warning and link exclusions, keeps Diagnostic as lead, and adds the source-supported Build reference. Only the survivor, absorbed fact, and redirect changed. The 24.82 s checkpoint preserved all 11,620 prior pair shards. The g756 board had eight candidates on the absorbed ID, so the merge resolves that overlap before spending any further judgment on the old requirement.
+
+### Generation 764
+
+Consolidated `ebbx` into `ecrf` for inline-claim rollback and retained earlier staging, and `gsnb` into `62mb` for gate-checked atomic `done` and board recomputation. Both fuller Tools requirements preserve their original fields and receive exact companion MCP source quotes. The 23.98 s checkpoint persisted two redirects, expired precisely the 13 absorbed-side judgments, and retained all 11,607 other pair files and every unrelated graph, source, or ledger file. No overwrites or notices.

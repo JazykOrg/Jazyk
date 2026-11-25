@@ -17,3 +17,6 @@ sources:
       staged work and claims stay available for repair. `checkpoint: true` saves valid
       staged work and accepted outcomes while unclaimed goals remain open, retaining
       evidence, stale-anchor, proposal and store integrity checks.
+- doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '- `done({summary, goals?, beginNext?, checkpoint?})` accepts final goal claims with the same `{goal, justification, evidence?}` shape and gates as `mark_goal_done`. It checks every inline claim before accepting the combined finish. A rejected claim or batch gate leaves none of this call''s claims or staged effects behind. Earlier work remains available for repair.'

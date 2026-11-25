@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-compilation-over-mcp-ebbx~req:tools-open-work-tools-bdd5
-verdict: consistent
-statements:
-  req:mcp-compilation-over-mcp-ebbx: 72ad7f4c5ddc623e
-  req:tools-open-work-tools-bdd5: f5bec946212333a2

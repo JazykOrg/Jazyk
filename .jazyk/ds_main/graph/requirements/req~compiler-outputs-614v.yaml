@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/outputs
   quote: Everything lives in the set's out directory (`.jazyk/<set-id>/`), except logs. Every file is listed in [the .jazyk folder](./jazyk-folder.md).
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: Each set owns `.jazyk/<set-id>/`;

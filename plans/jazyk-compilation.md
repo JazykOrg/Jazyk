@@ -673,3 +673,7 @@ Added `jt71` for the single receipt-bearing fresh MCP event, receipt-backed resu
 ### Generation 756
 
 Reconciled Requirement identity on `msf4` and attached the exact pair retention wording to existing requirement `2fte`. The latter keeps its statement and all three previous sources. Broad merge, redirect, and evidence duties remain on `msf4`. The 32.34 s checkpoint invalidated precisely the seven previous judgments on the revised statement. No overwrites, notices, or additional graph-file changes. The four changed documents have now completed five placements and five reconciled sections on the combined binary.
+
+### Generation 757
+
+Consolidated `0e7f` into `614v` for per-set output and separate logs, and `14jb` into `v0da` for explicit graph routing to one set and opening all project sets. Exact preview and opening took 10.03 s and 10.74 s. Verified the two source unions and redirects without changing either survivor statement. The 22.06 s checkpoint preserved all 11,505 pair shards, including the judgment shared by the two survivors. No rebase, notice, or overwrite.

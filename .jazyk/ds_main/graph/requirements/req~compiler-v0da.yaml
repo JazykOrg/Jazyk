@@ -33,3 +33,6 @@ sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend
   quote: A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set explicitly.
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: Graph operations address one set explicitly.

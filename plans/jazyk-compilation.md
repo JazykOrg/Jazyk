@@ -1053,3 +1053,7 @@ Fixed 13 missing prompt targets across 11 goal documents after verifying their a
 ### Generation 845
 
 The preview listed precisely 11 placement goals and 13 changed sections across the 11 edited goal documents. Released compilation for this document set. Each placement is its own scheduled batch. Opening Retrace deterministically recorded the new source state at g845. Verified and signed only the 11 affected source metadata files. No authored graph change landed during intake.
+
+### Generation 846
+
+Placed the two Retrace anchors in their original sections. The changed merge rule is pending reevaluation, while the prompt link replacement preserves the statement. Named opening took 18.33 s. The private receipt refresh and durable readback verified both operations before the 51.54 s checkpoint. Exactly two source quotes changed and the Compile Goal and Requirement entity reviews expired as their source-backed fact hashes changed. All pair decisions and unrelated graph paths stayed intact. Release checking took 14.58 s and post-commit board work took 13.60 s under 38.87 s of open-work lock hold.

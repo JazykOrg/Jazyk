@@ -9,8 +9,10 @@ sources:
 - doc: docs/compiler/goals/retrace.md
   section: /the-retrace-goal/consolidated-requirements
   quote: |-
-    A requirement merge follows redirects for ledger rows, pair decisions, criteria,
-    and view members. Source removal alone requires no retrace while other sources survive.
+    A requirement merge moves ledger rows, criteria, and view references to the survivor.
+    The merge preserves matching [pair decisions](../graph.md#change-records) already
+    recorded for the survivor. Decisions on the absorbed requirement expire.
+    Source removal alone requires no retrace while other sources survive.
 
     Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
 

@@ -11,7 +11,7 @@ sources:
     The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
     agent contract, the active skills, the project block, the goals block, the loaded set.
     The goal block carries the contract paragraph from
-    [`prompts/retrace.md`](./prompts/retrace.md): load the target in full and find every
+    [`prompts/goals/retrace.md`](./prompts/goals/retrace.md): load the target in full and find every
     place it still points at the dead node; decide per reference between repair (point at
     the surviving node that states the same thing, or at a merge's redirect target),
     re-derive (a view member replaced by the requirement that carries the step under a new

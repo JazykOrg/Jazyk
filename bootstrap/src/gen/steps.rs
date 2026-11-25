@@ -1,10 +1,91 @@
 use super::*;
 
-// One entity's task: the model picks the product path (FILE protocol, parts when
-// dense), the tests path, and the manifest with the run commands. Requirements the
-// model declares untestable programmatically, or whose declared test fails validation
-// (name missing from the artifact, empty command), become llm rows with a criteria
-// file. Manifest validation is deterministic; nothing here chooses for the model.
+fn manifest_test_rows(manifest: &Value) -> &[Value] {
+    manifest["tests"]
+        .as_array()
+        .map(Vec::as_slice)
+        .unwrap_or(&[])
+}
+
+fn declared_test_name(row: &Value) -> &str {
+    row["name"].as_str().unwrap_or_default().trim()
+}
+
+fn artifact_has_test(code: &str, name: &str) -> bool {
+    !name.is_empty() && code.contains(name)
+}
+
+fn programmatic_test_intent<'a>(
+    manifest: &'a Value,
+    tests_code: &str,
+) -> std::collections::HashSet<&'a str> {
+    manifest_test_rows(manifest)
+        .iter()
+        .filter(|row| {
+            row["kind"].as_str() == Some("programmatic")
+                || artifact_has_test(tests_code, declared_test_name(row))
+        })
+        .filter_map(|row| row["requirement"].as_str())
+        .collect()
+}
+
+fn validate_manifest_test<'a>(
+    rows: &'a [Value],
+    requirement: &Value,
+    programmatic_required: bool,
+    tests_rel: &str,
+    tests_code: &str,
+) -> Result<&'a Value, String> {
+    let rid = requirement["id"].as_str().unwrap_or_default();
+    let mut matches = rows
+        .iter()
+        .filter(|row| row["requirement"].as_str() == Some(rid));
+    let row = matches
+        .next()
+        .ok_or_else(|| "missing test row".to_string())?;
+    if matches.next().is_some() {
+        return Err("multiple test rows for one requirement".to_string());
+    }
+
+    let name = declared_test_name(row);
+    match row["kind"].as_str() {
+        Some("llm")
+            if programmatic_required
+                || artifact_has_test(tests_code, name)
+                || artifact_has_test(
+                    tests_code,
+                    requirement["testName"].as_str().unwrap_or_default(),
+                ) =>
+        {
+            Err("retain the programmatic test and repair its selector or command".to_string())
+        }
+        Some("llm") => Ok(row),
+        Some("programmatic") => {
+            if !artifact_has_test(tests_code, name) {
+                return Err(format!(
+                    "declared selector `{name}` does not identify a test in `{tests_rel}`"
+                ));
+            }
+            let run = row["run"].as_str().unwrap_or_default().trim();
+            let tests_base = Path::new(tests_rel)
+                .file_name()
+                .and_then(|base| base.to_str());
+            // A literal reference is a plausibility check. Running the test
+            // still supplies the actual evidence.
+            if !run.contains(name)
+                && (tests_rel.is_empty() || !run.contains(tests_rel))
+                && !tests_base.is_some_and(|base| run.contains(base))
+            {
+                return Err(format!(
+                    "run command does not select `{name}` in test artifact `{tests_rel}`"
+                ));
+            }
+            Ok(row)
+        }
+        _ => Err("test kind must be programmatic or llm".to_string()),
+    }
+}
+
 // Snapshot the previous content of a deliverable file before this run rewrites or
 // removes it: the diff baseline frontends show against. A file the run creates fresh
 // has no baseline, so a stale snapshot from an earlier run is dropped. File ownership
@@ -59,6 +140,9 @@ pub async fn gen_one(
     pipeline::run(store, runner, gs, id, task).await
 }
 
+// One entity's task: the model picks the product path (FILE protocol, parts when
+// dense), the tests path, and the manifest with the run commands. Only explicit
+// judgment-only rows become llm tests with criteria files.
 #[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
 pub(super) async fn gen_one_inner(
     store: &Store,
@@ -425,17 +509,6 @@ pub(super) async fn gen_one_inner(
         .filter_map(|r| r["testName"].as_str())
         .filter(|n| !n.is_empty() && tests_code.contains(*n))
         .collect();
-    // A run command that names neither the tests artifact nor the test runs the
-    // product, not the test.
-    let tests_base = std::path::Path::new(&tests_rel)
-        .file_name()
-        .map(|s| s.to_string_lossy().to_string())
-        .unwrap_or_default();
-    let runs_the_test = |run: &str, name: &str| -> bool {
-        (!tests_rel.is_empty() && run.contains(&tests_rel))
-            || (!tests_base.is_empty() && run.contains(&tests_base))
-            || (!name.is_empty() && run.contains(name))
-    };
     let manifest_user = STEPS.fill(
         "manifest",
         &[
@@ -554,58 +627,35 @@ pub(super) async fn gen_one_inner(
             parse_manifest(&again).map_err(|e| format!("manifest JSON: {}", e))?
         }
     };
-    // The manifest must agree with the artifact: a present test left undeclared, or a
-    // declared programmatic test absent from the artifact, gets one corrective retry.
-    // Rows still wrong after it fall back to llm in the validation below.
-    let mut mismatches: Vec<String> = all_reqs
-        .iter()
-        .filter_map(|r| {
-            let rid = r["id"].as_str().unwrap_or_default();
-            let name = r["testName"].as_str().unwrap_or_default();
-            let row = manifest_json["tests"].as_array().and_then(|a| {
-                a.iter()
-                    .find(|t| t["requirement"].as_str() == Some(rid))
-                    .cloned()
-            });
-            // The suggested name is a suggestion: a test the generator named its own
-            // way still counts, as long as the name it declared is in the artifact
-            // (docs/consumers/gen.md#file-ownership-and-conventions).
-            let declared_name = row
-                .as_ref()
-                .and_then(|t| t["name"].as_str())
-                .unwrap_or("")
-                .trim()
-                .to_string();
-            let present = (!name.is_empty() && tests_code.contains(name))
-                || (!declared_name.is_empty() && tests_code.contains(&declared_name));
-            let programmatic = row
-                .as_ref()
-                .map(|t| t["kind"].as_str() == Some("programmatic"))
-                .unwrap_or(false);
-            let run = row
-                .as_ref()
-                .and_then(|t| t["run"].as_str())
-                .unwrap_or("")
-                .trim()
-                .to_string();
-            let selector = if !declared_name.is_empty() && tests_code.contains(&declared_name) {
-                &declared_name
-            } else {
-                name
-            };
-            let has_run = !run.is_empty() && runs_the_test(&run, selector);
-            if present && !(programmatic && has_run) {
-                Some(STEPS.fill(
-                    "mismatch-undeclared",
-                    &[("id", rid), ("test", name), ("tests", &tests_rel)],
-                ))
-            } else if !present && programmatic {
-                Some(STEPS.fill("mismatch-absent", &[("id", rid), ("test", name)]))
-            } else {
-                None
+    // Preserve executable-test intent across the corrective retry, including a
+    // programmatic declaration whose selector is not yet valid.
+    let require_programmatic: std::collections::HashSet<String> =
+        programmatic_test_intent(&manifest_json, &tests_code)
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+    let validate_tests = |manifest: &Value| -> (Vec<Value>, Vec<String>) {
+        let rows = manifest_test_rows(manifest);
+        let mut valid = Vec::with_capacity(all_reqs.len());
+        let mut errors = Vec::new();
+        for requirement in &all_reqs {
+            let rid = requirement["id"].as_str().unwrap_or_default();
+            match validate_manifest_test(
+                rows,
+                requirement,
+                require_programmatic.contains(rid),
+                &tests_rel,
+                &tests_code,
+            ) {
+                Ok(row) => valid.push(row.clone()),
+                Err(problem) => {
+                    errors.push(STEPS.fill("mismatch-test", &[("id", rid), ("problem", &problem)]))
+                }
             }
-        })
-        .collect();
+        }
+        (valid, errors)
+    };
+    let (_, mut mismatches) = validate_tests(&manifest_json);
     // The entry must actually compose the parts. The harness cannot read the medium,
     // but it can see whether the entry names the files the parts live in; an entry
     // that re-implements a part or drops one does not
@@ -726,6 +776,13 @@ pub(super) async fn gen_one_inner(
             }
         }
     }
+    let (validated_tests, test_errors) = validate_tests(&manifest_json);
+    if !test_errors.is_empty() {
+        return Err(format!(
+            "generation manifest test evidence is invalid after correction:\n{}",
+            test_errors.join("\n")
+        ));
+    }
     if let Some(support) = manifest_json["supportFiles"].as_array() {
         for f in support {
             let (Some(path), Some(content)) = (f["path"].as_str(), f["content"].as_str()) else {
@@ -755,47 +812,17 @@ pub(super) async fn gen_one_inner(
         }
     }
 
-    // Deterministic validation: a programmatic row needs its declared test present in
-    // the tests artifact and a non-empty command; anything else becomes an llm row.
-    let declared = manifest_json["tests"]
-        .as_array()
-        .cloned()
-        .unwrap_or_default();
-    let mut tests_manifest: Vec<serde_json::Value> = Vec::new();
-    for r in &all_reqs {
+    let mut tests_manifest = Vec::with_capacity(validated_tests.len());
+    for (r, row) in all_reqs.iter().zip(&validated_tests) {
         let rid = r["id"].as_str().unwrap_or_default();
         let name = r["testName"].as_str().unwrap_or_default();
-        let row = declared
-            .iter()
-            .find(|t| t["requirement"].as_str() == Some(rid));
-        // The name the row is selected by: the suggestion when the artifact carries
-        // it, otherwise whatever the generator named its test, as long as the artifact
-        // carries that (docs/consumers/gen.md#file-ownership-and-conventions).
-        let declared_name = row.and_then(|t| t["name"].as_str()).unwrap_or("").trim();
-        let selector = if !name.is_empty() && tests_code.contains(name) {
-            name
-        } else if !declared_name.is_empty() && tests_code.contains(declared_name) {
-            declared_name
-        } else {
-            ""
-        };
-        let programmatic = row
-            .map(|t| {
-                let run = t["run"].as_str().unwrap_or("").trim();
-                t["kind"].as_str() == Some("programmatic")
-                    && !run.is_empty()
-                    && !selector.is_empty()
-                    && runs_the_test(run, selector)
-            })
-            .unwrap_or(false);
-        if programmatic {
-            let t = row.unwrap();
+        if row["kind"].as_str() == Some("programmatic") {
             tests_manifest.push(serde_json::json!({
                 "requirement": rid, "kind": "programmatic",
-                "label": t["label"].as_str().unwrap_or("test"),
-                "artifact": tests_rel, "name": selector,
-                "run": t["run"].as_str().unwrap_or(""),
-                "cwd": t["cwd"].as_str().unwrap_or("."),
+                "label": row["label"].as_str().unwrap_or("test"),
+                "artifact": tests_rel, "name": declared_test_name(row),
+                "run": row["run"].as_str().unwrap_or_default(),
+                "cwd": row["cwd"].as_str().unwrap_or("."),
                 "files": [product_rel],
             }));
         } else {
@@ -817,7 +844,7 @@ pub(super) async fn gen_one_inner(
             crate::vfs::write(&crit_path, criteria).ok();
             tests_manifest.push(serde_json::json!({
                 "requirement": rid, "kind": "llm",
-                "label": row.and_then(|t| t["label"].as_str()).unwrap_or("llm"),
+                "label": row["label"].as_str().unwrap_or("llm"),
                 "artifact": crit_rel, "name": name,
                 "run": format!("jazyk test {}", rid),
                 "files": [product_rel],
@@ -912,4 +939,129 @@ pub(super) fn missing_build_parts(
                 .unwrap_or(false)
         })
         .collect()
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests {
+    use super::*;
+
+    const TESTS_PATH: &str = "tests/product.py";
+
+    fn requirement() -> Value {
+        json!({"id": "req:product", "testName": "test_suggested"})
+    }
+
+    fn test_row(kind: &str, name: &str, run: &str) -> Value {
+        json!({"requirement": "req:product", "kind": kind, "name": name, "run": run})
+    }
+
+    #[test]
+    fn manifest_requires_an_explicit_test_row() {
+        let result = validate_manifest_test(&[], &requirement(), false, TESTS_PATH, "");
+        assert_eq!(result.unwrap_err(), "missing test row");
+    }
+
+    #[test]
+    fn manifest_checks_the_declared_selector_even_when_the_suggestion_exists() {
+        let rows = [test_row(
+            "programmatic",
+            "test_actual",
+            "runner test_actual",
+        )];
+        let code = "def test_suggested(): pass\ndef test_actual(): pass";
+        let selected =
+            validate_manifest_test(&rows, &requirement(), false, TESTS_PATH, code).unwrap();
+        assert_eq!(declared_test_name(selected), "test_actual");
+
+        let error = validate_manifest_test(
+            &rows,
+            &requirement(),
+            false,
+            TESTS_PATH,
+            "def test_suggested(): pass",
+        )
+        .unwrap_err();
+        assert!(error.contains("test_actual") && error.contains(TESTS_PATH));
+    }
+
+    #[test]
+    fn manifest_rejects_run_commands_that_do_not_reference_the_test() {
+        let rows = [test_row("programmatic", "test_actual", "python product.py")];
+        let code = "def test_actual(): pass";
+        // With a distinct product name, the command contains neither the
+        // test file basename nor the selector.
+        let error =
+            validate_manifest_test(&rows, &requirement(), true, "tests/test_product.py", code)
+                .unwrap_err();
+        assert!(error.contains("run command") && error.contains("test_actual"));
+
+        for run in [
+            "pytest tests/test_product.py",
+            "pytest test_product.py",
+            "pytest -k test_actual",
+        ] {
+            let rows = [test_row("programmatic", "test_actual", run)];
+            assert!(validate_manifest_test(
+                &rows,
+                &requirement(),
+                true,
+                "tests/test_product.py",
+                code
+            )
+            .is_ok());
+        }
+    }
+
+    #[test]
+    fn manifest_correction_cannot_drop_a_declared_programmatic_test() {
+        let first = json!({"tests": [test_row("programmatic", "missing", "")]});
+        let code = "def test_actual(): pass";
+        let req = requirement();
+        let intent = programmatic_test_intent(&first, code);
+        let required = intent.contains("req:product");
+        assert!(validate_manifest_test(
+            manifest_test_rows(&first),
+            &req,
+            required,
+            TESTS_PATH,
+            code
+        )
+        .is_err());
+
+        let downgraded = [test_row("llm", "", "")];
+        assert!(validate_manifest_test(&downgraded, &req, required, TESTS_PATH, code).is_err());
+        assert!(validate_manifest_test(&[], &req, required, TESTS_PATH, code).is_err());
+
+        let repaired = [test_row(
+            "programmatic",
+            "test_actual",
+            "pytest -k test_actual",
+        )];
+        assert!(validate_manifest_test(&repaired, &req, required, TESTS_PATH, code).is_ok());
+    }
+
+    #[test]
+    fn manifest_preserves_programmatic_evidence_and_accepts_explicit_judgment() {
+        let rows = [test_row("llm", "", "")];
+        let req = requirement();
+        assert!(validate_manifest_test(&rows, &req, false, TESTS_PATH, "").is_ok());
+        assert!(validate_manifest_test(&rows, &req, true, TESTS_PATH, "").is_err());
+        assert!(validate_manifest_test(
+            &rows,
+            &req,
+            false,
+            TESTS_PATH,
+            "def test_suggested(): pass",
+        )
+        .is_err());
+        let named_rows = [test_row("llm", "test_actual", "")];
+        assert!(validate_manifest_test(
+            &named_rows,
+            &req,
+            false,
+            TESTS_PATH,
+            "def test_actual(): pass",
+        )
+        .is_err());
+    }
 }

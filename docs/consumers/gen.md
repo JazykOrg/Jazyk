@@ -424,8 +424,11 @@ manifest.
 - The manifest must agree with the artifacts. The harness scans the tests artifact for
   the suggested test names and hands the found list to the manifest step. A manifest
   that contradicts the artifact (a declared programmatic test whose name is absent
-  from it, or a present test left undeclared) gets one corrective retry; rows still
-  wrong after the retry fall back to `llm` with a criteria file.
+  from it, or a present test left undeclared) gets one corrective manifest retry.
+  A missing or invalid test row after the retry fails generation with the
+  requirement ID and repair detail. Use an explicit `llm` row only for behavior
+  that requires judgment. A known executable test or an existing programmatic
+  declaration cannot change to `llm` during the retry.
 - The suggested test name is a suggestion. What the harness requires is that the name
   the manifest declares for a requirement is really in the tests artifact and that the
   command selects it; a generator that named its test its own way has still written a
@@ -433,8 +436,9 @@ manifest.
   nowhere in the artifact is a contradiction.
 - A programmatic run command must execute its recorded test. The pipeline checks
   for a literal reference to the artifact path, its file name, or the test name.
-  A command missing these signals gets one corrective retry, followed by `llm`
-  fallback if still invalid.
+  A command missing these signals gets one corrective manifest retry. If the
+  command remains invalid, generation fails and names the requirement, test
+  artifact, and declared selector.
 - Recording enforces the shape for every worker: `record_generation` rejects a
   programmatic row whose `artifact` or `run` is empty, naming the row and the missing
   field. An empty artifact resolves to the deliverable directory itself and fails at

@@ -1089,3 +1089,7 @@ Placed the exact Reconcile Section quote linking to its compiled prompt template
 ### Generation 854
 
 Placed the corrected Review Entity prompt quote on `gtzg`. The 45.38 s checkpoint rebased from g852 and changed only that quote. All 13,803 other decision records remained byte-identical. The same-owner refresh took 0.51 s, and there were no overwrites or notices.
+
+### Generation 855
+
+Placed the corrected Split View prompt quote on `7fga`. The 44.44 s checkpoint rebased from g852 and changed only the exact quote. All 13,758 pair decisions and every other decision remained unchanged. Release checking took 11.09 s and the post-commit board 13.13 s. No overwrite occurred.

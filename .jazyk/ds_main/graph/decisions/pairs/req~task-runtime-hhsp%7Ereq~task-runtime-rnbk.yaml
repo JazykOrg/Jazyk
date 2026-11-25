@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-hhsp~req:task-runtime-rnbk
+verdict: consistent
+statements:
+  req:task-runtime-hhsp: 355427f40e0d6425
+  req:task-runtime-rnbk: 7f79fbcc6b6a24e6

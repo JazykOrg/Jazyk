@@ -1455,3 +1455,7 @@ Recorded 50 Generation and Verify verdicts after checking 66 live requirement re
 ### Generation 944
 
 Reviewed Compiler and Documentation together against 139 exact source quotes. Added six supported secondary references and four word-match exclusions, preserving the previous exclusions. The separate Documentation Generation verdict and its 0.55 score stayed intact. The checkpoint saved exactly six requirement updates, two entity updates, and two review records. All prior decisions were preserved, and Jazyk's review is still open.
+
+### Generation 945
+
+Recorded 58 Compiler, Reconciler, and Task Runtime verdicts against 50 live endpoint records. Three substantive overlaps and ten deferred comparisons stayed out. The checkpoint added only the 58 expected files and preserved all prior graph records, with no overwrite or notice.

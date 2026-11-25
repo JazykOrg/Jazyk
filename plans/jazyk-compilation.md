@@ -1159,3 +1159,7 @@ Reviewed Diagram and Entity using their existing source requirements. Added six 
 ### Generation 871
 
 Recorded 29 exact Retrace and related judgments, including all eight ready comparisons involving the corrected merge statement. The revisions remain compatible with the separate transition, criteria, evidence, and source removal contracts. Preview took 10.81 s, opening 9.33 s, and settlement 0.33 s. The 22.68 s checkpoint became durable after 9.23 s, added precisely the 29 known records, and retained all prior bytes. No conflict or overwrite occurred.
+
+### Generation 872
+
+Recorded 44 MCP and runtime judgments. Preview took 9.29 s, opening 9.35 s, and settlement 0.31 s. The 21.40 s checkpoint rebased from g870 and added precisely 44 files. All 17,784 prior graph, source, and ledger hashes, including the 29 Retrace judgments, stayed unchanged. Rebuilding the post-commit board took 9.27 s. No overwrite occurred.

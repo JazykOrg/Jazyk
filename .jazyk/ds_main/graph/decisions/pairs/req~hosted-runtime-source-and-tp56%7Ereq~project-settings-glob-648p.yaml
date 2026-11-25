@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-source-and-tp56~req:project-settings-glob-648p
+verdict: consistent
+statements:
+  req:hosted-runtime-source-and-tp56: e4d586a9a80f2c8f
+  req:project-settings-glob-648p: 12cd10d2b590849b

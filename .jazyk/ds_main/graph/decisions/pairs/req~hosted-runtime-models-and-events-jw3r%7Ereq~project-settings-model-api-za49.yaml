@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-models-and-events-jw3r~req:project-settings-model-api-za49
+verdict: consistent
+statements:
+  req:hosted-runtime-models-and-events-jw3r: e6122d57b4022686
+  req:project-settings-model-api-za49: b36f3d5665721b30

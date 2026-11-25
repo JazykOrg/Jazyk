@@ -4,6 +4,7 @@ id: req:answer-reply-eb1k
 statement: Record non-edit replies as handling and close the goal. Chat agents act with serving tools and resolve or re-prompt. Other frontends use a dedicated answer session with diagnostic, question, reply and subjects. It has no goal batch/tools and follows ordinary commit rules; the saved answer is its cause.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/reply

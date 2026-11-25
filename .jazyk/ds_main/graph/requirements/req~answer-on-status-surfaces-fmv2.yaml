@@ -4,6 +4,7 @@ id: req:answer-on-status-surfaces-fmv2
 statement: MCP compact board reports blocked reason, and empty goals and done attach open diagnostic counts.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/on-status-surfaces

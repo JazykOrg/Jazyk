@@ -4,6 +4,7 @@ id: req:context-axes-03dz
 statement: The parents axis loads section or entity ancestors and direct child stubs, with deeper descendants behind a children handle.
 entities:
 - ent:loaded-set
+- ent:entity
 sources:
 - doc: docs/compiler/context.md
   section: /context/axes

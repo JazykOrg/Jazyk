@@ -4,6 +4,7 @@ id: req:entity-groupings-ns16
 statement: Park repeated flips between the same two parents. Authored groupings persist across rebuilds and reopen the containing level only at crossed limits.
 entities:
 - ent:entity
+- ent:containment-level
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/groupings

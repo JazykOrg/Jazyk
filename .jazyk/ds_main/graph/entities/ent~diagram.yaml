@@ -11,6 +11,9 @@ not_about:
 - req:compilation-review-and-author-pw2j
 - req:derive-criteria-readiness-v6f7
 - req:distribution-manual-releases-6437
+- req:docsgen-level-pages-261n
+- req:docsgen-navigation-without-rd0w
+- req:generate-readiness-7p4t
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

@@ -15,6 +15,7 @@ not_about:
 - req:cli-jazyk-docsgen-f49h
 - req:cli-jazyk-status-k5ba
 - req:compilation-checks-fq08
+- req:compiler-outputs-zdxn
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

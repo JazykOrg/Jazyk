@@ -4,6 +4,7 @@ id: req:docsgen-navigation-without-kvwf
 statement: Diagram sections list authored views and retain definition/source links for failed renderings without embedding a dead image.
 entities:
 - ent:documentation-generation
+- ent:diagram
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/navigation-without-diagrams

@@ -5,6 +5,7 @@ statement: Minimum derived grouping size is enforced by the sweep. Level views u
 entities:
 - ent:graph-store
 - ent:grouping
+- ent:containment-level
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/the-registry

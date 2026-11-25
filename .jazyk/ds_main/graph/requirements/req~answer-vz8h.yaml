@@ -4,6 +4,7 @@ id: req:answer-vz8h
 statement: A standing answer goal represents an unresolved prompted diagnostic with up to four options or freeform. It is human-only, stays blocked in convergence counts and uses one ID per diagnostic without a session skill.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal

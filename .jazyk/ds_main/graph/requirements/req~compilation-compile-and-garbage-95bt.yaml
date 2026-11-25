@@ -5,6 +5,7 @@ statement: GC changes can reopen compile reviews and pair judgments by changing 
 entities:
 - ent:garbage-collection-goal
 - ent:compile-goal
+- ent:entity
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/compile-and-garbage-collection

@@ -4,6 +4,7 @@ id: req:document-sets-generated-file-ca6a
 statement: Prefix generated output paths and diagram links with set ID, resolve that prefix before opening store files, and aggregate source ownership across claiming sets.
 entities:
 - ent:jazyk
+- ent:diagram
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/generated-file-navigation

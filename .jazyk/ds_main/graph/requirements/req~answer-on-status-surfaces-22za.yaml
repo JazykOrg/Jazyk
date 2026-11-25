@@ -5,6 +5,7 @@ statement: GUI board and inspector expose blocked questions and failed handler r
 entities:
 - ent:jazyk
 - ent:gui
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/on-status-surfaces

@@ -15,6 +15,9 @@ not_about:
 - req:docsgen-entity-cards-1yr3
 - req:docsgen-the-requirements-28f0
 - req:entity-containment-vrpa
+- req:graph-concurrency-ppsv
+- req:gui-api-jhy6
+- req:gui-api-yz30
 parent: ent:entity
 mentions:
 - doc: docs/compiler/concepts/levels.md

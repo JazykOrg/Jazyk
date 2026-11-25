@@ -5,6 +5,7 @@ statement: Entity reads list authored diagram references with presentation, asso
 entities:
 - ent:context-engine
 - ent:diagram
+- ent:entity
 sources:
 - doc: docs/compiler/context.md
   section: /context/available-authored-diagrams

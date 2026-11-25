@@ -4,6 +4,7 @@ id: req:entity-containment-vrpa
 statement: Generation uses containers, authored structural diagrams draw containment, and every node with children gets a level page. Diagram navigation opens cards listing level links and authored diagrams.
 entities:
 - ent:entity
+- ent:diagram
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/containment

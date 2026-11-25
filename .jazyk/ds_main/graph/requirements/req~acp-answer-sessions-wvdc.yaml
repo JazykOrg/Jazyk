@@ -5,6 +5,7 @@ statement: A non-edit reply arriving outside chat gets a focused answer session 
 entities:
 - ent:acp-agent
 - ent:session
+- ent:diagnostic
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/answer-sessions

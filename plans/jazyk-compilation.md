@@ -1563,3 +1563,7 @@ Recorded the exact Graph Store threshold paragraph as one requirement. Its rule 
 ### Generation 970
 
 Attached the exact Reconciler finding rule to the existing threshold-identity requirement. Its Graph source, statement, and entity references stayed intact. Reaffirmed the unchanged finding-folding requirement with the full revised quote and restored Reconciler section coverage. The checkpoint changed just the new requirement’s source list and the section’s coverage, and preserved all 16,010 pair decisions.
+
+### Generation 971
+
+Clarified the existing MCP alignment requirement: the proposal carries the saved anchor quote and saved section context, while the optional original-section excerpt is verbatim current text at that reference. The existing exact sources stayed in their prior order. Reaffirmed the current MCP quote and restored section coverage. Only the statement, coverage, and ten statement-dependent pair decisions changed. The 25.66 s checkpoint reported no conflicts or overwrites.

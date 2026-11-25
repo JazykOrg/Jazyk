@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-compilation-over-mcp-rmww~req:mcp-fn3r
-verdict: consistent
-statements:
-  req:mcp-compilation-over-mcp-rmww: 4bcf6581472c8e1c
-  req:mcp-fn3r: bdb34af435eb7d6d

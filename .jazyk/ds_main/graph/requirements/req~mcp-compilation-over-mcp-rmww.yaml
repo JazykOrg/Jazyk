@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-compilation-over-mcp-rmww
-statement: Ordinary structured place-anchors openings include change and alignmentProposals for the target document. Proposals carry anchor, origin, quote, excerpt and candidates with section, similarity, quoteLocates, excerpt and optional nearest. If the exact original section still exists, originalSection includes its reference and verbatim current text starting at the best same-section nearest match, then the original quote match, then section start. This heuristic excerpt is capped at seven lines and 1024 bytes on a UTF-8 boundary.
+statement: Ordinary structured place-anchors openings include change and alignmentProposals for the target document. Each proposal carries its anchor, original reference, saved anchor quote, saved section context, and candidates with section, similarity, quoteLocates, excerpt and optional nearest. When the exact original reference still resolves, originalSection carries that same reference and verbatim current section text, starting at the best same-section candidate’s nearest opening words, then the saved quote’s opening words, then section start. This heuristic current excerpt is capped at seven lines and 1024 bytes on a UTF-8 boundary.
 entities:
 - ent:mcp-server
 sources:

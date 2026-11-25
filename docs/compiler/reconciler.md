@@ -405,9 +405,9 @@ and computes coupling; the model names and judges.
   proposes. A finding for another limit on the same node folds into the same goal, as
   findings do ([change records](#change-records)).
 - The cone is the node's subtree, the downward walk from the node ([cones](#cones)).
-  The root form's cone is the whole scope. The goal is ready under the GC rule, when no
-  compile goal is open or parked in the cone ([GC gating](#gc-gating)), so a level is
-  regrouped once, over settled children.
+  The root form's cone is the whole scope. The goal is ready once the open or parked
+  compile work that blocks its cone under [GC gating](#gc-gating) has settled.
+  A level is regrouped over settled children.
 - Hints: the fan-out count, the candidate partitions with their cohesion scores, the
   members' stereotypes, the section of the node's own document that lists each
   member and the document each member is mentioned in most (documents and

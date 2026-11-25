@@ -24,25 +24,24 @@ new entity, or one whose facts changed since its last review. The finding is an
 `entity-changed` [change record](../graph.md#change-records), computed per derivation,
 `via` naming what differs.
 
-The fact hash covers what a review judges, and nothing else:
+The persisted review fingerprint includes the entity's name, aliases, definition,
+stereotype, parent, attributes, authored mentions, and direct children. For each
+requirement that names the entity, the fingerprint includes its ID, normalized
+statement, exact source documents, sections and quotes, provenance, and transition.
+Each authored edge touching the entity contributes its endpoints and type. The
+loader compares this fingerprint with the saved decision.
 
-- The entity's own `definition`, `aliases`, `stereotype`, `scope`, and `attributes`
-  (`via: fields`).
-- The requirements naming it in `entities`, each with its statement hash, and its
-  `transition`s (`via: entities`, `transition`). A requirement that adds or drops the
-  entity changes it; one already naming it whose other entities change does not.
-- Its `composition` edges, as whole or part (`via: edges`): the part may need its
-  `parent` set. Other edge types are declare-edges' and the review's own output, and
-  re-reviewing every entity of a statement for them made a quarter of a run's batches
-  empty re-reviews.
-- Its children (`via: parent`). A move is the parents' business: it changes the parent
-  it leaves and the one it joins, never the child, so a grouping of twelve children
-  opens one review, the grouping's own, not thirteen.
-- Its mentions (`via: mentions`), and what a merge brought into it (`via: merge`).
+Local commits use change records to identify affected reviews. Changing a
+requirement's statement, exact source, provenance, or transition affects its
+entities. Changing only the requirement's entity list affects the entities added
+or removed. A parent-only move records the old and new parents. An edge-only edit
+records the endpoints of each newly added composition edge. Entity field edits,
+mention edits, and merges also record the affected review targets. Local publication
+updates the fingerprint for entities with no open entity change record.
 
-`detail` lists the requirements and fields that differ from the review. Resolving the
-goal writes the entity's decision, `graph/decisions/reviews/<entity>.yaml`, with the
-fact hash the commit leaves, so the session's own repairs do not reopen it:
+Resolving the goal writes the entity's decision to
+`graph/decisions/reviews/<entity>.yaml`. The decision records the result's fact hash,
+so the session's own repairs do not reopen the goal.
 
 ```yaml
 # Jazyk decision: an entity reviewed against its requirements. Written by jazyk.

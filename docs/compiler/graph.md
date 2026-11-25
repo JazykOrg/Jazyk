@@ -671,7 +671,7 @@ The kinds, what each is computed from, and the goal it feeds:
 | `anchor-stale` | a fact whose quote no longer locates in its section on disk | `reconcile-section` |
 | `alignment-pending` | [alignment](./alignment.md) of `sources/` against disk proposing a move it cannot apply alone | `place-anchors` |
 | `requirement-revised` | a candidate pair of requirements ([pairs](./reconciler.md#pairs)) with no `pairs/` decision whose statement hashes match both statements now | `rejudge-pair`, at most `pairs-per-requirement` open per requirement |
-| `entity-changed` | an entity whose fact hash differs from its `reviews/` decision, or that has none. The fact hash covers the entity's name, aliases, definition, stereotype, parent, attributes, the mentions its file states, its children, the requirements naming it, and their edges touching it, all order-insensitive | `review-entity` |
+| `entity-changed` | an entity with no saved `reviews/` decision or a current fact hash that differs from the saved decision. The [review fingerprint](./goals/review-entity.md#created-when) includes the entity fields, direct children, authored mentions, attached requirements and their exact sources, and touching edges | `review-entity` |
 | `instance-changed` | an instance whose own and type's fact hash differ from its `conformance/` decision | `conform-instance` |
 | `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |
 | `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |

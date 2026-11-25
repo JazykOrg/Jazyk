@@ -1583,3 +1583,7 @@ Recorded 15 MCP and Binding verdicts against 17 exact requirements and 18 source
 ### Generation 975
 
 Recorded 41 ACP, Answer and Control judgments after verifying 51 current requirements and 15 source files. The checkpoint recovered exactly the prior staged outcomes, kept one likely same-duty overlap and one reserved cross-lane pair out, and preserved all prior decision files.
+
+### Review fingerprint and fan-out wording
+
+Aligned the Review Entity contract and Graph Store summary with the saved fingerprint and local change-record paths. Exact requirement sources and provenance are part of the fingerprint. Local parent-only moves and edge-only edits retain the existing targeted triggers. Keeping those paths separate preserves ordinary review scheduling and the shared instance fingerprint. Reconciler now refers fan-out readiness to the existing cone gate, including the mandatory abstraction exception. These are prose corrections to the validated implementation. The affected sources will be placed and reconciled on their existing requirement IDs.

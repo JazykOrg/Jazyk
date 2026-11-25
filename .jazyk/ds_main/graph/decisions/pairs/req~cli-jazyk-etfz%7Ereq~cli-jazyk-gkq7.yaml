@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-etfz~req:cli-jazyk-gkq7
+verdict: consistent
+statements:
+  req:cli-jazyk-etfz: c0ef165f871a2971
+  req:cli-jazyk-gkq7: 9bc76c62acd8cb70

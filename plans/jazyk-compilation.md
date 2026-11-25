@@ -627,3 +627,7 @@ Recorded 66 exact Generation judgments for asset identity, scope, tool access, a
 ### Generation 746
 
 Recorded 59 Graph Store judgments staged from g744, after excluding two candidates on the absorbed immutable-ID endpoint and four substantive holds. Verified 64 endpoint statements and sources. Preview took 11.60 s, opening 11.74 s, staging 0.57 s, and checkpoint 24.34 s. The replay preserved every prior decision and produced exactly the new 59 shards with no overwrite or notice.
+
+### Generation 747
+
+Recorded 56 CLI judgments staged from g744, keeping eight substantive comparisons and the earlier transcript comparison outside the scope. Matched 68 live endpoint statements and sources. Preview took 12.56 s, opening 10.52 s, staging 0.58 s, and checkpoint 21.77 s after a same-owner refresh. The resulting changes were exactly the 56 new shards, preserving all 15,289 prior graph file hashes without overwrites or notices. The wave added 181 verdicts and raised the historical pair total to 11,870, with 11,531 current pair shards.

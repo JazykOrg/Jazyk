@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-criteria-files-for-llm-tests-fc8a~req:gen-invented-choices-m3jw
+verdict: consistent
+statements:
+  req:gen-criteria-files-for-llm-tests-fc8a: b0cd3e7edd21ddcd
+  req:gen-invented-choices-m3jw: c7cd6f1518ae8332

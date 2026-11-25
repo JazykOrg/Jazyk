@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-criteria-files-for-llm-tests-ssme~req:gen-tests-tie-criteria-to-the-xav3
+verdict: consistent
+statements:
+  req:gen-criteria-files-for-llm-tests-ssme: 30cb6e8e1f223522
+  req:gen-tests-tie-criteria-to-the-xav3: b5ed4f7205928a68

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-hints-ah6z~req:verify-the-one-shot-form-gz5k
+verdict: consistent
+statements:
+  req:verify-hints-ah6z: 8036345bc521fbe3
+  req:verify-the-one-shot-form-gz5k: 2fa02437eea04b03

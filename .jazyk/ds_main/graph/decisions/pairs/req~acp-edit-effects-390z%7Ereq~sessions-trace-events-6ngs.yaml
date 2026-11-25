@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-390z~req:sessions-trace-events-6ngs
+verdict: consistent
+statements:
+  req:acp-edit-effects-390z: 8d4314a1b16e4ef4
+  req:sessions-trace-events-6ngs: 3dc3844d54e83556

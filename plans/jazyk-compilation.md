@@ -883,3 +883,7 @@ Found a contract conflict in `docs/consumers/gen.md`. The file-ownership section
 ### Generation 806
 
 Recorded 57 Session judgments across 50 live requirements, with one substantive overlap held. All 57 live tuples matched the source audit. The parallel wave's exact preview took 48.52 s and opening 34.69 s while a separate worktree was being created. Settlement and readback were 0.72 s and 0.20 s. The 28.68 s checkpoint rebased from g804 with no overwrites or notices. Verified exactly 57 additions and every prior hash unchanged. I sent Feedback the admission timings and concurrent filesystem activity.
+
+### Generation 807
+
+Recorded 59 ACP judgments, including the two held comparisons re-audited for independent obligations. Verified 67 live requirement tuples and five remaining holds. Parallel-wave preview took 46.90 s, opening 33.82 s, settlement 0.52 s, and same-owner refresh 0.38 s. The 23.93 s checkpoint rebased from g804 with no overwrites. Verified exactly 59 new decisions, with all 16,749 prior graph, source, and ledger hashes unchanged. Generations 805 through 807 saved 168 pair judgments.

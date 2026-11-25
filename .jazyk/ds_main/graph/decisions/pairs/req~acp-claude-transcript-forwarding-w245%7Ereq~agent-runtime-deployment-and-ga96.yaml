@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-transcript-forwarding-w245~req:agent-runtime-deployment-and-ga96
+verdict: consistent
+statements:
+  req:acp-claude-transcript-forwarding-w245: 3eafe67bf6ba376a
+  req:agent-runtime-deployment-and-ga96: 5d751fc2f7f8ff03

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-runners-3c73~req:gen-the-build-7cxc
+verdict: consistent
+statements:
+  req:gen-runners-3c73: 8b3b40e5b9148806
+  req:gen-the-build-7cxc: b90fb3d68f3226f1

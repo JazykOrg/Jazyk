@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-concurrency-ez3x~req:jazyk-folder-open-changeset-4z7q
+verdict: consistent
+statements:
+  req:graph-concurrency-ez3x: 27a0d36b079c782d
+  req:jazyk-folder-open-changeset-4z7q: f15b3ed3eeceae1d

@@ -565,3 +565,7 @@ Completed the checkpoint benchmark document. Recorded seven sourced duties for c
 ### Generation 732
 
 Reconciled the offline ranking introduction, frozen input, and sample and label contracts. Recorded seven exact requirements, attached the introductory comparison to `n649` with its original statement and source preserved, and covered all three sections. The graph distinguishes the reviewer who verifies accepted gate evidence from the evaluator's structural checks on the supplied reference, digest, and pair ID. The checkpoint took 31.63 s and preserved all 11,159 prior pair hashes. No overwrites or notices.
+
+### Generation 733
+
+Completed all 25 changed sections from the compiler-source handoff. The final ranking section records five obligations for the comparison CLI, ordering and cutoff behavior, known-label metrics, evidence limitations, and local tests. All 11,159 prior pair shards and entity files were preserved. The final section checkpoint took 30.34 s. The larger compilation proceeds to pair and entity review.

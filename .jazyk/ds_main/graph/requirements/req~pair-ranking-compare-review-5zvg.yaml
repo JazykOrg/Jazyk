@@ -1,0 +1,14 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:pair-ranking-compare-review-5zvg
+statement: The report describes recall on supplied frozen labels and includes per-stratum coverage for interpreting unreviewed candidates and sampling effects.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    Known-label recall describes the supplied evidence. A stratified label sample
+    can oversample small strata, and unreviewed candidates or pairs outside the freeze
+    can contain additional positives. Treat the report as a prefix comparison on
+    frozen data and use the per-stratum coverage to assess those limitations.

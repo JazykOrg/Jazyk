@@ -194,6 +194,10 @@ coverage:
     state: covered
     note: The exact requirement quotes cover this section’s contract.
     claimedBy: g732
+  /offline-pair-ranking-evaluation/compare-review-budgets:
+    state: covered
+    note: The exact requirement quotes cover this section’s contract.
+    claimedBy: g733
   /offline-pair-ranking-evaluation/freeze-the-input:
     state: covered
     note: The exact requirement quotes cover this section’s contract.

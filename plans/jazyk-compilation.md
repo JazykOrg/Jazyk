@@ -705,3 +705,7 @@ Consolidated the duplicate document-quality check list `a71s` into `n94r`. Both 
 ### Generation 764
 
 Consolidated `ebbx` into `ecrf` for inline-claim rollback and retained earlier staging, and `gsnb` into `62mb` for gate-checked atomic `done` and board recomputation. Both fuller Tools requirements preserve their original fields and receive exact companion MCP source quotes. The 23.98 s checkpoint persisted two redirects, expired precisely the 13 absorbed-side judgments, and retained all 11,607 other pair files and every unrelated graph, source, or ledger file. No overwrites or notices.
+
+### Generation 765
+
+Recorded 33 Diagnostic and Build pair judgments after checking 45 live endpoints and their exact source evidence. Reserved all changed check-list endpoints, remaining substantive comparisons, and the Scheduler review requirements. Exact preview took 11.03 s, opening 10.21 s, settlement 0.34 s, and checkpoint 22.83 s. The graph delta was exactly 33 added verdict shards with no conflict or overwrite.

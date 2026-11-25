@@ -685,3 +685,7 @@ Recorded 55 Diagnostic and Diagram judgments on the combined binary, with 11 sub
 ### Generation 759
 
 Recorded 52 Graph Store pair judgments after verifying 69 endpoints and excluding seven holds. Kept the decision-retention duplicate and its endpoints outside the scope. Preview took 10.36 s, opening 10.29 s, settlement 0.39 s, and checkpoint 25.66 s. The g757 changes replayed without overwrites or notices and preserved every prior file.
+
+### Generation 760
+
+Recorded 18 Browser judgments, with eight source-checked pairs sharing `wasm-1wrj` held for the concurrent Reconciler review. The exact preview checked 26 endpoints in 9.98 s, opening took 10.46 s, and settlement took 0.31 s. After a same-owner refresh, the 26.54 s checkpoint replayed from g757 and verified 18 new shards with all 15,506 prior graph, source, and ledger hashes unchanged. The three independent pair lanes saved 125 judgments in this wave.

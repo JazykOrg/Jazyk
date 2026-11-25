@@ -1575,3 +1575,7 @@ Recorded 40 independently supported Document Set comparisons. One comparison abo
 ### Generation 973
 
 Recorded 23 hosted runtime, task and project-setting judgments against 36 exact current requirements and source quotes. Held one overlapping renderer-setting obligation. The checkpoint added only the exact expected pair files and preserved all other graph records.
+
+### Generation 974
+
+Recorded 15 MCP and Binding verdicts against 17 exact requirements and 18 source quotes. Seven pairs compared the corrected MCP alignment requirement. Four substantive overlaps stayed open. The checkpoint preserved all prior graph records and added only the intended decisions.

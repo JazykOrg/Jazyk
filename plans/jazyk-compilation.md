@@ -773,3 +773,7 @@ Recorded 56 exact ACP judgments. The partial preview supplied fresh evidence for
 ### Generation 779
 
 Checkpointed two entity reviews together after verifying exact Reconciler, Requirement and Semantic Graph batch membership. Refreshed Reconciler against 223 attached facts and the corrected `46c3` evidence. The Semantic Graph review checked 143 facts and recorded only the `pm-gwk0` word-match exclusion. Requirement remains open. Both outcomes saved in one 27.96 s checkpoint rebased from g775 with all 11,945 earlier decision hashes retained. No overwrite, notice, or recovery warning.
+
+### Generation 780
+
+Consolidated `2vke` into `t2yk` for shared physical files and all set memberships. The keeper retains its per-set state clause and all four earlier decisions, with five exact sources and its supported Documentation reference. Three absorbed-side decisions expired and 11,920 other pair records stayed identical. Both affected entity review files were already absent, which the preflight verified. The exact checkpoint took 38.24 s with no rebase, notices, or overwrites.

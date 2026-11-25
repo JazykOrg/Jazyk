@@ -4,6 +4,7 @@ id: req:compiler-t2yk
 statement: Each set owns its state directory. File operations share physical files and report every set membership.
 entities:
 - ent:document-set
+- ent:documentation
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler
@@ -17,3 +18,6 @@ sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend
   quote: Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: project file operations share the physical files and report every membership.

@@ -1109,3 +1109,7 @@ Reconciled both Abstract Entity prompt-link sections. The exact quotes covered b
 ### Generation 859
 
 Reconciled the binding section containing both corrected prompt paths. Its two stored quotes accounted for both changed lines. The 36.23 s checkpoint rebased from g856 and added only the covered mark. All 13,749 pair decisions and other graph records stayed intact. Release checking took 9.95 s and post-commit board work took 10.90 s. No overwrite occurred.
+
+### Generation 860
+
+Reconciled Declare Edges prompt-link coverage. The changed line was inside the original requirement's refreshed quote. The 48.05 s checkpoint rebased from g856 and changed only the document's coverage record, with every graph fact and decision preserved. It became durable after 21.68 s. Release checking took 9.83 s, the post-commit board 12.65 s, and no overwrite or notice occurred.

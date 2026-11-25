@@ -307,6 +307,10 @@ coverage:
     state: covered
     note: Edge declaration behavior covered by verbatim sources for req:declare-edges-tools-knqf.
     claimedBy: g368
+  /the-declare-edges-goal/what-the-model-sees:
+    state: covered
+    note: The corrected link target and display label occur within the exact quote. The surrounding prompt contract retains its existing meaning.
+    claimedBy: g860
   /the-declare-edges-goal/what-the-model-sees/judging-the-type:
     state: covered
     note: Edge declaration behavior covered by verbatim sources for req:declare-edges-judging-the-type-0qeg, req:declare-edges-judging-the-type-mehj.

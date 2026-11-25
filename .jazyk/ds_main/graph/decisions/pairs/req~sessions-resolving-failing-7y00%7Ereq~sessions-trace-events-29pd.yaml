@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-resolving-failing-7y00~req:sessions-trace-events-29pd
+verdict: consistent
+statements:
+  req:sessions-resolving-failing-7y00: f69e7e1f20cf4594
+  req:sessions-trace-events-29pd: 65c9c12f67b1cf17

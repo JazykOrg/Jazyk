@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-repeated-calls-n1ep~req:sessions-resolving-failing-p511
+verdict: consistent
+statements:
+  req:sessions-repeated-calls-n1ep: 21e93463de64943b
+  req:sessions-resolving-failing-p511: dec03b1b9520fde3

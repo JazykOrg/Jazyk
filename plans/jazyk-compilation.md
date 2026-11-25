@@ -941,3 +941,7 @@ Reviewed Loaded Set separately after the fresh board repacked Language Server in
 ### Generation 820
 
 Recorded 60 Renderer, Distribution, and Release judgments from 65 comparisons and 52 locating quotes. Five prior substantive holds were skipped. Preview took 12.29 s, opening 11.94 s, settlement 0.33 s, and readback 0.17 s. The 23.90 s checkpoint published only the 60 verified pair records, with no authored fact changes, overwrites, or notices. Before this wave, the signed g819 snapshot was copied after MCP verified zero active or expired work. The three audited smoke comparisons are all ready in that unchanged-source snapshot and stay reserved in live work.
+
+### Generation 821
+
+Recorded 62 Session and Split View judgments across 51 live requirement tuples. Three substantive overlaps and three smoke comparisons remain open. Preview took 11.49 s, opening 11.66 s, settlement 0.36 s, and readback 0.21 s. Generation became durable at 9.10 s and the response arrived at 27.27 s. Verified exactly 62 new decisions and all prior files unchanged after a clean rebase from g819. No overwrite or notice.

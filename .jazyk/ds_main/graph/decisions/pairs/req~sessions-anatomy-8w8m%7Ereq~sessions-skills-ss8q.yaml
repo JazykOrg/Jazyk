@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-anatomy-8w8m~req:sessions-skills-ss8q
+verdict: consistent
+statements:
+  req:sessions-anatomy-8w8m: 88dc44b14d2cda17
+  req:sessions-skills-ss8q: 9f0a188c75a7e5b4

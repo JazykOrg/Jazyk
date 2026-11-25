@@ -27,14 +27,14 @@ sections:
       - Unit: one entity. Id: `g:abstract-entity:<ent>`; under the fan-out variant the target
         may be a scope root, `g:abstract-entity:scope:<scope>`
         ([the scope root](../concepts/levels.md#the-scope-root)).
-      - Ready when no compile goal is open or parked in the entity's
-        [cone](../reconciler.md#cones): everything under it in the containment tree, its
-        requirements, the views that show it, and the sections anchoring them
-        ([readiness](../reconciler.md#readiness)). The cone of a top-level «system» is most of
-        the graph, which is correct: abstracting the top of the tree waits for everything
-        under it. The session therefore sees final counts, and an entity that doubled its
-        requirements this build is abstracted once, holistically.
-    hash: ef33005dc714def5
+      - Ready when no open or parked compile work blocks the entity's
+        [cone](../reconciler.md#cones) under [GC gating](../reconciler.md#gc-gating).
+        The cone includes everything under the entity in the containment tree, its
+        requirements, the views that show it, and the sections anchoring them. A top-level
+        «system» can have most of the graph in its cone. The session sees the final counts
+        from settled upstream work, so it can abstract an entity's requirements together
+        even when their count doubled in this build.
+    hash: 95c64894ee598b74
   /the-abstract-entity-goal/created-when:
     title: Created when
     kind: heading
@@ -622,12 +622,13 @@ sections:
         [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form.
       - Target: the node whose children are over the limit, or `scope:<scope>` for the top
         level (`g:abstract-entity:scope:public` for the default scope). The cone is the node's
-        subtree, the whole scope for the root form; the goal is ready when no compile goal is
-        open in it, the existing GC rule ([GC gating](../reconciler.md#gc-gating)). Leaves
-        reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review after.
+        subtree or the whole scope for the root form. The goal is ready when no open or
+        parked compile work blocks that cone under [GC gating](../reconciler.md#gc-gating).
+        Leaves reconcile first, groupings form cone by cone, and each new level becomes
+        eligible for diagram review after.
       - Minimum membership is not a limit row: a derived grouping with fewer than two children
         dissolves in [the sweep](../graph.md#the-sweep) at commit, so nothing derives for it.
-    hash: d700c6bec6234893
+    hash: a4b37895424ed3b4
   /the-abstract-entity-goal/tools:
     title: Tools
     kind: heading
@@ -772,10 +773,6 @@ sections:
         back.
     hash: 81df887e7f632438
 coverage:
-  /the-abstract-entity-goal:
-    state: covered
-    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-fd47, req:abstract-entity-wwtt.
-    claimedBy: g382
   /the-abstract-entity-goal/created-when:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-created-when-6hpd, req:abstract-entity-created-when-hgvf.
@@ -840,10 +837,6 @@ coverage:
     state: covered
     note: The existing requirement quotes the corrected prompt link and preserves its statement.
     claimedBy: g858
-  /the-abstract-entity-goal/the-fan-out-variant/when-it-derives:
-    state: covered
-    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-when-it-derives-935d, req:abstract-entity-when-it-derives-0b14.
-    claimedBy: g394
   /the-abstract-entity-goal/tools:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-tools-90bt, req:abstract-entity-tools-eecy.

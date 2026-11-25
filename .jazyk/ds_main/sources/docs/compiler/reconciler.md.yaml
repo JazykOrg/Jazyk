@@ -956,6 +956,12 @@ sections:
       goals become ready and run right there, while the graph is loaded. Mandatory GC goals
       run before optional ones within a burst.
 
+      A mandatory `abstract-entity` goal excludes its downstream diagram reviews from
+      its cone blockers. It also excludes criteria, binding, generation, and verification
+      that wait on one of those mandatory reviews. Independent diagram reviews and other
+      open or parked compile work in the cone still block it. Optional abstraction uses
+      the ordinary cone rule.
+
       One GC goal yields to another: a [`split-view`](./goals/split-view.md) goal on a
       level view or on a lifted flow view of a level is blocked while an
       [`abstract-entity`](./goals/abstract-entity.md) goal on that level is open or parked,
@@ -964,7 +970,7 @@ sections:
       over its limit (the flow lifts to the groupings and draws with fewer participants);
       splitting the picture is the last resort, so it is never batched before the fan-out.
       The rule is one-directional: a fan-out goal never waits for a view goal.
-    hash: c7bdf61e5db4df1c
+    hash: a23c459fb66e5311
   /reconciler/readiness/link-levels:
     title: Link levels
     kind: heading
@@ -1012,7 +1018,7 @@ sections:
       | 0 | `place-anchors` | always |
       | 1 | `reconcile-section` | no tier 0 goal is open or parked; the document's link level is reached; the document has no `alignment-pending` finding |
       | 2 | `rejudge-pair`, `review-entity`, `retrace`, `conform-instance` | no tier 0 or 1 goal is open or parked |
-      | 3 | `diagram-coverage` | upstream extraction, judgment and structural review in the area settled |
+      | 3 | `diagram-coverage` | upstream extraction and judgment settled, and no open or parked mandatory `abstract-entity` goal in the area |
       | 4 | `derive-criteria`, `bind`, `generate`, `verify`, `ratify`, `answer` | no tier 0, 1, or 2 goal is open or parked |
 
       - Open and parked goals hold the later tiers. Blocked goals do not, a goal blocked on a
@@ -1031,7 +1037,7 @@ sections:
         pages describe.
       - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders
         as `blocked {on: release}`.
-    hash: 83003f71deaa5aba
+    hash: b3c5a2362db6b27b
   /reconciler/requirement-consolidation:
     title: Requirement consolidation
     kind: heading
@@ -1187,10 +1193,6 @@ coverage:
     state: covered
     note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
     claimedBy: g95
-  /reconciler/readiness/gc-gating:
-    state: covered
-    note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
-    claimedBy: g95
   /reconciler/readiness/link-levels:
     state: covered
     note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
@@ -1199,10 +1201,6 @@ coverage:
     state: covered
     note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
     claimedBy: g95
-  /reconciler/readiness/tiers:
-    state: covered
-    note: Quoted requirements record readiness ordering and how compile obligations gate the selected scope.
-    claimedBy: g90
   /reconciler/requirement-consolidation:
     state: covered
     note: Quoted claims cover the written rules in this section and distinguish the illustrative cases.

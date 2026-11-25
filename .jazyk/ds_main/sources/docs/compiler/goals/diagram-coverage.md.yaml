@@ -18,7 +18,7 @@ sections:
   /the-diagram-coverage-goal/evidence-for-suggestions:
     title: Evidence for suggestions
     kind: heading
-    order: 3
+    order: 4
     parent: /the-diagram-coverage-goal
     raw: |-
       ## Evidence for suggestions
@@ -33,7 +33,7 @@ sections:
   /the-diagram-coverage-goal/gate:
     title: Gate
     kind: heading
-    order: 0
+    order: 1
     parent: /the-diagram-coverage-goal
     raw: |
       ## Gate
@@ -42,10 +42,23 @@ sections:
       The gate recomputes membership and source support. An empty diagram never passes.
       Model completion claims and staged mutations commit atomically.
     hash: f8acdc25f13d2cc5
+  /the-diagram-coverage-goal/readiness:
+    title: Readiness
+    kind: heading
+    order: 0
+    parent: /the-diagram-coverage-goal
+    raw: |
+      ## Readiness
+
+      Diagram review waits for upstream extraction and judgment. A review for an area
+      also waits for an open or parked mandatory `abstract-entity` goal on that area.
+      Optional abstraction does not delay diagram review. See
+      [GC gating](../reconciler.md#gc-gating).
+    hash: c54d3a4296344130
   /the-diagram-coverage-goal/source-diagrams:
     title: Source diagrams
     kind: heading
-    order: 2
+    order: 3
     parent: /the-diagram-coverage-goal
     raw: |
       ## Source diagrams
@@ -57,7 +70,7 @@ sections:
   /the-diagram-coverage-goal/tools:
     title: Tools
     kind: heading
-    order: 1
+    order: 2
     parent: /the-diagram-coverage-goal
     raw: |
       ## Tools

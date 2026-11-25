@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/goals/split-view.md
   section: /the-split-view-goal/tools
   quote: '`inspect_input` reads a selected file''s byte identity and processing decision without parsing it.'
+- doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/tools
+  quote: '`inspect_input` reads a selected file''s byte identity and processing decision without parsing it.'

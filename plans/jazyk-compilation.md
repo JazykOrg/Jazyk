@@ -1039,3 +1039,7 @@ The committed Split View correction at g839 returned six pair hints in `opens`, 
 ### Generation 842
 
 Re-reviewed Compile Goal after the section-trigger correction and reviewed Document Set. Added two quote-backed secondary references and recorded four word-match exclusions. The historical informational overwrite diagnostic stands: its live requirement still contains all five source anchors carried by that observation. Diagram and Entity remain open. The fresh 10.51 MB board took 15.64 s to fetch. Named opening took 12.45 s and returned a 124 KB package covering all four scheduled reviews. The 42.27 s checkpoint verified five expected files, retained all 13,806 prior decision hashes, and compacted the journal from 65,789,933 bytes to 987 bytes.
+
+### Generation 843
+
+Consolidated the two identical `inspect_input` obligations quoted by Split View and Dedupe Candidates. The precise `k61c` statement and both independently located source quotes remain under the survivor. `vjxf` redirects to it. The exact one-goal MCP scope verified one merge and one duplicate outcome before commit. Preview took 17.66 s, opening 18.23 s, and the checkpoint 36.57 s. Exactly the keeper, absorbed requirement, redirect, and one absorbed pair decision changed. Verified all 13,758 other pair hashes and no overwrite or notice.

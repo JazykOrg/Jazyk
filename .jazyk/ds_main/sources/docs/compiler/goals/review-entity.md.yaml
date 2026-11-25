@@ -443,6 +443,10 @@ coverage:
     state: covered
     note: Entity review behavior covered by verbatim sources for req:review-entity-jvje, req:review-entity-dpqe.
     claimedBy: g350
+  /the-review-entity-goal/created-when:
+    state: covered
+    note: The exact current review fingerprint, local triggers and decision quotes account for the changed prose.
+    claimedBy: g983
   /the-review-entity-goal/gate:
     state: covered
     note: Entity review behavior covered by verbatim sources for req:review-entity-gate-xkrb, req:review-entity-gate-mns9, req:review-entity-gate-tmx9, req:review-entity-gate-9rc4, req:review-entity-gate-5edh, req:review-entity-gate-yk8m, req:review-entity-gate-27ty.

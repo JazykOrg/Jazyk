@@ -1611,3 +1611,7 @@ Reaffirmed the exact Graph review and conformance routing quote. Both statements
 ### Generation 982
 
 Revised the existing fan-out requirement to use the GC cone gate for a subtree or scope root. Reaffirmed its exact current quote and restored section coverage. The expected nine statement-dependent verdicts expired, and every other pair record stayed byte-identical. The checkpoint reported no overwrite or notice.
+
+### Generation 983
+
+Reconciled the existing Review Entity requirement to distinguish the persisted fact hash from the local rules that open reviews. Reaffirmed both exact current quotes to cover all 16 changed lines and restored section coverage. The adjacent final-hash requirement and its six verdicts stayed intact. Only the fingerprint statement, coverage, and ten statement-dependent pair decisions changed. All 16,100 other pair records survived, and Tier 2 is ready again.

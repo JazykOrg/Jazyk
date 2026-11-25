@@ -204,6 +204,10 @@ coverage:
     state: covered
     note: Quoted requirements cover the section’s containment, grouping, or level behavior. Illustrations explain the general rules.
     claimedBy: g28
+  /levels/levels:
+    state: covered
+    note: The existing requirement quotes and records the clarified fan-out cone gating and bottom-up diagram eligibility.
+    claimedBy: g1013
   /levels/naming:
     state: covered
     note: Quoted requirements cover the section’s containment, grouping, or level behavior. Illustrations explain the general rules.

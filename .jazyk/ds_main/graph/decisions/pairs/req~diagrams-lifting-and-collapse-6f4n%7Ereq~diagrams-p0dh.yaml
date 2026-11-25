@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-lifting-and-collapse-6f4n~req:diagrams-p0dh
+verdict: consistent
+statements:
+  req:diagrams-lifting-and-collapse-6f4n: bfb7699bb4ff3eca
+  req:diagrams-p0dh: f516ea6db9a87494

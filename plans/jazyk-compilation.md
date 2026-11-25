@@ -1813,3 +1813,7 @@ Recorded 14 frontend routing and compiler frontier judgments against 23 exact re
 ### Generation 1032
 
 Consolidated seven exact renderer, containment navigation, ACP launch and answer-edit duplicates. The surviving statements retain the deleting-commit cleanup and PNG cache rule, pure view-kind PlantUML emission, the render-skip predicate, diagram-member navigation, built-in adapter defaults and launch precedence, and journal kinds for answers, ratification and chat. The specific ACP Agent now leads both launch requirements and Jazyk remains attached. Preserved all exact sources and existing reference order. Seven redirects were added and 150 obsolete endpoint-dependent decisions expired. All 16,370 surviving decision files were byte-identical. The checkpoint took 79.56 s with no overwrite or conflict.
+
+### Generation 1033
+
+Recorded 36 renderer and navigation judgments against 34 exact requirements. Checked all comparison sources after the keeper revisions. The renderer overlap that still duplicated the same duty stayed outside this scope. The original sealed roster was preserved. Checkpoint took 22.98 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

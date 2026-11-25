@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-gate-tswj~req:control-plane-workers-and-open-z6wd
+verdict: consistent
+statements:
+  req:answer-gate-tswj: 8fc0075ca20c005f
+  req:control-plane-workers-and-open-z6wd: 963cfb4cc48b92dc

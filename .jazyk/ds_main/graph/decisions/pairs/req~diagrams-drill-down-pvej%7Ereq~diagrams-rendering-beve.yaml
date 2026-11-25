@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-drill-down-pvej~req:diagrams-rendering-beve
+verdict: consistent
+statements:
+  req:diagrams-drill-down-pvej: f59b2911e86aba68
+  req:diagrams-rendering-beve: 90f61b90ddc6f89d

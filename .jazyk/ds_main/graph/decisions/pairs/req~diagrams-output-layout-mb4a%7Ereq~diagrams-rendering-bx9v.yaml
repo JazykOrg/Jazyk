@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-output-layout-mb4a~req:diagrams-rendering-bx9v
+verdict: consistent
+statements:
+  req:diagrams-output-layout-mb4a: 9be1122b56c176d3
+  req:diagrams-rendering-bx9v: b59b8d839d697f76

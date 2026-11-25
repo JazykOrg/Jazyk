@@ -1183,3 +1183,7 @@ Consolidated the duplicate scope-root membership requirements. The `k64m` statem
 ### Generation 877
 
 Recorded 40 exact Compiler and Reconciler judgments. Preview took 12.25 s, opening 11.87 s, and settlement 0.30 s. The 27.89 s checkpoint rebased from g875 and became durable in 10.58 s. Verified exactly 40 additions and retained every prior byte, including the scope-root merge. Post-commit board work took 10.64 s with 66 microseconds of open-work lock wait. No overwrite or notice occurred.
+
+### Generation 878
+
+Refreshed Grouping's review after incorporating the flat-level source. Its related requirements still support the existing facts. No fact changed, and the other named goal, Jazyk, remains open. The 34.64 s checkpoint added only the Grouping review and preserved 14,051 prior decision hashes. The journal compacted from 32,873,267 bytes to 823 bytes. No overwrite or notice occurred.

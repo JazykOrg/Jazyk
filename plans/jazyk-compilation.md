@@ -1443,3 +1443,7 @@ Placed the corrected failed-goal quote under the current requirement ID. The quo
 ### Generation 941
 
 Reconciled the failed-goal summary in place and restored coverage for Change records. The requirement now blocks only a matching goal kind on its target while the failure applies. It keeps the exact source and entity references. The checkpoint expired exactly four decisions on the prior statement and preserved the other 15,447 pair judgments. It restored Tier 2 readiness without conflicts or overwrites.
+
+### Generation 942
+
+Recorded 57 Binding and Compiler verdicts, including seven comparisons for the corrected failed-goal requirement. All 78 live endpoint records matched the audited evidence. Eight potential overlaps stayed open, including the detailed failed-goal rule. The exact checkpoint added only the expected 57 verdicts, preserving every prior graph file with no conflict or overwrite.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-k1xb~req:criterion-lifecycle-qd9g
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-k1xb: eb1c226e89489816
+  req:criterion-lifecycle-qd9g: 17ea70a3006adaee

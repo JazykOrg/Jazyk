@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:retrace-2sd1~req:retrace-created-when-ta5x
+verdict: consistent
+statements:
+  req:retrace-2sd1: 36ad3e53fc4617dd
+  req:retrace-created-when-ta5x: 678abf9f748f8b4e

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:requirement-identity-msf4~req:requirement-transition-xcxg
+verdict: consistent
+statements:
+  req:requirement-identity-msf4: 5fb2219daa3e589d
+  req:requirement-transition-xcxg: 585ed9991f06943c

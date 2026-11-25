@@ -1147,3 +1147,7 @@ Reconciled the final Rejudge Pair prompt-link section. The 30.75 s checkpoint re
 Resumed judgments after the source pass. The g867 board confirmed zero placement and section goals, 1,696 ready pairs, 15 ready entity reviews, and no failures or parked goals. The ready endpoints' waiting counts bound the pair queue at 2,294–2,892, including 598–1,196 waiting comparisons. The generation release still gates 3,684 bind and 55 generate goals.
 
 Recorded 43 exact ACP judgments, including all seven ready comparisons involving the revised Answer clauses in this scope. Preview took 9.47 s, opening 9.66 s, and settlement 0.30 s during parallel independent staging. The 21.50 s checkpoint added exactly 43 files and preserved all 17,666 prior graph, source, and ledger hashes. Post-commit board work took 9.38 s with an open-work lock wait of 41 microseconds. No overwrite occurred.
+
+### Generation 869
+
+Recorded 44 exact reconciliation and input-tool comparisons, including the source-checked cases involving the revised section trigger and the consolidated `inspect_input` requirement. Preview took 9.36 s, opening 9.78 s, settlement 0.32 s, and readback 0.16 s. The 28.21 s checkpoint rebased from g867 and became durable after 14.05 s. Verified 44 additions and all prior files, including the 43 ACP records retained. No overwrite or notice occurred.

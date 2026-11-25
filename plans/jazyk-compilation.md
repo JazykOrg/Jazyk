@@ -1825,3 +1825,7 @@ Recorded 29 reference impact judgments against 41 exact requirements. The worker
 ### Generation 1035
 
 Recorded 22 ACP and answer evidence judgments against 23 exact requirements. The shared Claude launch rule with the summarized-thinking qualifier stayed out. Checked the exact 23-endpoint scope after correcting an offline helper filter. The original sealed roster was preserved. Checkpoint took 34.60 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1036
+
+Reviewed ACP Agent, CLI and Compiler in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 87 added judgments since the review opened at generation 1032. Added five sourced secondary references and seven exclusions. Preserved all 16,457 prior pair files, authored statements, source records and ledger. Checkpoint took 60.45 s with 0 superseded peer reviews and no conflicts or overwrites.

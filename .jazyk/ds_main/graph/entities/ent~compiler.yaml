@@ -7,6 +7,8 @@ not_about:
 - req:acp-slash-commands-p76z
 - req:acp-switching-agents-8p07
 - req:cli-jazyk-monitor-mz3z
+- req:distribution-additional-package-e1sc
+- req:document-sets-matching-and-file-aewk
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

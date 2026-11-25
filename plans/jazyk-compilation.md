@@ -1023,3 +1023,9 @@ Clarified the existing section-trigger requirement, `nzzt`, against its original
 ### Generation 839
 
 Split View had separate exact sources for inspecting selected input and listing authored views and suppression decisions. Narrowed `k61c` to its actual `inspect_input` quote. The separate `2cff` listing obligation remains unchanged. Rust reads the selected input's bytes and its existing classification and section metadata, which agrees with the source. The 8.36 s MCP update changed only the statement and expired the two predicted pair decisions. The Jazyk entity review was already open.
+
+### Generation 840
+
+Recorded 52 ACP verdicts, including all 16 ready comparisons involving the corrected Answer requirements. The opening overlapped a separate Engine stage with disjoint endpoints. Preview took 12.59 s, opening 11.37 s, and settlement 0.34 s without contention warnings. The 27.66 s checkpoint preserved all 17,577 prior graph, source, and ledger hashes with exactly 52 additions. It spent 12.84 s building the post-commit board and 19.89 s holding the open-work lock. The nine held overlaps remain untouched.
+
+The g839 board exposed 1,758 ready pairs and 13 entity reviews, with zero failed or parked. The ready endpoints' waiting counts summed to 1,241. Each waiting comparison contributes to one or two such endpoints, giving 621–1,241 additional waiting pairs on that snapshot. Sent this measurement and the g837 same-commit lookalike verification to the Feedback agent.

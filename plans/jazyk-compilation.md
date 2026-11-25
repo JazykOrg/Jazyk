@@ -1555,3 +1555,7 @@ Placed the exact revised finding-folding quote on the existing Reconciler requir
 ### Generation 968
 
 Placed the exact revised MCP quotes on two existing requirements and an independent MCP Server mention. Only the alignment evidence requirement needs reevaluation. Opening exposed the saved quote separately from the current text at the original section. The checkpoint changed exactly those three graph files and expired the MCP Server review. It preserved all 16,010 pair decisions and reported no conflict or overwrite.
+
+### Generation 969
+
+Recorded the exact Graph Store threshold paragraph as one requirement. Its rule gives each crossed limit a separate record and preserves sibling crossings during refresh or clear. The checkpoint added the requirement, restored the Graph section coverage, and invalidated the Graph Store review. All 16,010 pair records stayed intact. The next section will attach the Reconciler source to the same ID.

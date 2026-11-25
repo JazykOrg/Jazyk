@@ -1472,3 +1472,7 @@ coverage:
     state: covered
     note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
     claimedBy: g60
+  /graph-store/what-needs-building/change-records:
+    state: covered
+    note: The exact new paragraph records one threshold crossing per limit and preserves other limits when one crossing refreshes or clears.
+    claimedBy: g969

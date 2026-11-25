@@ -47,7 +47,7 @@ impl GoalKind for DiagramCoverage {
             return upstream;
         }
         if let Some(target) = goal.change["target"].as_str() {
-            if board.open_kind_on("abstract-entity", target) {
+            if board.mandatory_abstraction_open_on(target) {
                 return Ready::Blocked("Structural review runs before diagram review".into());
             }
         }

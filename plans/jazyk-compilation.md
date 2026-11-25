@@ -1467,3 +1467,7 @@ Recorded 60 Generation, Docsgen, and retrieval verdicts against 75 verified live
 ### Generation 947
 
 Reviewed Reconciler and Semantic Graph against 406 exact source anchors after the failure rule correction and duplicate merges. The existing requirements and definitions supported both reviews. No fact mutations were needed. The single checkpoint added only the two review records and preserved every prior decision.
+
+### Readiness fix at generation 947
+
+Integrated signed commit `39e64787` after the Feedback agent reproduced the scheduling cycle in an isolated fixture with tiers zero through two settled. Mandatory abstraction can now precede its dependent mandatory diagram and ledger work while keeping independent cone blockers. Optional abstraction allows diagram review to proceed. The release passed all 1,445 native tests, strict Clippy, formatting, and WASM checks. The independent g947 copy smoke verified 109 MCP tools and three exact verdicts while preserving all 15,672 prior pair records. The live store had zero active or expired work before the swap. The new compile-worker artifact is `0.2.2+588.g39e6478`, SHA-256 `3cf5c0525f0488b83cc01472df61dbd6a8f826ac1d71e5dba254197efbf6b53f`. The accompanying Reconciler and diagram-readiness prose changes still need source reconciliation.

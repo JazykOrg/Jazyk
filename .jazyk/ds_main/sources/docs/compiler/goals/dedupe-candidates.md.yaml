@@ -276,7 +276,7 @@ sections:
       ## What the model sees
 
       The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-      paragraph from [`./prompts/dedupe-candidates.md`](./prompts/dedupe-candidates.md), the
+      paragraph from [`prompts/goals/dedupe-candidates.md`](./prompts/goals/dedupe-candidates.md), the
       change in one line, the gate in one line, and the hints. E.g.:
 
       ```text
@@ -307,7 +307,7 @@ sections:
       - One hop of related entities for each, as stubs, and the relationships between the two
         when any exist.
       - The open diagnostics naming either entity.
-    hash: a1f2e1e4df48d1af
+    hash: 16eeeee5af0a5b8d
   /the-dedupe-candidates-goal/what-the-model-sees/code-block-1:
     title: text
     kind: code-block
@@ -387,10 +387,6 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
     claimedBy: g384
-  /the-dedupe-candidates-goal/what-the-model-sees:
-    state: covered
-    note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.
-    claimedBy: g381
   /the-dedupe-candidates-goal/what-the-model-sees/verdicts:
     state: covered
     note: Quoted requirements capture the documented dedupe-candidates goal contract this section defines.

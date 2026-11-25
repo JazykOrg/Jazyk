@@ -201,7 +201,7 @@ sections:
       ## What the model sees
 
       The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-      paragraph from [`./prompts/declare-edges.md`](./prompts/declare-edges.md), the change in
+      paragraph from [`prompts/goals/declare-edges.md`](./prompts/goals/declare-edges.md), the change in
       one line, the gate in one line, and the hints. E.g.:
 
       ```text
@@ -235,7 +235,7 @@ sections:
         ([relationship](../model/relationship.md#fields)).
       - The section body behind the quote when the budget allows, a handle otherwise
         ([policy](../context.md#policy)).
-    hash: 01397c736a008b53
+    hash: 1c441488b998345d
   /the-declare-edges-goal/what-the-model-sees/code-block-1:
     title: text
     kind: code-block
@@ -307,10 +307,6 @@ coverage:
     state: covered
     note: Edge declaration behavior covered by verbatim sources for req:declare-edges-tools-knqf.
     claimedBy: g368
-  /the-declare-edges-goal/what-the-model-sees:
-    state: covered
-    note: Edge declaration behavior covered by verbatim sources for req:declare-edges-what-the-model-gye2.
-    claimedBy: g366
   /the-declare-edges-goal/what-the-model-sees/judging-the-type:
     state: covered
     note: Edge declaration behavior covered by verbatim sources for req:declare-edges-judging-the-type-0qeg, req:declare-edges-judging-the-type-mehj.

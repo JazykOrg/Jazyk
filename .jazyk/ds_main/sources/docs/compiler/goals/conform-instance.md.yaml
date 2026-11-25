@@ -274,7 +274,7 @@ sections:
       The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
       agent contract, the active skills, the project block, the goals block, the loaded set.
       The goal block carries the contract paragraph from
-      [`prompts/conform-instance.md`](./prompts/conform-instance.md): load the instance and
+      [`prompts/goals/conform-instance.md`](./prompts/goals/conform-instance.md): load the instance and
       its type in full and compare; every value names an attribute the type declares with a
       compatible type, every link corresponds to a relationship the type has with the linked
       entity's type, every mandatory whole-part is satisfied; conform the instance when the
@@ -321,7 +321,7 @@ sections:
 
       `jazyk preview <goal>` renders the prompt before it is spent
       ([preview](../sessions.md#preview)).
-    hash: 26a1135a238bc073
+    hash: dd6ef0aac3778856
   /the-conform-instance-goal/what-the-model-sees/code-block-1:
     title: ''
     kind: code-block
@@ -370,7 +370,3 @@ coverage:
     state: covered
     note: Instance conformance behavior covered by verbatim sources for req:conform-instance-tools-h2w1, req:conform-instance-tools-sbps, req:conform-instance-tools-avrk.
     claimedBy: g346
-  /the-conform-instance-goal/what-the-model-sees:
-    state: covered
-    note: Instance conformance behavior covered by verbatim sources for req:conform-instance-what-the-model-fd0f, req:conform-instance-what-the-model-7jcx.
-    claimedBy: g343

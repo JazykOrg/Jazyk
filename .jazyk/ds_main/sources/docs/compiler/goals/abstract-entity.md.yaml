@@ -550,7 +550,7 @@ sections:
       ### The fan-out prompt
 
       The goal block carries the fan-out paragraph of
-      [`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the change in one line,
+      [`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the change in one line,
       the gate in one line, and the hints. E.g.:
 
       ```text
@@ -582,7 +582,7 @@ sections:
 
       Requirements are not loaded up front: the level is judged by its members and their
       relationships, and `expand` reaches a member's statements when a boundary needs them.
-    hash: addbc34a336d5641
+    hash: 060245c373e615ac
   /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt/code-block-1:
     title: text
     kind: code-block
@@ -665,7 +665,7 @@ sections:
       ## What the model sees
 
       The goal block in the [session prompt](../sessions.md#the-prompt) carries the contract
-      paragraph from [`./prompts/abstract-entity.md`](./prompts/abstract-entity.md), the
+      paragraph from [`prompts/goals/abstract-entity.md`](./prompts/goals/abstract-entity.md), the
       change in one line, the gate in one line, and the hints. E.g.:
 
       ```text
@@ -703,7 +703,7 @@ sections:
       - The section that defines the entity, as its body, and the size diagnostics on it.
       - The views that show the entity, as stubs with member counts, so the session knows
         where to collapse.
-    hash: f6013e88db6cd342
+    hash: 6b6e29e7f42772a9
   /the-abstract-entity-goal/what-the-model-sees/code-block-1:
     title: text
     kind: code-block
@@ -836,10 +836,6 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-gate-dfws, req:abstract-entity-the-fan-out-gate-v5hs, req:abstract-entity-the-fan-out-gate-x0aq.
     claimedBy: g397
-  /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt:
-    state: covered
-    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-fan-out-3qc8, req:abstract-entity-the-fan-out-x3kj.
-    claimedBy: g398
   /the-abstract-entity-goal/the-fan-out-variant/when-it-derives:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-when-it-derives-935d, req:abstract-entity-when-it-derives-0b14.
@@ -847,10 +843,6 @@ coverage:
   /the-abstract-entity-goal/tools:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-tools-90bt, req:abstract-entity-tools-eecy.
-    claimedBy: g390
-  /the-abstract-entity-goal/what-the-model-sees:
-    state: covered
-    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-what-the-model-exev, req:abstract-entity-what-the-model-4qdc.
     claimedBy: g390
   /the-abstract-entity-goal/what-the-model-sees/splitting:
     state: covered

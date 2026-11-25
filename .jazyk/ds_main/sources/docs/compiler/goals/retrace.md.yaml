@@ -38,13 +38,15 @@ sections:
     raw: |-
       ## Consolidated requirements
 
-      A requirement merge follows redirects for ledger rows, pair decisions, criteria,
-      and view members. Source removal alone requires no retrace while other sources survive.
+      A requirement merge moves ledger rows, criteria, and view references to the survivor.
+      The merge preserves matching [pair decisions](../graph.md#change-records) already
+      recorded for the survivor. Decisions on the absorbed requirement expire.
+      Source removal alone requires no retrace while other sources survive.
 
       Source tools: `add_requirement_source`, `remove_requirement_source`, `merge_requirements`.
 
       `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.
-    hash: c37a997c863c7a3b
+    hash: e4c4d808d670382b
   /the-retrace-goal/created-when:
     title: Created when
     kind: heading
@@ -275,7 +277,7 @@ sections:
       The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
       agent contract, the active skills, the project block, the goals block, the loaded set.
       The goal block carries the contract paragraph from
-      [`prompts/retrace.md`](./prompts/retrace.md): load the target in full and find every
+      [`prompts/goals/retrace.md`](./prompts/goals/retrace.md): load the target in full and find every
       place it still points at the dead node; decide per reference between repair (point at
       the surviving node that states the same thing, or at a merge's redirect target),
       re-derive (a view member replaced by the requirement that carries the step under a new
@@ -332,7 +334,7 @@ sections:
 
       `jazyk preview <goal>` renders the prompt before it is spent
       ([preview](../sessions.md#preview)).
-    hash: b00add9fafa1887c
+    hash: 5b8741b03cbceced
   /the-retrace-goal/what-the-model-sees/code-block-1:
     title: ''
     kind: code-block
@@ -361,10 +363,6 @@ coverage:
     state: covered
     note: Quoted requirements req:retrace-fw0c, req:retrace-2sd1 cover the section’s stated behavior.
     claimedBy: g355
-  /the-retrace-goal/consolidated-requirements:
-    state: covered
-    note: Quoted requirements req:retrace-consolidated-jyx5 cover the section’s stated behavior.
-    claimedBy: g363
   /the-retrace-goal/created-when:
     state: covered
     note: Quoted requirements req:retrace-created-when-agc2, req:retrace-created-when-3teb, req:retrace-created-when-ta5x cover the section’s stated behavior.
@@ -385,7 +383,3 @@ coverage:
     state: covered
     note: Quoted requirements req:retrace-tools-5hc0, req:retrace-tools-9y1z cover the section’s stated behavior.
     claimedBy: g363
-  /the-retrace-goal/what-the-model-sees:
-    state: covered
-    note: Quoted requirements req:retrace-what-the-model-sees-7km6, req:retrace-what-the-model-sees-xnh3 cover the section’s stated behavior.
-    claimedBy: g360

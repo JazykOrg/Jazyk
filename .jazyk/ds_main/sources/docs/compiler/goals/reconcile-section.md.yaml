@@ -374,7 +374,7 @@ sections:
       The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
       agent contract, the active skills, the project block, the goals block, the loaded set.
       The goal block carries the contract paragraph from
-      [`prompts/reconcile-section.md`](./prompts/reconcile-section.md): apply the extraction
+      [`prompts/goals/reconcile-section.md.mustache`](./prompts/goals/reconcile-section.md.mustache): apply the extraction
       skill to every sentence, code block step, test case, and list item; record each
       obligation as one atomic `statement` in clear wording with its entities, edges,
       transition and a verbatim quote; leave an unchanged statement alone,
@@ -431,7 +431,7 @@ sections:
 
       `jazyk preview <goal>` renders the prompt before it is spent
       ([preview](../sessions.md#preview)).
-    hash: da049d5ddb5c3473
+    hash: fe4d5951c0fc3069
   /the-reconcile-section-goal/what-the-model-sees/code-block-1:
     title: ''
     kind: code-block
@@ -516,10 +516,6 @@ coverage:
   /the-reconcile-section-goal/tools:
     state: covered
     note: Quoted requirements req:reconcile-section-tools-rnjp, req:reconcile-section-tools-a9dv cover the section’s stated behavior.
-    claimedBy: g375
-  /the-reconcile-section-goal/what-the-model-sees:
-    state: covered
-    note: Quoted requirements req:reconcile-section-what-the-model-24e4, req:reconcile-section-what-the-model-5q76 cover the section’s stated behavior.
     claimedBy: g375
   /the-reconcile-section-goal/whole-file-inputs:
     state: covered

@@ -220,7 +220,7 @@ sections:
       The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
       agent contract, the project block, the goals block, the loaded set. The goal block
       carries the contract paragraph from
-      [`prompts/place-anchors.md`](./prompts/place-anchors.md): read the section changes
+      [`prompts/goals/place-anchors.md`](./prompts/goals/place-anchors.md): read the section changes
       first; decide exactly one outcome per proposal; place as-is when the same statement is
       made in a place that still governs the same subject; re-evaluate when the wording, the
       scope, or the surrounding section changed what it means; orphan when no candidate makes
@@ -265,7 +265,7 @@ sections:
 
       `jazyk preview <goal>` renders the prompt before it is spent
       ([preview](../sessions.md#preview)).
-    hash: 4530aaaf7118bb92
+    hash: 5f25abbbfe2a81fa
   /the-place-anchors-goal/what-the-model-sees/code-block-1:
     title: ''
     kind: code-block
@@ -316,7 +316,3 @@ coverage:
     state: covered
     note: Quoted requirements req:place-anchors-tools-kqa5, req:place-anchors-tools-d2bd cover the section’s stated behavior.
     claimedBy: g352
-  /the-place-anchors-goal/what-the-model-sees:
-    state: covered
-    note: Quoted requirements req:place-anchors-what-the-model-74p9, req:place-anchors-what-the-model-2yrb cover the section’s stated behavior.
-    claimedBy: g349

@@ -1049,3 +1049,7 @@ Consolidated the two identical `inspect_input` obligations quoted by Split View 
 Updated Retrace to match the tested merge contract. Ledger rows, criteria, and view references move to the survivor. A matching decision already recorded on the survivor stays valid, and decisions on the absorbed requirement expire. The existing merge-retention and criterion-reparenting tests passed on the pinned source. The prior Retrace paragraph conflicted with the Reconciler, graph store, and requirement identity specifications.
 
 Fixed 13 missing prompt targets across 11 goal documents after verifying their actual payload paths, including the Reconcile Section and binding contract templates. The verified guarded writes changed only the links and their labels, plus the Retrace merge paragraph. All 14 affected requirement source quotes locate in the new text. Graph placement and reflection follow through MCP. The graph remains at g843 at this source checkpoint.
+
+### Generation 845
+
+The preview listed precisely 11 placement goals and 13 changed sections across the 11 edited goal documents. Released compilation for this document set. Each placement is its own scheduled batch. Opening Retrace deterministically recorded the new source state at g845. Verified and signed only the 11 affected source metadata files. No authored graph change landed during intake.

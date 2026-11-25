@@ -349,7 +349,7 @@ sections:
       The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
       agent contract, the active skills, the project block, the goals block, the loaded set.
       The goal block carries the contract paragraph from
-      [`prompts/rejudge-pair.md`](./prompts/rejudge-pair.md): ground the verdict in the
+      [`prompts/goals/rejudge-pair.md`](./prompts/goals/rejudge-pair.md): ground the verdict in the
       quotes as much as the statements, repairing a drifted statement first; decide exactly
       one verdict. Merge equivalent requirements while retaining their sources, regardless
       of which documents they quote. A shared topic is insufficient evidence of equivalence.
@@ -395,7 +395,7 @@ sections:
 
       `jazyk preview <goal>` renders the prompt before it is spent
       ([preview](../sessions.md#preview)).
-    hash: 85ec0d0a5f3666d8
+    hash: 1e634fd4ac5d35ee
   /the-rejudge-pair-goal/what-the-model-sees/code-block-1:
     title: ''
     kind: code-block
@@ -446,7 +446,3 @@ coverage:
     state: covered
     note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-tools-ngy7, req:tools-goal-tools-a42g, req:rejudge-pair-tools-5te4, req:rejudge-pair-tools-86cj.
     claimedBy: g376
-  /the-rejudge-pair-goal/what-the-model-sees:
-    state: covered
-    note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-what-the-model-sees-69mv, req:rejudge-pair-what-the-model-sees-kscp, req:rejudge-pair-what-the-model-sees-jc4c.
-    claimedBy: g374

@@ -1801,3 +1801,7 @@ Consolidated six duplicate Benchmark, Binding and garbage collection requirement
 ### Generation 1029
 
 Reviewed ACP Agent, Benchmark and Binding against their actual scheduled scope and current facts. Nine exact requirement references were appended without changing statements, prior lead roles or source order. Benchmark excludes the incidental schema publication reference. All 16,470 prior pair decisions, all source records and the ledger were preserved. Nine edge goals and 31 pair goals opened. Admission took 48.16 s, stage and verification 30.28 s, and checkpoint 188.65 s during high host load. There were no conflicts or overwrites.
+
+### Generation 1030
+
+Recorded 36 benchmark and binding judgments against 41 exact requirements. Re-audited evidence against the revised keeper statements. Preview and admission took 66.96 s, while staging and validation took 0.92 s. One comparison remains outside the disjoint assignment. The original sealed roster was preserved. Checkpoint took 42.36 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-9ve1~req:tools-write-tools-5x2g
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-9ve1: 1ea089a0de3ddca1
+  req:tools-write-tools-5x2g: 9d9fe6b97bccf31a

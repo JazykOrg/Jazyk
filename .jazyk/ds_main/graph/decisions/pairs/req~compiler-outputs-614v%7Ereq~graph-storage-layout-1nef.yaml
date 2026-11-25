@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-outputs-614v~req:graph-storage-layout-1nef
+verdict: consistent
+statements:
+  req:compiler-outputs-614v: bc8d1270aa321d4b
+  req:graph-storage-layout-1nef: 514b37659b17292b

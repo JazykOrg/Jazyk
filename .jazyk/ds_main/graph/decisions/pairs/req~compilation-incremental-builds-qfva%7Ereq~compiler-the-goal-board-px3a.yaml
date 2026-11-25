@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-incremental-builds-qfva~req:compiler-the-goal-board-px3a
+verdict: consistent
+statements:
+  req:compilation-incremental-builds-qfva: 69469e7c9119204f
+  req:compiler-the-goal-board-px3a: 913ab517835f33a2

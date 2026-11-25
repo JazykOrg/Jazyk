@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-division-of-labor-ce8j~req:diagrams-rendering-beve
+verdict: consistent
+statements:
+  req:compiler-division-of-labor-ce8j: a846af4beb392445
+  req:diagrams-rendering-beve: e841c4854aece312

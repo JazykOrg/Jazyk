@@ -781,3 +781,7 @@ Consolidated `2vke` into `t2yk` for shared physical files and all set membership
 ### Generation 781
 
 Recorded 65 Generation judgments about build commands, criteria, test reuse, and ledger persistence. Reviewed 65 endpoint facts in the candidate cohort, held eight substantive overlaps, and confirmed the saved-task cwd exception separately from direct build cwd. Preview took 12.33 s, opening 12.82 s, settlement 0.32 s, and checkpoint 26.54 s. Exactly 65 new verdict shards landed without conflicts or overwrites.
+
+### Generation 782
+
+Recorded 52 Build Selection judgments against 64 live endpoints. The entire proposed absorbed endpoint stayed reserved, keeping one otherwise eligible pair alongside ten substantive holds. Preview took 12.20 s, opening 20.69 s, settlement 0.40 s, and checkpoint 29.76 s with clean replay from g780. Only the exact 52 new shards landed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-selected-builds-4cn8~req:parsing-restructuredtext-section-2xgy
+verdict: consistent
+statements:
+  req:compilation-selected-builds-4cn8: f6544dc316441352
+  req:parsing-restructuredtext-section-2xgy: 02dec02149616216

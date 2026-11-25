@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-proof-evaluation-yxy6~req:document-sets-cli-and-lsp-yb21
+verdict: consistent
+statements:
+  req:document-proof-evaluation-yxy6: 621ddc365a76ed72
+  req:document-sets-cli-and-lsp-yb21: 5f90fe94490dabb8

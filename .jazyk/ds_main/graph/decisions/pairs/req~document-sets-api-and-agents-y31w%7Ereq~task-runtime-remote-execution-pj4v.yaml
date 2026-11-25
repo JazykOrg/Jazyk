@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-api-and-agents-y31w~req:task-runtime-remote-execution-pj4v
+verdict: consistent
+statements:
+  req:document-sets-api-and-agents-y31w: e8b611233ec8b99d
+  req:task-runtime-remote-execution-pj4v: e19308ef5b812feb

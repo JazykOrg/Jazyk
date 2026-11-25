@@ -1167,3 +1167,7 @@ Recorded 44 MCP and runtime judgments. Preview took 9.29 s, opening 9.35 s, and 
 ### Generation 873
 
 Consolidated the duplicate condition for declining a genuinely flat level. The richer `csv3` statement preserves the exact source text for both documents and all three existing entity references. `mwcc` redirects to it. Verified exactly two absorbed pair decisions and the Containment Level and Scheduler reviews expired, while both existing survivor verdicts and all 17,822 other saved hashes stayed unchanged. The 21.63 s checkpoint reported no overwrite or notice.
+
+### Generation 874
+
+Recorded 60 Docsgen and Document Set comparisons. Preview took 9.26 s, opening 9.30 s, and settlement 0.30 s. The 24.43 s checkpoint rebased from g872 and became durable after 9.97 s. Exactly 60 decisions were added. All prior graph, source, and ledger bytes stayed intact, including the flat-level merge. Post-commit board work took 10.11 s, with 75 microseconds of open-work lock wait. No overwrite or notice occurred.

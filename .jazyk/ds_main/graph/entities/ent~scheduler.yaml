@@ -3,6 +3,7 @@
 id: ent:scheduler
 name: Scheduler
 not_about:
+- req:levels-levels-af6b
 - req:mcp-compilation-over-mcp-4ffz
 - req:mcp-exact-pair-review-scope-whkn
 parent: ent:jazyk

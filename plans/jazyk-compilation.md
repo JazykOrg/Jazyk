@@ -1761,3 +1761,7 @@ Recorded 44 comparisons audited independently by the model and frontend workers,
 ### Generation 1019
 
 Reviewed Compile Goal, Containment Level, Diagram, Garbage Collection Goal and Reconciler against the complete admitted evidence. Added five source-supported secondary references and seven word-match exclusions in two entity rows. User prose, existing lead roles and all 16,424 pair shards were preserved. Adjacent reviews expired for none. Opening took 12.53 s, staging 5.07 s, and checkpoint 55.45 s. The staged journal was 118.81 MB. No conflicts or overwrites.
+
+### Generation 1020
+
+Reviewed the exact Renderer and Scheduler scopes. Renderer stayed coherent. Scheduler recorded af6b as a word-match exclusion because the quoted levels text says no new scheduler is introduced. All existing references and source quotes, all other canonical files, and all 16,424 pair records stayed intact. Admission took 16.40 s and checkpoint 65.09 s, with no conflict or overwrite.

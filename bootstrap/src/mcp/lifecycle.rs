@@ -33,7 +33,23 @@ fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
                 .find(|block| block.doc == goal.target)
                 .map(|block| block.proposals.as_slice())
                 .unwrap_or_default();
-            row["alignmentProposals"] = json!(proposals);
+            row["alignmentProposals"] = Value::Array(
+                proposals
+                    .iter()
+                    .map(|proposal| {
+                        let mut row = json!(proposal);
+                        let origin = crate::model::split_section_ref(&proposal.from)
+                            .and_then(|(doc, section)| store.docs.get(&doc)?.sections.get(&section));
+                        if let Some(origin) = origin {
+                            row["originalSection"] = json!({
+                                "section": proposal.from,
+                                "excerpt": crate::align::original_section_excerpt(&origin.raw, proposal),
+                            });
+                        }
+                        row
+                    })
+                    .collect(),
+            );
         }
         "reconcile-section" => {
             row["change"] = goal.change.clone();
@@ -114,6 +130,8 @@ impl McpServer {
         } else {
             board.answer_compact()
         };
+        v["committedGeneration"] = json!(board.committed_generation);
+        v["previewGeneration"] = json!(board.generation);
         if self.bridge.only.is_some() {
             if let Some(fin) = self.finished.lock().unwrap().as_ref() {
                 v["note"] = json!(format!(

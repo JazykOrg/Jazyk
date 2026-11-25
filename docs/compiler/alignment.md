@@ -131,8 +131,10 @@ session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`
 
 Proposals are never stored. Every derivation runs the deterministic pass again and
 computes the same proposals, each carrying the old location, the old quote, an excerpt
-of the old section around it, and its candidates. That holds because `sources/` moves
-only when the work it implies commits:
+of the old section around it, and its candidates. A structured
+[MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+the original reference when that section survives. Proposals stay repeatable
+because `sources/` moves only when the work it implies commits:
 
 - An exact move rewrites the anchors and the document's entry in `sources/` at once.
 - A document with proposals keeps its old sections in `sources/` until its

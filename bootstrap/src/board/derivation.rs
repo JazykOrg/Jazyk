@@ -547,6 +547,7 @@ impl Board {
             .collect();
         let mut board = Board {
             generation: store.status.generation,
+            committed_generation: store.status.generation,
             goals,
             readiness: BTreeMap::new(),
             gated: BTreeSet::new(),
@@ -735,10 +736,13 @@ impl Board {
         read: impl FnOnce(&Store, &crate::reconcile::ParsedDocs, &Control) -> T,
     ) -> (Board, T) {
         let mut store = Store::load(out);
+        let committed_generation = store.status.generation;
         let (parsed, _) = crate::reconcile::parse_all(proj);
         let control = Control::load(proj, out);
         let committed = read(&store, &parsed, &control);
         store.sync_docs_in_memory(&parsed);
-        (Board::derive(&store, proj, &control), committed)
+        let mut board = Self::derive(&store, proj, &control);
+        board.committed_generation = committed_generation;
+        (board, committed)
     }
 }

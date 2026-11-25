@@ -139,6 +139,99 @@ fn begin_goals_exposes_document_alignment_proposals_verbatim() {
 }
 
 #[test]
+fn begin_goals_exposes_current_original_alignment_section() {
+    use crate::model::{AnchorCandidate, AnchorProposal, DocAlignment};
+
+    const PASSAGE: &str = concat!(
+        "A batch id stores its generation.\n",
+        "  The index comes from the current board.\n",
+        "  req:literal\n",
+        "  Claiming a batch can change the available goals.\n",
+        "  Closing a batch can also change them.\n",
+        "  The graph generation stays the same.\n",
+        "  The worker must use the current goal list.\n",
+    );
+    let doc = "docs/a.md";
+    let current =
+        format!("# A\n\nEarlier prose.\n{PASSAGE}Later prose.\n\n## Literal\n\nreq:literal");
+    let (dir, workspace, mut store) = anchor_opening_fixture(
+        "opening-original-alignment-section",
+        &[(doc, &current), ("docs/b.md", "# B\n\nOld batch wording.")],
+    );
+    let cross_doc = AnchorCandidate {
+        section: "docs/b.md#/b".into(),
+        similarity: 1.0,
+        quote_locates: true,
+        nearest: None,
+        excerpt: "Old batch wording.".into(),
+    };
+    let proposals = [
+        AnchorProposal {
+            anchor: "req:batch".into(),
+            from: "docs/a.md#/a".into(),
+            quote: "Old batch wording.".into(),
+            excerpt: "Earlier batch evidence.".into(),
+            candidates: vec![
+                cross_doc.clone(),
+                AnchorCandidate {
+                    section: "docs/a.md#/a".into(),
+                    similarity: 0.74,
+                    quote_locates: false,
+                    nearest: Some(PASSAGE.split_whitespace().collect::<Vec<_>>().join(" ")),
+                    excerpt: "Earlier prose.\nA batch id stores its generation.".into(),
+                },
+            ],
+        },
+        AnchorProposal {
+            anchor: "req:literal".into(),
+            from: "docs/a.md#/a/literal".into(),
+            quote: "req:literal".into(),
+            excerpt: "req:literal".into(),
+            candidates: vec![cross_doc.clone()],
+        },
+        AnchorProposal {
+            anchor: "req:deleted".into(),
+            from: "docs/a.md#/a/deleted".into(),
+            quote: "Old batch wording.".into(),
+            excerpt: "Old batch wording.".into(),
+            candidates: vec![cross_doc],
+        },
+    ];
+    store.status.alignment.push(DocAlignment {
+        doc: doc.into(),
+        changes: Vec::new(),
+        proposals: proposals.to_vec(),
+    });
+    crate::board::tests::record(
+        &mut store,
+        7,
+        crate::store::CHANGE_ALIGNMENT_PENDING,
+        doc,
+        "alignment",
+        json!({"proposals":["req:batch", "req:literal", "req:deleted"]}),
+    );
+    store.save_for_test();
+
+    let goal = "g:ds_main::place-anchors:docs/a.md";
+    let opened = workspace_anchor_opening(&workspace, goal, false);
+    let row = opened["goals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["id"] == goal)
+        .unwrap();
+    let mut expected = json!(proposals);
+    expected[0]["anchor"] = json!("req:ds_main::batch");
+    expected[0]["originalSection"] = json!({"section": "docs/a.md#/a", "excerpt": PASSAGE});
+    expected[1]["anchor"] = json!("req:ds_main::literal");
+    expected[1]["originalSection"] =
+        json!({"section": "docs/a.md#/a/literal", "excerpt": "req:literal"});
+    expected[2]["anchor"] = json!("req:ds_main::deleted");
+    assert_eq!(row["alignmentProposals"], expected);
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn begin_goals_exposes_pending_reevaluation_for_its_section() {
     use crate::model::{Requirement, SourceRef};
 
@@ -604,6 +697,58 @@ fn benchmark_serving_commits_a_derived_goal_case() {
         json!({"kind": "wrong", "subject": "begin_case", "message": "a test note"}),
     );
     assert!(fed.get("error").is_none(), "{}", fed);
+}
+
+#[test]
+fn goals_reports_generations_for_pending_documents_without_saving() {
+    let dir = bare_dir("goals-generations");
+    let doc = "docs/a.md";
+    crate::vfs::write(dir.join(doc), "# A\n\nThe original body.\n").unwrap();
+    let project = crate::project::Project::load(&dir);
+    let out = project.out.clone();
+    let (parsed, _) = crate::reconcile::parse_all(&project);
+    let mut store = Store::load(&out);
+    store.sync_docs_in_memory(&parsed);
+    store.save_for_test();
+    let committed = store.status.generation;
+    assert!(committed > 0);
+    let server = McpServer::new(project, out.clone(), vec!["compile".into()], false);
+    let goals = |arguments: Value| {
+        let reply = server
+            .handle(
+                "tools/call",
+                &json!({"name": "goals", "arguments": arguments}),
+            )
+            .unwrap();
+        assert_ne!(reply["isError"], true, "{reply}");
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+
+    for arguments in [json!({}), json!({"full": true})] {
+        let clean = goals(arguments);
+        assert_eq!(clean["committedGeneration"], committed, "{clean}");
+        assert_eq!(clean["previewGeneration"], committed, "{clean}");
+        assert_eq!(clean["generation"], clean["previewGeneration"]);
+    }
+
+    crate::vfs::write(
+        dir.join(doc),
+        "# A\n\nThe original body.\n\n## Pending\n\nThe new body.\n",
+    )
+    .unwrap();
+    let compact = goals(json!({}));
+    let full = goals(json!({"full": true}));
+    for reply in [&compact, &full] {
+        assert_eq!(reply["committedGeneration"], committed, "{reply}");
+        assert_eq!(reply["generation"], reply["previewGeneration"]);
+        assert!(reply["previewGeneration"].as_u64().unwrap() > committed);
+    }
+    assert_eq!(compact["previewGeneration"], full["previewGeneration"]);
+    assert_eq!(crate::store::read_generation(&out), committed);
+    let saved = Store::load(&out);
+    assert_eq!(saved.status.generation, committed);
+    assert_eq!(saved.docs[doc].content_hash, store.docs[doc].content_hash);
+    crate::vfs::remove_dir_all(dir).ok();
 }
 
 // The compile serving claims goal batches: begin_goals claims the next ready

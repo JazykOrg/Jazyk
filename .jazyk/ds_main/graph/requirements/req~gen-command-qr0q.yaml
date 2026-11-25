@@ -4,6 +4,7 @@ id: req:gen-command-qr0q
 statement: Binding and generation stop after five consecutive failures with no token spend or one rate-limit failure and report the skipped work.
 entities:
 - ent:generation
+- ent:binding
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command

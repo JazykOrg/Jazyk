@@ -4,6 +4,7 @@ id: req:wasm-what-a-tab-does-not-do-7qd5
 statement: Browser engine does not convert SVG or PNG, watch native files or benchmark. Browser editor can render PlantUML and save through opened folders or downloads.
 entities:
 - ent:browser-backend
+- ent:benchmark
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend/what-a-tab-does-not-do

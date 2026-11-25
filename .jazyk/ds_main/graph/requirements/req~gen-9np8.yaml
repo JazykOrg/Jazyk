@@ -4,6 +4,7 @@ id: req:gen-9np8
 statement: A generation session develops implementation and tests together, can choose the order, reuses current bindings, adds missing tests and checks the resulting artifact. Binding can inspect and test an existing deliverable separately.
 entities:
 - ent:generation
+- ent:binding
 sources:
 - doc: docs/consumers/gen.md
   section: /generation

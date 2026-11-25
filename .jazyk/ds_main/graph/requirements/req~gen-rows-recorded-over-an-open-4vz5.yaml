@@ -4,6 +4,7 @@ id: req:gen-rows-recorded-over-an-open-4vz5
 statement: Binding and generation can proceed for requirements with unanswered open error diagnostics. They surface the dispute while recording.
 entities:
 - ent:generation
+- ent:binding
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/rows-recorded-over-an-open-contradiction

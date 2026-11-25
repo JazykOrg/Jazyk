@@ -4,6 +4,7 @@ id: req:mcp-toolsets-gfq4
 statement: The benchmark toolset runs agent benchmark cases in sandbox stores and applies the deterministic grader, writing its result to machine-wide history.
 entities:
 - ent:mcp-server
+- ent:benchmark
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

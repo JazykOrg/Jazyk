@@ -1797,3 +1797,7 @@ Recorded 20 entity reference frontier judgments against 26 exact requirements. T
 ### Generation 1028
 
 Consolidated six duplicate Benchmark, Binding and garbage collection requirements. The four revised survivors explicitly retain completed case execution, marked failures after done, sandbox-only writes and snippet flags, the stale-binding reason and evidence-only write scope. The GC overview keeper retained its wording. All exact sources and entity roles were preserved, six redirects were added, and the existing benchmark redirect was flattened. The checkpoint expired 89 decisions on rewritten or absorbed endpoints and 3 affected review records. All 16,470 surviving decision files were byte-identical. It took 46.46 s with no overwrite or conflict.
+
+### Generation 1029
+
+Reviewed ACP Agent, Benchmark and Binding against their actual scheduled scope and current facts. Nine exact requirement references were appended without changing statements, prior lead roles or source order. Benchmark excludes the incidental schema publication reference. All 16,470 prior pair decisions, all source records and the ledger were preserved. Nine edge goals and 31 pair goals opened. Admission took 48.16 s, stage and verification 30.28 s, and checkpoint 188.65 s during high host load. There were no conflicts or overwrites.

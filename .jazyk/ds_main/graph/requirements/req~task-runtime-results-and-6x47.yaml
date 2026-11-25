@@ -4,6 +4,7 @@ id: req:task-runtime-results-and-6x47
 statement: Reruns and benchmark checks share task adapter and judge the selected case. Skips, ambiguity and partial results are neither passing nor reliable failures.
 entities:
 - ent:jazyk
+- ent:benchmark
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

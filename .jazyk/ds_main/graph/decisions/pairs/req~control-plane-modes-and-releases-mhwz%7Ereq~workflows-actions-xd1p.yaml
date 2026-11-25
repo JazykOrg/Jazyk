@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-mhwz~req:workflows-actions-xd1p
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-mhwz: b0a2db935766a5bb
+  req:workflows-actions-xd1p: 053c3ae72ab4a629

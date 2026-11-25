@@ -1303,3 +1303,7 @@ Recorded 59 frontend verdicts across 74 verified endpoint records, including CLI
 ### Generation 907
 
 Reviewed Reconciler against 234 exact source quotes without changing any fact. The batch also admitted MCP Server, which remains open. The 27.28 s checkpoint added only the Reconciler review record. All prior files were verified byte for byte. The local post-check initially used an older audit filename, so verification was repeated against the current receipt and Git tree without repeating the checkpoint.
+
+### Generation 908
+
+Recorded 59 Control Plane, Dedupe, and evidence lifecycle verdicts across 51 verified live endpoints. Kept tests keyed by criterion and stored under the criteria directory distinct from verification consuming the artifacts created by generation or binding. The Dedupe uncertainty comparison stayed outside this scope. The g907 archive showed full source coverage at 831 of 831 sections, with 1,165 ready pair goals and 452 waiting under the degree cap. Sent the missing aggregate waiting count in MCP board responses to the Feedback agent with the matching CLI status evidence. The checkpoint added exactly 59 decision files and preserved all prior graph bytes.

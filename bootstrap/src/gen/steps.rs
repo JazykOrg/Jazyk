@@ -649,17 +649,7 @@ pub(super) async fn gen_one_inner(
                     })
                     .unwrap_or_default(),
             );
-            let missing: Vec<String> = parts
-                .into_iter()
-                .map(|p| norm_rel(&p))
-                .filter(|p| p != &norm_rel(entry) && !p.contains("test"))
-                .filter(|p| {
-                    let stem = std::path::Path::new(p)
-                        .file_stem()
-                        .map(|s| s.to_string_lossy().to_string());
-                    !stem.map(|st| content.contains(&st)).unwrap_or(true)
-                })
-                .collect();
+            let missing = missing_build_parts(parts, entry, content, ledger);
             if !missing.is_empty() {
                 mismatches.push(STEPS.fill(
                     "mismatch-entry",
@@ -900,4 +890,26 @@ pub(super) async fn gen_one_inner(
         );
     }
     Ok(files.len())
+}
+
+// The stepwise pipeline asks for a correction when the entry omits a part's stem.
+pub(super) fn missing_build_parts(
+    parts: Vec<String>,
+    entry: &str,
+    content: &str,
+    ledger: &Ledger,
+) -> Vec<String> {
+    let entry = norm_rel(entry);
+    let test_paths = normalized_test_artifacts(ledger);
+    parts
+        .into_iter()
+        .map(|path| norm_rel(&path))
+        .filter(|path| path != &entry && !test_paths.contains(path))
+        .filter(|path| {
+            Path::new(path)
+                .file_stem()
+                .map(|stem| !content.contains(stem.to_string_lossy().as_ref()))
+                .unwrap_or(false)
+        })
+        .collect()
 }

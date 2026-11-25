@@ -100,27 +100,29 @@ impl McpServer {
             let Some(o) = guard.as_mut() else {
                 return Ok(None);
             };
-            let mut record = if let Some(receipt) = &o.work {
-                let mut r = work::read(&self.out, &receipt.id)?;
-                r.check(receipt)?;
-                r.payload = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
-                r
+            let record = if let Some(receipt) = &o.work {
+                let mut record = work::read(&self.out, &receipt.id)?;
+                record.check(receipt)?;
+                let sequence = record.sequence;
+                record.payload = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
+                record.last_activity = crate::sys::now_unix();
+                record.expires_at = record.last_activity + crate::limits::OPEN_WORK_TTL_SECS;
+                work::update_targets(&mut record);
+                work::save(&self.out, &mut record, Some(sequence))?;
+                record
             } else {
-                let r = self.create_work_record(o)?;
-                o.work = Some(r.receipt.clone());
-                self.work_heartbeat(o);
-                r
+                let record = self.create_work_record(o)?;
+                o.work = Some(record.receipt.clone());
+                record
             };
-            let sequence = record.sequence;
-            record.payload = serde_json::to_value(&*o).map_err(|e| e.to_string())?;
-            record.last_activity = crate::sys::now_unix();
-            record.expires_at = record.last_activity + crate::limits::OPEN_WORK_TTL_SECS;
             if o.heartbeat.is_none() {
                 self.work_heartbeat(o);
             }
-            work::update_targets(&mut record);
-            work::save(&self.out, &mut record, Some(sequence))?;
-            let warnings = work::warnings(&self.out, &record)?;
+            let warnings = if record.targets.is_empty() {
+                Vec::new()
+            } else {
+                work::warnings(&self.out, &record)?
+            };
             let notices = self.work_notices(&record);
             Ok(Some(
                 json!({"workId":record.receipt.id,"ownerToken":record.receipt.owner,"epoch":record.receipt.epoch,"warnings":warnings,"conflictNotices":notices}),
@@ -368,6 +370,9 @@ impl McpServer {
     }
 
     pub(super) fn work_notices(&self, r: &work::Record) -> Vec<Value> {
+        if r.targets.is_empty() {
+            return Vec::new();
+        }
         let generation = Store::committed_generation(&self.out);
         let mut notices = Vec::new();
         for g in r.snapshot_generation + 1..=generation {

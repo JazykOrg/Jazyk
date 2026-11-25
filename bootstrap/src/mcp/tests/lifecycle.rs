@@ -1572,6 +1572,99 @@ fn native_work_replay_takes_precedence_over_the_lease() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn native_opening_publishes_one_event_and_resumes_from_its_receipt() {
+    use crate::open_work as work;
+
+    let dir = bare_dir("native-opening-receipt");
+    crate::vfs::write(dir.join("docs/a.md"), "# A\n\nNavigation index.\n").unwrap();
+    let project = crate::document_sets::Workspace::load(&dir)
+        .unwrap()
+        .resolve(Some("ds_main"))
+        .unwrap();
+    let out = project.out.clone();
+    crate::board::tests::control_auto().save(&out);
+    let make = || McpServer::new(project.clone(), out.clone(), vec!["compile".into()], true);
+    let call = |server: &McpServer, name: &str, args: Value| {
+        let reply = server
+            .handle("tools/call", &json!({"name":name,"arguments":args}))
+            .unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let first = make();
+
+    let audit = out.join("local/journal/open-work.jsonl");
+    std::fs::create_dir_all(&audit).unwrap();
+    let failed = call(&first, "begin_goals", json!({}));
+    assert_eq!(failed["error"]["rule"], "open-work-persistence", "{failed}");
+    assert!(first.open.lock().unwrap().is_none());
+    assert!(work::list(&out).unwrap().is_empty());
+    std::fs::remove_dir(&audit).unwrap();
+
+    let peer = out.join("local/open/w-corrupt-peer");
+    std::fs::create_dir_all(&peer).unwrap();
+    std::fs::write(peer.join("events.jsonl"), b"invalid event\n").unwrap();
+    assert!(work::list(&out).is_err());
+    let opened = call(&first, "begin_goals", json!({}));
+    assert!(opened["error"].is_null(), "{opened}");
+    assert_eq!(opened["warnings"], json!([]));
+    assert_eq!(opened["conflictNotices"], json!([]));
+    let id = opened["workId"].as_str().unwrap();
+    let events = out.join("local/open").join(id).join("events.jsonl");
+    let opening = std::fs::read_to_string(&events).unwrap();
+    assert_eq!(opening.lines().count(), 1);
+    let record = work::read(&out, id).unwrap();
+    assert_eq!(record.version, 1);
+    assert_eq!(record.sequence, 0);
+    assert_eq!(record.receipt.epoch, 1);
+    assert_eq!(
+        opened["ownerToken"].as_str(),
+        Some(record.receipt.owner.as_str())
+    );
+    assert!(record.payload["work"].is_null());
+    assert!(record.targets.is_empty());
+    assert_eq!(std::fs::read_to_string(&audit).unwrap().lines().count(), 1);
+    assert!(first
+        .open
+        .lock()
+        .unwrap()
+        .as_ref()
+        .unwrap()
+        .heartbeat
+        .is_some());
+    first.eof_finish();
+
+    let second = make();
+    let resumed = call(
+        &second,
+        "begin_goals",
+        json!({"workId":id,"ownerToken":opened["ownerToken"]}),
+    );
+    assert_eq!(resumed["resumed"], true, "{resumed}");
+    assert_eq!(resumed["epoch"], opened["epoch"]);
+    assert_eq!(resumed["conflictNotices"], json!([]));
+    assert_eq!(work::read(&out, id).unwrap().sequence, 1);
+    std::fs::remove_dir_all(peer).unwrap();
+
+    let staged = call(
+        &second,
+        "set_coverage",
+        json!({"section":"docs/a.md#/a","state":"non-normative","note":"Navigation index."}),
+    );
+    assert!(staged["error"].is_null(), "{staged}");
+    assert_eq!(staged["workId"], opened["workId"]);
+    let latest = work::read(&out, id).unwrap();
+    assert_eq!(latest.sequence, 2);
+    assert_eq!(latest.mutation_ids, [0]);
+    assert_eq!(latest.call_groups, vec![vec![0]]);
+    let history = std::fs::read_to_string(events).unwrap();
+    assert!(history.starts_with(&opening));
+    assert_eq!(history.lines().count(), 3);
+    second.eof_finish();
+    crate::vfs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner() {
     let dir = bare_dir("durable-open-adopt");
@@ -1606,12 +1699,14 @@ fn durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner()
     let opened = call(&one, "begin_goals", json!({}));
     let id = opened["workId"].as_str().unwrap();
     let token = opened["ownerToken"].clone();
+    assert_eq!(crate::open_work::read(&out, id).unwrap().sequence, 0);
     let staged = call(
         &one,
         "set_coverage",
         json!({"section":"docs/a.md#/a","state":"non-normative","note":"Retained navigation review."}),
     );
     assert!(staged["error"].is_null(), "{staged}");
+    assert_eq!(crate::open_work::read(&out, id).unwrap().sequence, 1);
     let generation = crate::store::read_generation(&out);
     one.eof_finish();
     drop(one);
@@ -1828,7 +1923,7 @@ fn checkpoint_commits_completed_sections_while_other_goals_remain_open() {
         assert_ne!(value["isError"], true, "{value}");
         serde_json::from_str::<Value>(value["content"][0]["text"].as_str().unwrap()).unwrap()
     };
-    call("begin_goals", json!({}));
+    let opening = call("begin_goals", json!({}));
     call(
         "set_coverage",
         json!({"section":"docs/a.md#/intro", "state":"non-normative", "note":"Background material."}),
@@ -1837,10 +1932,18 @@ fn checkpoint_commits_completed_sections_while_other_goals_remain_open() {
         "mark_goal_done",
         json!({"goal":"g:reconcile-section:docs/a.md#/intro", "justification":"The introduction is background material."}),
     );
-    call(
+    let done = call(
         "done",
-        json!({"summary":"Save the completed introduction.", "checkpoint":true}),
+        json!({"summary":"Save the completed introduction.", "checkpoint":true, "beginNext":true}),
     );
+    assert_eq!(done["committed"], true, "{done}");
+    assert_ne!(done["workId"], opening["workId"]);
+    let next = crate::open_work::read(&project.out, done["workId"].as_str().unwrap()).unwrap();
+    assert_eq!(next.state, "open");
+    assert_eq!(next.sequence, 0);
+    assert_eq!(done["began"]["batch"].as_str(), Some(next.batch.as_str()));
+    assert!(next.payload["work"].is_null());
+    server.eof_finish();
     let saved = crate::store::Store::load(&project.out);
     assert!(saved.status.generation > 0);
     assert!(saved.docs["docs/a.md"].coverage.contains_key("/intro"));

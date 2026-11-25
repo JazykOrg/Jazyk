@@ -266,3 +266,61 @@ fn built_medium_demands_a_build_that_names_the_artifact() {
     assert_eq!(b.produces, vec!["jazyk.pptx".to_string()]);
     crate::vfs::remove_dir_all(&out).ok();
 }
+
+#[test]
+fn built_parts_use_recorded_test_paths_for_contents_and_entry_checks() {
+    let dir = tempfile::tempdir().unwrap();
+    let (store, gs) = fixture(dir.path());
+    let mut ledger: Ledger = serde_json::from_value(json!({
+        "medium": {"form": "deck", "produced": "built", "toolchain": "python", "artifact": "deck.pptx"},
+        "entities": {"cart": {"factHash": "", "requirements": ["req:shop-1"],
+            "files": ["latest.py", "checks.py", "./spec.py", "absent.py"]}},
+        "requirements": {"req:shop-1": {
+            "entity": "cart",
+            "test": {"kind":"programmatic","label":"unit","artifact":"./checks.py","name":"check","run":"true"},
+            "tests": {"crit:example": {
+                "test": {"kind":"programmatic","label":"unit","artifact":"spec.py","name":"example","run":"true"},
+                "criterion_hash": ""
+            }},
+            "hashes": {"requirement":"","test":"","files":""}
+        }}
+    }))
+    .unwrap();
+    crate::vfs::create_dir_all(&gs.deliverable).unwrap();
+    let implementation = "é".repeat(4_001);
+    crate::vfs::write(gs.deliverable.join("latest.py"), &implementation).unwrap();
+    crate::vfs::write(gs.deliverable.join("checks.py"), "headline").unwrap();
+    crate::vfs::write(gs.deliverable.join("spec.py"), "criterion").unwrap();
+    ledger.save(dir.path()).unwrap();
+
+    let package = task_package(&store, "ent:cart", &gs).unwrap();
+    let cart = &package["generatedFiles"]["cart"];
+    assert_eq!(
+        cart["files"],
+        json!(["latest.py", "checks.py", "./spec.py", "absent.py"])
+    );
+    assert_eq!(cart["holds"], json!(["The Cart shall hold items."]));
+    assert_eq!(
+        cart["contents"],
+        json!({"latest.py": format!("{}…", "é".repeat(4_000))})
+    );
+
+    let parts = ["./entry.py", "./latest.py", "checks.py", "./spec.py"].map(str::to_string);
+    assert_eq!(
+        missing_build_parts(parts.to_vec(), "entry.py", "", &ledger),
+        ["latest.py"]
+    );
+    assert!(missing_build_parts(parts.to_vec(), "entry.py", "import latest", &ledger).is_empty());
+
+    // A headline-only legacy row keeps its recorded test identity.
+    ledger
+        .requirements
+        .get_mut("req:shop-1")
+        .unwrap()
+        .tests
+        .clear();
+    assert_eq!(
+        missing_build_parts(parts.to_vec(), "entry.py", "import latest", &ledger),
+        ["spec.py"]
+    );
+}

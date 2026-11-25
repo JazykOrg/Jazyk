@@ -592,6 +592,11 @@ records never enter Git or source/delivery exports. Expiry unlocks work and neve
 deletes it. Explicit discard removes staged payload and retains a small lifecycle
 audit receipt.
 
+A fresh MCP opening persists one full event at sequence `0`. It carries the
+receipt, opening snapshot and staged state. Resume restores ownership from the
+event receipt. Later accepted staged calls append full events. Work with no
+staged targets has no overlap warnings or conflict notices.
+
 Native local readers scan backward in bounded chunks for the latest
 newline-terminated event and deserialize that event alone. An unterminated tail
 is ignored on read and removed before the next append. Reads fail if the log has

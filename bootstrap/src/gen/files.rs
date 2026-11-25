@@ -403,6 +403,14 @@ pub fn test_artifacts(ledger: &Ledger) -> std::collections::BTreeSet<String> {
     out
 }
 
+pub(super) fn normalized_test_artifacts(ledger: &Ledger) -> std::collections::BTreeSet<String> {
+    test_artifacts(ledger)
+        .iter()
+        .map(|path| norm_rel(path))
+        .filter(|path| !path.is_empty())
+        .collect()
+}
+
 // The entity outside `id`'s component group that records `path`, by slug. Members
 // of one group share their files; everyone else owns theirs alone. `id` may be a
 // requirement (a bind goal's target), which belongs to no group, so every recorded

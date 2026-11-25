@@ -548,6 +548,11 @@ pub fn task_package(store: &Store, id: &str, gs: &GenSettings) -> Result<Value, 
     // other entities wrote, so a path alone is not enough: the entry names what the files
     // hold, by the statements the task implemented.
     // Mirrors docs/consumers/gen.md#file-ownership-and-conventions.
+    let test_paths = ledger
+        .medium
+        .as_ref()
+        .filter(|medium| medium.is_built())
+        .map(|_| normalized_test_artifacts(&ledger));
     let manifest: BTreeMap<&String, Value> = ledger
         .entities
         .iter()
@@ -567,15 +572,10 @@ pub fn task_package(store: &Store, id: &str, gs: &GenSettings) -> Result<Value, 
             // these files, so their content travels with them: a path and a
             // statement do not say what a part is called
             // (docs/consumers/gen.md#the-build).
-            let show = ledger
-                .medium
-                .as_ref()
-                .map(|m| m.is_built())
-                .unwrap_or(false);
-            let contents: BTreeMap<String, String> = if show {
+            let contents: BTreeMap<String, String> = if let Some(test_paths) = &test_paths {
                 v.files
                     .iter()
-                    .filter(|f| !f.contains("test"))
+                    .filter(|f| !test_paths.contains(&norm_rel(f)))
                     .filter_map(|f| {
                         crate::vfs::read_to_string(gs.deliverable.join(f))
                             .ok()

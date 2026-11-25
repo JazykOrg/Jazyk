@@ -35,10 +35,11 @@ section, both computed per derivation, and from one coverage state:
   until the goal resolves, so the diff is computed again, the same, by every derivation
   until then.
 - `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
-  locates in the section on disk, including one a `place_anchor` moved here with a quote
-  that does not locate ([place-anchors](./place-anchors.md#gate)). An orphaned anchor
-  lands on the nearest surviving ancestor of its old section. `detail` lists the
-  anchors: the id, the `statement` or the entity name, the dead quote.
+  locates in the section on disk, or a requirement anchor pending reevaluation from
+  `place_anchor` ([place-anchors](./place-anchors.md#gate)). A pending anchor can
+  already have a quote that locates. Read it in context to decide whether the
+  requirement still holds. An orphaned anchor lands on the nearest surviving
+  ancestor of its old section. `detail.anchors` lists the anchor IDs.
 - Unprocessed coverage: a section with a body of its own whose coverage is
   `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
   is `{unprocessed: true}`.
@@ -156,9 +157,10 @@ what the session has staged:
   goal's `change`, still in the body, prose only: not a heading, a fence, or a line
   without a letter or digit). A line is accounted for when a quote staged in this
   session for the section overlaps it (the quote sits inside the line, or the line
-  inside the quote), or when the coverage note repeats the line, saying why it states
-  nothing. A requirement recorded before the edit never accounts for an added line:
-  that is the claim the gate exists to stop (`added-line-unaccounted`). A section
+  inside the quote). For a genuinely non-normative line, repeat the exact line in
+  the `set_coverage` note and explain why it imposes no obligation. For a normative
+  line, stage the quote in this session even when a prior placement already saved
+  it. A statement-only update supplies no quote (`added-line-unaccounted`). A section
   edited by adding "Written as separate paragraphs:" above three quoted paragraphs was
   once marked covered with the note "no new or changed sentences", and the deliverable
   kept one paragraph per sentence.
@@ -169,10 +171,16 @@ what the session has staged:
 - Every stale anchor listed in the goal's `change` is addressed: re-recorded through
   `upsert_requirement` with a fresh verbatim quote (the natural key resolves to the
   anchor and updates it in place, [identity](../model/requirement.md#identity)), revised
-  through `update_requirement` carrying the new `statement` and `quote`, or deleted
-  with `delete_requirement`. A stale mention is refreshed by an `upsert_entity` carrying
-  a fresh `mention` in the section; a mention left dead is pruned by the sweep at
-  commit.
+  through `update_requirement` on the same `id`, or deleted with `delete_requirement`.
+  If the requirement has exactly one source in the target section, pass the exact
+  `section` and current verbatim `quote` to `update_requirement`. Include `statement`
+  only when it needs revision. This form replaces the requirement's sources in the
+  named section and preserves its sources elsewhere. For multiple sources in the
+  section, stage each retained exact quote with `add_requirement_source`. If those
+  sources support a revised statement, pair the quote calls with a statement-only
+  `update_requirement` on the same ID. A stale mention is refreshed by an
+  `upsert_entity` carrying a fresh `mention` in the section; a mention left dead is
+  pruned by the sweep at commit.
 - Every staged quote locates whitespace-insensitively in the section it names, and
   that section belongs to the document the quote claims (`wrong-document`).
 

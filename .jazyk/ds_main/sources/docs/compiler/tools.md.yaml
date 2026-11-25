@@ -1504,6 +1504,10 @@ coverage:
     state: covered
     note: The revised logical lines are quoted by the existing view update requirement with the empty-members exception explicit.
     claimedBy: g549
+  /tools/write-tools:
+    state: covered
+    note: The exact orphan_anchor quote covers stale anchors, pending placement protection, conditional deletion and mention pruning.
+    claimedBy: g921
   /tools/write-tools/grouping-tools:
     state: covered
     note: Quoted requirements req:tools-grouping-tools-ehak, req:tools-grouping-tools-hg26, req:tools-grouping-tools-c65n cover the section’s stated behavior.

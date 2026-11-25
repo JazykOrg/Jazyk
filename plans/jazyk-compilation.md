@@ -1355,3 +1355,7 @@ Released the one changed Tools document for compilation. The exact placement ope
 ### Generation 920
 
 Placed the full exact orphan-anchor quote under the existing requirement ID. This checkpoint updated its source location and expired the MCP Server and Requirement reviews that use that evidence. It retained the requirement's statement and references and every existing pair verdict. The 51.86 s checkpoint left a single ready Write tools section reconciliation.
+
+### Generation 921
+
+Reconciled the corrected orphan-anchor contract under the same requirement ID and restored coverage for Write tools. The canonical statement now records protection during a pending placement, preservation of requirements with other provenance, and pruning of vanished mentions. The exact quote and references stayed intact. The 44.12 s checkpoint expired only the five old verdicts on that statement, kept every unrelated graph file, and restored Tier 2 readiness.

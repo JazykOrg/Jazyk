@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-run-the-8ff1
+statement: Each benchmark trial independently copies and fingerprints the snapshot, isolates the project and home, runs serially, cleans temporary state, and alternates binary order per repetition.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/run-the-comparison
+  quote: |-
+    The script fingerprints the snapshot and checks every copy against it. Each trial
+    gets its own project and home directory. Trials run serially, delete their temporary
+    state, and alternate binary order each repetition.

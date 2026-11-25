@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-prepare-c17j
+statement: Benchmark inputs use one configured document set with a current version 7 graph, synced docs, generation and recovery metadata, excluding environment, build, active work and pending commit state.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/prepare-the-inputs
+  quote: |-
+    - Supply a small standalone project with one configured document set and a current
+      version 7 store. Include its synced docs and store state, including the generation,
+      change records, and any journal and control files. Use a compact fixture or an
+      existing prepared snapshot. Keep `.git`, environment files, build products, active
+      worker or lease records, and pending commits out of the fixture. Use only local,
+      self-contained paths.

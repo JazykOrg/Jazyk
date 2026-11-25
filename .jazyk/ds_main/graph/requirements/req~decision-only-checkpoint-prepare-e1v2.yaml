@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-prepare-e1v2
+statement: A benchmark run keeps binary and snapshot inputs stable, reports whether done included deterministic completion, and fails on an extra generation advance or journal write.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/prepare-the-inputs
+  quote: |-
+    Use a stable snapshot and stable binary paths throughout the run. A fixture with
+    ready mandatory compile work left after all 80 outcomes keeps the deterministic
+    completion tail out of the timed `done` call. The report indicates whether `done`
+    returned a tail verdict. A trial fails if a secondary write advances the generation
+    or adds a journal entry beyond the single expected decision commit.

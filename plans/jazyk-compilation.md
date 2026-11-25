@@ -541,3 +541,7 @@ Reconciled the Sessions goal-block contract. The existing requirement now record
 Reconciled all three MCP sections and completed level one. Kept ordinary named selection's whole scheduled batch separate from exact review, recorded bounded partial-preview evidence and structured alignment metadata, and re-used `rqc3` with its existing MCP and Tools sources intact. Three metadata duties gained exact source-backed requirements. The original Tools ordinary-opening requirement remained unchanged. The 15-operation batch replayed from g722 in 38.91 s with no coverage refusal, overwrite or notice. Its 206,705,618-byte open journal compacted to 1,633 bytes. Only 34 verdicts involving revised statements expired and all 11,172 other pair hashes matched.
 
 The MCP checkpoint also projected three source mentions onto Compile Goal and MCP Server. The first Git commit captured the requirements, coverage, and decision expirations, and the following commit records these two entity shards from the same generation. Their existing fields and mentions were preserved.
+
+### Generation 727
+
+Reconciled the checkpoint benchmark's introduction, input contract and invocation. Recorded eight exact obligations for same-snapshot execution, the 80 reviewed outcomes, manual controls, no extra publication, tooling, and isolated bounded trials. Each persisted quote and statement matched the audited local implementation and source. All prior decisions remained byte-identical. The checkpoint took 31.60 s.

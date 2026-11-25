@@ -1,0 +1,13 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:decision-only-checkpoint-prepare-1beg
+statement: A benchmark fixture uses manual compilation and generation controls, supplies any needed release, and contains the ready review scope in one scheduled batch.
+entities:
+- ent:benchmark
+sources:
+- doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/prepare-the-inputs
+  quote: |-
+    - Set compile and generate to `manual` in the set's `local/control.yaml`. If the
+      fixture needs a release, include it in that file. Before taking the snapshot,
+      ensure that the supplied pairs are ready together in one real board batch.

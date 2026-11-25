@@ -158,3 +158,16 @@ sections:
       Run the lightweight tests with `python3 -B scripts/benchmark-review-checkpoint.test.py`.
       The tests exercise the runner against local stdio test doubles.
     hash: ab32b4b97c178ded
+coverage:
+  /decision-only-checkpoint-benchmark:
+    state: covered
+    note: The section records the executable benchmark requirements. JSON and shell snippets illustrate their schema and commands without requiring the example IDs, names or file paths.
+    claimedBy: g727
+  /decision-only-checkpoint-benchmark/prepare-the-inputs:
+    state: covered
+    note: The section records the executable benchmark requirements. JSON and shell snippets illustrate their schema and commands without requiring the example IDs, names or file paths.
+    claimedBy: g727
+  /decision-only-checkpoint-benchmark/run-the-comparison:
+    state: covered
+    note: The section records the executable benchmark requirements. JSON and shell snippets illustrate their schema and commands without requiring the example IDs, names or file paths.
+    claimedBy: g727

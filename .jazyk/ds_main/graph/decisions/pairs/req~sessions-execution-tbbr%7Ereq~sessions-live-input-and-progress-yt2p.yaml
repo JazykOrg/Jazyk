@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-execution-tbbr~req:sessions-live-input-and-progress-yt2p
+verdict: consistent
+statements:
+  req:sessions-execution-tbbr: 46fe1fb1b3be6fac
+  req:sessions-live-input-and-progress-yt2p: 78446f345349e03b

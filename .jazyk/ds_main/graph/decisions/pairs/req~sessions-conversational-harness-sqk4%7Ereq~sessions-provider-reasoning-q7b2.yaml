@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-conversational-harness-sqk4~req:sessions-provider-reasoning-q7b2
+verdict: consistent
+statements:
+  req:sessions-conversational-harness-sqk4: 5466eb00850e093f
+  req:sessions-provider-reasoning-q7b2: 9a2ea0c1d95cd260

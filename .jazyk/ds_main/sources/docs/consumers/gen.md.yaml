@@ -1757,6 +1757,10 @@ coverage:
     state: covered
     note: 'Quoted requirements: req:gen-tests-tie-criteria-to-the-bqyw, req:gen-tests-tie-criteria-to-the-1yw7, req:gen-tests-tie-criteria-to-the-wdxz, req:gen-tests-tie-criteria-to-the-8bqk, req:gen-tests-tie-criteria-to-the-pwbf, req:gen-tests-tie-criteria-to-the-r18y, req:gen-tests-tie-criteria-to-the-hanb, req:gen-tests-tie-criteria-to-the-19kp, req:gen-tests-tie-criteria-to-the-zbgx, req:gen-tests-tie-criteria-to-the-n060, req:gen-tests-tie-criteria-to-the-xav3, req:gen-tests-tie-criteria-to-the-n6kb, req:gen-tests-tie-criteria-to-the-ehgq, req:gen-the-deliverable-is-the-abbp, req:gen-tests-tie-criteria-to-the-hd4p, req:gen-tests-tie-criteria-to-the-wmzx. Examples illustrate staged generation, current test evidence, and implementation traceability.'
     claimedBy: g103
+  /generation/the-build:
+    state: covered
+    note: The staged exact quote covers both changed bullets on readable part contents, recorded test artifacts, and the bounded entry check.
+    claimedBy: g753
   /generation/the-deliverable:
     state: covered
     note: Verbatim source anchors cover the workflow obligations. Example deliverable formats and the configuration sample illustrate the contract.

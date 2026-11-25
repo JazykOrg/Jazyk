@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-created-when-1d3q~req:diagnostic-answers-m2w5
+verdict: consistent
+statements:
+  req:answer-created-when-1d3q: 820a58c5ffbb2d8b
+  req:diagnostic-answers-m2w5: 4de944b672d4cbd0

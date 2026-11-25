@@ -1591,3 +1591,7 @@ Aligned the Review Entity contract and Graph Store summary with the saved finger
 ### Generation 977
 
 Released the three corrected documents and admitted their expected source changes. The first Graph placement saved only the Graph, Reconciler, and Review Entity source snapshots. It staged the exact corrected review-fingerprint row and preserved the adjacent conformance row. No authored graph or decision file changed during intake.
+
+### Generation 978
+
+Placed the Graph Store fingerprint summary on the existing review and conformance routing requirement. The statement and exact conformance row stayed intact. The checkpoint changed only the quote and preserved all 16,119 prior pair verdicts.

@@ -7,4 +7,16 @@ entities:
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
-  quote: '- The limit: `children-per-entity`, soft 9, hard 15, counting the entities whose `parent` is the node; the scope root counts its parentless entities under the same row ([the registry](../graph.md#the-registry)). - Crossing soft derives the goal optional; hard escalates it to mandatory; dropping back under soft ends it without a session, the level-triggered rule of [created when](#created-when). The reconciler''s [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form. - Target: the node whose children are over the limit, or `scope:<scope>` for the top level (`g:abstract-entity:scope:public` for the default scope). The cone is the node''s subtree, the whole scope for the root form; the goal is ready when no compile goal is open in it, the existing GC rule ([GC gating](../reconciler.md#gc-gating)). Leaves reconcile first, groupings form cone by cone, and each new level becomes eligible for diagram review after.'
+  quote: |-
+    - The limit: `children-per-entity`, soft 9, hard 15, counting the entities whose
+      `parent` is the node; the scope root counts its parentless entities under the same row
+      ([the registry](../graph.md#the-registry)).
+    - Crossing soft derives the goal optional; hard escalates it to mandatory; dropping
+      back under soft ends it without a session, the level-triggered rule of [created when](#created-when). The reconciler's
+      [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form.
+    - Target: the node whose children are over the limit, or `scope:<scope>` for the top
+      level (`g:abstract-entity:scope:public` for the default scope). The cone is the node's
+      subtree or the whole scope for the root form. The goal is ready when no open or
+      parked compile work blocks that cone under [GC gating](../reconciler.md#gc-gating).
+      Leaves reconcile first, groupings form cone by cone, and each new level becomes
+      eligible for diagram review after.

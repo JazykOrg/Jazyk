@@ -1415,3 +1415,7 @@ Consolidated duplicate requirements for the persistent semantic graph and the ra
 ### Performance build at generation 934
 
 Integrated the signed pair-ranking reuse change from `da114ced`. The isolated release passed 1,443 native tests, formatting, strict Clippy, and WASM checks. Its two signed replays preserved verdict hashes, opened goals, readiness, and waiting counts. An independent smoke on a copy of generation 934 exposed 109 MCP tools, matched the reported interaction count, saved exactly three audited verdicts, and preserved all 15,345 prior pair files. The live checkpoint had zero active or expired work. The approved compile-worker artifact is `0.2.2+587.gda114ce`, SHA-256 `e554bfefcab06a27581b2ccc85b5e9aa6c47ebbf0516ed01f1a42b4f068ca9a2`.
+
+### Generation 935
+
+The first live checkpoint on the new pair-ranking binary recorded 57 Reconciler, MCP, Sessions, and task runtime verdicts. All 64 live endpoint records matched the audited evidence. Six potential duplicates and the failed-goal wording correction stayed out. The checkpoint preserved every prior graph file, added exactly the expected 57 verdicts, and reported no overwrite or notice.

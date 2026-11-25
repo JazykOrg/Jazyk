@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-remote-execution-1vj9~req:task-runtime-runs-kb7a
+verdict: consistent
+statements:
+  req:task-runtime-remote-execution-1vj9: a1983efb671c841f
+  req:task-runtime-runs-kb7a: 0efd35cfc4005888

@@ -913,3 +913,7 @@ Recorded 24 Diagnostic, Answer, and Alignment judgments from 25 live requirement
 Recorded 51 Session judgments across 46 live requirement tuples, with four overlaps held. Preview took 21.90 s, opening 14.82 s, settlement 0.51 s, and durable readback 0.31 s. The graph marker settled after 12.20 s and the checkpoint reply arrived after 32.30 s. Verified exactly 51 new decision files and all prior paths, including the restored Build and Build Selection decision, unchanged. No replay, overwrite, or conflict notice.
 
 The validated Gen test-evidence source was signed as `d4faa5e4` in the isolated repair worktree after 1,439 native tests, formatting, strict Clippy, pinned WASM, and release passed. The isolated signed merge `43440146` combines it with `3476359d` for partial preview fit and `67e3593f` for lookalike scores. Combined checks and release are running. The two changed prose documents will be reconciled from exact saved sources after the coordinated pin switch.
+
+### Generation 814
+
+Reviewed CLI and Compiler in a five-goal batch. Verified nine exact secondary references and three incidental word-match exclusions, with two entity updates and two review records. Diagram, Document Set, and Documentation remain open. Opening took 11.53 s, durable readback 0.20 s, and checkpoint 34.41 s after a clean rebase from g812. Verified 13 expected changed paths and all 13,155 prior decisions unchanged. The 131 MiB opening journal compacted to 1,281 bytes on completion.

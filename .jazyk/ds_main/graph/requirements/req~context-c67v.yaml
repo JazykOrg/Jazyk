@@ -4,6 +4,7 @@ id: req:context-c67v
 statement: The shared context engine serves compiler sessions, MCP, LSP, CLI context, and the GUI loaded-set panel.
 entities:
 - ent:context-engine
+- ent:cli
 sources:
 - doc: docs/compiler/context.md
   section: /context

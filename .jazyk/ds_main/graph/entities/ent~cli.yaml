@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:cli
 name: CLI
+not_about:
+- req:acp-project-tools-x2qk
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

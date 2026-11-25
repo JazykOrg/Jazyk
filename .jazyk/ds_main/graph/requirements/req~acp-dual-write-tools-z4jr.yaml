@@ -5,6 +5,7 @@ statement: Quoted fact edits require user-accepted replacement prose and target 
 entities:
 - ent:acp-agent
 - ent:requirement
+- ent:compiler
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/dual-write-tools

@@ -5,6 +5,7 @@ statement: All human answer frontends journal answer. LSP offers Apply/Answer at
 entities:
 - ent:jazyk
 - ent:gui
+- ent:cli
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path

@@ -5,6 +5,7 @@ statement: The standalone embedded agent exposes its configured endpoint models.
 entities:
 - ent:acp-agent
 - ent:session
+- ent:compiler
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent/choosing-a-model

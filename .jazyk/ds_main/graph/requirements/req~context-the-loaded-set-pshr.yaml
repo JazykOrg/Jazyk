@@ -4,6 +4,7 @@ id: req:context-the-loaded-set-pshr
 statement: Each open batch owns a loaded set. The read-only graph server and CLI each keep one per process.
 entities:
 - ent:loaded-set
+- ent:cli
 sources:
 - doc: docs/compiler/context.md
   section: /context/the-loaded-set

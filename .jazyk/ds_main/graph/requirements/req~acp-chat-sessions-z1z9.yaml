@@ -6,6 +6,7 @@ entities:
 - ent:acp-agent
 - ent:session
 - ent:mcp-server
+- ent:compiler
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions

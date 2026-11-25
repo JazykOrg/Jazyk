@@ -4,6 +4,7 @@ id: req:answer-on-status-surfaces-1vfd
 statement: Verdict and prompt count human blocks without preventing convergence. CLI displays counts, watch transitions and explain evidence with available answer surfaces.
 entities:
 - ent:jazyk
+- ent:cli
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/on-status-surfaces

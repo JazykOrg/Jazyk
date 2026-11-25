@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:compiler
 name: Compiler
+not_about:
+- req:acp-native-chat-sign-in-pt3c
+- req:acp-slash-commands-p76z
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

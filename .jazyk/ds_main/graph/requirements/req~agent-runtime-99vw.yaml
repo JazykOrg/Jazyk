@@ -4,6 +4,7 @@ id: req:agent-runtime-99vw
 statement: Native CLI, bundled ACP, hosted jobs and browser sessions share Goose GDK inference, tools and compaction. External executors remain independent.
 entities:
 - ent:acp-agent
+- ent:cli
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime

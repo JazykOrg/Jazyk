@@ -1877,3 +1877,7 @@ Placed 1 exact revised source anchors in docs/frontends/acp.md on their original
 ### Generation 1048
 
 Placed 3 exact revised source anchors in docs/compiler/goals/answer.md on their original IDs and sections. Queued the normalized statements for the constrained routing reevaluation. All 16,591 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.
+
+### Generation 1049
+
+Placed 1 exact revised source anchors in docs/compiler/model/diagnostic.md on their original IDs and sections. Queued the normalized statements for the constrained routing reevaluation. All 16,591 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.

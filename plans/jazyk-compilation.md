@@ -1347,3 +1347,7 @@ Reviewed CLI after the transcript consolidation. Rechecked 196 exact quotes and 
 ### Orphan anchor source correction after generation 917
 
 Corrected the Tools specification to distinguish removing a vanished source from deleting the requirement. The sweep waits for a pending placement protecting that location and journals requirement deletion only after the last source is removed and no independent provenance remains. The existing multi-source sweep and orphan placement tests passed in the validated binary suite. The guarded MCP write changed one paragraph and only one source on the existing orphan-anchor requirement needs reconciliation.
+
+### Generation 919
+
+Released the one changed Tools document for compilation. The exact placement opening brought in the new Write tools section and cleared only that section's prior coverage. No other source or graph file changed. The single orphan-anchor location was staged with its full exact current quote and reevaluation requested.

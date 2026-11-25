@@ -1288,9 +1288,10 @@ sections:
       - `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
         on its old document while that section still exists, for the
         [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
-        delete. An anchor whose section is gone has nothing to stay on: the
-        [sweep](./graph.md#the-sweep) behind the commit deletes a requirement anchor
-        (`requirement-deleted`, journaled) and prunes a mention anchor. Same `id` rule.
+        delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
+        location once no pending placement protects it. It records `requirement-deleted`
+        only when no other source or independent provenance remains. The sweep also
+        prunes vanished mention anchors. Same `id` rule.
       - `report_diagnostic({rule, severity, subjects, message, reasoning?, prompt?})`. `rule`
         is one of the judged rules: `contradiction`, `duplicate-entity`,
         `duplicate-requirement`, `missing-link`, `ambiguity`, `lint` for violations of the
@@ -1358,7 +1359,7 @@ sections:
         and resolves its ratification proposal (or removes that member from a shared
         proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
       - `delete_criterion({id, reason})`: a criterion the documents no longer support.
-    hash: 8a10306f14a0fa67
+    hash: c16104132a27ea83
   /tools/write-tools/grouping-tools:
     title: Grouping tools
     kind: heading
@@ -1503,10 +1504,6 @@ coverage:
     state: covered
     note: The revised logical lines are quoted by the existing view update requirement with the empty-members exception explicit.
     claimedBy: g549
-  /tools/write-tools:
-    state: covered
-    note: Quoted requirements req:tools-write-tools-4m8d, req:tools-write-tools-qq2m, req:tools-write-tools-58tg, req:tools-write-tools-dr1p, req:tools-write-tools-a251, req:tools-write-tools-bt3k, req:tools-write-tools-vahe, req:tools-write-tools-dycv, req:tools-write-tools-emwh, req:tools-write-tools-85gv, req:tools-write-tools-hkp1, req:tools-write-tools-1gtm, req:tools-write-tools-yk8h, req:tools-write-tools-t4nc, req:tools-write-tools-30az, req:tools-write-tools-5x2g, req:tools-write-tools-49gr, req:tools-write-tools-bzq2, req:tools-write-tools-0fet cover the section’s stated behavior.
-    claimedBy: g282
   /tools/write-tools/grouping-tools:
     state: covered
     note: Quoted requirements req:tools-grouping-tools-ehak, req:tools-grouping-tools-hg26, req:tools-grouping-tools-c65n cover the section’s stated behavior.

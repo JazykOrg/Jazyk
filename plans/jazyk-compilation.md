@@ -1019,3 +1019,7 @@ Reviewed Compile Goal and Documentation. Two quoted requirements now reference D
 ### Generation 838
 
 Clarified the existing section-trigger requirement, `nzzt`, against its original exact quote. It now records the stale and pending anchor distinctions, the finding's `detail.anchors`, and the own-body and `change.unprocessed` details of the coverage trigger. Kept `9bfg` as the independent rule that unprocessed coverage derives reconciliation without a separate finding. Source prose and implementation already agree. The 9.16 s MCP update preserved the requirement ID, quote, and entities. Verified exactly 13 related pair decisions and the Compile Goal entity review expired. The Reconciler review was already open.
+
+### Generation 839
+
+Split View had separate exact sources for inspecting selected input and listing authored views and suppression decisions. Narrowed `k61c` to its actual `inspect_input` quote. The separate `2cff` listing obligation remains unchanged. Rust reads the selected input's bytes and its existing classification and section metadata, which agrees with the source. The 8.36 s MCP update changed only the statement and expired the two predicted pair decisions. The Jazyk entity review was already open.

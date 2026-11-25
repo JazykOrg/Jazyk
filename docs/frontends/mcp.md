@@ -511,26 +511,32 @@ open judged diagnostics on either side.
 
 Preview and validation align documents in memory. An invalid or empty request
 leaves the store and open work unchanged. `review-scope-mismatch` reports
-`mismatches` by goal with a machine-readable `reason`. Its `validScope` contains
-the requested entries that still passed individual validation. A preview with
-per-entry mismatches and a nonempty `validScope` also returns `reviewEndpoints`
-for those valid pairs, once per endpoint, when the serialized scope and endpoint
-dictionary fit the serving's context budget. A larger payload omits the endpoint
-dictionary and still returns `validScope` and `mismatches`. The preview reports
-a mismatch and opens no work. A client that accepts the valid subset may pass it
-directly as `reviewScope` in `begin_goals` without a second preview. Opening
-checks readiness, fingerprints, and batch fit again. A stale entry needs a fresh
-`goals({reviewPairs: [...]})` read. When the selection exceeds the batch budget,
-every selected ID is reported with `scope-does-not-fit` and the client chooses a
-smaller scope for a new request. All-invalid previews and batch-fit refusals omit
-`reviewEndpoints`.
+`mismatches` by goal with a machine-readable `reason`. For a partial preview,
+the individually eligible entries must fit together in one scheduler batch and
+within the serving's initial context budget, including loaded context, skills,
+and endpoint evidence. A fitting subset is returned as `validScope` with
+`reviewEndpoints` for those pairs, once per endpoint. The client can explicitly
+submit that subset as `reviewScope` without a second preview.
+
+If the eligible subset fails either fit check, the partial preview returns an
+empty `validScope` and the eligible IDs and fingerprints in `eligibleScope`.
+It reports `scope-does-not-fit` for those entries at their original request
+indices alongside the original per-entry reasons, in request order. The reply
+omits `reviewEndpoints`. The client explicitly chooses a smaller `reviewScope`
+from `eligibleScope`. An all-invalid preview also omits `reviewEndpoints`.
+
+Opening checks readiness, fingerprints, and fit again. An opening with
+per-entry mismatches returns the entries that passed individual validation in
+`validScope`. A stale entry needs a fresh `goals({reviewPairs: [...]})` read.
+When an otherwise valid selection fails to fit, every selected ID is reported
+with `scope-does-not-fit` and the client chooses a smaller scope for a new request.
 If the inputs move while the request is being checked, `review-snapshot-moved`
 leaves no work open. Retry the same scope to check each fingerprint again.
 
 Successful previews and openings return `reviewScope` and `reviewEndpoints`.
-The entries in `reviewScope` and `validScope` follow request order. The opening's
-`goals` rows follow the scheduler's batch order and may appear in a different
-order. Match `reviewScope[].goal` to `goals[].id` by goal ID.
+The entries in `reviewScope`, `validScope`, and `eligibleScope` follow request order.
+The opening's `goals` rows follow the scheduler's batch order and may appear in a
+different order. Match `reviewScope[].goal` to `goals[].id` by goal ID.
 An opening also returns the regular batch instructions. The endpoint dictionary
 replaces the endpoint copies in the instructions' loaded context. Each entry in
 `reviewScope` refers to its endpoints

@@ -12,6 +12,8 @@ pub(super) fn exact_call(params: &Value) -> bool {
 
 #[derive(serde::Serialize)]
 pub(super) struct ReviewPair<'a> {
+    #[serde(skip)]
+    index: usize,
     goal: &'a str,
     fingerprint: String,
 }
@@ -114,14 +116,6 @@ impl McpServer {
             ..
         } = self.review_snapshot()?;
         let review = select(&store, &board, &project, pairs, Some(self.context_budget))?;
-        let goals: Vec<Goal> = review
-            .batch
-            .goals
-            .iter()
-            .filter_map(|id| board.goal(id))
-            .cloned()
-            .collect();
-        review.initial_context(&store, &goals, self.context_budget)?;
         Ok(json!({"reviewScope": review.scope, "reviewEndpoints": review.endpoints}))
     }
 }
@@ -195,6 +189,25 @@ fn does_not_fit(scope: &[ReviewPair<'_>]) -> Value {
         .map(|pair| json!({"goal":pair.goal,"reason":"scope-does-not-fit"}))
         .collect();
     json!({"error":{"rule":"review-scope-mismatch","message":"the selected pairs do not fit one scheduled batch"},"mismatches":mismatches,"validScope":[]})
+}
+
+fn scope_mismatch(mut mismatches: Vec<Value>, valid: &[ReviewPair<'_>]) -> Value {
+    mismatches.sort_by_key(|row| row["index"].as_u64());
+    json!({"error":{"rule":"review-scope-mismatch","message":"one or more requested pairs could not be selected"},"mismatches":mismatches,"validScope":valid})
+}
+
+fn preview_does_not_fit(mut mismatches: Vec<Value>, eligible: &[ReviewPair<'_>]) -> Value {
+    mismatches.extend(
+        eligible
+            .iter()
+            .map(|pair| json!({"index":pair.index,"goal":pair.goal,"reason":"scope-does-not-fit"})),
+    );
+    let mut error = scope_mismatch(mismatches, &[]);
+    error["error"]["message"] = json!(
+        "The eligible pairs do not fit together. Explicitly choose a smaller scope from eligibleScope."
+    );
+    error["eligibleScope"] = json!(eligible);
+    error
 }
 
 pub(super) fn select<'a>(
@@ -323,19 +336,15 @@ pub(super) fn select<'a>(
         if supplied.is_some_and(|hash| hash != fingerprint) {
             mismatches.push(json!({"index":index,"goal":goal,"reason":"stale-evidence"}));
         } else {
-            scope.push(ReviewPair { goal, fingerprint });
+            scope.push(ReviewPair {
+                index,
+                goal,
+                fingerprint,
+            });
         }
     }
-    if !mismatches.is_empty() {
-        mismatches.sort_by_key(|row| row["index"].as_u64());
-        let mut error = json!({"error":{"rule":"review-scope-mismatch","message":"one or more requested pairs could not be selected"},"mismatches":mismatches,"validScope":scope});
-        // Preview has no supplied fingerprints, so every collected endpoint belongs to validScope.
-        if !scope.is_empty()
-            && preview_budget.is_some_and(|budget| evidence_bytes(&scope, &endpoints) <= budget)
-        {
-            error["reviewEndpoints"] = json!(endpoints);
-        }
-        return Err(error);
+    if !mismatches.is_empty() && (opening || scope.is_empty()) {
+        return Err(scope_mismatch(mismatches, &scope));
     }
 
     let ready = scope
@@ -344,11 +353,39 @@ pub(super) fn select<'a>(
         .collect();
     let mut batches = board.pack_ready(store, project, ready);
     if batches.len() != 1 || batches[0].goals.len() != scope.len() {
-        return Err(does_not_fit(&scope));
+        return Err(if mismatches.is_empty() {
+            does_not_fit(&scope)
+        } else {
+            preview_does_not_fit(mismatches, &scope)
+        });
     }
-    Ok(ReviewSelection {
+    let review = ReviewSelection {
         batch: batches.remove(0),
         scope,
         endpoints,
-    })
+    };
+    if let Some(budget) = preview_budget {
+        let goals: Vec<Goal> = review
+            .batch
+            .goals
+            .iter()
+            .filter_map(|id| board.goal(id))
+            .cloned()
+            .collect();
+        if let Err(error) = review.initial_context(store, &goals, budget) {
+            return Err(if mismatches.is_empty() {
+                error
+            } else {
+                preview_does_not_fit(mismatches, &review.scope)
+            });
+        }
+    }
+    if mismatches.is_empty() {
+        Ok(review)
+    } else {
+        // Preview has no supplied fingerprints, so the endpoints belong to this subset.
+        let mut error = scope_mismatch(mismatches, &review.scope);
+        error["reviewEndpoints"] = json!(review.endpoints);
+        Err(error)
+    }
 }

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-5afv~req:sessions-generation-sessions-vt27
+verdict: consistent
+statements:
+  req:sessions-5afv: 11661f0f152bb520
+  req:sessions-generation-sessions-vt27: 0038f59ac58e4575

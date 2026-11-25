@@ -1029,3 +1029,9 @@ Split View had separate exact sources for inspecting selected input and listing 
 Recorded 52 ACP verdicts, including all 16 ready comparisons involving the corrected Answer requirements. The opening overlapped a separate Engine stage with disjoint endpoints. Preview took 12.59 s, opening 11.37 s, and settlement 0.34 s without contention warnings. The 27.66 s checkpoint preserved all 17,577 prior graph, source, and ledger hashes with exactly 52 additions. It spent 12.84 s building the post-commit board and 19.89 s holding the open-work lock. The nine held overlaps remain untouched.
 
 The g839 board exposed 1,758 ready pairs and 13 entity reviews, with zero failed or parked. The ready endpoints' waiting counts summed to 1,241. Each waiting comparison contributes to one or two such endpoints, giving 621–1,241 additional waiting pairs on that snapshot. Sent this measurement and the g837 same-commit lookalike verification to the Feedback agent.
+
+### Generation 841
+
+Recorded 49 Session and Review judgments. The Project Settings comparison confirmed that the deliverable exclusion and the Jazyk output-directory exclusion are independent. Preview took 14.38 s, opening 11.20 s, settlement 0.32 s, and readback 0.18 s. The 26.26 s checkpoint rebased from g839 and became durable in 9.00 s. Exactly 49 records were added, with all prior bytes retained and no overwrites or notices. The server spent 10.71 s building the post-commit board and 17.75 s holding the open-work lock.
+
+The committed Split View correction at g839 returned six pair hints in `opens`, while the immediate g839 board showed four ready comparisons, of which three matched. Sent the exact IDs and raw responses to the Feedback agent. The stage-time preview uses the old statement's neighbors and precedes the board's pair-cap calculation. Workers use the current board or exact scope validation for dispatch.

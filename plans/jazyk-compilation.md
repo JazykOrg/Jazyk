@@ -1015,3 +1015,7 @@ Recorded 47 Project Settings and Reconcile comparisons. The g834 exact scope reo
 ### Generation 837
 
 Reviewed Compile Goal and Documentation. Two quoted requirements now reference Documentation as a secondary entity, and four incidental mentions are recorded as word matches. The DocsGen concept remains separate from Documentation. Its decision score changed from 0.56 to 0.55 using the mention documents added in the same commit, as predicted by the pinned scoring repair. Named opening took 31.63 s while the independent Engine scope was staging. The 24.43 s checkpoint rebased from g835 with no overwrites or conflicts. Verified six expected graph files and all 13,718 other decision hashes. Diagram, Document Set, and Entity remain open.
+
+### Generation 838
+
+Clarified the existing section-trigger requirement, `nzzt`, against its original exact quote. It now records the stale and pending anchor distinctions, the finding's `detail.anchors`, and the own-body and `change.unprocessed` details of the coverage trigger. Kept `9bfg` as the independent rule that unprocessed coverage derives reconciliation without a separate finding. Source prose and implementation already agree. The 9.16 s MCP update preserved the requirement ID, quote, and entities. Verified exactly 13 related pair decisions and the Compile Goal entity review expired. The Reconciler review was already open.

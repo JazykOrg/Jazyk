@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:reconcile-section-created-when-nzzt~req:reconcile-section-gate-n7y0
-verdict: consistent
-statements:
-  req:reconcile-section-created-when-nzzt: b1d713a5b58e7065
-  req:reconcile-section-gate-n7y0: 21034264e8bcef22

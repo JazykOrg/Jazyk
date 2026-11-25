@@ -5,6 +5,7 @@ statement: Graph checks observe resolved node existence, entity names and attrib
 entities:
 - ent:benchmark
 - ent:relationship
+- ent:entity
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/checks

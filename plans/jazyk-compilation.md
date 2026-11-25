@@ -1665,3 +1665,7 @@ Recorded 11 ACP, Answer and Control judgments against 18 exact requirements and 
 ### Generation 995
 
 Reviewed Requirement and Statement against 173 exact quote entries. Added four secondary Requirement references for binding intake, criterion rows and lifecycle invalidation, and one Statement reference for derived criterion staleness. Added two Requirement and five Statement word-only exclusions, preserving existing exclusions. The scheduler renumbered the unchanged two-goal roster, so the original receipt and exact recorded hints were verified before marking both reviews. The checkpoint preserved all 16,216 prior pair verdicts and reported no conflict or overwrite.
+
+### Generation 996
+
+Reviewed Compile Goal, Entity and Graph Store against 581 exact quote entries. Added two secondary Entity references for benchmark entity evidence and the containment consistency invariant. Added four word-only exclusions for fixture, output, metric and criterion contexts. The current hashes and complete same-owner roster were verified. The checkpoint preserved all 16,216 prior pair verdicts and reported no conflict or overwrite.

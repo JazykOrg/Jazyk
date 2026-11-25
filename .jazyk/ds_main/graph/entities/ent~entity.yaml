@@ -11,6 +11,10 @@ not_about:
 - req:bind-what-the-model-sees-82gv
 - req:bind-when-binding-runs-wec7
 - req:cases-case-format-a590
+- req:cases-derived-goals-twy1
+- req:cli-jazyk-docsgen-f49h
+- req:cli-jazyk-status-k5ba
+- req:compilation-checks-fq08
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

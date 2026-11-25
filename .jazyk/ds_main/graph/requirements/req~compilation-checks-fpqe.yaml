@@ -5,6 +5,7 @@ statement: Containment mismatch warns when a composition part has a parent in a 
 entities:
 - ent:build
 - ent:diagnostic
+- ent:entity
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks

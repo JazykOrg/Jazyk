@@ -1709,3 +1709,7 @@ Placed the exact scheduler quote on the existing requirement. The quote preserve
 ### Generation 1006
 
 Placed both exact Compilation quotes. The cone readiness requirement remains queued for reevaluation. The scheduler trace requirement retains its statement and exact supporting context. The checkpoint preserved all 16,338 pair verdicts.
+
+### Generation 1007
+
+Placed the exact GC Goals quote on the existing Graph Store requirement. Its current statement refers to the target cone, and its revised source links the canonical gate. The checkpoint preserved all 16,338 pair verdicts.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pair-ranking-compare-review-9m4g~req:pair-ranking-compare-review-sdy3
+verdict: consistent
+statements:
+  req:pair-ranking-compare-review-9m4g: 0e81dee03911e6ce
+  req:pair-ranking-compare-review-sdy3: e77520df16492eb7

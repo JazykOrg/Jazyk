@@ -916,4 +916,8 @@ The validated Gen test-evidence source was signed as `d4faa5e4` in the isolated 
 
 ### Generation 814
 
-Reviewed CLI and Compiler in a five-goal batch. Verified nine exact secondary references and three incidental word-match exclusions, with two entity updates and two review records. Diagram, Document Set, and Documentation remain open. Opening took 11.53 s, durable readback 0.20 s, and checkpoint 34.41 s after a clean rebase from g812. Verified 13 expected changed paths and all 13,155 prior decisions unchanged. The 131 MiB opening journal compacted to 1,281 bytes on completion.
+Reviewed CLI and Compiler in a five-goal batch. Verified nine exact secondary references and three incidental word-match exclusions, with two entity updates and two review records. Diagram, Document Set, and Documentation remain open. Opening took 11.53 s, durable readback 0.20 s, and checkpoint 34.41 s after a clean rebase from g812. Verified 13 expected changed paths and all 13,155 prior decisions unchanged. The 131,320,135-byte opening journal compacted to 1,281 bytes on completion.
+
+### Generation 815
+
+Recorded 57 Benchmark Ranking, Placement, and Settings judgments after auditing 64 comparisons and 73 exact quotes. Seven substantive overlaps remain open. Offline dispatch excluded all peer-staged IDs and reserved write endpoints before reading evidence. The exact preview took 12.98 s, opening 16.00 s, settlement 0.33 s, and initial readback 0.18 s. The 34.26 s checkpoint produced exactly 57 new decisions and no tracked graph, source, or ledger changes and reported no overwrite or notice.

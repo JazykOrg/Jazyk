@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pm-diagnostics-as-a-review-queue-m945~req:relationship-recompute-g298
+verdict: consistent
+statements:
+  req:pm-diagnostics-as-a-review-queue-m945: c375b57f248459ae
+  req:relationship-recompute-g298: 2a356fccadabb020

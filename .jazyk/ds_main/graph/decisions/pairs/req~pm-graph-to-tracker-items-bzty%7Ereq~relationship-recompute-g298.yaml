@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:pm-graph-to-tracker-items-bzty~req:relationship-recompute-g298
+verdict: consistent
+statements:
+  req:pm-graph-to-tracker-items-bzty: 0a0959e55a5e1e89
+  req:relationship-recompute-g298: 2a356fccadabb020

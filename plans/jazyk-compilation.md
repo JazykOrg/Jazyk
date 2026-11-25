@@ -681,3 +681,7 @@ Consolidated `0e7f` into `614v` for per-set output and separate logs, and `14jb`
 ### Generation 758
 
 Recorded 55 Diagnostic and Diagram judgments on the combined binary, with 11 substantive overlaps held. The exact preview admitted 61 source-backed endpoints in 10.00 s, opening took 10.07 s, and settlement took 0.31 s. The 22.14 s checkpoint saved exactly the 55 new verdict shards and preserved every existing graph file without an overwrite or notice. Three other disjoint workers staged in the same wave, with commit calls serialized.
+
+### Generation 759
+
+Recorded 52 Graph Store pair judgments after verifying 69 endpoints and excluding seven holds. Kept the decision-retention duplicate and its endpoints outside the scope. Preview took 10.36 s, opening 10.29 s, settlement 0.39 s, and checkpoint 25.66 s. The g757 changes replayed without overwrites or notices and preserved every prior file.

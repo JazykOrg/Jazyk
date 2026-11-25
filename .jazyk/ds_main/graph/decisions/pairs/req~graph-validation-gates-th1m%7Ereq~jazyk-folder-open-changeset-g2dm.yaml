@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-th1m~req:jazyk-folder-open-changeset-g2dm
+verdict: consistent
+statements:
+  req:graph-validation-gates-th1m: b653342ddde2fae6
+  req:jazyk-folder-open-changeset-g2dm: 6a02ba5fdb6c3f65

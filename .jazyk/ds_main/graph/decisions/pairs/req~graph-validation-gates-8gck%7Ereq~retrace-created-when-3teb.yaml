@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-8gck~req:retrace-created-when-3teb
+verdict: consistent
+statements:
+  req:graph-validation-gates-8gck: 059cf31ae5ceb2b7
+  req:retrace-created-when-3teb: c0ed1718fd2323e9

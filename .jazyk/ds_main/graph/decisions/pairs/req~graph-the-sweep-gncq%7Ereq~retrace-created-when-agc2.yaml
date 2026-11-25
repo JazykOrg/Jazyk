@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-gncq~req:retrace-created-when-agc2
+verdict: consistent
+statements:
+  req:graph-the-sweep-gncq: eeedafb55da5eb5f
+  req:retrace-created-when-agc2: f1172a9551bb8a1e

@@ -1897,3 +1897,7 @@ Reconciled 1 existing requirements in docs/compiler/model/diagnostic.md and rest
 ### Generation 1053
 
 Recorded 41 post-reconciliation cohort 1 judgments against 33 exact requirements. Rechecked exact current source evidence after restoring full coverage. Answer routing comparisons contributed to this cohort. The original sealed roster was preserved. Checkpoint took 35.48 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1054
+
+Recorded 30 post-reconciliation cohort 2 judgments against 33 exact requirements. Rechecked exact current source evidence after restoring full coverage. Graph and compiler comparisons contributed to this cohort. The original sealed roster was preserved. Checkpoint took 29.82 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

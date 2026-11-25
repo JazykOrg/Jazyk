@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:curate-view-6fwh~req:diagrams-rendering-beve
+verdict: consistent
+statements:
+  req:curate-view-6fwh: c484da89f310ac18
+  req:diagrams-rendering-beve: 90f61b90ddc6f89d

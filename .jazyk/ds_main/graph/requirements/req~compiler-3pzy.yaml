@@ -5,7 +5,11 @@ statement: The compiler maintains a persistent semantic graph reflecting project
 entities:
 - ent:compiler
 - ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler
   quote: The compiler maintains a persistent [semantic graph](./model.md) that mirrors the project's documentation.
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: The compiler maintains a persistent [semantic graph](./compiler/model.md) reconciled against the documentation.

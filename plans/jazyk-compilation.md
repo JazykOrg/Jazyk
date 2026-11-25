@@ -1407,3 +1407,7 @@ Recorded 54 Generation and Verify comparisons after checking 67 live requirement
 ### Generation 933
 
 Reviewed ACP Agent against 280 exact source quotes. Attached the embedded-agent startup and stdio requirement and recorded executor precedence as a word-match exclusion. Generation was deferred. The saved delta is the one reference edit, one entity exclusion, and one review record. All prior decisions stayed byte-identical.
+
+### Generation 934
+
+Consolidated duplicate requirements for the persistent semantic graph and the ratification proposal carried by derived or decreed facts. Kept the compiler's graph requirement as the survivor because Documentation's existing exclusion names that ID. The alternate direction would have left an absorbed ID in the exclusion list. Sent the exact case to the Feedback agent. Both survivors kept their statements and gained the other exact source quote and relevant references. The checkpoint added two redirects, retired five absorbed pair verdicts and three affected entity reviews, and kept all 15,345 surviving pair verdicts and the Documentation exclusion. No overwrite or notice was reported.

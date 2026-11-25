@@ -1793,3 +1793,7 @@ Recorded 35 compiler and benchmark scope judgments against 42 exact requirements
 ### Generation 1027
 
 Recorded 20 entity reference frontier judgments against 26 exact requirements. Twenty exact judgments shared one scope. The first settle call accepted nineteen. The worker fixed only the refused justification and verified all outcomes on the same durable receipt. The original sealed roster was preserved. Checkpoint took 39.32 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1028
+
+Consolidated six duplicate Benchmark, Binding and garbage collection requirements. The four revised survivors explicitly retain completed case execution, marked failures after done, sandbox-only writes and snippet flags, the stale-binding reason and evidence-only write scope. The GC overview keeper retained its wording. All exact sources and entity roles were preserved, six redirects were added, and the existing benchmark redirect was flattened. The checkpoint expired 89 decisions on rewritten or absorbed endpoints and 3 affected review records. All 16,470 surviving decision files were byte-identical. It took 46.46 s with no overwrite or conflict.

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:cli-jazyk-benchmark-3cf9~req:cli-jazyk-preview-xypr
-verdict: consistent
-statements:
-  req:cli-jazyk-benchmark-3cf9: a2cbd50cc2bfe051
-  req:cli-jazyk-preview-xypr: b3ee313c4b8f999b

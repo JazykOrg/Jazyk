@@ -8,3 +8,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/compile-and-garbage-collection
   quote: 'Garbage collection (GC) goals restructure and tidy: decoupling, splitting, combining.'
+- doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: GC goals restructure it ([`split-view`](./goals/split-view.md), [`abstract-entity`](./goals/abstract-entity.md), [`dedupe-candidates`](./goals/dedupe-candidates.md), and the rest).

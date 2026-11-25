@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-gate-7g28~req:bind-the-bind-goal-m6c9
-verdict: consistent
-statements:
-  req:bind-gate-7g28: d40ba785547994f2
-  req:bind-the-bind-goal-m6c9: b1c1e62aaaec71e0

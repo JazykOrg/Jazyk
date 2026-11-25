@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-gate-2ddn~req:bind-tools-kahc
-verdict: consistent
-statements:
-  req:bind-gate-2ddn: 8328261ba7de7753
-  req:bind-tools-kahc: bc7c043795711e5f

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-created-when-e68m~req:rejudge-pair-created-when-7vkc
+verdict: consistent
+statements:
+  req:bind-created-when-e68m: 7ccc52ca17b25e61
+  req:rejudge-pair-created-when-7vkc: 603c8ec70aea7006

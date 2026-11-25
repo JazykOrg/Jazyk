@@ -1785,3 +1785,7 @@ Recorded 35 compiler and reconciliation judgments against 41 exact requirements.
 ### Generation 1025
 
 Recorded 41 ACP and frontend judgments against 60 exact requirements. Two independently audited scopes reused the same proof for their shared endpoints and were admitted as one exact scope. The original sealed roster was preserved. Checkpoint took 48.77 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1026
+
+Recorded 35 compiler and benchmark scope judgments against 42 exact requirements. Combined the independently vetted engine and benchmark tasks after intersecting exact readiness and reserving peer endpoints. The original sealed roster was preserved. Checkpoint took 34.90 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

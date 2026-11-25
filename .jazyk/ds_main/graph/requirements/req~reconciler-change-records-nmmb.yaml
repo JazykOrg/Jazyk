@@ -7,4 +7,7 @@ entities:
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records
-  quote: '- One finding per kind and subject. Several findings on one target with the same goal kind fold into one goal whose `change` merges their details.'
+  quote: |-
+    - One finding per kind and subject, with one `threshold-crossed` finding per limit on
+      the subject. Several findings on one target with the same goal kind fold into one
+      goal whose `change` merges their details.

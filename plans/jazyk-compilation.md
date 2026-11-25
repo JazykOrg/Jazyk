@@ -1547,3 +1547,7 @@ Merged the signed threshold fix and alignment excerpt clarification from c611dc1
 ### Generation 966
 
 Released compilation for the three integrated documents. Intake opened exactly two placement goals and three section reconciliations. The first placement saved only the Graph, Reconciler, and MCP source records. It staged the exact revised finding-folding quote with reevaluation requested. No authored graph or decision file changed during intake.
+
+### Generation 967
+
+Placed the exact revised finding-folding quote on the existing Reconciler requirement. Its statement and references stayed intact. Source evidence invalidated the prior Reconciler review. The checkpoint preserved all 16,010 pair decisions and reported no overwrite or notice. MCP placement is next.

@@ -1093,3 +1093,7 @@ Placed the corrected Review Entity prompt quote on `gtzg`. The 45.38 s checkpoin
 ### Generation 855
 
 Placed the corrected Split View prompt quote on `7fga`. The 44.44 s checkpoint rebased from g852 and changed only the exact quote. All 13,758 pair decisions and every other decision remained unchanged. Release checking took 11.09 s and the post-commit board 13.13 s. No overwrite occurred.
+
+### Generation 856
+
+Placed the final Rejudge Pair prompt quote. The 55.35 s checkpoint became durable after 33.11 s and rebased from g853. It changed only the `69mv` quote, with all other graph fields and decisions intact. Release checking and post-commit board work took 12.69 s and 10.97 s. All 11 placements are now saved. Across the wave, the 14 anchors kept their requirement IDs and the 13,758 pair decision files remained unchanged.

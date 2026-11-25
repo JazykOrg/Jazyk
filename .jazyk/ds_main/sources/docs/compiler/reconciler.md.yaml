@@ -1151,6 +1151,10 @@ coverage:
     state: covered
     note: Quoted obligations cover deterministic reconciliation, its dirty inputs and goal representation. The YAML example illustrates goal shape.
     claimedBy: g78
+  /reconciler/goal-derivation/change-records:
+    state: covered
+    note: The exact quote covers the matching goal kind and target, continued applicability of the failure, retention of the finding, and the blocked board state.
+    claimedBy: g941
   /reconciler/goal-derivation/fan-out:
     state: covered
     note: Quoted claims cover the normative scheduling and goal catalog rules in the section.

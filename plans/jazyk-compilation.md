@@ -1439,3 +1439,7 @@ Released the Reconciler correction and verified intake changed only its Change r
 ### Generation 940
 
 Placed the corrected failed-goal quote under the current requirement ID. The quote changed and the Reconciler review expired because it includes that source evidence. The original statement and all four associated pair verdicts survived placement. The exact Change records reconciliation is ready.
+
+### Generation 941
+
+Reconciled the failed-goal summary in place and restored coverage for Change records. The requirement now blocks only a matching goal kind on its target while the failure applies. It keeps the exact source and entity references. The checkpoint expired exactly four decisions on the prior statement and preserved the other 15,447 pair judgments. It restored Tier 2 readiness without conflicts or overwrites.

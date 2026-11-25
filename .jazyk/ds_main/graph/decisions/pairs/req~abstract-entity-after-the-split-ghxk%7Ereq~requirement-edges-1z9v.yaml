@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-after-the-split-ghxk~req:requirement-edges-1z9v
+verdict: consistent
+statements:
+  req:abstract-entity-after-the-split-ghxk: 87ca8ed1037b574d
+  req:requirement-edges-1z9v: ba12ee2a07507e25

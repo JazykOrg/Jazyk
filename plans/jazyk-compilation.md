@@ -3021,3 +3021,7 @@ Retracted 26 formerly projected Jazyk mentions carried forward during the existi
 ### Archived Binary Document Proof
 
 Main excludes the completed standalone Binary Document Proof from its compile inputs. The evaluation file, fixture code, and link from Binary Documents remain available. Binary Documents defines the integrated reader, API, and original-byte release checks. The archived proof describes an earlier evaluation with its own acceptance rules and text-projection hashing. Before release, verified 15 exclusively proof-sourced requirements, with no linked criteria, views, diagnostics, redirects, or ledger entries. The surviving integrated requirement that cites the proof keeps its original anchor. Jazyk's normal input synchronization will account for the retired source and its incident judgments.
+
+### Generation 1339
+
+The compile release accepted the archival exclusion and batch opening advanced the local generation. The tracked source shard remained byte-identical. The version 7 synchronization path tries to remove the legacy `docs/` file, while the current store uses `sources/`. Publication compares the saved source inventory to the intended transaction. Abandoned the empty opening before staging any operation or verdict, verified the complete canonical inventory against the pre-release hashes, and restored the previous input rule. The proof stays in Main until Jazyk can retire its source safely. Sent the exact reproduction and both synchronization paths to the Feedback agent.

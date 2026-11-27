@@ -8,6 +8,6 @@ warnings = ["An em dash appears in prose. This documentation uses commas, period
 [[sets]]
 id = "ds_main"
 name = "Main"
-docs = ["docs/**/*.md", "!docs/TODO.md", "!docs/benchmark/cases/**", "!docs/benchmark/replays/**", "!docs/compiler/document-proof.md", "!docs/compiler/goals/prompts/**", "!docs/compiler/skills/**"]
+docs = ["docs/**/*.md", "!docs/TODO.md", "!docs/benchmark/cases/**", "!docs/benchmark/replays/**", "!docs/compiler/goals/prompts/**", "!docs/compiler/skills/**"]
 roots = ["docs/main.md"]
 source = ["bootstrap/**", "!bootstrap/example/**", "!bootstrap/vendor/**", "!bootstrap/VALIDATION.md", "docs/compiler/goals/prompts/**", "docs/compiler/skills/**", "runtime-worker/**", "npm/jazyk/**", "scripts/**", "site/**", ".github/workflows/**", "!**/__pycache__/**", "!**/.gradle/**", "!**/build/**", "!**/dist/**", "!bootstrap/editors/vscode/*.vsix", "!bootstrap/editors/vscode/out/**", "!bootstrap/editors/zed/extension.wasm"]

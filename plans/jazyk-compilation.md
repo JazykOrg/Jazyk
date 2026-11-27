@@ -2549,3 +2549,7 @@ Consolidated the exact set-output overview into the detailed store-layout requir
 ### Generation 1217
 
 Recorded 11 g1216-ready-wave judgments against 13 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.90 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1218
+
+Recorded 8 g1217-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.18 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

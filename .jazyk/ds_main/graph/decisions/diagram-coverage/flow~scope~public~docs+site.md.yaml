@@ -1,0 +1,86 @@
+id: flow:scope:public:docs/site.md
+boundary:
+  target: scope:public
+  parent: null
+  scope: null
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: scope:public
+family: flow
+candidates:
+  req:site-404-tsj7: 3d3ac14a2ee48f12
+  req:site-home-1xvr: 30fc21b5cd29d513
+  req:site-home-2mdg: 4da554f825dd4cdf
+  req:site-home-7pph: 6af9b3476f3ecc08
+  req:site-home-9y5s: e7e108e9f7f27b49
+  req:site-home-d5y5: 9dd0a533a93bc5a4
+  req:site-home-eh9f: ed0a624907940181
+  req:site-home-fryj: ea2303bec15a2600
+  req:site-home-h6dm: ac8c16923c6eb652
+  req:site-home-z3dx: 18443f18a1fbd6c8
+  req:site-hosting-0fkx: 2d454b9c31e08115
+  req:site-hosting-0xhx: 74ba680a36e42b97
+  req:site-hosting-7trp: bdca9750b4e49469
+  req:site-hosting-fnt9: 9a70dd5bfb42fef8
+  req:site-hosting-qvxh: 5c971176dde4bb31
+  req:site-hosting-tqqe: d0c1444d5fcc73be
+  req:site-native-downloads-pywp: 07ab398e3802a5df
+  req:site-pages-bf8r: 91b93e7162e01436
+  req:site-schemas-1jqb: eb3199629b5e97fe
+  req:site-schemas-40cp: f8d243d34b0f0a2d
+  req:site-schemas-5016: 97dbe22e07347624
+  req:site-schemas-5n9n: 8fa05a410cff9cde
+  req:site-schemas-9xcb: dbfde7e08276a3fe
+  req:site-style-kh8n: f5d20b4e3519e0c3
+  req:site-style-mhk2: b3809c6b0c3b2858
+  req:site-style-q8fv: ac92d6d89b415f07
+  req:site-the-editor-2ye9: 33c4a56cb9f10a8c
+  req:site-the-editor-8mz7: 8b0032f2768f163c
+  req:site-the-editor-y5g6: 8ceab1a6b724c2e6
+  req:site-tnnn: 99923807524ce0f6
+kinds:
+- activity
+- sequence
+- communication
+count: 30
+soft: 3
+hard: 11
+reason: This document combines site content, DNS and hosting configuration, editor ownership, deployment and schema publication. The deploy sequence is local to that operation, while the new when clauses are independent checks, so a document-wide process diagram would imply unsupported links.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:site-404-tsj7
+    - req:site-home-1xvr
+    - req:site-home-2mdg
+    - req:site-home-7pph
+    - req:site-home-9y5s
+    - req:site-home-d5y5
+    - req:site-home-eh9f
+    - req:site-home-fryj
+    - req:site-home-h6dm
+    - req:site-home-z3dx
+    - req:site-hosting-0fkx
+    - req:site-hosting-0xhx
+    - req:site-hosting-7trp
+    - req:site-hosting-fnt9
+    - req:site-hosting-qvxh
+    - req:site-hosting-tqqe
+    - req:site-native-downloads-pywp
+    - req:site-pages-bf8r
+    - req:site-schemas-1jqb
+    - req:site-schemas-40cp
+    - req:site-schemas-5016
+    - req:site-schemas-5n9n
+    - req:site-schemas-9xcb
+    - req:site-style-kh8n
+    - req:site-style-mhk2
+    - req:site-style-q8fv
+    - req:site-the-editor-2ye9
+    - req:site-the-editor-8mz7
+    - req:site-the-editor-y5g6
+    - req:site-tnnn
+    reasoning: This document combines site content, DNS and hosting configuration, editor ownership, deployment and schema publication. The deploy sequence is local to that operation, while the new when clauses are independent checks, so a document-wide process diagram would imply unsupported links.

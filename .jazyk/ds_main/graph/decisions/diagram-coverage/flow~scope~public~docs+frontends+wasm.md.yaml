@@ -1,0 +1,162 @@
+id: flow:scope:public:docs/frontends/wasm.md
+boundary:
+  target: scope:public
+  parent: null
+  scope: null
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: scope:public
+family: flow
+candidates:
+  req:wasm-1wrj: a86b8bc041da3d11
+  req:wasm-additional-model-wire-7j56: 0079d3c14b3e4e52
+  req:wasm-building-4c6y: fe5b368e784cbe75
+  req:wasm-chat-14zm: cb1938b81908d416
+  req:wasm-chat-156m: 619957a899c9b6ca
+  req:wasm-chat-3tt1: 6655f83b0389c7e5
+  req:wasm-chat-6965: 5d4bfb05034c0935
+  req:wasm-chat-d0kn: 9c54688eb744c04b
+  req:wasm-chat-d47e: b1d0e2dbe520212c
+  req:wasm-chat-hh7x: 23e60043c0331ba5
+  req:wasm-chat-ny1f: 271087ad79a2736e
+  req:wasm-chat-t5qt: ff14fc285a0fc659
+  req:wasm-chat-x00n: 848d560468517c4c
+  req:wasm-chat-y70w: 00dcff0422aeb5ee
+  req:wasm-chat-yep9: e685762e5ab4afa0
+  req:wasm-chat-zytm: 264230c0b5709285
+  req:wasm-current-chat-instructions-tj4j: f3971ef0dbd782e4
+  req:wasm-diagrams-s1vn: 2f51475b52a442c5
+  req:wasm-diagrams-xxtd: 6f062f048192728b
+  req:wasm-document-set-chat-actions-8c4p: 91a9296172c9df7c
+  req:wasm-filesystem-2a31: 989cbd961d537b5c
+  req:wasm-filesystem-9rjp: efdb97275e95d4a2
+  req:wasm-filesystem-gz2t: ac36f0bed25dfa4f
+  req:wasm-filesystem-q9tx: 5c77958ee374a0f6
+  req:wasm-filesystem-w3r1: a7515838a5ac088a
+  req:wasm-filesystem-zpyp: 42b3d7022eac1803
+  req:wasm-gaph: dded061d32e12bcb
+  req:wasm-one-api-two-transports-5agj: d1dd27cc411fa971
+  req:wasm-one-api-two-transports-dy8t: 46f12093a575d856
+  req:wasm-one-api-two-transports-ws6q: ed4a2e2fa6a594df
+  req:wasm-open-work-persistence-7y2g: 00b09aa60cdbd37b
+  req:wasm-open-work-persistence-g874: 8b7ed5f54d1c856e
+  req:wasm-serving-8tjy: 62885e860b004db4
+  req:wasm-serving-efva: 090726673ddf075f
+  req:wasm-sessions-b3ap: f19502691e4eb070
+  req:wasm-sessions-j8ca: 6e80b72f27f77ce3
+  req:wasm-steering-and-conversation-9443: 776f26638a82386d
+  req:wasm-steering-and-conversation-9s1g: 9ee47e3e965a33df
+  req:wasm-steering-and-conversation-hr0h: 98be8cf00754d23e
+  req:wasm-steering-and-conversation-qvv6: d4a13d3050b37efb
+  req:wasm-stopping-builds-qsmr: dbb7f85b84a54ea1
+  req:wasm-symlink-entries-1tg1: bde0092c8b51061c
+  req:wasm-symlink-entries-6t37: e30bf59b98c3b5d7
+  req:wasm-symlink-entries-h84y: c5f6108ab41c0c45
+  req:wasm-the-inbox-f4pj: 1d2b3417288215c1
+  req:wasm-the-inbox-fehc: 82a87bb5089081d2
+  req:wasm-the-inbox-jma3: 81dc921b447b50c8
+  req:wasm-the-inbox-kph3: c939d2c6c08db335
+  req:wasm-the-inbox-sjmp: bd90eb936f11283d
+  req:wasm-the-model-0q6a: 356eb8d0640c8a12
+  req:wasm-the-model-a6j3: 15a937d462294ce5
+  req:wasm-the-model-m7r7: b840ff047588e12d
+  req:wasm-the-product-00ah: 937cb81dd4182a0c
+  req:wasm-the-product-bsfe: 83e46570ea5b9ea8
+  req:wasm-the-product-c28f: e08a1e3a8e1dc3dc
+  req:wasm-the-product-s4rz: 0f0d2f663e324705
+  req:wasm-the-product-tv2k: d819a6e8d9f89797
+  req:wasm-the-seams-8bs9: 560d6786e01ccbd3
+  req:wasm-the-seams-khx3: ecff3e399c69395c
+  req:wasm-the-seams-ream: 8b1138b83fe91756
+  req:wasm-the-trace-8ef5: ca286819baec9dc0
+  req:wasm-the-trace-p7w5: de769fd8ac287b71
+  req:wasm-what-a-tab-does-not-do-7qd5: dc56939a846c49e2
+  req:wasm-what-a-tab-does-not-do-r3zq: ac4fa76c5da20064
+  req:wasm-what-a-tab-does-not-do-tj4d: e818afe870af8f36
+  req:wasm-workflow-modes-in-a-tab-6r3b: 32ab7d6c3ee95894
+  req:wasm-workflow-modes-in-a-tab-f6a8: 379e95c1dc60f423
+  req:wasm-workflow-modes-in-a-tab-s5af: 1467394ebcc66ff4
+kinds:
+- activity
+- sequence
+- communication
+count: 68
+soft: 3
+hard: 11
+reason: This document combines independent browser transport, chat, persistence, host, rendering, filesystem and product contracts. Local chat and Inbox lifecycle examples do not establish a single process spanning this candidate set, and the new when clauses are observation setups.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:wasm-1wrj
+    - req:wasm-additional-model-wire-7j56
+    - req:wasm-building-4c6y
+    - req:wasm-chat-14zm
+    - req:wasm-chat-156m
+    - req:wasm-chat-3tt1
+    - req:wasm-chat-6965
+    - req:wasm-chat-d0kn
+    - req:wasm-chat-d47e
+    - req:wasm-chat-hh7x
+    - req:wasm-chat-ny1f
+    - req:wasm-chat-t5qt
+    - req:wasm-chat-x00n
+    - req:wasm-chat-y70w
+    - req:wasm-chat-yep9
+    - req:wasm-chat-zytm
+    - req:wasm-current-chat-instructions-tj4j
+    - req:wasm-diagrams-s1vn
+    - req:wasm-diagrams-xxtd
+    - req:wasm-document-set-chat-actions-8c4p
+    - req:wasm-filesystem-2a31
+    - req:wasm-filesystem-9rjp
+    - req:wasm-filesystem-gz2t
+    - req:wasm-filesystem-q9tx
+    - req:wasm-filesystem-w3r1
+    - req:wasm-filesystem-zpyp
+    - req:wasm-gaph
+    - req:wasm-one-api-two-transports-5agj
+    - req:wasm-one-api-two-transports-dy8t
+    - req:wasm-one-api-two-transports-ws6q
+    - req:wasm-open-work-persistence-7y2g
+    - req:wasm-open-work-persistence-g874
+    - req:wasm-serving-8tjy
+    - req:wasm-serving-efva
+    - req:wasm-sessions-b3ap
+    - req:wasm-sessions-j8ca
+    - req:wasm-steering-and-conversation-9443
+    - req:wasm-steering-and-conversation-9s1g
+    - req:wasm-steering-and-conversation-hr0h
+    - req:wasm-steering-and-conversation-qvv6
+    - req:wasm-stopping-builds-qsmr
+    - req:wasm-symlink-entries-1tg1
+    - req:wasm-symlink-entries-6t37
+    - req:wasm-symlink-entries-h84y
+    - req:wasm-the-inbox-f4pj
+    - req:wasm-the-inbox-fehc
+    - req:wasm-the-inbox-jma3
+    - req:wasm-the-inbox-kph3
+    - req:wasm-the-inbox-sjmp
+    - req:wasm-the-model-0q6a
+    - req:wasm-the-model-a6j3
+    - req:wasm-the-model-m7r7
+    - req:wasm-the-product-00ah
+    - req:wasm-the-product-bsfe
+    - req:wasm-the-product-c28f
+    - req:wasm-the-product-s4rz
+    - req:wasm-the-product-tv2k
+    - req:wasm-the-seams-8bs9
+    - req:wasm-the-seams-khx3
+    - req:wasm-the-seams-ream
+    - req:wasm-the-trace-8ef5
+    - req:wasm-the-trace-p7w5
+    - req:wasm-what-a-tab-does-not-do-7qd5
+    - req:wasm-what-a-tab-does-not-do-r3zq
+    - req:wasm-what-a-tab-does-not-do-tj4d
+    - req:wasm-workflow-modes-in-a-tab-6r3b
+    - req:wasm-workflow-modes-in-a-tab-f6a8
+    - req:wasm-workflow-modes-in-a-tab-s5af
+    reasoning: This document combines independent browser transport, chat, persistence, host, rendering, filesystem and product contracts. Local chat and Inbox lifecycle examples do not establish a single process spanning this candidate set, and the new when clauses are observation setups.

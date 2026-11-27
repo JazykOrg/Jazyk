@@ -2397,3 +2397,7 @@ Reviewed three mandatory heuristic flow findings covering 50 requirements across
 ### Generation 1179
 
 Recorded 98 quote-backed criteria across 98 requirements and 2 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 43.53 s with 1166.20 MB of open journal. Existing test assertion candidates remain available for later binding and were not executed in this work.
+
+### Generation 1180
+
+Reviewed 2 exact heuristic flow findings. This document combines independent browser transport, chat, persistence, host, rendering, filesystem and product contracts. Local chat and Inbox lifecycle examples do not establish a single process spanning this candidate set, and the new when clauses are observation setups. This document combines site content, DNS and hosting configuration, editor ownership, deployment and schema publication. The deploy sequence is local to that operation, while the new when clauses are independent checks, so a document-wide process diagram would imply unsupported links. Saved current area and candidate hashes. Verified each decision and preserved every prior canonical file. 5 unrelated optional goals were left open.

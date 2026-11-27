@@ -2997,3 +2997,7 @@ The existing Language Server commands already use shared preview and revision-ch
 ### Generation 1333
 
 Recorded 8 g1332-b1332-1-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.14 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1334
+
+Reviewed ent:compile-goal, ent:decompilation, ent:frontends, ent:jazyk, ent:native-distribution after transferring exact operational and interface responsibilities. Added 0 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

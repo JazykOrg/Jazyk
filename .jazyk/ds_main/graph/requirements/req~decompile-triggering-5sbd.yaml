@@ -5,6 +5,7 @@ statement: The decompile CLI or GUI records a scope release and runs or dispatch
 entities:
 - ent:decompilation
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/consumers/decompile.md
   section: /decompilation/triggering

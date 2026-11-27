@@ -5,6 +5,7 @@ statement: A human diagnostic answer can arrive over LSP, Chat, GUI or CLI and i
 entities:
 - ent:diagnostic
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/answers

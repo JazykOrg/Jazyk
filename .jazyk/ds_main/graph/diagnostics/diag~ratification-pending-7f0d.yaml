@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-7f0d
+rule: ratification-pending
+severity: info
+subjects:
+- req:x-beya
+message: req:x-beya is derived and no document states it.
+reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/model.md#/model/node-kinds. (from ent:semantic-graph, ent:entity, ent:diagnostic, req:model-node-kinds-6rxe, req:model-node-kinds-xq9z, req:model-node-kinds-qjt1)
+prompt:
+  question: Should docs/compiler/model.md state it? "The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments."
+  options:
+  - label: Insert into docs/compiler/model.md /model/node-kinds
+    edit:
+      doc: docs/compiler/model.md
+      section: /model/node-kinds
+      old_text: ''
+      new_text: The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments.
+  - label: Retract
+    answer: retract
+  freeform: true

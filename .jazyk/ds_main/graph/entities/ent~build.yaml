@@ -19,7 +19,7 @@ not_about:
 - req:cli-jazyk-status-nsam
 - req:cli-jazyk-version-9gj9
 - req:cli-jazyk-watch-jcbw
-parent: ent:jazyk
+parent: ent:compiler
 mentions:
 - doc: docs/compiler/compilation.md
   section: /compilation

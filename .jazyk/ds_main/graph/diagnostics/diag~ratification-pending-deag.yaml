@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-deag
+rule: ratification-pending
+severity: info
+subjects:
+- req:x-qjmb
+message: req:x-qjmb is derived and no document states it.
+reasoning: Compiler and Compilation describe build as the compiler lifecycle on one document set. Ratify in docs/compiler/compilation.md#/compilation. (from ent:compiler, ent:build, req:compiler-3jfp, req:compilation-cb3z)
+prompt:
+  question: Should docs/compiler/compilation.md state it? "The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement."
+  options:
+  - label: Insert into docs/compiler/compilation.md /compilation
+    edit:
+      doc: docs/compiler/compilation.md
+      section: /compilation
+      old_text: ''
+      new_text: The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement.
+  - label: Retract
+    answer: retract
+  freeform: true

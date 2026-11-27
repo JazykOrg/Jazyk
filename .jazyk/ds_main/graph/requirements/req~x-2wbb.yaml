@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:x-2wbb
+statement: A build may contain a build selection that identifies the part of one document set whose goals the build runs.
+entities:
+- ent:build
+- ent:build-selection
+edges:
+- a: ent:build
+  b: ent:build-selection
+  type: composition
+provenance:
+  derived:
+    from:
+    - ent:build
+    - ent:build-selection
+    - req:compilation-selected-builds-7dtq
+    reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/compilation.md#/compilation/selected-builds.

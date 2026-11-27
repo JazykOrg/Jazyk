@@ -9,7 +9,7 @@ not_about:
 - req:bind-when-binding-runs-c7ed
 - req:cli-coding-agents-7ben
 - req:cli-coding-agents-fd4y
-parent: ent:jazyk
+parent: ent:build
 mentions:
 - doc: docs/compiler/compilation.md
   section: /compilation/selected-builds

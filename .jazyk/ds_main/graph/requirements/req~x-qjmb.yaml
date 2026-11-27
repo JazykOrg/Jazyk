@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:x-qjmb
+statement: The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement.
+entities:
+- ent:compiler
+- ent:build
+edges:
+- a: ent:compiler
+  b: ent:build
+  type: composition
+provenance:
+  derived:
+    from:
+    - ent:compiler
+    - ent:build
+    - req:compiler-3jfp
+    - req:compilation-cb3z
+    reasoning: Compiler and Compilation describe build as the compiler lifecycle on one document set. Ratify in docs/compiler/compilation.md#/compilation.

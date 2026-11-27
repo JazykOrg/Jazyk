@@ -1,0 +1,25 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:x-beya
+statement: The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments.
+entities:
+- ent:semantic-graph
+- ent:entity
+- ent:diagnostic
+edges:
+- a: ent:semantic-graph
+  b: ent:entity
+  type: composition
+- a: ent:semantic-graph
+  b: ent:diagnostic
+  type: composition
+provenance:
+  derived:
+    from:
+    - ent:semantic-graph
+    - ent:entity
+    - ent:diagnostic
+    - req:model-node-kinds-6rxe
+    - req:model-node-kinds-xq9z
+    - req:model-node-kinds-qjt1
+    reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/model.md#/model/node-kinds.

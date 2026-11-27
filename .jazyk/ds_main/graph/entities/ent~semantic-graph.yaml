@@ -4,7 +4,7 @@ id: ent:semantic-graph
 name: Semantic graph
 not_about:
 - req:pm-gwk0
-parent: ent:jazyk
+parent: ent:document-set
 mentions:
 - doc: docs/main.md
   section: /jazyk/how-it-works

@@ -2953,3 +2953,7 @@ Reviewed 1 exact heuristic flow findings. The candidates cover separate readines
 ### Generation 1323
 
 Placed set configuration and routing with Document Set and native editor routing with Language Server. Document Set crosses its soft limit and stays below its hard limit. Transferred 9 responsibilities. ent:document-set 47→54, ent:jazyk 228→219, ent:language-server 47→49. All statements and exact quotes are preserved. The root cap stays open. The writer carried 10 retired source projections, tracked for exact retraction.
+
+### Generation 1324
+
+Retracted 10 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

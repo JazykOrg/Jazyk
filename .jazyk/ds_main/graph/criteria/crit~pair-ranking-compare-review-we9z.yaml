@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-compare-review-we9z
+requirement: req:pair-ranking-compare-review-9m4g
+statement: Given the offline ranking evaluator receives frozen candidates and labels, multiple cutoffs and a time estimate, its JSON report compares the requested review budgets.
+given: Given the offline ranking evaluator receives frozen candidates and labels, multiple cutoffs and a time estimate,
+then: its JSON report compares the requested review budgets.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    python3 scripts/benchmark/pair-ranking.py evaluate candidates.jsonl \
+      --labels reviewed.jsonl --budget 5 --budget 20 --seconds-per-pair 30 \
+      > ranking-report.json

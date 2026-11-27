@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-gy09
+requirement: req:pair-ranking-28qx
+statement: Given the pair ranking evaluator is invoked under supported Python with valid frozen inputs, it writes the comparison JSON to stdout using standard-library dependencies.
+given: Given the pair ranking evaluator is invoked under supported Python with valid frozen inputs,
+then: it writes the comparison JSON to stdout using standard-library dependencies.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation
+  quote: |-
+    It runs locally with Python 3.9 or later and
+    the standard library. It reads the supplied exports and writes JSON to stdout.

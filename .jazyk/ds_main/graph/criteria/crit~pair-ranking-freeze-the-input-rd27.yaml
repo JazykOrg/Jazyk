@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-freeze-the-input-rd27
+requirement: req:pair-ranking-freeze-the-input-qfav
+statement: Given a candidate provides two valid IDs in reverse lexical order and their source paths, the evaluator builds a sorted pair key and derives the document relation from those paths.
+given: Given a candidate provides two valid IDs in reverse lexical order and their source paths,
+then: the evaluator builds a sorted pair key and derives the document relation from those paths.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/freeze-the-input
+  quote: |-
+    Each candidate has a nonnegative integer `score`, a `locality` category, and two
+    `sides`. Use stable, pre-review locality categories defined for the entire export,
+    such as `same-section`, `same-entity`, or `other`. Treat `locality` as a category
+    for sampling and interleaving, independent of the primary-document comparison.
+    Supply each side's requirement `id`, primary `doc`, `section`, `statement`, and
+    `quote`. Use JSON `null` for unavailable document, section, or quote evidence.
+    Use one consistent document path spelling. The evaluator derives `same-doc`,
+    `cross-doc`, or `unknown` from the two `doc` values. The pair key joins the sorted
+    requirement IDs with `~`.

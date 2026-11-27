@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:replays-replay-format-smwg
+requirement: req:replays-replay-format-amex
+statement: Given a case Markdown uses a named fenced YAML replay with a goal and fixture, the parser reads those fields under the case schema.
+given: Given a case Markdown uses a named fenced YAML replay with a goal and fixture,
+then: the parser reads those fields under the case schema.
+kind: positive
+source:
+  doc: docs/benchmark/replays.md
+  section: /replays/replay-format
+  quote: 'A replay file is a markdown file under [`replays/`](./replays) with an H1, a paragraph naming the finding it holds, and one or more fenced `yaml` blocks per [`case.schema.yaml`](./case.schema.yaml). A replay is a case with `steps`: - `name`, `description`, `goal`, `given`: as a [case](./cases.md#case-format). The fixture seeds the same sandbox, the goal derives or assembles the same way, and the session opens with the same prompt and the same loaded set a build''s session would.'

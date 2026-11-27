@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-freeze-the-input-ameg
+requirement: req:pair-ranking-freeze-the-input-d11w
+statement: Given a frozen export captures an unordered live pair, one UTF-8 JSON Lines record carries its score, locality, evidence, source revision and export method from that snapshot.
+given: Given a frozen export captures an unordered live pair,
+then: one UTF-8 JSON Lines record carries its score, locality, evidence, source revision and export method from that snapshot.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/freeze-the-input
+  quote: |-
+    Prepare a small UTF-8 JSON Lines export with one row per unordered pair of live
+    requirements. Take the score, locality, and evidence from the same pre-review
+    snapshot. Preserve the candidate list and both sides' evidence as they stood
+    before judging, merging, or editing either side. Keep the source revision and
+    export method with the dataset so the candidate set can be reproduced.

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pair-ranking-compare-review-2rj4
+requirement: req:pair-ranking-compare-review-r7j2
+statement: Given two ranking candidates have equal lexical score in the relevant ordering, pair ID breaks the tie and the result includes both input digests and orders up to the largest requested cutoff.
+given: Given two ranking candidates have equal lexical score in the relevant ordering,
+then: pair ID breaks the tie and the result includes both input digests and orders up to the largest requested cutoff.
+kind: positive
+source:
+  doc: docs/benchmark/pair-ranking.md
+  section: /offline-pair-ranking-evaluation/compare-review-budgets
+  quote: |-
+    The report includes both input digests and the ranked pair IDs through the
+    largest requested cutoff.
+
+    - `score-first` orders by descending lexical score, then pair ID.

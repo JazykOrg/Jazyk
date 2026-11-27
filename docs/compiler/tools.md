@@ -783,8 +783,8 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
 - `binding_tasks({entity?})` (rows sorted by entity with a `byEntity` count, since generation
   works per entity and a session once bound an entity's rows by hand to make its task
   useful): requirements owing a binding, the targets of the open
-  [`bind`](./goals/bind.md) goals, with a `reason` (`unbound`, `requirement-changed`,
-  `artifact-gone`). Deterministic; no model involved.
+  [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
+  [when binding runs](../consumers/bind.md#when-binding-runs).
 - `begin_binding({requirement})`: the package for one requirement: the instructions
   (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
   directions get a test, the two test kinds, falsifiability, the naming scheme), the

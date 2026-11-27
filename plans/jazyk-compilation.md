@@ -1925,3 +1925,7 @@ Recorded 28 resumed comparison cohort 2 judgments against 36 exact requirements.
 ### Generation 1060
 
 Recorded 27 resumed comparison cohort 3 judgments against 34 exact requirements. Rechecked the archived audit against the fresh board and unchanged exact endpoint evidence. Held substantive overlaps for separate review. The original sealed roster was preserved. Checkpoint took 17.01 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Binding reason documentation
+
+Compared the Binding goal and tool prose with the shared reason derivation in bind::pending. The Tools description now links to the complete consumer list. The goal names both criterion reasons, and the consumer description includes missing or invalid artifacts for programmatic and criteria tests. Saved all three edits using Jazyk document hash guards. The existing requirements retain their IDs; exact source placement and statement reconciliation follow the compile release.

@@ -182,9 +182,9 @@ by name; the board notices the gap, with the reason in the finding's `detail`:
   the recorded test judges a sentence the graph does not hold.
 - `criterion-unbound`: the requirement has a criterion without a recorded test.
 - `criterion-changed`: a criterion's statement hash differs from the hash saved with its test.
-- `artifact-gone`: the test artifact is gone from disk, or a programmatic artifact no
-  longer contains the declared test name (the test was renamed or deleted by hand).
-  Nothing judges the requirement, so the session searches for the test again.
+- `artifact-gone`: the saved test artifact is missing or fails its artifact checks.
+  A programmatic check can fail when its declared test name is absent. An LLM test
+  can fail criteria-file validation. The session searches for usable test evidence.
 - `source-selection-changed`: a recorded implementing file or deliverable test
   artifact left this set's current Source selection, including a file assigned to
   Documents by another set. Re-bind to allowed files or record no implementation.

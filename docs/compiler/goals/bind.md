@@ -30,7 +30,9 @@ disagree about a requirement, with the reason in `detail.reason`:
   new (an [adopted](../../consumers/bind.md#adoption) project).
 - `requirement-changed`: the row's `hashes.requirement` differs from the live
   statement hash. The recorded test judges a sentence the documents have dropped.
-- `artifact-gone`: the row's test artifact is missing from disk.
+- `criterion-unbound`: a criterion has no recorded test.
+- `criterion-changed`: a criterion's statement hash differs from the one recorded with its test.
+- `artifact-gone`: a recorded test artifact is missing or no longer satisfies its artifact checks.
 - `source-selection-changed`: a recorded implementing file or deliverable test
   artifact is outside current Source, including any set's Documents.
 

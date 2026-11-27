@@ -2633,3 +2633,7 @@ Placed 1 exact updated quote anchor(s) in `docs/compiler/project-settings.md` un
 ### Generation 1238
 
 Placed 1 exact updated quote anchor(s) in `docs/frontends/viewer.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1239
+
+Covered the revised Viewer section under its existing `75am` requirement ID. The exact Rendering clause covers links to entity cards and between renderings, plus the diagram card without an SVG. Only the source coverage record changed in this checkpoint.

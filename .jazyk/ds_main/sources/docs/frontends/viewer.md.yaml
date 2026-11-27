@@ -176,3 +176,7 @@ coverage:
     state: covered
     note: Quoted requirements cover the standalone offline viewer, graph layout and ledger-based verification overlay.
     claimedBy: g85
+  /viewer/what-it-shows:
+    state: covered
+    note: The exact rendering clause covers entity links, existing links to other renderings, and the offline card when its SVG is missing.
+    claimedBy: g1239

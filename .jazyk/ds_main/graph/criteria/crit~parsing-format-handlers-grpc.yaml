@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-grpc
+requirement: req:parsing-format-handlers-8yb0
+statement: For the planned custom handler capability, two projects with different registered handler lists each resolve only their own declarations for the same file format.
+kind: boundary
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Custom handlers per project are planned. The
+      configuration format is specified in
+      [project settings](./project-settings.md).

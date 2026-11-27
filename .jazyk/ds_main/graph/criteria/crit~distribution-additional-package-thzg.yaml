@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-thzg
+requirement: req:distribution-additional-package-4z1n
+statement: Inspect installed trees for the complete archive and sibling lib and PDFium notices. Check that Homebrew invokes the libexec binary and Scoop exposes a shim.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Homebrew and Scoop install the complete GitHub Release distribution, including PDFium and notices. Homebrew keeps it in `libexec`. A wrapper in `bin` executes the real binary so PDFium resolves beside it on macOS and Linux. Scoop creates a shim for the executable. Both retain `lib/` beside it.

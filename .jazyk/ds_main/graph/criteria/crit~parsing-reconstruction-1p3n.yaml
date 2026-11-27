@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-reconstruction-1p3n
+requirement: req:parsing-reconstruction-s9b7
+statement: Given a clean text document is reflected as stored raw sections and later reconstructed, the reconstructed bytes match the original source bytes.
+given: Given a clean text document is reflected as stored raw sections and later reconstructed,
+then: the reconstructed bytes match the original source bytes.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/reconstruction
+  quote: |-
+    `raw` is stored verbatim so documents can be rebuilt from the graph. Clean text formats
+    reconstruct byte-faithfully. Lossy formats (e.g. PDF) reconstruct approximately. This
+    keeps the graph a faithful mirror of the sources, not a summary of them.

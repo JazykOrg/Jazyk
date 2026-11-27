@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-versions-3frn
+requirement: req:distribution-versions-tcxe
+statement: Compare release, ahead-of-release and history-less builds. A release reports version alone and the ahead build reports known count and commit identity; unknown fields follow the documented omission and +unknown forms.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/versions
+  quote: 'A release build is the release number, e.g. `0.2.2`. - Any other build is unreleased: the last release before it, `+`, the commits since that release, and the commit. E.g. `0.2.2+31.ge0fff82` is 31 commits after `0.2.2`. - A build that cannot count those commits (a checkout without the release tags) omits the count: `0.2.2+ge0fff82`. - A build with no evidence of where it came from reads `0.2.2+unknown`.'

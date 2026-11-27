@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-restructuredtext-section-44mb
+requirement: req:parsing-restructuredtext-section-2xgy
+statement: Given an RST document includes a link and an image directive, the document link participates in scheduling while the image supplies asset context rather than a document scheduling edge.
+given: Given an RST document includes a link and an image directive,
+then: the document link participates in scheduling while the image supplies asset context rather than a document scheduling edge.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/restructuredtext-section-tree
+  quote: |-
+    Embedded document links and named targets feed document scheduling and missing
+    link checks. Image directives provide context to opaque inputs. Includes, raw
+    HTML execution, and project extensions are disabled. The grammar reads source
+    syntax without loading files or executing directives. Parser failures surface
+    as `parse-error`, retaining the previous section tree.

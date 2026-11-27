@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-cwte
+requirement: req:distribution-manual-releases-mhf8
+statement: Compare existing release hashes against a rebuilt payload and reject differing bytes. A simulated npm failure leaves GitHub archives available and reports a failed run; corrected bytes require a new version.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: A new build of an existing release must match its hashes. An npm failure leaves usable direct downloads and a failed workflow. Corrections require a new version.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-9k8p
+requirement: req:binary-documents-4w00
+statement: Given a profiled DOCX contains body paragraphs and table cells, projection exposes the paragraphs and cell text from the binary.
+given: Given a profiled DOCX contains body paragraphs and table cells,
+then: projection exposes the paragraphs and cell text from the binary.
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents
+  quote: The DOCX reader extracts body paragraphs and table-cell text. The PDF reader uses PDFium and records page rectangles. The [proof](document-proof.md) records the tested profile. Headers, notes, numbering, tracked revisions, OCR, and complex PDF reading order are not certified.

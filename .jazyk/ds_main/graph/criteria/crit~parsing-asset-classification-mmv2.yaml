@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-asset-classification-mmv2
+requirement: req:parsing-asset-classification-66n8
+statement: Given an asset's bytes change but its classification was already decided, the whole-file reconcile work reopens with the existing mode and identifies the byte change.
+given: Given an asset's bytes change but its classification was already decided,
+then: the whole-file reconcile work reopens with the existing mode and identifies the byte change.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    Byte changes retain the processing mode and reopen whole-file reconciliation.
+    Referring prose changes also reopen it. A model can reconsider the classification
+    without user configuration. An unchanged asset creates no work. A classification
+    reason appears in the whole-file envelope and in the tool response.

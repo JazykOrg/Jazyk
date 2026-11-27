@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-3t1b
+requirement: req:distribution-additional-package-taa7
+statement: Validate generated manifests against archive checksums and version-specific URLs. The Homebrew revision matches checked-in metadata and resets for the next version.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: '`scripts/release/package-managers.py` generates a Homebrew formula and Scoop manifest from a published release manifest. It verifies archive hashes against `SHA256SUMS` and pins versioned URLs. Homebrew package revisions come from `scripts/release/homebrew-revisions.json` and reset for each upstream version.'

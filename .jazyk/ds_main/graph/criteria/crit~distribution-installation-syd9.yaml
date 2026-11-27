@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-installation-syd9
+requirement: req:distribution-installation-5amy
+statement: Inspect npm engine metadata for Node 22 or newer and the package bin mapping for globally installed jazyk.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Run `npx -y jazyk` with Node.js 22 or newer. - Install with `npm install -g jazyk`, then run `jazyk`.

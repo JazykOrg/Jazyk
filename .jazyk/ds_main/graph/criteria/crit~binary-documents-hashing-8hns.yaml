@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-hashing-8hns
+requirement: req:binary-documents-hashing-p3bn
+statement: Given a formatting-only binary edit changes original bytes while leaving the extracted section tree equal, the original SHA-256 revision changes and no semantic section reconciliation is required.
+given: Given a formatting-only binary edit changes original bytes while leaving the extracted section tree equal,
+then: the original SHA-256 revision changes and no semantic section reconciliation is required.
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/hashing
+  quote: The compiler hashes original bytes for input dirtiness, release gates, and document status. File saves use the same SHA-256 revision. Extracted section hashes drive alignment. Formatting-only changes update the input inventory without forcing semantic reconciliation when the extracted sections are unchanged.

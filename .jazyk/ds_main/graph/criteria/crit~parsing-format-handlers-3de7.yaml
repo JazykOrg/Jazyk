@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-3de7
+requirement: req:parsing-format-handlers-pq43
+statement: Given an unknown-format blob is marked covered, the outcome names its selecting requirements rather than treating the format as a parsing error.
+given: Given an unknown-format blob is marked covered,
+then: the outcome names its selecting requirements rather than treating the format as a parsing error.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    `reconcile-section` compiles the whole blob. The model decides its role from the
+      referring documents and existing facts. A covered mark names requirements that
+      reference the input. An input with no stated obligation may be non-normative
+      with a specific justification. An unknown format alone is not a warning.

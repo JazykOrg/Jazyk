@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-asciidoc-section-tree-4t81
+requirement: req:parsing-asciidoc-section-tree-80qm
+statement: Given AsciiDoc has duplicate sibling headings, a listing block and a PlantUML block, projection gives the duplicate headings distinct references and produces code-block and diagram children.
+given: Given AsciiDoc has duplicate sibling headings, a listing block and a PlantUML block,
+then: projection gives the duplicate headings distinct references and produces code-block and diagram children.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/asciidoc-section-tree
+  quote: |-
+    Listing and literal blocks produce `code-block` children. A block styled
+    `plantuml`, `puml`, or `uml`, or starting with `@start`, produces a `diagram` child.
+    The parent retains the block text. Duplicate headings retain distinct references.
+    AsciiDoc `link:` and `xref:` document links feed the same scheduling and missing
+    link checks as Markdown links. Links and images provide context to opaque inputs.
+    AsciiDoc is prose for product overview and document role checks. Legacy underlined headings and extensions are not
+    part of this profile. Includes remain source text and never import other files.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-nr2z
+requirement: req:distribution-dmnd
+statement: Compare the checksum-verified native payloads packaged for GitHub and npm and confirm that npm also includes the Node launcher.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution
+  quote: The native channels contain the same native build. The npm package is a Node launcher.

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-references-wd5r
+requirement: req:parsing-references-ndpm
+statement: 'Given a selected document links to another document''s heading, the graph uses the relative document link for scheduling and addresses the heading as its file path plus # and internal reference.'
+given: Given a selected document links to another document's heading,
+then: 'the graph uses the relative document link for scheduling and addresses the heading as its file path plus # and internal reference.'
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/references
+  quote: |-
+    The full reference joins the document path and the internal reference with `#`.
+      E.g. `docs/cli.md#/cli/commands/compile`.
+    - Links between documents in the source (relative markdown links) are recorded and feed
+      the [reconciler's scheduling](./reconciler.md#scheduling) as the document link graph.

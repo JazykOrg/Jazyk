@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-npm-launcher-ebfr
+requirement: req:distribution-npm-launcher-2n0j
+statement: Feed a fixture child arguments, working directory, environment and streams. Compare observed values and exit or signal forwarding; launcher diagnostics stay on stderr.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/npm-launcher
+  quote: The child inherits arguments, working directory, environment and standard streams. Termination signals and exit status are forwarded. Launcher diagnostics use stderr. MCP and ACP stdout remains protocol data.

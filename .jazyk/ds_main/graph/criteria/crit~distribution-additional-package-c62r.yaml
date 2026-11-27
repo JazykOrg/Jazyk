@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-c62r
+requirement: req:distribution-additional-package-7tg3
+statement: Inspect Cargo builds with and without local Graphviz. The latter selects the default prebuilt library; for PDF input the Cargo binary uses external JAZYK_PDFIUM while the distributed archive carries PDFium.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: Graphviz uses the dependency's default prebuilt download when no local library is available. Cargo installs the executable only. For PDF input, install a compatible PDFium library and set `JAZYK_PDFIUM` to its path. Other input formats and diagram rendering do not require PDFium. Native archives include PDFium automatically.

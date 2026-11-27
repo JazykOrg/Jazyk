@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-4kfp
+requirement: req:distribution-manual-releases-w116
+statement: Inspect the publishing fixture's version tag target and asset manifest for archives, checksums, npm tarballs and release manifest from the validated commit.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: 'With `publish` enabled it calls two reusable workflows: - `release-github.yml` creates `v<version>` at the validated commit and publishes archives, checksums, npm tarballs and the manifest as release assets.'

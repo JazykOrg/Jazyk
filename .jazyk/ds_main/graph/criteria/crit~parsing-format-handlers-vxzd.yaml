@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-vxzd
+requirement: req:parsing-format-handlers-hja0
+statement: Given binary input without a handler is referenced by authored prose, its envelope reports relative path, byte size, SHA-256 and referrer, while requirement evidence quotes the referring prose.
+given: Given binary input without a handler is referenced by authored prose,
+then: its envelope reports relative path, byte size, SHA-256 and referrer, while requirement evidence quotes the referring prose.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    A blob section carries a compiler-generated envelope: project-relative path,
+      byte size, SHA-256, and incoming references with their surrounding document
+      sections. The envelope is context, never quoted source. Requirements about the
+      file quote the referring document. No fact may quote the envelope.

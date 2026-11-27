@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-asset-classification-yw4h
+requirement: req:parsing-asset-classification-x03d
+statement: Given a scoped reconciliation session classifies an eligible linked input against a stale byte hash, the tool refuses the classification instead of silently using the new bytes.
+given: Given a scoped reconciliation session classifies an eligible linked input against a stale byte hash,
+then: the tool refuses the classification instead of silently using the new bytes.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    A reconciliation session can classify its own document or a selected input linked
+    from its document. Conversational graph writes can classify selected inputs too.
+    Outside an open batch, chat commits the classification immediately without
+    `begin_goals` or a compile release. Inside a batch, classification stays staged
+    until that batch commits. The tool checks the current byte hash in both paths.
+    A parsing failure does not prevent
+    classification through referring prose or conversational tools.

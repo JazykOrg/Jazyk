@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-asset-classification-fnkz
+requirement: req:parsing-asset-classification-ztpp
+statement: Given an existing asset decision names a PDF that otherwise has a reader, classification bypasses text projection and the asset has one opaque section at /.
+given: Given an existing asset decision names a PDF that otherwise has a reader,
+then: classification bypasses text projection and the asset has one opaque section at /.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    Check the decision before invoking a format handler. An asset has one `blob`
+    section at `/`, even when its extension has a handler. Do not extract PDF text,
+    subsections, or quotes from an asset. Referring prose states its obligations.
+    The existing whole-file coverage and incoming-reference rules apply.

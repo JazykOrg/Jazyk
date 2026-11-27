@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-vbt6
+requirement: req:distribution-manual-releases-m305
+statement: In first-publication workflow configuration inspect the bootstrap credential and identity preflight before native build jobs and the later package publish authorization check.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: A first publication requires the bootstrap npm credential before any release builds start. The workflow checks its npm account identity up front. Package publish permission is checked during publication.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-manual-releases-1ewd
+requirement: req:distribution-manual-releases-n527
+statement: Inspect main release dispatch defaults and guard checks for manual master runs, matching Cargo manifest version, and publishing disabled by default.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/manual-releases
+  quote: '`.github/workflows/release.yml` accepts `workflow_dispatch` only, on `master`. Branch pushes and tag pushes do not publish. The version input must match `bootstrap/Cargo.toml`. The default run validates without publishing.'

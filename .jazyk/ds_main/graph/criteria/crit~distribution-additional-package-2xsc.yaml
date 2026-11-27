@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-2xsc
+requirement: req:distribution-additional-package-0581
+statement: Inspect an independent package retry against a published release. The workflow revision supplies metadata generation, the published commit supplies the source package, and the job validates source and generates manifests independently of npm.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: The `release-packages.yml` workflow validates source packages and generates package-manager metadata. Publication uses the existing published GitHub Release and its exact source commit. Metadata generation uses the workflow revision. Source packaging uses the published source commit. It can be retried independently of npm.

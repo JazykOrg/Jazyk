@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-czgg
+requirement: req:parsing-byxh
+statement: Given the same selected source bytes and handler settings are parsed twice, parsing returns the same section tree without an LLM call.
+given: Given the same selected source bytes and handler settings are parsed twice,
+then: parsing returns the same section tree without an LLM call.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing
+  quote: |-
+    Parsing turns a source document into a section tree. It is deterministic, format-specific
+    code. No LLM is involved. Parsing is the only stage that reads source files; everything
+    downstream works on sections in the [graph store](./graph.md#storage-layout),
+    including whole-file envelopes for opaque inputs.

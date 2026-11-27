@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-the-deterministic-pass-3zyk
+requirement: req:alignment-the-deterministic-pass-2yvv
+statement: Given an unchanged document and a section moved between two other documents without changing identity, the unchanged document bypasses matching and global alignment identifies the cross-document move.
+given: Given an unchanged document and a section moved between two other documents without changing identity,
+then: the unchanged document bypasses matching and global alignment identifies the cross-document move.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass
+  quote: |-
+    Inputs: every document's entry in `sources/` (its sections as the graph last reflected
+    them) and the fresh parse of every matched file, all documents at once. A document whose
+    content hash in `local/build.yaml` is unchanged drops out whole.
+    A section whose reference and identity (below) are unchanged drops out. Matching is global: a
+    section that left one file for another is a move, not a removal.

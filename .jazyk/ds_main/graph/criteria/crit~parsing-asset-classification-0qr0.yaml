@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-asset-classification-0qr0
+requirement: req:parsing-asset-classification-c0hp
+statement: Given quoted referring prose selects a supported UTF-8 asset whose local dependency links form a cycle, selection deduplicates the cycle and retains the original referrer, intermediate paths and byte hashes without projecting asset text as prose.
+given: Given quoted referring prose selects a supported UTF-8 asset whose local dependency links form a cycle,
+then: selection deduplicates the cycle and retains the original referrer, intermediate paths and byte hashes without projecting asset text as prose.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/asset-classification
+  quote: |-
+    For UTF-8 text assets with a supported prose format, inventory their local links
+    without projecting sections or extracting requirements. Record these links in
+    `assetLinks` in the whole-file envelope. A quoted requirement selecting an asset
+    also selects its linked input dependencies transitively. Each dependency inherits
+    the original referring prose and records the intermediate asset paths and byte
+    hashes. Cycles terminate without duplicate references. Unsafe paths remain blocked.
+    Changing a linked asset invalidates the selecting generation through its byte hash.
+    The asset text and its envelope never become quotable provenance.

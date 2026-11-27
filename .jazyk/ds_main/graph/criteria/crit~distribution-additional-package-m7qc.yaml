@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-additional-package-m7qc
+requirement: req:distribution-additional-package-fn6r
+statement: Inspect stable and prerelease release plans. Cargo uses its registry token; first publication puts the dependency first; manifest artifacts remain available, and the signed stable manifests are preserved on prerelease.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/additional-package-managers
+  quote: The workflow publishes Cargo packages with `CARGO_REGISTRY_TOKEN` and retains Homebrew and Scoop manifests as an artifact. Commit those manifests to `JazykOrg/homebrew-tap` and `JazykOrg/scoop-bucket` with the owner signing identity. A first release publishes the compaction crate before Jazyk. Prereleases do not update the stable Homebrew or Scoop manifests.

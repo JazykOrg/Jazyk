@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-format-handlers-gh8s
+requirement: req:parsing-format-handlers-a0zj
+statement: Given a selected .txt input contains a line written like Markdown, the built-in Markdown handler recognizes the markup rather than treating the file as opaque.
+given: Given a selected .txt input contains a line written like Markdown,
+then: the built-in Markdown handler recognizes the markup rather than treating the file as opaque.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/format-handlers
+  quote: |-
+    Plain text (`.txt`) is built in and read by the Markdown handler. Plain prose parses
+      as paragraphs; a line that happens to look like Markdown reads as Markdown.
+    - Native builds also read [DOCX and PDF](./binary-documents.md), within the documented
+      extraction profile. The browser-only engine projects Markdown, AsciiDoc, reStructuredText, and plain text.
+      Other files compile as opaque inputs.

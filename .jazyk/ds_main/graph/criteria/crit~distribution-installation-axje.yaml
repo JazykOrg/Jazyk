@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-installation-axje
+requirement: req:distribution-installation-v2yg
+statement: Verify the checksum against the exact archive, extract the entire tree and start the executable with its sibling lib on a system without Node or Rust.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/installation
+  quote: Download an archive from GitHub Releases. Verify its SHA-256 against `SHA256SUMS`, extract the complete directory, and put it on `PATH`. Keep `lib/` beside the executable. Direct downloads need neither Node nor Rust.

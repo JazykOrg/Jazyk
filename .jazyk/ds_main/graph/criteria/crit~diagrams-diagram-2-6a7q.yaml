@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-diagram-2-6a7q
+requirement: req:diagrams-diagram-2-7vjz
+statement: In the reference shop component output, Order Service has the provided-interface connection to checkout API.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters/diagram-2
+  quote: OS -- C

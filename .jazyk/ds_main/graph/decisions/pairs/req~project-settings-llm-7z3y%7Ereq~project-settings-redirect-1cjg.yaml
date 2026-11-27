@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-llm-7z3y~req:project-settings-redirect-1cjg
+verdict: consistent
+statements:
+  req:project-settings-llm-7z3y: 41247f9d689b2791
+  req:project-settings-redirect-1cjg: 2474991733082f36

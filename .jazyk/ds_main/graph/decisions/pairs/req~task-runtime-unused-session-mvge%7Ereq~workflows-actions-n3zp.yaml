@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-unused-session-mvge~req:workflows-actions-n3zp
+verdict: consistent
+statements:
+  req:task-runtime-unused-session-mvge: 2d09bb3ea79aeab0
+  req:workflows-actions-n3zp: fd5e8b518760d0e1

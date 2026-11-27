@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-tools-and-access-tn5f
+requirement: req:task-runtime-tools-and-access-c1md
+statement: Given task_context names the project root and generation names a nested absolute deliverable directory, the saved task cwd is relative to that root, with product, cache and report globs still project-relative.
+given: Given task_context names the project root and generation names a nested absolute deliverable directory,
+then: the saved task cwd is relative to that root, with product, cache and report globs still project-relative.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/tools-and-access
+  quote: '`task_context` includes `projectRoot` and the default `cwd` of `.`. A generation package''s absolute deliverable path is made relative to `projectRoot` for a task''s `cwd`. When those paths are equal, `cwd` is `.`. The project directory''s own name is not a path prefix inside the snapshot. Product, cache, and report globs remain relative to that root even when the command uses another `cwd`.'

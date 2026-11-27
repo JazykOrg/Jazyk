@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-dakb
+requirement: req:task-runtime-v4qb
+statement: Given a project saves a task with a stable ID, name, description and shell command, task discovery presents the saved operation by its name and description and submission selects it by its saved ID.
+given: Given a project saves a task with a stable ID, name, description and shell command,
+then: task discovery presents the saved operation by its name and description and submission selects it by its saved ID.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: A project defines zero or more `[[tasks]]` in `.jazyk/jazyk.toml`. Each has a stable `id`, `name`, `description`, and shell `command`. Build, test, and delivery are purposes, not task types. The agent chooses by name and description. A command can invoke a script but does not require a script file.

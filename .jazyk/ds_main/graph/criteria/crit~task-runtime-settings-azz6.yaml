@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-settings-azz6
+requirement: req:task-runtime-settings-geeh
+statement: Given a valid task omits its optional image, cwd, size and timeout and the host applies no stricter policy, the resolved defaults are python:3.12-slim, project root, small and 1800 seconds.
+given: Given a valid task omits its optional image, cwd, size and timeout and the host applies no stricter policy,
+then: the resolved defaults are python:3.12-slim, project root, small and 1800 seconds.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`, `cache`, and `reports`. Defaults are `python:3.12-slim`, project root, `small`, and 1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most 7200 seconds. Environment values are non-secret. Cloud provider credentials never enter task environments. Arbitrary publication credentials are not granted by TOML.

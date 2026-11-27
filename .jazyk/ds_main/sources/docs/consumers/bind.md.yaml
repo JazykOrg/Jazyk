@@ -358,3 +358,7 @@ coverage:
     state: covered
     note: 'Quoted binding obligations: req:bind-what-the-verdict-means-m9h4, req:bind-what-the-verdict-means-gtyy, req:bind-what-the-verdict-means-brvc, req:bind-what-the-verdict-means-zfgt.'
     claimedBy: g133
+  /binding/when-binding-runs:
+    state: covered
+    note: Exact current source evidence for req:bind-when-binding-runs-mf83, req:bind-created-when-kx6j. Reconciled the deterministic Binding reasons and preserved the existing requirement identities.
+    claimedBy: g1066

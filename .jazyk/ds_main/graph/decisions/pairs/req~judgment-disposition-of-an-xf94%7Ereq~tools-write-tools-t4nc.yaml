@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:judgment-disposition-of-an-xf94~req:tools-write-tools-t4nc
-verdict: consistent
-statements:
-  req:judgment-disposition-of-an-xf94: b2cc017cd75b4979
-  req:tools-write-tools-t4nc: 0c34b1db6b24df11

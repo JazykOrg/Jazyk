@@ -2913,3 +2913,7 @@ Reconciled `docs/compiler/goals/abstract-entity.md#/the-abstract-entity-goal/gat
 ### Generation 1313
 
 Reconciled `docs/compiler/model/diagnostic.md#/diagnostic/ratification-proposals` under their existing source IDs. The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence. Verified every source disposition and precise dependent decision changes.
+
+### Generation 1314
+
+Reconciled `docs/compiler/tools.md#/tools/goal-tools`, `docs/compiler/tools.md#/tools/write-tools` under their existing source IDs. The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence. Verified every source disposition and precise dependent decision changes.

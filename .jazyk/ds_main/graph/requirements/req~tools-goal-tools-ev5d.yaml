@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:tools-goal-tools-ev5d
-statement: mark_goal_failed records a concrete reason and target diagnostic. Placeholders fail validation. Unresolved mandatory failures block convergence and optional failures remain visible.
+statement: Marking a goal failed records a concrete reason and a goal-failed diagnostic on the target. Reject placeholders, keep the failed goal closed while the diagnostic applies, block convergence for mandatory failures, and retain optional failures as visible evidence.
 entities:
 - ent:compile-goal
 - ent:mcp-server

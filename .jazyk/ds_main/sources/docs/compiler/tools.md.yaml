@@ -1460,6 +1460,10 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-generation-tools-d7jm, req:tools-generation-tools-h86k, req:tools-generation-tools-8s6z, req:tools-generation-tools-qbdx, req:tools-generation-tools-b9r4, req:tools-generation-tools-nzgr, req:tools-generation-tools-yv47 cover the section’s stated behavior.
     claimedBy: g300
+  /tools/goal-tools:
+    state: covered
+    note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.
+    claimedBy: g1314
   /tools/input-classification:
     state: covered
     note: Quoted requirements req:tools-input-classification-9k6d, req:tools-input-classification-sg33 cover the section’s stated behavior.
@@ -1500,6 +1504,10 @@ coverage:
     state: covered
     note: The revised logical lines are quoted by the existing view update requirement with the empty-members exception explicit.
     claimedBy: g549
+  /tools/write-tools:
+    state: covered
+    note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.
+    claimedBy: g1314
   /tools/write-tools/grouping-tools:
     state: covered
     note: Quoted requirements req:tools-grouping-tools-ehak, req:tools-grouping-tools-hg26, req:tools-grouping-tools-c65n cover the section’s stated behavior.

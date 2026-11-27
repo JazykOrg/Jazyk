@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:tools-write-tools-t4nc
-statement: Diagnostic reports use classified rules and natural keys. Prompt options are bounded and validated, surfaced as blocked answer work, and available to session reads and updates while staged.
+statement: Diagnostic reports use classified rules and natural keys. Bounded prompt options are validated and surface as blocked answer work. Staged findings are readable and resolvable within the session, and prompt updates can see them on servings that expose that tool.
 entities:
 - ent:mcp-server
 - ent:compiler

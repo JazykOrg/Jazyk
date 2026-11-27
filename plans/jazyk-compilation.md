@@ -3101,3 +3101,7 @@ Recorded 45 g1356-b1356-2-ready-wave judgments against 52 exact requirements. Ve
 ### Generation 1358
 
 Recorded 9 g1357-b1357-1-ready-wave judgments against 11 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.65 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1359
+
+Reviewed ent:agent-context, ent:document-set, ent:frontends, ent:language-server, ent:parser after moving the precise native interface and binary document responsibilities. Added 0 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

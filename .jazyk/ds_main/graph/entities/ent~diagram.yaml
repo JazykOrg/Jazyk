@@ -17,6 +17,7 @@ not_about:
 - req:gui-api-sps0
 - req:levels-levels-af6b
 - req:lsp-capabilities-dtsb
+- req:verify-readiness-3ydj
 parent: ent:document-set
 mentions:
 - doc: docs/main.md

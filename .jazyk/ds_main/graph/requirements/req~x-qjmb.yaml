@@ -5,6 +5,7 @@ statement: The compiler runs builds that reconcile a document set and bring its 
 entities:
 - ent:compiler
 - ent:build
+- ent:document-set
 edges:
 - a: ent:compiler
   b: ent:build

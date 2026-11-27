@@ -5,6 +5,7 @@ statement: A build may contain a build selection that identifies the part of one
 entities:
 - ent:build
 - ent:build-selection
+- ent:document-set
 edges:
 - a: ent:build
   b: ent:build-selection

@@ -4,6 +4,7 @@ id: ent:entity
 name: Entity
 not_about:
 - req:benchmark-graded-skills-ksqe
+- req:bind-hints-b3ra
 - req:bind-the-bind-goal-fdst
 - req:bind-the-bind-goal-q9f7
 - req:bind-the-bind-goal-r3w1
@@ -25,6 +26,11 @@ not_about:
 - req:dedupe-candidates-c7k3
 - req:dedupe-candidates-ps10
 - req:dedupe-candidates-the-lookalike-ta54
+- req:dedupe-candidates-tools-fd7e
+- req:dedupe-candidates-verdicts-are-4kc8
+- req:derive-criteria-created-when-zp2x
+- req:derive-criteria-readiness-v6f7
+- req:derive-criteria-what-the-model-w66v
 - req:gen-coverage-as-a-graph-query-vgvv
 parent: ent:semantic-graph
 mentions:

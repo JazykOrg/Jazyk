@@ -4,6 +4,7 @@ id: req:viewer-what-it-shows-75am
 statement: Embedded SVG retains its viewBox, scales down without enlarging and rewrites diagram drill-down targets to the corresponding in-file cards.
 entities:
 - ent:viewer
+- ent:diagram
 sources:
 - doc: docs/frontends/viewer.md
   section: /viewer/what-it-shows

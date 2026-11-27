@@ -2581,3 +2581,7 @@ Recorded 22 g1223-ready-wave judgments against 25 exact requirements. Verified t
 ### Generation 1225
 
 Reviewed ent:build, ent:build-selection, ent:compiler, ent:diagnostic after the source-backed containment checkpoint. Added 6 exact secondary roles and recorded 12 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1226
+
+Reviewed ent:diagram, ent:document-set, ent:entity after the source-backed containment checkpoint. Added 4 exact secondary roles and recorded 7 word exclusions. Verified exact provenance and no pair or ratification changes.

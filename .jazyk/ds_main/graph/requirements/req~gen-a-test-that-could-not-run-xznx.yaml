@@ -4,6 +4,7 @@ id: req:gen-a-test-that-could-not-run-xznx
 statement: Audit refreshes recorded test and implementing file hashes only for artifacts matching the live statement. Changed hash evidence resets verdicts without running tests.
 entities:
 - ent:generation
+- ent:statement
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners/a-test-that-could-not-run-says-nothing

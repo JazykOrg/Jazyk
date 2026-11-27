@@ -4,6 +4,7 @@ id: req:gen-criteria-files-for-llm-tests-fc8a
 statement: A criteria file has YAML requirement and hash keys and a criterion ID when applicable. Validate live IDs, ownership, statement hash and nonempty verdict instructions at record time. Re-bind old invalid files.
 entities:
 - ent:generation
+- ent:statement
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/criteria-files-for-llm-tests

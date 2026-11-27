@@ -5,6 +5,7 @@ statement: A bind goal session carries task execution contract in its opening. B
 entities:
 - ent:binding
 - ent:task-execution
+- ent:session
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/what-the-model-sees

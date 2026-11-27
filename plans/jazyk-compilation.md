@@ -2925,3 +2925,7 @@ Reviewed ent:compile-goal, ent:compiler, ent:diagnostic, ent:entity after reconc
 ### Generation 1316
 
 Reviewed ent:mcp-server, ent:section after reconciling proposal targeting and diagnostic lifecycles. Added 3 exact secondary roles and recorded 3 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1317
+
+Reviewed ent:session, ent:statement after reconciling proposal targeting and diagnostic lifecycles. Added 7 exact secondary roles and recorded 5 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

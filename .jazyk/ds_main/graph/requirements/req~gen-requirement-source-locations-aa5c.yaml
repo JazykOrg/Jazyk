@@ -4,6 +4,7 @@ id: req:gen-requirement-source-locations-aa5c
 statement: Requirement ledger hashes follow statement text. A suggested test name combines the immutable requirement ID and statement hash. Moving a source location leaves the hash and suggested name unchanged.
 entities:
 - ent:generation
+- ent:statement
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/requirement-source-locations

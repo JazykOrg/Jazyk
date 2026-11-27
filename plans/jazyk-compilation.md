@@ -2165,3 +2165,7 @@ Reviewed Entity and Generation in a named scope staged alongside the disjoint pa
 ### Generation 1121
 
 Consolidated three exact restatements without rewriting their keepers. The fuller fan-out rule keeps Reconciler and its source under Grouping. The containment rule leads its overview source and diagram navigation. Project Settings keeps full profile precedence and the CLI override source. Added redirects for each retired ID. Expired 29 absorbed-endpoint judgments and 5 affected review records while preserving 17,008 remaining pair shards and all lookalike verdicts. Checkpoint took 20.65 s.
+
+### Answer retirement and human input
+
+Verified an eligible diagnostic can resolve after its condition lapses without recording a human answer. The compiler then omits the derived Answer goal. Clarified the overview and gate while preserving human-only answers, decline and existing routing. Retained the documented answer receipt rule and sent its implementation mismatch for isolated investigation.

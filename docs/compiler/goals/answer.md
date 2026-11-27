@@ -4,9 +4,10 @@
 diagnostic that carries a [prompt](../model/diagnostic.md#prompts) (one question, up
 to four options, freeform allowed or not) is a standing question about the documents:
 which of two bounds holds, whether a lookalike is one concept, whether a generated
-choice is what the owner meant. The goal stands while the question is open and
-unanswered, and nothing but a human closes it. No session runs it. It keeps the report
-honest: a build with open questions is `converged, 2 blocked`, never silently done. See [answers](../model/diagnostic.md#answers).
+choice is what the owner meant. The goal stands while the question is open,
+unanswered and not declined. Only a person supplies an answer. If the underlying
+condition lapses, the goal disappears without an answer. No session runs the goal.
+It keeps the report honest: a build with open questions is `converged, 2 blocked`, never silently done. See [answers](../model/diagnostic.md#answers).
 
 - Class: compile. Blocked on a human: it never blocks convergence and rides in the
   verdict as a count.
@@ -89,9 +90,9 @@ A human answer lands on the diagnostic: an option chosen, or freeform text
 ([answers](../model/diagnostic.md#answers)). The `answer` journal entry
 ([journal](../graph.md#journal)) records the goal under `resolved_goals` with the
 chosen option's label, or the first line of the freeform reply, as its justification.
-The diagnostic now carries an answer, so the goal is gone. Nothing a session does closes it:
-`mark_goal_done` is never accepted for this kind, because no batch ever carries it, and
-`answer_diagnostic` is a chat tool absent from every goal toolset.
+Recording a human answer removes the goal. Resolving a lapsed diagnostic without an
+answer also removes the goal. No goal batch carries `answer`, so `mark_goal_done`
+cannot complete it. `answer_diagnostic` is available in chat outside goal toolsets.
 
 Applying the answer is separate from the gate. An `edit` option applies in the same
 entry (a dual write). An `answer` option or freeform reply follows the [reply routing](#reply).

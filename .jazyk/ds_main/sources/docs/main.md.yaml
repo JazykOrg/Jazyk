@@ -211,15 +211,15 @@ sections:
       classes in bursts until it [converges](./compiler/compilation.md#convergence). A
       rebuild with no changes derives zero goals and makes zero LLM calls.
 
-      Diagrams are projections. Every UML diagram kind renders from the graph on every commit
-      ([diagrams](./compiler/diagrams.md)): there are no diagram elements, only facts and
-      views, so a picture cannot drift from the documents behind it. Downstream consumers work
+      Diagrams are projections. Each commit computes PlantUML from graph facts and authored views. Changed or missing
+      outputs are written and rendered as needed ([diagrams](./compiler/diagrams.md)). The
+      graph stores facts and views without separate diagram elements. Downstream consumers work
       the same way: they query the graph one entity, one requirement, or one view at a time,
       staying in the small-prompt regime where LLMs are reliable.
 
       Entities nest in one containment tree, levels may have authored diagrams,
       and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).
-    hash: fd76c156ee72a51c
+    hash: 8b087a632894a59f
   /jazyk/preamble:
     title: Preamble
     kind: heading
@@ -332,10 +332,6 @@ coverage:
     state: covered
     note: Covered compiler embedding and graph exposure. The linked pages provide navigation.
     claimedBy: g5
-  /jazyk/how-it-works:
-    state: covered
-    note: The section states graph contents and provenance, reconciliation and session behavior, diagram projection, and containment. These claims have quoted requirements.
-    claimedBy: g3
   /jazyk/preamble:
     state: covered
     note: The passage establishes the authoring medium and the compiler’s treatment of ambiguity. The general observations about language provide context.

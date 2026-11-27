@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-accept-5d5m~req:ratify-accept-92pz
+verdict: consistent
+statements:
+  req:ratify-accept-5d5m: a7ea3f6dedcbf2de
+  req:ratify-accept-92pz: 42b393992b0153ab

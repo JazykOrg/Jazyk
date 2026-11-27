@@ -2585,3 +2585,7 @@ Reviewed ent:build, ent:build-selection, ent:compiler, ent:diagnostic after the 
 ### Generation 1226
 
 Reviewed ent:diagram, ent:document-set, ent:entity after the source-backed containment checkpoint. Added 4 exact secondary roles and recorded 7 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1227
+
+Reviewed ent:jazyk, ent:semantic-graph after the source-backed containment checkpoint. Added 2 exact secondary roles and recorded 4 word exclusions. Verified exact provenance and no pair or ratification changes.

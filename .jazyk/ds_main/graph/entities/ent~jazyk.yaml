@@ -25,6 +25,10 @@ not_about:
 - req:jazyk-folder-gitattributes-zap6
 - req:jazyk-folder-layout-8h8j
 - req:lsp-editor-setup-6sev
+- req:lsp-opening-agent-chat-1qxy
+- req:mcp-reaching-each-agent-22w5
+- req:mcp-reaching-each-agent-391j
+- req:mcp-reaching-each-agent-4gea
 stereotype: system
 mentions:
 - doc: docs/main.md

@@ -2445,3 +2445,7 @@ Recorded 88 quote-backed criteria across 59 requirements and 1 scoped goal outco
 ### Generation 1191
 
 Checkpointed 77 exact lead-role corrections under the mandatory Jazyk requirements cap. Jazyk fell from 422 to 345 led requirements. Document Set now leads 41, Documentation 7, Scheduler 8, Diagnostic 49, Compile Goal 77, GC Goal 19, Diagram 78 and Compiler 36. No receiving entity crosses its hard cap. Verified exact statements, source quotes, other roles, edges, transitions and all prior pair verdicts. The writer persisted 44 former reference-derived Jazyk mentions as explicit mentions after their links moved. Verified those are precisely the moved quotes. Nine affected review records and one Documentation lookalike expired. The cap goal remains open.
+
+### Generation 1192
+
+Recorded 46 g1191-active-one-1 judgments against 38 exact requirements. Parallel workers used disjoint exact requirement endpoints. Each verdict matched the signed source clauses before staging. The original sealed roster was preserved. Checkpoint took 16.48 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

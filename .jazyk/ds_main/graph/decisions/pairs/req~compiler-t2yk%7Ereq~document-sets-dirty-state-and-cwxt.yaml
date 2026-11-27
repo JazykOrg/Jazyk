@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-t2yk~req:document-sets-dirty-state-and-cwxt
+verdict: consistent
+statements:
+  req:compiler-t2yk: 303823d444c38a66
+  req:document-sets-dirty-state-and-cwxt: a516451e27990ef8

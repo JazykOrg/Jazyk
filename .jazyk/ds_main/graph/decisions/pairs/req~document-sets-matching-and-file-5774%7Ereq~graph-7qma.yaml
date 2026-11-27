@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-matching-and-file-5774~req:graph-7qma
+verdict: consistent
+statements:
+  req:document-sets-matching-and-file-5774: 980d708cc18c455a
+  req:graph-7qma: a32b8a68ce03bc23

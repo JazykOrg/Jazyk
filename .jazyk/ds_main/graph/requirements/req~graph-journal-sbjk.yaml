@@ -3,7 +3,7 @@
 id: req:graph-journal-sbjk
 statement: Journal edit and alignment entries record changed sections, exact moves, and pending proposals.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

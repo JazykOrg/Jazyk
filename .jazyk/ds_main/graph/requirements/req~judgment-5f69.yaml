@@ -3,7 +3,7 @@
 id: req:judgment-5f69
 statement: The journal records session reasoning and goal justifications, and ripple displays them along the cause chain.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:compile-goal
 sources:
 - doc: docs/compiler/concepts/judgment.md

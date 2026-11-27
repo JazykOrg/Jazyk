@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-03j5
+rule: ratification-pending
+severity: info
+subjects:
+- ent:journal
+message: ent:journal is derived and no document states it.
+reasoning: The Journal section in docs/compiler/graph.md describes the local committed change history and its audit evidence. These exact records describe that auditable history. Active staged work and lease ownership remain with their existing concepts. (from ent:graph-store, req:graph-a-fresh-checkout-p4sz, req:graph-journal-1511, req:graph-journal-1n1w, req:graph-journal-86kp, req:graph-journal-b7z7, req:graph-journal-j1p9, req:graph-journal-myc1, req:graph-journal-p4vk, req:graph-journal-pcsh, req:graph-journal-r07n, req:graph-journal-sbjk, req:graph-journal-vcvw, req:graph-journal-y800, req:graph-the-generation-svvr, req:judgment-5f69)
+prompt:
+  question: 'Should docs/compiler/graph.md state it? "Journal: The Graph store keeps a local journal of committed changes, build evidence, and causal history."'
+  options:
+  - label: Insert into docs/compiler/graph.md /graph-store/journal
+    edit:
+      doc: docs/compiler/graph.md
+      section: /graph-store/journal
+      old_text: ''
+      new_text: 'Journal: The Graph store keeps a local journal of committed changes, build evidence, and causal history.'
+  - label: Retract
+    answer: retract
+  freeform: true

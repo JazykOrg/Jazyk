@@ -3,7 +3,7 @@
 id: req:graph-the-generation-svvr
 statement: Each checkout tracks a local generation counter in local/build.yaml and uses it for the local journal.
 entities:
-- ent:graph-store
+- ent:journal
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/the-generation

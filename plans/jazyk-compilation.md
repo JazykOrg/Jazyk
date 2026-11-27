@@ -3491,3 +3491,9 @@ Committed 80 exact sourced criteria for build from the engine staging scope. The
 ### Generation 1454
 
 Committed 5 exact sourced criteria for build from the engine staging scope. Completed build. The worker scope opened at generation 1453. The checkpoint took 22.01 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.
+
+### Generations 1455 and 1456
+
+At generation 1455, the Graph Store caps checkpoint created the derived Journal child and moved the lead role on 15 existing requirements. Graph Store retained 247 led requirements. Jazyk committed 16 explicit operations and an automatic ratification diagnostic with no overwrites or notices. All requirement statements, source quotes, secondary roles, criteria, ledger rows and stored pair verdicts were preserved. The Graph Store review was invalidated as expected. The journal reported 44 newly surfaced pair goals and two fresh entity reviews. The pair goals carry unknown generation-zero causes.
+
+Publication materialized 16 detached requirement-derived references as authored Graph Store mentions. At generation 1456, one Jazyk graph edit removed the 16 exact entries in 4.36 s and restored the parent entity file byte-for-byte. The signed checkpoint contains both durable operations and retains the Journal proposal for human ratification. Reported the projection and cause behavior to the Feedback agent before proceeding.

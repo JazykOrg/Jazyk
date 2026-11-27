@@ -3,7 +3,7 @@
 id: req:graph-journal-86kp
 statement: Ratification journals the inserted sentence, updated quote provenance and resolved diagnostic. Triage and answers record their human decisions.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

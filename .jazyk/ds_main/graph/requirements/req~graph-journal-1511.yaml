@@ -3,7 +3,7 @@
 id: req:graph-journal-1511
 statement: Each commit appends a generation-named local journal file for history and causal ripple queries.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

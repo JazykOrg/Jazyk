@@ -3,7 +3,7 @@
 id: req:graph-a-fresh-checkout-p4sz
 statement: A fresh checkout begins with generation zero and an empty journal. History, causality and flip evidence count only from this checkout.
 entities:
-- ent:graph-store
+- ent:journal
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/a-fresh-checkout

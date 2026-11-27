@@ -3,7 +3,7 @@
 id: req:graph-journal-vcvw
 statement: Session entries record batch, mutations, rounds, tokens, and model reasoning when supplied. Measured cost is stamped across session entries after the turn.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

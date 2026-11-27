@@ -3,7 +3,7 @@
 id: req:graph-journal-pcsh
 statement: Human decrees record author, note, prior value and source where applicable. Dual writes journal prose and graph changes together.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

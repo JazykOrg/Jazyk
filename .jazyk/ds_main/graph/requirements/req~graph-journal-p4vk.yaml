@@ -3,7 +3,7 @@
 id: req:graph-journal-p4vk
 statement: Sweep and diagnostic settlement are journaled, and checks take their own generation.
 entities:
-- ent:graph-store
+- ent:journal
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-fyke
+requirement: req:lsp-capabilities-s33v
+statement: Entity type definition opens its generated card at line zero, while ordinary definition opens the defining prose mention.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Go to type definition on an entity: the entity''s card at `<out>/derived/docsgen/entities/<slug>.md`, at line 0. Definition stays the defining mention in the prose; the type definition is the walk. From the card the reader clicks through levels and diagrams in the editor''s markdown preview, every link relative under the out directory.'

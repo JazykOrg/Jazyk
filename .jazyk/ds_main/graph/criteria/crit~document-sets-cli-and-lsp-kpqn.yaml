@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-cli-and-lsp-kpqn
+requirement: req:document-sets-cli-and-lsp-yb21
+statement: A typed list, manage or compile workspace command acts on its project and set arguments. A stale management revision cannot write, and hovering or reading diagnostics does not mutate project state.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: Add explicit `workspace/executeCommand` actions for list/manage/compile with typed project/set arguments. File/folder context menus in an IDE extension call these same commands. Standard code actions expose applicable file operations; a generic LSP client need not implement Jazyk's tree decoration UI. Mutations use the same preview and revision checks as the GUI. They are explicit actions, never side effects of hover or diagnostic requests. This expands today's mostly read-only LSP contract and must be documented as such.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-diagnostics-and-b8xz
+requirement: req:binary-documents-diagnostics-and-x75r
+statement: A diagnostic on a binary document uses extracted-text coordinates; the IDE can relocate it using quote and original byte revision. jazyk/document returns native document data without rendering bytes in LSP.
+kind: positive
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/diagnostics-and-agents
+  quote: LSP ranges refer to the extracted text projection. A custom view relocates them using quotes and the original byte revision. `jazyk/document` reads the same native document response for an IDE client. It does not make LSP a binary renderer.

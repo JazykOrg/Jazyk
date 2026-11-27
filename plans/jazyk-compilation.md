@@ -3357,3 +3357,7 @@ Committed 19 exact sourced criteria from the model staging scope. Completed goal
 ### Generation 1422
 
 Committed 16 exact sourced criteria from the engine staging scope. Completed goals: scheduler. The disjoint worker scope opened at generation 1419; this checkpoint took 18.98 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.
+
+### Generation 1423
+
+Committed the first 32 exact Language Server criteria as a partial checkpoint. The goal remains open for its other requirements. The server omitted the resolved field because no goal completed. Verified the durable receipt and every added criterion, with all preexisting canonical records unchanged.

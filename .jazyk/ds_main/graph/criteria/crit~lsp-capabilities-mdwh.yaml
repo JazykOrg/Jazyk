@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-mdwh
+requirement: req:lsp-capabilities-7d2e
+statement: Definition opens the defining entity mention while references report all its locations across documents.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Go to definition: entity → its defining mention. - References: entity → all mentions across documents.'

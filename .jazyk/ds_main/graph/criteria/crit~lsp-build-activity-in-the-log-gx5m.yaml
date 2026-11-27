@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-build-activity-in-the-log-gx5m
+requirement: req:lsp-build-activity-in-the-log-1z5z
+statement: Acquiring and releasing the store lock emits one build start and one build end marker on the LSP stderr log.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/build-activity-in-the-log
+  quote: 'The server tails build activity into its log channel (stderr, which editors surface as the extension''s output panel): - when the store lock is taken or released, one line marks the build starting or ending,'

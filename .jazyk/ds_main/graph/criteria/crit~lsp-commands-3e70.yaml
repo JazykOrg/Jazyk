@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-commands-3e70
+requirement: req:lsp-commands-g9da
+statement: Server capabilities advertise supported Jazyk workspace commands. Other request kinds do not execute them; explicit workspace/executeCommand does.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/commands
+  quote: The server declares these commands under `executeCommandProvider`. Each runs only when a client sends `workspace/executeCommand`, never as a side effect of another request.

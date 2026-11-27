@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-mzba
+requirement: req:lsp-capabilities-j9by
+statement: Workspace symbol search matches entity names and aliases and requirement statements and IDs case-insensitively across sets, limits results to 200, and includes source locations.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- Workspace symbols: entities, matched by name or alias, and requirements, matched by `statement` or id, across all document sets. The match is a case-insensitive substring of the query; an empty query matches everything. An entity is located at its defining mention, a requirement at its quote. At most 200 symbols answer.'

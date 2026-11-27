@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-capabilities-zqmn
+requirement: req:lsp-capabilities-v34j
+statement: An entity finding appears at its defining mention or its heading fallback rather than incidental mentions. Prompt actions use those ranges and related locations without fabricating quotes.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/capabilities
+  quote: '- A finding about an entity (an entity subject, e.g. a parked `review-entity` goal) is published on the entity''s defining mention only, the sentence [go to definition](#capabilities) lands on, never on every sentence that names the entity. When that sentence no longer locates in the current text, the finding sits on its section''s heading. Other documents that mention the entity show nothing for it. Prompt code actions use those same ranges, including related context. Related document locations identify the affected context without inventing a quote.'

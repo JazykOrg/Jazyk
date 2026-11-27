@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-editor-setup-zcce
+requirement: req:lsp-editor-setup-zxa5
+statement: The launcher uses installed Jazyk and verifies the SHA-256 of the correctly versioned adapter downloaded outside the project, or uses a built checkout artifact where available.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: Adapters depend on an installed `jazyk` binary. They contain no compiler or LSP runtime. The launcher downloads adapters from a versioned GitHub editor release, verifies their SHA-256 checksums, and caches them outside the project. Marketplace publication is optional. Source checkouts can use built local artifacts.

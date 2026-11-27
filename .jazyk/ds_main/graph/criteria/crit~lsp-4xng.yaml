@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-4xng
+requirement: req:lsp-n788
+statement: Graph-derived editor ranges and document-link checks are read-only and use no model. Only explicitly invoked human commands can write project state or start work.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp
+  quote: 'and maps graph nodes to editor positions. It shares the deterministic document-link check with the compiler. Hovers, diagnostics, and every other request read only and never call the LLM. Its writes are explicit, human-initiated [commands](#commands): answering a [diagnostic prompt](../compiler/model/diagnostic.md#prompts), editing a document set, starting a compile, and writing the [last-build projection](#commands) of a document.'

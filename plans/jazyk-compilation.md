@@ -3369,3 +3369,7 @@ Committed 34 exact sourced criteria from the engine staging scope. Completed goa
 ### Generation 1425
 
 Committed 24 exact sourced criteria from the model staging scope. Completed goals: context-engine. The disjoint worker scope opened at generation 1422; this checkpoint took 18.68 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.
+
+### Generation 1426
+
+Committed 18 exact sourced criteria from the frontends staging scope. Completed goals: language-server. The disjoint worker scope opened at generation 1425; this checkpoint took 19.76 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.

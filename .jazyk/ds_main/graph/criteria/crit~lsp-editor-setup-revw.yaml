@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-editor-setup-revw
+requirement: req:lsp-editor-setup-gjsy
+statement: VS Code and Cursor use the common adapter. Zed enables Jazyk for Markdown through project settings, records its binary and preserves Markdown grammar and other servers.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: '- VS Code and Cursor use the extension in `bootstrap/editors/vscode/`. - Zed uses the [Zed extension](../../bootstrap/editors/zed/README.md). It attaches to Markdown without replacing Zed''s grammar. `jazyk zed` enables `jazyk` in the project''s `.zed/settings.json` and records the executable under `lsp.jazyk.binary`. Other Markdown servers and settings remain intact. The extension is opt-in.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-editor-setup-yx6k
+requirement: req:lsp-editor-setup-m073
+statement: Changing ACP registration alone does not connect LSP; the launcher configures its server separately.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: The launcher configures the language server separately from the ACP chat agent. An ACP registration does not connect the language server.

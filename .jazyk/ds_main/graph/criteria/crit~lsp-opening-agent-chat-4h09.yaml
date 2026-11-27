@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-opening-agent-chat-4h09
+requirement: req:lsp-opening-agent-chat-1qxy
+statement: Open Chat activates ACP Client, connects to the registered Jazyk agent and shows its panel independently of LSP startup. If missing it offers the extension page and the appropriate setup command.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/opening-agent-chat
+  quote: 'The VS Code extension contributes `Jazyk: Open Chat`. It activates ACP Client and connects to the registered Jazyk agent and opens its chat panel. If ACP Client is missing, it offers its extension page and names `jazyk setup vscode` (or `jazyk setup cursor`) as the setup command. This command is available even when the language server cannot start.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-editor-setup-ppsz
+requirement: req:lsp-editor-setup-08hs
+statement: A missing or failed adapter download names an actionable error path. Setup evidence is the installed artifact; connection evidence also includes successful LSP initialization and document diagnostics.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/editor-setup
+  quote: Missing release assets or failed downloads are errors, with an actionable path. An installed adapter is setup evidence. A successful LSP initialize exchange and document diagnostics are connection evidence.

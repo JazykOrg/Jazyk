@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-requirement-source-locations-f21k
+requirement: req:lsp-requirement-source-locations-qcgg
+statement: Every locating requirement source contributes navigation, traceability and diagnostic locations. A quote spanning sentences uses the entire located range.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/requirement-source-locations
+  quote: Diagnostic locations, navigation, and traceability include every source location of a requirement. Multi-sentence quotes use their full located range.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:lsp-multiple-anchors-of-one-8za9
+requirement: req:lsp-multiple-anchors-of-one-p60y
+statement: Hover on a later locating anchor highlights that anchor and lists all source links. Definition from an implementation site returns every live source range.
+kind: positive
+source:
+  doc: docs/frontends/lsp.md
+  section: /lsp/multiple-anchors-of-one-obligation
+  quote: A requirement hover highlights the source under the cursor, including a later anchor in the same document. Its card lists every source link. Definition requests from recorded product sites return all live source ranges.

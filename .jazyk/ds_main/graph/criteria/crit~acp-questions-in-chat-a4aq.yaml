@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-questions-in-chat-a4aq
+requirement: req:acp-questions-in-chat-smsz
+statement: Inspect the build verdict for an eligible prompted diagnostic and a ratification proposal. Both human-blocked goals count separately; when an Answer trigger lapses its goal disappears without a manufactured reply.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: Chat surfaces the project's standing questions. An eligible prompted diagnostic opens a human-blocked [`answer`](../compiler/goals/answer.md#created-when) goal. A ratification proposal has its own [`ratify`](../compiler/goals/ratify.md) goal. The build's verdict counts these goals while they are blocked. A person supplies the answer. An `answer` goal whose underlying condition lapses leaves the board without an answer.

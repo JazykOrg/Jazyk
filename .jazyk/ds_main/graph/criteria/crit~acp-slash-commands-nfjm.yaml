@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-slash-commands-nfjm
+requirement: req:acp-slash-commands-jsg0
+statement: Exercise goal success, failure and settle_pairs. Inspect justification or reason text and one counted settlement row with individual results and distinct goal events.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    A `mark_goal_done` call flows as a row titled by the goal (`resolved
+      g:reconcile-section:docs/orders.md#/orders/holds`) with the justification as its
+      output; `mark_goal_failed` the same, titled `failed`, with the reason. A
+      `settle_pairs` call is one row titled by its count (`settled 6 pairs`) with the
+      per-entry results as its output; the `goal` events behind it stay one per pair.

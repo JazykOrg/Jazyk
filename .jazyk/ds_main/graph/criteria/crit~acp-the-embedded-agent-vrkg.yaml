@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-vrkg
+requirement: req:acp-the-embedded-agent-yzmx
+statement: Cancel a fixture while a tool is dispatched. No new model or tool work starts, and the earlier effect is retained with its actual or explicitly uncertain result.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/cancel` stops new inference and tool dispatch. Already dispatched
+      effects retain their actual result or an explicit uncertain outcome.

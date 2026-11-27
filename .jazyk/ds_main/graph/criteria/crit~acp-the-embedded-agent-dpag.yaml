@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-dpag
+requirement: req:acp-the-embedded-agent-y7wy
+statement: Create worker and non-worker sessions with advertised MCP servers and local instructions. Inspect server connection setup and the ordered non-worker context and skills before first prompt.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/new` connects to the supplied MCP servers, stdio or streamable HTTP,
+      through the maintained Rust SDK. A session whose `_meta.jazyk.purpose` is not
+      `worker` also reads the session `cwd`'s
+      [instructions](./agent-context.md#instructions),
+      [MCP servers](./agent-context.md#mcp-servers), and
+      [skills](./agent-context.md#skills). Server instructions, then project
+      instructions, then the skill list enter the session before the first human
+      prompt. A worker session reads none of them.

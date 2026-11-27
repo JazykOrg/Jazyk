@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-ka2b
+requirement: req:acp-the-embedded-agent-74x6
+statement: Use a local GDK fixture to inspect structured tool result, call identity, reasoning and usage. Successful worker done ends dispatch, and chat replies and tool refusals appear in the session stream.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    `session/prompt` executes the GDK operation pipeline with native tool calling.
+      Tool results, reasoning, usage and call identities remain structured. Worker
+      turns stop after a successful `done` commit. Conversational turns retain their
+      reply. Failed tool calls remain visible and cannot bypass compiler gates.

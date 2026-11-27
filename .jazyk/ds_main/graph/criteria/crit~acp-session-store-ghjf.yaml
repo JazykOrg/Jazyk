@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-session-store-ghjf
+requirement: req:acp-session-store-fxky
+statement: List sessions with several recorded chats and a mirror. Recorded chats are newest first with opening-prompt titles and activity time, followed by mirrors.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    `session/list` answers with the recorded conversations, newest first, each with the
+      first line of its opening prompt as `title` and its last activity as `updatedAt`.
+      A client renders that as a history row; without the timestamp the row cannot be
+      placed in time. The [mirrored runs](#mirroring-into-ides) follow the conversations
+      in the same list.

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sub-agent-updates-09xm
+requirement: req:acp-sub-agent-updates-6t9a
+statement: Use embedded sub-agent tools and inspect the child turns' independent threads and MCP connections. Their protocol updates arrive through the parent ACP session.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/sub-agent-updates
+  quote: |-
+    A chat session of the embedded agent offers the [agent tools](./subagents.md#agent-tools).
+    A worker session does not. Each sub-agent turn runs on its own thread with its own
+    connections to the session's MCP servers, so it gets its own serving. The sub-agent
+    lives inside the agent process and has no ACP session of its own. Its traffic
+    travels on the parent's session:

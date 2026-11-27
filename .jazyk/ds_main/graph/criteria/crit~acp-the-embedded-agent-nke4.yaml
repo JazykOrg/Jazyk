@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-nke4
+requirement: req:acp-the-embedded-agent-j3b3
+statement: Compare guarded edit, rewrite and append requests against fixture files. Preserve unrelated bytes, complete rewrites in one call, confine append to the documented cases and keep generation output in the buffered FILE reply.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    The generic payload guides conversational and worker turns. The agent prefers
+    guarded replacements when editing existing files through file tools. Each accepted
+    write preserves unrelated existing content, including when cancellation follows it.
+    An existing complete file is never replaced with a prefix intending to append the
+    rest later. A complete rewrite includes the whole file in one call. Append is
+    limited to append-oriented artifacts or new output that cannot fit one call.
+    These file-tool instructions do not change generation's
+    [buffered FILE replies](../consumers/gen.md#dense-entities-generate-in-parts).

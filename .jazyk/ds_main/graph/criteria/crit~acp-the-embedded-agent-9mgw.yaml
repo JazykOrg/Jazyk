@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-embedded-agent-9mgw
+requirement: req:acp-the-embedded-agent-2ey4
+statement: Offer duplicate client tools and a mixture of eligible, colliding, failed and untrusted discovered servers. Client collision refuses before execution; skipped discovered servers produce warnings and eligible tools remain unique.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent
+  quote: |-
+    Injected MCP servers must expose unique tool names within one session. Session
+    creation refuses an ambiguous name among client-supplied servers before any tool
+    can execute. A discovered server that collides, fails to start, or is untrusted is
+    skipped with a warning instead.

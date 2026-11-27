@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-protocol-versions-qne5
+requirement: req:acp-protocol-versions-h3q6
+statement: Feed a tool call and repeated update with the same ID, plus an unfamiliar enum value. The tool travels through injected MCP, progress arrives by notification, the UI row updates in place, and the unknown value is tolerated.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/protocol-versions
+  quote: |-
+    The internals are modeled on protocol version 2 even while the wire speaks version 1:
+
+    - Tools reach agents only through injected MCP servers. Jazyk never relies on the
+      protocol's file system or terminal methods toward agents; version 2 removes them.
+    - Progress is consumed from the update stream, not from the pending `session/prompt`
+      response.
+    - Tool calls are treated as upserts by id, and unknown enum values are tolerated.

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-slash-commands-kxff
+requirement: req:acp-slash-commands-kssh
+statement: Capture an ACP build tool call from start to completion or refusal. Inspect its namespaced ID, action title, arguments and final result or rule failure.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    Each graph tool call flows as `tool_call` titled by the decision, not the tool
+      name: `add entity store`, `coverage /tiny covered`. When the result settles what
+      happened, the completed `tool_call_update` retitles the row (`added entity
+      ent:store` against `updated entity ent:store`) and carries the output; a failed
+      call carries the violated rule. The raw arguments ride as the row's input. Ids are
+      namespaced per session (`jazyk:<label>:<n>`), so a chat session's own calls never
+      collide with the build's in the client's tool-call table.

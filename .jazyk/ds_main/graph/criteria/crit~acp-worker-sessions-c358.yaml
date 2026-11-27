@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-worker-sessions-c358
+requirement: req:acp-worker-sessions-1b12
+statement: Feed equivalent ACP update fixtures from two agent profiles and compare resulting tool, reasoning, text, usage and goal trace rows.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    Consumes the update stream and translates it into
+       [trace events](../compiler/sessions.md#trace-events): message and thought chunks
+       become model text, `tool_call` and `tool_call_update` become tool rows, usage
+       updates accumulate into the token count, and `mark_goal_done` and
+       `mark_goal_failed` calls become `goal` events carrying the justification or the
+       reason. The trace, the transcript, and the GUI panels do not care which agent ran
+       the session.

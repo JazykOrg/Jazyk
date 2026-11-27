@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-steering-active-turns-ysx1
+requirement: req:acp-steering-active-turns-41rr
+statement: Send steering input to active writable embedded chat and compare idle promptRequired. Input can buffer while history is held; worker gates continue to apply.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/steering-active-turns
+  quote: 'Writable chat sessions accept `_session/steering` with text content blocks. The embedded agent advertises `_meta.steering.supported` and `idleBehavior: promptRequired`. Accepted inputs wait in a queue independent of the history lock. An idle session returns `promptRequired` without consuming input. Worker sessions keep their goal completion contract. Chat sessions are identified by `session/new` metadata `jazyk.purpose: chat`.'

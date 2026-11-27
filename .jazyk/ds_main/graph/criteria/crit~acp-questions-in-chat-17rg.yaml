@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-questions-in-chat-17rg
+requirement: req:acp-questions-in-chat-m6zj
+statement: Submit an accepted edit answer and inspect the state at tool return. The accepted prose, quote provenance and journal effects are already committed.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    A person answers in plain chat ("apply the first option on diag:contradiction-2",
+      or a freeform reply). The session's agent records it with `answer_diagnostic`:
+      - an `edit` option applies deterministically inside the serving (dual write,
+        diagnostic resolved) before the tool returns; no model judgment touches it. A
+        ratification proposal's `edit` option is this path: the proposed sentence lands
+        in the document and the fact's provenance flips to `quote` in the same
+        changeset, which journals a `ratify` entry and resolves the `ratify` goal.

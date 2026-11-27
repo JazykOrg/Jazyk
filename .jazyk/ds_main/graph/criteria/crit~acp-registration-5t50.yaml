@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-registration-5t50
+requirement: req:acp-registration-rp15
+statement: Use a fixture Paseo home and existing daemon for ACP installation and for jazyk paseo with an explicit home. Check current executable registration, reload request, and verification of provider enablement.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: |-
+    For Paseo, `jazyk acp install --ide paseo` registers the Jazyk provider in the
+      selected Paseo home using the current binary's absolute path. It reloads the
+      existing daemon and verifies that the provider is enabled. The
+      [`jazyk paseo` command](#paseo-client-setup) also accepts an explicit home.

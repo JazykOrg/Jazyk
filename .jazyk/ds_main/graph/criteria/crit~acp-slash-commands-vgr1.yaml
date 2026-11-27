@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-slash-commands-vgr1
+requirement: req:acp-slash-commands-mb4b
+statement: Inspect streamed build rows for omission of begin_goals and done while the closing line retains the worker summary.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: |-
+    The lifecycle calls (`begin_goals`, `done`) get no row: the person asked for the
+      build, so its machinery is not news. What the `done` call says lands where it
+      belongs: the closing line carries the model's own summary of what it did.

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-project-tools-pz5d
+requirement: req:acp-project-tools-x2qk
+statement: Compare the starter tree created by chat init_project to CLI init. Check tools and initialization instructions before and after the directory becomes a Jazyk project.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/project-tools
+  quote: |-
+    Setup and configuration are chat tools too, routed through the same edit delegation:
+
+    - `init_project`: scaffold `jazyk.toml` and the starter layout, what
+      [`jazyk init`](./cli.md#jazyk-init) writes. Offered only where there is nothing to
+      scaffold onto: a serving whose directory already holds a `jazyk.toml` does not list
+      the tool at all, because the answer could only ever be a refusal. The serving's
+      instructions state which case it is in, so the agent knows whether it is talking
+      about a project or about an empty directory without calling anything.

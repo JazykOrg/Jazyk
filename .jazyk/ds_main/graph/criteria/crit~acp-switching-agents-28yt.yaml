@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-switching-agents-28yt
+requirement: req:acp-switching-agents-dbdz
+statement: List choices across setup, Cloud, available agents and configured endpoint models. Check agent/model IDs and stable proxy conversation identity across navigation.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    The Jazyk proxy owns a stable client conversation ID. The model picker selects
+    its chat provider and model through standard ACP session configuration. Choices
+    include `setup` (shown as `[Configure]`), `cloud` (Jazyk Cloud), available ACP agents
+    such as `claude` and `codex`, and configured endpoint models. Actual model IDs
+    reported by an ACP agent appear as `<agent>/<model>`. Names are never invented.

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-questions-in-chat-zf44
+requirement: req:acp-questions-in-chat-7w0g
+statement: Open chat with prompted diagnostics and compare the initialization summary with the response to /questions.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    On session start, when open prompted diagnostics exist, jazyk sends one summary
+      message into the session (count and the top questions with their options), so
+      opening a project with existing errors and warnings re-surfaces them without any
+      request. `/questions` lists them again at any time.

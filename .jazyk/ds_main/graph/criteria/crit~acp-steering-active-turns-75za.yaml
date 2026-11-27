@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-steering-active-turns-75za
+requirement: req:acp-steering-active-turns-gaj1
+statement: Inject steering around model and tool boundaries. The accepted input appears at a safe history point, skipped calls remain paired, and completed outcomes persist; delivery acknowledges insertion.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/steering-active-turns
+  quote: The loop checks input before model calls, after complete responses, between tools, and before completion. It pairs skipped native calls before inserting queued user messages. Started tools retain their real results. Delivery means insertion into history. It does not mean the model completed the request.

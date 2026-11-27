@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-session-store-tvg7
+requirement: req:acp-session-store-fn6a
+statement: Load a recorded session and send another prompt. Commands are advertised again and the existing transcript receives appended updates.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: |-
+    After any load, the proxy re-advertises the [slash commands](#slash-commands) and
+      the store keeps appending to the same conversation file, so a reopened session
+      behaves like the one it continues.

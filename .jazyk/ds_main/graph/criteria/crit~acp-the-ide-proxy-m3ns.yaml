@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-ide-proxy-m3ns
+requirement: req:acp-the-ide-proxy-trmq
+statement: Run an ACP build slash command with a fixture worker override. The selected executor runs the work and the IDE prompt receives the plan and synthetic tool call updates.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    Slash commands are intercepted as in the GUI: `/compile` runs the build through
+      worker sessions (each on its resolved [executor](#executors)) and streams
+      synthetic tool calls and the [plan](#plans) into the open IDE prompt.

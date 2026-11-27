@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-sessions-k8ss
+requirement: req:acp-sessions-9tfs
+statement: Compare GUI and IDE chat tool lists and try a compiler write outside a batch. Verify chat tool families, batch enforcement, and embedded versus external sub-agent ownership.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/sessions
+  quote: |-
+    Chat sessions: created by a user in the [GUI chat pane](./gui.md#chat) or from an
+      IDE through the proxy. The agent gets the `chat` toolset: the read tools, the
+      compilation, binding, generation, and verification lifecycles, the
+      [dual-write tools](#dual-write-tools), `update_diagnostic`, `answer_diagnostic`,
+      and the [project tools](#project-tools). Compiler writes require an open goal batch.
+      A chat session of the embedded agent can also start
+      [sub-agents](./subagents.md), which appear as chat sessions with a parent
+      ([sub-agent updates](#sub-agent-updates)). An external agent uses its own
+      sub-agents.

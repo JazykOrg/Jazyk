@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-questions-in-chat-rrq9
+requirement: req:acp-questions-in-chat-8bnw
+statement: Submit a freeform reply and a named answer option. Inspect the journal for each, and verify the returned handling contract governs the subsequent diagnostic resolution or refinement.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/questions-in-chat
+  quote: |-
+    an `answer` option or freeform text is recorded on the node, and the tool's
+        reply hands the handling contract to the same agent: act on the reply with the
+        session's tools, then `resolve_diagnostic` (or `update_diagnostic` to refine the
+        question and leave it open). The commit journals an `answer` entry.

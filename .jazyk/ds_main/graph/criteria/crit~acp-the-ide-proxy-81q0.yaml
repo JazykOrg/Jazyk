@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-the-ide-proxy-81q0
+requirement: req:acp-the-ide-proxy-t5ns
+statement: Pass a client server with the Jazyk name on session/new. Inspect one replacement session-scoped Jazyk serving and the unchanged unrelated entries.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy
+  quote: |-
+    `session/new` gains the injected `jazyk mcp chat` entry in `mcpServers` before it
+      reaches the agent. A client-supplied server named `jazyk` (an IDE that forwards its
+      own MCP servers, e.g. a Zed `context_servers` entry from
+      [agent setup](./mcp.md#agent-setup)) is dropped first, so the session carries one
+      jazyk serving: the proxy's own, scoped to the session. The injected server keeps the
+      name `jazyk`, the name every agent setup entry uses, so an agent that merges session
+      servers over its configured ones by name replaces its configured entry with it.

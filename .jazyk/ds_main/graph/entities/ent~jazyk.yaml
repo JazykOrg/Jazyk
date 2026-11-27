@@ -19,11 +19,11 @@ not_about:
 - req:cli-jazyk-status-j2gx
 - req:cli-jazyk-vvky
 - req:compilation-checks-kd7b
-- req:compiler-outputs-614v
 - req:decision-only-checkpoint-7vgt
 - req:document-sets-persistence-and-8qvc
 - req:jazyk-folder-every-file-begins-h69w
 - req:jazyk-folder-gitattributes-zap6
+- req:jazyk-folder-layout-8h8j
 - req:lsp-editor-setup-6sev
 stereotype: system
 mentions:

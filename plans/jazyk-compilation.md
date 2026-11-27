@@ -2541,3 +2541,7 @@ Recorded 13 g1213-thirteen judgments against 15 exact requirements. Preserved se
 ### Generation 1215
 
 Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 13 added judgments since the review opened at generation 1213. Added 1 sourced secondary references and 5 exclusions. Preserved all 18,151 prior pair files, authored statements, source records and ledger. Checkpoint took 19.73 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1216
+
+Consolidated the exact set-output overview into the detailed store-layout requirement. The keeper statement and its prior judgments are unchanged. Verified both incoming source quotes in order, the old compilation alias and new redirect, and the Jazyk word-match exclusion moved to the surviving requirement. Expired only 3 absorbed-endpoint judgments and affected reviews.

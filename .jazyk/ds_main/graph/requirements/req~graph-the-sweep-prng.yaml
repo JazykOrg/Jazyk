@@ -5,6 +5,7 @@ statement: The sweep removes only sources from a vanished section and preserves 
 entities:
 - ent:graph-store
 - ent:requirement
+- ent:semantic-graph
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/garbage-collection/the-sweep
@@ -12,3 +13,6 @@ sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/requirement-source-mutations
   quote: A missing section removes only its sources.
+- doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: The sweep removes vanished locations before deleting a requirement with no sources.

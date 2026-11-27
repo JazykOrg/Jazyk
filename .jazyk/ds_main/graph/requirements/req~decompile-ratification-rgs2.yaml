@@ -5,6 +5,7 @@ statement: An untouched draft with the submitted content hash carries an info un
 entities:
 - ent:decompilation
 - ent:diagnostic
+- ent:build
 sources:
 - doc: docs/consumers/decompile.md
   section: /decompilation/ratification
@@ -15,3 +16,6 @@ sources:
     it since the machine wrote it. Editing the document, even to accept it with a
     one-line change, moves the hash and clears the diagnostic. The document is the review
     surface, and reviewing it is editing it, the same loop as everything else.
+- doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`unratified`: a [decompiled](../consumers/decompile.md#ratification) draft no human has edited since the draft landed (`info`). An edit to the document clears it.'

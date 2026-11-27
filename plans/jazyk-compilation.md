@@ -2225,3 +2225,7 @@ Recorded 21 g1134-retained judgments against 32 exact requirements. Checked disj
 ### Generation 1136
 
 Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 21 added judgments since the review opened at generation 1134. Added 6 sourced secondary references and 0 exclusions. Preserved all 17,221 prior pair files, authored statements, source records and ledger. Checkpoint took 20.55 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1137
+
+Consolidated three exact restatements for untouched drafts, atomic ratification acceptance, and vanished quote cleanup. Preserved all sources, appended the original affected entity roles, and made the diagnostic resolution and goal closure explicit in the ratification keeper. The sweep keeper retains separate alignment and criterion duties. Added redirects for retired IDs. Expired 32 absorbed-endpoint judgments and 7 affected review records while preserving 17,189 remaining pair shards and all lookalike verdicts. Checkpoint took 23.59 s.

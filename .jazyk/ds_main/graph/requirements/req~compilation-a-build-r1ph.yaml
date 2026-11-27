@@ -3,7 +3,7 @@
 id: req:compilation-a-build-r1ph
 statement: Commits recompute relationships, state machines, and query membership.
 entities:
-- ent:semantic-graph
+- ent:derived-graph-data
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

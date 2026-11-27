@@ -3,7 +3,7 @@
 id: req:compiler-division-of-labor-pckn
 statement: The harness derives relationships and state machines.
 entities:
-- ent:semantic-graph
+- ent:derived-graph-data
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/division-of-labor

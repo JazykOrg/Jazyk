@@ -3,7 +3,7 @@
 id: req:model-node-kinds-qjt1
 statement: Human edits and session tools create authored facts. Commit recomputation derives graph projections without a derived-node write tool.
 entities:
-- ent:semantic-graph
+- ent:derived-graph-data
 sources:
 - doc: docs/compiler/model.md
   section: /model/node-kinds

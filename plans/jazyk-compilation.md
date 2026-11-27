@@ -3697,3 +3697,7 @@ Recorded 15 g1505-identifier-link-judgments judgments against 28 exact requireme
 ### Generation 1507
 
 Reviewed both entity concepts, their relationship and the exact source quotes on 142 attachments. The Graph Identifiers definition reflects the authored identity rules. Its ratification remains open. The checkpoint took 22.78 s and added only the exact entity review decisions.
+
+### Generation 1509
+
+Checkpointed the Semantic Graph abstraction in generation 1508. The documented children Derived Graph Data took 6 lead roles, changing the parent count from 82 to 76. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. The authored System Context view stays intact. Derived child ratifications remain open. Staging used 132,805,173 journal bytes. One exact native graph repair removed 6 detached reference mentions and restored the previously authored Semantic Graph file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.

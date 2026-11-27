@@ -3,7 +3,7 @@
 id: req:compilation-incremental-builds-0txx
 statement: Requirement changes recompute derived relationships and state machines at commit without a session. A diagram can render updated output from those facts while preserving its saved authored view membership.
 entities:
-- ent:semantic-graph
+- ent:derived-graph-data
 - ent:build
 - ent:diagram
 - ent:requirement

@@ -3,7 +3,7 @@
 id: req:compilation-edit-paths-490x
 statement: Derived relationships, state machines, and query membership recompute after deletion.
 entities:
-- ent:semantic-graph
+- ent:derived-graph-data
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/edit-paths

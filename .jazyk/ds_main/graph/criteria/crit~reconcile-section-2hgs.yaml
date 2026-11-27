@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-2hgs
+requirement: req:reconcile-section-hax2
+statement: Reconcile a changed section with one stale anchor. The session records its stated obligations, repairs the anchor and marks coverage while leaving pair contradiction judgment for later.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal
+  quote: |-
+    `reconcile-section` brings the graph in line with one section whose text changed, whose
+    anchors went stale, or that was never processed. The session reads the section body
+    with its diff marked, extracts the statements the section makes and the entities they
+    need, updates what drifted, addresses every stale anchor, and marks the section
+    `covered` or `non-normative`. It records the facts as stated, even when sections
+    disagree: judging is the job of the [`rejudge-pair`](./rejudge-pair.md) and
+    [`review-entity`](./review-entity.md) goals that follow, and `report_diagnostic` is not
+    in this toolset. A conflict noticed here is not lost; the judgment goals see the
+    statements side by side.

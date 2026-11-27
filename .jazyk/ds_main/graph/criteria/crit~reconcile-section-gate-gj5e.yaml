@@ -1,0 +1,33 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-gate-gj5e
+requirement: req:reconcile-section-gate-n7y0
+statement: Mark a section covered after adding a normative line already contained in a saved quote. A statement-only update does not support completion; staging the exact saved source on its existing ID supplies the line evidence without duplicating the source.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    The gate holds when all of the following are true for the section, over the store plus
+    what the session has staged:
+
+    - A coverage mark is staged or recorded: `covered`, or `non-normative` with a note
+      ([coverage](../compilation.md#coverage)).
+    - A `covered` prose claim has a requirement or [criterion](../model/criterion.md)
+      sourced from the section, staged in the session or already recorded.
+    - A `covered` claim accounts for every line the edit added (`addedLines` in the
+      goal's `change`, still in the body, prose only: not a heading, a fence, or a line
+      without a letter or digit). A line is accounted for when a quote staged in this
+      session for the section overlaps it (the quote sits inside the line, or the line
+      inside the quote). For a genuinely non-normative line, repeat the exact line in
+      the `set_coverage` note and explain why it imposes no obligation. For a normative
+      line, stage the quote in this session even when a prior placement already saved
+      it. If an attached quote covers the added text, stage the same `section` and
+      verbatim `quote` with `add_requirement_source` on the existing ID. This supplies
+      staged evidence and preserves the source list. Use
+      `update_requirement({id, statement})` if the statement needs revision, then call
+      `set_coverage({section, state: "covered"})`. A statement-only update supplies no
+      quote (`added-line-unaccounted`). A section edited by adding "Written as separate
+      paragraphs:" above three quoted paragraphs was
+      once marked covered with the note "no new or changed sentences", and the deliverable
+      kept one paragraph per sentence.

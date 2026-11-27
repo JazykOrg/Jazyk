@@ -1,0 +1,33 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-hints-15gx
+requirement: req:reconcile-section-hints-fkz3
+statement: Open a section goal with a changed body and stale source. Its hints expose the diff, retained obligations and stale locations alongside the scoped context and extraction actions.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/hints
+  quote: |-
+    Computed by the harness and rendered under the goal block:
+
+    - The diff summary from the record: lines added and removed; or `unprocessed`.
+    - The count of requirements already sourced from the section, with the note that an
+      unchanged statement is a no-op, not a re-extraction.
+    - Each stale anchor: the id, its `statement` or the entity's name, and the dead quote.
+    - The subject: `primarySubject: ent:<slug>` when the loaded set resolves exactly one
+      entity another document introduced for this document, `candidateSubjects` when
+      several, so the session never guesses what "the system" means
+      ([incoming links](#incoming-links)). An introduced entity counts only when this
+      document names it (its name or an alias in the text) or is titled with its name: a
+      settings document linked from a scene's setting is not about the Scene, and the
+      hint says so instead (`linked from N other document(s); none of their entities is
+      named here`).
+    - The known entities named in the document (name and id, eight at most, then a
+      count), or a line saying none is, with `search` before creating; on an empty graph
+      the line says to create without a search, since the search round is a guaranteed
+      miss.
+    - `load docs/<doc>#/<ref>` when the body is not loaded in full.
+    - For a code-block section, its line count: coverage needs a requirement per behavioral
+      step ([code blocks](../concepts/statements.md#code-blocks-state-obligations)).
+    - `skill extraction`, and the tools that resolve the kind: `upsert_requirement`, then
+      `set_coverage` exactly once.

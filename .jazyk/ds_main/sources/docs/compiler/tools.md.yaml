@@ -1427,6 +1427,10 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-authored-diagram-q067, req:tools-authored-diagram-n6ez cover the section’s stated behavior.
     claimedBy: g314
+  /tools/binding-tools:
+    state: covered
+    note: The exact updated quote describes the serving target, worker visibility, nonexclusive opening and refusal of a later conflicting recording.
+    claimedBy: g1396
   /tools/chat-tools:
     state: covered
     note: Updated exact quotes on the existing requirements for selected-source revision and retargeted retraction.
@@ -1455,6 +1459,10 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-feedback-tool-tzvw, req:tools-feedback-tool-skpt, req:tools-feedback-tool-0pnk cover the section’s stated behavior.
     claimedBy: g295
+  /tools/generation-tools:
+    state: covered
+    note: The exact updated quote describes the serving target, worker visibility, nonexclusive opening and refusal of a later conflicting recording.
+    claimedBy: g1396
   /tools/goal-tools:
     state: covered
     note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.

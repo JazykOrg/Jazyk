@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-what-the-model-sees-rfcg~req:mcp-the-work-loop-jqa3
-verdict: consistent
-statements:
-  req:bind-what-the-model-sees-rfcg: b62303eb25590e6d
-  req:mcp-the-work-loop-jqa3: 0d34f1a4a713361a

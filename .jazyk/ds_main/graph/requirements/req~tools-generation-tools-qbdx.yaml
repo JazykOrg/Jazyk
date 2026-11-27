@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:tools-generation-tools-qbdx
-statement: begin_generation gives current entity context, requirement groups, diff, root, fact hash and manifest, medium and build. Owned prompts share contracts once, while standalone replies carry both.
+statement: begin_generation gives current entity context, requirement groups, diff, root, fact hash and manifest, medium and build. Owned prompts share contracts once, while standalone replies carry both. Opening records the serving’s current entity and makes the worker visible. Other workers may open that entity, and a conflicting later record is refused.
 entities:
 - ent:mcp-server
 - ent:compiler

@@ -3249,3 +3249,7 @@ Placed both revised source quotes under their existing Tools sections and preser
 ### Generation 1395
 
 One moved Tools source marked the entire merged Binding requirement for reevaluation. The unchanged consumer guide section was selected first at link level one. Its same-ID exact quote was accepted without graph or source changes, clearing the shared pending reevaluation. The two changed Tools sections remain to be covered.
+
+### Generation 1396
+
+Reconciled the exact ledger worker opening and conflict text under existing requirement IDs. Verified current source coverage, preserved quoted criteria and other source locations, and audited every dependent decision change.

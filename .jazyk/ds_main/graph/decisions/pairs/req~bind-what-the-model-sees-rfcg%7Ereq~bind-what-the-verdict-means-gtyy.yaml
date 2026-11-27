@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-what-the-model-sees-rfcg~req:bind-what-the-verdict-means-gtyy
-verdict: consistent
-statements:
-  req:bind-what-the-model-sees-rfcg: b62303eb25590e6d
-  req:bind-what-the-verdict-means-gtyy: 0ea98c146d552d1c

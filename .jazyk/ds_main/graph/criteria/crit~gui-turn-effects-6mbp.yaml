@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-turn-effects-6mbp
+requirement: req:gui-turn-effects-km3c
+statement: Call a tool with a recognized target argument and exercise a failed invocation with multiline error text. Inspect tool name, success, first supported target and the first error line.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: 'Each entry has `tool`, `ok`, and `target` when the call named one (the first of `requirement`, `entity`, `criterion`, `id`, `task_id`, `run_id`, `path`, `goal`, `view` in its arguments). A refused or failed call has `ok: false` and its first line of error as `error`.'

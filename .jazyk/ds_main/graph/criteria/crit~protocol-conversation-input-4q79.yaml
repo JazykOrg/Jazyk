@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-conversation-input-4q79
+requirement: req:protocol-conversation-input-7k9p
+statement: Race conversation input with normal turn completion and observe admission into the active turn or a subsequent prompt exactly through the atomic closure boundary. Exercise the ordinary prompt path on an older backend.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: A normal completion closes input admission atomically; a concurrent input either joins the active turn or is retained for a subsequent prompt. Older clients can keep using `/prompt`. Older backends keep their existing prompt behavior.

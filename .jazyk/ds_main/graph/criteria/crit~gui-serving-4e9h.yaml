@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-4e9h
+requirement: req:gui-serving-z5s4
+statement: Open a local project and compare its directory name to the editor tab title and its root path to the status bar.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'and names which project it serves. A stale tab is self-evident too: the app titles itself with the project directory and shows the root in the status bar.'

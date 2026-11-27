@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-discovery-zqpq
+requirement: req:protocol-discovery-3vht
+statement: Read native and WASM ping and compare app names, integer protocol 2, version and root. Determine editor compatibility by protocol even when package versions differ.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/discovery
+  quote: '`GET /api/ping` includes an integer `protocol` field. The current version is `2`. The response retains `app`, `version`, and `root`. `app` is `jazyk-gui` for the local HTTP API and `jazyk-wasm` for WebAssembly. `version` is the engine''s [version](./distribution.md#versions), e.g. `0.2.2+31.ge0fff82`. It does not decide editor compatibility.'

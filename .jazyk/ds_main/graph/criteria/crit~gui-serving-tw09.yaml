@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-tw09
+requirement: req:gui-serving-4td3
+statement: Restart local serving and check token rotation. Protected requests accept the current header or query token and return 401 without one in token mode. Ping and preflight are accessible without a token.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'Each start mints a random session token, embedded in the URL the browser opens. Protected API and LSP requests carry it (`Authorization: Bearer` or a `token` query parameter). A protected request without it gets `401`. Ping and CORS preflight do not need a token. The token keeps other local processes from spending LLM budget or writing documents through the API. `--no-token` disables the check, for frontend development.'

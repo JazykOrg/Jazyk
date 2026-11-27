@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-capabilities-enbm
+requirement: req:protocol-capabilities-mhwn
+statement: Compare the ping protocol to capabilities, inspect the documented descriptor families, and add an unknown optional field to confirm a client can still read known capabilities.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/capabilities
+  quote: '`GET /api/capabilities` includes the same `protocol` field. The existing capability descriptor remains authoritative for supported operations. Its `jobs`, `docs`, `events`, `lsp`, `agent`, `model`, `rendering`, and `persistence` fields describe the active backend. A matching protocol does not imply every backend has every capability. Clients ignore additional descriptor fields they do not understand.'

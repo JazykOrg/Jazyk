@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-workflow-jobs-63vx
+requirement: req:gui-workflow-jobs-1m78
+statement: Check the advertised workflow capability and follow a workflow job through ordinary trace, history and cancellation endpoints.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/workflow-jobs
+  quote: The job uses the existing trace, history, and cancellation endpoints. The capability `workflow` means this contract is available; an older engine cannot emulate it by calling its combined Build command.

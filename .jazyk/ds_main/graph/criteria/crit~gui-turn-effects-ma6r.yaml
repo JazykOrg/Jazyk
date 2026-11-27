@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-turn-effects-ma6r
+requirement: req:gui-turn-effects-11kd
+statement: Exercise a completed, cancelled, limited and failed turn. Each emits one turn_end receipt with recorded non-read effects in invocation order.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: 'A chat turn ends with one `turn_end` update. When the turn''s loop ends it (an answer, a cancel, a limit, or an error), the update carries `effects`, the turn''s receipt: one entry per tool call the turn made, other than reads, in call order.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-workflow-jobs-q2b6
+requirement: req:gui-workflow-jobs-t1rk
+statement: Submit a workflow with an explicit set and ordered actions including a saved-task step. Inspect execution order and the saved task identifier.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/workflow-jobs
+  quote: '`POST /api/jobs` accepts `kind: workflow` with `steps` and a document set selector. Each step is an object with `action`, and `taskId` for `task` actions. The shared [workflow contract](../compiler/workflows.md) defines action boundaries.'

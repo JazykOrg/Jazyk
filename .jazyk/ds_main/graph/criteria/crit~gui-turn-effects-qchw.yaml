@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-turn-effects-qchw
+requirement: req:gui-turn-effects-41a4
+statement: Complete a turn with an effect and inspect the conversation UI. The receipt is displayed beneath its reply and can be compared with the text.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/turn-effects
+  quote: The editor shows the receipt under the reply, so a reply that claims an effect the receipt lacks is visible. The reply text is the model's account; the receipt is the record.

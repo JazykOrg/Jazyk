@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-serving-nyye
+requirement: req:gui-serving-jjda
+statement: Occupy successive default ports and check ordered attempts across 4680–4711. Exhaust the range and observe an error. A bind failure other than address in use ends discovery.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: Without `--port`, the server tries ports `4680` through `4711`, inclusive, in ascending order. It takes the first available port and prints the actual URL. Only an address-in-use error advances to the next port. Other bind errors stop startup. When all 32 ports are busy, startup asks the user to stop an existing server or choose an explicit `--port N`. There is no ephemeral fallback.

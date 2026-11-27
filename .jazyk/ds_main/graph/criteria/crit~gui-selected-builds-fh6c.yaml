@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-fh6c
+requirement: req:gui-selected-builds-ej07
+statement: Submit a selection that cannot steer a running job. Its response identifies a separate queued job while the active job still uses its starting documents.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: Otherwise the request queues as a new job, as before. A running build reads the documents as they were when it started, so a document saved later needs its own build.

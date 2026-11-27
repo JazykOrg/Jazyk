@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-workflow-jobs-4kd3
+requirement: req:gui-workflow-jobs-ggem
+statement: Read the same binary file through portable, native and hosted backends and compare decoded portable content with raw native and hosted bytes. The portable reply carries content type, and text keeps its ordinary shape.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/workflow-jobs
+  quote: The portable browser response to `GET /api/project/file?binary=true&path=...` contains `base64` and `contentType`. Native and hosted servers return raw bytes. Text reads without `binary=true` retain their existing response shape.

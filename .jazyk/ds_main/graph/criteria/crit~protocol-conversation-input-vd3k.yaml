@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-conversation-input-vd3k
+requirement: req:protocol-conversation-input-cz66
+statement: On a chatInputs-capable backend, submit an input and retry the identical messageId and payload. Observe the prior admission, then change the payload for the same ID and observe a conflict.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: 'A backend that accepts steering advertises `chatInputs: true`. Clients submit `POST /api/chat/sessions/{id}/inputs` with `messageId`, `text`, and an optional `expectedTurnId`. A message ID is immutable within a conversation. Retrying its same payload returns its existing admission. A changed payload conflicts.'

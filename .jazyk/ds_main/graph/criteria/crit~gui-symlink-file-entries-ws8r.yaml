@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-symlink-file-entries-ws8r
+requirement: req:gui-symlink-file-entries-3phw
+statement: Create a native or virtual link to an eligible direct project file. Check exclusive creation and rejection of a request that also supplies file content.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/symlink-file-entries
+  quote: '`PUT /api/project/file?path=...` accepts `{symlinkTarget: relative-target}` to create an actual native or virtual file symlink. It is exclusive and cannot combine with `text` or `base64`. The target must be a direct eligible file within the project.'

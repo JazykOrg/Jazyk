@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-conversation-input-8ppk
+requirement: req:protocol-conversation-input-d175
+statement: Recover hosted prompt processing from a durable afterN watermark greater than the snapshot sequence. Later events have sequence numbers strictly above that watermark.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/conversation-input-compatibility
+  quote: A hosted adapter can pass `afterN` on a recovered prompt. It names the highest durable conversation event already emitted. New transcript sequence numbers start after that watermark, even when the workspace snapshot predates those events.

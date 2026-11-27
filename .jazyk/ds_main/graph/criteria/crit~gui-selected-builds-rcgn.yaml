@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-selected-builds-rcgn
+requirement: req:gui-selected-builds-2gds
+statement: On a selection-capable backend, submit compile and workflow requests using setId with document paths or valid one-based line ranges and inspect their accepted selection.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/selected-builds
+  quote: 'The capability descriptor advertises `selection: true` when compile and workflow jobs take a selection. `POST /api/jobs` with `kind: compile` or `kind: workflow` accepts `selection`, a nonempty list of items (`{path}` or `{path, lines: [first, last]}`, see [selected builds](../compiler/compilation.md#selected-builds)), with an explicit `setId`. Every path must be a document of that set or a folder holding one; lines are one-based and `first <= last`.'

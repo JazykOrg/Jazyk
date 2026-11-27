@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:protocol-compatibility-ks0e
+requirement: req:protocol-compatibility-7qbn
+statement: Offer protocol 2 with explicit document-set addresses, missing and malformed versions, and an unsupported version. Verify acceptance only for the supported contract and preserved capability fallback for a legacy capabilities 404.
+kind: positive
+source:
+  doc: docs/frontends/protocol.md
+  section: /editor-protocol/compatibility
+  quote: The editor supports protocol `2`. It requires explicit document-set addressing. An absent `protocol` field denotes legacy version `1`, which is incompatible. An explicit unsupported integer or a malformed field is incompatible. It never falls back to the legacy version. A legacy native API that has no capability route keeps the existing capability fallback on HTTP `404`.

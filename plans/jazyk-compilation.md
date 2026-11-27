@@ -2189,3 +2189,7 @@ Recorded 46 g1125-pure-1 judgments against 50 exact requirements. Staged in para
 ### Generation 1127
 
 Recorded 45 g1125-pure-2 judgments against 57 exact requirements. Staged in parallel with a pair lane sharing no endpoints. Re-audited every exact quote and requirement against its current signed source. The original sealed roster was preserved. Checkpoint took 16.51 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1128
+
+Recorded 42 g1127-audited judgments against 52 exact requirements. The peer review staged disjoint writes. Verified main and reference scope without touching existing decisions. The original sealed roster was preserved. Checkpoint took 16.37 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

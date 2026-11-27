@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-0a6r~req:project-settings-acp-b02y
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-0a6r: fd1e2e6f49d898a8
+  req:project-settings-acp-b02y: fa9402e7deab0966

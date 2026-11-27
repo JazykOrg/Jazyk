@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-6zns
+requirement: req:statements-declarative-prose-qeme
+statement: One example states a domain instance with values and another only illustrates the text. Only the normative example produces an instance with an instantiation edge and stated attributes.
+given: One example states a domain instance with values and another only illustrates the text.
+then: Only the normative example produces an instance with an instantiation edge and stated attributes.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'A worked example ("Ana keeps 3 items in her cart") is an instance: an entity tied to its type by an `instantiation` edge, with the values on its own `attributes`. A worked example under an illustration heading whose values nothing else uses is illustration, not an instance: extract only a rule no other section states; its incidental values (a day of week, a quantity) are illustration detail, never a statement, and a sentence in an example never records a transition.'

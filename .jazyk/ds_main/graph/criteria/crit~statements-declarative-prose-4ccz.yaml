@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-4ccz
+requirement: req:statements-declarative-prose-rrgg
+statement: One sentence says a gateway is a REST service built with Go. The graph records separate REST and Go obligations sharing the verbatim sentence.
+given: One sentence says a gateway is a REST service built with Go.
+then: The graph records separate REST and Go obligations sharing the verbatim sentence.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Statements of composition and technology choice are obligations too, and one sentence often carries several that can fail independently. Record one requirement per obligation, all sharing the same verbatim quote (see [granularity](#granularity)).

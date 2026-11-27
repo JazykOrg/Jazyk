@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-the-human-path-0gbm
+requirement: req:answer-the-human-path-nzxk
+statement: When a person answers through an LSP code action, GUI question, chat, or CLI option or text, the resulting journal records an answer entry.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path
+  quote: 'Answering is a human act through any frontend, and every path lands the same `answer` journal entry: - The LSP shows the diagnostic at its subject''s quote and offers a code action per option: `Apply:` for an `edit`, `Answer:` for an `answer` ([capabilities](../../frontends/lsp.md#capabilities)). - The GUI''s questions panel lists every open prompt with its options and a freeform field ([questions](../../frontends/gui.md#questions)); the board card links there. - A chat session sends one summary of the open questions on start and lists them again on `/questions`; a person answers in plain chat, and the session''s agent records it with `answer_diagnostic` ([questions in chat](../../frontends/acp.md#questions-in-chat)). - The terminal: `jazyk answer <diagnostic|goal>` prints the prompt with its options numbered, and `--option N` or `--text "..."` answers it ([`jazyk answer`](../../frontends/cli.md#jazyk-answer)).'

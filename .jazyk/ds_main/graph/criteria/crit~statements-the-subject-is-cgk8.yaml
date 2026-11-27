@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-cgk8
+requirement: req:statements-the-subject-is-a6cf
+statement: One sentence only links to the slides file and a subsystem list names component parts. The path reference creates no obligation, while the list records the subject's stated parts.
+given: One sentence only links to the slides file and a subsystem list names component parts.
+then: The path reference creates no obligation, while the list records the subject's stated parts.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'Neither states anything the result must satisfy, so neither is a requirement. The difference from a list item is what the sentence names: an item under "the sub-systems are:" names a part of the subject and is a fact about it, while a navigation sentence names a file.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-y9jc
+requirement: req:statements-declarative-prose-xwqd
+statement: A declarative sentence states what the subject uses without modal language. Extraction records a requirement with the verbatim source and states the obligation.
+given: A declarative sentence states what the subject uses without modal language.
+then: Extraction records a requirement with the verbatim source and states the obligation.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'Documentation rarely says "shall". A declarative sentence about the subject states an obligation all the same. The test per sentence: does it say what the subject or one of its parts is, does, contains, shows, uses, allows, requires, or limits? If yes, it is a requirement. The extractor writes the obligation as the `statement` and keeps the source sentence verbatim in the `quote`.'

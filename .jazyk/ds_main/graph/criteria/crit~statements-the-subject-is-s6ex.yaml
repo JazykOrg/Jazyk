@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-s6ex
+requirement: req:statements-the-subject-is-ak72
+statement: A document describes an artifact's content, structure and appearance without executable behavior. Those descriptions are considered obligations on the artifact.
+given: A document describes an artifact's content, structure and appearance without executable behavior.
+then: Those descriptions are considered obligations on the artifact.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'The consequence is that a document describing an artifact''s content, structure, or appearance is stating requirements on that artifact, not background. Three kinds are missed most often:'

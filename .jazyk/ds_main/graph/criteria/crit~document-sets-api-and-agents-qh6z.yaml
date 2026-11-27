@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-api-and-agents-qh6z
+requirement: req:document-sets-api-and-agents-y31w
+statement: When a protocol 2 editor requests a multi-set write against a legacy single-set backend, it sends no write and checks protocol compatibility before replacing the active project or drafts.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: The editor protocol is version `2`. It carries explicit document-set scope. Native and WASM expose the same contract. A newer editor can retain an explicit legacy single-set adapter, but must not send multi-set writes to an older engine. Check protocol/capabilities before replacing the active project or drafts.

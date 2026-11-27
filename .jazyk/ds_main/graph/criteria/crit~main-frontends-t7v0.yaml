@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-frontends-t7v0
+requirement: req:main-frontends-1rn5
+statement: A Jazyk frontend uses the compiler for compiler work exposed through that frontend.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/frontends
+  quote: Frontends embed the compiler and expose the graph to different consumers.

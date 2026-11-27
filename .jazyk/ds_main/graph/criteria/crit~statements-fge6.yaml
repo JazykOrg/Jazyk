@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-fge6
+requirement: req:statements-w8jx
+statement: Open a reconcile-section session and inspect its active skills. The extraction skill supplies the statement doctrine to that session.
+given: Open a reconcile-section session and inspect its active skills.
+then: The extraction skill supplies the statement doctrine to that session.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: The `extraction` skill ([`skills/extraction.md`](../skills/extraction.md)) carries this page into every [`reconcile-section`](../goals/reconcile-section.md) session.

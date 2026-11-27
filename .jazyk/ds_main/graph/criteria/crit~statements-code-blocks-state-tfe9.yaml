@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-code-blocks-state-tfe9
+requirement: req:statements-code-blocks-state-px2h
+statement: A pseudocode fence has distinct behavioral steps. Each recorded obligation carries the verbatim line of its own step.
+given: A pseudocode fence has distinct behavioral steps.
+then: Each recorded obligation carries the verbatim line of its own step.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/code-blocks-state-obligations
+  quote: 'Pseudo code, step lists, and algorithm sketches in fenced code blocks are claims about the subject, step by step. Each step that states behavior is an obligation: extract one requirement per step and quote that step''s own line verbatim.'

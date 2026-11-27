@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-pgwm
+requirement: req:statements-declarative-prose-hekf
+statement: The source gives Admins exclusive permission for management operations. The extracted requirement identifies Admins as the only permitted actors for those operations.
+given: The source gives Admins exclusive permission for management operations.
+then: The extracted requirement identifies Admins as the only permitted actors for those operations.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Access and permission rules are obligations, the most commonly missed kind. A sentence saying who may do something limits the subject.

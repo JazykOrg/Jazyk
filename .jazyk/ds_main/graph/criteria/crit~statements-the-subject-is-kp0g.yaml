@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-kp0g
+requirement: req:statements-the-subject-is-9rsx
+statement: A source specifies Microsoft PowerPoint as the slide file format. The graph records that medium as a deliverable requirement.
+given: A source specifies Microsoft PowerPoint as the slide file format.
+then: The graph records that medium as a deliverable requirement.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: Format and medium. "All slides are under the Microsoft PowerPoint file format" yields "The slides are delivered in the Microsoft PowerPoint file format."

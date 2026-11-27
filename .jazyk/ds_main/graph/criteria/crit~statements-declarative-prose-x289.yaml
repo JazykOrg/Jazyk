@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-x289
+requirement: req:statements-declarative-prose-p15k
+statement: A document lists supported operations. The list is treated as normative and its obligations are extracted.
+given: A document lists supported operations.
+then: The list is treated as normative and its obligations are extracted.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Lists of operations, properties, or rules are never non-normative; see [enumerations](#enumerations).

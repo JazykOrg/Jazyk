@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-be3w
+requirement: req:statements-declarative-prose-049v
+statement: A sentence states that a shop contains an order service. The requirement carries composition from shop to order service and the service's parent points to the shop.
+given: A sentence states that a shop contains an order service.
+then: The requirement carries composition from shop to order service and the service's parent points to the shop.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: Whole and part. "The shop contains an order service" is a requirement on the shop with a `composition` edge from the shop to the order service, and the order service's `parent` follows the edge. See [containment](../model/entity.md#containment) and [edges](../model/requirement.md#edges).

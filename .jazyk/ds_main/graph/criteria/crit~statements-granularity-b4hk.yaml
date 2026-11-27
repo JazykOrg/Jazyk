@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-granularity-b4hk
+requirement: req:statements-granularity-85sv
+statement: A concept is merely named in a sentence about a different subject. The name alone does not cause a new entity to be minted.
+given: A concept is merely named in a sentence about a different subject.
+then: The name alone does not cause a new entity to be minted.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'The same judgment governs entities: naming a concept does not mint it.'

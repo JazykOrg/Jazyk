@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-test-cases-state-sp5n
+requirement: req:statements-test-cases-state-q569
+statement: A documented test case supplies concrete input and expected output. A criterion on the matching requirement records those values and links the cited test case.
+given: A documented test case supplies concrete input and expected output.
+then: A criterion on the matching requirement records those values and links the cited test case.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: A documented test case supplies a criterion for the requirement it exercises. Record the concrete input and expected output in the criterion's statement. If the case implies a rule that has no requirement, record the rule first.

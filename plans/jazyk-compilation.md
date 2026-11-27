@@ -3693,3 +3693,7 @@ Checkpointed the Semantic Graph abstraction in generation 1504. The documented c
 ### Generation 1506
 
 Recorded 15 g1505-identifier-link-judgments judgments against 28 exact requirements. Verified the full current scope and every exact endpoint source. The 15 judgments preserve separate source, identity, rendering, and observation obligations. The original sealed roster was preserved. Checkpoint took 21.07 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1507
+
+Reviewed both entity concepts, their relationship and the exact source quotes on 142 attachments. The Graph Identifiers definition reflects the authored identity rules. Its ratification remains open. The checkpoint took 22.78 s and added only the exact entity review decisions.

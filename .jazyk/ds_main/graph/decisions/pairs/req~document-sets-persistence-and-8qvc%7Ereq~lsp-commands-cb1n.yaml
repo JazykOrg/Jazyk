@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-8qvc~req:lsp-commands-cb1n
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-8qvc: 3fbeb860fd89cda8
+  req:lsp-commands-cb1n: 0363877bec34c612

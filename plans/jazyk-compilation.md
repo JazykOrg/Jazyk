@@ -2525,3 +2525,7 @@ Recorded 28 g1208-exact-2 judgments against 39 exact requirements. Two disjoint 
 ### Generation 1211
 
 Recorded 30 g1210-ready-wave judgments against 32 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.23 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1212
+
+Recorded 18 g1211-eighteen judgments against 21 exact requirements. Verified exact current source anchors and selected only supported consistent outcomes. The original sealed roster was preserved. Checkpoint took 16.17 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

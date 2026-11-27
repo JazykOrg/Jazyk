@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-checks-s8fa~req:compilation-convergence-way4
-verdict: consistent
-statements:
-  req:compilation-checks-s8fa: 569e79271f4456e8
-  req:compilation-convergence-way4: 6e9a2ddba1540fb2

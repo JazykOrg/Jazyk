@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-worker-sessions-p028~req:mcp-the-work-loop-rsaw
-verdict: consistent
-statements:
-  req:acp-worker-sessions-p028: ae972b9de2f96163
-  req:mcp-the-work-loop-rsaw: 47ee2e084750a653

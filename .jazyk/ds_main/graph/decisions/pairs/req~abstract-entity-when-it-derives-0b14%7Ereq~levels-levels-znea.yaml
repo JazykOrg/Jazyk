@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:abstract-entity-when-it-derives-0b14~req:levels-levels-znea
-verdict: consistent
-statements:
-  req:abstract-entity-when-it-derives-0b14: b729bb438030fc22
-  req:levels-levels-znea: c855f938adde8f07

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-claude-code-vv79~req:project-settings-environment-84k7
-verdict: consistent
-statements:
-  req:acp-claude-code-vv79: 9799459ae55b3cad
-  req:project-settings-environment-84k7: 5e34a55a5117e125

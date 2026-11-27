@@ -1,12 +1,13 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:compilation-checks-s8fa
-statement: Level-shape checks hard fan-out and derived groupings with fewer than two children. Missing diagram coverage opens review work without a level-shape or flow-placement error.
+statement: At the close of each build, level-shape checks hard fan-out and derived groupings with fewer than two children. Missing diagram coverage opens review work without a level-shape or flow-placement error.
 entities:
 - ent:build
 - ent:diagnostic
 - ent:diagram
 - ent:containment-level
+- ent:grouping
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks
@@ -14,3 +15,6 @@ sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/review-and-author-diagrams
   quote: Missing diagrams open review work, not level-shape or flow-placement errors. Level-shape still checks fan-out and invalid groupings.
+- doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: 'A `level-shape` check closes every build: no node is over the hard fan-out threshold, and no derived grouping has fewer than two children.'

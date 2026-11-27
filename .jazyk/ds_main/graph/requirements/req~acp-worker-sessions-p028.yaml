@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:acp-worker-sessions-p028
-statement: The runner selects transport once from initialize capabilities, default stdio. An HTTP worker gets a loopback server on an ephemeral port with a session bearer token, stopped when the session closes. JAZYK_ACP_MCP explicitly pins stdio or HTTP.
+statement: The ACP runner chooses transport once using initialize capabilities when JAZYK_ACP_MCP is unset or auto, with stdio fallback. Explicit stdio or HTTP pins the run. An HTTP worker gets a loopback server on an ephemeral port with a per-session bearer token, stopped when the session closes.
 entities:
 - ent:acp-agent
 - ent:mcp-server
@@ -22,3 +22,6 @@ sources:
          an agent that advertises HTTP is taken at its word. `JAZYK_ACP_MCP` pins the
          choice for a run (`stdio` or `http`;
          [environment tuning](../compiler/project-settings.md#environment-tuning)).
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_ACP_MCP`: the transport of the serving injected into [worker sessions](../frontends/acp.md#worker-sessions), `stdio` or `http`. Unset (or `auto`), the choice follows the agent''s `initialize` reply: HTTP when it advertises `mcpCapabilities.http`, stdio otherwise ([MCP over HTTP](../frontends/mcp.md#mcp-over-http)).'

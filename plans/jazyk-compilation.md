@@ -1993,3 +1993,7 @@ Recorded 22 follow-up comparison cohort 3 judgments against 28 exact requirement
 ### Generation 1077
 
 Reviewed Session and Statement in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 73 added judgments since the review opened at generation 1073. Added 8 sourced secondary references and 4 exclusions. Preserved all 16,663 prior pair files, authored statements, source records and ledger. Checkpoint took 21.25 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1078
+
+Consolidated the matching level-shape, failure, provenance and ACP transport obligations with four redirects and all exact sources. Three statements retain the independent timing, failure reason and auto transport qualifiers. The checkpoint removed only the 54 dependent pair verdicts and 2 affected entity reviews. The Build and Build selection lookalike also reopened because their independently verified mention-document inputs moved its score from 0.54 to 0.53. The source-union merge adds the corresponding documentation evidence. Preserved all 16,609 other verdict shards.

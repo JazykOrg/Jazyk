@@ -2629,3 +2629,7 @@ Placed 2 exact updated quote anchor(s) in `docs/compiler/document-sets.md` under
 ### Generation 1237
 
 Placed 1 exact updated quote anchor(s) in `docs/compiler/project-settings.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1238
+
+Placed 1 exact updated quote anchor(s) in `docs/frontends/viewer.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

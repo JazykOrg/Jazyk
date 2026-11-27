@@ -3157,3 +3157,7 @@ Retracted 13 formerly projected Jazyk mentions carried forward during the existi
 ### Generation 1372
 
 Recorded 38 g1371-b1371-2-ready-wave judgments against 55 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.28 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1373
+
+Reviewed ent:generation, ent:human-answer, ent:jazyk, ent:ratification, ent:task-execution after grouping human decisions and exact task report import. Added 10 exact secondary roles and recorded 2 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

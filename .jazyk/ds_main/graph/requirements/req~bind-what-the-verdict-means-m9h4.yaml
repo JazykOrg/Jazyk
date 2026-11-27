@@ -4,6 +4,7 @@ id: req:bind-what-the-verdict-means-m9h4
 statement: A passing bound test verifies existing behavior. A failure without implementing files is unimplemented work for generation.
 entities:
 - ent:binding
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/what-the-verdict-means

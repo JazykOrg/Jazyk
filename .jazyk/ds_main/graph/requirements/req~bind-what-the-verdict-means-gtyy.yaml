@@ -4,6 +4,7 @@ id: req:bind-what-the-verdict-means-gtyy
 statement: Mixed criterion verdicts with implementation files count as partial until a generation against current facts, after which unresolved failures count as failing.
 entities:
 - ent:binding
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/what-the-verdict-means

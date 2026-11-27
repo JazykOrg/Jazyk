@@ -4,6 +4,7 @@ id: req:abstract-entity-grouping-js64
 statement: Use document-recognizable responsibility boundaries and names. Adjust candidate partitions as evidence warrants, reuse existing concepts, and send judgment-based boundaries through ratification.
 entities:
 - ent:grouping
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/grouping

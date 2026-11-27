@@ -6,6 +6,7 @@ entities:
 - ent:acp-agent
 - ent:session
 - ent:diagnostic
+- ent:ratification
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/questions-in-chat

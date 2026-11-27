@@ -4,6 +4,7 @@ id: req:bind-when-binding-runs-gv0b
 statement: Binding executor selection is per goal kind. The embedded agent can perform binding using deliverable file tools; jazyk gen records bindings during generation.
 entities:
 - ent:binding
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/when-binding-runs

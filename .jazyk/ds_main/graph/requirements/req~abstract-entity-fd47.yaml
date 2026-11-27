@@ -5,6 +5,7 @@ statement: Abstract an overloaded entity by moving coherent details into derived
 entities:
 - ent:entity
 - ent:containment-level
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal

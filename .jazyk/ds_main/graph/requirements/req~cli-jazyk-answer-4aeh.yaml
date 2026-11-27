@@ -4,6 +4,7 @@ id: req:cli-jazyk-answer-4aeh
 statement: Ratification retract is deterministic. Other options record handling and run an answer session. Freeform instructions also record handling and run the session.
 entities:
 - ent:cli
+- ent:ratification
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-answer

@@ -7,6 +7,7 @@ entities:
 - ent:session
 - ent:mcp-server
 - ent:diagnostic
+- ent:ratification
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/questions-in-chat

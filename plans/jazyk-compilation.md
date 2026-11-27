@@ -2065,3 +2065,7 @@ Recorded 24 current comparison cohort 1 judgments against 27 exact requirements.
 ### Generation 1096
 
 Recorded 29 current comparison cohort 2 judgments against 33 exact requirements. Rechecked promoted neighbors after source-preserving merges and restored coverage. Exact justification length preflight matched the completion gate. The original sealed roster was preserved. Checkpoint took 16.50 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1097
+
+Recorded 28 current comparison cohort 3 judgments against 32 exact requirements. Rechecked promoted neighbors after source-preserving merges and restored coverage. Exact justification length preflight matched the completion gate. The original sealed roster was preserved. Checkpoint took 16.42 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

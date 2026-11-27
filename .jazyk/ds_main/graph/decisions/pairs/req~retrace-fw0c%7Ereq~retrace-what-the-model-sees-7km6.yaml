@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:retrace-fw0c~req:retrace-what-the-model-sees-7km6
+verdict: consistent
+statements:
+  req:retrace-fw0c: 787937cf4eb011f7
+  req:retrace-what-the-model-sees-7km6: 427f894bf9c23e70

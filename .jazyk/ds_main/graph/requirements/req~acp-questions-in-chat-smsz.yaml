@@ -5,6 +5,7 @@ statement: Chat surfaces standing questions. An eligible prompted diagnostic ope
 entities:
 - ent:acp-agent
 - ent:session
+- ent:diagnostic
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/questions-in-chat

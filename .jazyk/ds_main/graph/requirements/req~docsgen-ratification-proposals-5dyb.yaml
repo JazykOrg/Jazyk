@@ -4,6 +4,7 @@ id: req:docsgen-ratification-proposals-5dyb
 statement: A commit records ratification-pending and provenance-pending for a derived or decreed fact and opens its human-blocked ratify goal. The diagnostic prompt holds its proposed sentence and target.
 entities:
 - ent:documentation-generation
+- ent:diagnostic
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/ratification-proposals

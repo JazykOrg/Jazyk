@@ -4,6 +4,7 @@ id: req:dedupe-candidates-gate-0vav
 statement: Prefer keeping separate and filing when evidence is uncertain. Contradictory definitions can fail with goal-failed diagnostic on both entities.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/gate

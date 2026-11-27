@@ -15,6 +15,11 @@ not_about:
 - req:cli-jazyk-acp-8rg5
 - req:cli-jazyk-gen-9jfz
 - req:cli-jazyk-status-6hm7
+- req:cli-jazyk-status-7s1j
+- req:cli-jazyk-status-k81y
+- req:cli-jazyk-status-nsam
+- req:cli-jazyk-version-9gj9
+- req:cli-jazyk-watch-jcbw
 parent: ent:jazyk
 mentions:
 - doc: docs/compiler/compilation.md

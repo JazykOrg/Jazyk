@@ -5,6 +5,7 @@ statement: Five of the seven build components belong to the compiler, and all fr
 entities:
 - ent:compiler
 - ent:acp-agent
+- ent:build
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components

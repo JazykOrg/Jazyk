@@ -4,6 +4,7 @@ id: req:docsgen-ratification-proposals-q05v
 statement: Ratification acceptance performs a dual write, updates the source hash and provenance in one changeset and resolves its diagnostic and goal.
 entities:
 - ent:documentation-generation
+- ent:diagnostic
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/ratification-proposals

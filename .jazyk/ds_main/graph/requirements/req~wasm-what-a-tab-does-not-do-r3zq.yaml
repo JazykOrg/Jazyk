@@ -4,6 +4,7 @@ id: req:wasm-what-a-tab-does-not-do-r3zq
 statement: Tab jobs requiring native shell or unavailable capability refuse with 501. Tab generation, binding, verification and decompilation are unavailable while already-carried product stays readable.
 entities:
 - ent:browser-backend
+- ent:decompilation
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend/what-a-tab-does-not-do

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:distribution-manual-releases-78t9~req:distribution-manual-releases-y97h
-verdict: consistent
-statements:
-  req:distribution-manual-releases-78t9: 9d9f2046cf41ef0a
-  req:distribution-manual-releases-y97h: fdb58a26f85cbe25

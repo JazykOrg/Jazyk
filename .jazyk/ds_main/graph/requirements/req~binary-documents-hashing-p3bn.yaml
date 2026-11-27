@@ -3,6 +3,7 @@
 id: req:binary-documents-hashing-p3bn
 statement: Hash original document bytes for revision, dirtiness and releases. Extracted section hashes drive alignment. Formatting-only changes update inventory without semantic reconciliation when projection remains equal.
 entities:
+- ent:parser
 - ent:jazyk
 sources:
 - doc: docs/compiler/binary-documents.md

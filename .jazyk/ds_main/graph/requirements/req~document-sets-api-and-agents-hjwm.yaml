@@ -3,6 +3,7 @@
 id: req:document-sets-api-and-agents-hjwm
 statement: ACP and MCP start with every set summary and shared management service for list, preview, create, update, remove and grouped compile. An agent can search across sets and make successive actions without switching context. Graph tools use set ID and ambiguity returns candidate sets; worker scope remains pinned.
 entities:
+- ent:document-set
 - ent:jazyk
 sources:
 - doc: docs/compiler/document-sets.md

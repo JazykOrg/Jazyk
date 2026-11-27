@@ -3,6 +3,7 @@
 id: req:document-sets-dirty-state-and-nf5q
 statement: Refresh disk, graph and browser authorized mirror before selecting dirty work. Drain pending saves and prevent dispatch if a save fails.
 entities:
+- ent:document-set
 - ent:jazyk
 sources:
 - doc: docs/compiler/document-sets.md

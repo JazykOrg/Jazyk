@@ -3,8 +3,9 @@
 id: req:hosted-runtime-execution-profile-vgbz
 statement: Native CLI, ACP, LSP and GUI retain ordinary filesystem and process behavior outside hosted profile, and browser retains memory VFS and model bridge.
 entities:
-- ent:jazyk
+- ent:frontends
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/execution-profile

@@ -3,6 +3,7 @@
 id: req:document-sets-api-and-agents-y31w
 statement: Protocol 2 carries set scope on native and WASM. If a client retains explicit legacy read support it must not send multi-set writes to legacy. Validate backend compatibility before replacing active project or drafts.
 entities:
+- ent:frontends
 - ent:jazyk
 sources:
 - doc: docs/compiler/document-sets.md

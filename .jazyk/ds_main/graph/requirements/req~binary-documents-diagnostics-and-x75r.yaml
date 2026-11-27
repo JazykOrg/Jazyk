@@ -3,6 +3,7 @@
 id: req:binary-documents-diagnostics-and-x75r
 statement: LSP ranges point to extracted text; custom views relocate by current revision and quote. jazyk/document exposes the native document response without rendering bytes in LSP.
 entities:
+- ent:language-server
 - ent:jazyk
 sources:
 - doc: docs/compiler/binary-documents.md

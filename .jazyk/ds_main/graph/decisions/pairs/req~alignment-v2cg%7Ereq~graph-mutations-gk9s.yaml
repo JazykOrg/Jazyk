@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-v2cg~req:graph-mutations-gk9s
+verdict: consistent
+statements:
+  req:alignment-v2cg: 9c258fcc41f3a9ce
+  req:graph-mutations-gk9s: 4029fae70135aa35

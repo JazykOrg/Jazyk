@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-9de7~req:statements-the-subject-is-yahf
+verdict: consistent
+statements:
+  req:declare-edges-9de7: 408493544d0cca9e
+  req:statements-the-subject-is-yahf: 708248c33ff9e1eb

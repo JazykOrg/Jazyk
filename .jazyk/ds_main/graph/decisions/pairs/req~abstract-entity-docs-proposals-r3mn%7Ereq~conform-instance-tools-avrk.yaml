@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-docs-proposals-r3mn~req:conform-instance-tools-avrk
+verdict: consistent
+statements:
+  req:abstract-entity-docs-proposals-r3mn: 1225abdd25a9d9a9
+  req:conform-instance-tools-avrk: 42c8bcfeb65ebc91

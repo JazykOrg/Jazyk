@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-the-deterministic-pass-2yvv~req:section-references-mm4n
+verdict: consistent
+statements:
+  req:alignment-the-deterministic-pass-2yvv: 933f4428db2f8083
+  req:section-references-mm4n: c853bfe72429fbb9

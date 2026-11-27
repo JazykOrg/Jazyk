@@ -2425,3 +2425,7 @@ Placed three exact revised quotes in their original Answer sections on the exist
 ### Generation 1186
 
 Reconciled two Binding sections. Updated three existing requirement statements and attached exact package prose as a second source on the standing medium requirement. Both coverage marks were accepted. The statement changes expired 29 attached pair judgments and deterministically cleared the old Requirement exclusion for the changed binding hints. Every other prior canonical record was verified. The six accepted operations committed with no overwrites or notices.
+
+### Generation 1187
+
+Recorded 22 g1186-ready-wave judgments against 18 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.33 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

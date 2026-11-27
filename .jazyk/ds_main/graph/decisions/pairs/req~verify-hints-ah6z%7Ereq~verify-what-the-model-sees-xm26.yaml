@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:verify-hints-ah6z~req:verify-what-the-model-sees-xm26
+verdict: consistent
+statements:
+  req:verify-hints-ah6z: 8036345bc521fbe3
+  req:verify-what-the-model-sees-xm26: 54c3a0597edd035f

@@ -2677,3 +2677,7 @@ Placed 1 exact updated quote anchor(s) in `docs/compiler/goals/rejudge-pair.md` 
 ### Generation 1250
 
 Reconciled `docs/compiler/goals/rejudge-pair.md#/the-rejudge-pair-goal/gate` under the exact existing source IDs. The original failed-pair requirement now records the qualifying evidence exception and the exact two subjects contract. Verified coverage and the precise dependent decision changes.
+
+### Generation 1251
+
+Recorded 15 g1250-ready-wave judgments against 18 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.85 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

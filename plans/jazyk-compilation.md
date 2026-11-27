@@ -1953,3 +1953,7 @@ Reconciled docs/consumers/bind.md#/binding/when-binding-runs using existing requ
 ### Generation 1067
 
 Reconciled docs/consumers/bind.md#/binding/when-binding-runs using existing requirement IDs and exact sources. Cleared the shared reevaluation after the lower link level reopened the Consumer section. The corrected statement is supported by the complete Binding rules in Consumer and the Goal source. Retained existing coverage. Revised 1 statement and expired 27 statement-dependent judgments. Preserved every other pair shard and the ledger.
+
+### Generation 1068
+
+Reconciled docs/compiler/goals/bind.md#/the-bind-goal/created-when using existing requirement IDs and exact sources. Restored exact section coverage. Revised 0 statement and expired 0 statement-dependent judgments. Preserved every other pair shard and the ledger.

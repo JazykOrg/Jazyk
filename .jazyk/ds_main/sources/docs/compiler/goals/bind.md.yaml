@@ -283,6 +283,10 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-9t1m, req:bind-mygz, req:bind-gqt2.
     claimedBy: g301
+  /the-bind-goal/created-when:
+    state: covered
+    note: Exact current source evidence for req:bind-created-when-kx6j. Reconciled the deterministic Binding reasons and preserved the existing requirement identities.
+    claimedBy: g1068
   /the-bind-goal/gate:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-gate-7g28, req:bind-gate-dpf0, req:bind-gate-2ddn.

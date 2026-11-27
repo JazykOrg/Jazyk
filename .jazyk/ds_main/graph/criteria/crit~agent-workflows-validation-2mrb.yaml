@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-validation-2mrb
+requirement: req:agent-workflows-validation-1922
+statement: Review validation outputs for native tests, portable compilation, release build and initialize/skill smoke checks, with unrelated failures reported separately.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/validation
+  quote: Run local engine tests, the portable check, and a release build. Smoke-test actual MCP initialization and skill calls. Report unrelated failures separately.

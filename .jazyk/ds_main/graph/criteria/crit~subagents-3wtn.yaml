@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-3wtn
+requirement: req:subagents-8ebr
+statement: Start a child alongside its parent, observe separate conversation state and final reply delivery, then exercise child spawning within the configured limits.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: Jazyk's own agents can start sub-agents. A sub-agent is another agent run with its own conversation. It works on a task its parent gives it, beside its parent, and its final reply is delivered back to the parent. A sub-agent can start sub-agents of its own, within the [limits](#limits).

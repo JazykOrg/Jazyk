@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-results-jt9y
+requirement: req:subagents-results-ewnh
+statement: Retrieve a child result synchronously and then complete a later numbered turn. The first result is marked delivered and suppressed from duplicate delivery; the later turn reports once under its own ID.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/results
+  quote: 'A result a call returned (`spawn_agent` with `wait: true`, or `wait_agents`) is not delivered again. The operation records it as delivered, hidden from the model. - A sub-agent''s later turn has its own id, `<id>#<n>` for the n-th turn, so each turn reports once.'

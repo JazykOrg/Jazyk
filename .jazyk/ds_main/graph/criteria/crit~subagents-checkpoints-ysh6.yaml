@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-ysh6
+requirement: req:subagents-checkpoints-vhxk
+statement: Inspect a hosted checkpoint during nested work. Each running child has a frame and the parent retains turn openings and ended results.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: 'A hosted sub-agent turn is checkpointed with its parent, in the same [execution checkpoint](../compiler/agent-runtime.md#checkpoints): - Each running sub-agent turn has its own frame. The parent''s continuation records each turn it started, with the turn''s opening text, and the result of each turn that ended.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-hybe
+requirement: req:subagents-v8xt
+statement: Open overlapping and disjoint work concurrently, then commit one agent before another. The later commit reports replay against current state or an actual commit conflict.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: 'Nothing is claimed. A sub-agent may do the same work as its parent or a sibling, or different work. Commits are the only synchronization: the first commit wins and a later one rebases or gets a [commit conflict](../compiler/graph.md#commit-conflicts) ([concurrent work](../compiler/control-plane.md#workers-and-open-work)).'

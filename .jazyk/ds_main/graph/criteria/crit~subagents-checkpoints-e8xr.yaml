@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-e8xr
+requirement: req:subagents-checkpoints-5w90
+statement: Observe parent history after a person-started child completion and after a resumed completion. Each result appears once and person-started delivery accompanies the end checkpoint.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: Each result is delivered to the parent once, as in [results](#results). The result of a turn a person started is delivered in the checkpoint that records the turn's end ([prompting a sub-agent](#prompting-a-sub-agent)). A resumed turn delivers it once.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-transport-parity-sfmm
+requirement: req:agent-workflows-transport-parity-ckjt
+statement: Inspect ACP injection and local and hosted chat startup packages. The shared policy and skill tools arrive alongside user instructions, with hosted context originating in the host.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: ACP agents receive the policy and skill tools through their injected MCP serving. User instruction files are additional context. - Local and Cloud chat obtain the policy and skill tools from the same MCP initialization path. Cloud supplies the project snapshot, account context, integration metadata, and runtime facilities to the shared compiler.

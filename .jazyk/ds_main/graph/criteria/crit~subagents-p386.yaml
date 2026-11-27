@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-p386
+requirement: req:subagents-52ay
+statement: Open concurrent batches on a single Jazyk MCP connection as an external-agent fixture. Inspect independent batches on the shared connection.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: Their sub-agents call the same Jazyk tools over the parent's MCP connection, and a serving holds [several open batches](./mcp.md#the-control-plane-over-mcp), so they work in parallel without help.

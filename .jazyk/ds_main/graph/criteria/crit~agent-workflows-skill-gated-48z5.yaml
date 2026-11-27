@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-48z5
+requirement: req:agent-workflows-skill-gated-aywv
+statement: Compare the mcp all enabled catalog with the registered core and workflow skill memberships. Every served tool is accounted for.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: Every tool of `jazyk mcp all` is in the core catalog or in at least one skill.

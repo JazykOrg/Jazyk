@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-agent-tools-jh1d
+requirement: req:subagents-agent-tools-bfet
+statement: Submit an empty task, excessive scope, invalid descendant ID and over-limit spawn. Each call refuses while the caller can continue its own turn.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: 'A refusal is a tool result, never a stopped turn: a limit, a write scope wider than the caller''s own, an id that is not the caller''s descendant, or an empty task.'

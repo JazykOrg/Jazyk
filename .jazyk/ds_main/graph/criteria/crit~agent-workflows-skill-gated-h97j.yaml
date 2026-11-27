@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-skill-gated-h97j
+requirement: req:agent-workflows-skill-gated-awn5
+statement: Return text mentioning a locked multiword tool and single-word names in plain prose and code context. Locked fields identify listing skills and recognize single-word names only in the documented contexts.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/skill-gated-tools
+  quote: 'A tool result or error that names a locked tool carries `lockedTools`, each such tool with the skills that list it, and `lockedToolsNote`, the instruction to read one. A one-word tool name such as `goals` counts only as code: in backticks or before `(`.'

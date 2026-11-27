@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-j920
+requirement: req:agent-workflows-v9e2
+statement: Compare external agent, ACP, local and hosted chat policy inputs. Each provides the same documented-requirement rule for code changes.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows
+  quote: One conversational policy applies to external coding agents, ACP agents, local chat, and Cloud chat. The agent can answer questions and change code. Its code changes stay bound to the project's documented requirements.

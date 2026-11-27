@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-cancellation-6631
+requirement: req:subagents-cancellation-26he
+statement: Stop a conversation with finished and active descendants. The operation returns already completed results and records active descendants as cancelled.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/cancellation
+  quote: 'Stopping a conversation stops its running descendants. Each sub-agent''s stop signal is derived from its parent''s, so the stop cascades down the tree. - On a stop, the parent''s operation finalizes its cancellation: results that already finished are delivered, and the rest are recorded as cancelled.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-the-agent-tree-mkd1
+requirement: req:subagents-the-agent-tree-7fxd
+statement: Compare a person-opened root and child tree rows for parent, root, depth, task and scope. The top-level row is its own root at depth zero.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/the-agent-tree
+  quote: 'Every conversation is a node of one tree per top-level conversation: - `parentId`: the conversation that started it. None for a conversation a person opened. - `rootId`: the top-level conversation of its tree. A top-level conversation is its own root. - `depth`: 0 for a top-level conversation, the parent''s depth plus 1 otherwise. - `task`: the task text the parent gave. None for a top-level conversation. - `write`: what the sub-agent may change ([write scope](#write-scope)).'

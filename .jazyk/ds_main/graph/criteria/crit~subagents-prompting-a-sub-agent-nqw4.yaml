@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-prompting-a-sub-agent-nqw4
+requirement: req:subagents-prompting-a-sub-agent-g0ey
+statement: Stop a person-started turn while descendants run. The branch cancels and the parent receives its cancellation outcome.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/prompting-a-sub-agent
+  quote: Stopping the sub-agent stops that turn and its descendants. The parent receives the `cancelled` result.

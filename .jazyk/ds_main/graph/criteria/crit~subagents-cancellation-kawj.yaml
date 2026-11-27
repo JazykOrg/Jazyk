@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-cancellation-kawj
+requirement: req:subagents-cancellation-580w
+statement: Delete a conversation with running descendants. They stop before tree and transcript removal; an awaiting parent receives failure for the deleted turn.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/cancellation
+  quote: 'Deleting a conversation deletes its sub-agents and their descendants, with their transcripts. Running ones stop first. A deleted sub-agent leaves the tree: its parent''s agent tools no longer name it, and a turn the parent still waited for is delivered as failed.'

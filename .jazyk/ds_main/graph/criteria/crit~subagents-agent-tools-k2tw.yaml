@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-agent-tools-k2tw
+requirement: req:subagents-agent-tools-5bcc
+statement: Call each child tool with a descendant and an unrelated conversation. Only IDs in the caller's branch are eligible.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: A Jazyk agent run lists five agent tools beside its serving's tools. They act only on the caller's own descendants.

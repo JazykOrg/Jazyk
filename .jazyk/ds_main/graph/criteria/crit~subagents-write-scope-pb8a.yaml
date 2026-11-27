@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-write-scope-pb8a
+requirement: req:subagents-write-scope-g67k
+statement: Compare read-only, path-scoped and inherited-all catalogs and dispatch. Read-only retains reads, agent tools and skills; path writes require all paths inside scope and argumentless writes refuse.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/write-scope
+  quote: 'A sub-agent is read-only unless its parent grants more: - `none`: the [read-only tools](../compiler/agent-runtime.md#models-and-tools), the agent tools, and the workflow skills. Other tools are not listed. - A list of paths: also the tools whose path arguments (`path`, `paths`, `doc`, `file`) all fall under a listed file or directory. A tool with no path argument that is not read-only is refused. - `all`: the parent''s own tools.'

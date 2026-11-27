@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-agent-tools-qt2h
+requirement: req:subagents-agent-tools-emkz
+statement: Wait with no explicit targets or mode and compare any-mode and a bounded timeout. The default targets running children in all-mode and return rows identify requested children and completed results.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/agent-tools
+  quote: '`wait_agents({ids?, mode?, wait_ms?})`: wait for sub-agents. `ids` defaults to the caller''s running children. `mode` is `all` (default) or `any`. `wait_ms` defaults to `AGENT_WAIT_DEFAULT_MS` and is capped at `AGENT_WAIT_MAX_MS`. Returns each named sub-agent''s row, with its result once its turn ended.'

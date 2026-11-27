@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-validation-q9nf
+requirement: req:agent-workflows-validation-w0n5
+statement: Inspect parity and marker fixtures across managed files and MCP, including opt-out, restoration, preserved human text and line endings.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/validation
+  quote: Compare the rendered policy in `AGENTS.md`, MCP initialization, ACP-facing serving initialization, and hosted conversation instructions. - Check maintenance-comment placement, config-only opt-out, restoration of missing files and imports, and preservation of human text and line endings.

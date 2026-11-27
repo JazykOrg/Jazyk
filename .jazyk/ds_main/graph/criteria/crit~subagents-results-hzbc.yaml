@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-results-hzbc
+requirement: req:subagents-results-fcb5
+statement: Inspect the parent model input and transcript for success, error and cancellation results. The message contains the end state and appropriate content, and the transcript identifies the child.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/results
+  quote: 'A finished turn is delivered to the parent as a message the model reads and the transcript shows: `Subagent <id> completed: <reply>`, `Subagent <id> failed: <error>`, or `Subagent <id> was cancelled before it finished.` - The parent keeps working while its sub-agents run. A result is delivered when the parent ends its reply. A parent whose sub-agents still run does not end its turn: it waits for the next result, reads it, and continues. So a parent''s turn ends only after every sub-agent it started has reported. - A result a call returned (`spawn_agent` with `wait: true`, or `wait_agents`) is not delivered again. The operation records it as delivered, hidden from the model. - A sub-agent''s later turn has its own id, `<id>#<n>` for the n-th turn, so each turn reports once. The delivered message is an input of the parent conversation with `source: {agentId}`, so a transcript shows which sub-agent reported.'

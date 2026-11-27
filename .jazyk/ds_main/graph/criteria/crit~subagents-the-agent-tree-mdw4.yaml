@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-the-agent-tree-mdw4
+requirement: req:subagents-the-agent-tree-7gxc
+statement: Spawn from a parent with a selected model and agent. Compare the child ID with its conversation ID and verify both provider selections are inherited.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/the-agent-tree
+  quote: A sub-agent's id is its conversation's id. A sub-agent uses its parent's model and agent.

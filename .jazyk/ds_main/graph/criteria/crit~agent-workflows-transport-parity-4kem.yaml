@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-transport-parity-4kem
+requirement: req:agent-workflows-transport-parity-9ypp
+statement: Compare managed AGENTS output and MCP initialize policy. The maintenance comment immediately follows the opening marker and the initialize reply adds serving scope and restrictions.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: '`agents_md` renders the shared policy and adds a Markdown maintenance comment immediately after `<!-- JAZYK:BEGIN -->`. - MCP initializes with the same policy. Its capability context identifies served toolsets and restrictions. A reader or browser serving does not gain writes, shell access, or generation by reading a skill.'

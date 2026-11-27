@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-transport-parity-655w
+requirement: req:agent-workflows-transport-parity-e6td
+statement: Disable managed agents files and request project discovery and gated work. The file receives no managed write and built-in policy and gates remain available.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/transport-parity
+  quote: The project settings file is `.jazyk/jazyk.toml`. `[agents] block = false` disables managed-file writes. It does not disable the compiler's built-in policy or gates.

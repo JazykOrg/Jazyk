@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:subagents-checkpoints-ay6s
+requirement: req:subagents-checkpoints-z4n9
+statement: Stop a suspended nested execution. Its child conversations become cancelled, their parents retain cancellation without waiting next turn, and a missing checkpoint yields failure.
+kind: positive
+source:
+  doc: docs/frontends/subagents.md
+  section: /sub-agents/checkpoints
+  quote: 'Stopping a suspended execution ends its sub-agent conversations as `cancelled`. Each parent conversation records the recorded results and `cancelled` for its other sub-agents, so its next turn does not wait for them. - A turn the execution kept no record of, such as one lost with its process, is delivered as `Subagent <id> failed: ...`.'

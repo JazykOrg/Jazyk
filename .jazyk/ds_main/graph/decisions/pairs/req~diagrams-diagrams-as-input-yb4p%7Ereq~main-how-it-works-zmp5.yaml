@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-diagrams-as-input-yb4p~req:main-how-it-works-zmp5
+verdict: consistent
+statements:
+  req:diagrams-diagrams-as-input-yb4p: 332084b2698e7ff3
+  req:main-how-it-works-zmp5: 568327ba4f022c89

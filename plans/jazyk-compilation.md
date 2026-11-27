@@ -3041,3 +3041,7 @@ Reviewed ent:hosted-runtime, ent:jazyk after transferring the authored Hosted Ru
 ### Generation 1343
 
 Recorded 49 g1342-b1342-1-ready-wave judgments against 80 exact requirements. Verified the admitted roster against signed exact sources. Two Hosted Runtime secondary references shifted Jazyk from a 32–32 hub tie with Diagnostic to the sole hub at 33 peers. The board opened 97 comparisons and only six touch either edited requirement. Every stored verdict survived the role updates. Sent exact generation and co-mention evidence to Feedback for ranking stability investigation. The original sealed roster was preserved. Checkpoint took 16.22 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1344
+
+Recorded 48 g1343-b1343-1-ready-wave judgments against 76 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.81 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

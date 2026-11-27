@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-gate-fzy0
+requirement: req:derive-criteria-gate-1s4s
+statement: Stage a supported derived criterion for a requirement. The candidate carries that requirement as its evidence source, reasoning and proposed ratifiable text aimed at its section.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '- Every derived criterion staged carries `from` naming the requirement, `reasoning`, and a ratification proposal sentence toward the requirement''s section ([ratify](./ratify.md)).'

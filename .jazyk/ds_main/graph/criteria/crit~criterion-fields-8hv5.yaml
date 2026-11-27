@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-8hv5
+requirement: req:criterion-fields-93yh
+statement: Inspect a criterion derived because no supporting passage exists. It names its owner as evidence, carries reasoning and a proposal, and has no quote-source field.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`provenance`: `{derived: {from, reasoning}}` for a criterion a session wrote because the documents state none, `from` naming the requirement, with a ratification proposal toward prose like every derived fact ([provenance](../model.md#provenance)); or `{decree: {...}}` for a human write. Exactly one of `source` or `provenance`.'

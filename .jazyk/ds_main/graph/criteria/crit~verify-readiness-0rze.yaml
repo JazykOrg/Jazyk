@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-readiness-0rze
+requirement: req:verify-readiness-9vga
+statement: Run ready programmatic verification with no deliverable release. It can run after prerequisites settle and uses one build for the burst rather than rebuilding per row.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/readiness
+  quote: '- Never gated by a release: verification writes nothing into the deliverable. - Batches group by run: every ready programmatic row in a burst runs as one `run_tests` pass, the build first, once. `llm` rows batch by entity into sessions ([batching](../reconciler.md#batching)).'

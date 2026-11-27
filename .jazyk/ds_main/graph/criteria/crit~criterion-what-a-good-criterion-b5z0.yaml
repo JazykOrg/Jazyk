@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-what-a-good-criterion-b5z0
+requirement: req:criterion-what-a-good-criterion-ewem
+statement: For an observation that requires a concrete value the documents leave unspecified, inspect the resulting question. It is an invented-choice prompt, with no invented numeric criterion.
+kind: negative
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: 'Concrete: the values, the state, the actor. A criterion without a value the documents give is a question for the author, filed as an `invented-choice` prompt, never a number the session picked.'

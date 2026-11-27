@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-lifecycle-n6xe
+requirement: req:criterion-lifecycle-j9zs
+statement: Delete a requirement with quoted and derived criteria. A subsequent graph read contains neither of those owner-dependent criteria.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: A requirement statement change marks its derived criteria stale and leaves quoted criteria anchored to their own quotes. Deleting a requirement deletes its criteria in [the sweep](../graph.md#the-sweep).

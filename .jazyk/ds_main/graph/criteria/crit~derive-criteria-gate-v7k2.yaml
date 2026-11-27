@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-gate-v7k2
+requirement: req:derive-criteria-gate-kbbt
+statement: Submit evidence omitting one requirement listed in change. The completion refusal names that ID as criteria-unjudged.
+kind: negative
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/gate
+  quote: '`mark_goal_done({goal, justification, evidence})` carries one entry per requirement the `change` listed: `{id, criteria: [crit ids], verdict: complete | stated-only | open-question}`, under `requirements` (`bad-evidence` for another shape). A listed requirement without an entry is refused (`criteria-unjudged`), naming it.'

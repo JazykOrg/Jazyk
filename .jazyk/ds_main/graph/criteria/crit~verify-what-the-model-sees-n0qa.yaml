@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-what-the-model-sees-n0qa
+requirement: req:verify-what-the-model-sees-twd7
+statement: Begin verification for a requirement with recorded implementation. The package contains its statement, hash, source and criterion steps, and a verdict can cite the inspected files and observations.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal/what-the-model-sees
+  quote: '`begin_verification({requirement})` answers with the package: the statement, quote, and hash; the requirement''s neighborhood ([rendering](../context.md#rendering)); the manifest files; the criteria and confirm steps. The model reads the deliverable with its own tools or the served [file tools](./generate.md#file-and-command-tools), and records with `record_verdict({requirement, verdict, factHash, evidence})`. The evidence is short: what was inspected or executed and what was observed.'

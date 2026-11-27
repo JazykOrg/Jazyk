@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-what-a-good-criterion-yxpf
+requirement: req:criterion-what-a-good-criterion-m224
+statement: Attempt Bind on an otherwise eligible requirement with no criterion. The missing criterion is reported and Bind waits for evidence rather than recording it as bound.
+kind: negative
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: One per requirement is the norm, the shape of the statement adding the rest (a bound's edge, a conditional's negative, a quality's measure); one is the floor [bind](../../consumers/bind.md) waits for; none is a `criterion-missing` finding.

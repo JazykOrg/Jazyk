@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-z00s
+requirement: req:criterion-fields-f9rc
+statement: Inspect a criterion for an authored maximum latency. It has the quality kind and a measure carrying the stated bound, rather than storing the limit as an unspecified pass.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`kind`: `positive` (the requirement holds on the stated input), `negative` (the stated handling of the failure path), `boundary` (a value at the edge of a bound), `quality` (a measured threshold, with `measure`). - `measure`: for `quality`, the bound as stated (`under 200 ms`, `2,000 to 3,500 words`).'

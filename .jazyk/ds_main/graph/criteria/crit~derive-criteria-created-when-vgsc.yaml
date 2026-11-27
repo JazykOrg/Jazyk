@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-created-when-vgsc
+requirement: req:derive-criteria-created-when-bxrd
+statement: Open a prompted ambiguity on an unqualified requirement. It disappears from the missing-criterion roster until the question closes, then becomes eligible again.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)): both conditions are read from the graph at every derivation. A requirement with no criterion that waits on an open question is not listed: an open `invented-choice`, or an open `contradiction`, `decision`, or `ambiguity` with a prompt, names it (the condition the [`open-question`](#gate) verdict stands on). It keeps no criterion until the answer, and the goal derives for it again once the question closes.'

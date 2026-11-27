@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:verify-j4qb
+requirement: req:verify-bedb
+statement: Derive verification for two current eligible ledger rows. Each row has a distinct mandatory tier-four goal keyed by its requirement ID.
+kind: positive
+source:
+  doc: docs/compiler/goals/verify.md
+  section: /the-verify-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 4. - Unit: one ledger row. Goal id `g:verify:req:<stem>-<hash>`. - Skill: none.'

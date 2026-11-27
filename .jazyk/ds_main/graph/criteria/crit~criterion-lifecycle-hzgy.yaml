@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-lifecycle-hzgy
+requirement: req:criterion-lifecycle-qd9g
+statement: Record test evidence against a criterion, then change the criterion content. The earlier hash no longer validates the recorded test.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: A criterion whose content differs from the hash its ledger test was written against invalidates that test ([the ledger](../../consumers/gen.md#the-ledger)).

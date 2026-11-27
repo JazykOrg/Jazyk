@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-tools-q9n5
+requirement: req:derive-criteria-tools-2qgg
+statement: Create a quoted criterion with an owner and exact source, update its statement and delete it with a reason. Each operation acts on the same criterion identity and owning requirement.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/tools
+  quote: '- `upsert_criterion({requirement, statement, kind, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})`: a stated criterion carries `section` and `quote`; a derived one carries `provenance: {derived: {from: [req id], reasoning}}` and the proposal follows at commit. - `update_criterion({id, statement?, kind?, measure?, given?, when?, then?, entities?, section?, quote?})`. - `delete_criterion({id, reason})`. - `report_diagnostic` (`invented-choice`, `ambiguity`).'

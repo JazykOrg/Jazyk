@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:derive-criteria-hints-zh90
+requirement: req:derive-criteria-hints-fdte
+statement: Open a criteria goal with source examples and existing criteria. Its hints identify the counts, relevant requirements and transitions, nearby evidence section references, and the criteria skill.
+kind: positive
+source:
+  doc: docs/compiler/goals/derive-criteria.md
+  section: /derive-criteria/hints
+  quote: '- `requirements: <n> (<m> without criteria, <k> revised)`. - For each listed requirement: id, statement, transition, and the criteria it already has (id, kind, one line). - `examples nearby: <section refs>`: sections of the requirement''s document titled Examples, Test cases, or holding a table or a code block with values, which extraction may have left for this goal. - `skill criteria`.'

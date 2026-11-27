@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-source-independent-tjke
+requirement: req:criterion-source-independent-8wq4
+statement: Merge two supported requirements and read a criterion that belonged to the absorbed one. Its owner resolves to the survivor and unchanged obligation wording preserves current evidence.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/source-independent-obligation-hashes
+  quote: A merged requirement reparents criteria to the survivor and invalidates evidence only when the obligation statement changes.

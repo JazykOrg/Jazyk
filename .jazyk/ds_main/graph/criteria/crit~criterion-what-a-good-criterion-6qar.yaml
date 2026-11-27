@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-what-a-good-criterion-6qar
+requirement: req:criterion-what-a-good-criterion-1rdt
+statement: In the documented out-of-stock Order case, submit an Order containing the unavailable Product. The observable result is that the Shop sends no confirmation email.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/what-a-good-criterion-is
+  quote: One condition, one outcome, written from outside the system. "When a submitted Order holds an out-of-stock Product, the Shop sends no confirmation email."

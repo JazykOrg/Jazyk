@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-source-independent-h8j4
+requirement: req:criterion-source-independent-tgrv
+statement: Move a requirement quote without changing the statement. Its hash stays equal and the applicable criteria remain current.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/source-independent-obligation-hashes
+  quote: A source location change alone preserves the owning requirement statement hash and does not stale its criteria.

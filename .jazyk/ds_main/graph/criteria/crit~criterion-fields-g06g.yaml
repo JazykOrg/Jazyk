@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-fields-g06g
+requirement: req:criterion-fields-h2ye
+statement: Use one stated test case supporting two separate requirements. Reading both owners returns two criterion records, each attached only to its own requirement.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/fields
+  quote: '`requirement`: the id of the one requirement this criterion belongs to. A criterion has exactly one owner; an example two requirements share splits into one criterion per requirement.'

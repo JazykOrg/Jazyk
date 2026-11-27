@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:criterion-lifecycle-t5yf
+requirement: req:criterion-lifecycle-8x2w
+statement: For a mapped requirement still lacking criteria after extraction, derive unsupported missing evidence. The resulting criterion is a proposed derived fact available to binding.
+kind: positive
+source:
+  doc: docs/compiler/model/criterion.md
+  section: /criterion/lifecycle
+  quote: '[`derive-criteria`](../goals/derive-criteria.md) writes the rest for the requirements generation will bind, as derived facts with proposals.'

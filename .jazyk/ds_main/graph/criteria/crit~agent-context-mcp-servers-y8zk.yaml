@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-mcp-servers-y8zk
+requirement: req:agent-context-mcp-servers-dnmj
+statement: The discovered and ACP client lists have the same server name and discovery contains a jazyk entry. Create the ACP session with its own Jazyk serving. The explicit client entry wins the ordinary collision and a discovered Jazyk entry does not displace the serving.
+given: The discovered and ACP client lists have the same server name and discovery contains a jazyk entry.
+when: Create the ACP session with its own Jazyk serving.
+then: The explicit client entry wins the ordinary collision and a discovered Jazyk entry does not displace the serving.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers
+  quote: '- The name `jazyk` is reserved for the session''s own jazyk serving. When the client supplies a `jazyk` entry, a discovered one is dropped. A client entry wins over a discovered entry of the same name.'

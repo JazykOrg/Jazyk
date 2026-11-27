@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-opting-out-sjb4
+requirement: req:agent-context-opting-out-ss94
+statement: An instruction fixture has duplicate, misordered or unclosed managed markers. Attempt managed setup for each case. File bytes remain unchanged and one warning is emitted per case.
+given: An instruction fixture has duplicate, misordered or unclosed managed markers.
+when: Attempt managed setup for each case.
+then: File bytes remain unchanged and one warning is emitted per case.
+kind: negative
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/opting-out
+  quote: '- Markers that are duplicated, out of order, or unclosed leave the file untouched with one warning.'

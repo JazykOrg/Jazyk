@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-when-it-is-written-a172
+requirement: req:agent-context-when-it-is-written-tjww
+statement: A working entry point opens the project or Jazyk writes project configuration. Provide a stale managed section and invoke the documented entry point. The managed section is checked and reflects current project configuration after the operation.
+given: A working entry point opens the project or Jazyk writes project configuration.
+when: Provide a stale managed section and invoke the documented entry point.
+then: The managed section is checked and reflects current project configuration after the operation.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/when-it-is-written
+  quote: '- Create or refresh: [`jazyk init`](./cli.md#jazyk-init), `init_project` over MCP, `/init` in the [IDE proxy](./acp.md#the-ide-proxy), `jazyk setup agents-md`, every command that opens a project to work on it (`compile`, `watch`, `gen`, `test`, `gui`, `acp`, `agent`, `mcp`, `setup`), every jazyk write to `jazyk.toml`, and writable [hosted](../compiler/hosted-runtime.md) jobs.'

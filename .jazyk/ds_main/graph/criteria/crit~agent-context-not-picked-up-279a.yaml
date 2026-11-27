@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-not-picked-up-279a
+requirement: req:agent-context-not-picked-up-q62a
+statement: A project contains other agents' hooks, settings, rules, commands and subagent definitions. Start the embedded agent with read and execution observations. Those files are neither discovered nor executed, and the embedded permission policy remains in effect.
+given: A project contains other agents' hooks, settings, rules, commands and subagent definitions.
+when: Start the embedded agent with read and execution observations.
+then: Those files are neither discovered nor executed, and the embedded permission policy remains in effect.
+kind: negative
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/not-picked-up
+  quote: '- Hooks (`.claude/settings.json`, `.codex/hooks.json`, `.cursor/hooks.json`, and the like) are never read. Running them would execute repository commands. - Permission and settings files of other agents are not read. Jazyk''s own [permission policy](./acp.md#permissions) governs. - Slash commands (`.claude/commands`, `.github/prompts`, `.gemini/commands`), scoped rules (`.claude/rules`, `.cursor/rules`, `.github/instructions`), and subagent definitions are not read yet.'

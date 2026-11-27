@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-layers-xwv8
+requirement: req:agent-context-layers-bpkf
+statement: A project instruction is present and the same integration can open conversation and goal-worker sessions. Compare their harness-supplied context. The conversation includes project context and the worker contains only the built-in layer.
+given: A project instruction is present and the same integration can open conversation and goal-worker sessions.
+when: Compare their harness-supplied context.
+then: The conversation includes project context and the worker contains only the built-in layer.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/layers
+  quote: '- Conversational sessions get every layer. Worker sessions ([worker sessions](./acp.md#worker-sessions)) get only the built-in layer: a goal batch''s prompt, gates, and cost must not change because a project edited its instruction files. An external agent that reads `AGENTS.md` on its own still reads it in a worker session, so the [jazyk section](#the-jazyk-section-of-agentsmd) is written to hold there too.'

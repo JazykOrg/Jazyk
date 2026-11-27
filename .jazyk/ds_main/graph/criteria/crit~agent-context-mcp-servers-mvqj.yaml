@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-mcp-servers-mvqj
+requirement: req:agent-context-mcp-servers-7vqn
+statement: A project-discovered MCP server fails to start. Create the ACP session. Session creation proceeds. A warning identifies the omitted server and its tools are absent.
+given: A project-discovered MCP server fails to start.
+when: Create the ACP session.
+then: Session creation proceeds. A warning identifies the omitted server and its tools are absent.
+kind: negative
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers
+  quote: '- A discovered server that fails to start is skipped with a warning. Session creation still fails for a client-supplied server, as before. - Tool names stay unique within a session. A discovered server whose tool name collides with one already offered is skipped with a warning.'

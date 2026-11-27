@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-za02
+requirement: req:agent-context-btxd
+statement: Known instruction, server, and skill fixtures are present in supported project and global locations. Start embedded agent and in-process chat sessions. Both expose the fixture guidance and, where eligible, the fixture tools and skills.
+given: Known instruction, server, and skill fixtures are present in supported project and global locations.
+when: Start embedded agent and in-process chat sessions.
+then: Both expose the fixture guidance and, where eligible, the fixture tools and skills.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context
+  quote: Coding agents pick up instructions, MCP servers, and skills from conventional places in a project and in the user's home directory. Jazyk's [embedded agent](./acp.md#the-embedded-agent) and its in-process chat do the same, so a project's own conventions reach every agent that works on it.

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-skills-75kn
+requirement: req:agent-context-skills-v3r0
+statement: A skill declares a script and another skill lacks required frontmatter. Discover and read skills. Discovery does not execute the script, and the malformed skill is skipped with a warning.
+given: A skill declares a script and another skill lacks required frontmatter.
+when: Discover and read skills.
+then: Discovery does not execute the script, and the malformed skill is skipped with a warning.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/skills
+  quote: '- A skill''s scripts are never run by jazyk. The agent can only run them with its own tools, under its own permissions. - A `SKILL.md` without `name` or `description` is skipped with a warning.'

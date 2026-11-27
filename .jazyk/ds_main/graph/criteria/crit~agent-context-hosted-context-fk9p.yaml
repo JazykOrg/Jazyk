@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-hosted-context-fk9p
+requirement: req:agent-context-hosted-context-zbcf
+statement: A hosted remote call fixture has a server-scoped credential and configured size, time and rate limits. Dispatch a call and exercise each configured limit. Only that server receives the credential, its limits are enforced, and audit output omits the credential.
+given: A hosted remote call fixture has a server-scoped credential and configured size, time and rate limits.
+when: Dispatch a call and exercise each configured limit.
+then: Only that server receives the credential, its limits are enforced, and audit output omits the credential.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- Credentials come from the host''s secret store and are sent only to their own server. - Calls have a timeout, a response size cap, and a per-tenant rate limit, and are recorded in an audit log without secrets.'

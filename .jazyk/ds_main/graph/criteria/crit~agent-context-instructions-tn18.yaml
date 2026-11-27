@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-instructions-tn18
+requirement: req:agent-context-instructions-4063
+statement: An instruction fixture chains five import levels and contains missing tokens and tokens inside fenced or inline code. Load the instruction file. Expand imports through level four and leave the deeper, missing and code-contained tokens unexpanded.
+given: An instruction fixture chains five import levels and contains missing tokens and tokens inside fenced or inline code.
+when: Load the instruction file.
+then: Expand imports through level four and leave the deeper, missing and code-contained tokens unexpanded.
+kind: boundary
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: '- `@path` imports a file in place. The token starts a line or follows whitespace, and it is never read inside a code fence or a code span. The path is relative to the importing file, or starts with `~/` (native only). Imports nest four deep, a file is imported once, and a hosted import never leaves the project. A token naming no file stays as written, e.g. `@types/node`.'

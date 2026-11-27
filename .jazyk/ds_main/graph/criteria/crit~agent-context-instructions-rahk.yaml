@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-instructions-rahk
+requirement: req:agent-context-instructions-knd6
+statement: Each of two directories supplies both visible and dot-directory files for each instruction family. Discover instructions from the child directory. Only the visible AGENTS.md and CLAUDE.md from each directory are included.
+given: Each of two directories supplies both visible and dot-directory files for each instruction family.
+when: Discover instructions from the child directory.
+then: Only the visible AGENTS.md and CLAUDE.md from each directory are included.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/instructions
+  quote: 'In each directory from the project root down to the session''s working directory, jazyk reads the first file of each family that exists: - `AGENTS.md`, else `.agents/AGENTS.md`. - `CLAUDE.md`, else `.claude/CLAUDE.md`.'

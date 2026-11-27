@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-the-jazyk-section-14nm
+requirement: req:agent-context-the-jazyk-section-131x
+statement: A project configures named document sets and has managed instructions enabled. Compare the rendered managed section and the project policy supplied by MCP and ACP. The management comment names Jazyk and its opt-out. Each surface uses the same policy and configured document-set names.
+given: A project configures named document sets and has managed instructions enabled.
+when: Compare the rendered managed section and the project policy supplied by MCP and ACP.
+then: The management comment names Jazyk and its opt-out. Each surface uses the same policy and configured document-set names.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md
+  quote: Immediately after the opening marker, a Markdown comment identifies Jazyk as the writer and names the config opt-out. The remaining text is the shared [main policy template](../compiler/goals/prompts/conversation/agent-main.md.mustache), rendered with the project's document sets. MCP, ACP, and Cloud use the same policy. [Workflow skills](./agent-workflows.md) carry procedures loaded on demand. Active `begin_*` packages and tool gates supply the current scope and evidence.

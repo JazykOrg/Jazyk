@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-when-it-is-written-44hz
+requirement: req:agent-context-when-it-is-written-8b9d
+statement: Test projects have missing AGENTS.md, no managed section, unchanged content, or removed guidance. Open with a working command, then repeat on fresh copies with the documented read-only commands. Working opens create, append or restore as applicable and skip identical content; read-only opens leave all copies unchanged.
+given: Test projects have missing AGENTS.md, no managed section, unchanged content, or removed guidance.
+when: Open with a working command, then repeat on fresh copies with the documented read-only commands.
+then: Working opens create, append or restore as applicable and skip identical content; read-only opens leave all copies unchanged.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/when-it-is-written
+  quote: '- A missing `AGENTS.md` is created. A file without the markers gets the section appended. An existing section is refreshed only when its text differs. - Working commands check on every start, including MCP server startup. Deleting the file or section does not opt out. The next check restores it. - Read-only commands (`status`, `explain`, `preview`, `query`) never write it.'

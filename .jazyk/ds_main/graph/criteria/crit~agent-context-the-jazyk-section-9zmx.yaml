@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-the-jazyk-section-9zmx
+requirement: req:agent-context-the-jazyk-section-131x
+statement: An active Jazyk package exposes a workflow with source evidence. Read the workflow skill on demand and inspect the scoped package. The skill supplies the procedure and the active package supplies the current scope and evidence gates.
+given: An active Jazyk package exposes a workflow with source evidence.
+when: Read the workflow skill on demand and inspect the scoped package.
+then: The skill supplies the procedure and the active package supplies the current scope and evidence gates.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md
+  quote: Immediately after the opening marker, a Markdown comment identifies Jazyk as the writer and names the config opt-out. The remaining text is the shared [main policy template](../compiler/goals/prompts/conversation/agent-main.md.mustache), rendered with the project's document sets. MCP, ACP, and Cloud use the same policy. [Workflow skills](./agent-workflows.md) carry procedures loaded on demand. Active `begin_*` packages and tool gates supply the current scope and evidence.

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-mcp-servers-kw8j
+requirement: req:agent-context-mcp-servers-rapp
+statement: The same server name is declared in all four documented native registrations. Discover after removing each highest-priority entry in turn. The selected definition follows project TOML, canonical project JSON, editor project JSON, then native global TOML.
+given: The same server name is declared in all four documented native registrations.
+when: Discover after removing each highest-priority entry in turn.
+then: The selected definition follows project TOML, canonical project JSON, editor project JSON, then native global TOML.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers
+  quote: 'Servers are read from these sources, a later source overriding an earlier one by name: 1. `[mcp.servers.<name>]` in `~/.jazyk/config.toml` (native only). 2. `.agents/mcp_config.json`, `.cursor/mcp.json` (`mcpServers`), and `.vscode/mcp.json` (`servers`), read when present. 3. `.mcp.json` (`mcpServers`), the canonical project file. 4. `[mcp.servers.<name>]` in `.jazyk/jazyk.toml`.'

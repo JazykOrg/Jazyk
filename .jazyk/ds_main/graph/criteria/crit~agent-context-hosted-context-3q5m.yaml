@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-hosted-context-3q5m
+requirement: req:agent-context-hosted-context-xdz4
+statement: A host sends a call through remote MCP and the hosted receiving endpoint is observable. Capture the request and submit it to the hosted MCP receiver. The outgoing request carries Jazyk-Hop, and the receiver refuses the header-bearing request.
+given: A host sends a call through remote MCP and the hosted receiving endpoint is observable.
+when: Capture the request and submit it to the hosted MCP receiver.
+then: The outgoing request carries Jazyk-Hop, and the receiver refuses the header-bearing request.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- Every request carries a `Jazyk-Hop` header. A jazyk-hosted MCP endpoint refuses any request that carries it, so no loop forms through a relay.'

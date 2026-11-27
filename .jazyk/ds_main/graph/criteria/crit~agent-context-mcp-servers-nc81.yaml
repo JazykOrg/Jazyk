@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-mcp-servers-nc81
+requirement: req:agent-context-mcp-servers-971w
+statement: Configuration contains a command entry, a URL entry and disabled entries. Discover the configured servers. The enabled entries resolve to stdio and streamable HTTP respectively, and disabled entries are absent.
+given: Configuration contains a command entry, a URL entry and disabled entries.
+when: Discover the configured servers.
+then: The enabled entries resolve to stdio and streamable HTTP respectively, and disabled entries are absent.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers
+  quote: '- An entry with `command` is a stdio server. An entry with `url` (or `httpUrl`) is a streamable HTTP server. `type` may say `stdio`, `http`, or `streamable-http`. An entry with `disabled = true` or `enabled = false` is skipped.'

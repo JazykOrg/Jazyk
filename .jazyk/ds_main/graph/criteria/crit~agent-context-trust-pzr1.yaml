@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-trust-pzr1
+requirement: req:agent-context-trust-2exn
+statement: A discovery fixture generates a warning. Start the agent. The same warning can be observed on stderr and in session context.
+given: A discovery fixture generates a warning.
+when: Start the agent.
+then: The same warning can be observed on stderr and in session context.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/mcp-servers/trust
+  quote: Warnings go to the agent's standard error and enter the session as context, so the model can tell the user what was skipped.

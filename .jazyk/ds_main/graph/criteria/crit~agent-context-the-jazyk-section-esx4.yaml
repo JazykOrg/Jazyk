@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-the-jazyk-section-esx4
+requirement: req:agent-context-the-jazyk-section-fgfh
+statement: A working project has no managed AGENTS.md section. Run setup and inspect the file. The project guidance appears in one section bounded by the JAZYK:BEGIN and JAZYK:END comments.
+given: A working project has no managed AGENTS.md section.
+when: Run setup and inspect the file.
+then: The project guidance appears in one section bounded by the JAZYK:BEGIN and JAZYK:END comments.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md
+  quote: 'Jazyk keeps one marked section in the project''s `AGENTS.md`: ```markdown <!-- JAZYK:BEGIN --> ... <!-- JAZYK:END -->'

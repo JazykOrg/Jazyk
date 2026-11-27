@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-context-hosted-context-7kb5
+requirement: req:agent-context-hosted-context-gh3n
+statement: A host connection is proposed and the resolver and dialer are controlled fixtures. Open a connection using a public permitted address, then exercise the documented refusal classes and a redirect response. The dialer receives the validated address only, the refused fixtures are never dialed, and no redirect is followed.
+given: A host connection is proposed and the resolver and dialer are controlled fixtures.
+when: Open a connection using a public permitted address, then exercise the documented refusal classes and a redirect response.
+then: The dialer receives the validated address only, the refused fixtures are never dialed, and no redirect is followed.
+kind: positive
+source:
+  doc: docs/frontends/agent-context.md
+  section: /agent-context/hosted-context
+  quote: '- The address is checked by `agent_context::check_remote_url` before every connection: loopback, private, link-local, shared, unique local, multicast, and metadata addresses are refused, and so is any host the service owns (`jazyk.dev`, `jazyk.org`, their subdomains, and the configured own hosts). DNS is resolved once and the connection uses that address. Redirects are not followed.'

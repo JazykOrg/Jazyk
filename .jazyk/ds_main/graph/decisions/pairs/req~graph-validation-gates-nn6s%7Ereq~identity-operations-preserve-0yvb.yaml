@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-nn6s~req:identity-operations-preserve-0yvb
+verdict: consistent
+statements:
+  req:graph-validation-gates-nn6s: 35b2f2f09ea468b3
+  req:identity-operations-preserve-0yvb: bc1295718ecfd6a5

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-gate-jbg4~req:reconciler-diagram-review-853m
+verdict: consistent
+statements:
+  req:diagram-coverage-gate-jbg4: 0a3599a089ba6cea
+  req:reconciler-diagram-review-853m: 914d62d694d9f3e1

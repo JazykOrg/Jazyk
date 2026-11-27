@@ -2517,3 +2517,7 @@ Reviewed ent:jazyk, ent:scheduler against their current exact attached sources a
 ### Generation 1209
 
 Recorded 46 g1208-exact-1 judgments against 51 exact requirements. Two disjoint exact scopes were staged in parallel. Source identity, receipt generation and unaffected prior graph records were verified. The original sealed roster was preserved. Checkpoint took 16.33 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1210
+
+Recorded 28 g1208-exact-2 judgments against 39 exact requirements. Two disjoint exact scopes were staged in parallel. Source identity, receipt generation and unaffected prior graph records were verified. The original sealed roster was preserved. Checkpoint took 15.94 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

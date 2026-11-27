@@ -4,6 +4,7 @@ id: req:model-edge-summary-xsp3
 statement: Diagnostic subjects reference graph nodes, and derived provenance references upstream nodes.
 entities:
 - ent:semantic-graph
+- ent:diagnostic
 sources:
 - doc: docs/compiler/model.md
   section: /model/edge-summary

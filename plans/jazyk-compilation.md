@@ -2577,3 +2577,7 @@ Moved six sourced children under existing owners. Document Set holds the Semanti
 ### Generation 1224
 
 Recorded 22 g1223-ready-wave judgments against 25 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.92 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1225
+
+Reviewed ent:build, ent:build-selection, ent:compiler, ent:diagnostic after the source-backed containment checkpoint. Added 6 exact secondary roles and recorded 12 word exclusions. Verified exact provenance and no pair or ratification changes.

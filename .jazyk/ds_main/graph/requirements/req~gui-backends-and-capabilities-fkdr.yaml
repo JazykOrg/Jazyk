@@ -4,6 +4,7 @@ id: req:gui-backends-and-capabilities-fkdr
 statement: Capabilities specify LSP and selection support, and advertise the offered job kinds including workflow and build. The editor derives decorations from graph mentions and quotes when LSP is unavailable.
 entities:
 - ent:gui
+- ent:build-selection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/backends-and-capabilities

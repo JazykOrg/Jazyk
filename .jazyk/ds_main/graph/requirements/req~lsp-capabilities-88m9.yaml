@@ -4,6 +4,7 @@ id: req:lsp-capabilities-88m9
 statement: LSP quick fixes expose diagnostic prompt options at matching ranges. Edit actions write and resolve immediately, answers wait for the answer session, and ratification supports inserting and retracting provenance.
 entities:
 - ent:language-server
+- ent:diagnostic
 sources:
 - doc: docs/frontends/lsp.md
   section: /lsp/capabilities

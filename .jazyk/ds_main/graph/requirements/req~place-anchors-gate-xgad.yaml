@@ -4,6 +4,7 @@ id: req:place-anchors-gate-xgad
 statement: A document with impossible candidate decisions may fail; the diagnostic and stale provenance remain reviewable.
 entities:
 - ent:compile-goal
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/place-anchors.md
   section: /the-place-anchors-goal/gate

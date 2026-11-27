@@ -9,6 +9,11 @@ not_about:
 - req:bind-when-binding-runs-c7ed
 - req:cli-coding-agents-7ben
 - req:cli-coding-agents-fd4y
+- req:diagrams-authored-intent-69t4
+- req:document-sets-project-4pe0
+- req:gui-coding-agent-selection-ezbq
+- req:gui-coding-agent-selection-hs7r
+- req:gui-coding-agent-selection-stbs
 parent: ent:build
 mentions:
 - doc: docs/compiler/compilation.md

@@ -19,6 +19,10 @@ not_about:
 - req:cli-jazyk-status-nsam
 - req:cli-jazyk-version-9gj9
 - req:cli-jazyk-watch-jcbw
+- req:compiler-the-scheduler-xmse
+- req:compiler-the-store-1z6c
+- req:conform-instance-created-when-pt8t
+- req:control-plane-workers-and-open-meag
 parent: ent:compiler
 mentions:
 - doc: docs/compiler/compilation.md

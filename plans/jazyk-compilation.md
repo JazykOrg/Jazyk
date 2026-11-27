@@ -2705,3 +2705,7 @@ Transferred 13 Dedupe goal obligations to Garbage Collection Goal, two native bi
 ### Generation 1257
 
 Retracted 15 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1258
+
+Recorded 15 g1257-b1257-2-ready-wave judgments against 25 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.99 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

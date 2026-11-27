@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-dual-write-tools-z4jr~req:criterion-lifecycle-j9zs
+verdict: consistent
+statements:
+  req:acp-dual-write-tools-z4jr: e7c2324f6f7ae9c3
+  req:criterion-lifecycle-j9zs: ca76c2b7f7f5c91a

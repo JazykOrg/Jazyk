@@ -2689,3 +2689,7 @@ Reviewed ent:build, ent:diagnostic, ent:reconciler after the repeated-reversal m
 ### Generation 1253
 
 Reviewed ent:requirement after the repeated-reversal merge and failed-pair clarification. Added 5 exact secondary roles and recorded 1 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1254
+
+Recorded 48 g1253-ready-wave judgments against 54 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.10 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

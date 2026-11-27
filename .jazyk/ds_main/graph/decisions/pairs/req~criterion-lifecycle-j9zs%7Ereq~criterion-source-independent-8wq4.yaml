@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-lifecycle-j9zs~req:criterion-source-independent-8wq4
+verdict: consistent
+statements:
+  req:criterion-lifecycle-j9zs: ca76c2b7f7f5c91a
+  req:criterion-source-independent-8wq4: c0aefe13b92d7d38

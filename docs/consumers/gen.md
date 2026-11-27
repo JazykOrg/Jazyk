@@ -45,7 +45,7 @@ source = ["src/**", "tests/**"]
 ```
 
 - An empty `source` leaves the set without a generation scope.
-- The project root is excluded from doc input; the docs glob whitelists paths back in
+- The set's docs patterns select its documentation
   ([docs settings](../compiler/project-settings.md#docs)). Generation metadata is not
   documentation: the ledger stays in the out directory, and an `llm` row's criteria
   file lives under `<out>/gen/criteria/` when the built-in worker writes it, or under

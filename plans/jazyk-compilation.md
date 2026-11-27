@@ -2737,3 +2737,7 @@ Recorded 33 g1263-b1263-3-ready-wave judgments against 17 exact requirements. Ve
 ### Generation 1265
 
 Recorded 56 g1264-b1264-1-ready-wave judgments against 75 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, leaving the legacy non-set exclusion wording open for authored repair. The original sealed roster was preserved. Checkpoint took 15.62 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Document membership wording
+
+The pending Document Set/Glob comparison exposed confusing wording in Project Settings and Generation. The resolved-set compiler matcher internally starts from a root exclusion and then evaluates the ordered docs patterns. Workspace-wide lookup evaluates each set's docs patterns directly. Both require a positive match for admission, subject to the relevant path exclusions. The public rule now describes eligible documentation selected by the set's patterns and keeps the generation source selection separate. No engine behavior changed.

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:bind-what-the-model-sees-rfcg
-statement: Initialize binding by requirement ID. Load the live fact, existing files and test conventions, medium and divergence, diagnostics and graph neighborhood from the package.
+statement: Begin_binding takes a requirement ID and returns its current statement, ordered sources and hash, admission reason, test candidates and naming suggestions, medium and warning when present, build and test conventions, diagnostics, files, and graph context. A voluntary rebind has reason current.
 entities:
 - ent:binding
 sources:

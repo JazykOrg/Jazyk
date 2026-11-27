@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-adoption-xjs1~req:bind-hints-60tz
-verdict: consistent
-statements:
-  req:bind-adoption-xjs1: bca530b551f54e1c
-  req:bind-hints-60tz: fb9c5601d798afc8

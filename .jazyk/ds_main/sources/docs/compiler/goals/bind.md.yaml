@@ -298,6 +298,10 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-gate-7g28, req:bind-gate-dpf0, req:bind-gate-2ddn.
     claimedBy: g302
+  /the-bind-goal/hints:
+    state: covered
+    note: The exact current quote supports the existing binding facts, including the recorded reason, test discovery details and medium behavior.
+    claimedBy: g1186
   /the-bind-goal/readiness:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-readiness-ycaw, req:bind-readiness-fntg.
@@ -306,3 +310,7 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-tools-yc9k, req:bind-tools-kahc, req:bind-tools-nv2s.
     claimedBy: g307
+  /the-bind-goal/what-the-model-sees:
+    state: covered
+    note: The exact current quote supports the existing binding facts, including the recorded reason, test discovery details and medium behavior.
+    claimedBy: g1186

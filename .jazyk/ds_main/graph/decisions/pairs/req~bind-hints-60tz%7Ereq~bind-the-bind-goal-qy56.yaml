@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-hints-60tz~req:bind-the-bind-goal-qy56
-verdict: consistent
-statements:
-  req:bind-hints-60tz: fb9c5601d798afc8
-  req:bind-the-bind-goal-qy56: 6d1f383dc94d637a

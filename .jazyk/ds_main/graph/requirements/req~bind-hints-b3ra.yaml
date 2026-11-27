@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:bind-hints-b3ra
-statement: Hints include the bind reason, prior recorded test, owner and files to search.
+statement: Binding goal hints show the ledger change reason, any previous row’s recorded test name, and the owning entity and files to search.
 entities:
 - ent:binding
 sources:

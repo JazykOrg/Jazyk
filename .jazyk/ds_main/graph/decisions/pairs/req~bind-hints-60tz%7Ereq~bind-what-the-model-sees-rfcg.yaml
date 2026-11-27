@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-hints-60tz~req:bind-what-the-model-sees-rfcg
-verdict: consistent
-statements:
-  req:bind-hints-60tz: fb9c5601d798afc8
-  req:bind-what-the-model-sees-rfcg: 3c2fe5a94946b56c

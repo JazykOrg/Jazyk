@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-file-paths-xgtv~req:project-settings-generation-gnat
+verdict: consistent
+statements:
+  req:agent-workflows-file-paths-xgtv: 607671774db5b697
+  req:project-settings-generation-gnat: 86b522f0b75c9f89

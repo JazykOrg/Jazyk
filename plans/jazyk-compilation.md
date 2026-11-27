@@ -2797,3 +2797,7 @@ Retracted the three former criteria-location quote projections created when T1 i
 ### Generation 1282
 
 Reviewed ent:document-set, ent:documentation, ent:jazyk after reconciling the external criteria file location. Added 2 exact secondary roles and recorded 4 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1283
+
+Recorded 12 g1282-b1282-1-ready-wave judgments against 16 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.38 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-x3bw~req:dedupe-candidates-gate-0vav
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-x3bw: 5780200d8edab1bb
+  req:dedupe-candidates-gate-0vav: e9ff40b08e554d52

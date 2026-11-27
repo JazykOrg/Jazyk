@@ -2977,3 +2977,7 @@ Placed the exact bridge, release, cancellation settings and human goal duties wi
 ### Generation 1329
 
 Retracted 5 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1330
+
+Recorded 58 g1329-b1329-1-ready-wave judgments against 70 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.09 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

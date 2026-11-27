@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-what-the-model-sees-8kse~req:gui-api-adg6
+verdict: consistent
+statements:
+  req:answer-what-the-model-sees-8kse: c08b9bc1faa076f1
+  req:gui-api-adg6: ac109852f2837b71

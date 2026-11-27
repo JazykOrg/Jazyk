@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-build-lifecycle-0cxa~req:project-settings-acp-0r3k
+verdict: consistent
+statements:
+  req:compiler-build-lifecycle-0cxa: 440d3a3004642f54
+  req:project-settings-acp-0r3k: 93cd3e0ec2888042

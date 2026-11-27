@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-checks-s8fa~req:project-settings-linting-n1nw
+verdict: consistent
+statements:
+  req:compilation-checks-s8fa: 7178365c30b6ac88
+  req:project-settings-linting-n1nw: cb29e49e0f7baccb

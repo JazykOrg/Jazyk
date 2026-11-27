@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-verdict-means-brvc~req:graph-validation-gates-nn6s
+verdict: consistent
+statements:
+  req:bind-what-the-verdict-means-brvc: 7daa79ca3327cb2f
+  req:graph-validation-gates-nn6s: 35b2f2f09ea468b3

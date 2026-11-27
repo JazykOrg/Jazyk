@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-pdxy
+requirement: req:workflows-execution-ta6g
+statement: A model transport failure in Review stops further judgments and records the halt. When an individual ledger target instead ends normally or reaches its round limit before completion, report its target, reason and unmet gate as an error and allow other targets to proceed without setting the early-halt field.
+kind: boundary
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Review stops on a model transport error without inventing judgments for the remaining rows. An unfinished ledger target after a normal turn end or a round limit keeps its target, stop reason, and unmet gate in the action's `error`. Other targets may still run. The result's `stopped` field is reserved for an early action halt.

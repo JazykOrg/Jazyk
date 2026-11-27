@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-actions-653s
+requirement: req:workflows-actions-5rnb
+statement: When a workflow selects two saved tasks in reverse name order, the execution trace records the two stable task IDs in selection order and each task runs its own saved definition.
+kind: positive
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`task`: execute one saved project task by its stable ID. Multiple tasks are allowed. Their selection order is their execution order.'

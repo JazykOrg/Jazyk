@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-actions-2xat
+requirement: req:workflows-actions-xd1p
+statement: After a Compile-only workflow reconciles its selected documents and diagram goals, any open ledger goals stay visible and the saved generation release is unchanged.
+kind: positive
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`compile`: reconcile documents, graph, diagrams, and diagnostics. Ledger goals stay open. A workflow compile never releases generation as a side effect.'

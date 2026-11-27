@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-9ds0
+requirement: req:workflows-execution-ape7
+statement: When six selected mandatory compile blockers are open, parked or reported failed, the workflow keeps its incomplete verdict and counts, lists at most five blockers with their states and available reasons, and reports the remaining count. Unselected ledger work alone does not make compile incomplete.
+kind: negative
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Compile completion and generation readiness are separate checks. A compile action finishes when no mandatory graph work remains open or parked and no `goal-failed` diagnostic is open on mandatory work. Ledger work not selected by the action does not prevent compile completion. An incomplete compile keeps its report, including its verdict and counts, beside the reason the workflow stopped. The error names up to five blocking goals, their states, and stored parking or failure reasons, followed by the count of further blockers.

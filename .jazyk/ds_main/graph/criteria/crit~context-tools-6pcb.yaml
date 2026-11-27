@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-6pcb
+requirement: req:context-tools-z1p4
+statement: A default load shows the target in full with stub neighbors. At supported depth 2 and within budget, immediate neighbors become full and the next level remains stubs.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`depth` defaults to `1`: the target in full, its edges, each neighbor as a stub. `depth: 2` loads the neighbors in full too and their neighbors as stubs, still under the budget.'

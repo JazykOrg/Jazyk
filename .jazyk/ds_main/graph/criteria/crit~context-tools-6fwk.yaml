@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-6fwk
+requirement: req:context-tools-qsex
+statement: Loading an absent alignment target distinguishes an existing document with no pending proposals from an unknown document.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: An absent alignment target distinguishes an existing document without pending proposals from a missing document.

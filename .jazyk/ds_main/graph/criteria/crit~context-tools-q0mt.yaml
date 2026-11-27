@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-q0mt
+requirement: req:context-tools-1k2r
+statement: For an input whose stored section tree is stale, inspect_input returns its bounded sectionRefs and sectionCount from that tree while normal reconciliation remains due.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: '`inspect_input` returns a bounded `sectionRefs` list and `sectionCount` from the current stored section tree. A stale tree still requires normal reconciliation.'

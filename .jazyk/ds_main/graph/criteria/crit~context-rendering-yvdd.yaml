@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-yvdd
+requirement: req:context-rendering-57zs
+statement: For the same loaded target, LSP hover, GUI inspection and the CLI context command expose the same rendering.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: The [LSP](../frontends/lsp.md) hover and the GUI inspector render the same load for a target; [`jazyk context`](../frontends/cli.md#jazyk-context) prints it.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-5eaz
+requirement: req:context-tools-19bh
+statement: A bare document path resolves its actual root or, absent a heading root, its whole-file or preamble section. A nonexistent section reports the document’s available references.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: A bare document path loads its actual root, or its whole-file or preamble section when that document has no heading root. A missing section error names available section references from that document.

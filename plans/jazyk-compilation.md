@@ -3365,3 +3365,7 @@ Committed the first 32 exact Language Server criteria as a partial checkpoint. T
 ### Generation 1424
 
 Committed 34 exact sourced criteria from the engine staging scope. Completed goals: extraction, frontends. The disjoint worker scope opened at generation 1422; this checkpoint took 18.63 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.
+
+### Generation 1425
+
+Committed 24 exact sourced criteria from the model staging scope. Completed goals: context-engine. The disjoint worker scope opened at generation 1422; this checkpoint took 18.68 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-available-authored-asb3
+requirement: req:context-available-authored-1vrr
+statement: Load an entity and then explicitly load an associated view under budget. The entity response contains only the view summary, and the explicit load returns its full definition.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Default entity loading includes summaries, not full diagram definitions. Explicit view loading reads a definition within the existing budget.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-889h
+requirement: req:context-rendering-mwc4
+statement: A dirty section load identifies its reference, title and coverage, includes the section body and its sourced requirements and mentioned entities, and marks the diff.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: A section renders as its reference, its title, its coverage state, the body, then the requirements already sourced from it and the entities it mentions; a dirty section marks the diff.

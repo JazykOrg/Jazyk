@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-available-authored-h4r5
+requirement: req:context-available-authored-tbg8
+statement: A view is discoverable from an entity for direct membership, flow participation, machine subject, collapsed ancestor, its own area or immediate parent context.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/available-authored-diagrams
+  quote: Associations include membership, flow participation, machine subject, collapsed ancestor, own area and immediate parent context.

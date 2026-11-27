@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-3s8f
+requirement: req:context-c67v
+statement: Compilation sessions, external MCP, LSP, CLI context and the GUI loaded-set panel use the same context engine for their context reads.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context
+  quote: 'One engine serves every consumer: [sessions](./sessions.md) during compilation, the [MCP servings](../frontends/mcp.md) for external agents, the [LSP](../frontends/lsp.md) for hover and navigation, the [`jazyk context`](../frontends/cli.md#jazyk-context) command, and the GUI''s loaded-set panel.'

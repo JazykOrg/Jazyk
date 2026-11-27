@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-p60y
+requirement: req:context-tools-tgd5
+statement: Opening an edge-declaration batch loads the edges skill, and loading a reference section in that batch does not automatically add extraction.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: A batch loads the skills selected by its goal kinds. Edge declaration uses the focused `edges` skill. Loading a section as reference in that batch does not auto-load the full extraction skill. Other skills remain available by name.

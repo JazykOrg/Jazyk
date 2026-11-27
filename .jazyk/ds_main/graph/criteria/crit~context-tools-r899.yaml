@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-tools-r899
+requirement: req:context-tools-7et7
+statement: Loading a criterion displays its condition and outcome, concrete values when present, provenance and requirement link; the associated requirement and named entities appear as neighbors.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/tools
+  quote: A criterion loads its condition, outcome, concrete values, provenance, and requirement reference. Its requirement and named entities are neighbors.

@@ -2645,3 +2645,7 @@ Reconciled `docs/compiler/document-sets.md#/document-sets/project-configuration`
 ### Generation 1241
 
 Reconciled `docs/compiler/project-settings.md#/project-settings/docs/handlers` under the exact existing source IDs. The custom handler registration and dispatch design is planned. Its matcher, path and precedence use the exact current clause. Verified coverage and the precise dependent decision changes.
+
+### Generation 1242
+
+Recorded 15 g1241-ready-wave judgments against 18 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.27 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

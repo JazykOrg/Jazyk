@@ -15,6 +15,8 @@ not_about:
 - req:docsgen-navigation-without-rd0w
 - req:generate-readiness-7p4t
 - req:gui-api-sps0
+- req:levels-levels-af6b
+- req:lsp-capabilities-dtsb
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

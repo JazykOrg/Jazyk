@@ -4,6 +4,7 @@ id: req:gui-api-adg6
 statement: '`GET /api/docs` reports document hashes, graph staleness, each applicable unsuppressed diagnostic by severity and goals by kind.'
 entities:
 - ent:gui
+- ent:diagnostic
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

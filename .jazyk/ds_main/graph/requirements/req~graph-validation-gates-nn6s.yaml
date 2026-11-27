@@ -4,6 +4,7 @@ id: req:graph-validation-gates-nn6s
 statement: Diagnostic subjects exist and a decision diagnostic carries a prompt.
 entities:
 - ent:graph-store
+- ent:diagnostic
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

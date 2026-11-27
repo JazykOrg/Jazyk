@@ -2501,3 +2501,7 @@ Recorded 10 g1202-exact-2 judgments against 20 exact requirements. The corrected
 ### Generation 1205
 
 Consolidated the remaining Graph Store layout restatement into the existing layout requirement. Its third exact source preserves that derived outputs rebuild from committed state and native logs live outside the project. Verified the redirect, all roles and source order, 27 expected dependent expiries and every surviving pair shard.
+
+### Generation 1206
+
+Reviewed ent:compile-goal, ent:compiler, ent:diagnostic, ent:diagram, ent:document-set against their current exact attached sources and all board suggestions. Added 12 exact secondary roles and 4 word exclusions. Recorded 0 separate lookalike decisions, preserved every prior pair record, and verified 0 affected peer review invalidations. No overwrites or conflict notices.

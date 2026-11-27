@@ -5,6 +5,7 @@ statement: Maintain diagnostic identity and severity across unchanged builds; re
 entities:
 - ent:compiler
 - ent:graph-store
+- ent:diagnostic
 sources:
 - doc: docs/compiler/concepts/judgment.md
   section: /judgment/calibration

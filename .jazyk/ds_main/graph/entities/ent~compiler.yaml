@@ -17,6 +17,8 @@ not_about:
 - req:mcp-toolsets-tcpc
 - req:mcp-transcripts-xcvg
 - req:tools-conversational-repairs-zsye
+- req:wasm-building-4c6y
+- req:wasm-current-chat-instructions-tj4j
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

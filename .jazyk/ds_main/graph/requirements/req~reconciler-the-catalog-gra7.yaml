@@ -4,6 +4,7 @@ id: req:reconciler-the-catalog-gra7
 statement: Tier three reviews diagram coverage for unresolved area questions and source obligations.
 entities:
 - ent:reconciler
+- ent:diagram
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

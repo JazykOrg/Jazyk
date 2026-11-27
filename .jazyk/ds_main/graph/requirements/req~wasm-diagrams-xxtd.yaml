@@ -4,6 +4,7 @@ id: req:wasm-diagrams-xxtd
 statement: Without matching SVG, supply prepared PlantUML with element links for bounded browser rendering. Editors preserve document-set navigation and sanitize converted SVG. Compiler does not persist browser SVG or rasterize PNG.
 entities:
 - ent:browser-backend
+- ent:compiler
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend/diagrams

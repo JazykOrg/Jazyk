@@ -5,6 +5,7 @@ statement: Relationships and state machines derive from requirement edges/transi
 entities:
 - ent:mcp-server
 - ent:compiler
+- ent:diagram
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/write-tools

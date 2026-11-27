@@ -5,6 +5,7 @@ statement: Document choices needing a human produce a decision diagnostic with a
 entities:
 - ent:compiler
 - ent:compile-goal
+- ent:diagnostic
 sources:
 - doc: docs/compiler/concepts/judgment.md
   section: /judgment/disposition-of-an-ambiguity

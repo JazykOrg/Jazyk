@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-5fjg~req:hosted-runtime-conversation-xwmb
+verdict: consistent
+statements:
+  req:compiler-the-serving-5fjg: 0f3c21e72111ca93
+  req:hosted-runtime-conversation-xwmb: 89bf43aa8fa15cfc

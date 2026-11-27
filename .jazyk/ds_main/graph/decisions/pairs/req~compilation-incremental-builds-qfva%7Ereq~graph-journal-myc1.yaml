@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-incremental-builds-qfva~req:graph-journal-myc1
+verdict: consistent
+statements:
+  req:compilation-incremental-builds-qfva: 69469e7c9119204f
+  req:graph-journal-myc1: cf42c1f5627899ad

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-cancellation-and-hncs~req:task-runtime-results-and-aqca
+verdict: consistent
+statements:
+  req:task-runtime-cancellation-and-hncs: 59374288c900abc4
+  req:task-runtime-results-and-aqca: 3bde63cea13d6b51

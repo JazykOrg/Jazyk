@@ -3,7 +3,7 @@
 id: req:hosted-runtime-source-and-80r8
 statement: Use slash separators for projection and delivery keys on all hosts. Workspace projection is read-only and returns source, files, criteria and graph generation using normal compiler loaders.
 entities:
-- ent:jazyk
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/source-and-delivery-projections

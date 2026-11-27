@@ -3,7 +3,7 @@
 id: req:hosted-runtime-conversation-6wxv
 statement: An owned job accepts afterN and advances next event past a durable watermark before appending workflow updates. Job-level admission persists between batches and closes at the whole job boundary, preserving undelivered input.
 entities:
-- ent:jazyk
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/conversation-input-and-model-deltas

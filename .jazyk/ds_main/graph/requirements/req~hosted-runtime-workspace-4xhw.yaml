@@ -3,7 +3,7 @@
 id: req:hosted-runtime-workspace-4xhw
 statement: Install an isolated per-thread VFS rooted at /project during the request and restore it on return or panic without altering process cwd. Access cannot escape project scope.
 entities:
-- ent:jazyk
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/workspace-snapshots

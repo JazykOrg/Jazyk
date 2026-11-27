@@ -3,7 +3,7 @@
 id: req:hosted-runtime-host-records-0237
 statement: Optional generic record storage keeps JSON streams keyed by conversation, set, run or work. Streams cover chat timeline and generation history, feedback, external traces and durable open work.
 entities:
-- ent:jazyk
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/host-records

@@ -3009,3 +3009,7 @@ Recorded 1 g1334-b1334-1-ready-wave judgments against 2 exact requirements. Veri
 ### Generation 1336
 
 Reviewed ent:public-site, ent:scheduler, ent:task-execution after transferring exact operational and interface responsibilities. Added 0 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1337
+
+Introduced Hosted Runtime from the exact native workspace, projection, hosted execution, and persistence contracts. Transferred 26 exact obligations, bringing Jazyk from 211 lead requirements to 185 and from 11 direct children to 12. The source proposal is pending in the Execution profile section. Host-owned account, billing, scheduling and publication clauses remain in their existing scopes. Preserved all exact statements, quotes, and older pair verdicts. Tracked 26 retired source copies for retraction.

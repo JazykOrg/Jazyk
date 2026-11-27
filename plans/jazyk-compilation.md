@@ -3113,3 +3113,7 @@ Recorded 6 quote-backed criteria across 1 requirements and 1 scoped goal outcome
 ### Generation 1361
 
 Grouped exact hosted Workspace and task execution behavior with their existing owners. Control Plane takes its live authorization, routing and visibility rules. Workflow takes the focused-check boundary. The ledger import remains held because Generation already leads 231 requirements. Mixed host deployment and receipt/accounting clauses retain their current scopes. Transferred 20 responsibilities. ent:control-plane 12→19, ent:hosted-runtime 26→31, ent:jazyk 126→106, ent:task-execution 35→42, ent:workflow 12→13. All statements and exact quotes are preserved. The root cap stays open. The writer carried 12 retired source projections, tracked for exact retraction.
+
+### Generation 1362
+
+Retracted 12 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

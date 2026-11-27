@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-command-feqd
+requirement: req:gen-command-qr0q
+statement: Given a generation worker hits a rate-limit failure while later targets remain, the runner stops and reports the skipped work.
+given: Given a generation worker hits a rate-limit failure while later targets remain,
+then: the runner stops and reports the skipped work.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    - The run stops early the way a build does ([escalation](../compiler/reconciler.md#escalation)):
+      five sessions failing in a row without spending a token, or one naming a rate
+      limit, stop the binding or the generation with the reason (`stopped` in the
+      report, a line in the trace naming what was not tried), so an agent answering
+      only errors (a spent quota, a model it does not know) is not run once per
+      requirement. A novel gen once ran fifty such sessions in a row.

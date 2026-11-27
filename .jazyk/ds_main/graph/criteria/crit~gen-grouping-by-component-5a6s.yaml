@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-grouping-by-component-5a6s
+requirement: req:gen-grouping-by-component-1c3b
+statement: Given relevant containment changes before generation batching, new batch grouping reflects the current containment instead of a previously stored group.
+given: Given relevant containment changes before generation batching,
+then: new batch grouping reflects the current containment instead of a previously stored group.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    Where the graph carries containment structure, the session is wider than the goal: a
+    component and its subtree generate as one group, in one session, so the parts of one
+    component are written together under one set of conventions. The group is derived from
+    the graph at batch time, never stored:

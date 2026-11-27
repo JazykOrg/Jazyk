@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-3byk
+requirement: req:gen-9np8
+statement: Given a generation entity already has one valid binding and another criterion has no test, the generation session reuses the valid binding, adds missing test evidence and checks its implementation.
+given: Given a generation entity already has one valid binding and another criterion has no test,
+then: the generation session reuses the valid binding, adds missing test evidence and checks its implementation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Whatever the requirements describe,
+    generation produces it. Tests tie the requirements to the deliverable. A generation
+    session develops implementation and tests together. The model chooses their order,
+    reuses current bindings, writes missing tests, and checks the resulting implementation.
+    It does not need a separate binding pass or a failing execution before writing source.
+    [Binding](./bind.md) remains available to inspect and test an existing deliverable.

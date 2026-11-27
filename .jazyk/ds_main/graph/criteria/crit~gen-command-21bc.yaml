@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-command-21bc
+requirement: req:gen-command-s053
+statement: Given a user invokes either legacy codegen or testgen, the response directs the user to jazyk gen.
+given: Given a user invokes either legacy codegen or testgen,
+then: the response directs the user to jazyk gen.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: '- `jazyk codegen` and `jazyk testgen` are aliases that print a pointer to `jazyk gen`.'

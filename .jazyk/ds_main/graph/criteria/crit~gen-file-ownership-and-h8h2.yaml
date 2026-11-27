@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-h8h2
+requirement: req:gen-file-ownership-and-fagy
+statement: Given an entity manifest records the same file path twice, the persisted ledger file list contains it once.
+given: Given an entity manifest records the same file path twice,
+then: the persisted ledger file list contains it once.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: '- The ledger''s file lists are sets: the harness deduplicates them on write.'

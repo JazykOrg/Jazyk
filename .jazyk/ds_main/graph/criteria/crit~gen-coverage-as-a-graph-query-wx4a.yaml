@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-coverage-as-a-graph-query-wx4a
+requirement: req:gen-coverage-as-a-graph-query-btv4
+statement: Given one graph entity has no incident requirement with an edge or transition, detailed status and bare whole-build ripple include that entity in the no-interaction evidence count.
+given: Given one graph entity has no incident requirement with an edge or transition,
+then: detailed status and bare whole-build ripple include that entity in the no-interaction evidence count.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/coverage-as-a-graph-query
+  quote: |-
+    - entities with no interaction evidence: no requirement with an edge or transition
+      names them. The informational line appears in detailed
+      [`jazyk status`](../frontends/cli.md#jazyk-status) and in the whole-build report
+      ([`jazyk ripple`](../frontends/cli.md#jazyk-ripple)).

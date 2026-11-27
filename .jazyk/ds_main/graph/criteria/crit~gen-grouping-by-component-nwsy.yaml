@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-grouping-by-component-nwsy
+requirement: req:gen-grouping-by-component-45hd
+statement: Given two entities belong to the same component group, the ledger retains each entity's manifest and fact hashes while their group shares implementation-file authority.
+given: Given two entities belong to the same component group,
+then: the ledger retains each entity's manifest and fact hashes while their group shares implementation-file authority.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    - Each member records its own manifest through `record_generation`, so fact hashes and
+      incremental regeneration stay per entity. File ownership is the group's
+      ([file ownership](#file-ownership-and-conventions)): a page two members realize is
+      written by the session and recorded by both.

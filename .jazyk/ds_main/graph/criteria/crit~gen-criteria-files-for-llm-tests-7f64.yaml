@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-criteria-files-for-llm-tests-7f64
+requirement: req:gen-criteria-files-for-llm-tests-fc8a
+statement: Given an LLM criteria YAML names a criterion owned by another requirement, recording rejects the mismatch rather than accepting the file as evidence.
+given: Given an LLM criteria YAML names a criterion owned by another requirement,
+then: recording rejects the mismatch rather than accepting the file as evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/criteria-files-for-llm-tests
+  quote: |-
+    The front matter is YAML with `requirement` and `hash`. A criterion test also
+    has `criterion`; its `hash` is the criterion statement hash. A requirement test
+    without a criterion uses the requirement statement hash. The body is nonempty
+    and states both `PASS` and `FAIL` outcomes. Recording validates the IDs, owning
+    requirement, live hash, and body. An executable test source is not a criteria file.
+    Previously recorded files that lack this contract require binding again. The model
+    still judges whether the steps and evidence actually establish the criterion.

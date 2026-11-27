@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-criteria-files-for-llm-tests-qep8
+requirement: req:gen-criteria-files-for-llm-tests-ssme
+statement: Given the contents of an LLM test's recorded criteria file change, status identifies the test as stale.
+given: Given the contents of an LLM test's recorded criteria file change,
+then: status identifies the test as stale.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/criteria-files-for-llm-tests
+  quote: |-
+    The name predates acceptance criteria: a criteria file is the packaged setup of one
+    `llm` test, not a [criterion](../compiler/model/criterion.md) of the graph. For
+    `kind: llm` tests, generation writes one per criterion: front matter with the criterion
+    id, its requirement, and the criterion statement hash; body with the criterion, the
+    requirement's `statement`, the verbatim quotes, the manifest file paths, the steps to
+    confirm, and the verdict contract (`PASS` or `FAIL` plus reasoning). It is the packaged setup for any harness: context, the
+    location of the implemented product, and what to confirm. Editing it flips
+    `stale-test` like any test artifact.

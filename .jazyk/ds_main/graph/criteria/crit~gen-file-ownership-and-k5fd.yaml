@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-k5fd
+requirement: req:gen-file-ownership-and-nteb
+statement: Given the worker chooses a different valid test name from the suggestion, recording accepts it when the artifact contains that name and the command selects it.
+given: Given the worker chooses a different valid test name from the suggestion,
+then: recording accepts it when the artifact contains that name and the command selects it.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The suggested test name is a suggestion. What the harness requires is that the name
+      the manifest declares for a requirement is really in the tests artifact and that the
+      command selects it; a generator that named its test its own way has still written a
+      test, and the ledger records the name it used. Only a declared name that appears
+      nowhere in the artifact is a contradiction.

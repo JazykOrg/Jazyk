@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-qd7d
+requirement: req:gen-file-ownership-and-9k1w
+statement: Given a corrective retry updates one item in a previous pipeline response, the merge applies the requested correction while retaining unrelated work from the preceding response.
+given: Given a corrective retry updates one item in a previous pipeline response,
+then: the merge applies the requested correction while retaining unrelated work from the preceding response.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A corrective retry never costs the parts of an answer the complaint did not name.
+      The previous answer goes back with it, the request is to change only what the
+      complaint names, and what comes back is merged over it: a retry that returns no
+      support files and no build keeps the ones the first answer gave. Weak models answer
+      a correction by writing a fresh reply, and a fresh reply drops whatever it forgot;
+      the harness holds the rest.

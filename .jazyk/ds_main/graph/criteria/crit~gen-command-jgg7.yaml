@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-command-jgg7
+requirement: req:gen-command-w0rg
+statement: Given a generation session ends without recording its target, the report names the entity and actual stop reason, and its structured trace carries the entity ID.
+given: Given a generation session ends without recording its target,
+then: the report names the entity and actual stop reason, and its structured trace carries the entity ID.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    - An unfinished generation report names the entity and the observed stop reason.
+      A session that records no completion says so in plain language. Structured trace
+      events keep the entity id for technical inspection.

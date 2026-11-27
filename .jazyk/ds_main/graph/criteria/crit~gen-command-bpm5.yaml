@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-command-bpm5
+requirement: req:gen-command-m37b
+statement: Given verification is requested with a target and test-kind filter in list mode, it reports the selected matching rows without executing their tests.
+given: Given verification is requested with a target and test-kind filter in list mode,
+then: it reports the selected matching rows without executing their tests.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command
+  quote: |-
+    `jazyk test [target...]` runs verification ([CLI](../frontends/cli.md#jazyk-test)). With
+    no arguments it processes every runnable row; entity ids select their requirements'
+    rows; requirement ids select rows directly. `--kind` filters `programmatic` or `llm`;
+    `--force` also reruns `verified` rows; `--list` prints the derived status table without
+    running anything. Exit 0 when every targeted row is `verified`, 1 otherwise.

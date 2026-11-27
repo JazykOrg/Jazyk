@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-gnng
+requirement: req:gen-file-ownership-and-m4dj
+statement: Given a generation step returns two valid FILE blocks, the worker recognizes the main part and the additional file.
+given: Given a generation step returns two valid FILE blocks,
+then: the worker recognizes the main part and the additional file.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A step may return several files, and the contract says so. Nearly a third of
+      generated replies carry more than one `FILE:` block, because a part that needs a
+      dependency manifest, an entry point, or a second module is a normal thing to write.
+      The first block is the entity's part; the rest are files the session wrote too.
+      Tolerating what the protocol forbade is how a `requirements.txt` header once
+      swallowed five files into one.

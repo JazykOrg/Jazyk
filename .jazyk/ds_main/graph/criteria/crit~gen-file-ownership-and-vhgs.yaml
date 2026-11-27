@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-vhgs
+requirement: req:gen-file-ownership-and-1v80
+statement: Given generation needs a package name and the authored deliverable already names its package, the output follows that deliverable name.
+given: Given generation needs a package name and the authored deliverable already names its package,
+then: the output follows that deliverable name.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - The package or module is named for the deliverable or the entity that owns it, never
+      for one part of it. The same generation named the package that held the backend
+      beside the frontend after the frontend alone.

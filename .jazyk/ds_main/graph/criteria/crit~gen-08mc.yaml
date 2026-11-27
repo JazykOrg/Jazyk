@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-08mc
+requirement: req:gen-avpv
+statement: Given a listed generated file is in a nested deliverable directory on a native platform, its path is relative to the documented base and uses slash separators.
+given: Given a listed generated file is in a nested deliverable directory on a native platform,
+then: its path is relative to the documented base and uses slash separators.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Generated-file listings use document-relative paths with `/` separators on every
+    native platform.

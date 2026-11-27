@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-9tqg
+requirement: req:gen-a-test-that-could-not-run-70wq
+statement: Given audit finds an eligible valid LLM criteria file without a ledger row and a separate discoverable programmatic test, it reconstructs the LLM row and reports the programmatic case so binding can inspect and record it.
+given: Given audit finds an eligible valid LLM criteria file without a ledger row and a separate discoverable programmatic test,
+then: it reconstructs the LLM row and reports the programmatic case so binding can inspect and record it.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Lost `llm` rows are recreated from their criteria files: the file carries everything
+      the row needs. A lost programmatic test the scan finds is reported under `found`,
+      never recreated by an audit. A generation or [bind goal](./bind.md#the-bind-goal)
+      records the command that runs it. The requirement stays `missing` until that
+      session finds and records the existing test instead of writing a duplicate.

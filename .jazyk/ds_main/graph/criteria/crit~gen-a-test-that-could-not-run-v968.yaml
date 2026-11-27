@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-v968
+requirement: req:gen-a-test-that-could-not-run-7xdn
+statement: Given a criterion test cannot launch and its headline elsewhere passes, the affected criterion loses its previous verdict and records the runner error without inheriting that headline pass.
+given: Given a criterion test cannot launch and its headline elsewhere passes,
+then: the affected criterion loses its previous verdict and records the runner error without inheriting that headline pass.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    The same rule applies to a criterion test. A failed launch or a runner failure
+    clears that criterion's previous verdict and retains the error as evidence. A
+    passing headline cannot hide the now unverified criterion.

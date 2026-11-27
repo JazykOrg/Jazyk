@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-pc1w
+requirement: req:gen-fqzm
+statement: Given a project physical file belongs to two document sets, project file operations report both memberships while set outputs remain separate.
+given: Given a project physical file belongs to two document sets,
+then: project file operations report both memberships while set outputs remain separate.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Each set owns `.jazyk/<set-id>/`; project file operations share the
+    physical files and report every membership. The document-set contract defines
+    configuration, aggregate reads, management commands, and grouped compilation.

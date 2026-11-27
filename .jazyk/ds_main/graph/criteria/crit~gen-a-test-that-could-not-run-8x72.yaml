@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-8x72
+requirement: req:gen-a-test-that-could-not-run-7gk7
+statement: Given a recorded binding's requirement statement hash is stale, audit leaves it stale and does not claim to have reconstructed its generation sites.
+given: Given a recorded binding's requirement statement hash is stale,
+then: audit leaves it stale and does not claim to have reconstructed its generation sites.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Sites are not rebuilt: only generation records them.
+    - The `requirement` hash is never rewritten from the live graph: an artifact carrying
+      an outdated statement hash stays `stale-requirement` until it is re-bound.

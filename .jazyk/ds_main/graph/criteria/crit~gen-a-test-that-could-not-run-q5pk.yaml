@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-q5pk
+requirement: req:gen-a-test-that-could-not-run-8xqf
+statement: Given audit encounters a ledger row whose owning requirement is absent from the graph, the audit removes the orphan row.
+given: Given audit encounters a ledger row whose owning requirement is absent from the graph,
+then: the audit removes the orphan row.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Rows whose requirement left the graph are pruned, the same way `record_generation`
+      prunes them.

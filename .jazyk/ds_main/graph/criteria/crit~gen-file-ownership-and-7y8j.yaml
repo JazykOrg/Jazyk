@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-7y8j
+requirement: req:gen-file-ownership-and-j51t
+statement: Given a generated support file makes the test command runnable, the ledger records it as shared support without assigning an entity owner or entity fact hash.
+given: Given a generated support file makes the test command runnable,
+then: the ledger records it as shared support without assigning an entity owner or entity fact hash.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - Support files belong to the deliverable, not to an entity. They make recorded
+      commands runnable or compose the shared artifact (a `package.json`, a `Cargo.toml`,
+      the entry point a build runs, a crate root such as `src/lib.rs`, or a static page
+      containing several unrelated entities). This applies when written files are the
+      artifact too. Every session may extend one: a manifest that lists more parts than
+      the last session saw is exactly why the file exists. The ledger keeps them in their own
+      `support` list, ownership never applies to them, and their content does not enter an
+      entity's fact hash.

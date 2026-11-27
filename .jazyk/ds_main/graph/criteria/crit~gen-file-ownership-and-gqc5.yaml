@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-file-ownership-and-gqc5
+requirement: req:gen-file-ownership-and-e1e6
+statement: Given a generated programmatic command has no literal artifact or selector signal and the one corrective retry still lacks it, generation fails and identifies the requirement, artifact and declared selector.
+given: Given a generated programmatic command has no literal artifact or selector signal and the one corrective retry still lacks it,
+then: generation fails and identifies the requirement, artifact and declared selector.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/file-ownership-and-conventions
+  quote: |-
+    - A programmatic run command must execute its recorded test. The pipeline checks
+      for a literal reference to the artifact path, its file name, or the test name.
+      A command missing these signals gets one corrective manifest retry. If the
+      command remains invalid, generation fails and names the requirement, test
+      artifact, and declared selector.

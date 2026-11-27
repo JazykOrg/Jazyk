@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-a-test-that-could-not-run-fyq2
+requirement: req:gen-a-test-that-could-not-run-e0ma
+statement: Given every executed row fails with the same evidence once command lines are removed, verification reports a shared runner failure and leaves all participating rows unverified.
+given: Given every executed row fails with the same evidence once command lines are removed,
+then: verification reports a shared runner failure and leaves all participating rows unverified.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners/a-test-that-could-not-run-says-nothing
+  quote: |-
+    - Every executed row in the run failed, none passed, and their evidence is identical
+      once the command line is stripped. One broken runner produces one message, repeated;
+      N unmet requirements do not. The run reports the runner once and leaves every row
+      unverified.

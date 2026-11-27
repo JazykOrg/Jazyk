@@ -4,6 +4,7 @@ id: req:declare-edges-created-when-bts4
 statement: Derive edges-missing via entities for a requirement with at least two entity references, no edges, and no current structure decision.
 entities:
 - ent:relationship
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/created-when

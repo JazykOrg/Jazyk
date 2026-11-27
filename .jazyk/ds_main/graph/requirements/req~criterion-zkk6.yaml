@@ -4,6 +4,7 @@ id: req:criterion-zkk6
 statement: A criterion states observable evidence for one requirement, including concrete inputs and outcomes, failure cases, boundaries or measured thresholds.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion

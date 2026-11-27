@@ -5,6 +5,7 @@ statement: Fail the optional goal when a truthful edge type cannot be determined
 entities:
 - ent:relationship
 - ent:diagnostic
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/gate

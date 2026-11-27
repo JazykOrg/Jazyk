@@ -2865,3 +2865,7 @@ Recorded 9 g1298-b1298-3-ready-wave judgments against 11 exact requirements. Ver
 ### Generation 1300
 
 Reviewed ent:compiler, ent:diagnostic, ent:diagram, ent:entity, ent:frontends after the exact overview provenance repair and its two restatement merges. Added 10 exact secondary roles and recorded 2 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1301
+
+Reviewed ent:jazyk, ent:requirement after the exact overview provenance repair and its two restatement merges. Added 6 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

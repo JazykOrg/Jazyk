@@ -4,6 +4,7 @@ id: req:declare-edges-gate-gv2a
 statement: The declare-edges gate requires a typed staged edge with distinct endpoints drawn from the requirement entities, or a justified nonstructural verdict with no staged edges. Multiplicity accepts a wildcard, an integer count, or a range. Validate the final staged edges and leave provenance unchanged.
 entities:
 - ent:relationship
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/gate

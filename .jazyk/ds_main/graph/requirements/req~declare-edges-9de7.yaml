@@ -4,6 +4,7 @@ id: req:declare-edges-9de7
 statement: Judge structural edges for a requirement that names several entities but has no declared edges. Type and direct every claimed edge, add stated multiplicity, and derive relationships from the result at commit. An entity list alone supplies no edge.
 entities:
 - ent:relationship
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal

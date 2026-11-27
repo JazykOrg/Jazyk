@@ -5,6 +5,7 @@ statement: Record a nonstructural decision until statement or entity references 
 entities:
 - ent:relationship
 - ent:statement
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/created-when

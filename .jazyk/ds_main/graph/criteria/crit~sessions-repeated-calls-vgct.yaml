@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-repeated-calls-vgct
+requirement: req:sessions-repeated-calls-yhe9
+statement: Given the same ordinary read and verbatim arguments are issued in two distinct open batches, each batch maintains its own repeat count.
+given: Given the same ordinary read and verbatim arguments are issued in two distinct open batches,
+then: each batch maintains its own repeat count.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: Identity is the tool name plus its arguments verbatim, counted per open batch. An MCP serving with no open batch counts per ledger claim (from `begin_binding` or `begin_generation` to its record) and across its calls outside a claim.

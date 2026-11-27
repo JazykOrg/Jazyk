@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-the-prompt-c98t
+requirement: req:sessions-the-prompt-5kb3
+statement: Given a project has active skills, diagnostics and configured lint, the prompt includes active skill text and summary generation, mode, diagnostic and goal counts and numbered lint rules.
+given: Given a project has active skills, diagnostics and configured lint,
+then: the prompt includes active skill text and summary generation, mode, diagnostic and goal counts and numbered lint rules.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/the-prompt
+  quote: '2. The active skills, each as `[skill: <name> (active)]` followed by its payload. 3. `## Project`: the generation number, the workflow mode, the open diagnostic counts (the judgment findings on the graph; the deterministic checks'' findings arrive with the build''s tail, and the line says so), the board counts (goals in this session, goals elsewhere, goals blocked on a human), and the project''s lint rules with their severities when it declares any, numbered ([linting](./project-settings.md#linting)), so a `lint` diagnostic names a rule the model has read and a review''s evidence names each rule by its number ([the gate](./goals/review-entity.md#gate)).'

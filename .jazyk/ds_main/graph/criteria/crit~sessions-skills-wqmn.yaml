@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-skills-wqmn
+requirement: req:sessions-skills-w81k
+statement: Given the compiler skill catalog is packaged from docs/compiler/skills, its payloads are embedded for sessions while those skill source files are excluded as compiler inputs.
+given: Given the compiler skill catalog is packaged from docs/compiler/skills,
+then: its payloads are embedded for sessions while those skill source files are excluded as compiler inputs.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: 'A skill is a prompt payload with the working knowledge for one shape of work: how flow views order their members, what a good abstraction split looks like, how a duplicate differs from a related concept. The contract paragraph says what to do for a goal; the skill says how. Skills are files under `docs/compiler/skills/`, embedded into the binary at compile time and excluded from the docs glob like the goal contracts: [`extraction`](./skills/extraction.md) (statements, entities, edges, transitions, attributes, coverage honesty), [`edges`](./skills/edges.md) (edge declaration and stability), [`judgment`](./skills/judgment.md) (the review asymmetry, duplicates, contradictions, verdict quality), [`flow-views`](./skills/flow-views.md) (ordering, branches, participants), [`structural-views`](./skills/structural-views.md) (class, component, and package membership, collapse, limits), [`criteria`](./skills/criteria.md) (stated and derived acceptance criteria: one condition, the boundary, the negative, the measure), [`abstraction`](./skills/abstraction.md) (splitting entities and views, containment, docs proposals), [`conformance`](./skills/conformance.md) (instances, attributes, links). Skill text is medium-neutral: the model adapts its wording to the medium it reads, as it does everywhere else.'

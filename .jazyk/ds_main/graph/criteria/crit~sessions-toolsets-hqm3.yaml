@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-toolsets-hqm3
+requirement: req:sessions-toolsets-91fg
+statement: Given an embedded batch combines multiple compatible goal kinds and its available tools change after a step, the next model step refreshes the registry slice for goal-kind, shared read and lifecycle tools.
+given: Given an embedded batch combines multiple compatible goal kinds and its available tools change after a step,
+then: the next model step refreshes the registry slice for goal-kind, shared read and lifecycle tools.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/toolsets
+  quote: 'The session''s toolset is the union of what the batch''s goal kinds need, computed by the harness ([toolsets](./tools.md#toolsets)), so a batch of extraction goals still sees a small toolset. The MCP catalog for an open batch contains that union, not every write tool the serving can support. The embedded runner refreshes the catalog before each model step, including after `begin_goals` or a batch transition. Every session sees, on top of its kinds'' slices: - the [read tools](./tools.md#read-tools): `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`, `report_feedback`, and `report_spend`, - the [goal tools](./tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`, `load_skill`, `done`.'

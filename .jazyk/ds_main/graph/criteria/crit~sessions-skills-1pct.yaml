@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-skills-1pct
+requirement: req:sessions-skills-agn6
+statement: Given one batch declares edges and another extracts a section, their prompts load the focused edges and extraction skills respectively.
+given: Given one batch declares edges and another extracts a section,
+then: their prompts load the focused edges and extraction skills respectively.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '`declare-edges` activates `edges`, the edge and stability rules from extraction. Other extraction work keeps the full `extraction` skill. The focused payload does not change the edge rules or the goal contract.'

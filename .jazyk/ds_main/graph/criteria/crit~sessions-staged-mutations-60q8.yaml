@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-staged-mutations-60q8
+requirement: req:sessions-staged-mutations-43b7
+statement: Given a graph mutation conflicts with an earlier staged operation, the staging tool validates against both committed and earlier staged state and returns repair details if refused.
+given: Given a graph mutation conflicts with an earlier staged operation,
+then: the staging tool validates against both committed and earlier staged state and returns repair details if refused.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/staged-mutations
+  quote: 'Write tools never touch the store directly. They stage mutations into the session''s changeset. Each call is validated the moment it is staged, against the store plus what is already staged, and an invalid call is rejected with a repair message naming the violated rule ([validation gates](./graph.md#validation-gates)). The reply to an accepted mutation carries two more things: the goals the mutation will open at commit ([bubbling](./reconciler.md#bubbling)), and the condensed status block of the loaded set.'

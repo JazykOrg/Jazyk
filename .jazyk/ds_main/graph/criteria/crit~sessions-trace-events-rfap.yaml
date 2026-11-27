@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-rfap
+requirement: req:sessions-trace-events-q9pt
+statement: Given a tool trace stores a full JSON payload, its stored bytes remain valid complete JSON and a bounded listing does not corrupt the retained payload.
+given: Given a tool trace stores a full JSON payload,
+then: its stored bytes remain valid complete JSON and a bounded listing does not corrupt the retained payload.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: Tool calls and results retain their original serialized JSON in `full` when the condensed line omits detail. Payloads larger than 8,000 bytes stay complete and parseable. Trace retention never cuts a tool payload into partial JSON.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-r2r7
+requirement: req:sessions-trace-events-91py
+statement: Given one embedded worker and one external worker each perform inference, the embedded trace records request and response evidence and retry timing, while the external inference traffic remains in the external agent's logs.
+given: Given one embedded worker and one external worker each perform inference,
+then: the embedded trace records request and response evidence and retry timing, while the external inference traffic remains in the external agent's logs.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `llmRequest`, `llmResponse`, `llmRetry`: one model call, recorded by the [embedded agent''s](../frontends/acp.md#the-embedded-agent) endpoint client. The request carries the outgoing messages after `prefix`, the count of leading messages it repeats unchanged from the previous request of the same run, plus the tool names offered. The first request of a run carries the whole list (the prompt and the conversation so far), so a reader rebuilds every request from the run''s earlier ones. The response carries the raw assistant message, the elapsed milliseconds, and the completion tokens; a retry carries the attempt, the error, and how long the admitted host waits before trying again. Capability errors stop the session without switching tool formats. A session against an external agent carries none of these: that agent''s model traffic lives in its own logs.'

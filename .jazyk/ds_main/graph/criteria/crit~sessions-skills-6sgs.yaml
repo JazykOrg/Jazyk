@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-skills-6sgs
+requirement: req:sessions-skills-4gyz
+statement: Given an opening contains goals whose kinds require different skills, the first rendered round includes their skill union and keeps each active while a goal requires it.
+given: Given an opening contains goals whose kinds require different skills,
+then: the first rendered round includes their skill union and keeps each active while a goal requires it.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/skills
+  quote: '- From the first round: the skills of the batch''s goal kinds (the union, from the [goal catalog](./reconciler.md#the-catalog)) render in the prompt as active. A goal kind''s skill stays active while a goal of that kind is open in the batch.'

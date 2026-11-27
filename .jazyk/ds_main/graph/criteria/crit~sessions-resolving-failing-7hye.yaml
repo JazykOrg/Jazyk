@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-resolving-failing-7hye
+requirement: req:sessions-resolving-failing-tfmy
+statement: Given a worker fails an optional goal with a validated concrete reason, the committed failure remains visible without blocking convergence and a later qualifying evidence change can clear it.
+given: Given a worker fails an optional goal with a validated concrete reason,
+then: the committed failure remains visible without blocking convergence and a later qualifying evidence change can clear it.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: '- `mark_goal_failed({goal, reason})` is available for a goal in the session. Give a concrete reason that passes the [goal tool''s validation](./tools.md#goal-tools). A goal that cannot honestly be accomplished must be failable. Failure files a `goal-failed` [diagnostic](./model/diagnostic.md) on the goal''s target with the reason. The failed goal stays closed while the diagnostic applies. A failed mandatory goal blocks convergence. A failed optional goal is recorded and remains visible. A [qualifying change](./reconciler.md#parked-and-failed) or an explicit human retry clears the diagnostic.'

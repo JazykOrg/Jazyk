@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-resolving-failing-mqbz
+requirement: req:sessions-resolving-failing-jq0f
+statement: Given a build parks an unresolved goal and ends, its verdict counts the parked work as open and the next build can resume it from build progress.
+given: Given a build parks an unresolved goal and ends,
+then: its verdict counts the parked work as open and the next build can resume it from build progress.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: 'Parking is the build''s own progress, never committed: the goal stays in memory, and in the build''s run file while a local build runs ([a build''s progress](./graph.md#a-builds-progress)). A parked goal counts as open in the verdict (`incomplete`), and the next build derives the same work and resumes it. Unfinished work is never silent.'

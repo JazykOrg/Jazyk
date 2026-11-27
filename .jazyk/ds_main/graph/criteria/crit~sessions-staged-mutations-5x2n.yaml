@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-staged-mutations-5x2n
+requirement: req:sessions-staged-mutations-h6yt
+statement: Given expired open work is adopted under a different owner epoch, the saved staging can be resumed by the adopter and the old owner can no longer use its receipt to commit it.
+given: Given expired open work is adopted under a different owner epoch,
+then: the saved staging can be resumed by the adopter and the old owner can no longer use its receipt to commit it.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/staged-mutations
+  quote: Explicit `done` commits, and explicit abandonment discards. A resumed session uses its stable work ID and ownership receipt. Expired work is unlocked and inspectable. Explicit adoption transfers ownership and journals the old and new identities. An obsolete owner cannot continue.

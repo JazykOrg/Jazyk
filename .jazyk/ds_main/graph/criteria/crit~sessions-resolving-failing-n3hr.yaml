@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-resolving-failing-n3hr
+requirement: req:sessions-resolving-failing-kp2f
+statement: Given one cancellation and four counted failed attempts leave the same goal open, the cancellation does not advance its retry count and the fourth counted attempt parks it.
+given: Given one cancellation and four counted failed attempts leave the same goal open,
+then: the cancellation does not advance its retry count and the fourth counted attempt parks it.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/resolving-failing-parking
+  quote: '- Parking is neither. A goal that a session leaves unresolved and unfailed stays open for another session in the same build. The build parks it after four counted attempts. Cancellation and endpoint failures that spent nothing do not count.'

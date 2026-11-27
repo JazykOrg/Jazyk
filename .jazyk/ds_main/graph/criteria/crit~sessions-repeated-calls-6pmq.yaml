@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-repeated-calls-6pmq
+requirement: req:sessions-repeated-calls-x74t
+statement: Given a task submission is repeated under its original operation key, the repeated call remains available while the original run's fixed deadline still applies.
+given: Given a task submission is repeated under its original operation key,
+then: the repeated call remains available while the original run's fixed deadline still applies.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/repeated-calls
+  quote: Task runtime calls are exempt. Their answers can change outside the graph session, and repeated submission with the same operation key is an intentional retry. Fixed run deadlines and the embedded agent's failed-call bound still apply.

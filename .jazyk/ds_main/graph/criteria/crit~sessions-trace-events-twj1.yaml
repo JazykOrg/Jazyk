@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-trace-events-twj1
+requirement: req:sessions-trace-events-fwrd
+statement: Given an in-process stream emits whitespace-bearing answer deltas followed by a tool event, the first delta streams immediately and pending coalesced text preserves whitespace and flushes before the tool event.
+given: Given an in-process stream emits whitespace-bearing answer deltas followed by a tool event,
+then: the first delta streams immediately and pending coalesced text preserves whitespace and flushes before the tool event.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: '- `modelText`: prose or reasoning the model produced. A chunk of the model''s reply carries `reply: true`; a chunk of reasoning omits the field. One chunk never mixes the two. Streamed chunks retain their exact whitespace, including chunks containing only spaces or newlines. Consumers concatenate adjacent chunks of the same kind without inserting or removing characters, and never join reasoning to a reply. In-process workers coalesce text into chunks of at most 2,000 bytes or flush after 250 milliseconds while deltas arrive. The first delta is visible immediately. Pending text flushes before tool events, usage and session completion. Coalescing never drops text.'

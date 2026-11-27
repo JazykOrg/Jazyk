@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-the-prompt-936h
+requirement: req:sessions-the-prompt-kjd0
+statement: Given the same current disk and scope are read twice, session prompt assembly renders the same result.
+given: Given the same current disk and scope are read twice,
+then: session prompt assembly renders the same result.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/the-prompt
+  quote: 'The prompt is assembled, never authored per goal. The same disk state renders the same prompt, so it can be shown before it is spent. The parts, in order:'

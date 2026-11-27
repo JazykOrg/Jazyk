@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-docsgen-vbfe~req:sessions-budgets-ym1d
+verdict: consistent
+statements:
+  req:cli-jazyk-docsgen-vbfe: 0ac6f27319d00c2e
+  req:sessions-budgets-ym1d: bdc3ec6ab7693494

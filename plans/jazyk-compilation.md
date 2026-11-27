@@ -2209,3 +2209,7 @@ Reviewed Entity and Grouping in a named scope staged alongside the disjoint pair
 ### Generation 1132
 
 Recorded 46 g1131-pure-1 judgments against 46 exact requirements. Staged with the disjoint pair and named-review lanes. Both pair endpoint sets and all proposed reference writes are separate. The original sealed roster was preserved. Checkpoint took 16.30 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1133
+
+Recorded 46 g1131-pure-2 judgments against 54 exact requirements. Staged with the disjoint pair and named-review lanes. Both pair endpoint sets and all proposed reference writes are separate. The original sealed roster was preserved. Checkpoint took 16.27 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

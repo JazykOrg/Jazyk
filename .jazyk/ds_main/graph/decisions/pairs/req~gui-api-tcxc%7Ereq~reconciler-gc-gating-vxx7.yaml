@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-tcxc~req:reconciler-gc-gating-vxx7
+verdict: consistent
+statements:
+  req:gui-api-tcxc: e38f47b59464ec62
+  req:reconciler-gc-gating-vxx7: 1954e61f487a4b2c

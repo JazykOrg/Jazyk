@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-my2c~req:graph-the-sweep-mz6t
+verdict: consistent
+statements:
+  req:diagnostic-ratification-my2c: 8d2540a77c7b6f83
+  req:graph-the-sweep-mz6t: d1ba83573bf02144

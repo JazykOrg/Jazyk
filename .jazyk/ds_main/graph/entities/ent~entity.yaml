@@ -32,6 +32,12 @@ not_about:
 - req:derive-criteria-readiness-v6f7
 - req:derive-criteria-what-the-model-w66v
 - req:diagnostic-rules-catalog-3r9f
+- req:diagrams-authored-intent-c6hp
+- req:diagrams-drill-down-gdd9
+- req:diagrams-drill-down-pvej
+- req:diagrams-lifting-and-collapse-ccnd
+- req:diagrams-the-emitters-5w9m
+- req:docsgen-diagrams-on-entity-pages-gzam
 - req:gen-coverage-as-a-graph-query-vgvv
 parent: ent:semantic-graph
 mentions:

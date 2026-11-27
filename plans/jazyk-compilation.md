@@ -2917,3 +2917,7 @@ Reconciled `docs/compiler/model/diagnostic.md#/diagnostic/ratification-proposals
 ### Generation 1314
 
 Reconciled `docs/compiler/tools.md#/tools/goal-tools`, `docs/compiler/tools.md#/tools/write-tools` under their existing source IDs. The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence. Verified every source disposition and precise dependent decision changes.
+
+### Generation 1315
+
+Reviewed ent:compile-goal, ent:compiler, ent:diagnostic, ent:entity after reconciling proposal targeting and diagnostic lifecycles. Added 0 exact secondary roles and recorded 6 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

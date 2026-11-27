@@ -2141,3 +2141,7 @@ Reconciled 3 corrected Answer sections using the existing requirement IDs and ex
 ### CLI test verdict evidence
 
 Verified current and pinned verification runners distinguish legacy command exit status from saved-task JUnit verdicts. The CLI guide now describes the uniquely matched case from a complete collection and explains when it stays unverified. The LLM criterion check and command options are unchanged. Saved the correction through Jazyk with an exact quote for the existing kty5 requirement.
+
+### Generation 1116
+
+Synchronized the corrected CLI guide through Jazyk. The source record changed only for the existing CLI input. The revised verification evidence awaits its original anchor.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-local-supervision-f920~req:task-runtime-settings-rz7b
+verdict: consistent
+statements:
+  req:task-runtime-local-supervision-f920: d9ca190022e45597
+  req:task-runtime-settings-rz7b: b343090c548506d5

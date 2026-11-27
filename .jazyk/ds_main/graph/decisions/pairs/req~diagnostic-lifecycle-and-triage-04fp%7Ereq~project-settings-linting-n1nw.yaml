@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-lifecycle-and-triage-04fp~req:project-settings-linting-n1nw
+verdict: consistent
+statements:
+  req:diagnostic-lifecycle-and-triage-04fp: 2d22818d6fba6575
+  req:project-settings-linting-n1nw: cb29e49e0f7baccb

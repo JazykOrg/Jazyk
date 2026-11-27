@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-editor-adapters-njkw~req:document-sets-project-e280
+verdict: consistent
+statements:
+  req:distribution-editor-adapters-njkw: 4f5768ea33728aab
+  req:document-sets-project-e280: 1e559e94e41f5921

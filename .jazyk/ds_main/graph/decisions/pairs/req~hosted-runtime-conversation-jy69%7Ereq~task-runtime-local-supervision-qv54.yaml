@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-jy69~req:task-runtime-local-supervision-qv54
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-jy69: 33d5ca77be532b47
+  req:task-runtime-local-supervision-qv54: e85c158e2e2f0cdf

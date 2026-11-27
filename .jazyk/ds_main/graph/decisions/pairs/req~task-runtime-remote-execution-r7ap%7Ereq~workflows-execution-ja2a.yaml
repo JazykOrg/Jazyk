@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-remote-execution-r7ap~req:workflows-execution-ja2a
+verdict: consistent
+statements:
+  req:task-runtime-remote-execution-r7ap: 81b29b5ec44053d8
+  req:workflows-execution-ja2a: 83dd07567d3960da

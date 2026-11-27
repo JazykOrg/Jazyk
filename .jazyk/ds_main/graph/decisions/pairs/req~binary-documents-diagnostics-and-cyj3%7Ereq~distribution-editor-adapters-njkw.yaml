@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-diagnostics-and-cyj3~req:distribution-editor-adapters-njkw
+verdict: consistent
+statements:
+  req:binary-documents-diagnostics-and-cyj3: 16d47055a71df7de
+  req:distribution-editor-adapters-njkw: 4f5768ea33728aab

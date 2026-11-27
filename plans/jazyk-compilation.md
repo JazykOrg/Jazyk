@@ -2609,3 +2609,7 @@ Retracted 35 formerly projected Jazyk mentions carried forward when Native Distr
 ### Generation 1232
 
 Recorded 31 g1231-b1231-4-ready-wave judgments against 25 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.03 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1233
+
+Recorded 58 g1232-b1232-2-ready-wave judgments against 75 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, leaving the planned custom-handler mismatch open for authored repair. The original sealed roster was preserved. Checkpoint took 15.96 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

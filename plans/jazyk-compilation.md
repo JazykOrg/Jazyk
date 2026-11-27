@@ -2589,3 +2589,7 @@ Reviewed ent:diagram, ent:document-set, ent:entity after the source-backed conta
 ### Generation 1227
 
 Reviewed ent:jazyk, ent:semantic-graph after the source-backed containment checkpoint. Added 2 exact secondary roles and recorded 4 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1228
+
+Recorded 34 g1227-ready-wave judgments against 48 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.09 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

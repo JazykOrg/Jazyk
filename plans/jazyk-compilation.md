@@ -3241,3 +3241,7 @@ A promoted Binding comparison contrasted the tools reference's stateless wording
 ### Generation 1393
 
 Synchronized the exact Tools opening clarification through Jazyk. Two same-section quotes await realignment.
+
+### Generation 1394
+
+Placed both revised source quotes under their existing Tools sections and preserved the other Binding source locations. The authored statements await exact reevaluation.

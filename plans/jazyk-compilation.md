@@ -3025,3 +3025,7 @@ Main excludes the completed standalone Binary Document Proof from its compile in
 ### Generation 1339
 
 The compile release accepted the archival exclusion and batch opening advanced the local generation. The tracked source shard remained byte-identical. The version 7 synchronization path tries to remove the legacy `docs/` file, while the current store uses `sources/`. Publication compares the saved source inventory to the intended transaction. Abandoned the empty opening before staging any operation or verdict, verified the complete canonical inventory against the pre-release hashes, and restored the previous input rule. The proof stays in Main until Jazyk can retire its source safely. Sent the exact reproduction and both synchronization paths to the Feedback agent.
+
+### Generation 1340
+
+Recorded 47 g1339-b1339-1-ready-wave judgments against 23 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.51 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-storage-layout-gn4d~req:x-qjmb
+verdict: consistent
+statements:
+  req:graph-storage-layout-gn4d: 0c56fc315ab18aa5
+  req:x-qjmb: 343abb06658380cd

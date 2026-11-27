@@ -2573,3 +2573,7 @@ Recorded 6 g1221-ready-wave judgments against 7 exact requirements. Verified the
 ### Generation 1223
 
 Moved six sourced children under existing owners. Document Set holds the Semantic Graph and diagrams, Semantic Graph holds Entity and Diagnostic, Build holds Build Selection, and Compiler holds Build. The existing Document Set requirement carries two explicitly authored composition edges with its quote unchanged. Three derived sentences carry the other edges and await ratification. Jazyk now has nine direct children and keeps its 345 led requirements. Compiler rises from nine to ten direct children, creating a separate soft crossing. Saved a checkpoint with the root lead cap still open.
+
+### Generation 1224
+
+Recorded 22 g1223-ready-wave judgments against 25 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.92 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

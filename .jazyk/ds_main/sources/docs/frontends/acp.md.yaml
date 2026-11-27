@@ -1265,6 +1265,10 @@ coverage:
     state: covered
     note: Quoted requirements req:acp-project-tools-x2qk, req:acp-project-tools-595t, req:acp-project-tools-p85r, req:acp-project-tools-8ytq cover the section’s stated behavior.
     claimedBy: g188
+  /acp/chat-sessions/questions-in-chat:
+    state: covered
+    note: The exact current source supports req:acp-questions-in-chat-smsz with the corrected eligibility and retirement of standing questions.
+    claimedBy: g1141
   /acp/chat-sessions/slash-commands:
     state: covered
     note: Quoted requirements req:acp-slash-commands-2nyz, req:acp-slash-commands-82be, req:acp-slash-commands-kssh, req:acp-slash-commands-jsg0, req:acp-slash-commands-mb4b, req:acp-slash-commands-p76z, req:acp-slash-commands-mmtb, req:acp-slash-commands-fsd5, req:acp-slash-commands-mb8w cover the section’s stated behavior.

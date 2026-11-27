@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:acp-questions-in-chat-smsz
-statement: Open prompted diagnostics become blocked answer or ratify goals and count in verdict until resolved.
+statement: Chat surfaces standing questions. An eligible prompted diagnostic opens a human-blocked Answer goal and a ratification proposal has its own Ratify goal. The verdict counts them while blocked. A person supplies the answer, and a lapsed Answer condition removes its goal without an answer.
 entities:
 - ent:acp-agent
 - ent:session

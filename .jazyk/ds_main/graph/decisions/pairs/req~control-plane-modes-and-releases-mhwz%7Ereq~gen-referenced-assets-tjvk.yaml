@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-mhwz~req:gen-referenced-assets-tjvk
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-mhwz: b0a2db935766a5bb
+  req:gen-referenced-assets-tjvk: 8c2381546a506367

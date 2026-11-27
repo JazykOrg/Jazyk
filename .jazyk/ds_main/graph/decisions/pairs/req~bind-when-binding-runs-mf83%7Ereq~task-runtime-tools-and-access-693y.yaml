@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-when-binding-runs-mf83~req:task-runtime-tools-and-access-693y
+verdict: consistent
+statements:
+  req:bind-when-binding-runs-mf83: a9c316fbb3aae557
+  req:task-runtime-tools-and-access-693y: 78895906343dbe14

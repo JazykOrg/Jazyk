@@ -3193,3 +3193,7 @@ Recorded 16 g1379-b1379-1-ready-wave judgments against 18 exact requirements. Ve
 ### Generation 1381
 
 Reviewed ent:binding, ent:generation after reconciling the exact Binding status and reply notes. Added 8 exact secondary roles and recorded 4 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1382
+
+Recorded 49 g1381-b1381-1-ready-wave judgments against 54 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 15.44 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

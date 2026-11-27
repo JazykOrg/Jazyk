@@ -5,6 +5,7 @@ statement: No goal batch claims Answer. Diagnostics on loaded nodes show rule, s
 entities:
 - ent:jazyk
 - ent:diagnostic
+- ent:session
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/what-the-model-sees

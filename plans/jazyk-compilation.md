@@ -3069,3 +3069,7 @@ Recorded 4 g1348-b1348-1-ready-wave judgments against 7 exact requirements. Veri
 ### Generation 1350
 
 Grouped 20 authored configuration obligations under Project Settings and 12 ordered job obligations under Workflow. Jazyk leads fell from 167 to 135, with 15 direct children. Both proposals remain pending. The configuration allocation preserves the separate scope of engine settings consumers and the Workflow allocation preserves independent Control Plane policy. Preserved all original statements and exact quote tuples. Found 33 retired source projections for narrow retraction.
+
+### Generation 1351
+
+Retracted 33 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

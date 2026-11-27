@@ -2473,3 +2473,7 @@ Recorded 38 g1194-active-two-3 judgments against 56 exact requirements. Reviewed
 ### Generation 1198
 
 Consolidated two Document Set restatements with revised keeper statements and ordered original quotes. The identity keeper retains exact ID grammar, collision handling, legacy IDs and store rename stability. The layout keeper retains detailed authored files and graph shards, local and derived boundaries, and external native logs. Verified roles, redirects and every surviving pair file. Expired 48 statement-dependent records and 1 reviews. No authored documents or test ledger changed.
+
+### Split-view navigation after generation 1198
+
+The current renderer and the pinned compiler link a collapsed entity to its entity card. The card’s `Inside` section shows the authored level diagram when it exists. Aligned three passages with that route. Kept the semantic collapse relationship, subview creation, and separate overview navigation. The authored goal gate remains intact. The embedded prompt wording and actual gate coverage were reported separately to the Feedback agent. The four existing requirement sources will be refreshed without replacing their IDs.

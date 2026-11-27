@@ -122,8 +122,9 @@ harness can check:
 
 - Through `collapse`, the structural way: the parent collapses an entity, and the
   sub-view is the view of the same kind whose `query.parent` is that entity or whose
-  members are all its descendants. The rendered collapsed node carries a link to the
-  sub-view's picture ([lifting and collapse](../diagrams.md#lifting-and-collapse)).
+  members are all its descendants. The rendered collapsed node links to the entity
+  card. The card's `Inside` section shows the authored diagram for that level when one
+  exists ([lifting and collapse](../diagrams.md#lifting-and-collapse)).
 - Through an `overview`, the flow way: the flow is split by phase into sub-views (a
   sequence view per phase, and a use-case view per phase for the use-case twin), and an
   `overview` view with the parent's title lists one member per phase in phase order. The
@@ -187,8 +188,9 @@ line, the gate in one line, and the hints. E.g.:
 - [g:split-view:view:class/commerce] optional
   This view is over a limit. Load it with its members and their relationships. Resolve
   in order, with reasoning: collapse the entities whose internals the view does not
-  need (each collapsed node links to the sub-view detailing it; create it when none
-  exists), exclude members that belong to another view with notes, then split along
+  need. Keep a linked sub-view detailing each collapsed entity and create it when absent.
+  Rendered nodes link to their entity cards, whose Inside sections show the authored
+  level diagrams when available. Exclude members that belong to another view with notes, then split along
   the structure the documents state, the parent collapsing what each sub-view details.
   Every member and every arrow survives somewhere. Never split along a structure the
   documents do not state; when there is none, fail naming the entity.
@@ -220,8 +222,9 @@ The initially [loaded set](../context.md#the-loaded-set) holds, per goal:
 - Collapse first. In a structural view, `update_view` `collapse` on the entities whose
   internals the view does not need: a service in a system view, a chapter in a book
   view, a department in a company view. The hidden subtree's relationships lift to the
-  collapsed node, and the node links to the sub-view detailing it, created with
-  `upsert_view` when none exists.
+  collapsed node. Keep a linked sub-view detailing the entity. Create it with
+  `upsert_view` when absent. The rendered node links to the entity card, whose `Inside`
+  section shows the authored diagram for that level when one exists.
 - Then exclude members that belong to another view, with notes naming it.
 - Then split along the structure the documents state. Structural: one sub-view per child
   container, per scope, or per stereotype (the actors and interfaces in one component

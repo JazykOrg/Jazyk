@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-model-sees-rfcg~req:cli-jazyk-test-kty5
+verdict: consistent
+statements:
+  req:bind-what-the-model-sees-rfcg: 853dbb176ccd8672
+  req:cli-jazyk-test-kty5: f2d5d206e829943c

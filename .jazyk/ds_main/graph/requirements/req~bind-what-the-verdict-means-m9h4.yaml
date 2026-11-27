@@ -8,4 +8,4 @@ entities:
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/what-the-verdict-means
-  quote: '- Test passes → `verified`. The documentation described behavior the deliverable already has. - Test fails and the binding names no implementing files → `unimplemented`. New functionality: the requirement''s entity gains a `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is what generation must make pass.'
+  quote: '- A passing headline with all required criteria bound and passing reads `verified` when the binding is current. The reply says the deliverable satisfies the statement. A passing headline cannot supply a missing criterion verdict. - Before generation over the current facts, a failing current binding with no implementing files reads `unimplemented`. The requirement''s entity gains a `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is its acceptance gate. After generation over current facts, a remaining failure reads `failing` even if the binding names no files.'

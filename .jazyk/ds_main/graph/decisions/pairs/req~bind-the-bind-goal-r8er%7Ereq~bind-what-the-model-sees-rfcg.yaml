@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-r8er~req:bind-what-the-model-sees-rfcg
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-r8er: b77e372a381734f0
+  req:bind-what-the-model-sees-rfcg: 853dbb176ccd8672

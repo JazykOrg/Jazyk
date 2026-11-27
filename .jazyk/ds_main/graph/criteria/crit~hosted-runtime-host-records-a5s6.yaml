@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-host-records-a5s6
+requirement: req:hosted-runtime-host-records-ccrq
+statement: Stage open work with a record store lacking atomic metadata comparison and recovery-event append. The staging request is refused rather than falling back to non-atomic storage.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: 'Operations: list a stream''s keys with their metadata, read one key''s metadata, write it, append records from a given number (idempotent: a number already stored is skipped), replace a key''s records under the next generation (dropping older generations), read records after a number up to a limit, and delete a key. Open work additionally requires atomic compare-and-append of its metadata sequence and recovery event. The host refuses staging without that capability.'

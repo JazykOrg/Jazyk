@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-host-records-e5gf
+requirement: req:hosted-runtime-host-records-mmgc
+statement: Load the conversation index without selecting a conversation, then touch one conversation. Its history loads on access and a read error prevents saving an empty replacement.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: 'A conversation is read lazily: a request reads the conversation index, and loads one conversation''s records when it touches it. A save appends what is new since the load, or replaces the history under the next generation when compaction or a stop restored it. A checkpoint commits the conversation''s records before it saves the capsule, so a capsule never carries a copy of the history. A store that fails a read fails the request: a conversation that looked empty would be saved over its records.'

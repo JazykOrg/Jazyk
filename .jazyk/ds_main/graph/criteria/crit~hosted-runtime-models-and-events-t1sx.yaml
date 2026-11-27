@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-models-and-events-t1sx
+requirement: req:hosted-runtime-models-and-events-3dmk
+statement: Stop one hosted conversation with a supplied pause reason and another with user cancellation alone. Their reloaded history distinguishes paused with reason from cancelled.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/models-and-events
+  quote: 'The host can set `Execution.pause_reason` before raising the cancellation flag to stop work for a provider or resource failure. Chat records `turn_end` with `stop: paused` and that reason. A user cancellation without a pause reason stays `cancelled`. The distinction survives snapshot storage and reopening the conversation.'

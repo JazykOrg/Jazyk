@@ -35,6 +35,12 @@ not_about:
 - req:mcp-reaching-each-agent-6s2e
 - req:mcp-reaching-each-agent-fxpy
 - req:mcp-reaching-each-agent-m6d5
+- req:mcp-reaching-each-agent-mbpb
+- req:mcp-reaching-each-agent-qrz7
+- req:mcp-reaching-each-agent-tdk5
+- req:mcp-reaching-each-agent-tvha
+- req:mcp-reaching-each-agent-xe93
+- req:mcp-reaching-each-agent-y16b
 stereotype: system
 mentions:
 - doc: docs/main.md

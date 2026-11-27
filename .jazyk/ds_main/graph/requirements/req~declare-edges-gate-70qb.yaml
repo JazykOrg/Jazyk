@@ -4,6 +4,7 @@ id: req:declare-edges-gate-70qb
 statement: Fail the optional goal when a truthful edge type cannot be determined, recording a goal-failed diagnostic on the requirement until author action.
 entities:
 - ent:relationship
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/gate

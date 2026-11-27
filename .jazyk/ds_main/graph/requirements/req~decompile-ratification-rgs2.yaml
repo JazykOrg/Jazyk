@@ -4,6 +4,7 @@ id: req:decompile-ratification-rgs2
 statement: An untouched draft with the submitted content hash carries an info unratified diagnostic. An author reviews through edits, and a changed content hash clears it.
 entities:
 - ent:decompilation
+- ent:diagnostic
 sources:
 - doc: docs/consumers/decompile.md
   section: /decompilation/ratification

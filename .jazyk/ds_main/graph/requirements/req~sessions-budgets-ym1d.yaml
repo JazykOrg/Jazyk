@@ -4,6 +4,7 @@ id: req:sessions-budgets-ym1d
 statement: Five consecutive zero-spend failures or one rate limit stop the build without counting those retries toward goals. The CLI can override the session cap for one run.
 entities:
 - ent:session
+- ent:cli
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

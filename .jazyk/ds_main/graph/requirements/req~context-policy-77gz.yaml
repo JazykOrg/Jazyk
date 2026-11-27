@@ -4,6 +4,7 @@ id: req:context-policy-77gz
 statement: Diagnostic loads show fields and subject stubs. Edges are grouped and counted by axis.
 entities:
 - ent:loaded-set
+- ent:diagnostic
 sources:
 - doc: docs/compiler/context.md
   section: /context/policy

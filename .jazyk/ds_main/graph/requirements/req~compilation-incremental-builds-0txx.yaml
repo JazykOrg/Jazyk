@@ -5,6 +5,7 @@ statement: Requirement changes recompute derived relationships and state machine
 entities:
 - ent:semantic-graph
 - ent:build
+- ent:diagram
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/incremental-builds

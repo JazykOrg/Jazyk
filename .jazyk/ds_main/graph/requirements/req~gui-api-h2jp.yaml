@@ -4,6 +4,7 @@ id: req:gui-api-h2jp
 statement: '`POST /api/diagrams/edit` runs an allowed human diagram mutation using the shared validators and an atomic graph commit, without a model session.'
 entities:
 - ent:gui
+- ent:diagram
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

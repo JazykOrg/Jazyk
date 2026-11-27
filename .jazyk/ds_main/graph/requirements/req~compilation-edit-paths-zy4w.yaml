@@ -5,6 +5,7 @@ statement: Accepting ratification inserts the sentence, replaces decree provenan
 entities:
 - ent:semantic-graph
 - ent:documentation
+- ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/edit-paths

@@ -4,6 +4,7 @@ id: req:cli-jazyk-answer-y58q
 statement: An answer edit option commits its prose and graph changes together, resolves the diagnostic, and reports changed facts and transitions left for review. Accepting a ratification proposal changes its provenance to quote.
 entities:
 - ent:cli
+- ent:diagnostic
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-answer

@@ -2193,3 +2193,7 @@ Recorded 45 g1125-pure-2 judgments against 57 exact requirements. Staged in para
 ### Generation 1128
 
 Recorded 42 g1127-audited judgments against 52 exact requirements. The peer review staged disjoint writes. Verified main and reference scope without touching existing decisions. The original sealed roster was preserved. Checkpoint took 16.37 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1129
+
+Reviewed CLI, Containment Level, Diagnostic, Diagram and Documentation in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 42 added judgments since the review opened at generation 1127. Added 14 sourced secondary references and 6 exclusions. Preserved all 17,096 prior pair files, authored statements, source records and ledger. Checkpoint took 20.65 s with 0 superseded peer reviews and no conflicts or overwrites.

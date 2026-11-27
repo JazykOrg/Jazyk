@@ -5,6 +5,7 @@ statement: Spend reporting replaces earlier whole-batch figures and records thei
 entities:
 - ent:mcp-server
 - ent:build
+- ent:cli
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/spend-tool

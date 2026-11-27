@@ -1965,3 +1965,7 @@ Reconciled docs/compiler/tools.md#/tools/binding-tools using existing requiremen
 ### Generation 1070
 
 Recorded 44 post-Binding comparison cohort 1 judgments against 39 exact requirements. Revalidated offline judgments from four workers against the reopened Tier 2 frontier after Binding reconciliation. All endpoint source quotes and statements matched. The original sealed roster was preserved. Checkpoint took 17.31 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1071
+
+Recorded 36 post-Binding comparison cohort 2 judgments against 39 exact requirements. Revalidated offline judgments from four workers against the reopened Tier 2 frontier after Binding reconciliation. All endpoint source quotes and statements matched. The original sealed roster was preserved. Checkpoint took 16.32 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

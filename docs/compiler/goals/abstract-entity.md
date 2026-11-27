@@ -166,10 +166,9 @@ between the classes: two flips of one natural key park the pair as
 - The sentence is the sub-entity's `definition`, written in the documents' vocabulary as
   prose the author would keep: "The order service contains a pricing module that
   computes totals and applies discounts." Never graph jargon.
-- The harness picks the target section ([the proposal](./ratify.md#the-proposal)): the
-  section that defines the parent, or a new sub-document beside it when that section is
-  over its size threshold. The session's `reasoning` names the section it has in mind,
-  for the reviewer.
+- The harness chooses an existing target section using the sub-entity's
+  `derived.from` primary source locations ([the proposal](./ratify.md#the-proposal)).
+  The session's `reasoning` names its intended section for the reviewer.
 - One proposal per fact. A parent that gains three parts is three definitions, or one
   derived requirement naming the three. The session may stage that requirement:
   `upsert_requirement` with `provenance: {derived: {from, reasoning}}` in place of

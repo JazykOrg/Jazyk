@@ -2881,3 +2881,7 @@ Recorded 29 g1302-b1302-1-ready-wave judgments against 35 exact requirements. Ve
 ### Generation 1304
 
 Recorded 60 g1303-b1303-2-ready-wave judgments against 64 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 16.40 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Ratification targets, diagnostic visibility and failed-goal evidence
+
+The abstraction guide proposed adjacent new documents even though the ratification code always proposes an edit to a source location. It counts primary anchors in `derived.from`, including for a sub-entity. The Diagnostic contract now records that rule and the subject/entity fallback. The tool guide qualifies which serving can see staged findings for prompt updates. The Sessions and Tools descriptions now scope failure suppression to the failed goal and link the exact reason and evidence rules. These are prose corrections to the existing implementation.

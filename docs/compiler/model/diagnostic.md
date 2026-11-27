@@ -352,9 +352,10 @@ The sentence and its target:
   because the statement is the proposal.
 - A decree on a fact that had a quote targets the fact's former source section, and
   `old_text` is the former quote: the edit overwrites the sentence.
-- A new fact targets the section that sources most of its `from` facts (a sub-entity: the
-  section that defines its parent; a decree with no upstream: the first mention of its
-  first entity), and `old_text` is empty: the sentence is appended to the section's body.
+- A new derived fact targets the section named by the most primary source locations of
+  its `from` facts. With no such location, use the subject's primary location, then the
+  first available location among its entities. A new decree uses the same fallback.
+  An insertion leaves `old_text` empty and appends the sentence to the section's body.
 - The target is always an existing section. An oversized section or document keeps its
   `section-too-large` or `doc-too-large` advice to split; the proposal never creates a
   document, and it follows the section wherever a split moves it.

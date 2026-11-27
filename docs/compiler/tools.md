@@ -253,8 +253,8 @@ midway stages neither the grouping nor any reparent).
   on the field. A diagnostic with an
   unanswered prompt opens the blocked [`answer`](./goals/answer.md) goal. The reply
   carries the finding's `id` (a re-report answers with the id it updates), and the
-  session's own staged findings are visible to `diagnostics`, `update_diagnostic`,
-  and `resolve_diagnostic`.
+  session's own staged findings are visible to `diagnostics` and `resolve_diagnostic`,
+  and to `update_diagnostic` on servings that expose it.
 - `update_diagnostic({id, prompt})`: replace the prompt on an open diagnostic (pass
   `null` to remove it). The finding itself is edited through `report_diagnostic`'s
   natural-key upsert; this tool only maintains the question. Never touches a human-set
@@ -464,8 +464,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   `TODO`, under twelve characters) is refused as `bad-reason`, since a failed
   mandatory goal blocks convergence and one once landed by a slip. The commit files a
   `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
-  reason, so the failure surfaces on the thing itself everywhere it renders, and no
-  goal derives on that target while it is open. A failed mandatory goal blocks
+  reason, so the failure surfaces on the thing itself everywhere it renders. The
+  failed goal stays closed while the diagnostic applies. A failed mandatory goal blocks
   convergence; a failed optional goal is recorded and stands
   ([parked and failed](./reconciler.md#parked-and-failed)).
 - `load_skill({name})` or `load_skill({names: [...]})`: load one or several

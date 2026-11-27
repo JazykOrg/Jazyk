@@ -522,15 +522,14 @@ Every goal in the batch ends in one of three states, and the session says which.
   `settle_pairs`, one claim for several pairs: each entry is validated like a
   `mark_goal_done` claim and records one resolution with its own justification
   ([goal tools](./tools.md#goal-tools)).
-- `mark_goal_failed({goal, reason})` is always accepted. A goal that cannot honestly be
-  accomplished (documents too deeply contradictory, a target that stopped making
-  sense, a repair the tools cannot express) must be failable, or the board fills with
-  dishonestly resolved goals. Failure files a `goal-failed`
-  [diagnostic](./model/diagnostic.md) on the goal's target with the reason, so the
-  failure surfaces on the thing itself everywhere it renders, and no goal derives on that
-  target while the diagnostic is open. A failed mandatory goal blocks convergence; a
-  failed optional goal is recorded and stands. A change to the target resolves the
-  diagnostic, and so does a person retrying it.
+- `mark_goal_failed({goal, reason})` is available for a goal in the session. Give a
+  concrete reason that passes the [goal tool's validation](./tools.md#goal-tools). A
+  goal that cannot honestly be accomplished must be failable. Failure files a
+  `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
+  reason. The failed goal stays closed while the diagnostic applies. A failed mandatory
+  goal blocks convergence. A failed optional goal is recorded and remains visible.
+  A [qualifying change](./reconciler.md#parked-and-failed) or an explicit human retry
+  clears the diagnostic.
 - Parking is neither. A goal that a session leaves unresolved and unfailed stays open
   for another session in the same build. The build parks it after four counted
   attempts. Cancellation and endpoint failures that spent nothing do not count.

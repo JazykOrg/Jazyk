@@ -2233,3 +2233,7 @@ Consolidated three exact restatements for untouched drafts, atomic ratification 
 ### ACP standing question counts
 
 Aligned the ACP summary with Answer and Ratify derivation. The build counts eligible human-blocked goals while they stand. A lapsed ordinary diagnostic may leave the board without recording an answer. Preserved the existing chat surface and reply handling, and retained the original smsz requirement ID.
+
+### Generation 1139
+
+Synchronized the corrected ACP guide through Jazyk. The one changed passage awaits placement on its existing source anchor.

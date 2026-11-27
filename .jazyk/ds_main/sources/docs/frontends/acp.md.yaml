@@ -409,11 +409,12 @@ sections:
     raw: |
       ### Questions in chat
 
-      Open diagnostics that carry a [prompt](../compiler/model/diagnostic.md#prompts) are
-      the project's standing questions, and a chat session is where they get asked. Each
-      one is a blocked goal on the board (an [`answer`](../compiler/goals/answer.md) goal,
-      or a [`ratify`](../compiler/goals/ratify.md) goal for a ratification proposal), so
-      the build's verdict counts them until they are answered:
+      Chat surfaces the project's standing questions. An eligible prompted diagnostic
+      opens a human-blocked [`answer`](../compiler/goals/answer.md#created-when) goal.
+      A ratification proposal has its own [`ratify`](../compiler/goals/ratify.md) goal.
+      The build's verdict counts these goals while they are blocked. A person supplies
+      the answer. An `answer` goal whose underlying condition lapses leaves the board
+      without an answer.
 
       - On session start, when open prompted diagnostics exist, jazyk sends one summary
         message into the session (count and the top questions with their options), so
@@ -434,7 +435,7 @@ sections:
         `prompt` (the `decision` rule is the shape for a design choice the documents leave
         open), and `update_diagnostic` sets a new one on an existing finding. A question the
         agent sharpens in chat is the same question the LSP shows inline in the file.
-    hash: 4ba39bd7811419a7
+    hash: 0be2c8344abcb6a8
   /acp/chat-sessions/slash-commands:
     title: Slash commands
     kind: heading
@@ -1263,10 +1264,6 @@ coverage:
   /acp/chat-sessions/project-tools:
     state: covered
     note: Quoted requirements req:acp-project-tools-x2qk, req:acp-project-tools-595t, req:acp-project-tools-p85r, req:acp-project-tools-8ytq cover the section’s stated behavior.
-    claimedBy: g188
-  /acp/chat-sessions/questions-in-chat:
-    state: covered
-    note: Quoted requirements req:acp-questions-in-chat-smsz, req:acp-questions-in-chat-7w0g, req:acp-questions-in-chat-m6zj, req:acp-questions-in-chat-8bnw, req:acp-questions-in-chat-1b6g cover the section’s stated behavior.
     claimedBy: g188
   /acp/chat-sessions/slash-commands:
     state: covered

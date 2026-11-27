@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-files-from-earlier-kr6s
+requirement: req:jazyk-folder-files-from-earlier-6vhr
+statement: Given legacy GUI stop state still applies to an active stopped job during cleanup, the effective stop intent survives migration.
+given: Given legacy GUI stop state still applies to an active stopped job during cleanup,
+then: the effective stop intent survives migration.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/files-from-earlier-versions
+  quote: |-
+    `job-cancellation/` → `local/job-cancellation/`. Its flags belong to the jobs of a GUI
+      process that has ended; it is removed with the old `runtime/`.
+    - `<set-id>/jobs-stopped` and `jobs-stopped` → the same name in `local/`. A Stop that
+      is still in effect stays in effect.
+    - `acp-edit-sink-<pid>.sock` → `local/`. A proxy creates its socket at start; an old
+      socket whose process has ended is removed.

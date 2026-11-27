@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-jazyk-toml-exc0
+requirement: req:jazyk-folder-jazyk-toml-n82q
+statement: Given project setup records sets and input selection, the resulting project configuration carries the set IDs, globs and roots in authored settings.
+given: Given project setup records sets and input selection,
+then: the resulting project configuration carries the set IDs, globs and roots in authored settings.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/jazyk-toml
+  quote: |-
+    The project configuration: document sets, globs, models, workflow defaults
+    ([project settings](./project-settings.md)). Written by a person or `jazyk setup`.
+    Committed.
+
+    ```toml
+    version = 1
+    [[sets]]
+    id = "my-set-ks8mf"
+    name = "My set"
+    docs = ["docs/**/*.md"]
+    roots = ["docs/main.md"]
+    ```

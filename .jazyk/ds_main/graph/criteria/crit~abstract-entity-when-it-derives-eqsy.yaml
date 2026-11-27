@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-when-it-derives-eqsy
+requirement: req:abstract-entity-when-it-derives-935d
+statement: At direct-child counts nine, ten, fifteen and sixteen, a settled node or scope root respectively has no fan-out goal, an optional goal, an optional goal, and a mandatory goal. Open compile work in its own cone can hold it, and the reduced level becomes eligible for diagram review.
+kind: boundary
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
+  quote: |-
+    - The limit: `children-per-entity`, soft 9, hard 15, counting the entities whose
+      `parent` is the node; the scope root counts its parentless entities under the same row
+      ([the registry](../graph.md#the-registry)).
+    - Crossing soft derives the goal optional; hard escalates it to mandatory; dropping
+      back under soft ends it without a session, the level-triggered rule of [created when](#created-when). The reconciler's
+      [fan-out](../reconciler.md#fan-out) derivation names the finding and the target form.
+    - Target: the node whose children are over the limit, or `scope:<scope>` for the top
+      level (`g:abstract-entity:scope:public` for the default scope). The cone is the node's
+      subtree or the whole scope for the root form. The goal is ready when no open or
+      parked compile work blocks that cone under [GC gating](../reconciler.md#gc-gating).
+      Leaves reconcile first, groupings form cone by cone, and each new level becomes
+      eligible for diagram review after.

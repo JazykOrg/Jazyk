@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-store-yaml-fnr6
+requirement: req:jazyk-folder-store-yaml-gsh6
+statement: Given a graph command opens a set with an incompatible tracked format version, the format check runs before the command reads graph nodes.
+given: Given a graph command opens a set with an incompatible tracked format version,
+then: the format check runs before the command reads graph nodes.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/store-yaml
+  quote: |-
+    The store version, the only thing a load checks before reading the rest
+    ([store version](./graph.md#store-version)).
+
+    ```yaml
+    # Jazyk store: the version of this set's files. Written by jazyk.
+    # yaml-language-server: $schema=https://jazyk.org/schemas/store.json
+    version: 7
+    ```

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-graph-kind-id-yaml-p35z
+requirement: req:jazyk-folder-graph-kind-id-yaml-mwaf
+statement: Given a criterion and redirect are saved, their distinct kind-specific locations and headers identify them as criterion and redirect records.
+given: Given a criterion and redirect are saved,
+then: their distinct kind-specific locations and headers identify them as criterion and redirect records.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-kind-id-yaml
+  quote: |-
+    | Kind | Header sentence |
+    |---|---|
+    | `entities/` | `Jazyk entity: one concept your docs name.` |
+    | `requirements/` | `Jazyk requirement: one obligation stated in your docs.` |
+    | `criteria/` | `Jazyk criterion: how one would observe a requirement is met.` |
+    | `views/` | `Jazyk view: what one diagram shows, curated.` |
+    | `diagnostics/` | `Jazyk diagnostic: a finding or question about your docs.` |
+    | `redirects/` | `Jazyk redirect: an id merged into another.` |

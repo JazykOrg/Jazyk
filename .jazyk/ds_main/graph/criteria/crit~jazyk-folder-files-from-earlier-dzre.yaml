@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-files-from-earlier-dzre
+requirement: req:jazyk-folder-files-from-earlier-7zg4
+statement: Given a native project contains disposable legacy trace or session stamp files, current processing does not require those as committed source or graph records.
+given: Given a native project contains disposable legacy trace or session stamp files,
+then: current processing does not require those as committed source or graph records.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/files-from-earlier-versions
+  quote: |-
+    Other leftovers are no longer written or read and are safe to delete: `trace/`,
+    `sessions/`, and `agents-md.stamp` at the top of `.jazyk/`. A hosted workspace may
+    hold `local/records/` and `conversations.json` from earlier versions; the engine
+    leaves the first for the host to import and moves the second into the host's record
+    store when it has one ([host records](./hosted-runtime.md#host-records)). Git ignores all of them.

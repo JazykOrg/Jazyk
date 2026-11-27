@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-grouping-atjc
+requirement: req:abstract-entity-grouping-e6n8
+statement: Staging a valid grouping moves its listed children with the new entity in one commit. A reload has stable navigation paths, coarse relationship lifting through the new group, updated ancestor counts and affected review work.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/grouping
+  quote: '- Stage each grouping with `group_entities`; move a child that belongs under an existing sibling with `update_entity` `parent`; dissolve a grouping that lost its reason with `dissolve_entity`. Higher levels carry no requirements of their own: lifting covers edges and flows ([lifting and collapse](../diagrams.md#lifting-and-collapse)). - After the commit, containment navigation exposes each grouping''s children. Authored diagrams keep their identities. Diagram review considers the changed area after semantic reviews settle. The ancestor''s goal is recomputed from the counts the commit leaves ([batching](#batching)).'

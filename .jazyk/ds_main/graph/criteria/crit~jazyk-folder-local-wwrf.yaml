@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-local-wwrf
+requirement: req:jazyk-folder-local-fysn
+statement: Given a user cancels a local GUI job and no explicit Build follows, local state retains stop intent and prevents automatic execution from resuming on its own.
+given: Given a user cancels a local GUI job and no explicit Build follows,
+then: local state retains stop intent and prevents automatic execution from resuming on its own.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/local
+  quote: |-
+    `job-cancellation/<job>` | The stop flag of a GUI job, read by the task runs it owns ([jobs](../frontends/gui.md#jobs)). | text |
+    | `jobs-stopped` | Automatic builds stopped for a GUI that serves the whole project, until an explicit Build ([jobs](../frontends/gui.md#jobs)). | text |

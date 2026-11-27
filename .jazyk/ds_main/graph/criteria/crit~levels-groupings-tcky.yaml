@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-tcky
+requirement: req:levels-groupings-pkrr
+statement: The persisted grouping provenance names each and only the grouped member IDs and records a reason tied to the documented domain responsibility.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`provenance`: `derived`, with `from` naming exactly its members and `reasoning` saying why the domain would recognize them as one thing.'

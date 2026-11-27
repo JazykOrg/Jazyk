@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-open-changeset-c7vc
+requirement: req:jazyk-folder-open-changeset-ffas
+statement: Given a compact lease has a different owner epoch from the latest complete work event, the reader ignores it and uses the expiry from the authoritative full event.
+given: Given a compact lease has a different owner epoch from the latest complete work event,
+then: the reader ignores it and uses the expiry from the authoritative full event.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/open-changeset-records
+  quote: |-
+    Readers apply a lease only to open work whose latest complete event has the same
+    sequence and epoch. The lease must extend expiry with a valid heartbeat timestamp.
+    Missing, malformed or stale leases leave the full event's timestamps in effect.
+    Readers ignore temporary files from interrupted lease writes. A full event
+    supersedes the lease, including during adoption or close.

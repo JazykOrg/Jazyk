@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-fan-out-jhxw
+requirement: req:abstract-entity-the-fan-out-bvsy
+statement: Grouping children of an oversized parent creates a stable named entity at that parent and moves the grouped children under it. The new entity has a definition, exact member-derived provenance, and no prose mention.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant
+  quote: A level is a node's direct children ([levels](../concepts/levels.md#levels)); the top level of a scope is its parentless entities ([the scope root](../concepts/levels.md#the-scope-root)). When a level outgrows the `children-per-entity` limit, the goal derives on the node that holds it with the `fan-out` change, and the session groups the children into groupings under the node ([groupings](../concepts/levels.md#groupings)). The caps variant splits one node downward; the fan-out variant builds the level above its members. Both add structure with derived provenance and leave the ratification loop to push it into prose. A grouping is an entity with derived provenance from its members, a definition, the members' former parent as its parent, and no mentions; it persists across rebuilds, and only a crossed limit reopens it.

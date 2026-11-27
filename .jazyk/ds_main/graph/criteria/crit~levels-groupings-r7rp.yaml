@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-r7rp
+requirement: req:levels-groupings-ehe1
+statement: An entity with a quote-backed definition can contain grouped members, but dissolve_entity refuses it with stated-entity and leaves its children and source unchanged.
+kind: negative
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'An entity the documents state (quote provenance) can hold children too. It is a grouping in role, not in provenance. The dissolve rule never touches it, and `dissolve_entity` refuses it with `stated-entity`: revise the documents instead.'

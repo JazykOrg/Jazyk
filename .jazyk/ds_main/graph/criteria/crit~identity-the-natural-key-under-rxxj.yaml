@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-the-natural-key-under-rxxj
+requirement: req:identity-the-natural-key-under-xekj
+statement: Given journal history shows a natural key disappear and later reappear, the detector evaluates that natural key across the changes and reports the applicable instability finding.
+given: Given journal history shows a natural key disappear and later reappear,
+then: the detector evaluates that natural key across the changes and reports the applicable instability finding.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/the-natural-key-under-containment
+  quote: |-
+    The natural key is also what flip detection watches: a key deleted and recreated across
+    builds is `unstable-extraction`, and a key that compile and GC goals flip between two
+    shapes is `unstable-derivation`. See [flip detection](../reconciler.md#flip-detection).

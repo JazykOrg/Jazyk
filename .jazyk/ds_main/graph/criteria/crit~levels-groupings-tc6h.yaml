@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-tc6h
+requirement: req:levels-groupings-1bpb
+statement: After save and reload, an authored grouping retains its minted entity ID and its direct-child level. Increasing its count past the applicable threshold derives work for that same identity.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: 'A grouping is an entity that exists to hold a level. It is authored, with a minted id, never derived data recomputed at commit. It persists across rebuilds; only a crossed limit reopens it. Its fields:'

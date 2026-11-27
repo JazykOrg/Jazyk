@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-derived-set-files-6f90
+requirement: req:jazyk-folder-derived-set-files-m15t
+statement: Given derived graph output is removed while committed graph facts remain, the owning rebuild operation reconstructs the derived output from those facts.
+given: Given derived graph output is removed while committed graph facts remain,
+then: the owning rebuild operation reconstructs the derived output from those facts.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/derived-set-files-jazyk-set-id-derived
+  quote: |-
+    Derived outputs are disposable. A load recomputes the derived graph kinds. Builds,
+    editor commands, and preview operations write their own projections.
+
+    | Path | What it is | Format |
+    |---|---|---|
+    | `graph/relationships/<id>.yaml` | One entity pair's typed connections, from requirement `edges` ([relationship](./model/relationship.md)). | YAML |
+    | `graph/state-machines/<id>.yaml` | One entity's states and transitions, from requirement `transition`s ([state machine](./model/state-machine.md)). | YAML |
+    | `diagrams/<kind>/<slug>.puml`, `.svg`, `.png` | One rendering per view ([output layout](./diagrams.md#output-layout)). | PlantUML, SVG, PNG |
+    | `docsgen/` | Generated requirements documentation ([docsgen](../consumers/docsgen.md)). | Markdown |
+    | `last-build/<doc path>` | Text reconstructed from the stored sections by `jazyk.showLastBuild` for the editor diff ([commands](../frontends/lsp.md#commands)). | UTF-8 text |
+    | `preview/<hash>.json` | Live graph previews ([live preview](./live-preview.md)). | JSON |

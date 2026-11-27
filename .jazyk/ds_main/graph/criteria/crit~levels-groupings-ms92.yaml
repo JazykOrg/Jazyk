@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-ms92
+requirement: req:levels-groupings-90f0
+statement: An accepted grouping definition is one sentence that explains the group responsibility in language applicable to the enclosed children.
+kind: quality
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: '`definition`: one sentence stating the grouping''s responsibility.'

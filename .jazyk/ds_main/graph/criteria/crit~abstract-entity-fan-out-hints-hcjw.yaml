@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-fan-out-hints-hcjw
+requirement: req:abstract-entity-fan-out-hints-k6zf
+statement: A fan-out opening for a level with an existing group and a stated namesake identifies both in its evidence, exposes grouping, reparenting and dissolve tools, and supplies the abstraction skill.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/fan-out-hints
+  quote: '- `grouping <ent> (<n> children)`: every existing grouping under the node, so a child that belongs in one is moved there, never regrouped beside it. - `namesake <ent> (<document> is headed <title>; <n> other member(s) of the level from it)`: a member whose name is the heading of the document that names it and other members of the level. A stated entity that carries the area''s name is the level''s node for that document''s entities: they move under it with `update_entity` `parent`, and no twin grouping is minted (a name is judged like an entity name, and a node is both a thing and the frame of the level below it, the way a service is a component and the parent of its modules). - `skill abstraction`. - `group_entities`, `update_entity`, `dissolve_entity`: the tools that resolve the variant.'

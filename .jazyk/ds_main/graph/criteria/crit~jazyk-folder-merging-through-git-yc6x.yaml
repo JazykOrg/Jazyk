@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-merging-through-git-yc6x
+requirement: req:jazyk-folder-merging-through-git-btak
+statement: Given independent Git locations merge compatible graph changes, a fresh load uses stable stored IDs and derives any remaining work from the merged files.
+given: Given independent Git locations merge compatible graph changes,
+then: a fresh load uses stable stored IDs and derives any remaining work from the merged files.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/merging-through-git
+  quote: |-
+    A project can be compiled in more than one place, e.g. on jazyk.dev and on a laptop, and
+    the places meet only through git. The committed files are designed for that:
+
+    - They hold the current state only: no counter, no generation, no work queue, no history,
+      no local path. Two places that did the same thing write the same bytes.
+    - Node ids and decision names come from natural keys
+      ([identifiers](./model.md#identifiers)): different nodes never share a file, and the
+      same node lands in the same file.
+    - After a merge, the next build computes what needs building from the merged state, the
+      same as after any edit. Nothing is carried over that could disagree with it.

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-graph-kind-id-yaml-ve63
+requirement: req:jazyk-folder-graph-kind-id-yaml-hfrf
+statement: Given an entity has a source-derived mention but no independently authored copy of that mention, its node shard stores neither that redundant mention nor a local generation field.
+given: Given an entity has a source-derived mention but no independently authored copy of that mention,
+then: its node shard stores neither that redundant mention nor a local generation field.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-kind-id-yaml
+  quote: |-
+    One node of the [graph](./model.md). The file holds the node's own facts only: no
+    generation markers, and no mention a requirement adds by reference
+    ([node files](./graph.md#node-files)).

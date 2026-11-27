@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-logs-83zz
+requirement: req:jazyk-folder-logs-d615
+statement: Given the same logging operation occurs in browser and hosted runtimes, the browser saves it in page storage and the hosted runtime uses host records.
+given: Given the same logging operation occurs in browser and hosted runtimes,
+then: the browser saves it in page storage and the hosted runtime uses host records.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/logs
+  quote: |-
+    In the browser, in the page's storage ([wasm](../frontends/wasm.md)). The engine
+      writes no log files there: its in-memory workspace has no host log directory.
+    - Hosted, through the host's record store ([host records](./hosted-runtime.md#host-records)).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-qha3
+requirement: req:levels-naming-aveb
+statement: The final grouping name is a recognizable phrase from the scoped docs and matches the responsibility shown by its members.
+kind: quality
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'The harness never names a grouping. The model names it under one doctrine, carried by the [abstraction skill](../skills/abstraction.md): - A grouping is a concept a reader of the documents would recognize and name, never a coupling artifact. A cohesive cluster with no name the domain would use is not a grouping yet.'

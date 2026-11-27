@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-gen-32r0
+requirement: req:jazyk-folder-gen-zy3b
+statement: Given a set records deliverable settings, an entity manifest and a requirement binding with criterion evidence, the tracked ledger stores those records by their respective ledger roles.
+given: Given a set records deliverable settings, an entity manifest and a requirement binding with criterion evidence,
+then: the tracked ledger stores those records by their respective ledger roles.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/gen
+  quote: |-
+    The [generation and verification ledger](../consumers/gen.md#the-ledger), one file per
+    row: which deliverable files implement which requirement, and what the last test run
+    said.
+
+    - `gen/ledger.yaml`: the deliverable-wide keys (`medium`, `build`, `support`,
+      `contradicted`, `tasks`).
+    - `gen/entities/<slug>.yaml`: one entity's generation state: the fact hash and the
+      requirements it was generated against.
+    - `gen/requirements/<id>.yaml`: one requirement's binding: implementing files and sites,
+      one test per criterion, its last verdict and evidence.
+    - `gen/criteria/<slug>.md`: the setup file of one judged (`llm`) criterion test.

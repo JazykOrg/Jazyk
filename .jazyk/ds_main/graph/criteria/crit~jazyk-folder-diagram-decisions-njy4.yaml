@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-diagram-decisions-njy4
+requirement: req:jazyk-folder-diagram-decisions-7pgp
+statement: Given a version-seven set reloads authored views and a diagram suppression for a still-live area, the authored views and reasoned suppression remain without generating default view nodes.
+given: Given a version-seven set reloads authored views and a diagram suppression for a still-live area,
+then: the authored views and reasoned suppression remain without generating default view nodes.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/diagram-decisions
+  quote: |-
+    `graph/views/` holds authored diagram definitions. Version 7 writes no default-view
+    files. `graph/decisions/diagram-coverage/` holds reasoned suppressions with baseline
+    measures, identities, hashes and provenance. Expired decisions remain inspectable
+    until their area disappears. Rendering files remain under derived output.

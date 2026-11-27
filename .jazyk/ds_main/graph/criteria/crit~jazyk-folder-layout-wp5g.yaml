@@ -1,0 +1,41 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-layout-wp5g
+requirement: req:jazyk-folder-layout-8h8j
+statement: Given a named set has committed facts and ledger rows and an active native session, its immutable set directory contains the tracked records, while active runtime state and native transcript stay in their designated local and external log locations.
+given: Given a named set has committed facts and ledger rows and an active native session,
+then: its immutable set directory contains the tracked records, while active runtime state and native transcript stay in their designated local and external log locations.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/layout
+  quote: |-
+    ```
+    .jazyk/
+      jazyk.toml                         committed   project configuration
+      .gitignore                         committed   generated: what a repository commits
+      .gitattributes                     committed   generated: the merge driver for set files
+      README.md                          committed   generated: this layout in brief
+      local/                             local       project machine state
+      <set-id>/                          one document set, e.g. my-set-ks8mf/
+        store.yaml                       committed   store version
+        graph/entities/<id>.yaml         committed   one entity
+        graph/requirements/<id>.yaml     committed   one requirement
+        graph/criteria/<id>.yaml         committed   one criterion
+        graph/views/<id>.yaml            committed   one curated view
+        graph/diagnostics/<id>.yaml      committed   one finding or question
+        graph/redirects/<id>.yaml        committed   one merged id
+        graph/decisions/lookalikes/<pair>.yaml  committed   two similar entities kept apart
+        graph/decisions/pairs/<pair>.yaml       committed   two requirements judged together
+        graph/decisions/reviews/<id>.yaml       committed   one entity reviewed
+        graph/decisions/conformance/<id>.yaml   committed   one instance checked against its type
+        graph/decisions/structure/<id>.yaml     committed   one requirement judged not structural
+        graph/decisions/curation/<id>.yaml      committed   one view's query matches reviewed
+        sources/<doc path>.yaml          committed   one document as the graph last reflected it
+        gen/ledger.yaml                  committed   the deliverable-wide ledger keys
+        gen/entities/<slug>.yaml         committed   one entity's generation state
+        gen/requirements/<id>.yaml       committed   one requirement's binding and verdict
+        gen/criteria/<slug>.md           committed   one judged criterion's test setup
+        local/                           local       this machine's state
+        derived/                         local       rebuilt output
+    ```

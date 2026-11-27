@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-files-from-earlier-eyec
+requirement: req:jazyk-folder-files-from-earlier-yjq1
+statement: Given a legacy runtime operation still has an earlier active task run, state migration to local waits until that run ends.
+given: Given a legacy runtime operation still has an earlier active task run,
+then: state migration to local waits until that run ends.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/files-from-earlier-versions
+  quote: |-
+    Earlier versions kept some machine state at the top of `.jazyk/` or of a set directory.
+    Each moved to a `local/` folder; the engine reads the old place once and then removes
+    it:
+
+    - `runtime/` → `local/runtime/`. While a run an earlier version started is still
+      active, the engine keeps using the old folder, so the run's supervisor finds its
+      files. Once none is active, the folder moves.

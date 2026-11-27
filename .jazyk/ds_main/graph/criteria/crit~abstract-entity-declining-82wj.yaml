@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-declining-82wj
+requirement: req:abstract-entity-declining-csv3
+statement: For a mandatory level whose children have no defensible subdivision, failure records the concrete evidence for keeping the level flat and remains a convergence blocker until a human-approved bump or authored regrouping resolves it.
+kind: negative
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/declining
+  quote: 'A level can be genuinely flat: nine peers with no cohesion among them, each a concept of its own. Then the goal fails (`mark_goal_failed`) with a reason naming why the level is flat, never a grouping invented to satisfy the count. The failure surfaces on the target ([parked and failed](../reconciler.md#parked-and-failed)); a failed mandatory goal blocks convergence ([convergence](../compilation.md#convergence)), and a human answers it by decree (the node''s own bump) or with prose that states the structure. Declining is honest work, graded like a grouping.'

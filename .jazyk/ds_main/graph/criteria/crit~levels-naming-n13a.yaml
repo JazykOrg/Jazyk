@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-n13a
+requirement: req:levels-naming-fdwz
+statement: The grouping trace searches for the proposed concept before staging. If it finds a matching existing area, it reuses that ID and adds no duplicate grouping.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'A grouping''s name is judged like an entity name: search before create, and a lookalike of an existing area reuses it.'

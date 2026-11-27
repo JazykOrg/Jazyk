@@ -1,0 +1,34 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-gitignore-89t6
+requirement: req:jazyk-folder-gitignore-d32g
+statement: Given a new set-local worker record and a tracked set source shard exist, the generated ignore rules ignore the worker record and whitelist the source shard.
+given: Given a new set-local worker record and a tracked set source shard exist,
+then: the generated ignore rules ignore the worker record and whitelist the source shard.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/gitignore
+  quote: |-
+    Generated. Ignores everything, then keeps the committed paths by name, so a new kind of
+    output never enters a commit by accident. `/*/` is every set directory; `/local/` and
+    each set's `local/` and `derived/` stay out because they are not named. Committed.
+
+    ```
+    *
+    !/jazyk.toml
+    !/.gitignore
+    !/.gitattributes
+    !/README.md
+    !/*/
+    /local/
+    /*/*
+    !/*/store.yaml
+    !/*/graph/
+    !/*/graph/**
+    !/*/sources/
+    !/*/sources/**
+    !/*/gen/
+    !/*/gen/**
+    .*.tmp
+    ```

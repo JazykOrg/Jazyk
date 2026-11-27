@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-fan-out-gate-a7gp
+requirement: req:abstract-entity-the-fan-out-gate-x0aq
+statement: Retry the same evidence-supported group under the same parent and retain the natural-key identity. Repeated inverse parent moves reach the flip guard and park the goal for review.
+kind: boundary
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-gate
+  quote: 'What the gate does not check: whether the domain would recognize the grouping, its name, or its boundary. The [abstraction skill](../skills/abstraction.md) carries that judgment. The justification is one or two sentences naming the groupings and why the domain would recognize them. Stability: a grouping re-derived on a later build lands on the same natural key (the same name under the same parent), so the upsert is a no-op. A child that moves between the same two parents across generations is a reparent flip: the second move parks like a cross-class flip ([flip detection](../reconciler.md#flip-detection)).'

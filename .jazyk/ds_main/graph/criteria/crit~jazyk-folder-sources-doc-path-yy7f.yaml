@@ -1,0 +1,33 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-sources-doc-path-yy7f
+requirement: req:jazyk-folder-sources-doc-path-ey13
+statement: Given a section with coverage is reflected to a committed source shard, that shard records reflected sections and coverage without storing editor positions or the whole-file hash.
+given: Given a section with coverage is reflected to a committed source shard,
+then: that shard records reflected sections and coverage without storing editor positions or the whole-file hash.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/sources-doc-path-yaml
+  quote: |-
+    One source document's sections as the graph last reflected them. A build compares the
+    document on disk with this file to know which sections changed since, and to move a
+    fact whose section was renamed or split ([alignment](./alignment.md)). No line numbers
+    and no whole-file hash, so an edit to one section changes only that section's entry.
+
+    ```yaml
+    # Jazyk source: docs/system.md as the graph last reflected it, used to spot edits. Written by jazyk.
+    # yaml-language-server: $schema=https://jazyk.org/schemas/source.json
+    sections:
+      /platform:
+        title: Platform
+        kind: root
+        order: 0
+        raw: |-
+          # Platform
+
+          The Platform is a retail software system.
+        hash: d3365c01adbf8216
+    coverage:
+      /platform: {state: covered}
+    ```

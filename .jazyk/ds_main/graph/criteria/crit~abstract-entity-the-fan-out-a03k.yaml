@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-fan-out-a03k
+requirement: req:abstract-entity-the-fan-out-x3kj
+statement: Opening a scope-root or node fan-out goal exposes the relevant level, children, view stubs, current groups and relationships. Expanding a shown requirement handle retrieves its statement for a disputed boundary.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/the-fan-out-variant/the-fan-out-prompt
+  quote: 'The initially [loaded set](../context.md#the-loaded-set) holds, per goal: - The node in full, or the scope''s top level as stubs for the root form. - Each child as a stub with its stereotype, requirement count, child count, and the document it is mentioned in most. - The derived relationships among the children ([relationship](../model/relationship.md)), the material of the candidates. - The level''s views as stubs ([level views](../diagrams.md#level-views)). - The existing groupings under the node with their children. Requirements are not loaded up front: the level is judged by its members and their relationships, and `expand` reaches a member''s statements when a boundary needs them.'

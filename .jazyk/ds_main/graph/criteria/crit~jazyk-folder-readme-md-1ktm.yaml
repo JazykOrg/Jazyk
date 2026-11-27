@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-readme-md-1ktm
+requirement: req:jazyk-folder-readme-md-gbhj
+statement: Given setup emits the tracked project README, it describes which project files are tracked, machine-local or disposable.
+given: Given setup emits the tracked project README,
+then: it describes which project files are tracked, machine-local or disposable.
+kind: positive
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/project-files-jazyk/readme-md
+  quote: |-
+    Generated. This layout in brief: what is committed, what is local, what is safe to
+    delete. Committed.

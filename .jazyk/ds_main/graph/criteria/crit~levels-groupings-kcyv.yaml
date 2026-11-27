@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-groupings-kcyv
+requirement: req:levels-groupings-v7za
+statement: A justified move under an existing suitable sibling reduces the original direct-child count by one and retains both entity IDs.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/groupings
+  quote: A session may also lower fan-out by moving a child under an existing sibling that already contains it conceptually, with a reason.

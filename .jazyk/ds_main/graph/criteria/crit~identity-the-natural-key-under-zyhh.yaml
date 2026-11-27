@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-the-natural-key-under-zyhh
+requirement: req:identity-the-natural-key-under-j7bf
+statement: Given different containers each contain a child with the same displayed name, the children keep separate IDs until a judgment actually establishes duplication.
+given: Given different containers each contain a child with the same displayed name,
+then: the children keep separate IDs until a judgment actually establishes duplication.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/the-natural-key-under-containment
+  quote: |-
+    Containment is why `parent` joins the entity key. Two parents may each contain a
+    same-named child (two modules, each with a `Config`), both in one scope. Keyed on `name`
+    and `scope` alone, the second upsert would land on the first child and fold two concepts
+    into one. A wrong merge is the failure to avoid: it destroys information, and the graph
+    cannot tell afterwards that two concepts were ever there. A duplicate is the cheaper
+    failure: it leaves two nodes and a finding, which a
+    [`review-entity`](../goals/review-entity.md) or
+    [`dedupe-candidates`](../goals/dedupe-candidates.md) goal repairs with `merge_entities`,
+    redirect left behind.

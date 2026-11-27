@@ -3,8 +3,9 @@
 id: req:main-frontends-1rn5
 statement: Jazyk frontends embed the compiler.
 entities:
-- ent:jazyk
+- ent:frontends
 - ent:compiler
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/frontends

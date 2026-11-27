@@ -3,9 +3,9 @@
 id: req:main-how-it-works-dsnr
 statement: Inspecting an entity exposes the containment level beneath it.
 entities:
-- ent:jazyk
-- ent:entity
 - ent:containment-level
+- ent:entity
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

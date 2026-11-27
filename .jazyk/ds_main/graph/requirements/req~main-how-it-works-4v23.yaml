@@ -3,8 +3,9 @@
 id: req:main-how-it-works-4v23
 statement: A requirement stores a free-form statement with its verbatim source quote.
 entities:
-- ent:jazyk
+- ent:requirement
 - ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

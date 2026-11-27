@@ -3,8 +3,9 @@
 id: req:main-how-it-works-fy13
 statement: The semantic graph is the build artifact.
 entities:
-- ent:jazyk
+- ent:compiler
 - ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

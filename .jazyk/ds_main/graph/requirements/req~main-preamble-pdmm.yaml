@@ -3,6 +3,7 @@
 id: req:main-preamble-pdmm
 statement: Jazyk surfaces ambiguity, open-endedness, and contradictions in the use of natural language.
 entities:
+- ent:compiler
 - ent:jazyk
 sources:
 - doc: docs/main.md

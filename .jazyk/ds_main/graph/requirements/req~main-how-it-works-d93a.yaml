@@ -3,9 +3,9 @@
 id: req:main-how-it-works-d93a
 statement: Compile goals reconcile the semantic graph with documentation.
 entities:
-- ent:jazyk
 - ent:compile-goal
 - ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

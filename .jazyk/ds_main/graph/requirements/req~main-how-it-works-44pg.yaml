@@ -3,10 +3,11 @@
 id: req:main-how-it-works-44pg
 statement: An unchanged rebuild derives zero goals and makes zero LLM calls.
 entities:
-- ent:jazyk
+- ent:compiler
 - ent:reconciler
 - ent:session
 - ent:build
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

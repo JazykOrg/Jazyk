@@ -3,9 +3,10 @@
 id: req:main-how-it-works-7mrc
 statement: A build interleaves bursts of compile and garbage collection goals until convergence.
 entities:
-- ent:jazyk
+- ent:compiler
 - ent:compile-goal
 - ent:garbage-collection-goal
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

@@ -2833,3 +2833,7 @@ Recorded 1 g1289-b1289-1-ready-wave judgments against 2 exact requirements. Veri
 ### Generation 1291
 
 Reviewed ent:agent-context, ent:compiler, ent:jazyk, ent:task-execution after consolidating literal-only agent instruction matching and transferring the Task Execution scope. Added 0 exact secondary roles and recorded 1 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1292
+
+Placed exact project overview requirements with their existing subjects. Preserved all independently supported secondary roles and authored source quotes. Transferred 12 responsibilities. ent:compile-goal 77→78, ent:compiler 37→41, ent:consumers 0→1, ent:containment-level 18→19, ent:diagram 78→79, ent:frontends 0→2, ent:garbage-collection-goal 32→33, ent:jazyk 240→228, ent:requirement 66→67. All statements and exact quotes are preserved. The root cap stays open. The writer carried 0 retired source projections, tracked for exact retraction.

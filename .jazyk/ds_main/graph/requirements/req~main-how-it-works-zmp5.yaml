@@ -3,9 +3,9 @@
 id: req:main-how-it-works-zmp5
 statement: Downstream consumers query one graph entity, requirement, or view at a time.
 entities:
-- ent:jazyk
-- ent:semantic-graph
 - ent:consumers
+- ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

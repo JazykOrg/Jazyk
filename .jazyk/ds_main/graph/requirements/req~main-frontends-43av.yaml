@@ -3,8 +3,9 @@
 id: req:main-frontends-43av
 statement: Jazyk frontends expose the graph to consumers.
 entities:
-- ent:jazyk
+- ent:frontends
 - ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/frontends

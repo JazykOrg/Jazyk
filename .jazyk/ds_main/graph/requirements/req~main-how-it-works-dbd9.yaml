@@ -3,8 +3,8 @@
 id: req:main-how-it-works-dbd9
 statement: Jazyk authors diagrams after requirement and structural review.
 entities:
-- ent:jazyk
 - ent:diagram
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

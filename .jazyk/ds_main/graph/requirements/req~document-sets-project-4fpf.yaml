@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:document-sets-project-4fpf
-statement: Set overrides inherit project LLM, ACP, executors, workflow, generation, lint and format defaults. Arrays replace, including empty clears; named entries merge and can be disabled. Model precedence is CLI, environment, set, project, global, default. Keep secrets out of tracked config.
+statement: Sets inherit project LLM, ACP, executor, workflow, generation and lint defaults. Arrays replace and empty arrays clear inherited values. Named agents merge by key and can be disabled, with the same rules proposed for custom format handlers. Resolve the model from CLI, environment, set, project, global and default in order. Keep secrets out of committed configuration.
 entities:
 - ent:jazyk
 sources:

@@ -2637,3 +2637,7 @@ Placed 1 exact updated quote anchor(s) in `docs/frontends/viewer.md` under their
 ### Generation 1239
 
 Covered the revised Viewer section under its existing `75am` requirement ID. The exact Rendering clause covers links to entity cards and between renderings, plus the diagram card without an SVG. Only the source coverage record changed in this checkpoint.
+
+### Generation 1240
+
+Reconciled `docs/compiler/document-sets.md#/document-sets/project-configuration` under the exact existing source IDs. The exact configuration and source-path clauses cover the planned handler defaults and the current settings rules. Verified coverage and the precise dependent decision changes.

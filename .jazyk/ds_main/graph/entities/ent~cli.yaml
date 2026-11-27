@@ -4,7 +4,6 @@ id: ent:cli
 name: CLI
 not_about:
 - req:acp-project-tools-x2qk
-- req:document-sets-project-4fpf
 - req:hosted-runtime-2zar
 - req:mcp-agent-setup-jfkx
 - req:mcp-agent-setup-k7tm

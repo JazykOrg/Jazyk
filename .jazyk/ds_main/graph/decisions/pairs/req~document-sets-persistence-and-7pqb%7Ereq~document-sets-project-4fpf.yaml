@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-sets-persistence-and-7pqb~req:document-sets-project-4fpf
-verdict: consistent
-statements:
-  req:document-sets-persistence-and-7pqb: 8a2f56bf66f16192
-  req:document-sets-project-4fpf: 616d178a025fb072

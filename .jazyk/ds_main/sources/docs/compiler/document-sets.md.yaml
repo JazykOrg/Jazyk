@@ -568,3 +568,7 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented document-set behavior this section defines.
     claimedBy: g308
+  /document-sets/project-configuration:
+    state: covered
+    note: The exact configuration and source-path clauses cover the planned handler defaults and the current settings rules.
+    claimedBy: g1240

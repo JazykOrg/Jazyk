@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-redirect-vghz
+requirement: req:project-settings-redirect-1cjg
+statement: Project discovery ignores a root-level jazyk.toml redirect and resolves inputs only from the selected .jazyk/jazyk.toml using project-relative paths.
+kind: negative
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/redirect
+  quote: Root `jazyk.toml` redirects are no longer read. Define the document paths relative to the containing project in `.jazyk/jazyk.toml`.

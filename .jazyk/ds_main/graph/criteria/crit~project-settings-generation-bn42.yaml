@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-generation-bn42
+requirement: req:project-settings-generation-49gb
+statement: With no worker configured, generation opens a tool-based agentic session. Selecting pipeline for the same fixture uses the fixed file-response protocol.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '`worker`: the built-in generation worker. `agentic` (default) runs each [`generate`](./goals/generate.md) goal as a session with file and command tools; `pipeline` keeps the fixed file-reply sequence, for models too weak to drive tools.'

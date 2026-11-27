@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-project-hyn6
+requirement: req:document-sets-project-pm64
+statement: After an intervening config edit, a stale expected hash is refused and returns the current revision. Retrying a nonconflicting typed edit against that revision updates only the intended value, preserving comments, order and unrelated fields through atomic save.
+kind: negative
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: Use maintained TOML parsing and editing crates. Typed edits preserve unrelated settings, comments, and ordering. Do not extend the current handwritten TOML subset. Every management edit supplies the config hash it read; a stale hash returns a conflict with the current revision. Parsing, validation, preview, and commit use one shared service across transports. Saves use atomic replacement.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-generation-8ee3
+requirement: req:project-settings-generation-39j0
+statement: Generation determines the deliverable medium from documented graph facts for different example projects while neither configuration needs a content-type property.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: The project file never says what the deliverable is. The medium is a fact the documents state, reaching workers through the graph; see [the deliverable](../consumers/gen.md#the-deliverable).

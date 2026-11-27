@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-zagd
+requirement: req:project-settings-es1m
+statement: A CLI opened under a project discovers its nearest .jazyk/jazyk.toml from a descendant directory and resolves a relative input identically to an invocation at the project root.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings
+  quote: A project is a folder with `.jazyk/jazyk.toml`. Paths resolve from that folder, not from `.jazyk`. The CLI discovers the nearest config while walking upward. The schema is [`project-settings.schema.yaml`](./project-settings.schema.yaml).

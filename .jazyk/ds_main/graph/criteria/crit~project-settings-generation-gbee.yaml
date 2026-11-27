@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-generation-gbee
+requirement: req:project-settings-generation-sj6k
+statement: A configuration with the legacy gen.deliverable key still loads, but file operations follow project root and source selection. A settings update does not introduce the legacy field.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '`deliverable`: accepted and ignored. An older file may still carry it, but no tool writes it, and generation always uses the project root and the set''s `source`.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-mcp-servers-ssvp
+requirement: req:project-settings-mcp-servers-tm0n
+statement: A configured stdio server gets its command, arguments and environment, and a configured streamable HTTP server gets its URL and resolved environment-header references. Disabled entries are skipped.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/mcp-servers
+  quote: '`command`, `args`, `env`: a stdio server. - `url`, `headers`: a streamable HTTP server. - `enabled = false` skips the entry. - Secrets belong in environment variables, referenced as `${VAR}`.'

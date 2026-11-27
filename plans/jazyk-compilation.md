@@ -2965,3 +2965,7 @@ Recorded 58 g1324-b1324-1-ready-wave judgments against 75 exact requirements. Ve
 ### Generation 1326
 
 Recorded 13 g1325-b1325-2-ready-wave judgments against 14 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.95 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1327
+
+Reviewed ent:document-set, ent:jazyk, ent:language-server after transferring sourced Document Set and Language Server ownership. Added 0 exact secondary roles and recorded 1 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s). The Language Server audit confirmed typed set commands and shared revision-checked edit paths. Standard file-operation code actions remain a documented implementation gap. The VS Code all-dirty picker and workspace-relative selection also need repair. Generic client preview and confirmation for file code actions need a design decision.

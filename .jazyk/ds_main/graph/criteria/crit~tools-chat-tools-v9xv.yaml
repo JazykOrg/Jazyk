@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-chat-tools-v9xv
+requirement: req:tools-chat-tools-byk2
+statement: An edit answer lands authored prose and graph effects together and can ratify a fact. Non-edit input is saved and returns instructions to handle the answer.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    `answer_diagnostic({id, option?, text?})`: record a human answer the agent relays
+      from conversation. An `edit` option applies as a dual write and resolves the finding
+      before the tool returns (a ratification proposal's `edit` option also flips the
+      fact's provenance to `quote` in the same changeset); an `answer` option or `text`
+      records the reply and the tool's response carries the handling contract back to the
+      calling agent. See [questions in chat](../frontends/acp.md#questions-in-chat) and
+      the [`answer`](./goals/answer.md) goal.

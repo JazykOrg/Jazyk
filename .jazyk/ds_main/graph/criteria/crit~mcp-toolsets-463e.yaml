@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-463e
+requirement: req:mcp-toolsets-gfq4
+statement: Benchmark tooling runs isolated copies of selected cases, applies deterministic grading and records results in machine-wide history.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp benchmark`: the agent under test performs the [benchmark cases](../benchmark/benchmark.md#agent-run-benchmarks) against sandbox stores and is graded by the same deterministic checks as an endpoint run. Built to hand a subagent: the serving is self-contained and touches no project state beyond the machine-wide history its report appends.'

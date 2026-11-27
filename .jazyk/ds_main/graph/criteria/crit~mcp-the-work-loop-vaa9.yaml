@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-vaa9
+requirement: req:mcp-the-work-loop-5yqz
+statement: Explicitly filtered verification can return evidence matching its derived status even without a verify goal. The default query reports board-backed work readiness.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: An explicit verification `filter` lists ledger rows by derived status, including findings without an open verify goal. These rows describe evidence, not readiness. Omit `filter` to inspect the board and its `readyCount`.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-kh85
+requirement: req:mcp-toolsets-pv1m
+statement: Graph serving defaults to reads. With write enabled it exposes direct graph, view and runtime operations outside compile batches and commits graph changesets with their change records.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp graph`: the read tools only, for retrieval consumers. `--write` adds the raw write tools, the view tools, and the task runtime tools without the lifecycle, for debugging and manual graph surgery; each write commits as its own changeset, and the commit writes its [change records](../compiler/graph.md#change-records) so the next build derives the goals the write opened.'

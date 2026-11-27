@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-0y74
+requirement: req:mcp-the-work-loop-nkhz
+statement: A task list scoped to an existing entity reports readyCount and prerequisites where applicable, and an unknown ID is refused.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: Task queries accept an optional `entity` ID to inspect only that entity's rows. Unknown IDs are errors, not empty successful results. The reply includes `readyCount` for board-backed task queries. When no row is ready, its `next` guidance describes the outstanding prerequisites instead of claiming a begin operation can proceed. Release approval and compile prerequisites remain distinct.

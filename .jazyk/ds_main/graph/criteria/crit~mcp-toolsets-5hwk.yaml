@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-5hwk
+requirement: req:mcp-toolsets-jcsm
+statement: The verify selector exposes the verification lifecycle.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp verify`: the [verification tools](../compiler/tools.md#verification-tools). Small enough to hand a subagent whose only job is judging one row.'

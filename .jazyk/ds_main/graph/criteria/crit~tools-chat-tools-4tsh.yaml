@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-chat-tools-4tsh
+requirement: req:tools-chat-tools-decm
+statement: A release_work call approves only its requested compile or generate stage, preserving the current manual setting and unrelated approval gates.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/chat-tools
+  quote: |-
+    It records approval for the current stage without
+    changing manual modes. It does not approve ratification, diagnostic answers,
+    credentials, or publication. See [release handling](../frontends/mcp.md#the-control-plane-over-mcp).

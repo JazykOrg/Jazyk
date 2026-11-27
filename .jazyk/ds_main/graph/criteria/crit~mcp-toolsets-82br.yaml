@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-82br
+requirement: req:mcp-toolsets-ympz
+statement: Chat writes stage behind compiler batch gates when a compile batch is selected. Without a batch, graph writes commit directly only after integrity validation.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: Compiler write and goal tools are available for a claimed batch. Writes stage under that batch's toolset and gates. Outside a batch, authored graph mutations commit directly with the same integrity checks.

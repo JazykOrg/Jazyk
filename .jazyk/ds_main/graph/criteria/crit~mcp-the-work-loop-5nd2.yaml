@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-5nd2
+requirement: req:mcp-the-work-loop-c1pz
+statement: The catalog changes from lifecycle commands before opening to the active batch toolset afterward, and runners refresh the tools before the next model step.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '`tools/list` reflects the active batch. Before a claim, it retains the serving catalog so clients can discover its lifecycle. After `begin_goals`, it advertises the batch''s toolset. Embedded native, ACP and browser runners refresh this list before each model step. External clients can list again after a batch change.'

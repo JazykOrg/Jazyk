@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-axye
+requirement: req:mcp-toolsets-s4vv
+statement: A matcher repair only changes matching rules. It grants no broader path, document or ownership access and is absent from read-only, graph, verify and runtime modes.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: A source-pattern repair does not authorize a document write, a file outside the project, or a file owned by another entity. Read-only, graph, verification and runtime workers do not gain these matcher writes.

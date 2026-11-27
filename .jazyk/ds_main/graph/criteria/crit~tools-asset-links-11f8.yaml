@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-asset-links-11f8
+requirement: req:tools-asset-links-yhg7
+statement: Reading an asset link reports its target, resolution and hash. Removing the exact link leaves target bytes intact and text writes through it refuse.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/asset-links
+  quote: |-
+    `inspect_asset_link` returns the stored relative target, resolved project path,
+    current byte hash, and availability. `remove_asset_link` removes only the link,
+    with `expectedTarget` guarding the stored relative target. It never deletes the
+    asset. Text writes refuse a symlink or a path resolving into input documents.

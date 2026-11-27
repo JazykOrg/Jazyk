@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-transcripts-vbjq
+requirement: req:mcp-transcripts-xcvg
+statement: An MCP trace records each tool call and outcome in the compiler trace format, with condensed payloads and a label for its batch or serving.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/transcripts
+  quote: 'one `toolCall`/`toolResult`/`toolError` event per call with condensed payloads, labeled by the open batch''s id when one exists (`b412-3`) and by the serving otherwise. The same format the compile trace writes ([trace events](../compiler/sessions.md#trace-events)), so an MCP session is reviewable beside a build: what an agent asked, what it was told, and where it stumbled.'

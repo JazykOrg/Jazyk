@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-3p3b
+requirement: req:mcp-the-work-loop-jqa3
+statement: Ordinary begin_goals returns the full next, named or containing scheduled batch with prompt and loaded context. Each ledger begin instead returns the package for one row.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '2. Begin: `begin_goals` opens the next ready batch, the named batch, or the scheduled batch containing all named goals. Exact pair review opens only the requested pairs. `begin_binding`, `begin_generation`, and `begin_verification` claim one row each. The reply is the batch''s contract: the assembled prompt as `instructions` and the loaded set as `package` for goals, the package for the rest.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-watching-edits-333j
+requirement: req:mcp-watching-edits-jmg8
+statement: A recent-edits request from a cursor returns the latest event per changed path with set file roles and affected document goals or generation owners.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop/watching-edits
+  quote: '`recent_edits({since?, setId?})`: the edits recorded after the cursor `since` (every edit since the serving started when absent), one row per path with its latest state. Each row names the sets and roles that select the path. A document row lists the compile goals the board derives on it (`place-anchors` on the document, `reconcile-section` on its sections), ready or awaiting a compile release, so the agent sees which sections its edit dirtied. A source row names the entity whose generation manifest lists the file (`owner`).'

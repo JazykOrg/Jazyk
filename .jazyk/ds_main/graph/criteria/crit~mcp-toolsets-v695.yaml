@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-v695
+requirement: req:mcp-toolsets-agp3
+statement: After a matcher repair, subsequent file, ledger and board calls use the new selection and checkpoint its config hash. Recovery accepts owned changes and refuses unrelated changes.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: The same worker uses the updated selections on its next file, ledger or board call. Recovery checkpoints record that configuration hash. Resuming after an owned matcher repair accepts the saved configuration and preserves the session's work. An unrelated configuration change still refuses restoration.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-workflow-skills-vdv0
+requirement: req:mcp-workflow-skills-ye1v
+statement: AGENTS, ACP and Cloud chat receive policy from the shared template, and available capabilities and the active instruction package bound their actions.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/workflow-skills
+  quote: The [main policy](./agent-workflows.md) is the same template used for `AGENTS.md`, ACP, and Cloud chat. Capabilities and active packages constrain what the agent can do.

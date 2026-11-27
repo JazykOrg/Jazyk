@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-workflow-skills-95tj
+requirement: req:mcp-workflow-skills-x7a5
+statement: Supported MCP servings list and return shared workflow skills without opening work; the dedicated task runtime omits them.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/workflow-skills
+  quote: Every serving except the dedicated task runtime exposes `list_jazyk_skills` and `read_jazyk_skill`. They return the shared built-in workflow instructions without opening a batch or changing state.

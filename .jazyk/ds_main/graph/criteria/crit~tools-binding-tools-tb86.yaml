@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-binding-tools-tb86
+requirement: req:tools-binding-tools-zjrm
+statement: Record_binding stores implementing paths or their absence and current requirement or criterion test descriptors. It checks the artifact and selector and derives the row verdict.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/binding-tools
+  quote: |-
+    `record_binding({requirement, files, tests?, test?, verdict?, evidence?})`: record the
+      row: the implementing files (an empty list is a finding), one test per
+      [criterion](./model/criterion.md) under `tests`
+      (`[{criterion, kind, label, artifact, name, run, cwd?, verdict, evidence?}]`; a
+      requirement with criteria is refused without them, the package lists them with
+      suggested names), and for a requirement without criteria the requirement-level
+      `test` (`{kind, label, artifact, name, run, cwd}`) with its `verdict`; with criteria
+      the first criterion's test stands in as the row's headline and the verdict aggregates. Rejects a test
+      whose artifact does not exist or does not contain the declared name, the same shape
+      gate `record_generation` applies. The row's
+      [derived status](../consumers/gen.md#status-is-derived-never-stored) classifies the
+      requirement (`verified`, `unimplemented`, `failing`); the `bind` goal's gate reads
+      the landed row.

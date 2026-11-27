@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-sbdf
+requirement: req:mcp-toolsets-jyf6
+statement: Runtime-only lists the nine task runtime tools from project settings without requiring a compiled graph or adding document-set management. Additional selectors contribute their own tools.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp runtime`: the nine [task runtime tools](../compiler/task-runtime.md). This serving needs project settings but no compiled graph. It carries the execution instructions and no document-set or graph tools. Combine it with another toolset when the agent also needs that workflow.'

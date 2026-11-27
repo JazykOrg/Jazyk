@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-work-loop-3mj7
+requirement: req:mcp-the-work-loop-1mzt
+statement: The relevant compilation or ledger list discovers work before opening. An empty list succeeds and an empty compile board still reports its verdict.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: '1. Ask for work: `goals`, `binding_tasks`, `generation_tasks`, or `verification_tasks`. An empty answer is an answer, not an error; the board carries the build verdict when no goal is open.'

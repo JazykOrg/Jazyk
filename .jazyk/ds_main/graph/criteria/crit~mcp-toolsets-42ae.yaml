@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-42ae
+requirement: req:mcp-toolsets-4nj0
+statement: Generate mode provides binding and generation workflows and persists their ledger evidence while permitting the agent to supply its own file tools.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp generate`: the [binding tools](../compiler/tools.md#binding-tools) and the [generation tools](../compiler/tools.md#generation-tools). The agent searches and writes the deliverable with its own editor and shell; jazyk holds the ledger.'

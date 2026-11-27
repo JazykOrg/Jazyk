@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-hchz
+requirement: req:mcp-toolsets-6ra9
+statement: Writable conversation can commit prose and graph edits together. Browser chat omits the shell and file dependent binding, generation and verification lifecycles.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: A conversational edit uses the dual-write tools, moving prose and graph together. In a browser tab the serving leaves out the binding, generation, and verification lifecycles, which need a shell ([chat in a tab](./wasm.md#chat)).

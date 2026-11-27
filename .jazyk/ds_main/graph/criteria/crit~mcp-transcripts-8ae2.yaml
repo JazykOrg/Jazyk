@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-transcripts-8ae2
+requirement: req:mcp-transcripts-zfc8
+statement: Each MCP launch opens its own set-local JSON-lines trace, using launch time and PID before client identity is known.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/transcripts
+  quote: 'Every serving leaves a transcript: one JSON-lines file under `<set-id>/trace/` in the [log directory](../compiler/jazyk-folder.md#logs) (`<ts>-mcp-cli<pid>.jsonl`; the file opens at server start, before the client introduces itself, so the stem carries the process id, not the client name),'

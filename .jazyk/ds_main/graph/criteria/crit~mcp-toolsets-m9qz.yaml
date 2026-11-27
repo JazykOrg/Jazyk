@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-m9qz
+requirement: req:mcp-toolsets-r31n
+statement: A scoped bind or generate worker can preview and update docs, source and roots only for its selected set. Saves use baseHash, preserve set identity and retain overlap exclusions.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: Set-scoped Bind and Generate workers also receive `list_document_sets`, `preview_document_set` and `update_document_set`. They can repair the current set's `docs`, `source` and `roots` selections without leaving the worker. Updates use `baseHash` from the list reply and the singular `set.source` field. They keep the selected set's id. Creating, removing, restoring or directly editing another set is refused. The normal role resolver still excludes overlapping source and document selections within this set.

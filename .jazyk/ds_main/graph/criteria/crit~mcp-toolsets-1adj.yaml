@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-1adj
+requirement: req:mcp-toolsets-db3b
+statement: Chat exposes reading, compilation, binding, generation, verification, direct fact and prose operations, diagnostics, answers and project tools as permitted by its serving.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp chat`: the serving for [chat sessions](./acp.md#chat-sessions): read tools, the [compilation](../compiler/tools.md#compilation-tools), [binding](../compiler/tools.md#binding-tools), [generation](../compiler/tools.md#generation-tools), and [verification](../compiler/tools.md#verification-tools) lifecycles, the [dual-write tools](./acp.md#dual-write-tools), the decree tools `retract_decree` and `bump_limit` ([chat tools](../compiler/tools.md#chat-tools)), `update_diagnostic` and `answer_diagnostic` ([questions in chat](./acp.md#questions-in-chat)), and the [project tools](./acp.md#project-tools).'

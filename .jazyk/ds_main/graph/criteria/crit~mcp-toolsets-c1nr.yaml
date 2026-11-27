@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-c1nr
+requirement: req:mcp-toolsets-9853
+statement: Compile serving lets the client select a batch, stage graph and view changes, and record goal outcomes within the batch.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: '`jazyk mcp compile`: the [compilation lifecycle](../compiler/tools.md#compilation-tools), the [write tools](../compiler/tools.md#write-tools), the [view tools](../compiler/tools.md#view-tools), and the [goal tools](../compiler/tools.md#goal-tools). The agent claims goal batches from [the board](../compiler/compiler.md#components) and resolves them.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-jjmr
+requirement: req:mcp-toolsets-1x1h
+statement: Matcher repair preview performs no write. Applying a change that would affect another set is refused.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: A repair that would change another set's selection is refused toward project settings. A preview does not write.

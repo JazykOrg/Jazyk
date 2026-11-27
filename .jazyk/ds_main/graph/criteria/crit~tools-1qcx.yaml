@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-1qcx
+requirement: req:tools-2kbw
+statement: Tool replies preserve structured JSON and text rendering uses two-space indentation. Tool traces retain a condensed representation and the full payload.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    Every reply is one JSON object. Wherever a reply travels as text (the MCP text content,
+    the tool message the embedded agent hands its model, the chat pane's expanded row) it
+    is pretty-printed with two-space indentation, one field per line: a person reading a
+    transcript or watching an IDE's tool call reads the same shape the model does, never a
+    single line. The trace keeps its condensed one-line summaries beside the full payload.

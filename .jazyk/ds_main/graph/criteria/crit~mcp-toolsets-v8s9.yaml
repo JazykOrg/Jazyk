@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-toolsets-v8s9
+requirement: req:mcp-toolsets-eejq
+statement: Graph-facing serving provides common read tools plus feedback, spend reporting, change waiting and recent edit inspection.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: Graph-facing servings include the [read tools](../compiler/tools.md#read-tools) (`load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`), [`report_feedback`](../compiler/tools.md#feedback-tool), [`report_spend`](../compiler/tools.md#spend-tool) (what an external agent's run billed, recorded on the open batch's journal entry), `await_changes`, and [`recent_edits`](#watching-edits) (below).

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-5fjg~req:control-plane-persisted-open-mz8p
+verdict: consistent
+statements:
+  req:compiler-the-serving-5fjg: 0f3c21e72111ca93
+  req:control-plane-persisted-open-mz8p: fbef7f9d024a9588

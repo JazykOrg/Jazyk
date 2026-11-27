@@ -2513,3 +2513,7 @@ Reviewed ent:documentation, ent:garbage-collection-goal, ent:graph-store against
 ### Generation 1208
 
 Reviewed ent:jazyk, ent:scheduler against their current exact attached sources and all board suggestions. Added 1 exact secondary roles and 5 word exclusions. Recorded 0 separate lookalike decisions, preserved every prior pair record, and verified 0 affected peer review invalidations. No overwrites or conflict notices.
+
+### Generation 1209
+
+Recorded 46 g1208-exact-1 judgments against 51 exact requirements. Two disjoint exact scopes were staged in parallel. Source identity, receipt generation and unaffected prior graph records were verified. The original sealed roster was preserved. Checkpoint took 16.33 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

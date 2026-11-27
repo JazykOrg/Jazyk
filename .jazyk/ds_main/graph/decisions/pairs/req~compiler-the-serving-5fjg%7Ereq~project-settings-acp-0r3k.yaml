@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-serving-5fjg~req:project-settings-acp-0r3k
+verdict: consistent
+statements:
+  req:compiler-the-serving-5fjg: 0f3c21e72111ca93
+  req:project-settings-acp-0r3k: 93cd3e0ec2888042

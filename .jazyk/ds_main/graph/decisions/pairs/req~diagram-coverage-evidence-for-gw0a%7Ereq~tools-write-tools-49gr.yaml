@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagram-coverage-evidence-for-gw0a~req:tools-write-tools-49gr
+verdict: consistent
+statements:
+  req:diagram-coverage-evidence-for-gw0a: 2773741ba27232d0
+  req:tools-write-tools-49gr: 742f8a42c19b04ec

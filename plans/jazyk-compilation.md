@@ -2877,3 +2877,7 @@ Reviewed ent:semantic-graph, ent:statement after the exact overview provenance r
 ### Generation 1303
 
 Recorded 29 g1302-b1302-1-ready-wave judgments against 35 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 15.64 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1304
+
+Recorded 60 g1303-b1303-2-ready-wave judgments against 64 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 16.40 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

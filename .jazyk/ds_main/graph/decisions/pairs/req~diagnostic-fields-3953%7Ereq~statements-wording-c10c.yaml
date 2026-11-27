@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-fields-3953~req:statements-wording-c10c
+verdict: consistent
+statements:
+  req:diagnostic-fields-3953: be46c423b2d6f28c
+  req:statements-wording-c10c: a3ebaa48f3d85f1c

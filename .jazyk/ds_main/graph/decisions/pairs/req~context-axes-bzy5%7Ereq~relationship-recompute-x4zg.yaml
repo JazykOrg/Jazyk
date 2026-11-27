@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-axes-bzy5~req:relationship-recompute-x4zg
+verdict: consistent
+statements:
+  req:context-axes-bzy5: 574d19d2f44fafdc
+  req:relationship-recompute-x4zg: e88cc9a2b7a63e01

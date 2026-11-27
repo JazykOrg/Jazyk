@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-created-when-cxs1~req:statements-the-subject-is-yahf
+verdict: consistent
+statements:
+  req:declare-edges-created-when-cxs1: 54e54f747e4bb318
+  req:statements-the-subject-is-yahf: 708248c33ff9e1eb

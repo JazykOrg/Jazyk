@@ -2717,3 +2717,7 @@ Recorded 62 g1258-ready-wave judgments against 73 exact requirements. Verified t
 ### Generation 1260
 
 Reviewed ent:agent-context, ent:garbage-collection-goal, ent:jazyk, ent:parser after the Dedupe, binary reader, and agent context ownership transfers. Added 0 exact secondary roles and recorded 6 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1261
+
+Recorded 5 quote-backed criteria across 2 requirements and 1 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 2.72 s with 92.14 MB of open journal. Existing test assertion candidates remain available for later binding and were not executed in this work.

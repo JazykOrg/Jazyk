@@ -3169,3 +3169,7 @@ Recorded 53 g1373-b1373-1-ready-wave judgments against 52 exact requirements. Ve
 ### Binding verdict clarification after generation 1374
 
 The Generation and Binding comparison exposed two different responsibilities in a repeated verdict summary. The ledger derives states in `bootstrap/src/verify/status.rs`. `bootstrap/src/bind.rs` returns the state, reason, and user-facing note. The Bind guide now qualifies verification on complete current criterion evidence and limits the unimplemented case to work before generation over the current facts. The partial and post-generation cases document the reply's distinct notes, including the case where the binding names no implementing files. The Generation guide and runtime stay as the source for exact ledger precedence and source-selection checks. Reconcile the two existing Bind requirements and their four current criteria in place.
+
+### Generation 1376
+
+Synchronized the revised Binding verdict section through Jazyk. Its two requirements await exact same-section placement. Four criterion identities will be preserved during semantic reevaluation.

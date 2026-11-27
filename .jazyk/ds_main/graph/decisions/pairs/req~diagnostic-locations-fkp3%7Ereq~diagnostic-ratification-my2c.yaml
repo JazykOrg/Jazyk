@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-locations-fkp3~req:diagnostic-ratification-my2c
+verdict: consistent
+statements:
+  req:diagnostic-locations-fkp3: f0644cacc30c106a
+  req:diagnostic-ratification-my2c: 8d2540a77c7b6f83

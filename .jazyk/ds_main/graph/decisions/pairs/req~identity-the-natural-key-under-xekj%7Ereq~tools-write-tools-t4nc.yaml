@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-the-natural-key-under-xekj~req:tools-write-tools-t4nc
+verdict: consistent
+statements:
+  req:identity-the-natural-key-under-xekj: c4f72ed33edac52d
+  req:tools-write-tools-t4nc: 8603de1cbd60c013

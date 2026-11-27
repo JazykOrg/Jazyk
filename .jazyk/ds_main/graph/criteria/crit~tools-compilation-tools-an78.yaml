@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-compilation-tools-an78
+requirement: req:tools-compilation-tools-421z
+statement: Abandon one owned staged changeset while another remains open. Only the selected owner’s staging is discarded, its identity is retained for the audit and unresolved goals rederive.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    `abandon_goals({reason})`: discard the selected own changeset. Its goals remain
+      derivable. Only an identity-only lifecycle receipt remains.

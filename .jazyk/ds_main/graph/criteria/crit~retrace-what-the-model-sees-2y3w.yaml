@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-what-the-model-sees-2y3w
+requirement: req:retrace-what-the-model-sees-7km6
+statement: Inspect the Retrace contract for a broken authored flow. It directs the model to inspect surviving order and evidence and repair each dead pointer or raise a source gap.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+    agent contract, the active skills, the project block, the goals block, the loaded set.
+    The goal block carries the contract paragraph from
+    [`prompts/goals/retrace.md`](./prompts/goals/retrace.md): load the target in full and find every
+    place it still points at the dead node; decide per reference between repair (point at
+    the surviving node that states the same thing, or at a merge's redirect target),
+    re-derive (a view member replaced by the requirement that carries the step under a new
+    id, an instance value re-anchored to the sentence that still states it), and delete (a
+    member dropped, an attribute or edge removed, a view with no flow left deleted); read
+    the surviving members of a flow as a flow before deciding; keep on an entity only what
+    a surviving statement supports; never re-create the dead node or invent a replacement;
+    file a diagnostic when the loss leaves a real gap; delete a target with nothing left to
+    justify it, with the reason in the justification. Then the change in one line, the gate
+    in one line, and the hints.

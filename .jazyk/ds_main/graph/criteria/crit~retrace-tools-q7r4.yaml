@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-tools-q7r4
+requirement: req:retrace-tools-9y1z
+statement: Preview deletion of an unsupported derivative with dependent targets. The preview shows new retrace effects without modifying source coverage or deciding anchor placement.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/tools
+  quote: |-
+    No `set_coverage`, no `resolve_diagnostic`, and no anchor tools: the diagnostics that
+    named the dead node are settled by the store at commit
+    ([journal](../graph.md#journal)), and a section's coverage is the
+    `reconcile-section` goal's. Every authored view can be a retrace target. A delete staged here previews the retraces it opens in the
+    tool reply ([bubbling](../reconciler.md#bubbling)), so the session sees the next hop
+    of the cascade before it commits it; the `retrace` on a derived fact whose only
+    justification died ends the cascade by deleting the fact, and
+    [justification closure](../compilation.md#checks) confirms it after the build.

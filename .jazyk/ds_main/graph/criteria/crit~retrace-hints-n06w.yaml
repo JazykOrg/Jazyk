@@ -1,0 +1,30 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-hints-n06w
+requirement: req:retrace-hints-bpnk
+statement: Open a Retrace goal for a missing member with an available redirect. Its hints identify the lost node, the broken field and that redirect alongside relevant repair actions.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/hints
+  quote: |-
+    Computed by the harness and rendered under the goal block:
+
+    - The dead node: id, kind, its last `statement` or title from the journal, deleted in
+      `g<N>` with the reason and the mutation, and the `jazyk ripple <target> --back`
+      pointer ([`jazyk ripple`](../../frontends/cli.md#jazyk-ripple)).
+    - Whether a stored redirect resolves the dead ID to a survivor (a merge target)
+      or is a tombstone.
+    - The dangling references on the target, computed: `members[3]`, `collapse`,
+      `attributes.tier.provenance`, `from[0]`.
+    - Candidate replacements: requirements sourced from the same section as the dead one
+      whose statements share its content tokens (the pair scorer,
+      [pairs](../reconciler.md#pairs)), so a statement re-extracted under a new id is found
+      without a search.
+    - For a view: the member order with the dead member's position marked, and the
+      member with a guarded transition right after it, whose branch depended on the dead step.
+    - For an instance: the type it instantiated, and whether another requirement still
+      states the instantiation.
+    - `load <target>`, `skill <name>` by the target's kind, and the tool per disposition:
+      `update_view` `remove_members` or `add_members`, `update_entity`,
+      `update_requirement`, `delete_view`.

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-is-the-zs53
+requirement: req:gen-the-deliverable-is-the-q7sc
+statement: Given the delivered artifact omits a required value, the relevant content check records a failure.
+given: Given the delivered artifact omits a required value,
+then: the relevant content check records a failure.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable-is-the-artifact-never-a-description-of-it
+  quote: |-
+    Content requirements are satisfied by content, not by placeholders. A requirement saying
+    an artifact shows a title, states a definition, or uses a color is met only when the
+    artifact carries that exact title, that definition, that color value. A generator that
+    does not know what to write is missing a requirement, and the honest outcome is a
+    failing row, not invented filler.

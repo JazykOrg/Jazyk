@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-mwm8
+requirement: req:gen-tests-tie-criteria-to-the-19kp
+statement: Given an executed headline test is also the recorded test for one criterion, its verdict updates that criterion's evidence.
+given: Given an executed headline test is also the recorded test for one criterion,
+then: its verdict updates that criterion's evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    A run of the row's headline test records its verdict on the criterion entry that is
+    the same test (the same test name; two criteria may share one runner command), so the
+    first criterion's entry never stays at
+    its binding-time verdict while the row moves.

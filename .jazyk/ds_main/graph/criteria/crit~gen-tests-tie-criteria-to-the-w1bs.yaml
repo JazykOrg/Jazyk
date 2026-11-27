@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-w1bs
+requirement: req:gen-tests-tie-criteria-to-the-1yw7
+statement: Given a derived criterion's owning requirement statement changes, the criterion becomes stale and current ledger judgment compares against hashes captured when recorded.
+given: Given a derived criterion's owning requirement statement changes,
+then: the criterion becomes stale and current ledger judgment compares against hashes captured when recorded.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    criterion it verifies and the requirement above it. A changed requirement statement
+    marks its derived criteria [stale](../compiler/model/criterion.md#fields). The ledger
+    compares the current requirement and criterion statements with the recorded hashes.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-7dzq
+requirement: req:gen-the-build-ngcz
+statement: Given a deliverable uses a written medium, generation does not record or execute a build for it.
+given: Given a deliverable uses a written medium,
+then: generation does not record or execute a build for it.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: '- A deliverable that is its own output records no build, and nothing runs.'

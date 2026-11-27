@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-7a70
+requirement: req:gen-tem9
+statement: Given a generation target's requirement quotes a local asset, the generation package supplies the asset path and digest together with relevant graph requirements for implementation and test work.
+given: Given a generation target's requirement quotes a local asset,
+then: the generation package supplies the asset path and digest together with relevant graph requirements for implementation and test work.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation
+  quote: |-
+    Generation makes the semantic graph into the end product and the tests that hold it to
+    its spec, in one workflow. It reads the graph through the
+    [loaded set](../compiler/context.md#the-loaded-set) and the
+    [read tools](../compiler/tools.md#read-tools), never the raw source files. The graph, not
+    the prose, is the spec. Local assets named by quoted facts are generation inputs.
+    The worker receives their paths and digests with the graph.

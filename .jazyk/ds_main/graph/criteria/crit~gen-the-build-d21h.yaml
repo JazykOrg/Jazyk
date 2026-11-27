@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-d21h
+requirement: req:gen-the-build-w4pw
+statement: Given a saved readable implementation part exceeds 4000 characters and a separate saved file is a test artifact, the built-medium package truncates the implementation excerpt with a marker and excludes the test artifact from part contents.
+given: Given a saved readable implementation part exceeds 4000 characters and a separate saved file is a test artifact,
+then: the built-medium package truncates the implementation excerpt with a marker and excludes the test artifact from part contents.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - Under a built medium, the goal package adds readable text from previously generated
+      part files to their paths and statements. It includes up to 4,000 characters per file
+      and adds a truncation marker when it shortens the content. Files identified by the
+      ledger as headline or criterion test artifacts do not supply part content.
+    - The stepwise pipeline checks a built medium's entry when it can identify the path and
+      read the content. It looks for the file stem of the current product and each recorded
+      part, excluding the entry itself and ledger test artifacts. A missing stem requests one
+      corrective manifest reply.

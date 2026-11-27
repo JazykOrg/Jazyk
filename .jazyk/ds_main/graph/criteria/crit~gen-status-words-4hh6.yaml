@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-words-4hh6
+requirement: req:gen-status-words-0zwe
+statement: Given a requirement matches more than one reader-facing status condition, the renderer picks one status using the defined precedence.
+given: Given a requirement matches more than one reader-facing status condition,
+then: the renderer picks one status using the defined precedence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    Every frontend shows a reader one of five words for a requirement, mapped from the
+    derived status above. First match wins:

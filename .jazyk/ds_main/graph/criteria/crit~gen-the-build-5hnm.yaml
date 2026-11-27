@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-5hnm
+requirement: req:gen-the-build-7cxc
+statement: Given a recorded build exits successfully without its promised artifact, the final build or verification prebuild reports failure rather than accepting absent output.
+given: Given a recorded build exits successfully without its promised artifact,
+then: the final build or verification prebuild reports failure rather than accepting absent output.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - A generation run whose selected groups all complete ends by running the build. A built deliverable is not generated
+      until the artifact exists, so `jazyk gen` produces it as its last step and reports
+      it; a failure there is recorded like any other, which is what the next run reads.
+    - `jazyk test` runs the build once, before any row is judged. A non-zero exit, or a
+      missing path in `produces`, fails the run and reports the build, since there is
+      nothing to verify when the artifact was not produced. See [runners](#runners).

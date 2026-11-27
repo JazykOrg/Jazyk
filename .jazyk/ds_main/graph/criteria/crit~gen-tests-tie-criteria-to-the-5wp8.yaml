@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-5wp8
+requirement: req:gen-tests-tie-criteria-to-the-wmzx
+statement: Given an asserted requirement has a mechanically falsifiable violation, its programmatic test fails under that violation.
+given: Given an asserted requirement has a mechanically falsifiable violation,
+then: its programmatic test fails under that violation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    A test must be falsifiable: its assertion has to fail when the requirement is violated.
+    The question that produces one is what change to the artifact would break this
+    requirement, and the assertion checks exactly that. A test that passes either way is
+    worse than no test, because the ledger then reports `verified` for a requirement nothing
+    checked. When no falsifiable assertion is available from the artifact at hand, the row
+    is `llm`. Choosing `llm` is a correct outcome, not a failure to try harder; inventing a
+    stand-in assertion is the failure.

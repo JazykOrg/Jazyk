@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-cascade-r4nx
+requirement: req:gen-the-cascade-q10f
+statement: Given generation is eligible while its affected requirement has a stale binding, the worker can proceed without a separate bind pass, retaining valid tests and recording current evidence for repairs.
+given: Given generation is eligible while its affected requirement has a stale binding,
+then: the worker can proceed without a separate bind pass, retaining valid tests and recording current evidence for repairs.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/the-cascade
+  quote: |-
+    Explicit
+    [binding](./bind.md) can inspect and re-anchor the row separately. Missing or stale
+    bindings open generation work without forcing that separate pass. Valid bound tests
+    are reused. Unsupported implementation assumptions are corrected with an explanation
+    and fresh evidence.

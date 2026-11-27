@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-3wr4
+requirement: req:gen-tests-tie-criteria-to-the-wdxz
+statement: Given a requirement has no criterion and its entity owes derive-criteria, binding waits for that criteria work rather than recording a test against missing evidence.
+given: Given a requirement has no criterion and its entity owes derive-criteria,
+then: binding waits for that criteria work rather than recording a test against missing evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    When a requirement has no criterion, `bind`
+    waits on `derive-criteria` ([tiers](../compiler/reconciler.md#tiers)).

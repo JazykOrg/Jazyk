@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-entity-is-the-unit-of-v8pt
+requirement: req:gen-the-entity-is-the-unit-of-sa4n
+statement: Given content exists but a delivered layout groups or orders it differently from the requirement, verification checks the actual grouping and order instead of treating content presence alone as a pass.
+given: Given content exists but a delivered layout groups or orders it differently from the requirement,
+then: verification checks the actual grouping and order instead of treating content presence alone as a pass.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation
+  quote: |-
+    A layout test observes the specified grouping and order of the complete content.
+    A count and independent sentence matches do not establish which sentences share
+    a paragraph. When a repair exposes a missing graph obligation, it must be
+    reconciled through the guarded graph workflow, not hidden in an unrelated test.

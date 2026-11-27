@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-6g5b
+requirement: req:gen-the-deliverable-zyj9
+statement: Given a configured worker opens generation with a scoped Source selection, the worker receives graph requirements as product evidence and sees only the applicable writable output scope.
+given: Given a configured worker opens generation with a scoped Source selection,
+then: the worker receives graph requirements as product evidence and sees only the applicable writable output scope.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: |-
+    `source` is the only setting that says where things go.
+    [`[gen] worker`](../compiler/project-settings.md#generation) picks the built-in
+    worker's mode and says nothing about the product either. What the deliverable is (a Rust
+    crate, a web app, a book, a schematic) is a fact the documents state, so it reaches the
+    generator through the graph and the loaded set like every other fact. The project file
+    never says what to build; there are no hints.

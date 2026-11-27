@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-xrvq
+requirement: req:gen-tests-tie-criteria-to-the-8bqk
+statement: Given generation packages two entities sharing one canonical requirement, each package can reuse the requirement's current tests from the same ledger row.
+given: Given generation packages two entities sharing one canonical requirement,
+then: each package can reuse the requirement's current tests from the same ledger row.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    A requirement shared by several entities has one row. Later generation sessions
+    reuse its current criterion tests from `boundTests`.

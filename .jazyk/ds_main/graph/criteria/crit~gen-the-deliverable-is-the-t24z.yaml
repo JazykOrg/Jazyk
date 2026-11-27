@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-is-the-t24z
+requirement: req:gen-the-deliverable-is-the-vf75
+statement: Given one deliverable uses a written medium and another requires a build, the written files are the first product while the built product's tests inspect the artifact produced by its recorded build.
+given: Given one deliverable uses a written medium and another requires a build,
+then: the written files are the first product while the built product's tests inspect the artifact produced by its recorded build.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable-is-the-artifact-never-a-description-of-it
+  quote: |-
+    - When the medium is text the requirements describe directly (source code, a manuscript,
+      a configuration), the generated files are the deliverable.
+    - When the medium is a format a tool must produce (a slide deck, a PDF, a rendered site,
+      a compiled binary, an image), the generated files are the source that produces it,
+      plus [the build](#the-build) that produces it. The produced artifact is the
+      deliverable, and it is what the tests inspect.

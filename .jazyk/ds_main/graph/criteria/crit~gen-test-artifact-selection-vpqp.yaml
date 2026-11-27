@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-test-artifact-selection-vpqp
+requirement: req:gen-test-artifact-selection-vq99
+statement: Given a scoped run records one passing selected criterion while another criterion is still unverified, only the selected criterion is updated and the requirement cannot become verified.
+given: Given a scoped run records one passing selected criterion while another criterion is still unverified,
+then: only the selected criterion is updated and the requirement cannot become verified.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/command/test-artifact-selection
+  quote: |-
+    A scoped result records each selected criterion independently. The row cannot pass
+    until every bound criterion has current passing evidence. Existing verification
+    without `testPaths` keeps its target and pending-row behavior.

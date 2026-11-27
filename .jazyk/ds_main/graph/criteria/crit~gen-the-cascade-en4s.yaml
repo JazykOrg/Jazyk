@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-cascade-en4s
+requirement: req:gen-the-cascade-wh65
+statement: Given a tracked implementing file changes after judgment, its requirement reads stale-code until a rerun records current verification evidence.
+given: Given a tracked implementing file changes after judgment,
+then: its requirement reads stale-code until a rerun records current verification evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/the-cascade
+  quote: |-
+    Hand edits to the deliverable flip exactly the rows whose `files` hash moved
+    to `stale-code`. Reruns update verdicts; when the test passes, the requirement is
+    `verified`.

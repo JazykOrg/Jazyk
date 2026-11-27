@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-ledger-895b
+requirement: req:gen-the-ledger-10b9
+statement: Given a requirement row holds separate criterion tests and an entity row holds a generation manifest, ledger load reconstructs those records and preserves criterion-keyed test identity.
+given: Given a requirement row holds separate criterion tests and an entity row holds a generation manifest,
+then: ledger load reconstructs those records and preserves criterion-keyed test identity.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger
+  quote: |-
+    A load reads all three into one ledger with two maps:
+
+    - `entities`: generation state. What was generated for each entity, against which facts.
+      Drives incremental regeneration.
+    - `requirements`: the [bindings](./bind.md). How each requirement ties to the
+      deliverable and how it is verified: the implementing files and sites on the
+      requirement, one test per criterion under `tests`, keyed by criterion id. Rows are
+      born by `record_binding` and updated by `record_generation` and test runs.

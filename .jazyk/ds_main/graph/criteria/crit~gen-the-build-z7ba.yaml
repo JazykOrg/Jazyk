@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-z7ba
+requirement: req:gen-the-build-m0kk
+statement: Given a recorded build fails with command output, the ledger keeps the latest failure and output tail and subsequent packages expose that failure.
+given: Given a recorded build fails with command output,
+then: the ledger keeps the latest failure and output tail and subsequent packages expose that failure.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - A failed build is recorded, not just printed. The ledger keeps the last run's
+      outcome under `build.lastRun` (when, whether it succeeded, and the tail of what it
+      said), and every goal package carries the failure while it stands, together with
+      which of this entity's own files the failure names. Regenerating is how it gets
+      fixed: the session that owns a file the failure names sees the message and writes
+      source that runs. Without that, a generator repeats the same broken part every
+      round, because nothing ever told it the artifact was never produced.

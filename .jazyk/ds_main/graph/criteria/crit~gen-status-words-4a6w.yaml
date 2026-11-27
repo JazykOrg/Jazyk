@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-words-4a6w
+requirement: req:gen-status-words-8vcs
+statement: Given a requirement has an open unanswered unsuppressed prompt and a stale test, the reader-facing status is question until that prompt is resolved.
+given: Given a requirement has an open unanswered unsuppressed prompt and a stale test,
+then: the reader-facing status is question until that prompt is resolved.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    1. `question`: an open, unanswered, unsuppressed diagnostic with a
+       [prompt](../compiler/model/diagnostic.md#prompts) names the requirement as a
+       subject. A failed answer counts as unanswered. A diagnostic with triage
+       `suppressed` does not count.

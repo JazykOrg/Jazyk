@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-tests-tie-criteria-to-the-s69p
+requirement: req:gen-tests-tie-criteria-to-the-n6kb
+statement: Given a programmatically observable criterion has a suggested criteriaPath but its runner is missing, the suggested path does not select LLM judgment and runner setup remains required for fresh executable evidence.
+given: Given a programmatically observable criterion has a suggested criteriaPath but its runner is missing,
+then: the suggested path does not select LLM judgment and runner setup remains required for fresh executable evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/tests-tie-criteria-to-the-deliverable
+  quote: |-
+    Command output, exit status, API responses, and automatically inspectable artifact
+    contents use programmatic tests. A suggested `criteriaPath` supplies a path for
+    judgment; it does not select the test kind. A missing runner is setup work. Define
+    or reuse a task with fresh JUnit reports instead of writing a passing verdict.

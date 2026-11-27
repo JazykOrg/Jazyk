@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-medium-is-decided-once-abd1
+requirement: req:gen-the-medium-is-decided-once-a5r4
+statement: Given known tool families in recorded test commands diverge from the chosen medium before any generation has landed, the ledger reports divergence and clears the incompatible choice for another decision.
+given: Given known tool families in recorded test commands diverge from the chosen medium before any generation has landed,
+then: the ledger reports divergence and clears the incompatible choice for another decision.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-medium-is-decided-once-before-anything-is-generated
+  quote: |-
+    - The decision is checked against what the sessions actually wrote. When the medium's
+      `toolchain` and the ledger's programmatic run commands name different tool families
+      (a Python toolchain beside `cargo test` rows), the medium diverged. The check names
+      a family per known tool word (`cargo` and `rustc` are Rust, `python3` and `pytest`
+      are Python, `npm` and `jest` are Node) and fires only when both sides name a family
+      and share none; unknown words decide nothing. A divergence is a `mediumWarning`
+      naming both sides in the `record_generation` and `record_binding` reply, in every
+      goal package while it stands, and in [`jazyk status`](../frontends/cli.md#jazyk-status).
+      While no entity has been generated yet, the record clears the medium instead, and
+      the next session re-decides it with the recorded commands as evidence. Once an
+      entity is generated the medium stands and the warning is the record.

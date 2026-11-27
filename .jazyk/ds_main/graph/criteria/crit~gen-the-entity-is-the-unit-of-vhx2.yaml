@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-entity-is-the-unit-of-vhx2
+requirement: req:gen-the-entity-is-the-unit-of-x2pa
+statement: Given package boundTests describes an existing valid programmatic binding, the worker reuses its requirement and criterion identity, artifact, test kind and exact selector.
+given: Given package boundTests describes an existing valid programmatic binding,
+then: the worker reuses its requirement and criterion identity, artifact, test kind and exact selector.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation
+  quote: |-
+    An existing binding is reused from `boundTests`, including its criterion id,
+    artifact, kind and exact test selector. A suggested test name applies only when
+    no binding exists. Paths are resolved from the package's current deliverable root
+    and source selection. A missing package or a path, identity or reuse refusal
+    requires reloading `begin_generation` before another manifest submission.

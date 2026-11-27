@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-words-s325
+requirement: req:gen-status-words-ps8b
+statement: Given a front end renders detailed requirement status, the detailed response keeps the raw status, its reason and applicable repair.
+given: Given a front end renders detailed requirement status,
+then: the detailed response keeps the raw status, its reason and applicable repair.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-words
+  quote: |-
+    The word is for reading at a glance. The raw status, its reason, and its repair stay
+    available wherever a frontend shows detail (the [LSP](../frontends/lsp.md#capabilities)
+    requirement card, `jazyk test --list`).

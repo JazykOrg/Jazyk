@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-deliverable-jn8c
+requirement: req:gen-the-deliverable-dcfa
+statement: Given a built-in LLM test is recorded and configured document selection is broad, the test file stays under the set's gen/criteria metadata and is not included as document input.
+given: Given a built-in LLM test is recorded and configured document selection is broad,
+then: the test file stays under the set's gen/criteria metadata and is not included as document input.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-deliverable
+  quote: '- The set''s docs patterns select its documentation ([docs settings](../compiler/project-settings.md#docs)). Generation metadata is not documentation: the ledger stays in the out directory, and an `llm` row''s criteria file lives under `<out>/gen/criteria/` when the built-in worker writes it, or under the deliverable when an external worker writes it with its own file tools. The recorded path resolves against both, and a criteria file under the deliverable is never doc input, whatever the glob says.'

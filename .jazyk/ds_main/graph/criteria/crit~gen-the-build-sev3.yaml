@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-build-sev3
+requirement: req:gen-the-build-a5t3
+statement: Given a saved-task build runs from a nested project-relative cwd and has a deliverable-relative promised product, execution uses the task cwd and the verifier resolves the product from the deliverable after collection.
+given: Given a saved-task build runs from a nested project-relative cwd and has a deliverable-relative promised product,
+then: execution uses the task cwd and the verifier resolves the product from the deliverable after collection.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-build
+  quote: |-
+    - A `task:<id>` build follows the saved task's project-relative working directory.
+      Its `produces` paths remain deliverable-relative. Command success alone does not
+      satisfy the build: each promised product must be present after collection.

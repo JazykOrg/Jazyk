@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-the-entity-is-the-unit-of-1gwg
+requirement: req:gen-the-entity-is-the-unit-of-mjy9
+statement: Given an entity has led requirements and an authored transition-derived machine, its single generation goal loads the entity and the available containment, requirement and machine evidence.
+given: Given an entity has led requirements and an authored transition-derived machine,
+then: its single generation goal loads the entity and the available containment, requirement and machine evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation
+  quote: |-
+    Each [entity](../compiler/model/entity.md) is one `generate` goal. The goal's loaded set
+    is the entity in full: its `definition`, `stereotype`, `attributes`, its `parent` and
+    children, its requirements across all documents with their edges, and
+    transitions, its derived relationships, and its state machine when one derives
+    ([the loaded set](../compiler/context.md#the-loaded-set)). Nothing outside the loaded
+    set leaks in, so each goal is small, repeatable, and auditable.

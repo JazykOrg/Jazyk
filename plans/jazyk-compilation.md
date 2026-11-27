@@ -2221,3 +2221,7 @@ Reviewed Reconciler, Requirement and Scheduler in a named scope staged alongside
 ### Generation 1135
 
 Recorded 21 g1134-retained judgments against 32 exact requirements. Checked disjoint staging and current sources after the Requirement review. No pending duplicate or prose correction included. The original sealed roster was preserved. Checkpoint took 16.28 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1136
+
+Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 21 added judgments since the review opened at generation 1134. Added 6 sourced secondary references and 0 exclusions. Preserved all 17,221 prior pair files, authored statements, source records and ledger. Checkpoint took 20.55 s with 0 superseded peer reviews and no conflicts or overwrites.

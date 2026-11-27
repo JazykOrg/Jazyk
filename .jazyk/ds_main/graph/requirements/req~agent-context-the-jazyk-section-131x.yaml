@@ -4,6 +4,7 @@ id: req:agent-context-the-jazyk-section-131x
 statement: The managed agent section identifies Jazyk and its config opt-out, then renders the shared policy with configured document sets. MCP, ACP and Cloud share the policy; on-demand skills and active packages supply scoped procedures and evidence gates.
 entities:
 - ent:agent-context
+- ent:jazyk
 sources:
 - doc: docs/frontends/agent-context.md
   section: /agent-context/the-jazyk-section-of-agents-md

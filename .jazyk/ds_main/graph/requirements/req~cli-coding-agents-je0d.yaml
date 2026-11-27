@@ -4,6 +4,7 @@ id: req:cli-coding-agents-je0d
 statement: The user selects Jazyk in the existing Paseo client. An unreachable daemon gives a reload error; setup starts no inference, removes obsolete IDE preferences after success and installs no LSP adapter.
 entities:
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/coding-agents

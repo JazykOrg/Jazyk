@@ -4,6 +4,7 @@ id: req:agent-workflows-file-paths-xgtv
 statement: Initialization identifies a local or virtual Jazyk project root, independent of the external agent’s shell directory.
 entities:
 - ent:acp-agent
+- ent:jazyk
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/file-paths

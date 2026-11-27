@@ -2825,3 +2825,7 @@ Recorded 62 g1287-b1287-2-ready-wave judgments against 69 exact requirements. Ve
 ### Generation 1289
 
 Merged the duplicate literal-only instruction-file matching rule into the fuller Document Sets statement under `2j37`. Kept the exact quotes from both documents and all three original entity roles. The existing sourced criterion `v9x3` now points to the surviving requirement under its original ID. Preserved 13 survivor judgments and the Agent Context diagram decision byte-for-byte. Exactly six judgments on the absorbed endpoint expired. Verified the redirect and unchanged generation ledger.
+
+### Generation 1290
+
+Recorded 1 g1289-b1289-1-ready-wave judgments against 2 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.99 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

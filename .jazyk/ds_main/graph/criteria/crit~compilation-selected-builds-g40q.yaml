@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-g40q
+requirement: req:compilation-selected-builds-qgfb
+statement: Select the `docs/api` folder. Every set document below that path is selected, using path boundaries to omit documents whose paths only share the initial characters.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: A folder path selects every document of the set under it, at path boundaries.

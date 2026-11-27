@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-rkm2
+requirement: req:compilation-selected-builds-bzb9
+statement: For a document with a selected section, the selected board includes its `place-anchors` goal and the selected section’s `reconcile-section` goal.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: '`place-anchors` on a document with a selected section. - `reconcile-section` on a selected section.'

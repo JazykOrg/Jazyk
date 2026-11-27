@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-jf1k
+requirement: req:compilation-selected-builds-3x6j
+statement: Read a selected build report. Its `selection` records the requested items together with selected goal counts for resolved and remaining work.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: Its report carries `selection` with the items and the counts of selected goals resolved and remaining.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-bq48
+requirement: req:compilation-selected-builds-qz37
+statement: Open a pair judgment with only one endpoint anchored in a selected section. The selected board includes the pair.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: 'A goal on a node anchored in a selected section: a requirement whose `source` points into one, an entity with a mention in one, a criterion of such a requirement, and a node derived (`from`) from any of these. A pair target is in the selection when either member is. This covers `rejudge-pair`, `review-entity`, `retrace`, `conform-instance`, `derive-criteria`, the GC kinds, and the ledger kinds.'

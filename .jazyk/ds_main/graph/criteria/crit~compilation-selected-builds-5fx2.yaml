@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-selected-builds-5fx2
+requirement: req:compilation-selected-builds-gzbv
+statement: Finish all selected work while an unrelated goal remains open. The report is `incomplete`, and the unrelated goal retains its state with readiness `outside the selection`.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: '[Readiness](./reconciler.md#selection) is computed over the selected goals alone. Goals outside the selection keep their state and stay on the board with the readiness `outside the selection`. They count in the verdict as usual, so a selected build that empties its selection reports `incomplete` while other work stays open.'

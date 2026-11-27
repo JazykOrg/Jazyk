@@ -2357,3 +2357,7 @@ Recorded 27 g1167-compatible judgments against 35 exact requirements. Held the d
 ### Generation 1169
 
 Consolidated the two IDE-facing ACP proxy requirements under the fuller CLI contract. Preserved both exact quotes and the ACP Agent, GUI and Jazyk associations. Rewired Build’s word-match exclusion to the keeper because exposing build status does not give this requirement Build ownership. Expired 15 absorbed-endpoint judgments and 4 affected review records while preserving 17,718 remaining pair shards and all lookalike verdicts. Checkpoint took 20.98 s.
+
+### Generation 1170
+
+Recorded 10 g1169-ready-wave judgments against 13 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.68 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

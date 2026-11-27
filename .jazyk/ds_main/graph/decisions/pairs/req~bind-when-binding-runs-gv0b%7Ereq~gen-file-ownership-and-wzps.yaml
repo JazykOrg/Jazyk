@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-when-binding-runs-gv0b~req:gen-file-ownership-and-wzps
+verdict: consistent
+statements:
+  req:bind-when-binding-runs-gv0b: 0d5911c26d29c656
+  req:gen-file-ownership-and-wzps: 371d89143aa1eb66

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-verdict-means-gtyy~req:gen-file-ownership-and-hg7a
+verdict: consistent
+statements:
+  req:bind-what-the-verdict-means-gtyy: 0ea98c146d552d1c
+  req:gen-file-ownership-and-hg7a: cb5b01e7815ad964

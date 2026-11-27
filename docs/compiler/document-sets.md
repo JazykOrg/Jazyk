@@ -45,10 +45,9 @@ paths resolve from the project folder. Machine settings stay in
 - Model resolution keeps CLI → environment → set → project → global → default.
   Secrets remain outside committed configuration.
 
-The example uses the minimum keys. The schema must also retain existing generation,
-lint, handler, executor, and workflow capabilities under a resolved set. For this
-release the deliverable root is the project folder; `source` selects its allowed
-paths. An empty source selection disables bind/generate/verify work. Choosing
+The example uses the minimum keys. A resolved set retains generation, lint, executor,
+and workflow settings. The schema reserves the planned custom handler configuration.
+The deliverable root is the project folder. `source` selects its allowed paths. An empty source selection disables bind/generate/verify work. Choosing
 source does not release generation. Existing manual workflow gates still apply.
 The old `[gen] deliverable` and `code` path settings are replaced by `source`.
 `[gen] worker` remains. Required manifests or support files outside selected paths

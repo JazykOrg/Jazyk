@@ -2057,3 +2057,7 @@ Merged the corrected overview into the matching renderer contract, preserving ex
 ### Generation 1094
 
 Limited the caps gate statement to the led-requirements count named in its exact source. The original requirement, ordered source and entity roles are retained. Exactly 10 dependent pair decisions expired. The distinct machine-state structural gate gap was reported to the Feedback agent.
+
+### Generation 1095
+
+Recorded 24 current comparison cohort 1 judgments against 27 exact requirements. Rechecked promoted neighbors after source-preserving merges and restored coverage. Exact justification length preflight matched the completion gate. The original sealed roster was preserved. Checkpoint took 16.64 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

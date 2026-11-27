@@ -4,15 +4,22 @@ use super::*;
 pub(super) struct Redo {
     pub store: Store,
     pub entry: JournalEntry,
+    #[serde(default)]
+    pub sync: super::sync::DocSync,
 }
 pub(super) fn redo_path(out: &Path) -> PathBuf {
     out.join("local/pending-commit.json")
 }
 impl Store {
-    pub(super) fn prepare_redo(&self, entry: &JournalEntry) -> Result<(), String> {
+    pub(super) fn prepare_redo(
+        &self,
+        entry: &JournalEntry,
+        sync: &super::sync::DocSync,
+    ) -> Result<(), String> {
         let redo = Redo {
             store: self.clone(),
             entry: entry.clone(),
+            sync: sync.clone(),
         };
         let bytes = serde_json::to_vec(&redo).map_err(|e| e.to_string())?;
         write_atomic(&redo_path(&self.out), &bytes).map_err(|e| e.to_string())?;
@@ -40,9 +47,14 @@ impl Store {
         if read_generation(out) > redo.store.status.generation {
             return Err("pending commit precedes current store; retain for inspection".into());
         }
+        let _marker = CommitMarker::begin(out);
         redo.store.load_errors.clear();
+        for entry in &redo.sync.entries {
+            redo.store.write_journal(entry);
+        }
         redo.store.write_journal(&redo.entry);
-        redo.store.persist();
+        redo.store
+            .persist_retiring_sources(&redo.sync.retired_sources)?;
         redo.store.verify_publication()?;
         if read_generation(out) != redo.store.status.generation {
             return Err("pending commit save failed; retry recovery".into());

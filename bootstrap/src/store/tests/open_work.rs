@@ -108,6 +108,97 @@ fn stale_changesets_merge_fields_and_overwrites_keep_prior_attribution() {
 }
 
 #[test]
+fn transactional_source_sync_replays_source_retirement_and_edits() {
+    let parse = |text| (hash_hex(text), crate::md::parse_sections(text));
+    let kept = "docs/keep.md";
+    let retired = "docs/old.md";
+    let new_text = "# Keep\n\nThe stock card shows its total and timestamp.\n";
+    let initial = BTreeMap::from([
+        (
+            kept.into(),
+            parse("# Keep\n\nThe stock card shows its total.\n"),
+        ),
+        (
+            retired.into(),
+            parse("# Old\n\nA return shows its order identifier.\n"),
+        ),
+    ]);
+    let next = BTreeMap::from([(kept.into(), parse(new_text))]);
+    for interrupted in [false, true] {
+        let mut store = Store {
+            out: tmp(),
+            ..Default::default()
+        };
+        store.sync_docs(&initial);
+        let intake_generation = store.status.generation + 1;
+        let retired_file = crate::layout::source_file(&store.out, retired);
+        let kept_file = crate::layout::source_file(&store.out, kept);
+        let rejected = store.apply_with_docs(
+            vec![Op::DeleteRequirement {
+                id: "req:missing".into(),
+                reason: "Attempt an invalid edit.".into(),
+            }],
+            &Commit::store("session"),
+            &next,
+        );
+        assert!(!rejected.skipped.is_empty());
+        assert!(crate::vfs::exists(&retired_file));
+        assert_eq!(read_generation(&store.out) + 1, intake_generation);
+        if interrupted {
+            let sync = store.sync_docs_for_commit(&next);
+            assert_eq!(sync.retired_sources, [retired]);
+            assert!(crate::vfs::exists(&retired_file));
+            assert!(!String::from_utf8(crate::vfs::read(&kept_file).unwrap())
+                .unwrap()
+                .contains("timestamp"));
+            // Interrupt after the redo image is durable, before any source write
+            // or intake journal entry has landed.
+            store.status.generation += 1;
+            let build = format!("g{}", store.status.generation);
+            let entry = store.journal_entry(&build, &Commit::store("session"), Vec::new());
+            store.prepare_redo(&entry, &sync).unwrap();
+            assert!(!crate::vfs::exists(&store.journal_path(intake_generation)));
+        } else {
+            let report = store.apply_with_docs(
+                Vec::new(),
+                &Commit {
+                    work_id: Some("w-retire-source".into()),
+                    ..Commit::session(Vec::new(), 1, None)
+                },
+                &next,
+            );
+            assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+        }
+
+        let reloaded = Store::load(&store.out);
+        assert!(
+            reloaded.load_errors.is_empty(),
+            "{:?}",
+            reloaded.load_errors
+        );
+        assert!(!crate::vfs::exists(&crate::store::recovery::redo_path(
+            &store.out
+        )));
+        assert!(!crate::vfs::exists(&retired_file));
+        assert!(!reloaded.docs.contains_key(retired));
+        assert!(reloaded.docs[kept].sections["/keep"]
+            .raw
+            .contains("timestamp"));
+        let edit: JournalEntry = yaml_to(&store.journal_path(intake_generation)).unwrap();
+        assert_eq!(edit.kind, "edit");
+        assert!(edit
+            .mutations
+            .iter()
+            .any(|m| { m["op"] == CHANGE_SECTION_REMOVED && m["doc"] == retired }));
+        assert!(edit
+            .mutations
+            .iter()
+            .any(|m| { m["op"] == CHANGE_SECTION_DIRTY && m["doc"] == kept }));
+        assert!(reloaded.verify_publication().is_ok());
+    }
+}
+
+#[test]
 fn pending_graph_redo_recovers_partial_shards_and_journal_receipt() {
     let out = own_dir("open-work-redo");
     let mut s = Store {
@@ -130,7 +221,7 @@ fn pending_graph_redo_recovers_partial_shards_and_journal_receipt() {
         report.generation,
     )
     .unwrap();
-    s.prepare_redo(&entry).unwrap();
+    s.prepare_redo(&entry, &Default::default()).unwrap();
     let node = out.join("graph/entities/ent~order.yaml");
     crate::vfs::remove_file(node).unwrap();
     let restored = Store::load(&out);

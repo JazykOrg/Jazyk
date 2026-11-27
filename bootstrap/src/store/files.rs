@@ -1280,26 +1280,48 @@ impl Store {
     // outside this module `write_status` is the only way to write.
     // Mirrors docs/compiler/graph.md#writes-and-unreadable-files and #node-files.
     pub(super) fn save(&self) {
+        if let Err(error) = self.save_retiring_sources(&[]) {
+            eprintln!("[jazyk] error: {error}");
+        }
+    }
+
+    fn save_retiring_sources(&self, retired_sources: &[String]) -> Result<(), String> {
         if let Some(why) = self.unreadable() {
-            eprintln!(
-                "[jazyk] error: refusing to write {}: {}",
-                self.out.display(),
-                why
-            );
-            return;
+            return Err(format!("refusing to write {}: {why}", self.out.display()));
+        }
+        for doc in retired_sources {
+            if doc.is_empty()
+                || doc.contains('\\')
+                || Path::new(doc)
+                    .components()
+                    .any(|c| !matches!(c, std::path::Component::Normal(_)))
+                || self.docs.contains_key(doc)
+            {
+                return Err(format!("invalid retired source path: {doc}"));
+            }
         }
         let _marker = CommitMarker::begin(&self.out);
         let alignment = crate::layout::alignment_file(&self.out);
         // Write the protection before advancing the canonical source trees. An
         // empty file supersedes local proposals left by a different checkout.
         if !self.status.alignment.is_empty() || alignment.vexists() {
-            if let Err(error) = write_yaml(&alignment, &self.status.alignment) {
-                report_write(&alignment, Err(error));
-                return;
+            write_yaml(&alignment, &self.status.alignment)
+                .map_err(|error| format!("cannot write alignment {}: {error}", alignment.display()))?;
+        }
+        for doc in retired_sources {
+            let path = crate::layout::source_file(&self.out, doc);
+            if let Err(e) = crate::vfs::remove_file(&path) {
+                if e.kind() != std::io::ErrorKind::NotFound {
+                    return Err(format!("cannot retire source {}: {e}", path.display()));
+                }
+            }
+            if let Some(parent) = path.parent() {
+                TOUCHED_DIRS.with(|dirs| dirs.borrow_mut().insert(parent.to_path_buf()));
             }
         }
         self.save_nodes();
         self.save_status_files();
+        Ok(())
     }
 
     // A test's seed of a store on disk, written as a commit writes it.
@@ -1503,12 +1525,21 @@ impl Store {
     }
 
     pub(super) fn persist(&mut self) {
+        if let Err(error) = self.persist_retiring_sources(&[]) {
+            eprintln!("[jazyk] error: {error}");
+        }
+    }
+
+    pub(super) fn persist_retiring_sources(
+        &mut self,
+        retired_sources: &[String],
+    ) -> Result<(), String> {
         let roots = self.status.roots.clone();
         normalize_mentions(&mut self.graph, &self.docs, &roots, false);
         if self.unreadable().is_none() {
             self.project_decisions();
         }
-        self.save();
+        self.save_retiring_sources(retired_sources)
     }
 }
 

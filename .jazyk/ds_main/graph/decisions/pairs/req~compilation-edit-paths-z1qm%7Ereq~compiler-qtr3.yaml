@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-edit-paths-z1qm~req:compiler-qtr3
+verdict: consistent
+statements:
+  req:compilation-edit-paths-z1qm: 6aa53dc9b1e244d6
+  req:compiler-qtr3: 76f021ecc219e49e

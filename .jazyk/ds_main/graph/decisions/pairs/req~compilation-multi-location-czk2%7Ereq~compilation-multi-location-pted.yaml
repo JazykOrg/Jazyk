@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-multi-location-czk2~req:compilation-multi-location-pted
+verdict: consistent
+statements:
+  req:compilation-multi-location-czk2: d3da83beffea9cf5
+  req:compilation-multi-location-pted: bfd30819722b687c

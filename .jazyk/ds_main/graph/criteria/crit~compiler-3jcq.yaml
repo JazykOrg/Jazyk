@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-3jcq
+requirement: req:compiler-pk3j
+statement: Finish with no open or failed mandatory goals and a recorded diagnostic. The build can converge while retaining diagnostic counts in the verdict.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: A build is converged when no mandatory goal is open or failed. The build reports diagnostics alongside the verdict.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-5qm6
+requirement: req:compiler-build-lifecycle-yhyv
+statement: Commit a change opening a related local goal. The board rederives, and follow-up work can join a local pack when its context fits.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: The board re-derives. Goals a commit opened join the running session when they fit its locality and budget, or wait for a later one.

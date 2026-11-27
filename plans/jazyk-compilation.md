@@ -2993,3 +2993,7 @@ Consolidated the duplicated public download inventory into `req:site-native-down
 ### VS Code document-set commands
 
 The existing Language Server commands already use shared preview and revision-checked save. The VS Code picker now uses the server's project root, escapes literal pattern characters, checks containment including symlinks, and sends the chosen role explicitly. Its compile picker lists individual set IDs, matching the server contract. TypeScript checked against locked dependencies, and mocked command tests exercised selection, ordering, cancellation, escaped filenames, and compile dispatch. A standalone pinned globset check confirmed exact escaping. Standard LSP file-operation code actions still need generic client confirmation. The special matcher for agent instruction files still needs to recognize escaped literal patterns.
+
+### Generation 1333
+
+Recorded 8 g1332-b1332-1-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.14 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

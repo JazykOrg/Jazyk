@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-agents-44v8~req:agent-workflows-transport-parity-e6td
+verdict: consistent
+statements:
+  req:acp-agents-44v8: d823fbb94c5222c7
+  req:agent-workflows-transport-parity-e6td: 2afa88954b871ae9

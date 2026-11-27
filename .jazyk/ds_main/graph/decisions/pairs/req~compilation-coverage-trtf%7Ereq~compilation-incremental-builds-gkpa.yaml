@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-coverage-trtf~req:compilation-incremental-builds-gkpa
+verdict: consistent
+statements:
+  req:compilation-coverage-trtf: 1c14294f8e805cef
+  req:compilation-incremental-builds-gkpa: 8fd1e9690ad28db7

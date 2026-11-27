@@ -1961,3 +1961,7 @@ Reconciled docs/compiler/goals/bind.md#/the-bind-goal/created-when using existin
 ### Generation 1069
 
 Reconciled docs/compiler/tools.md#/tools/binding-tools using existing requirement IDs and exact sources. Restored exact section coverage. Revised 0 statement and expired 0 statement-dependent judgments. Preserved every other pair shard and the ledger.
+
+### Generation 1070
+
+Recorded 44 post-Binding comparison cohort 1 judgments against 39 exact requirements. Revalidated offline judgments from four workers against the reopened Tier 2 frontier after Binding reconciliation. All endpoint source quotes and statements matched. The original sealed roster was preserved. Checkpoint took 17.31 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

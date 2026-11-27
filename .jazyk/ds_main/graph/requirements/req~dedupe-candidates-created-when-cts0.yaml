@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-created-when-cts0
 statement: Derive lookalike changes at name-index candidate threshold when no remembered verdict or distinct_from evidence already separates the pair. Do not store the goal.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/created-when

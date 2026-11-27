@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-ps10
 statement: Dedupe candidates is a cross-document optional GC judgment per sorted entity pair. Compare full evidence, merge identical concepts or retain separation and remember unchanged verdicts. Review-entity handles a changed entity’s own judgments.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal

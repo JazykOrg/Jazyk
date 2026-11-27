@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-verdicts-are-dxb8
 statement: Keep a persisted lookalike separate decision containing pair score from the committing graph, so no-op rebuilds do not reask. A merge deletes one endpoint and needs no decision.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/created-when/verdicts-are-remembered

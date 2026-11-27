@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-gate-cbbp
 statement: Completion evidence merged or separate can be bare or verdict object. Merged needs staged pair merge with reason; rewire references, aliases, mentions, attributes and redirects, refusing cycles.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/gate

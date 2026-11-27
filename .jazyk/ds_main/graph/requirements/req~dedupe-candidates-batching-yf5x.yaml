@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-batching-yf5x
 statement: Batch pairs sharing entities to settle common survivors together. Preview the merge-opened survivor review so it can join by locality.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/created-when/batching

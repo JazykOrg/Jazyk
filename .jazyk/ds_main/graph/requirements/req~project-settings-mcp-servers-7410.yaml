@@ -3,6 +3,7 @@
 id: req:project-settings-mcp-servers-7410
 statement: Embedded conversations load configured MCP alongside project .mcp.json and user config. Project entries require project trust.
 entities:
+- ent:agent-context
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

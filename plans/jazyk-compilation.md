@@ -2697,3 +2697,7 @@ Recorded 48 g1253-ready-wave judgments against 54 exact requirements. Verified t
 ### Generation 1255
 
 Recorded 3 g1254-ready-wave judgments against 4 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.89 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1256
+
+Transferred 13 Dedupe goal obligations to Garbage Collection Goal, two native binary-reader obligations to Parser, and two configuration obligations to Agent Context. Verified all 17 exact statements and quotes, and preserved every prior pair verdict. Jazyk now leads 274 requirements. The root cap stays open. The writer carried 15 retired source projections, tracked for exact retraction.

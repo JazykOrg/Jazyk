@@ -3,6 +3,7 @@
 id: req:project-settings-agents-gd7p
 statement: Agents block defaults true and manages Jazyk AGENTS text and CLAUDE/GEMINI imports. Its false value is the sole opt-out and preserves existing text. Deletions are repaired when enabled.
 entities:
+- ent:agent-context
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

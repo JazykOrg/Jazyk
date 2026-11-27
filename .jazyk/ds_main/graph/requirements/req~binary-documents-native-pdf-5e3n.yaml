@@ -3,7 +3,7 @@
 id: req:binary-documents-native-pdf-5e3n
 statement: Resolve native PDFium from JAZYK_PDFIUM or adjacent lib and system paths. Report actionable reader error if missing. Native PDFium is independent of browser WASM PDFium.
 entities:
-- ent:jazyk
+- ent:parser
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents/native-pdf-runtime

@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-tools-fd7e
 statement: Dedupe toolset includes graph and goal tools plus merge, entity update, duplicate diagnostic and feedback. No requirement edits or deletions; survivor review handles statements.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/tools

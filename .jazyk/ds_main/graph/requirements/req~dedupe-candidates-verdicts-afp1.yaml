@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-verdicts-afp1
 statement: Merge only one concept, keeping stronger ID and preserving absorbed aliases and facts. Separate roles, parts, states, instances, distinct parents and named scopes supported by documents. Do not invent scope or containment.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md
   section: /the-dedupe-candidates-goal/what-the-model-sees/verdicts

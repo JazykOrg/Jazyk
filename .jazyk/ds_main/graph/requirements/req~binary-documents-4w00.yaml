@@ -3,7 +3,7 @@
 id: req:binary-documents-4w00
 statement: DOCX projection includes body paragraphs and table cells. PDFium extracts text and page rectangles. Proof excludes headers, notes, numbering, tracked revisions, OCR and complex PDF reading order.
 entities:
-- ent:jazyk
+- ent:parser
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents

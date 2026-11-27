@@ -3,7 +3,7 @@
 id: req:dedupe-candidates-gate-ysdf
 statement: Separate needs no staged merge and specific justification. For real doubt, file duplicate diagnostic; aliases may be updated without merge. Done applies ordinary validation and opens review for a changed survivor.
 entities:
-- ent:jazyk
+- ent:garbage-collection-goal
 - ent:diagnostic
 sources:
 - doc: docs/compiler/goals/dedupe-candidates.md

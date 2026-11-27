@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:curate-view-gate-3shm~req:split-view-linking-sub-views-yynv
-verdict: consistent
-statements:
-  req:curate-view-gate-3shm: 0bda330e29571bc0
-  req:split-view-linking-sub-views-yynv: c837ad0493bbfa3e

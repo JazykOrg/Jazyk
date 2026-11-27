@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:split-view-linking-sub-views-yynv
-statement: Link a structural child through collapse of its query parent or ancestor and render navigation on collapsed node. Link flow phases through ordered overview and coarse first-phase-step members; object/deployment can link by exclusion notes naming child ID.
+statement: Link a structural child through collapse of its query parent or ancestor. A rendered collapsed node links to its entity card, whose Inside section shows the authored diagram for that level when present. Link flow phases through ordered overview and coarse first-phase-step members. Object and deployment views may link moved members by exclusion notes naming the child ID.
 entities:
 - ent:diagram
 - ent:jazyk

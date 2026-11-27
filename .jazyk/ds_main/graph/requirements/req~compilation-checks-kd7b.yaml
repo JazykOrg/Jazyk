@@ -5,6 +5,7 @@ statement: Deterministic checks lint the whole graph at build end and on jazyk c
 entities:
 - ent:deterministic-checks
 - ent:diagnostic
+- ent:build
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks

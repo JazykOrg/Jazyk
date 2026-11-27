@@ -3677,3 +3677,7 @@ Recorded 56 build-structure-judgments-1 judgments against 76 exact requirements.
 ### Generation 1501
 
 Recorded 48 build-structure-judgments-2 judgments against 71 exact requirements. Verified the full current scope and every exact endpoint source. The comparisons distinguish the moved responsibilities and their independent observable obligations. Shared prose was compared with each requirement’s existing criterion. The original sealed roster was preserved. Checkpoint took 19.96 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1502
+
+Reviewed Build, Deterministic Checks and Build Verdict. Added only eight evidence-backed secondary roles to six requirements. The explicit lifecycle, scheduling, and count links preserve the existing lead role, statements, criterion IDs, and quotes. Build Selection remains separate. Both derived child ratifications remain open. Publication took 48.12 s with zero overwrites or conflict notices.

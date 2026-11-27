@@ -5,6 +5,7 @@ statement: A build converges when no mandatory goal remains open or failed. Diag
 entities:
 - ent:build-verdict
 - ent:diagnostic
+- ent:build
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler

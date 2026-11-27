@@ -5,6 +5,8 @@ statement: The build runs deterministic checks before its verdict. Checks file d
 entities:
 - ent:build-verdict
 - ent:diagnostic
+- ent:build
+- ent:deterministic-checks
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

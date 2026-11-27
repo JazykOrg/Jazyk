@@ -5,6 +5,8 @@ statement: When work is no longer ready, checks and docsgen run before the verdi
 entities:
 - ent:build-verdict
 - ent:documentation-generation
+- ent:build
+- ent:deterministic-checks
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/build-lifecycle

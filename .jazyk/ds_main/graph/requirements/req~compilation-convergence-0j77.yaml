@@ -5,6 +5,7 @@ statement: Budget exhaustion preserves open and parked work for the next build, 
 entities:
 - ent:build-verdict
 - ent:session
+- ent:build
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

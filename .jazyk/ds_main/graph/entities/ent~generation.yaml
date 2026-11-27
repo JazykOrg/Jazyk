@@ -2,6 +2,12 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:generation
 name: Generation
+not_about:
+- req:answer-reply-rk5h
+- req:answer-tools-hbz5
+- req:benchmark-agent-run-benchmarks-1wh9
+- req:benchmark-graded-skills-e15f
+- req:benchmark-report-mwz7
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

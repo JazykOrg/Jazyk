@@ -4,6 +4,7 @@ id: req:context-policy-bjym
 statement: Entity loads present identity, attributes, limits, mentions, requirements, relationships, containing views and a state-machine summary where applicable.
 entities:
 - ent:loaded-set
+- ent:entity
 sources:
 - doc: docs/compiler/context.md
   section: /context/policy

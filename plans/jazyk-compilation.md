@@ -2157,3 +2157,7 @@ Reconciled 1 corrected CLI verification sections using the existing requirement 
 ### Generation 1119
 
 Recorded 38 late separate contract judgments against 43 exact requirements. Verified current statement, ordered source and fact fingerprints after both documentation repairs. The concurrent Entity and Generation writes use disjoint endpoints. The original sealed roster was preserved. Checkpoint took 16.32 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1120
+
+Reviewed Entity and Generation in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 38 added judgments since the review opened at generation 1118. Added 2 sourced secondary references and 10 exclusions. Preserved all 17,037 prior pair files, authored statements, source records and ledger. Checkpoint took 20.57 s with 0 superseded peer reviews and no conflicts or overwrites.

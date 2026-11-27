@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-view-tools-8dmc
+requirement: req:tools-view-tools-p7er
+statement: View updates replace named fields and preserve omitted fields. Empty members clears a replacement except when a nonempty delta is supplied; nonempty replacement conflicts with delta and exclusion clearing precedes additions.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `update_view({id, title?, members?, add_members?, remove_members?, query?,
+      collapse?, exclude?, clear_excluded?, purpose?, description?, area?, relationships?, labels?,
+      notes?, groups?, layout?, fragments?, links?, reasoning})` edits the authored
+      definition. Empty lists clear collections. An empty `members` with a nonempty
+      `add_members` or `remove_members` counts as omitted. A nonempty `members` with
+      either nonempty delta is refused. `clear_excluded: true` clears prior exclusions
+      before applying `exclude`, so an empty list can remove all exclusions. Omitted
+      fields remain unchanged.

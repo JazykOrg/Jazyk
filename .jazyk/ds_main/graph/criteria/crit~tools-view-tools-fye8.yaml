@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-view-tools-fye8
+requirement: req:tools-view-tools-fhhm
+statement: Deleting an authored view removes its definition and render without deleting semantic nodes or automatically recreating the view.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/view-tools
+  quote: |-
+    `delete_view({id, reason})` deletes the definition and its rendering, never its
+      semantic facts. No recomputation recreates it.

@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-0k59
+requirement: req:tools-write-tools-58tg
+statement: An entity edit retains ID while supporting alias changes, removal of parent, or individual named attributes. Parent validation occurs on write and composition mismatch is checked independently.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?})`:
+      a rename keeps the id. `add_aliases` records a wording; `remove_aliases` takes one
+      back, so a session repairs an alias it judged unsupported instead of leaving an
+      invented wording in the graph. `remove_parent: true` takes the entity out of the
+      containment tree: the judgment skill keeps a generic rule-carrier (Department beside
+      Operations, Sales, Finance) parentless, and a session that had set one could not
+      undo it, since the contract forbids an empty string as a value. `attributes` upserts by name; attributes not named
+      stand.
+      `parent` obeys the same gates as on create. No gate compares `parent` with committed
+      `composition` edges: composition consistency is the `containment-mismatch`
+      [check](./compilation.md#checks).

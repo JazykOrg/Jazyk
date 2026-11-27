@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-byz1
+requirement: req:tools-write-tools-85gv
+statement: Requirement revisions retain ID and replace supplied fields as complete values. Graph-only changes keep existing quotes; source replacement needs a section and exact quote, and abstraction swaps only its intended entity.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `update_requirement({id, statement?, entities?, edges?, transition?, section?, quote?})`:
+      a revision keeps the id. A field given replaces the stored one whole. `section` plus
+      `quote` re-anchor the provenance; the quote must locate verbatim in the section.
+      This is the path for a stale anchor whose statement changed meaning: new
+      `statement`, new `quote`, same id. Omitting both leaves the anchor untouched, which
+      is what a call that only adds an entity reference or declares `edges` wants. Passing
+      the `statement` as the `quote` is the common miscall, so every rejection on
+      `section` or `quote` names the requirement's existing anchor and says to drop the
+      two fields when only `entities`, `edges`, `transition` were meant to
+      change. Under an [`abstract-entity`](./goals/abstract-entity.md) goal a re-point is
+      a swap: `entities` may replace the goal's target with a sub-entity and never drops
+      another entity the statement names (`entities-dropped`); the refusal carries the
+      list to send, the stored entities with the target swapped for the sub-entity.

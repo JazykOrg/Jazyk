@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-crav
+requirement: req:tools-write-tools-yk8h
+statement: Orphaning retains a stale anchor while its section exists. Sweep removes an unprotected vanished location, preserves independent evidence or other live sources, and prunes vanished mention anchors.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor
+      on its old document while that section still exists, for the
+      [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or
+      delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source
+      location once no pending placement protects it. It records `requirement-deleted`
+      only when no other source or independent provenance remains. The sweep also
+      prunes vanished mention anchors. Same `id` rule.

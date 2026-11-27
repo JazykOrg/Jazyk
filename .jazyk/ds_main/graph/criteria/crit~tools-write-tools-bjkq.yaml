@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-write-tools-bjkq
+requirement: req:tools-write-tools-vahe
+statement: A new requirement has one exact quote or derivation and a stable minted ID. Equivalent normalized statements in the same provenance scope resolve across both committed and staged facts.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/write-tools
+  quote: |-
+    `upsert_requirement({statement, entities, section?, quote?, provenance?, edges?, transition?})`:
+      the store mints the id; any id supplied is ignored. Exactly one of `section` plus
+      `quote` (the source) or `provenance: {derived: {from, reasoning}}` is required.
+      Idempotency comes from the natural key (the source section plus the
+      punctuation-insensitive `statement`; a derived requirement keys on the statement
+      within its `from` set), resolved the moment the call is staged, against the store and
+      the session's own staged statements alike
+      ([identity](./model/requirement.md#identity)).

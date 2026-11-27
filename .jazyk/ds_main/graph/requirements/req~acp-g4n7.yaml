@@ -3,9 +3,10 @@
 id: req:acp-g4n7
 statement: Jazyk bridges the ACP client in an IDE or its GUI with a configured ACP coding agent or its embedded agent.
 entities:
-- ent:jazyk
+- ent:frontends
 - ent:acp-agent
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp

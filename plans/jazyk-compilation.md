@@ -2969,3 +2969,7 @@ Recorded 13 g1325-b1325-2-ready-wave judgments against 14 exact requirements. Ve
 ### Generation 1327
 
 Reviewed ent:document-set, ent:jazyk, ent:language-server after transferring sourced Document Set and Language Server ownership. Added 0 exact secondary roles and recorded 1 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s). The Language Server audit confirmed typed set commands and shared revision-checked edit paths. Standard file-operation code actions remain a documented implementation gap. The VS Code all-dirty picker and workspace-relative selection also need repair. Generic client preview and confirmation for file code actions need a design decision.
+
+### Generation 1328
+
+Placed the exact bridge, release, cancellation settings and human goal duties with their already established subjects. Compile Goal reaches its hard limit of 80 leads. Transferred 8 responsibilities. ent:compile-goal 78→80, ent:decompilation 25→26, ent:frontends 2→3, ent:jazyk 219→211, ent:native-distribution 35→36, ent:public-site 30→31, ent:scheduler 15→16, ent:task-execution 34→35. All statements and exact quotes are preserved. The root cap stays open. The writer carried 5 retired source projections, tracked for exact retraction.

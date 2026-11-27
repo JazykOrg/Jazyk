@@ -3,7 +3,7 @@
 id: req:control-plane-modes-and-releases-tz69
 statement: Decompile scopes are approved outside the board by an explicit command or GUI action, and the submitted draft consumes that scope’s approval.
 entities:
-- ent:jazyk
+- ent:decompilation
 - ent:gui
 sources:
 - doc: docs/compiler/control-plane.md

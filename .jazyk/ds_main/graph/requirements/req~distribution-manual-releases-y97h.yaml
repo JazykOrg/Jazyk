@@ -3,6 +3,7 @@
 id: req:distribution-manual-releases-y97h
 statement: The site lists npm commands, latest stable named platform downloads, checksums and release history. Stable releases advance latest URLs and site deploys independently.
 entities:
+- ent:public-site
 - ent:jazyk
 sources:
 - doc: docs/frontends/distribution.md

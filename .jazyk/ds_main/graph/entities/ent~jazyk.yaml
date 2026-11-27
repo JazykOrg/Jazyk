@@ -56,3 +56,18 @@ mentions:
 - doc: docs/main.md
   section: /jazyk
   quote: '[jazyk.org](https://jazyk.org)'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: Decompile drafts stay outside the board and are gated until `released.decompile` names their scope. `jazyk decompile` and the GUI's decompile action record it; a submitted draft covering a scope consumes it ([decompilation](../consumers/decompile.md#triggering)).
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/gate
+  quote: 'A human answer lands on the diagnostic: an option chosen, or freeform text ([answers](../model/diagnostic.md#answers)). The `answer` journal entry ([journal](../graph.md#journal)) records the goal under `resolved_goals` with the chosen option''s label, or the first line of the freeform reply, as its justification. Recording a human answer removes the goal. Resolving a lapsed diagnostic without an answer also removes the goal. No goal batch carries `answer`, so `mark_goal_done` cannot complete it. `answer_diagnostic` is available in chat outside goal toolsets.'
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/on-status-surfaces
+  quote: 'The verdict counts it: `converged, 2 blocked` or `incomplete: ... 2 blocked ...` ([convergence](../compilation.md#convergence)). Blocked goals never block convergence; they ride as counts. - `jazyk compile` prints `N blocked` in its board summary line; the session prompt''s `## Project` block counts goals blocked on human answers; `jazyk status` shows the board counts; `jazyk watch` prints one line when the goal opens and one when it resolves; `jazyk explain g:answer:diag:<rule>-<hash>` prints which commit filed the prompt, the question with its options, and where to answer ([CLI](../../frontends/cli.md#jazyk-explain)).'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: '`max_sessions`: how many sessions of this profile one build runs at once ([concurrent work](./control-plane.md#concurrent-work)). On `[acp]` it sets the default for every profile. Default 4, and 1 for `embedded` when the LLM base URL is a loopback address (a local model serves one request well at a time). The first value found wins: the profile''s project table, its global table, the project `[acp]`, the global `[acp]`, the default. A value below 1 counts as 1. A build in a browser tab or the hosted runtime runs one session at a time ([scheduling](./reconciler.md#scheduling)).'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/tasks
+  quote: The project-level `[[tasks]]` list defines finite command execution. See [task execution](task-runtime.md) for fields, file globs, and host limits.

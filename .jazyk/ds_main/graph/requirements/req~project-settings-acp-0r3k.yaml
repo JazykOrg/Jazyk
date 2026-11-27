@@ -3,7 +3,7 @@
 id: req:project-settings-acp-0r3k
 statement: max_sessions resolves named project profile, named global profile, project ACP, global ACP, then default. Clamp to one minimum. Default four, with embedded loopback and browser/hosted sessions using one.
 entities:
-- ent:jazyk
+- ent:scheduler
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/acp

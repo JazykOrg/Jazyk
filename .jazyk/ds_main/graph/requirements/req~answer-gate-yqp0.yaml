@@ -3,7 +3,7 @@
 id: req:answer-gate-yqp0
 statement: A human option or freeform reply removes the Answer goal and journals its label or first line as justification. An eligible lapsed diagnostic can resolve without recording an answer, which also removes the goal. No goal batch carries Answer or completes it with mark_goal_done. Chat exposes answer_diagnostic outside goal toolsets.
 entities:
-- ent:jazyk
+- ent:compile-goal
 - ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md

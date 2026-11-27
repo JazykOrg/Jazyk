@@ -3713,3 +3713,7 @@ Recorded 58 structural-data-and-benchmark-1 judgments against 82 exact requireme
 ### Generation 1513
 
 Recorded 14 structural-data-and-benchmark-2 judgments against 24 exact requirements. All endpoint hashes and exact sources were verified after the disjoint scopes committed. The comparisons preserve benchmark harness distinctions and sourced semantics for graph data. The original sealed roster was preserved. Checkpoint took 22.12 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1514
+
+Reviewed five exact entity scopes and kept Benchmark case format separate from the Benchmark execution and evaluation concept. Added the exact secondary Benchmark role on catalog goal-kind coverage. The pre-existing lead, statement, source and criterion were preserved. Derived child ratifications remain open. The checkpoint took 26.29 s and changed only the verified review and reference records.

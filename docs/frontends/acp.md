@@ -598,11 +598,12 @@ Setup and configuration are chat tools too, routed through the same edit delegat
 
 ### Questions in chat
 
-Open diagnostics that carry a [prompt](../compiler/model/diagnostic.md#prompts) are
-the project's standing questions, and a chat session is where they get asked. Each
-one is a blocked goal on the board (an [`answer`](../compiler/goals/answer.md) goal,
-or a [`ratify`](../compiler/goals/ratify.md) goal for a ratification proposal), so
-the build's verdict counts them until they are answered:
+Chat surfaces the project's standing questions. An eligible prompted diagnostic
+opens a human-blocked [`answer`](../compiler/goals/answer.md#created-when) goal.
+A ratification proposal has its own [`ratify`](../compiler/goals/ratify.md) goal.
+The build's verdict counts these goals while they are blocked. A person supplies
+the answer. An `answer` goal whose underlying condition lapses leaves the board
+without an answer.
 
 - On session start, when open prompted diagnostics exist, jazyk sends one summary
   message into the session (count and the top questions with their options), so

@@ -2229,3 +2229,7 @@ Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Veri
 ### Generation 1137
 
 Consolidated three exact restatements for untouched drafts, atomic ratification acceptance, and vanished quote cleanup. Preserved all sources, appended the original affected entity roles, and made the diagnostic resolution and goal closure explicit in the ratification keeper. The sweep keeper retains separate alignment and criterion duties. Added redirects for retired IDs. Expired 32 absorbed-endpoint judgments and 7 affected review records while preserving 17,189 remaining pair shards and all lookalike verdicts. Checkpoint took 23.59 s.
+
+### ACP standing question counts
+
+Aligned the ACP summary with Answer and Ratify derivation. The build counts eligible human-blocked goals while they stand. A lapsed ordinary diagnostic may leave the board without recording an answer. Preserved the existing chat surface and reply handling, and retained the original smsz requirement ID.

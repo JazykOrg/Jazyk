@@ -4,6 +4,7 @@ id: req:reconciler-change-records-mwj9
 statement: A failing implementation row is a diagnostic. Unprocessed body coverage independently derives section reconciliation.
 entities:
 - ent:reconciler
+- ent:diagnostic
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records

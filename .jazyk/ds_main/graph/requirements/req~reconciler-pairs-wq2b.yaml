@@ -4,6 +4,7 @@ id: req:reconciler-pairs-wq2b
 statement: Deleting a diagnostic subject can reopen judgment on surviving subjects. The compiler settles an open diagnostic when no subjects survive.
 entities:
 - ent:reconciler
+- ent:diagnostic
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs

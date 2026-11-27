@@ -4,6 +4,7 @@ id: req:rejudge-pair-gate-e9ca
 statement: A pair that cannot be judged honestly fails with a diagnostic on its requirements; the failure blocks convergence.
 entities:
 - ent:requirement
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/rejudge-pair.md
   section: /the-rejudge-pair-goal/gate

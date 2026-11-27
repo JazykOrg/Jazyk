@@ -9,6 +9,8 @@ not_about:
 - req:lsp-commands-n3g7
 - req:mcp-the-work-loop-60bs
 - req:model-provenance-2jrh
+- req:reconciler-pairs-2fte
+- req:rejudge-pair-created-when-f4md
 parent: ent:semantic-graph
 mentions:
 - doc: docs/main.md

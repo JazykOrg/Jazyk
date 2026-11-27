@@ -2649,3 +2649,7 @@ Reconciled `docs/compiler/project-settings.md#/project-settings/docs/handlers` u
 ### Generation 1242
 
 Recorded 15 g1241-ready-wave judgments against 18 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.27 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1243
+
+Reviewed ent:diagnostic, ent:diagram, ent:document-set after the handler, Viewer and Native Distribution checkpoints. Added 4 exact secondary roles and recorded 2 word exclusions. Verified exact provenance and no pair or ratification changes.

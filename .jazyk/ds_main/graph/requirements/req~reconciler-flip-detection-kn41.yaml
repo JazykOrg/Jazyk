@@ -4,6 +4,7 @@ id: req:reconciler-flip-detection-kn41
 statement: Repeated compile and GC reversals of one natural key park both goals and record competing justifications in a human-blocking unstable-derivation diagnostic.
 entities:
 - ent:reconciler
+- ent:diagnostic
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/flip-detection

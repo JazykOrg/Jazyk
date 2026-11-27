@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-y3fd
+requirement: req:document-sets-matching-and-file-zs14
+statement: Apply ordered inclusion and exclusion patterns to a shared path. The final matching rule decides membership and consumers see a deduplicated result.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: One engine resolver computes membership for the explorer, compiler, source tools, watchers, LSP, and ACP. Clients do not approximate globs or infer membership from folder names. - Exact file paths and globs can be mixed. `!` excludes. Later matches override earlier matches, as in current docs matching. Matches are deduplicated.

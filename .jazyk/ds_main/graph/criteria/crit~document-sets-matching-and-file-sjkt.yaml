@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-sjkt
+requirement: req:document-sets-matching-and-file-phm9
+statement: Remove a path from document membership without deleting the file. The set derives removed-source reconciliation and reflects stale affected binding evidence.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Config changes preview added/removed documents and source files for each affected set. Removing membership never deletes the file. Removing a document triggers that set's normal deleted-document reconciliation. Source membership changes invalidate affected bindings and checks. They never silently preserve a clean verdict.

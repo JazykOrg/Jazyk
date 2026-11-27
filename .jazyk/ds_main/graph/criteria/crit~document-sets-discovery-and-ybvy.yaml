@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-discovery-and-ybvy
+requirement: req:document-sets-discovery-and-acwj
+statement: Select a broad outer-project glob covering a nested project. The nested files are excluded and explicitly opening the nested folder activates its separate project.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: A project does not automatically import nested projects. Its matchers skip nested `.jazyk/jazyk.toml` project boundaries, including under broad recursive globs. Opening the nested folder makes it a separate project. - Reading an arbitrary folder creates no config, graph, or starter documents. `Add document set` saves the first config. `jazyk init` may explicitly create an empty project. Canceling setup leaves the folder untouched.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-persistence-and-hw09
+requirement: req:document-sets-persistence-and-4726
+statement: Rename a set and then copy it. Rename keeps the original store and evidence, while copy starts with a fresh ID and empty graph.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: A set rename changes only `name`. It preserves IDs, paths, graph, history, and bindings, so after a rename the id's slug can read as the old name. That is expected. Copying a set definition mints an ID from the copy's name and starts an empty graph.

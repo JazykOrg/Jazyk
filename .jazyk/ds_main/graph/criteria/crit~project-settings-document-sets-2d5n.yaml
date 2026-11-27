@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-document-sets-2d5n
+requirement: req:project-settings-document-sets-jh1q
+statement: Resolve settings for a set with an explicit executor override and an empty Source list. The executor override applies while the empty list yields no mapping.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: '`docs`, `roots`, and `source` are ordered pattern lists. `source` is optional. Empty means no source mapping. Project settings are defaults; `[sets.llm]`, `[sets.acp]`, `[sets.executors]`, `[sets.workflow]`, and `[sets.gen]` override them for one set.'

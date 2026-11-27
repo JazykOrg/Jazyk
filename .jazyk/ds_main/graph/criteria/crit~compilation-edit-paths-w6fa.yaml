@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-w6fa
+requirement: req:compilation-edit-paths-y6z3
+statement: After changing one normative paragraph on disk, sync journals one edit for the new source, aligns its unchanged headings, and the current board marks the edited section dirty and shows its reconcile goal.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Edit prose. Parse, align, dirty sections, `reconcile-section`, cascade. The journal entry is `edit`.

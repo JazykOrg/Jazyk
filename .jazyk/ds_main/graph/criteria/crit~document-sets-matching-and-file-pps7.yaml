@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-pps7
+requirement: req:document-sets-matching-and-file-5774
+statement: Reassign a path from docs to Source with a typed role edit. The resulting config has the opposing exclusions and the same file still exists.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: 'Typed set edits resolve document versus source selections in the shared engine. Selecting a specific file or folder for one role appends its explicit exclusion to the opposing role in every affected set. Later specific selections win. Selecting a document can retain its membership in several document sets. The same applies to source selections. Files never move or disappear. - The request can supply ordered `roleIntents: [{role, patterns}]`. `role` is `docs` or `source`. `patterns` contains positive selections enabled by the edit. `roleIntent` accepts one such assignment. The editor sends picker selections in their selection order. These fields describe the edit and are not configuration.'

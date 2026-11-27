@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-persistence-and-30wk
+requirement: req:document-sets-persistence-and-3ek6
+statement: Query a graph node available in two stores and send an explicit set that disagrees with the qualified ID. The wire identity distinguishes the two and the inconsistent request is refused.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Project-level references carry `setId` and `localId`. JSON graph identifiers use `<kind>:<setId>::<local-tail>` on the wire. The kind prefix stays unchanged. The API decodes these identifiers before accessing a store. Local identifiers on disk stay unchanged. Explicit `setId` and qualified identifiers must agree. Node, goal, generation, trace, diagnostic, and diagram IDs are only unique inside their store. Search results, caches, deep links, and events must carry the set ID. Existing graph IDs stay as-is.

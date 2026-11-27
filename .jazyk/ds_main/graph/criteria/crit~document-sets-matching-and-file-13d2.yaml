@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-13d2
+requirement: req:document-sets-matching-and-file-bp69
+statement: Select a folder and then a literal filename containing glob metacharacters. The folder becomes a descendant pattern and the literal is escaped in stored selection.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: The folder picker expands both document and source folders to `path/**`. Document folders include opaque files as whole-file inputs. An advanced editor exposes the actual patterns and exclusions. A literal path picker escapes glob metacharacters.

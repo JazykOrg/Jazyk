@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-dc32
+requirement: req:compiler-v0da
+statement: Open a project with two sets whose graph IDs overlap. Both sets are available, and a graph request identifies which set to read.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: A project opens all [document sets](./document-sets.md). Graph operations address one set explicitly.

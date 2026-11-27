@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-persistence-and-74qa
+requirement: req:document-sets-persistence-and-hg2r
+statement: Attempt two cross-set graph edits where only one has valid source evidence. The commits remain separately gated and report any partial completion.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: All graph changes retain existing provenance and changeset gates. A project operation spanning sets is several identified commits, not a cross-store atomic transaction. Its result reports partial completion honestly.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-dirty-state-and-2b1w
+requirement: req:document-sets-dirty-state-and-ypzk
+statement: Inspect summary for current documentation with stale Source and unresolved diagnostics. It shows separate freshness and issue fields rather than collapsing them into one clean result.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Each summary has separate execution state, compile-needed status, convergence verdict, source-evidence freshness, and blocked/error counts. “Up to date” does not imply “no problems”. “Source changed” does not imply “docs changed”.

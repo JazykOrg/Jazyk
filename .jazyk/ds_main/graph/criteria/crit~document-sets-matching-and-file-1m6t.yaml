@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-1m6t
+requirement: req:document-sets-matching-and-file-6tsy
+statement: Inspect membership for a file selected by multiple sets and for a folder with a mixed selection. File metadata identifies each role and matching pattern; folder metadata distinguishes mixed from explicit selection.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Membership returns all `{setId, role, matchedPattern}` entries. A folder has an explicit selection marker when its rule selects descendants. A mixed parent has a descendant summary; it is never marked as if all its files shared one role.

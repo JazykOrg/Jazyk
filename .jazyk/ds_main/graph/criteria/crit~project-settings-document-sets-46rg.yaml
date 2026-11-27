@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-document-sets-46rg
+requirement: req:project-settings-document-sets-pwwa
+statement: Start binding without mapped Source and without criteria. The workflow first reports the missing mapping; after mapping and a board refresh, criterion readiness is evaluated.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Binding discovery names missing source mapping before criteria prerequisites. After saving the selection, the agent reloads the board and resolves criteria work before binding.

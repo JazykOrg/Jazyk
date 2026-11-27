@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-glob-nx40
+requirement: req:project-settings-glob-648p
+statement: Match broad documentation globs against the hosting project. Prompt and skill payloads are still excluded from the compiler’s authored document input.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'Prompt and skill payloads are excluded from the glob by the project that hosts them: they are instructions to a model, not prose about the subject ([the prompt](./sessions.md#the-prompt)).'

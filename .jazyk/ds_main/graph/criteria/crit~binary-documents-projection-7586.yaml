@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-projection-7586
+requirement: req:binary-documents-projection-wzk2
+statement: A DOCX paragraph with both an explicit outline level and a conflicting supported heading style uses the explicit level. A second paragraph with only a heading style uses that style, and the resulting headings appear in the section outline with links checked as Markdown.
+kind: boundary
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: 'The DOCX projection writes document structure as Markdown, so sections, the outline, and link checks behave as they do for a Markdown document: - A paragraph with a heading level becomes a Markdown heading of that level. The level comes from the paragraph''s outline level, else from its style (`Title`, `Heading1` to `Heading6`, or a style named `heading N`).'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-api-and-agents-skk7
+requirement: req:document-sets-api-and-agents-nrb8
+statement: Try a portable set-management write using an old config revision. It is rejected; project file reads still expose the physical paths and their memberships.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: 'The portable API is project-scoped for file IO and set management, and explicitly set-scoped for graph operations. The surface: | Operation | Scope | |---|---| | Project descriptor and sets list | All definitions, capabilities, summaries, config revision | | Preview configuration edit | Resolved paths, overlaps, exclusions, affected sets; no writes | | Create/update/remove set | Typed config patch with expected revision | | Project file tree/content | One physical file entry, every membership, shared save hash | | Search/status/problems/history | All sets by default; results carry set identity | | Graph read/write, answer, preview, generate, verify | Required `setId` and local target | | Compile job | Exactly one of `setIds: [...]` or `scope: "dirty"` |'

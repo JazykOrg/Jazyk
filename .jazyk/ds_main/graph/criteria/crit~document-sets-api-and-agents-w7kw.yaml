@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-api-and-agents-w7kw
+requirement: req:document-sets-api-and-agents-hjwm
+statement: Start an MCP serving for a project with several sets. It exposes their summaries and can manage or query a named set without switching serving context or redirecting existing worker scope.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: ACP chat and MCP serving start with all set summaries and project tools. Provide `list_document_sets`, `preview_document_set`, `create_document_set`, `update_document_set`, `remove_document_set`, and `compile_document_sets` through the same service. The agent can search across sets and perform successive actions in different sets within one conversation. Every graph tool includes its set ID. There is no hidden `/switch-set` prerequisite. Ambiguous write targets return the candidate sets rather than guessing from the focused editor tab. Compiler worker sessions remain restricted to the set whose batch they resolve.

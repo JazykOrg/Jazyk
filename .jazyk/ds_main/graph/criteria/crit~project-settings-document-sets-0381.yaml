@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-document-sets-0381
+requirement: req:project-settings-document-sets-th99
+statement: Initialize a version-one project and configure a set with a display label. The set owns its minted directory and editing the label keeps that directory.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Each set has an immutable id, minted from its name when it is created (`My set` → `my-set-ks8mf`, see [persistence and identity](./document-sets.md#persistence-and-identity)), and an editable name. Its store is `.jazyk/<id>/`. The project may contain zero sets.

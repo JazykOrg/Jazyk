@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-gk2k
+requirement: req:compiler-t2yk
+statement: Edit a file shared by two sets. The operation uses one physical path and reports both memberships while each set keeps its own state directory.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.

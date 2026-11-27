@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-matching-and-file-ptx2
+requirement: req:document-sets-matching-and-file-ff7j
+statement: Submit one specific Source path inside a broad docs pattern, then a conflicting edit with no inferable intent. The first can infer reassignment; the second requests role intent.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Without explicit intent, one changed role supplies the selection intent. A new set with broad documents and a specific source folder assigns that folder to source. Broad source `**` preserves documents. Other simultaneous selections with a known conflict require explicit intent. Disjoint edits remain valid. Matching uses the shared glob matcher, not a client glob approximation. Inference ignores positive rules disabled by later exclusions. It never re-enables a selection that the submitted rules exclude.

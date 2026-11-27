@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-discovery-and-a749
+requirement: req:document-sets-discovery-and-8gra
+statement: Open a folder with only legacy configuration. Its paths can appear as setup suggestions, but runtime does not use them and cancelling setup leaves the files unchanged.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: 'A project with no `.jazyk/jazyk.toml` whose root `jazyk.toml` still carries the paths from before document sets (`[docs] glob`, and `[roots] files`) gets them back as a suggestion: the `/api/sets` summary carries `suggested: {name, docs, roots}`, and Add document set opens prefilled with it. Nothing is written until the person saves the set; the root file is never read as configuration.'

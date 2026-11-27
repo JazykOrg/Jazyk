@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-cli-and-lsp-6t2j
+requirement: req:document-sets-cli-and-lsp-3mqd
+statement: Use a display name and ID for the same set, then try a mutation without a selector in a multi-set project. The selectors resolve identically and the ambiguous mutation is refused.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: Names resolve to immutable IDs. Flags also accept IDs. No-selector aggregate reads show all sets. Bare compile means all dirty sets. Mutations such as generate, bind, decompile, and answering a diagnostic require an explicit set unless exactly one exists. Path-limited compile resolves all sets claiming those paths and prints the targets; it does not silently create sets. `--out`, if retained, requires one explicit set and cannot redirect into another set's store or the project config.

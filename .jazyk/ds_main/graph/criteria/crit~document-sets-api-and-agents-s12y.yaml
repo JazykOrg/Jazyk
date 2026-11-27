@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-api-and-agents-s12y
+requirement: req:document-sets-api-and-agents-3aeh
+statement: Reconnect a client after one set changed. The project stream or refreshed summaries identify the affected set while its graph generation remains set-local.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: Use `/api/sets` for management and `/api/sets/{setId}/...` for graph routes. Project aggregates use project routes with optional set filters. Project-level events carry no set; set events and child jobs always carry one. Event cursors are project-wide while graph generations remain per set. On reconnect, refresh all affected summaries rather than comparing generations across stores.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:document-sets-dirty-state-and-va25
+requirement: req:document-sets-dirty-state-and-ksxz
+statement: Start a grouped run, then make one queued set clean before it starts. The run follows the pinned order and skips that newly clean set.
+kind: positive
+source:
+  doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: A grouped run records selected set IDs and config revision. It runs one set at a time, in configuration order. Within a set, sessions run up to the executor's `max_sessions`. CLI, ACP, and external workers work beside it; commits synchronize them ([concurrent work](./control-plane.md#concurrent-work)). - Recheck a queued set before it starts. Skip a set that became clean. New dirty sets are left for the next explicit run; watch mode may enqueue a follow-up. Edits during a build retain the existing incremental reconciliation behavior.

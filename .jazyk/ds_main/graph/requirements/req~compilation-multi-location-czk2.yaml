@@ -4,6 +4,7 @@ id: req:compilation-multi-location-czk2
 statement: Any source attached to a requirement can cover its own section, including a source added to an existing requirement.
 entities:
 - ent:semantic-graph
+- ent:requirement
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/multi-location-obligations

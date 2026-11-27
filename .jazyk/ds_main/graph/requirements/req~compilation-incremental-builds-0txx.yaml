@@ -6,6 +6,7 @@ entities:
 - ent:semantic-graph
 - ent:build
 - ent:diagram
+- ent:requirement
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/incremental-builds

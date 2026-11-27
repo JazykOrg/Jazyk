@@ -4,6 +4,7 @@ id: req:compilation-multi-location-pted
 statement: The commit sweep removes vanished locations before deleting a requirement with no sources.
 entities:
 - ent:semantic-graph
+- ent:requirement
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/multi-location-obligations

@@ -16,6 +16,8 @@ not_about:
 - req:bind-what-the-model-sees-82gv
 - req:cases-case-format-a590
 - req:cli-jazyk-test-5e9x
+- req:compilation-review-and-author-pw2j
+- req:context-axes-bzy5
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-changesets-w0cy~req:graph-the-sweep-wc2d
+verdict: consistent
+statements:
+  req:graph-changesets-w0cy: 6166d830c25e1538
+  req:graph-the-sweep-wc2d: 2afe8a29819c8023

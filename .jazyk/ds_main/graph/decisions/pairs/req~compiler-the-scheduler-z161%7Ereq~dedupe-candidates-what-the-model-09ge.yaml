@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-scheduler-z161~req:dedupe-candidates-what-the-model-09ge
+verdict: consistent
+statements:
+  req:compiler-the-scheduler-z161: 506077cdccf8cbdb
+  req:dedupe-candidates-what-the-model-09ge: e976faab68835962

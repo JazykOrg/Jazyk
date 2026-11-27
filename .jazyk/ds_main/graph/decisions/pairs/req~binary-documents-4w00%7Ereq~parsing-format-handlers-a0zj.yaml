@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-4w00~req:parsing-format-handlers-a0zj
+verdict: consistent
+statements:
+  req:binary-documents-4w00: db465c0ee2dc4ebc
+  req:parsing-format-handlers-a0zj: 7704267db8597dd8

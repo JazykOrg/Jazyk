@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-x66d~req:split-view-created-when-s40w
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-x66d: 3387ccd87c8916f5
+  req:split-view-created-when-s40w: 4b9e8f2394606ce0

@@ -3049,3 +3049,7 @@ Recorded 48 g1343-b1343-1-ready-wave judgments against 76 exact requirements. Ve
 ### Generation 1345
 
 Grouped 12 authored authorization and release obligations under Control Plane and six durable changeset obligations under its Persisted Open Work child. Jazyk leads fell from 185 to 167 and direct children rose from 12 to 13. Both source-backed ratification proposals are pending. Preserved every original statement and exact quote. Identified 18 retired source projections for narrow retraction. Scheduler, separate workflow execution, and decompilation responsibilities retain their own scopes.
+
+### Generation 1346
+
+Retracted 18 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

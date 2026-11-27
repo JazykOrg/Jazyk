@@ -4,6 +4,7 @@ id: req:workflows-execution-72zw
 statement: Ledger steps check committed binding or manifest before counting a late session failure. If required work is absent halt on model/runtime errors while preserving completed/failed counts; unattempted targets do not fail.
 entities:
 - ent:workflow
+- ent:binding
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

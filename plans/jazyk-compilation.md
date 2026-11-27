@@ -3253,3 +3253,7 @@ One moved Tools source marked the entire merged Binding requirement for reevalua
 ### Generation 1396
 
 Reconciled the exact ledger worker opening and conflict text under existing requirement IDs. Verified current source coverage, preserved quoted criteria and other source locations, and audited every dependent decision change.
+
+### Generation 1397
+
+Reviewed ent:binding, ent:compiler, ent:mcp-server after reconciling the exact Binding status and reply notes. Added 2 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

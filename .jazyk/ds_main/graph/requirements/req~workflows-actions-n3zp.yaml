@@ -5,6 +5,7 @@ statement: Binding/generation may run focused checks without implying final buil
 entities:
 - ent:workflow
 - ent:jazyk
+- ent:binding
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/actions

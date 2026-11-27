@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-over-limit-views-37ma
+requirement: req:diagrams-over-limit-views-6nch
+statement: An over-limit flow or object fixture with no collapsible subtree shows every listed member and retains an over-limit notice.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/over-limit-views
+  quote: A view whose members have no subtrees to collapse (a flow view, an object view) renders every member.

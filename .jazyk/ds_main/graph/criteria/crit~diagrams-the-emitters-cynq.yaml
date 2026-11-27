@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-cynq
+requirement: req:diagrams-the-emitters-fzf2
+statement: An object view with two instances emits their types and attribute values, and connects them only with relationships from those instances.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`object`: the member instances. An instance is an entity with an `instantiation` edge toward its type (`a` the instance, `b` the type). Each renders as `object "<name> : <Type>"` with its attribute values as `name = value`; links come from the relationships among the instances. An object view selects known instances of the type.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-28sn
+requirement: req:diagrams-the-emitters-vx0z
+statement: Each emitted flow step shows the requirement’s statement followed by its exact stable ID.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: In flow views a member requirement's label is its `statement` followed by its id in parentheses.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-h5y4
+requirement: req:diagrams-lifting-and-collapse-ag5e
+statement: Move a hidden endpoint in a fixture to another parent and rerender the same view. The lifted edge follows its current parent chain and its inspector still lists original contributing edges with their exact source quotes.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'Lifting stores nothing. It is render-time aggregation over `parent` chains, so it cannot drift. The lifted arrow''s justification is the set of concrete edges beneath it: the GUI inspector lists them on click, each walking to its requirement and quote.'

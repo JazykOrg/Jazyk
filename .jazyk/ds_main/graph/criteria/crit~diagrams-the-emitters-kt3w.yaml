@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-kt3w
+requirement: req:diagrams-the-emitters-gznv
+statement: An overview with steps covered by an authored sequence emits a reference for that matched subset and activity actions for the remaining steps.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`overview`: the use case view as an activity frame. Each step is a `:ref:` to the sequence view whose members are all among this view''s members, in order of first member; a step with no such sequence view renders as its activity action.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-7b8a
+requirement: req:diagrams-the-renderer-4cxy
+statement: The raster fixture uses the resvg 0.48 dependency line and successfully produces a PNG for an SVG with available system font text.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: '`resvg = "0.48"` rasterizes `.svg` to `.png`, with system fonts loaded (`fontdb.load_system_fonts()`) so text measures as a viewer would draw it.'

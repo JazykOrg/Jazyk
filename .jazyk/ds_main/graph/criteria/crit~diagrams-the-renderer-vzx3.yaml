@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-vzx3
+requirement: req:diagrams-the-renderer-x8th
+statement: The in-process component path renders actors and no-interface connectors in its supported conversion while the saved authored PlantUML retains its original declarations and connectors.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'In a component diagram the crate draws no `actor` (declared with an alias it drops the element and draws a link to it as the bare alias) and, when no `interface` is declared, no link but `-->` and `..>`: `--`, `*--`, `o--`, `--|>`, and `..|>` between components vanish. The emitted `.puml` stays standard, so the official binary draws the true notation; the in-process conversion alone adapts it: an actor converts as a `component` with the `«actor»` stereotype, and without an interface each link converts to `-->` (`..>` for the dotted forms) in the relationship''s stated direction, its label kept.'

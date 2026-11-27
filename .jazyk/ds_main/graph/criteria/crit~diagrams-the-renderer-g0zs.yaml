@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-g0zs
+requirement: req:diagrams-the-renderer-ceyr
+statement: A controlled configured native renderer receives exact PlantUML on stdin and returns SVG on stdout. An exit failure or timeout returns RenderError.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'The official PlantUML native binary (a GraalVM build per platform, no Java runtime) is the authorized swap behind the seam: `JAZYK_PLANTUML=<path to native binary>` selects it for the process. The binary runs once per diagram with `-tsvg -pipe`, the `.puml` on stdin and the SVG on stdout; a non-zero exit is a `RenderError`. It runs under the command timeout ([budgets](./graph.md#budgets-and-thresholds)): a binary still running at the deadline is killed, and the kill is a `RenderError`.'

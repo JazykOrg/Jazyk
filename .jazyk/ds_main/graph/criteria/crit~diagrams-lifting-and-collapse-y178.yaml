@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-lifting-and-collapse-y178
+requirement: req:diagrams-lifting-and-collapse-xeak
+statement: Several contributions of different types between the same shown endpoints and direction produce one arrow of the strongest type and the correct contributor count. One contributor has no count label.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/lifting-and-collapse
+  quote: 'When several types land on the same shown pair in the same direction, the arrow shows the strongest type ([ranking](./model/relationship.md#rendering): generalization, realization, composition, aggregation, association, dependency) and carries the count of concrete edges beneath it as its label. A count of one draws no label.'

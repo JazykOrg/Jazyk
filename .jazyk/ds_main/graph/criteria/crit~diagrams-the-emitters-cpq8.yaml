@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-cpq8
+requirement: req:diagrams-the-emitters-m6wt
+statement: Each supported generalization, realization, composition, aggregation, association and dependency fixture emits its corresponding PlantUML relation. Instantiation is reflected in the displayed object type.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '| type | arrow | |---|---| | `generalization` | `a --\|> b` | | `realization` | `a ..\|> b` (lollipop `a -- b` toward an «interface» in component views) | | `composition` | `a *-- b` | | `aggregation` | `a o-- b` | | `association` | `a -- b` | | `dependency` | `a ..> b` (socket `a --( b` toward an «interface» in component views) | | `instantiation` | never an arrow; it names the instance''s type in the object view |'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-3swe
+requirement: req:diagrams-the-emitters-24xx
+statement: A fixture with typed directed relationships preserves their direction and target cardinality. A pair of opposing associations renders as one undirected line.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: 'A relationship among the drawn members renders as one arrow per direction-and-type group, cardinality at the `b` end. An `association` is the exception: its line carries no arrowhead, so both directions of a pair draw as one line (a `Customer -- Shipment` and a `Shipment -- Customer` contribution are one association, count two), never two parallel lines.'

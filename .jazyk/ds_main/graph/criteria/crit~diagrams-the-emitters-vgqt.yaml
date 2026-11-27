@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-vgqt
+requirement: req:diagrams-the-emitters-843b
+statement: An activity view retains input step order and turns consecutive transitions with the same subject and source state into a shared branch.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`activity`: the same use case view. Each member in order is an action. A run of consecutive members whose `transition` fields share `subject` and `from` renders as one decision: the condition is the first member''s `trigger` with `?`, the first member''s action on the `yes` branch, the rest on the `no` branch. `start` and `stop` frame the flow.'

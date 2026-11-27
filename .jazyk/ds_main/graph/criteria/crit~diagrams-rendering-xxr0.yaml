@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-rendering-xxr0
+requirement: req:diagrams-rendering-6hp9
+statement: Rasterizing a large SVG only when PNG is requested limits its longer PNG side to at most 8192 pixels. The corresponding SVG is unchanged.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/rendering
+  quote: '`.png` is rasterized from the `.svg` only when a surface asks for one (at most 8192 pixels on the longer side, scaled down past that), and is written beside it.'

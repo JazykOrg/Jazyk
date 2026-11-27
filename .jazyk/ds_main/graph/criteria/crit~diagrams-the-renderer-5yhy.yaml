@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-5yhy
+requirement: req:diagrams-the-renderer-y3pm
+statement: With a configured local Graphviz library and downloading disabled, native setup selects the local library and makes no fetch. Resolution considers available configured and local libraries before any configured release fallback.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: Native builds try a configured library and local assets before downloading the matching release asset. The fallback is enabled by the dependency by default. `GRAPHVIZ_ANYWHERE_DIR` selects a local library and `GRAPHVIZ_ANYWHERE_NO_DOWNLOAD=1` disables the fallback.

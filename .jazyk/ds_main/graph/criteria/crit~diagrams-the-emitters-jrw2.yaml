@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-jrw2
+requirement: req:diagrams-the-emitters-4e6n
+statement: A class fixture with attributes, a stereotype and a relationship of known cardinality emits each in the corresponding class or relationship display.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`class`: the member entities, each `attributes` entry as `name : type` (the type when stated), the stereotype, and every relationship among the members with type and cardinality. A class view is authored for a specific structural question.'

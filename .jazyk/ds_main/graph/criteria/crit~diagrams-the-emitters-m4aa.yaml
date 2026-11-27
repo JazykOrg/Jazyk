@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-emitters-m4aa
+requirement: req:diagrams-the-emitters-9nf9
+statement: A composite fixture emits the containing member’s boundary, its child parts and the actual relationship connectors to parts and external members.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-emitters
+  quote: '`composite`: one member entity as the boundary, its children among the members as parts (`[Part]`, a bracket in a part''s name rendered as a parenthesis) inside `component "Name" { }`, connectors from the relationships among the parts and from parts to members outside the boundary.'

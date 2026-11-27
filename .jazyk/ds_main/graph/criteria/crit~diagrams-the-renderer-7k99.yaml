@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-7k99
+requirement: req:diagrams-the-renderer-67e7
+statement: The in-process render path passes emitted text through parser, layout and SVG output stages directly without a file preprocessor step.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: No Java, no external tool, nothing to install. The conversion runs the crate's parser, layout, and SVG stages directly, never its filesystem preprocessor, so no `!include` or `%load_json` reads a file.

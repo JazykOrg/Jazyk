@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-output-layout-56h4
+requirement: req:diagrams-output-layout-eref
+statement: A view ID with kind and slug renders .puml and .svg paths using that kind and slug without the view prefix.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: 'The path is the view id with the `view:` prefix removed: `view:usecase/checkout` renders to `diagrams/usecase/checkout.puml`. The `<kind>` directory is the id''s kind segment as [identifiers](./model/view.md#identity) spell it.'

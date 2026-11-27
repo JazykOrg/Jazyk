@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-the-renderer-c8gt
+requirement: req:diagrams-the-renderer-gp9m
+statement: Both the in-process and configured native SVG path are invoked through the same render_svg boundary.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/the-renderer
+  quote: 'The seam is one function: ``` render::render_svg(puml: &str) -> Result<String, RenderError> ``` Every caller (the commit and `.png` on request) goes through it, and nothing else in the binary knows which implementation sits behind it.'

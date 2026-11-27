@@ -16,5 +16,5 @@ sources:
     - `binding_tasks({entity?})` (rows sorted by entity with a `byEntity` count, since generation
       works per entity and a session once bound an entity's rows by hand to make its task
       useful): requirements owing a binding, the targets of the open
-      [`bind`](./goals/bind.md) goals, with a `reason` (`unbound`, `requirement-changed`,
-      `artifact-gone`). Deterministic; no model involved.
+      [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
+      [when binding runs](../consumers/bind.md#when-binding-runs).

@@ -1941,3 +1941,7 @@ Placed 1 exact revised source anchors in docs/consumers/bind.md on their origina
 ### Generation 1064
 
 Placed 1 exact revised source anchors in docs/compiler/goals/bind.md on their original IDs and sections. Queued the normalized statements for the Binding reason reevaluation. All 16,506 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.
+
+### Generation 1065
+
+Placed 1 exact revised source anchors in docs/compiler/tools.md on their original IDs and sections. Queued the normalized statements for the Binding reason reevaluation. All 16,506 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.

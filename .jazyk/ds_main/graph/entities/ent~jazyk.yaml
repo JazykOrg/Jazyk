@@ -49,6 +49,7 @@ not_about:
 - req:site-the-editor-y5g6
 - req:site-tnnn
 - req:subagents-52ay
+- req:subagents-agent-tools-5bcc
 stereotype: system
 mentions:
 - doc: docs/main.md

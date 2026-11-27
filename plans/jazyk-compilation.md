@@ -2829,3 +2829,7 @@ Merged the duplicate literal-only instruction-file matching rule into the fuller
 ### Generation 1290
 
 Recorded 1 g1289-b1289-1-ready-wave judgments against 2 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.99 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1291
+
+Reviewed ent:agent-context, ent:compiler, ent:jazyk, ent:task-execution after consolidating literal-only agent instruction matching and transferring the Task Execution scope. Added 0 exact secondary roles and recorded 1 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

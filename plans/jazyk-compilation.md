@@ -3145,3 +3145,7 @@ Recorded 17 g1367-b1367-1-ready-wave judgments against 23 exact requirements. Ve
 ### Generation 1369
 
 Reviewed ent:documentation, ent:jazyk after classifying the completed evaluation as a reference. Added 0 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1370
+
+Used one independent atomic graph edit to record Ratification and Human Answer under the existing Compile Goal. Twelve exact human-decision obligations moved to those subtypes. Task Execution now leads the exact test report import requirement and Generation remains the referenced ledger. Jazyk moved from 93 to 80 leads with 15 direct children. Preserved all statements and source tuples. Jazyk refreshed the parent review fingerprint automatically as the child roster changed. The two new definitions still await ratification. Tracked 13 retired source projections for exact retraction.

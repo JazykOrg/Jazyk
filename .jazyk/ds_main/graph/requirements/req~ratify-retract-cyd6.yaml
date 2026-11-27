@@ -3,7 +3,7 @@
 id: req:ratify-retract-cyd6
 statement: Retract deterministically as ratify, deleting newly invented facts and dependents or restoring previous value and quote for a decreed overwrite.
 entities:
-- ent:jazyk
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/the-human-path/retract

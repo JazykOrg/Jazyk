@@ -3,7 +3,7 @@
 id: req:ratify-accept-92pz
 statement: Accept through LSP, GUI, chat or CLI in a ratify dual write. Land the person’s sentence, absorb section hashes, reanchor fact provenance and update reworded requirement statement, resolve applied with no session.
 entities:
-- ent:jazyk
+- ent:ratification
 - ent:cli
 sources:
 - doc: docs/compiler/goals/ratify.md

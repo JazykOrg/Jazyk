@@ -3,7 +3,7 @@
 id: req:ratify-retract-yt72
 statement: Deletion opens retrace and review for affected references/entities. Later builds can rederive supported facts. A rejected retract leaves all edits uncommitted and no answer recorded.
 entities:
-- ent:jazyk
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/the-human-path/retract

@@ -3,7 +3,7 @@
 id: req:ratify-the-proposal-4j5x
 statement: Derived proposals choose the existing section most quoted by inputs; decrees use first entity mention and preserve a quoted predecessor’s location and old text for replacement. Do not create documents.
 entities:
-- ent:jazyk
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/the-proposal

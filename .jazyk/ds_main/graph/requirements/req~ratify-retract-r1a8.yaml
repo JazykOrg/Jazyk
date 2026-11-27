@@ -3,7 +3,7 @@
 id: req:ratify-retract-r1a8
 statement: When retracting entities, move quoted requirement references to parent or refuse if no parent. Dissolve groupings by reparenting children, tombstoning with redirect and journaling moved children for replay.
 entities:
-- ent:jazyk
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/the-human-path/retract

@@ -3,7 +3,7 @@
 id: req:ratify-write-the-sentence-by-pyqb
 statement: The human can author prose directly. Matching natural key replaces derived/decree with quote; different wording creates a candidate judged against less-supported derived text, whose deletion closes ratify.
 entities:
-- ent:jazyk
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/the-human-path/write-the-sentence-by-hand

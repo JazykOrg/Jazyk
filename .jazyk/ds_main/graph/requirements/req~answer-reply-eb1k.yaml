@@ -3,7 +3,7 @@
 id: req:answer-reply-eb1k
 statement: Record non-edit replies as handling and close the goal. Chat agents act through their tools and resolve or re-prompt. A native reply without a chat handler or accepted ordered input to a named active conversation uses a standalone session with diagnostic, question, reply and subjects. It follows ordinary commit rules without a goal batch or goal tools and uses the saved answer as its cause.
 entities:
-- ent:jazyk
+- ent:human-answer
 - ent:diagnostic
 - ent:session
 sources:

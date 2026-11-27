@@ -3,7 +3,7 @@
 id: req:answer-what-the-model-sees-8kse
 statement: No goal batch claims Answer. Diagnostics on loaded nodes show rule, severity, message and whether an answer is awaited. Project counts goals blocked on human answers. A goal session never answers a prompt. It can refine the prompt by re-reporting the same diagnostic or resolve an allowed diagnostic whose condition lapsed.
 entities:
-- ent:jazyk
+- ent:human-answer
 - ent:diagnostic
 - ent:session
 sources:

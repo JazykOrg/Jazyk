@@ -3,7 +3,7 @@
 id: req:ratify-accept-5d5m
 statement: Rewording opens pair judgment and bind. The accepting commit records touched entity review decisions with the confirmed mention.
 entities:
-- ent:jazyk
+- ent:ratification
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/the-human-path/accept

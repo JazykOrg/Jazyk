@@ -3,7 +3,8 @@
 id: req:task-runtime-results-and-jsnf
 statement: Import exact programmatic case verdicts into ledger, regardless of task name. Derive status from current tested hashes and evidence without inventing graph facts.
 entities:
-- ent:jazyk
+- ent:task-execution
+- ent:generation
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

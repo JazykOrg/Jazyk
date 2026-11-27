@@ -5,6 +5,7 @@ statement: Selections work in CLI compile, compile and workflow jobs, and the ed
 entities:
 - ent:build-selection
 - ent:cli
+- ent:workflow
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/selected-builds

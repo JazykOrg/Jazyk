@@ -6,6 +6,7 @@ entities:
 - ent:control-plane
 - ent:cli
 - ent:gui
+- ent:workflow
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

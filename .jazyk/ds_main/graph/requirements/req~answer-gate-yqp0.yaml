@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-gate-yqp0
-statement: A recorded human option or freeform reply resolves the answer goal and journals its label or first line as justification. No goal session can mark it done and answer_diagnostic is chat-only.
+statement: A human option or freeform reply removes the Answer goal and journals its label or first line as justification. An eligible lapsed diagnostic can resolve without recording an answer, which also removes the goal. No goal batch carries Answer or completes it with mark_goal_done. Chat exposes answer_diagnostic outside goal toolsets.
 entities:
 - ent:jazyk
 - ent:diagnostic

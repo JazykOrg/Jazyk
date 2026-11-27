@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-vz8h~req:split-view-what-the-gate-does-nedp
-verdict: consistent
-statements:
-  req:answer-vz8h: 8400f0beebb657d9
-  req:split-view-what-the-gate-does-nedp: 8451a5e1df575a01

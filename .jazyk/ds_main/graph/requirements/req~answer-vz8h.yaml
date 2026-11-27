@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-vz8h
-statement: A standing answer goal represents an unresolved prompted diagnostic with up to four options or freeform. It is human-only, stays blocked in convergence counts and uses one ID per diagnostic without a session skill.
+statement: A standing Answer goal represents an open, unanswered and undeclined prompted diagnostic with up to four options or freeform. A person supplies the answer. A lapsed condition removes the goal without an answer. The goal is human-blocked in convergence counts, uses one ID per diagnostic and has no session skill.
 entities:
 - ent:jazyk
 - ent:diagnostic

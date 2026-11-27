@@ -2177,3 +2177,7 @@ Synchronized the corrected Answer guide through Jazyk. Only the Answer source re
 ### Generation 1124
 
 Placed two exact revised quotes in their original Answer sections on the existing requirement IDs. Preserved the statements and every pair verdict pending constrained reevaluation.
+
+### Generation 1125
+
+Reconciled human answers and lapsed diagnostic retirement on the original two requirement IDs and restored both covered sections. The new statements expired exactly 45 dependent pair judgments. The compiler also removed the old Session word-match exclusion for the revised Gate requirement, as specified by the statement-change rule. Verified the receipt, exact sources and remaining graph records independently after the scope check identified that derived exclusion update.

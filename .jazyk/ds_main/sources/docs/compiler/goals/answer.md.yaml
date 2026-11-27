@@ -323,10 +323,18 @@ sections:
       resolve a diagnostic it is allowed to judge when the quotes show the condition has lapsed.
     hash: 2fd2392ec572c137
 coverage:
+  /the-answer-goal:
+    state: covered
+    note: The exact current source supports req:answer-vz8h with the distinction between human input and a lapsed diagnostic.
+    claimedBy: g1125
   /the-answer-goal/created-when:
     state: covered
     note: The exact current source supports req:answer-created-when-1d3q with the corrected goal and conversational tool availability.
     claimedBy: g1114
+  /the-answer-goal/gate:
+    state: covered
+    note: The exact current source supports req:answer-gate-yqp0 with the distinction between human input and a lapsed diagnostic.
+    claimedBy: g1125
   /the-answer-goal/hints:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.

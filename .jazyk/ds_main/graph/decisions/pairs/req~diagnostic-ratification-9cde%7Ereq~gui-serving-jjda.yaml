@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-9cde~req:gui-serving-jjda
+verdict: consistent
+statements:
+  req:diagnostic-ratification-9cde: d850998df032caa6
+  req:gui-serving-jjda: d3db73a9beea37fd

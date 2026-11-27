@@ -2545,3 +2545,7 @@ Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Veri
 ### Generation 1216
 
 Consolidated the exact set-output overview into the detailed store-layout requirement. The keeper statement and its prior judgments are unchanged. Verified both incoming source quotes in order, the old compilation alias and new redirect, and the Jazyk word-match exclusion moved to the surviving requirement. Expired only 3 absorbed-endpoint judgments and affected reviews.
+
+### Generation 1217
+
+Recorded 11 g1216-ready-wave judgments against 13 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.90 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

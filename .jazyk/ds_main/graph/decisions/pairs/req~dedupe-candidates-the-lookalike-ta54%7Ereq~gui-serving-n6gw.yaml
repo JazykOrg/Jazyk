@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:dedupe-candidates-the-lookalike-ta54~req:gui-serving-n6gw
+verdict: consistent
+statements:
+  req:dedupe-candidates-the-lookalike-ta54: affb14709199b858
+  req:gui-serving-n6gw: 9363041207bb8b3a

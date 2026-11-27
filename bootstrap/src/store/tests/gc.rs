@@ -576,6 +576,158 @@ fn deleting_a_subject_settles_or_rejudges_its_diagnostics() {
     assert!(!s.status.has_change(CHANGE_NODE_DELETED, "req:t-2"));
 }
 
+#[test]
+fn pair_failure_uses_exact_subjects_and_repairs_a_legacy_record() {
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    seed_doc(&mut s, "t.md", "# T\nThe Cart holds items.\n");
+    s.graph.entities.insert("ent:cart".into(), entity("Cart"));
+    let (a, b) = ("req:t-1", "req:t-2");
+    for id in [a, b] {
+        s.graph
+            .requirements
+            .insert(id.into(), seeded_req("t.md", "The Cart holds items."));
+    }
+    let target = crate::goals::pair_target(a, b);
+    let pair = Goal {
+        id: format!("g:rejudge-pair:{target}"),
+        kind: "rejudge-pair".into(),
+        target: target.clone(),
+        change: serde_json::json!({"shared": {"entity": "ent:cart"}}),
+        ..Default::default()
+    };
+    let section = Goal {
+        id: "g:reconcile-section:t.md#/t".into(),
+        kind: "reconcile-section".into(),
+        target: "t.md#/t".into(),
+        ..Default::default()
+    };
+    let failure = |goal: Goal| FailedGoal {
+        goal,
+        reason: "The source evidence is inconclusive.".into(),
+    };
+    let did = |goal: &Goal| format!("diag:goal-failed-{}", crate::ids::hash_full(&goal.id));
+    let pair_id = did(&pair);
+    let section_id = did(&section);
+    let commit = Commit {
+        progress: Some(CommitProgress {
+            failed: vec![failure(pair.clone()), failure(section.clone())],
+            ..Default::default()
+        }),
+        ..session()
+    };
+    s.apply(Vec::new(), &commit);
+    let mut s = Store::load(&s.out);
+    assert_eq!(s.graph.diagnostics[&pair_id].subjects, [a, b]);
+    assert_eq!(s.graph.diagnostics[&pair_id].goal.as_deref(), Some(&pair));
+    assert!(s.status.failed.contains(&failure(pair.clone())));
+    assert_eq!(s.graph.diagnostics[&section_id].subjects, [section.target]);
+    let section_before = serde_json::to_value(&s.graph.diagnostics[&section_id]).unwrap();
+
+    let legacy = s.graph.diagnostics.get_mut(&pair_id).unwrap();
+    legacy.subjects = vec![target];
+    legacy.triage = Some("suppressed".into());
+    s.save();
+    let mut s = Store::load(&s.out);
+    assert_eq!(s.graph.diagnostics[&pair_id].subjects.len(), 1);
+    s.write_status("republish legacy pair failure").unwrap();
+    let s = Store::load(&s.out);
+    let repaired = &s.graph.diagnostics[&pair_id];
+    assert_eq!(repaired.subjects, [a, b]);
+    assert_eq!(repaired.goal.as_deref(), Some(&pair));
+    assert_eq!(repaired.triage.as_deref(), Some("suppressed"));
+    assert!(s.status.failed.contains(&failure(pair)));
+    assert_eq!(
+        serde_json::to_value(&s.graph.diagnostics[&section_id]).unwrap(),
+        section_before
+    );
+}
+
+#[test]
+fn deleting_a_pair_endpoint_retires_only_the_failure_on_the_old_pair_evidence() {
+    let mut s = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    seed_doc(&mut s, "t.md", "# T\nThe Cart holds items.\n");
+    s.graph.entities.insert("ent:cart".into(), entity("Cart"));
+    let (a, b) = ("req:t-1", "req:t-2");
+    for id in [a, b] {
+        s.graph
+            .requirements
+            .insert(id.into(), seeded_req("t.md", "The Cart holds items."));
+    }
+    let target = crate::goals::pair_target(a, b);
+    let goal = Goal {
+        id: format!("g:rejudge-pair:{target}"),
+        kind: "rejudge-pair".into(),
+        target,
+        ..Default::default()
+    };
+    let pair_id = format!("diag:goal-failed-{}", crate::ids::hash_full(&goal.id));
+    let carrier = "diag:contradiction-test";
+    s.graph
+        .diagnostics
+        .insert(carrier.into(), diag("contradiction", vec![a, b]));
+    s.status.failed.push(FailedGoal {
+        goal: goal.clone(),
+        reason: "The two statements could not be reconciled.".into(),
+    });
+    s.write_status("record the live pair failure").unwrap();
+    assert!(s.graph.diagnostics.contains_key(&pair_id));
+
+    let report = s.apply(
+        vec![Op::DeleteRequirement {
+            id: a.into(),
+            reason: "The obligation was removed.".into(),
+        }],
+        &session(),
+    );
+    let mut s = Store::load(&s.out);
+    assert!(!s.graph.diagnostics.contains_key(&pair_id));
+    assert!(s.status.failed.is_empty());
+    assert_eq!(s.graph.diagnostics[carrier].lifecycle, "open");
+    let change = report
+        .changes
+        .iter()
+        .find(|c| c.kind == CHANGE_NODE_DELETED && c.subject == b)
+        .expect("the surviving requirement owes a diagnostic cleanup");
+    assert_eq!(change.detail["diagnostic"], carrier);
+
+    let cleanup = Goal {
+        change: serde_json::json!({"diagnostic": carrier, "deleted": [a], "survivor": b}),
+        ..goal
+    };
+    let failed_cleanup = FailedGoal {
+        goal: cleanup.clone(),
+        reason: "The surviving statement still needs clarification.".into(),
+    };
+    s.status.failed.push(failed_cleanup.clone());
+    s.write_status("record the deleted-subject cleanup failure")
+        .unwrap();
+    let mut s = Store::load(&s.out);
+    assert_eq!(s.graph.diagnostics[&pair_id].subjects, [b]);
+    assert_eq!(
+        s.graph.diagnostics[&pair_id].goal.as_deref(),
+        Some(&cleanup)
+    );
+    assert_eq!(s.status.failed, [failed_cleanup]);
+
+    s.apply(
+        vec![Op::ResolveDiagnostic {
+            id: carrier.into(),
+            reason: "The surviving obligation was clarified.".into(),
+        }],
+        &session(),
+    );
+    let s = Store::load(&s.out);
+    assert_eq!(s.graph.diagnostics[carrier].lifecycle, "resolved");
+    assert!(!s.graph.diagnostics.contains_key(&pair_id));
+    assert!(s.status.failed.is_empty());
+}
+
 // A graph deleted into a stranded state heals at the deterministic tail.
 #[test]
 fn settle_dangling_diags_heals_a_stranded_graph() {

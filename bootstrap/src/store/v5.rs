@@ -449,6 +449,32 @@ pub(super) fn save_run(out: &Path, status: &Status) {
 
 // ---- the projection: decisions and failures from the state in memory ----
 
+fn failure_subjects(graph: &Graph, goal: &Goal) -> Option<Vec<String>> {
+    if goal.kind != "rejudge-pair" {
+        return Some(vec![goal.target.clone()]);
+    }
+    let (a, b) = crate::goals::pair_members(&goal.target)?;
+    let (survivor, deleted) = match (
+        graph.requirements.contains_key(a),
+        graph.requirements.contains_key(b),
+    ) {
+        (true, true) => return Some(vec![a.into(), b.into()]),
+        (true, false) => (a, b),
+        (false, true) => (b, a),
+        (false, false) => return None,
+    };
+    // A failure of the live pair expires with either endpoint. A subsequent failure
+    // of deleted-subject cleanup stands while the original judged finding is open.
+    let carrier = goal.change["diagnostic"].as_str()?;
+    (goal.change["survivor"].as_str() == Some(survivor)
+        && goal.change["deleted"][0].as_str() == Some(deleted)
+        && graph
+            .diagnostics
+            .get(carrier)
+            .is_some_and(|d| d.lifecycle == "open" && JUDGED_RULES.contains(&d.rule.as_str())))
+    .then(|| vec![survivor.into()])
+}
+
 impl Store {
     // Bring the decisions and the `goal-failed` diagnostics in line with what is open
     // in memory: whatever has no open record was judged, so its decision holds the
@@ -561,7 +587,11 @@ impl Store {
 
         // Failures: one open goal-failed diagnostic per failed goal.
         let mut keep: BTreeSet<String> = BTreeSet::new();
-        for f in self.status.failed.clone() {
+        let graph = &mut self.graph;
+        self.status.failed.retain(|f| {
+            let Some(subjects) = failure_subjects(graph, &f.goal) else {
+                return false;
+            };
             let did = format!("diag:goal-failed-{}", crate::ids::hash_full(&f.goal.id));
             keep.insert(did.clone());
             let mut goal = f.goal.clone();
@@ -571,7 +601,7 @@ impl Store {
             let diagnostic = Diagnostic {
                 rule: RULE_GOAL_FAILED.to_string(),
                 severity: "warning".to_string(),
-                subjects: vec![goal.target.clone()],
+                subjects,
                 message: format!("{} on {} failed: {}", goal.kind, goal.target, f.reason),
                 reasoning: Some(f.reason.clone()),
                 lifecycle: "open".to_string(),
@@ -582,15 +612,20 @@ impl Store {
                 created: None,
                 updated: None,
             };
-            let same = self.graph.diagnostics.get(&did).is_some_and(|d| {
+            let unchanged = graph.diagnostics.get_mut(&did).filter(|d| {
                 d.lifecycle == "open"
                     && d.goal == diagnostic.goal
                     && d.reasoning == diagnostic.reasoning
             });
-            if !same {
-                self.graph.diagnostics.insert(did, diagnostic);
+            if let Some(d) = unchanged {
+                if f.goal.kind == "rejudge-pair" && d.subjects != diagnostic.subjects {
+                    d.subjects = diagnostic.subjects;
+                }
+            } else {
+                graph.diagnostics.insert(did, diagnostic);
             }
-        }
+            true
+        });
         self.graph
             .diagnostics
             .retain(|id, d| d.rule != RULE_GOAL_FAILED || keep.contains(id));
@@ -879,12 +914,17 @@ impl Store {
         }
 
         // Failed goals: every open goal-failed diagnostic carrying its goal.
+        self.status
+            .failed
+            .retain(|f| failure_subjects(&self.graph, &f.goal).is_some());
         for d in self.graph.diagnostics.values() {
             if d.rule != RULE_GOAL_FAILED || d.lifecycle != "open" {
                 continue;
             }
             let Some(goal) = &d.goal else { continue };
-            if !self.status.failed.iter().any(|f| f.goal.id == goal.id) {
+            if !self.status.failed.iter().any(|f| f.goal.id == goal.id)
+                && failure_subjects(&self.graph, goal).is_some()
+            {
                 self.status.failed.push(FailedGoal {
                     goal: (**goal).clone(),
                     reason: d.reasoning.clone().unwrap_or_else(|| d.message.clone()),

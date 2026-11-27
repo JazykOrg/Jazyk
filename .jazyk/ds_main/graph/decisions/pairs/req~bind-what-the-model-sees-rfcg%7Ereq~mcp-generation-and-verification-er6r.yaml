@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-model-sees-rfcg~req:mcp-generation-and-verification-er6r
+verdict: consistent
+statements:
+  req:bind-what-the-model-sees-rfcg: b62303eb25590e6d
+  req:mcp-generation-and-verification-er6r: e6f2525360660441

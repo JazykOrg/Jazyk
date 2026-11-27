@@ -3221,3 +3221,7 @@ Reviewed ent:requirement after reconciling the exact Binding status and reply no
 ### Generation 1388
 
 Recorded 57 g1387-b1387-1-ready-wave judgments against 61 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.34 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1389
+
+Recorded 16 g1388-b1388-1-ready-wave judgments against 18 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.27 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

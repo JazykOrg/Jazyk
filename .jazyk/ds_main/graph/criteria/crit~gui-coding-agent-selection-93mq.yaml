@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-93mq
+requirement: req:gui-coding-agent-selection-d3ec
+statement: Embedded inference follows the selected supported model provider. External agents retain their own login and model settings and adapter installation remains explicitly versioned.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: The embedded agent uses the configured local endpoint, a custom OpenAI-compatible endpoint, Cloud inference, or a compatible browser model. External agents use their own login and model configuration. Installing an adapter is an explicit setup action. Discovery alone never installs it. Setup uses the pinned ACP adapter.

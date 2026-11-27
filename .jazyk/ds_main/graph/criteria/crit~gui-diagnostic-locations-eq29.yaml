@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-diagnostic-locations-eq29
+requirement: req:gui-diagnostic-locations-x6kk
+statement: Related locations follow actual provenance, ownership or proposed changes, with one-based implementation lines available when recorded.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/diagnostic-locations
+  quote: A related location follows provenance, ownership, or a proposed edit rather than quoting a subject directly. File locations may carry a one-based `line` from a recorded implementing site. The line is a navigation hint, not fresh verification evidence.

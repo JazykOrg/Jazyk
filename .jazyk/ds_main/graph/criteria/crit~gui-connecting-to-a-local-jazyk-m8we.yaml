@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-connecting-to-a-local-jazyk-m8we
+requirement: req:gui-connecting-to-a-local-jazyk-hjwz
+statement: Opening the connect route checks that port, remembers the project and uses the native server for document, request, event and LSP traffic.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: 'The page pings `http://127.0.0.1:<port>/api/ping`, reads the project''s name and root from the answer, stores the token under the port, adds the server to `Recent` as `<name> · jazyk on this computer`, and opens the documents. Every request from then on goes to that server: the API over `fetch`, the events over `EventSource`, the editor''s language server over `ws://127.0.0.1:<port>/lsp`. The browser allows a secure page to reach `127.0.0.1`, since the loopback address is a trustworthy origin.'

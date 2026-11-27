@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-4zdw
+requirement: req:gui-rat6
+statement: Start the local GUI API without web assets or a Cloud account and set a compatible editor URL. The local API starts and the requested editor URL is used.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: The binary contains no page, frontend assets, or cloud account service. The application source and its presentation contract live in the separate private [Jazyk Cloud editor](https://github.com/JazykOrg/jazyk-cloud/blob/master/docs/editor/editor.md). The native API, CLI launcher, WASM engine, ACP, LSP, and MCP stay in this repository. The engine builds and runs without the application repository. No cloud account is needed for this local API. Another compatible application can use `--gui-url`.

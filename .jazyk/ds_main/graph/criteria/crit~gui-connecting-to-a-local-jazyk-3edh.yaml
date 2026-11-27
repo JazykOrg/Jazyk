@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-connecting-to-a-local-jazyk-3edh
+requirement: req:gui-connecting-to-a-local-jazyk-z021
+statement: Manual connect accepts a port and prompts for a token if ping succeeds but the protected API denies access.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: 'Home''s `Connect to jazyk on this computer` card explains the same thing for a person who arrived without the link: install the CLI, run `jazyk gui` in the project''s folder, and the page opens itself; a port field (default `4680`) and a `Connect` button reach a server already running, and ask for its token when the ping answers but the API refuses.'

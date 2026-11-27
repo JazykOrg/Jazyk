@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-ywth
+requirement: req:gui-jobs-yyt4
+statement: Stop a job with queued follow-ups for its set. The follow-ups clear, the retry counter and saved edits and settings persist, and work resumes only on an explicit Build.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: Stop clears queued follow-up jobs for the same document set and suppresses automatic builds and retries until an explicit Build. It does not change workflow settings or discard document edits. The next Build reads saved documents and derives remaining work from the retained graph. Cancellation does not consume a failed-session retry.

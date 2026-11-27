@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-j4rx
+requirement: req:gui-coding-agent-selection-gvgy
+statement: A selected credential ceases to be usable when its connector expires. Restoring a conversation that relied on it requires opening a new conversation and selecting again.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Selected credentials live only for the connector process. A restored conversation that depended on a process-local selection requires a new conversation after the user chooses its agent again. It never resumes through the default provider.

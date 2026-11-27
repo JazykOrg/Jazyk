@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-az21
+requirement: req:gui-backends-and-capabilities-fkdr
+statement: Capabilities reports LSP, selection and job support. Without LSP the editor builds its decorations from graph mentions and quotes.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`lsp`: whether `GET /lsp` exists. Without it the editor derives the same decorations from the graph''s mentions and quotes on the client. - `jobs`: the job kinds the backend advertises, from `workflow`, `build`, `compile`, `gen`, `verify`, `audit`, `decompile`, and `benchmark`. - `selection`: whether compile and workflow jobs take a [selection](#selected-builds).'

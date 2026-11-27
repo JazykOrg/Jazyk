@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-connecting-to-a-local-jazyk-mgsm
+requirement: req:gui-connecting-to-a-local-jazyk-6vj0
+statement: Discovery pings each documented default and remembered custom port without obtaining a session token.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/serving/connecting-to-a-local-jazyk
+  quote: Automatic discovery checks all 32 ports in the default range and remembered custom ports through `/api/ping`. It does not stop after consecutive misses. Servers can stop in any order, leaving unused ports before a running project. The bounded range makes discovery complete for default launches without scanning arbitrary ports. Discovering a project never grants its session token.

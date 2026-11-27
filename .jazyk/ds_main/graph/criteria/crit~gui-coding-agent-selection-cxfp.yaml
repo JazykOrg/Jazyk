@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-cxfp
+requirement: req:gui-coding-agent-selection-ezbq
+statement: The selected-inference route advertises protocol version 1 and validates the selection before dispatch. Cancellations and deterministic reads still use ordinary routes.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: 'AI admission through a tab selection uses `/api/agent-selections/<id>/<route>` instead of `/api/<route>`. The gateway validates the selection and dispatches the original API route. This namespace makes an older connector reject the operation instead of ignoring the selection header and using its configured provider. Capabilities advertise `agentSelectionProtocol: 1`. Cancellation and deterministic reads retain their ordinary routes so expired selections cannot prevent Stop.'

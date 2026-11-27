@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-chat-input-admission-6fq9
+requirement: req:gui-chat-input-admission-zfc6
+statement: Late input queues a later turn; Stop cancels pending input, and a restored running turn stays interrupted until explicitly resumed.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: A late input queues a next turn. Stop cancels pending inputs. Restored running turns are interrupted until explicitly resumed.

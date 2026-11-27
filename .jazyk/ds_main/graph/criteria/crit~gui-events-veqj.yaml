@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-veqj
+requirement: req:gui-events-351w
+statement: Chat SSE exposes session updates, pending permission requests and session-list changes.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`chat.update`, `chat.permission`, `chat.sessions`: the [chat pane](#chat). One session update, one pending permission request, or a session list change.'

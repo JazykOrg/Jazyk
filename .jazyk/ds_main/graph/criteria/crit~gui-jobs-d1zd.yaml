@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-d1zd
+requirement: req:gui-jobs-qh5w
+statement: Job listing and detail expose state, result and numbered event history; the cancel endpoint requests cancellation.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: '`GET /api/jobs` lists jobs, `GET /api/jobs/{id}` returns one job with its state, result, and its whole trace: the server keeps every event a job emitted, numbered per job, so a reloaded page shows the same history the live stream showed. `POST /api/jobs/{id}/cancel` requests cancellation.'

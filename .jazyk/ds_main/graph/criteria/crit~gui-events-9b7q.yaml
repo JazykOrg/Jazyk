@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-9b7q
+requirement: req:gui-events-g325
+statement: SSE IDs advance monotonically and can replay from the ring. An ID outside retained history or issued by an earlier server process produces resync.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`GET /api/events` streams server-sent events. Every event carries a monotonic sequence number; the server keeps a replay ring, so a reconnecting client resumes from its last seen event. When the gap exceeds the ring, the server sends `resync` and the client refetches its snapshots. An event id names the server''s start as well as the sequence number, so a client reconnecting to a restarted server with an id the new process never issued gets `resync` too, never a silent gap.'

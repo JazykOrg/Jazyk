@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-r6s0
+requirement: req:gui-backends-and-capabilities-y2yh
+statement: Editor reads and writes use the shared request interface and follow active backend capabilities.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: 'The transport is one seam: every read and write goes through one `request(method, path, body)` the backend implements, so the app never knows which backend it has beyond the descriptor.'

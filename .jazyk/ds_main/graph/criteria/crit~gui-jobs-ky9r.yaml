@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-ky9r
+requirement: req:gui-jobs-drmz
+statement: Trace metadata and outcome record their generations so the run can be traced to its changesets and ripple.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: The metadata line and the outcome line each record the store generation at that moment, so a run's committed changesets are exactly the journal entries between the two. The activity panel renders them inline with the trace, and the whole-build report (`GET /api/ripple?generation=` rooted at the first) is one click from the run.

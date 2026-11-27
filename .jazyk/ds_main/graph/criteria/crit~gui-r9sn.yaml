@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-r9sn
+requirement: req:gui-q4na
+statement: Open overlapping document sets. Both sets are available, graph operations route to the requested set, and project file listings expose one physical file with both memberships.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: A project opens all [document sets](../compiler/document-sets.md). Graph operations address one set explicitly. Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership. The document-set contract defines configuration, aggregate reads, management commands, and grouped compilation.

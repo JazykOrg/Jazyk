@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-r0gh
+requirement: req:gui-coding-agent-selection-vvch
+statement: Unavailable choices show their failure. No AI prevents new AI work and permits editing, and changing the model source never starts a request.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: A selected agent or provider becoming unavailable fails visibly. There is no automatic fallback to paid Cloud inference. No AI disables new AI work while preserving document editing. Choosing a source never starts a build or model probe.

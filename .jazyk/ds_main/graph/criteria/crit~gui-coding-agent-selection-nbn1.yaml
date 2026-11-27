@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-nbn1
+requirement: req:gui-coding-agent-selection-1yss
+statement: The agent selector lists embedded and configured ACP options and reports executable readiness and setup without inference, downloads or login changes.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: '`GET /api/agents` lists the embedded agent and configured ACP profiles. Discovery checks executable presence without starting inference, downloading adapters, or changing login. Installed does not mean authenticated. Each entry states its readiness and setup action.'

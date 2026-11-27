@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-chat-input-admission-1a2w
+requirement: req:gui-chat-input-admission-a9t8
+statement: Restored chat context grants no additional authority and current user text remains a separate input.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/chat-input-admission
+  quote: Prior conversation context is not new authorization. The new prompt retains the current user message separately.

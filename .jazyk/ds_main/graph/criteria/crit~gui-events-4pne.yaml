@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-events-4pne
+requirement: req:gui-events-wpt3
+statement: Document events name matched document edits and report whether the graph has become stale.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/events
+  quote: '`docs.changed`: matched documents changed on disk, with whether the graph is stale against them.'

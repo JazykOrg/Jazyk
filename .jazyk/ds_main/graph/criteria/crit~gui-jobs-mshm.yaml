@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-mshm
+requirement: req:gui-jobs-vevk
+statement: Submit a duplicate compile while the first is queued and check that both requests return the first job ID. Submit a selection that can widen that job and inspect its updated selection.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: Submitting a `compile` while one is already queued returns the queued job's id. A request with a selection can instead widen a queued or running job ([selected builds](#selected-builds)).

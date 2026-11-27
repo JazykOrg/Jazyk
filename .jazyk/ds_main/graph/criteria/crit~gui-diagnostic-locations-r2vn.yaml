@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-diagnostic-locations-r2vn
+requirement: req:gui-diagnostic-locations-139f
+statement: Diagnostic locations are keyed by diagnostic ID, use project-relative paths, distinguish document or file and primary or related context, and carry section and quote only where known.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/diagnostic-locations
+  quote: '`GET /api/graph` includes `diagnosticLocations`, keyed by diagnostic id. Each location has project-relative `path`, `kind` (`document` or `file`), optional `section` and `quote`, and `related`.'

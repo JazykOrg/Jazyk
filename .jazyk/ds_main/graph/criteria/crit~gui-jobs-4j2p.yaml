@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-jobs-4j2p
+requirement: req:gui-jobs-vmbc
+statement: Exceed the retained event byte budget with multiple finished jobs. The oldest finished job loses its in-memory events first and still serves those events from its transcript.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/jobs
+  quote: 'The events in memory are bounded in bytes across every retained job: past the bound the oldest finished job''s events leave memory first, and that job answers from its transcript the same way.'

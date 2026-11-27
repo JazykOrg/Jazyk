@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-coding-agent-selection-z69t
+requirement: req:gui-coding-agent-selection-s0td
+statement: Hosted inference supplies model context but keeps project tools and writes in the local or browser project, with hosted requests subject to service accounting and limits.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/coding-agent-selection
+  quote: Local tools and changes stay on disk. Model context is sent to the chosen provider. A browser project can use the same account inference service without becoming a hosted project. Service accounting and spending ceilings apply to both paths.

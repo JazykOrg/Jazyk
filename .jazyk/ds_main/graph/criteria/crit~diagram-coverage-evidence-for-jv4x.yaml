@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagram-coverage-evidence-for-jv4x
+requirement: req:diagram-coverage-evidence-for-gw0a
+statement: A fixture with directional dependency, transition and scenario evidence can derive an interaction suggestion without any requirement classification label.
+kind: positive
+source:
+  doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/evidence-for-suggestions
+  quote: Interaction candidates use directional dependency edges, transitions, and existing criteria with scenario conditions. They never inspect requirement classifications.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-b7rq
+requirement: req:view-kinds-ch8h
+statement: Render a package view with child classes and a relationship crossing package boundaries. Child classes appear inside their packages and the relationship lifts to their package context.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `package` | entities (the packages) | one package per member holding its children as classes; relationships between packages lifted to the packages | structural, edges |'

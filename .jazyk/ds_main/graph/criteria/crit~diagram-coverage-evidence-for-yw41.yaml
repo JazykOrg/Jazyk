@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagram-coverage-evidence-for-yw41
+requirement: req:diagram-coverage-evidence-for-hjzc
+statement: Adding an explicit time measure to a previously reviewed stateful subject can open optional timing coverage. A count-only criterion does not force a timing diagram.
+kind: boundary
+source:
+  doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/evidence-for-suggestions
+  quote: Stateful subjects with measured criteria can receive an optional timing review. The model confirms whether the bound concerns time. Criteria may arrive after initial diagram review and open a later optional review. No count requires a speculative timing diagram.

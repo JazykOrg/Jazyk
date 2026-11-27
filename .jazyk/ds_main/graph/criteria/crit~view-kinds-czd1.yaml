@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-czd1
+requirement: req:view-kinds-2c5v
+statement: Render a use-case view over an ordered flow with documented actors. It represents one use case and uses those actors.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `use-case` | requirements (ordered) | one use case for the view; the members'' actors | flow |'

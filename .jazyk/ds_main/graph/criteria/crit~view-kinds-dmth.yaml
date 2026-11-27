@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-dmth
+requirement: req:view-kinds-4q8h
+statement: Render a class view containing entities with typed attributes and a grouped relationship. Classes show those attributes and the group is drawn as an arrow after lifting.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `class` | entities | one class per member with its typed attributes; one arrow per relationship group among the members, lifted | structural, edges |'

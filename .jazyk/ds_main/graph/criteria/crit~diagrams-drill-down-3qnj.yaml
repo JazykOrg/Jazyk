@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-drill-down-3qnj
+requirement: req:diagrams-drill-down-60wm
+statement: A rendered flow participant links to its entity card. Its message label retains its requirement text without using the entity link.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/drill-down
+  quote: A participant of a flow view links the same way; a message does not.

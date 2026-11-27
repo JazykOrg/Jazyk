@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-membership-f307
+requirement: req:view-membership-r06j
+statement: Hide a diagram edge endpoint under multiple displayed containment levels. Rendering lifts it to the nearest shown ancestor under the view’s applicable area.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/membership
+  quote: Hidden endpoints lift to shown ancestors. Flow lifting uses the view's explicit area rather than an assumed default view ID.

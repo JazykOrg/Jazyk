@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-created-when-wy12
+requirement: req:curate-view-created-when-d5kf
+statement: A flow suggestion supported by interaction evidence creates a diagram-coverage goal even when no structural view has unreviewed query matches.
+kind: positive
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/created-when
+  quote: Interaction coverage is reviewed by [diagram-coverage](./diagram-coverage.md).

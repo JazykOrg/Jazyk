@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-fields-h1c8
+requirement: req:view-fields-zw79
+statement: Open diagram child navigation for two members, one with no detail views and one with multiple. Each yields its actual available detail views without requiring one fixed child.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `children` is computed navigation, never authored. A member can have children with zero, one, or multiple diagrams.'

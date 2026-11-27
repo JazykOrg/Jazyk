@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-ng6t
+requirement: req:view-kinds-77r8
+statement: Render a timing view with a subject machine and a stated measured criterion. The machine occupies its lane and the criterion appears on the timeline.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `timing` | one entity and requirements | the subject''s state machine as a lane, measured criteria on the members'' requirements as the timeline | flow |'

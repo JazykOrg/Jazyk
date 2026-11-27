@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-tools-nnbx
+requirement: req:curate-view-tools-xqcw
+statement: A valid curate completion records evidence and publishes its staged membership in one done. A failed attempt records its concrete reason without pretending that curation completed.
+kind: positive
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/tools
+  quote: '`mark_goal_failed` records a concrete failure. `load_skill` supplies diagram guidance. `report_feedback` and `report_spend` record session observations.'

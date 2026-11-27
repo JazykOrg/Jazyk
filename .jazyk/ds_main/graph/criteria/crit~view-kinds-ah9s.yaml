@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-ah9s
+requirement: req:view-kinds-80cf
+statement: Render a communication view with several ordered messages. Participants appear as boxes and the displayed numbering preserves the message order.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `communication` | requirements (ordered) | the same messages, numbered in order, the participants as boxes | flow, participants |'

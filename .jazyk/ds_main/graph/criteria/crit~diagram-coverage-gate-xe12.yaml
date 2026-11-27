@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagram-coverage-gate-xe12
+requirement: req:diagram-coverage-gate-jbg4
+statement: Claiming coverage with an empty or incompatible view is refused, leaving the existing graph unchanged. A valid compatible view with supported membership or a current suppression can commit with its outcome.
+kind: negative
+source:
+  doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal/gate
+  quote: Every finding is covered by live compatible diagrams or a current suppression. The gate recomputes membership and source support. An empty diagram never passes. Model completion claims and staged mutations commit atomically.

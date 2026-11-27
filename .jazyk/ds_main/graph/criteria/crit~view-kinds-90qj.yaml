@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-90qj
+requirement: req:view-kinds-msxx
+statement: Render a flow member with one subject-origin edge and other candidate edges. Its chosen message uses the subject-origin edge ahead of the alternatives.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: 'The message follows the statement''s subject: the first edge whose `a` is the requirement''s first listed entity (the entity the statement is about), then dependencies, then the other edges, so "When a Customer submits an Order, the Shop sends a confirmation email" with `entities` `[shop, customer, order]` draws the Shop''s message, not the Customer''s trigger.'

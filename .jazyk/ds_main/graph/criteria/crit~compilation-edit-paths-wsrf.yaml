@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-wsrf
+requirement: req:compilation-edit-paths-25aj
+statement: Changing one explicit class relationship cardinality through its supported diagram edit updates both the requirement’s graph edge and the located source sentence in one accepted edit.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Changing a class-diagram arrow's cardinality rewrites the sentence behind the requirement that declared it.

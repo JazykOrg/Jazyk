@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-gate-1raz
+requirement: req:curate-view-gate-3shm
+statement: A decision about a query match records its relation to the view’s purpose and existing membership. A deletion claim without a concrete reason is refused.
+kind: boundary
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/gate
+  quote: The model inspects the view's purpose, area and existing members before choosing. Keep a match in membership or save an exclusion with a concrete reason. Queries and exclusions retain their ordinary validation gates. Delete a diagram only when its explanation no longer serves a purpose, with a reason.

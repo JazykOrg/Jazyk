@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-membership-bbp6
+requirement: req:view-membership-0wm6
+statement: Update an authored diagram then delete it. Its underlying requirements and relationships remain, and missing coverage can derive new review.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/membership
+  quote: Every diagram is editable and deletable through view tools. Deleting a diagram never deletes its semantic facts. Missing coverage may reopen diagram review.

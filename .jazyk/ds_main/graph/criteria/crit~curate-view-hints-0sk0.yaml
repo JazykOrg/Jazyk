@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-hints-0sk0
+requirement: req:curate-view-hints-rcys
+statement: A view-curation opening includes the authored structural view, matched entity IDs and evidence for their relationship or source, with guidance appropriate to the chosen kind.
+kind: positive
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/hints
+  quote: Load the authored diagram and each query match. Existing relationships and source references provide the evidence. Diagram guidance follows the target's kind.

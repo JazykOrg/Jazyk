@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-authored-intent-36p9
+requirement: req:diagrams-authored-intent-sxgk
+statement: A display label changes the shown entity or requirement name only. A relationship retains its canonical label, and a structural note or legend entry links to the specified graph subject and source.
+kind: positive
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Labels target entities or requirements. Relationship groups use their canonical labels. Notes target graph IDs; structural entity targets receive connectors. Other notes appear in the diagram legend. Their sources remain inspectable in the definition.

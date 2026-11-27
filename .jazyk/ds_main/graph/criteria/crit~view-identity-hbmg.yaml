@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-identity-hbmg
+requirement: req:view-identity-gc86
+statement: Delete one authored view with a reason. The chosen view disappears without requiring a particular diagram kind.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/identity
+  quote: '- `delete_view` requires a reason. All diagrams can be deleted.'

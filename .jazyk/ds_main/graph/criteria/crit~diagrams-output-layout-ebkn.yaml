@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-output-layout-ebkn
+requirement: req:diagrams-output-layout-a2tb
+statement: When a broad authored document glob could otherwise match a diagram or document generated inside the set output directory, the input inventory excludes that generated file.
+kind: negative
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/output-layout
+  quote: The out directory is never docs input ([never-input paths](./project-settings.md#glob)).

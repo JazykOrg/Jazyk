@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-19zy
+requirement: req:compiler-division-of-labor-tk1w
+statement: With two plausible members in the opening graph, the authored view’s chosen membership follows the recorded model decision and its domain explanation.
+kind: quality
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'view curation: what a flow view or a structural view includes,'

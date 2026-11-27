@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-nqbx
+requirement: req:view-kinds-g1d5
+statement: Render a composite view with a boundary entity as its first member. Its child parts are inside that boundary and documented connections appear as connectors.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `composite` | one entity (the boundary) | the first member as the boundary, its children as parts, connectors from relationships among the parts and crossing the boundary | structural, edges |'

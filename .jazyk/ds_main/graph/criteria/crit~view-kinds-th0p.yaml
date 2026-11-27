@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-th0p
+requirement: req:view-kinds-e8gb
+statement: Render an object with the values recorded on its instance. The view includes the type and values and omits the instantiation relation from its separate relationship links.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '| `object` | entities (instances) | one object per member, named `instance : Type` through its `instantiation` group, with its attribute values; links from every relationship group among the members except `instantiation` | `instances-per-object-view`, edges |'

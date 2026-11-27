@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-created-when-m04k
+requirement: req:curate-view-created-when-wv7m
+statement: An unreviewed query-match candidate opens one curation goal for its view. Once decided against the current match set, the goal closes and only a later new match reopens it.
+kind: boundary
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal/created-when
+  quote: A `query-match` change names matches not recorded by the view's `graph/decisions/curation/` decision. Each view has one goal covering its matches. Completion records all current query matches, so only later matches ask again.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-fields-2f83
+requirement: req:view-fields-zvh9
+statement: Add notes and a presentation group to a view. The layout includes that intent while the set of semantic requirements and relationships remains unchanged.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/fields
+  quote: '- `labels`, `notes`, `groups`, `layout`, `fragments`, and `links` carry authored presentation intent. They add no semantic facts.'

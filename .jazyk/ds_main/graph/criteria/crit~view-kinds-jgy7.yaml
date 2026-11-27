@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:view-kinds-jgy7
+requirement: req:view-kinds-xvxq
+statement: Render a use case with a participating actor-labeled entity and an unrelated actor-labeled entity. Only the participant appears as an actor for that view.
+kind: positive
+source:
+  doc: docs/compiler/model/view.md
+  section: /authored-diagrams/kinds
+  quote: '- The actors of a flow are the members'' entities labeled `actor`. Where no member''s entity carries that label, the use case draws no actor: a flow among the subject''s own parts has no outside initiator, and drawing the first component as a stick figure (a Shipment "acting" on Inventory) misreads the picture.'

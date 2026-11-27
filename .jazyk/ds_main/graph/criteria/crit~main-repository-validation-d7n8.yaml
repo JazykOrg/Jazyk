@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-d7n8
+requirement: req:main-repository-validation-079w
+statement: The engine CI event filter excludes push to master, including an engine-path update.
+kind: negative
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: A push to `master` does not start engine CI.

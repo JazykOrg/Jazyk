@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagram-coverage-xty1
+requirement: req:diagram-coverage-2tck
+statement: A mandatory uncovered area blocks its downstream implementation work. A separate area with optional advice remains independently ready, and a mandatory authored diagram obligation cannot be satisfied by an unsupported suppression.
+kind: boundary
+source:
+  doc: docs/compiler/goals/diagram-coverage.md
+  section: /the-diagram-coverage-goal
+  quote: Mandatory review blocks only its area. Optional advice does not block implementation. Explicit obligations cannot be silently suppressed.

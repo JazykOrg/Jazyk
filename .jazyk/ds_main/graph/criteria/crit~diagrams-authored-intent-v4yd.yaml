@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagrams-authored-intent-v4yd
+requirement: req:diagrams-authored-intent-7vnj
+statement: A class, component or object view can accept an authored grouping hint. A kind that does not support group or together hints refuses that presentation edit.
+kind: boundary
+source:
+  doc: docs/compiler/diagrams.md
+  section: /diagrams/authored-intent
+  quote: Presentation packages are supported for class, component and object diagrams. Other kinds retain their own semantic frames. Unsupported group and `together` hints are refused. Direction hints remain relative, with renderer-owned geometry.

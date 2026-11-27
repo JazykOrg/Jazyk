@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-jcyr
+requirement: req:curate-view-mrqz
+statement: One view with a new query match derives optional GC. A parked compile goal in its cone holds curation, while the same parked work in another cone does not.
+kind: boundary
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal
+  quote: '- Kind: `curate-view`. Class: GC. Optional. - Unit: one view. ID: `g:curate-view:<view id>`. - Ready when its compile cone has no open or parked work.'

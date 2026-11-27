@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:curate-view-8d90
+requirement: req:curate-view-6fwh
+statement: A structural view query with two candidates is resolved by recording a retained member and a reasoned exclusion. Reload shows the expected saved expansion under the same view ID, with no additional view.
+kind: positive
+source:
+  doc: docs/compiler/goals/curate-view.md
+  section: /the-curate-view-goal
+  quote: Review an authored structural diagram's query matches. The query already expands membership at commit. The model keeps each matched entity or excludes it with a reason. No query creates a diagram.

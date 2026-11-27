@@ -3237,3 +3237,7 @@ Recorded 15 g1390-b1390-1-ready-wave judgments against 17 exact requirements. Ve
 ### Ledger opening clarification after generation 1391
 
 A promoted Binding comparison contrasted the tools reference's stateless wording with the serving's latest-target rule. `bootstrap/src/mcp/dispatch.rs` records the worker entry, captures the current ledger row and sets the serving target after a successful opening. `bootstrap/src/control.rs` allows concurrent workers to open the same target. A later conflicting durable record is refused. The tool reference now describes that exact behavior for Binding and Generation. Preserve the three Binding source locations, its four criteria and both existing requirement identities during reconciliation.
+
+### Generation 1393
+
+Synchronized the exact Tools opening clarification through Jazyk. Two same-section quotes await realignment.

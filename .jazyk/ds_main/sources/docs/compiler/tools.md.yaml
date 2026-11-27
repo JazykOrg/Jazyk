@@ -128,7 +128,9 @@ sections:
         An owned worker batch receives the execution contract in its opening prompt, so
         this reply carries only the full binding contract. A standalone serving carries
         both contracts.
-        Stateless on the server; the first recording wins.
+        Opening records the current requirement for this serving and makes the worker
+        visible. Other workers can open the same requirement. A conflicting later
+        recording is refused.
       - `record_binding({requirement, files, tests?, test?, verdict?, evidence?})`: record the
         row: the implementing files (an empty list is a finding), one test per
         [criterion](./model/criterion.md) under `tests`
@@ -142,7 +144,7 @@ sections:
         [derived status](../consumers/gen.md#status-is-derived-never-stored) classifies the
         requirement (`verified`, `unimplemented`, `failing`); the `bind` goal's gate reads
         the landed row.
-    hash: 26f17eb0649ca8e0
+    hash: fa1e64fd8a7e0ff5
   /tools/chat-tools:
     title: Chat tools
     kind: heading
@@ -504,8 +506,9 @@ sections:
         [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
         and build. Layout, file names, and run commands are the worker's choices, recorded
         in the manifest; the medium is not, it is already decided, or the package carries
-        `mediumNote` asking the worker to decide it first with `record_medium`. Stateless on
-        the server: beginning claims nothing and holds nothing; the first recording wins.
+        `mediumNote` asking the worker to decide it first with `record_medium`. Opening
+        records the current entity for this serving and makes the worker visible. Other
+        workers can open the same entity. A conflicting later recording is refused.
         An owned generation batch receives the full generation and execution contracts
         in its opening prompt. Its replies omit those repeated instructions, including
         when the worker reopens a different entity. The current package data remains.
@@ -544,7 +547,7 @@ sections:
         recorded as [`invented-choice`](../consumers/gen.md#invented-choices) diagnostics
         graded by scope. A `factHash` that no longer matches the live graph is recorded but leaves the
         entity pending, so a graph that moved mid-goal is never masked.
-    hash: 7de5da16c705ebd2
+    hash: 3e8d1da2a8b9534d
   /tools/goal-tools:
     title: Goal tools
     kind: heading
@@ -1424,10 +1427,6 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-authored-diagram-q067, req:tools-authored-diagram-n6ez cover the section’s stated behavior.
     claimedBy: g314
-  /tools/binding-tools:
-    state: covered
-    note: Exact current source evidence for req:tools-binding-tools-bkzy. Reconciled the deterministic Binding reasons and preserved the existing requirement identities.
-    claimedBy: g1069
   /tools/chat-tools:
     state: covered
     note: Updated exact quotes on the existing requirements for selected-source revision and retargeted retraction.
@@ -1456,10 +1455,6 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-feedback-tool-tzvw, req:tools-feedback-tool-skpt, req:tools-feedback-tool-0pnk cover the section’s stated behavior.
     claimedBy: g295
-  /tools/generation-tools:
-    state: covered
-    note: Quoted requirements req:tools-generation-tools-d7jm, req:tools-generation-tools-h86k, req:tools-generation-tools-8s6z, req:tools-generation-tools-qbdx, req:tools-generation-tools-b9r4, req:tools-generation-tools-nzgr, req:tools-generation-tools-yv47 cover the section’s stated behavior.
-    claimedBy: g300
   /tools/goal-tools:
     state: covered
     note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.

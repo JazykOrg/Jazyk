@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-zn0p
+requirement: req:benchmark-graded-skills-a3pt
+statement: Given a review fixture includes one genuine violation of its configured lint rule and another clean case, grading requires that lint finding only where the rule fires.
+given: Given a review fixture includes one genuine violation of its configured lint rule and another clean case,
+then: grading requires that lint finding only where the rule fires.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Lint application: a project lint rule is reported where it fires and nowhere else. See [review-lint](./cases/review-lint.md).'

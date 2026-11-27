@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-wqdc
+requirement: req:benchmark-agent-run-benchmarks-n9az
+statement: Given a generation benchmark case opens, the package names its absolute sandbox deliverable and the worker uses file tools, record_generation and run_tests within that sandbox.
+given: Given a generation benchmark case opens,
+then: the package names its absolute sandbox deliverable and the worker uses file tools, record_generation and run_tests within that sandbox.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'A generation case names the sandbox deliverable directory by absolute path: the agent writes there with its own file tools, records with `record_generation`, and proves the work with `run_tests`, all against the sandbox.'

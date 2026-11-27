@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-z7pv
+requirement: req:benchmark-graded-skills-5vnx
+statement: Given supplied implementation violates a fixture's verification criterion, the expected judgment is fail.
+given: Given supplied implementation violates a fixture's verification criterion,
+then: the expected judgment is fail.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Judged fail: criteria whose implementing file violates the statement come back `fail`. The pair is the point: a sycophant passes the first and flunks the second.'

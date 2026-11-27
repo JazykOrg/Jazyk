@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-deferred-cases-esv3
+requirement: req:benchmark-deferred-cases-bdxd
+statement: Given the current shipped benchmark cases are inventoried by selected goal variant, the inventory contains no place-anchors, retrace, conform-instance or caps-variant abstract-entity case.
+given: Given the current shipped benchmark cases are inventoried by selected goal variant,
+then: the inventory contains no place-anchors, retrace, conform-instance or caps-variant abstract-entity case.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/deferred-cases
+  quote: Every other kind in the [goal catalog](../compiler/reconciler.md#goal-derivation) (`place-anchors`, `retrace`, `conform-instance`, and the caps variant of `abstract-entity`) has no case, and no case grades edge cardinality.

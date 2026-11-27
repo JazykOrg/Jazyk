@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-yxx3
+requirement: req:benchmark-report-8zs6
+statement: Given a verification judge reply is received but cannot be parsed, it counts as a measured response and the case fails grading.
+given: Given a verification judge reply is received but cannot be parsed,
+then: it counts as a measured response and the case fails grading.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'Completed worker rounds and received judge replies establish that a case was measured. Token accounting is not proof of receipt: an ACP child can return a judgment without updating the parent''s token counter. An unparseable judgment is still a received reply and is graded as a failure, not as an absent completion.'

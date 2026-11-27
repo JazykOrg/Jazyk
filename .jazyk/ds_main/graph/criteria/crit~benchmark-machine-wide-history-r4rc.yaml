@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-r4rc
+requirement: req:benchmark-machine-wide-history-trn1
+statement: Given a measured full embedded run or measured MCP agent report completes, its report appends a machine-wide history entry.
+given: Given a measured full embedded run or measured MCP agent report completes,
+then: its report appends a machine-wide history entry.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: A measured, unfiltered embedded benchmark or an MCP agent report appends one entry to `~/.jazyk/benchmarks/history.yaml`. Entries are append-only and contain the model, endpoint, `gradedAt`, `caseSetHash`, and the per-codec report.

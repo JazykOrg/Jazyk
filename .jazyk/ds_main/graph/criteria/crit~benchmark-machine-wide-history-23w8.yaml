@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-23w8
+requirement: req:benchmark-machine-wide-history-gvf5
+statement: Given the same case definition has embedded grades and fresh compatible local results, the display labels the embedded grades and presents local results beside them without replacing the embedded data.
+given: Given the same case definition has embedded grades and fresh compatible local results,
+then: the display labels the embedded grades and presents local results beside them without replacing the embedded data.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'An embedded entry is marked `source: embedded`; a locally graded model with the same `caseSetHash` sits beside it and never overwrites it.'

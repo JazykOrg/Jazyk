@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-9jmv
+requirement: req:benchmark-agent-run-benchmarks-1wh9
+statement: Given an ordinary case reaches finish_case and is graded, the case uses the normal completion operation and its temporary sandbox is discarded afterward.
+given: Given an ordinary case reaches finish_case and is graded,
+then: the case uses the normal completion operation and its temporary sandbox is discarded afterward.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'Every case but generation and verification finishes this way, whatever its goal kind: a serving that committed only extraction and review cases graded six kinds against their untouched fixtures, and an agent that had staged three criteria correctly scored zero. The sandbox is discarded either way.'

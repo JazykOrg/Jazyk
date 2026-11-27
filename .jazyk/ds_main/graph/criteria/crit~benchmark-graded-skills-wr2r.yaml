@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-wr2r
+requirement: req:benchmark-graded-skills-bjjg
+statement: Given a dense declarative paragraph plants several independent obligations, extraction grading checks recall of those separate obligations.
+given: Given a dense declarative paragraph plants several independent obligations,
+then: extraction grading checks recall of those separate obligations.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Extraction density: plain declarative prose (technology choices, enumerations, access rules) yields atomic requirements at recall, not a non-normative pass. See [density](./cases/density.md).'

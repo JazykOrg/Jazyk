@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-c47f
+requirement: req:benchmark-graded-skills-pt0h
+statement: Given an extraction fixture states subsystem responsibilities in a list, the case checks the expected typed directional relationships.
+given: Given an extraction fixture states subsystem responsibilities in a list,
+then: the case checks the expected typed directional relationships.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Edge declaration: a sub-system list becomes typed, directional edges, not just prose. See [edges](./cases/edges.md).'

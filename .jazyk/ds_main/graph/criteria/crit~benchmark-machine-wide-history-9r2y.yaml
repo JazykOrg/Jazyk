@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-machine-wide-history-9r2y
+requirement: req:benchmark-machine-wide-history-e1a7
+statement: Given a curated measured result is chosen for publication, it appears in the checked-in known-results file only through an explicit manual copy.
+given: Given a curated measured result is chosen for publication,
+then: it appears in the checked-in known-results file only through an explicit manual copy.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/machine-wide-history
+  quote: 'Curation is manual: a run worth publishing is copied into the file by hand.'

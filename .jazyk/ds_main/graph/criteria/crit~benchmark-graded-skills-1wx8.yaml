@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-1wx8
+requirement: req:benchmark-graded-skills-scg4
+statement: Given a benchmark extraction call is intentionally rejected, the case checks that the worker corrects the call in response.
+given: Given a benchmark extraction call is intentionally rejected,
+then: the case checks that the worker corrects the call in response.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Repair: the model reads a rejection message and fixes the call. See [repair](./cases/repair.md).'

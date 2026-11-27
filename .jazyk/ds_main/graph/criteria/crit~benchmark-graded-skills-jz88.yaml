@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-jz88
+requirement: req:benchmark-graded-skills-7aa4
+statement: Given the two quoted requirements in the duplicate-pair fixture merge under either original ID, grading passes the merge assertion only with both exact sources and a redirect from the absorbed ID.
+given: Given the two quoted requirements in the duplicate-pair fixture merge under either original ID,
+then: grading passes the merge assertion only with both exact sources and a redirect from the absorbed ID.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: |-
+    - Pair judgment (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): two
+      statements that cannot both hold are filed as `contradiction` naming both, with both
+      requirements retained. One obligation stated in two documents merges under either
+      original ID, preserving both exact sources and redirecting the absorbed ID.
+      See [rejudge-pair](./cases/rejudge-pair.md).

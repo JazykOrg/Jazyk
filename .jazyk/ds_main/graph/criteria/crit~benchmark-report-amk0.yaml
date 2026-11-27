@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-amk0
+requirement: req:benchmark-report-7mpy
+statement: Given completion produces a known token count across timed rounds, throughput divides the completion tokens by their total wall time.
+given: Given completion produces a known token count across timed rounds,
+then: throughput divides the completion tokens by their total wall time.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'throughput: a blended token rate (tokens/s), completion tokens over wall time across all rounds.'

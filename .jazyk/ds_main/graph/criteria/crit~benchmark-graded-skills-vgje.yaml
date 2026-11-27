@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-vgje
+requirement: req:benchmark-graded-skills-pwxd
+statement: Given an extraction fixture mixes roadmap proposals and contextual prose with normative obligations, passing classifies the non-normative material and creates no nodes for it.
+given: Given an extraction fixture mixes roadmap proposals and contextual prose with normative obligations,
+then: passing classifies the non-normative material and creates no nodes for it.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Restraint: a glossary of outside-world terms and a roadmap of wishes state no obligations; the model marks both sections `non-normative` and mints nothing (no `ent:glossary`, no term extracted as a requirement). See [navigation](./cases/navigation.md).'

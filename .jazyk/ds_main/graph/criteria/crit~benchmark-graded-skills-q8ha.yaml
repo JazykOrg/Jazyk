@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-q8ha
+requirement: req:benchmark-graded-skills-egwd
+statement: Given a case YAML has a suffixed name, the case selector accepts that complete name as declared in the YAML.
+given: Given a case YAML has a suffixed name,
+then: the case selector accepts that complete name as declared in the YAML.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: A case name is the `name` field of its `yaml` block, usually the file stem (`extract`, `gen-basic`). A file holding a pair adds suffixed names (`review-clean`, `verify-judge-pass`, `verify-judge-fail`, `rejudge-pair-contradiction`, `abstract-entity-namesake`); `jazyk benchmark [case...]` and `begin_case` take every name as written.

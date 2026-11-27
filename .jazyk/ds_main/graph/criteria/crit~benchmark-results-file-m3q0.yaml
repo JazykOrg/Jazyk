@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-results-file-m3q0
+requirement: req:benchmark-results-file-03th
+statement: Given a stored model result exists and a later run for that model is unmeasured, the saved model result remains intact.
+given: Given a stored model result exists and a later run for that model is unmeasured,
+then: the saved model result remains intact.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: Entries are keyed by model. Filtered runs can update an entry. Unmeasured runs leave it intact.

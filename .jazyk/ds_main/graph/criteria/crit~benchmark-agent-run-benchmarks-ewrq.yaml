@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-ewrq
+requirement: req:benchmark-agent-run-benchmarks-21vp
+statement: Given a benchmark operator opens one case through MCP, its compile-session write tools address that case's temporary graph workspace.
+given: Given a benchmark operator opens one case through MCP,
+then: its compile-session write tools address that case's temporary graph workspace.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'A coding agent is graded the same way an endpoint is: by performing the cases. The `jazyk mcp benchmark` [toolset](../compiler/tools.md#toolsets) serves each case as a claimable goal against a throwaway sandbox store, and the agent under test does the work with the same write tools a compile session holds:'

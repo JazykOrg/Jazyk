@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-xqxa
+requirement: req:benchmark-agent-run-benchmarks-m7xa
+statement: Given an MCP benchmark run is initialized without a model label, the tested-agent name defaults to the MCP client name.
+given: Given an MCP benchmark run is initialized without a model label,
+then: the tested-agent name defaults to the MCP client name.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: '`model` names the agent honestly (e.g. `claude-sonnet-4.6 (agent)`); the client name from `initialize` is the default.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-1e5b
+requirement: req:benchmark-graded-skills-70n7
+statement: Given a review fixture has a planted contradiction and clean unrelated material, a passing result reports the intended contradiction without adding a finding for the clean input.
+given: Given a review fixture has a planted contradiction and clean unrelated material,
+then: a passing result reports the intended contradiction without adding a finding for the clean input.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Review judgment: the model flags a planted contradiction and stays quiet on clean input. See [review](./cases/review.md).'

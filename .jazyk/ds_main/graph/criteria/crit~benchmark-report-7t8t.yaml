@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-report-7t8t
+requirement: req:benchmark-report-yt6q
+statement: Given separate endpoint and agent runs, their reports are keyed by native and agent respectively and each run concerns only its own codec.
+given: Given separate endpoint and agent runs,
+then: their reports are keyed by native and agent respectively and each run concerns only its own codec.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'Each run grades one runtime, its report keyed by codec name: `native` for an endpoint run, `agent` for an [agent run](#agent-run-benchmarks).'

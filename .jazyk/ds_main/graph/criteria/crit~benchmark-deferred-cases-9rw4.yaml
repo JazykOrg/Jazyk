@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-deferred-cases-9rw4
+requirement: req:benchmark-deferred-cases-z59f
+statement: Given a requirement check supplies a match text found only in its source quote and absent from statement, the check does not count that as a matching requirement statement.
+given: Given a requirement check supplies a match text found only in its source quote and absent from statement,
+then: the check does not count that as a matching requirement statement.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/deferred-cases
+  quote: 'The harness keeps compiling meanwhile: a case keys on a goal kind and a target, one session resolves that goal in a sandbox, and requirement checks match the `statement` field.'

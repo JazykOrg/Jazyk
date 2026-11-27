@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-9kh0
+requirement: req:benchmark-graded-skills-qd00
+statement: Given an overloaded level has a reusable namesake grouping, the case checks reuse, member-derived provenance and reduced fan-out.
+given: Given an overloaded level has a reusable namesake grouping,
+then: the case checks reuse, member-derived provenance and reduced fan-out.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Fan-out grouping (the fan-out variant of [`abstract-entity`](../compiler/goals/abstract-entity.md#the-fan-out-variant)): a top level of twelve children from three documents ends under nine, every grouping derived from exactly its members and named along the documents, and a stated entity headed like its document takes that document''s entities instead of gaining a twin. See [abstract-entity](./cases/abstract-entity.md).'

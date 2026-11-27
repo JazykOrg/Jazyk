@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-agent-run-benchmarks-cd81
+requirement: req:benchmark-agent-run-benchmarks-styd
+statement: Given an agent-case efficiency report compares tool-call rounds with case par, that comparison is scoped to the agent codec.
+given: Given an agent-case efficiency report compares tool-call rounds with case par,
+then: that comparison is scoped to the agent codec.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/agent-run-benchmarks
+  quote: 'Efficiency against par therefore compares call discipline, not context cost, and is comparable only within the `agent` codec:'

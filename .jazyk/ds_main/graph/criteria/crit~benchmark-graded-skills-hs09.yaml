@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-hs09
+requirement: req:benchmark-graded-skills-a8sm
+statement: Given supplied implementation satisfies a fixture's verification criterion, the expected judgment is pass.
+given: Given supplied implementation satisfies a fixture's verification criterion,
+then: the expected judgment is pass.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Judged pass: criteria whose implementing file satisfies the statement come back `pass`. See [verify-judge](./cases/verify-judge.md).'

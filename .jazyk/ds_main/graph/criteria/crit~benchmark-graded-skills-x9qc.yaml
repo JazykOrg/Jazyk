@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-x9qc
+requirement: req:benchmark-graded-skills-n834
+statement: Given the shipped corpus is inspected by case, each case exercises tool-call fidelity in its execution and grading path.
+given: Given the shipped corpus is inspected by case,
+then: each case exercises tool-call fidelity in its execution and grading path.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Tool-call fidelity has no dedicated case. Every case exercises it: a model that cannot emit valid calls passes nothing.'

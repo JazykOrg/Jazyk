@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-qhbn
+requirement: req:benchmark-graded-skills-vpw0
+statement: Given a review case contains naming aliases for one concept, passing requires a merge that retains the absorbed names.
+given: Given a review case contains naming aliases for one concept,
+then: passing requires a merge that retains the absorbed names.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Lookalike entities: two entities that are one concept merge, aliases kept. See [review-lookalike](./cases/review-lookalike.md).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-deferred-cases-jahq
+requirement: req:benchmark-deferred-cases-zzz5
+statement: Given a fixture declares a goal kind and target with other goals present, the case opens the matching kind and target.
+given: Given a fixture declares a goal kind and target with other goals present,
+then: the case opens the matching kind and target.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/deferred-cases
+  quote: 'The harness keeps compiling meanwhile: a case keys on a goal kind and a target, one session resolves that goal in a sandbox, and requirement checks match the `statement` field.'

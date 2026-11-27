@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-bm7k
+requirement: req:benchmark-graded-skills-5brs
+statement: Given planted obligations in an extraction fixture lack the modal word shall, the expected requirements still contribute to recall grading.
+given: Given planted obligations in an extraction fixture lack the modal word shall,
+then: the expected requirements still contribute to recall grading.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Declarative extraction: the model recognizes obligations stated without `shall` and restates them as statements ([declarative prose states obligations](../compiler/concepts/statements.md#declarative-prose-states-obligations)). See [declarative](./cases/declarative.md).'

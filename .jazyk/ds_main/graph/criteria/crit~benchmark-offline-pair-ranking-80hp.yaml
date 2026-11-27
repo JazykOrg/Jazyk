@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-offline-pair-ranking-80hp
+requirement: req:benchmark-offline-pair-ranking-n649
+statement: Given frozen requirement pairs with supplied gate-reviewed labels, the offline evaluator compares candidate ranking orders and review budgets against those labels.
+given: Given frozen requirement pairs with supplied gate-reviewed labels,
+then: the offline evaluator compares candidate ranking orders and review budgets against those labels.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/offline-pair-ranking
+  quote: |-
+    The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
+    budgets against frozen requirement pairs and supplied gate-reviewed labels.

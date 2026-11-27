@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-graded-skills-m8hy
+requirement: req:benchmark-graded-skills-4411
+statement: Given an extraction response requests a tool with arguments that violate the active codec schema, the tool-fidelity check does not count the malformed call as valid.
+given: Given an extraction response requests a tool with arguments that violate the active codec schema,
+then: the tool-fidelity check does not count the malformed call as valid.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/graded-skills
+  quote: 'Tool-call fidelity: every call is syntactically valid and schema-correct under the codec in use.'

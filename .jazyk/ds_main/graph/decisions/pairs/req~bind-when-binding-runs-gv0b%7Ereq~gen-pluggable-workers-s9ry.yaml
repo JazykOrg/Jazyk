@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-when-binding-runs-gv0b~req:gen-pluggable-workers-s9ry
+verdict: consistent
+statements:
+  req:bind-when-binding-runs-gv0b: 0d5911c26d29c656
+  req:gen-pluggable-workers-s9ry: 333538c44495f37e

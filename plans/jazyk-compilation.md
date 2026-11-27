@@ -2665,3 +2665,7 @@ Recorded 14 g1244-b1244-1-ready-wave judgments against 19 exact requirements. Ve
 ### Generation 1246
 
 Consolidated the abbreviated Build check into the detailed cross-class flip detection rule. The keeper preserves its statement, original Reconciler role, and Diagnostic role. It now also carries the Build role and exact Build checks quote. The former ID redirects to the keeper. Expired only 10 absorbed-endpoint verdicts and affected entity reviews.
+
+### Failed-pair contract
+
+The comparison of `46c3` and `e9ca` found that a qualifying change can reopen a failed pair through the general failure policy. Clarified that condition in the pair gate. The contract calls for two requirement subjects. The pinned implementation currently stores the composite pair target as one subject. The Feedback agent has the source trace for a focused runtime repair.

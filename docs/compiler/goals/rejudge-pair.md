@@ -159,8 +159,10 @@ quality is the skill's demand and a benchmarking concern
 the session cannot honestly decide: a quote that contradicts its own statement in a way
 no `update_requirement` can repair without re-extraction, or two statements whose
 documents changed under the session. A failed goal becomes a `goal-failed`
-[diagnostic](../model/diagnostic.md) on both requirements; no goal derives on the pair
-while it is open, and it blocks convergence.
+[diagnostic](../model/diagnostic.md) whose subjects are the two requirements.
+The failure blocks the pair and convergence while it applies.
+Qualifying changes in evidence can reopen the pair under
+[parked and failed](../reconciler.md#parked-and-failed).
 
 ## Hints
 

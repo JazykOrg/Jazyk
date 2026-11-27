@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-wkvh
+requirement: req:mcp-mcp-over-http-t7at
+statement: GET and DELETE on the worker HTTP endpoint return 405, with no server-initiated streams or session ID header.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: '`GET` and `DELETE` on the endpoint answer `405`: the serving opens no server-initiated stream and issues no `Mcp-Session-Id`, because one server is one session.'

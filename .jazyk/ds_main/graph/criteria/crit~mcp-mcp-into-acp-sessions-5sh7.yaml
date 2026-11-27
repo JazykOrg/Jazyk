@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-5sh7
+requirement: req:mcp-mcp-into-acp-sessions-x3tr
+statement: A listening parent receives delegated documentation and settings writes; ordinary disk writes apply when the listener is unavailable.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--edit-sink <path>`: delegate document and settings writes to the spawning process ([doc edit delegation](./acp.md#doc-edit-delegation)). Absent, or with nothing listening, writes land on disk directly.'

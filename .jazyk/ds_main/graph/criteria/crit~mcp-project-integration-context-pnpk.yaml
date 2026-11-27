@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-project-integration-context-pnpk
+requirement: req:mcp-project-integration-context-5q6a
+statement: Project context omits credentials and provides no permission to push, merge, dispatch or deploy.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Context never contains credentials or grants approval to push, merge, dispatch, or deploy.

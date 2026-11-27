@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-bh4x
+requirement: req:mcp-kkn8
+statement: Reading only one page of a document returns the hash of the entire document, matching the hash returned by another page of unchanged text.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: '`hash` always covers the whole document.'

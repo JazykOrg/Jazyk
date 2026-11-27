@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-6y5m
+requirement: req:mcp-mcp-over-http-vhmw
+statement: A listener bind failure prevents session start and records a retryable or failed session. Successful startup traces the address, and connection problems surface in agent updates.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'A server that cannot start fails the session before it is created: the trace carries `sessionFailed` with `session: mcp http serving: cannot bind 127.0.0.1: <error>`, and the batch retries or fails as any session failure does. A session that started over HTTP says so in its trace with one `note`, `mcp serving: http on 127.0.0.1:<port>`. An agent that cannot reach the serving reports the failure through its own update stream, so it reads as tool rows carrying the agent''s error, never as silence.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-recoverable-changesets-c37k
+requirement: req:mcp-recoverable-changesets-a5q0
+statement: The authenticated owner resumes persisted work with its work ID and private receipt token. Expired work is discoverable for explicit adoption or discard.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: The owner resumes with `begin_goals({workId, ownerToken})`. Discovery exposes `open_work` and `read_open_work`. Expired work is explicitly adopted or discarded; active foreign work cannot be discarded.

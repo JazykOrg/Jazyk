@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-hh4m
+requirement: req:mcp-reaching-each-agent-4gea
+statement: AI Assistant setup summary gives the Settings, Tools, AI Assistant, Model Context Protocol path and Jazyk entry.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `ai-assistant` | Settings, Tools, AI Assistant, Model Context Protocol (MCP): jazyk |'

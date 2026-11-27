@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-recoverable-changesets-645t
+requirement: req:mcp-recoverable-changesets-qx52
+statement: Opening returns a stable work ID, and accepted staging is persisted before its response. Disconnect, shutdown, EOF and Stop retain it without publishing graph changes.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: '`begin_goals` returns a stable `workId`. Each accepted staged call persists before its reply. Disconnect, HTTP shutdown, EOF and Stop retain work without committing.'

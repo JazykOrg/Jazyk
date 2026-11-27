@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reads-and-locking-dr3f
+requirement: req:mcp-reads-and-locking-k4e5
+statement: Feedback can be recorded both before and after graph initialization, modifying only the feedback log.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/reads-and-locking
+  quote: '`report_feedback` answers either way: it writes only the feedback log, never the graph.'

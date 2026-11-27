@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-ghh1
+requirement: req:mcp-mcp-over-http-wr8a
+statement: Owned HTTP worker task history caps a page at five rows and supports the next cursor without changing editor task history or retained evidence.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: Owned workers use the [compact task view](../compiler/task-runtime.md#results-and-verification). An owned worker's task history uses five-row pages with the existing cursors. The editor's HTTP task view and retained runtime evidence are unchanged.

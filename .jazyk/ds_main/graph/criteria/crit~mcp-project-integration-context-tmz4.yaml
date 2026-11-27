@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-project-integration-context-tmz4
+requirement: req:mcp-project-integration-context-9pcz
+statement: Project_context refreshes read-only integration metadata without a document-set ID, using the same context contract as initialization and ACP.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Every serving exposes read-only `project_context`, without a document-set ID. The initialize instructions include the same context. ACP consumes these MCP instructions too.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-p8et
+requirement: req:mcp-generation-and-verification-fkks
+statement: The binding package includes statement and quote. An absent medium prompts the worker to record the decision before writing deliverable files.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: The binding package carries the requirement's `statement` and `quote`. A package whose ledger holds no medium carries `mediumNote`, and `record_medium` records the agent's decision before anything is written ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)).

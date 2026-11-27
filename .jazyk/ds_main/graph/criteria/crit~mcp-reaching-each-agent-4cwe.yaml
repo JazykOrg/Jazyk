@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-4cwe
+requirement: req:mcp-reaching-each-agent-391j
+statement: Junie setup summary names the Jazyk entry under Junie's MCP servers.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `junie` | Junie''s MCP servers: jazyk |'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-bzfr
+requirement: req:mcp-reaching-each-agent-y16b
+statement: Codex setup summary says Jazyk tools load after Codex trusts the folder.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `codex` | jazyk tools load once Codex trusts the folder |'

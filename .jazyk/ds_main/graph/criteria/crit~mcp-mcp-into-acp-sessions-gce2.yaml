@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-into-acp-sessions-gce2
+requirement: req:mcp-mcp-into-acp-sessions-5c6j
+statement: All-tools advertises the complete served tool set initially, without waiting for a tool-list change notification.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-into-acp-sessions
+  quote: '`--all-tools`: list every served tool from the start instead of a [skill-gated catalog](./agent-workflows.md#skill-gated-tools), for a client that does not refresh its tool list on `notifications/tools/list_changed`.'

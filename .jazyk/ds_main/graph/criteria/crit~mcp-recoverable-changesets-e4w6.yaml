@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-recoverable-changesets-e4w6
+requirement: req:mcp-recoverable-changesets-3m3q
+statement: Overlapping staged mutation can succeed and names other affected open work in a warning explaining later field conflicts.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: A staging overlap succeeds with an immediate warning naming the other work. The warning says that if the other work commits first, the later commit reports any merge conflicts.

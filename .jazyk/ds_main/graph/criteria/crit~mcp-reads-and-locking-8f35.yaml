@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reads-and-locking-8f35
+requirement: req:mcp-reads-and-locking-hwz5
+statement: If the generation changes during snapshot load, the reader reloads without acquiring the graph write lock.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/reads-and-locking
+  quote: Graph readers read the generation counter, load the node files, and retry if the counter moved mid-read. Graph snapshot reads use no graph write lock. MCP receipt handling can acquire a separate open-work metadata lock. Writers serialize changesets on the graph write lock even when a compile runs beside the server.

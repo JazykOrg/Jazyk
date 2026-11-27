@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-project-integration-context-06gr
+requirement: req:mcp-project-integration-context-kbnb
+statement: A native client attached to a hosted workspace sees integration metadata from that hosted project's scoped adapter.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Cloud supplies context from the authenticated project's current GitHub binding and workspace. Native clients connected to Cloud use that same project-scoped adapter.

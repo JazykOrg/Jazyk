@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-f26t
+requirement: req:mcp-generation-and-verification-z8h0
+statement: Programmatic verification builds and runs recorded commands and records resulting verdicts. An LLM row obtains its criteria and stores an explicit judgment through separate verification tools.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'Verification: `run_tests` executes recorded programmatic tests (the build first, then the commands) and records verdicts as a side effect. `llm` rows go through `begin_verification` for the criteria and `record_verdict` for the judgment.'

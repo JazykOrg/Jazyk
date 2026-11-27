@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-g7hb
+requirement: req:mcp-mcp-over-http-xpk7
+statement: An HTTP worker uses an OS-generated bearer token; missing or wrong credentials return 401 before dispatch and add a transcript refusal note.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: 'A per-session bearer token guards it. The token is minted from the OS entropy source when the server starts and travels in the entry''s headers as `Authorization: Bearer <token>`. A request without the header, or with another token, answers `401` and never reaches the handler; the refusal is a `note` in the transcript. Nothing else on the machine can call the serving, because nothing else holds the token.'

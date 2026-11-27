@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-mcp-over-http-d3be
+requirement: req:mcp-mcp-over-http-111v
+statement: Closing an HTTP worker closes its ACP session before shutting down the listener, preserves staged work, and finishes the transcript.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/mcp-over-http
+  quote: The server stops when the session closes. Jazyk closes the session first (the agent tears its client down), then stops the listener and retains staged work, as end of input does on a stdio serving. The transcript finishes.

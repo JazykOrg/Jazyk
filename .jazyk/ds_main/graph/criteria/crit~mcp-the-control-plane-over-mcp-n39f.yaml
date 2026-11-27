@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-n39f
+requirement: req:mcp-the-control-plane-over-mcp-advh
+statement: The board lists each worker with a goal open in openBy, enabling another worker to choose separate available work.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: The board's `openBy` per goal names the workers with it open, so an agent can pick other work.

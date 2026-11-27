@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-ytks
+requirement: req:mcp-reaching-each-agent-22w5
+statement: Claude setup summary says Jazyk tools become available after Claude Code trusts the folder.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `claude` | jazyk tools load once Claude Code trusts the folder |'

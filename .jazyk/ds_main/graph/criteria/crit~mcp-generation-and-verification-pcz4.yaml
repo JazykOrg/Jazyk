@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-pcz4
+requirement: req:mcp-generation-and-verification-ekra
+statement: Before permitting mutation, a protected checkpoint records contract delivery. Binding-only sessions get the binding instructions on begin and standalone servings receive full instructions.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: The serving records that delivery when its owned scope opens, before any mutation. The protected MCP checkpoint retains it when board batches change and across restoration. Binding-only batches keep the full binding contract in `begin_binding` and omit the repeated execution contract. Standalone servings keep full instructions.

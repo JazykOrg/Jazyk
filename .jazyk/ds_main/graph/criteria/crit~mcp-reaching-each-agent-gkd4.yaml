@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-gkd4
+requirement: req:mcp-reaching-each-agent-tdk5
+statement: OpenCode, Pi and Factory Droid setup summaries say Jazyk tools load the next time the agent starts.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| `opencode`, `pi`, `droid` | jazyk tools load on the agent''s next start |'

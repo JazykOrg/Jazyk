@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-reaching-each-agent-6j9e
+requirement: req:mcp-reaching-each-agent-m6d5
+statement: JetBrains setup summary directs the user to Jazyk in the bottom agent selector of AI Chat.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup/reaching-each-agent
+  quote: '| the Jazyk agent, JetBrains | the AI Chat window, the agent selector at the bottom: Jazyk |'

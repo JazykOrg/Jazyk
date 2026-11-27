@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-ccd3
+requirement: req:mcp-generation-and-verification-c0m8
+statement: Begin_generation refuses an entity whose goal is not ready. Where admitted, it requires graph and criterion readiness before updating selected source and bindings.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: '`begin_generation` refuses an entity whose goal is not ready (`not-ready`, the same reason). Generation waits for graph and criterion readiness, then completes source and current requirement bindings together ([readiness](../compiler/goals/generate.md#readiness)).'

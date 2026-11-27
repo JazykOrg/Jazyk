@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-stop-fence-yz45
+requirement: req:mcp-stop-fence-9nkv
+statement: Ending the session preserves staged unpublished work; a later build uses fresh cancellation fences rather than reusing the old boundary.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/stop-fence
+  quote: Ordinary session end also retains work without implicit commit. A subsequent build uses new session fences.

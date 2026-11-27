@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-recoverable-changesets-maht
+requirement: req:mcp-recoverable-changesets-6rzh
+statement: Concurrent disjoint changes merge. For overlapping fields the latest accepted write prevails under integrity gates, and done reports structured overwrites and notifies affected work.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/recoverable-changesets
+  quote: Disjoint fields merge and the later writer wins overlapping fields, subject to integrity gates. `done` returns structured overwrite details. Other affected open work receives notices on its next reply and at completion.

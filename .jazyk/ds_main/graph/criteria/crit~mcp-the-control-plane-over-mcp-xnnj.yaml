@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-xnnj
+requirement: req:mcp-the-control-plane-over-mcp-4rpb
+statement: Two workers can open the same compiler or ledger target. Graph publication reports merged fields and overwrites, while ledger recording retains its own evidence checks.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: '`begin_goals` opens a batch; `begin_binding` and `begin_generation` open a ledger row. Opening claims nothing and refuses nothing for another worker''s sake: two workers may open the same goals and later commits merge fields ([workers and open work](../compiler/control-plane.md#workers-and-open-work)). The later `done` reports [field overwrites](../compiler/graph.md#commit-conflicts). Ledger `record_*` retains its evidence guards.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-pkya
+requirement: req:mcp-the-control-plane-over-mcp-ezf1
+statement: A named lifecycle MCP serving registers on initialize, refreshes its heartbeat while active and removes its registration on exit.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: '`initialize` registers the serving in the [worker registry](../compiler/control-plane.md#workers-and-open-work) under the client''s name (kind `agent`), heartbeats while the process lives, and deregisters on exit.'

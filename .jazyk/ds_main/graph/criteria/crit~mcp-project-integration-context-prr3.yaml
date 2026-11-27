@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-project-integration-context-prr3
+requirement: req:mcp-project-integration-context-nk6z
+statement: Initialize reports the serving's actual project root even if the agent starts elsewhere; file tools resolve relative to that root.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/project-integration-context
+  quote: Initialization names the project filesystem root used by the serving. This root can differ from an external agent's working directory. Project file tools take project-relative paths even when errors display absolute paths.

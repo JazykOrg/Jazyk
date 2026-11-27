@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-the-control-plane-over-mcp-kke6
+requirement: req:mcp-the-control-plane-over-mcp-etph
+statement: An unreleased batch in manual mode refuses opening with awaiting-release and names the needed release. Gating and open workers are visible beforehand.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/the-control-plane-over-mcp
+  quote: 'In `manual` mode a gated batch is refused with `awaiting-release`: the reply names the release that opens it (`jazyk release compile`, or the GUI). The board carries `gated` and `openBy` per goal, so an agent sees the whole board before opening work.'

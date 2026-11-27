@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-proof-source-and-8bag~req:hosted-runtime-workspace-zc4q
+verdict: consistent
+statements:
+  req:document-proof-source-and-8bag: ce5e7b182f68aa6c
+  req:hosted-runtime-workspace-zc4q: 58608b50be14e523

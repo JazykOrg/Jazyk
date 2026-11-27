@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-80es
+requirement: req:gen-status-is-derived-never-7yjw
+statement: Given unchanged implementation bytes fall outside Source after a role-selection change, current evidence becomes invalid without rewriting the file.
+given: Given unchanged implementation bytes fall outside Source after a role-selection change,
+then: current evidence becomes invalid without rewriting the file.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    Source membership is checked separately from byte hashes. A scope change loses
+    fresh evidence even when the file bytes do not change. Test artifacts and build
+    outputs never count as implementation. A generation entry whose implementing
+    files left Source is generation work. Its
+    gate rejects the old manifest. Reclassification never deletes or rewrites a file.

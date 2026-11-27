@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-requirement-source-locations-d8y1
+requirement: req:gen-requirement-source-locations-aa5c
+statement: Given a requirement moves its exact source location without changing its ID or statement, its ledger hash and suggested test name stay the same.
+given: Given a requirement moves its exact source location without changing its ID or statement,
+then: its ledger hash and suggested test name stay the same.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/requirement-source-locations
+  quote: |-
+    Generation reads all requirement sources. The ledger hashes the requirement statement
+    text. A suggested requirement test name combines the immutable requirement ID and
+    that statement hash. Moving a source location leaves the ledger hash and suggested
+    test name unchanged.

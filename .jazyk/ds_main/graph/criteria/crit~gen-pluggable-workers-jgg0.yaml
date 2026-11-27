@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-pluggable-workers-jgg0
+requirement: req:gen-pluggable-workers-tbzp
+statement: Given successful generation leaves an unattached remainder, the recording reply accepts the result and reports the unattached metric and informational note.
+given: Given successful generation leaves an unattached remainder,
+then: the recording reply accepts the result and reports the unattached metric and informational note.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/pluggable-workers
+  quote: |-
+    The `record_generation` reply carries the measure under `unattached` with an
+    `unattachedNote` saying it is informational: the generation is accepted, and a large
+    ratio suggests the deliverable states behavior the documents do not.

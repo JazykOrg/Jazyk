@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-6vmw
+requirement: req:gen-referenced-assets-ffkk
+statement: Given a required referenced asset is unreadable, the generation package names that unavailable status and recording cannot claim success against the missing evidence.
+given: Given a required referenced asset is unreadable,
+then: the generation package names that unavailable status and recording cannot claim success against the missing evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    - A missing, unreadable or blocked input remains explicit in the package. Generation
+      cannot record success while it remains unavailable. It must not invent a substitute.

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-rows-recorded-over-an-open-86m6
+requirement: req:gen-rows-recorded-over-an-open-1hh3
+statement: Given a recorded binding was disputed by an open diagnostic and its test verdict later changes, the contradicted flag retains the original dispute until the diagnostic clears and a clean rebind lands.
+given: Given a recorded binding was disputed by an open diagnostic and its test verdict later changes,
+then: the contradicted flag retains the original dispute until the diagnostic clears and a clean rebind lands.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/rows-recorded-over-an-open-contradiction
+  quote: |-
+    - The flag is a record, never a verdict. A `verified` row that is `contradicted` is
+      verified against one side of a dispute. Resolving the diagnostic (an answer, a docs
+      edit) reworks the statement, [re-binds](./bind.md#when-binding-runs) the row, and
+      the next record clears the flag.

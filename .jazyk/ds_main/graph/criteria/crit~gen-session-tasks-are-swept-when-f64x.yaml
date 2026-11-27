@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-session-tasks-are-swept-when-f64x
+requirement: req:gen-session-tasks-are-swept-when-81hq
+statement: Given a session-owned task's saved definition has been edited by an author, it is no longer eligible for removal as unchanged session-owned state.
+given: Given a session-owned task's saved definition has been edited by an author,
+then: it is no longer eligible for removal as unchanged session-owned state.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/session-tasks-are-swept-when-unused
+  quote: |-
+    A task is session-owned while its current definition matches the recorded hash.
+    Every other task is the author's: one written in `.jazyk/jazyk.toml`, saved from the
+    editor, added in a chat, saved before ownership was recorded, or a session task the
+    author has since edited or written again. The sweep never touches an author's task.

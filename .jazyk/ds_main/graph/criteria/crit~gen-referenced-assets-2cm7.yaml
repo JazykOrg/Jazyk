@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-2cm7
+requirement: req:gen-referenced-assets-exd6
+statement: Given a generation package has a readable referenced asset, the package lists its project-relative path, status, SHA-256 and originating fact and document.
+given: Given a generation package has a readable referenced asset,
+then: the package lists its project-relative path, status, SHA-256 and originating fact and document.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    `begin_generation` supplies `referencedAssets`, with each resolved path, `status`,
+    `sha256` when readable, and the fact and document references that name it. The package
+    contains metadata, not binary file contents. Read the exact input with the existing
+    file tools. Copy it into the generated product when its layout needs another location.
+    Preserve the supplied appearance and content. Saved project tasks can copy binary
+    inputs through the project snapshot when text file tools cannot carry them, or when
+    an older deliverable layout places the input outside its directory. Source write
+    boundaries still apply.

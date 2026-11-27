@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-runners-a11x
+requirement: req:gen-runners-3c73
+statement: Given a recorded build exits successfully but a promised output is absent, verification reports the missing build output and stops before running tests.
+given: Given a recorded build exits successfully but a promised output is absent,
+then: verification reports the missing build output and stops before running tests.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/runners
+  quote: |-
+    `jazyk test` runs [the build](#the-build) first, once, when the ledger records one. A
+    non-zero exit, or a path in `produces` that the command did not create, stops the run
+    before any row is judged and reports the build's own output. A row cannot say anything
+    true about an artifact that was never produced, so reporting failures per requirement
+    would name the wrong culprit.

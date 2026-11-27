@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-referenced-assets-z4jd
+requirement: req:gen-referenced-assets-tnym
+statement: Given a referenced file with a prose-capable extension is classified as an asset, generation uses its original byte digest instead of extracted prose for input evidence.
+given: Given a referenced file with a prose-capable extension is classified as an asset,
+then: generation uses its original byte digest instead of extracted prose for input evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/referenced-assets
+  quote: |-
+    An input classified as an asset is an input regardless of extension. A linked PDF
+    asset contributes its exact bytes to the referencing entity's `factHash`.
+    Classification is described in [parsing](../compiler/parsing.md#asset-classification).

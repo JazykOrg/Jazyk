@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-grouping-by-component-ycvg
+requirement: req:gen-grouping-by-component-s07w
+statement: Given a containment root has two direct children and a grandchild under the first child, each child is a group root, and the grandchild belongs to the first child's group.
+given: Given a containment root has two direct children and a grandchild under the first child,
+then: each child is a group root, and the grandchild belongs to the first child's group.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    - A system is a containment root with at least one child. Its
+      [level view](../compiler/model/view.md#membership) is authored separately.
+      A group root is a direct child of a system, whatever stereotype the documents
+      gave it. A group is its root plus every descendant through `parent`.

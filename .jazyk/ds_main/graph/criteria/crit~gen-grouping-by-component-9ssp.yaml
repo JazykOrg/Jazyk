@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-grouping-by-component-9ssp
+requirement: req:gen-grouping-by-component-p6nz
+statement: Given a system root and its child each have independently led generation work, the root's own requirements are generated separately from the child's component group.
+given: Given a system root and its child each have independently led generation work,
+then: the root's own requirements are generated separately from the child's component group.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component
+  quote: |-
+    - Every other entity generates alone: the system itself, for the requirements that name
+      it directly, and a parentless entity without children.

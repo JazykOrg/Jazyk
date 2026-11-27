@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-zdwq
+requirement: req:gen-status-is-derived-never-ez74
+statement: Given audit updates hashes for a current artifact and implementing files, it does not update the requirement hash recorded by binding or generation.
+given: Given audit updates hashes for a current artifact and implementing files,
+then: it does not update the requirement hash recorded by binding or generation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    Hashes are written at exactly four moments: generation resolves a goal (all three),
+    binding records a row (`record_binding` writes all three), a test run completes
+    (`test` and `files` rebaseline, never `requirement`), and
+    [`jazyk test --audit`](#runners) rebaselines `test` and `files` against the artifacts
+    on disk. Byte staleness is a deterministic hash comparison. The model owns three
+    judgments only: the test kind, the test itself, and the verdict of an `llm` run.

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-status-is-derived-never-fpha
+requirement: req:gen-status-is-derived-never-7n3p
+statement: Given a current implementation row has a genuine failing criterion verdict, the board keeps the finding as a diagnostic and does not derive verification merely to repeat the failure.
+given: Given a current implementation row has a genuine failing criterion verdict,
+then: the board keeps the finding as a diagnostic and does not derive verification merely to repeat the failure.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/status-is-derived-never-stored
+  quote: |-
+    Each status that says action is a goal on the board, derived from a `ledger-stale`
+    change the ledger comparison computes at derivation and never stores: a `bind` goal for `missing`, `stale-requirement`, and a gone artifact
+    ([when binding runs](./bind.md#when-binding-runs)), a `generate` goal for the entity of
+    an `unimplemented` or `partial` row or an entity whose facts moved, a `verify` goal for `stale-test`,
+    `stale-code`, and `unverified` ([the verify goal](../compiler/goals/verify.md)). A
+    `failing` row is a diagnostic, never a goal: `verification_tasks` and the board leave
+    it alone until its test or files change. `jazyk test` and `run_tests` with no target
+    rerun it anyway, because a rerun is what a person asking for one wants.

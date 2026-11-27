@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-rows-recorded-over-an-open-1848
+requirement: req:gen-rows-recorded-over-an-open-f4bf
+statement: Given a disputed binding is recorded and then recorded cleanly after its error is resolved, the first record adds its diagnostic IDs to contradicted and the second clears the entry.
+given: Given a disputed binding is recorded and then recorded cleanly after its error is resolved,
+then: the first record adds its diagnostic IDs to contradicted and the second clears the entry.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/the-ledger/rows-recorded-over-an-open-contradiction
+  quote: |-
+    - `record_generation` and `record_binding` write the rows that landed over an open
+      error diagnostic into the ledger's `contradicted` map (requirement id to the
+      diagnostic ids open at record time) and name them in the reply. A later record of
+      the same row under a clean graph clears its entry.

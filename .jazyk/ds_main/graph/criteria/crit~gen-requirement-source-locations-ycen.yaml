@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-requirement-source-locations-ycen
+requirement: req:gen-requirement-source-locations-4t4d
+statement: Given a requirement merge preserves a binding that still matches the survivor's obligation, ledger lookup follows the redirect and retains that current evidence.
+given: Given a requirement merge preserves a binding that still matches the survivor's obligation,
+then: ledger lookup follows the redirect and retains that current evidence.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/requirement-source-locations
+  quote: A merge follows redirects and preserves only evidence matching the surviving obligation.

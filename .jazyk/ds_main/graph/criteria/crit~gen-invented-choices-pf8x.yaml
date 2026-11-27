@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-invented-choices-pf8x
+requirement: req:gen-invented-choices-bswq
+statement: Given a recorded choice invents a behavior observable by the deliverable's users, its invented-choice diagnostic has warning severity.
+given: Given a recorded choice invents a behavior observable by the deliverable's users,
+then: its invented-choice diagnostic has warning severity.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: |-
+    - `warning`: the invention decides observable behavior a statement leaves open. An
+      unspecified out-of-memory behavior, a default limit, an error response nobody stated.

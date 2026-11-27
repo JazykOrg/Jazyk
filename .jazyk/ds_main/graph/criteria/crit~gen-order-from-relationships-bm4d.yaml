@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-order-from-relationships-bm4d
+requirement: req:gen-order-from-relationships-jt34
+statement: Given an authored realization connects an implementation to an interface, generation ordering treats the interface as a dependency of the implementation.
+given: Given an authored realization connects an implementation to an interface,
+then: generation ordering treats the interface as a dependency of the implementation.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/order-from-relationships
+  quote: |-
+    [Relationships](../compiler/model/relationship.md) give structure and order. Each
+    contribution is directional (`a` acts on `b`), and the direction says what generates
+    first:
+
+    - `composition`, `aggregation` → ownership and nesting; the part before the whole.
+    - `association` → references; the referenced entity first.
+    - `dependency` → imports or injection; the dependency first.
+    - `realization` → an implementation of an «interface»; the interface first.
+    - `generalization` → inheritance or specialization; the general entity first.
+    - `instantiation` → fixtures and examples; the type first, the instance after.

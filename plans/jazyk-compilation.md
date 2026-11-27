@@ -3689,3 +3689,7 @@ Recorded 9 g1502-build-review-link-judgments judgments against 12 exact requirem
 ### Generation 1505
 
 Checkpointed the Semantic Graph abstraction in generation 1504. The documented children Graph Identifiers took 12 lead roles, changing the parent count from 94 to 82. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. The authored System Context view stays intact. Derived child ratifications remain open. Staging used 221,295,897 journal bytes. One exact native graph repair removed 14 detached reference mentions and restored the previously authored Semantic Graph file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.
+
+### Generation 1506
+
+Recorded 15 g1505-identifier-link-judgments judgments against 28 exact requirements. Verified the full current scope and every exact endpoint source. The 15 judgments preserve separate source, identity, rendering, and observation obligations. The original sealed roster was preserved. Checkpoint took 21.07 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

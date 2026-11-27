@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-hints-yafw~req:binary-documents-document-api-z5dv
+verdict: consistent
+statements:
+  req:answer-hints-yafw: 040c8dd209a8ef32
+  req:binary-documents-document-api-z5dv: 22dd29a71e4915a8

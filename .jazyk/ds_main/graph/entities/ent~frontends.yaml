@@ -1,0 +1,15 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:frontends
+name: Frontends
+definition: Compiler integration surfaces that expose the Jazyk graph to tools and users.
+parent: ent:jazyk
+provenance:
+  derived:
+    from:
+    - ent:cli
+    - ent:mcp-server
+    - ent:language-server
+    - ent:viewer
+    - ent:gui
+    reasoning: The Frontends section in docs/main.md names this family and these members. The grouping makes that documented organization visible in Jazyk's level.

@@ -2,7 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:garbage-collection-goal
 name: Garbage collection goal
-parent: ent:jazyk
+parent: ent:compiler
 mentions:
 - doc: docs/main.md
   section: /jazyk/how-it-works

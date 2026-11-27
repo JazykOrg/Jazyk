@@ -4,7 +4,7 @@ id: ent:renderer
 name: Renderer
 not_about:
 - req:distribution-installation-nta5
-parent: ent:jazyk
+parent: ent:compiler
 mentions:
 - doc: docs/main.md
   section: /jazyk/architecture

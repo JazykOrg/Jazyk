@@ -2,7 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:project-management
 name: Project Management
-parent: ent:jazyk
+parent: ent:consumers
 mentions:
 - doc: docs/main.md
   section: /jazyk/architecture

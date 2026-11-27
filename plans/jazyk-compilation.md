@@ -2333,3 +2333,7 @@ Recorded 8 g1161-ready-wave judgments against 9 exact requirements. Verified the
 ### Generation 1163
 
 Authored 4 exact source-backed diagram view(s) and verified the saved quote, member order, projection options, PlantUML and SVG. The semantic graph, all existing decisions and source coverage records remained unchanged. The active source-diagram obligation derives from the new quoted view.
+
+### Generation 1164
+
+Saved the first Jazyk structural checkpoint without claiming completion. The Frontends and Consumers groups follow the authored sections, and six documented compiler responsibilities moved to Compiler. Jazyk now has 15 direct children instead of 28, Compiler has 9, and the new groups have 5 and 4. Verified 17 staged operations and two deterministic ratification notices. Only the 15 parent fields, two new groups and their review and proposal records changed. All requirements, pair judgments, views, sources and ledger remained byte-identical. The requirement cap remains open with 422 led requirements.

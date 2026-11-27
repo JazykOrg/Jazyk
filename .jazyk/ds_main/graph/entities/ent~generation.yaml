@@ -8,7 +8,7 @@ not_about:
 - req:benchmark-agent-run-benchmarks-1wh9
 - req:benchmark-graded-skills-e15f
 - req:benchmark-report-mwz7
-parent: ent:jazyk
+parent: ent:consumers
 mentions:
 - doc: docs/main.md
   section: /jazyk/architecture

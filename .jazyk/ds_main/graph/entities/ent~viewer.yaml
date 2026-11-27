@@ -5,7 +5,7 @@ name: Viewer
 not_about:
 - req:binary-documents-projection-sm5j
 - req:site-hosting-fnt9
-parent: ent:jazyk
+parent: ent:frontends
 mentions:
 - doc: docs/main.md
   section: /jazyk/architecture

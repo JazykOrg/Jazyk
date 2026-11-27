@@ -2,7 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:mcp-server
 name: MCP Server
-parent: ent:jazyk
+parent: ent:frontends
 mentions:
 - doc: docs/main.md
   section: /jazyk/architecture

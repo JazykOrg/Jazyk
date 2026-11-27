@@ -2,7 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:documentation-generation
 name: Documentation generation
-parent: ent:jazyk
+parent: ent:consumers
 mentions:
 - doc: docs/main.md
   section: /jazyk/architecture

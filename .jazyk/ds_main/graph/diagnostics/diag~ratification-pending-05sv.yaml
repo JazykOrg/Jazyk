@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-05sv
+rule: ratification-pending
+severity: info
+subjects:
+- ent:consumers
+message: ent:consumers is derived and no document states it.
+reasoning: The Consumers section in docs/main.md names this family and these members. The grouping makes that documented organization visible in Jazyk's level. (from ent:generation, ent:decompilation, ent:project-management, ent:documentation-generation)
+prompt:
+  question: 'Should docs/main.md state it? "Consumers: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation."'
+  options:
+  - label: Insert into docs/main.md /jazyk/architecture
+    edit:
+      doc: docs/main.md
+      section: /jazyk/architecture
+      old_text: ''
+      new_text: 'Consumers: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.'
+  - label: Retract
+    answer: retract
+  freeform: true

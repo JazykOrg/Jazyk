@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-authored-intent-xhrk~req:split-view-linking-sub-views-yynv
+verdict: consistent
+statements:
+  req:diagrams-authored-intent-xhrk: 38900d8e640d5156
+  req:split-view-linking-sub-views-yynv: 97c855cf66e425d2

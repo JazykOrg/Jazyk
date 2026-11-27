@@ -4,6 +4,7 @@ id: req:diagrams-the-renderer-1r3d
 statement: The rendering seam catches panics and preserves PlantUML, removes stale SVG and lets the build continue.
 entities:
 - ent:renderer
+- ent:build
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/the-renderer

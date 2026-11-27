@@ -4,6 +4,7 @@ id: req:diagrams-rendering-bx9v
 statement: Rendering is part of the build. Failure preserves PlantUML, deletes stale SVG and emits a trace note without filing a documentation finding.
 entities:
 - ent:renderer
+- ent:build
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/rendering

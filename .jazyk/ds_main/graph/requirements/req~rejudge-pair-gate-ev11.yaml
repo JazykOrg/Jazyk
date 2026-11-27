@@ -4,6 +4,7 @@ id: req:rejudge-pair-gate-ev11
 statement: Pair verdict evidence is duplicate, contradiction or consistent. A duplicate requires the staged merge, contradiction needs a supported open diagnostic, and consistent needs any lapsed pair diagnostic resolved. Resolve dead-subject findings and supply a justification.
 entities:
 - ent:requirement
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/rejudge-pair.md
   section: /the-rejudge-pair-goal/gate

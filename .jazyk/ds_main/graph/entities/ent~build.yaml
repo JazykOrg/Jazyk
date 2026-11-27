@@ -23,6 +23,9 @@ not_about:
 - req:compiler-the-store-1z6c
 - req:conform-instance-created-when-pt8t
 - req:control-plane-workers-and-open-meag
+- req:decision-only-checkpoint-prepare-c17j
+- req:distribution-dmnd
+- req:distribution-editor-adapters-njkw
 parent: ent:compiler
 mentions:
 - doc: docs/compiler/compilation.md

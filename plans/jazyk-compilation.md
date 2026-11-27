@@ -2681,3 +2681,7 @@ Reconciled `docs/compiler/goals/rejudge-pair.md#/the-rejudge-pair-goal/gate` und
 ### Generation 1251
 
 Recorded 15 g1250-ready-wave judgments against 18 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.85 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1252
+
+Reviewed ent:build, ent:diagnostic, ent:reconciler after the repeated-reversal merge and failed-pair clarification. Added 6 exact secondary roles and recorded 6 word exclusions. Verified exact provenance and no pair or ratification changes.

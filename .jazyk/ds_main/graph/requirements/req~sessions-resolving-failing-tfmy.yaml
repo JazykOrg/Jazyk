@@ -4,6 +4,7 @@ id: req:sessions-resolving-failing-tfmy
 statement: Marking a goal failed records a target diagnostic and reason. Mandatory failure prevents convergence, and change or explicit retry clears the failure.
 entities:
 - ent:session
+- ent:diagnostic
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/resolving-failing-parking

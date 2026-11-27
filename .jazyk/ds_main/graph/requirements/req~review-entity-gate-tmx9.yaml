@@ -4,6 +4,7 @@ id: req:review-entity-gate-tmx9
 statement: Give each hinted diagnostic a stands, resolved or refiled verdict with staged support. Resolve or refile dead-subject findings. Live section and criterion subjects are valid.
 entities:
 - ent:entity
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/gate

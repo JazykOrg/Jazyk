@@ -11,6 +11,9 @@ not_about:
 - req:model-provenance-2jrh
 - req:reconciler-pairs-2fte
 - req:rejudge-pair-created-when-f4md
+- req:review-entity-gate-xkrb
+- req:review-entity-gate-yk8m
+- req:scopes-scope-in-the-natural-key-0nxy
 parent: ent:semantic-graph
 mentions:
 - doc: docs/main.md

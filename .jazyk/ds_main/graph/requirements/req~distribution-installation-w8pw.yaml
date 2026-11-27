@@ -4,6 +4,7 @@ id: req:distribution-installation-w8pw
 statement: Optional execution backends have their own prerequisites. Windows local build and test commands require sh on PATH.
 entities:
 - ent:jazyk
+- ent:build
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/installation

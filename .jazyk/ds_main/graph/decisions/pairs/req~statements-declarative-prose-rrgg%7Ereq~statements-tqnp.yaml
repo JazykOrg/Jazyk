@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-rrgg~req:statements-tqnp
+verdict: consistent
+statements:
+  req:statements-declarative-prose-rrgg: fc0ab12e80c572e6
+  req:statements-tqnp: f20a3e6a3cd3fa9f

@@ -2857,3 +2857,7 @@ Reconciled `docs/main.md#/jazyk/how-it-works` under their existing source IDs. T
 ### Generation 1298
 
 Consolidated two exact overview restatements. Kept the three compiler findings under their specific diagnostics requirement. Kept the free-form statement and the provenance-qualified verbatim source storage rule under the detailed Statements requirement. Preserved both exact quotes and all evidenced roles for each survivor. Verified the three other refreshed overview requirements, fourteen dependent old decisions expired, and the existing criteria, diagram decisions, and ledger were unchanged.
+
+### Generation 1299
+
+Recorded 9 g1298-b1298-3-ready-wave judgments against 11 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.12 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

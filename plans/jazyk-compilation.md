@@ -2273,3 +2273,7 @@ Reviewed Documentation, Graph Store and Requirement in a named scope staged alon
 ### Generation 1148
 
 Recorded 46 g1147-pure-1 judgments against 47 exact requirements. Three disjoint pair scopes and the separate Session review staged concurrently. Publications are serialized and the proof verifies every prior decision shard. The original sealed roster was preserved. Checkpoint took 16.72 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1149
+
+Recorded 46 g1147-pure-2 judgments against 53 exact requirements. Three disjoint pair scopes and the separate Session review staged concurrently. Publications are serialized and the proof verifies every prior decision shard. The original sealed roster was preserved. Checkpoint took 16.55 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

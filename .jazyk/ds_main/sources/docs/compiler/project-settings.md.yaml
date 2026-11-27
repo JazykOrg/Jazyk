@@ -800,6 +800,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.
     claimedBy: g275
+  /project-settings/generation:
+    state: covered
+    note: The exact sourced clause distinguishes set output metadata from external criteria under the deliverable and preserves document selection.
+    claimedBy: g1280
   /project-settings/llm:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.

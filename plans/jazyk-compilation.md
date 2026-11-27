@@ -2785,3 +2785,7 @@ Held `dcfa~gnat` because Project Settings put every criteria file in the set out
 ### Generation 1279
 
 Placed 1 exact updated quote anchor(s) in `docs/compiler/project-settings.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1280
+
+Reconciled the external criteria location in the existing `gnat` requirement. Covered the exact Generation section. Verified the two applied operations, ten dependent old statement verdicts invalidated, and three identical prior quote projections carried when the leading bullet was added to the quoted span. The live source remains exact and the projection-only copies are queued for retraction.

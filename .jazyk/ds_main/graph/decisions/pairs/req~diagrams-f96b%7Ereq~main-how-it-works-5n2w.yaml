@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagrams-f96b~req:main-how-it-works-5n2w
-verdict: consistent
-statements:
-  req:diagrams-f96b: facb1e609faa06ab
-  req:main-how-it-works-5n2w: 9b58653a64929b72

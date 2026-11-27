@@ -2025,3 +2025,7 @@ Placed 1 exact revised source anchors in docs/main.md on their original IDs and 
 ### Generation 1085
 
 Placed 2 exact revised source anchors in docs/compiler/compilation.md on their original IDs and sections. Queued statement reevaluation only for changed obligations. All 16,764 pair judgments remained byte-identical. Changed provenance expired 1 existing review records.
+
+### Generation 1087
+
+Reconciled and covered the diagram overview at generation 1086 with a contiguous exact source spanning the owned physical lines. The source replacement left three superseded derived mentions in authored entity files. Removed those exact tuples with one Jazyk transaction at generation 1087 after proving they were absent from the signed entity files and referenced by no live requirement. Entity facts are byte-identical to the baseline. Exactly six statement-dependent pair judgments expired.

@@ -332,6 +332,10 @@ coverage:
     state: covered
     note: Covered compiler embedding and graph exposure. The linked pages provide navigation.
     claimedBy: g5
+  /jazyk/how-it-works:
+    state: covered
+    note: Exact current source evidence for req:main-how-it-works-5n2w. Reconciled the deterministic render and trace evidence and preserved the existing requirement identities.
+    claimedBy: g1086
   /jazyk/preamble:
     state: covered
     note: The passage establishes the authoring medium and the compiler’s treatment of ambiguity. The general observations about language provide context.

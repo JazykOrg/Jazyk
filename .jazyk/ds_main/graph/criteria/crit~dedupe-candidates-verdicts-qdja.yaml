@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-verdicts-qdja
+requirement: req:dedupe-candidates-verdicts-cff9
+statement: If documents do not decide a lookalike’s identity, both entities survive and one duplicate-entity diagnostic names both with an explanation and severity. Where human input is needed, the diagnostic includes a merge-or-keep question.
+kind: positive
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/what-the-model-sees/verdicts
+  quote: 'Uncertain: keep both and file `duplicate-entity`, subjects both ids, the message naming what makes them look alike and what keeps them apart, severity `warning` when the session judges them probably one concept and `info` when they are only alike, with `reasoning`. When the owner can settle it in one answer, attach a [prompt](../model/diagnostic.md#prompts): one `answer` option per direction ("merge into ent:backend", "keep both"), `freeform: true`. The unanswered prompt opens the blocked [`answer`](./answer.md) goal, and the answer session applies the ruling.'

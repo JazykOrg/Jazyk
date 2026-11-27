@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-batching-ygzw
+requirement: req:split-view-batching-bgcq
+statement: Related authored views with pressure can be packed by locality, with known phase breaks available in their context. Opening the batch alone creates no new view or duplicate, and a smaller reviewed membership removes its former pressure.
+kind: positive
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/created-when/batching
+  quote: Authored diagrams of the same area batch by locality. A model can split related flow diagrams along the same phases when the facts support it. No twin diagram is created automatically. A structural review on a member can reduce the same counts. See [batching](../reconciler.md#batching).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-vamt
+requirement: req:compilation-compile-and-garbage-kbgh
+statement: Fixture cases for excessive requirement count, fan-out, view size, lookalikes, missing relationship structure and view curation derive the corresponding GC goal for each pressured target.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: An entity over its requirement cap, a level over its fan-out ([fan-out](./reconciler.md#fan-out)), a view over its member cap, lookalike duplicates, missing edges, view curation.

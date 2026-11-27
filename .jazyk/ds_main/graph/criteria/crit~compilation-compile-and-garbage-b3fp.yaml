@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-b3fp
+requirement: req:compilation-compile-and-garbage-0806
+statement: With otherwise identical valid inputs, GC pressure above soft and within hard produces an optional goal. Pressure past the hard threshold produces a mandatory goal for the same target.
+kind: boundary
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: They are optional until a hard threshold makes them mandatory ([escalation](./reconciler.md#escalation)).

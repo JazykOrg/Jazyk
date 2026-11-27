@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-escalation-and-j15x
+requirement: req:split-view-escalation-and-gr2g
+statement: A view above hard derives mandatory split work that prevents convergence while open or failed. Reducing the count below hard but still above soft rederives it as optional.
+kind: boundary
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/created-when/escalation-and-dismissal
+  quote: 'Soft: the goal derives optional. It advises, rides in the verdict as `optional`, and the build converges around it. - Hard: the same goal is mandatory. `mandatory` is recomputed at every derivation from the current count, so a count that drops back under the hard value de-escalates the goal. The build cannot report `converged` while a mandatory `split-view` goal is open or failed ([convergence](../compilation.md#convergence)).'

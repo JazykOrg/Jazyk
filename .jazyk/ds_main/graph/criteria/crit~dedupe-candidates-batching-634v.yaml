@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-batching-634v
+requirement: req:dedupe-candidates-batching-yf5x
+statement: Derive several lookalike pairs sharing a common candidate. Their compatible scheduled work groups by shared entity, and a staged merge preview shows the affected survivor review with its locality.
+kind: positive
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when/batching
+  quote: 'Pairs that share an entity form one locality ([batching](../reconciler.md#batching)): three lookalikes of one concept are judged in one session, so one survivor absorbs the rest instead of three sessions each keeping a different id. A merge staged for one pair previews the `review-entity` it opens on the survivor ([bubbling](../reconciler.md#bubbling)); that review often joins the same session.'

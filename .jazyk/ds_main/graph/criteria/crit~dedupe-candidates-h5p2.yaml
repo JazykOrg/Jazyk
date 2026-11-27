@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-h5p2
+requirement: req:dedupe-candidates-c7k3
+statement: Present the same two entity IDs in both orders and derive the same sorted candidate goal. An open or parked entity review in either compile cone holds the dedupe work until settled.
+kind: boundary
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal
+  quote: 'Kind: `dedupe-candidates`. Class: GC. Optional: it never blocks convergence and rides in the verdict as `optional`. - Unit: one entity pair. Id: `g:dedupe-candidates:<ent:a>~<ent:b>`, smaller id first. - Ready when no compile goal is open or parked in either entity''s [cone](../reconciler.md#cones) ([readiness](../reconciler.md#readiness)). A pair is judged after both entities'' reviews closed, so the decision sees final definitions and final statement sets.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-created-when-rv0h
+requirement: req:split-view-created-when-s40w
+statement: A view still above its allowed count retains its split-view work on recomputation. A valid split accounts for former members in subviews or justified exclusions without creating unrelated views.
+kind: negative
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/created-when
+  quote: 'The finding is level-triggered: it stands while the count is over the threshold and ends when the count falls back under it by any path (a merge, an exclusion, a collapse, a delete). A goal resolved while the count is still over derives again. - Every authored view is measured. No view is automatically created to cross a limit. Splitting preserves relevant facts through child diagrams or exclusions with reasons.'

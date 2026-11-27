@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-created-when-zk8n
+requirement: req:dedupe-candidates-created-when-cts0
+statement: A pair opening at the lookalike threshold appears as an on-demand board goal. A current separation verdict or explicit distinct_from removes that pair from the board without a persisted goal record.
+kind: boundary
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). The goal derives from a `lookalike` [change record](../graph.md#change-records) (`via: lookalike`), computed per derivation from the name index ([derived data](../graph.md#derived-data)) for every pair whose score reaches the threshold and holds no standing verdict. A pair either side''s `distinct_from` names ([fields](../model/entity.md#fields)) holds one: the `note` that let the second name through the near-duplicate gate told the two apart, and asking again would be asking the session to repeat itself.'

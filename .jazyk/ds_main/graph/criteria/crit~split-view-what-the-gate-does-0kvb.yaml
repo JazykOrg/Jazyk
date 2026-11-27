@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:split-view-what-the-gate-does-0kvb
+requirement: req:split-view-what-the-gate-does-1x6c
+statement: A valid split checkpoint validates touched subviews and any deletion reason, recomputes their counts, renders the affected views, and derives a new split goal for any remaining over-limit subview.
+kind: positive
+source:
+  doc: docs/compiler/goals/split-view.md
+  section: /the-split-view-goal/gate/what-the-gate-does-not-check
+  quote: 'At `done`, the per-mutation gates hold ([validation gates](../graph.md#validation-gates)): view members exist and match the kind, `query.parent` resolves, `delete_view` needs a reason. A clean batch commits ([commit](../sessions.md#commit)). The commit recomputes the counts of every touched view, renders them ([diagrams](../diagrams.md)), and previews the goals the split opens: a sub-view over its own limit is a `split-view` goal of its own ([bubbling](../reconciler.md#bubbling)).'

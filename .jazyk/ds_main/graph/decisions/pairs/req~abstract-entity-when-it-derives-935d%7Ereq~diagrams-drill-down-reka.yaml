@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-when-it-derives-935d~req:diagrams-drill-down-reka
+verdict: consistent
+statements:
+  req:abstract-entity-when-it-derives-935d: 0aa45f9eb23edafc
+  req:diagrams-drill-down-reka: 7c2e98097525d6bf

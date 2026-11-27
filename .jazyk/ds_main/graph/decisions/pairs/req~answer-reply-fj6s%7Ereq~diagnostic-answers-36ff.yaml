@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-reply-fj6s~req:diagnostic-answers-36ff
+verdict: consistent
+statements:
+  req:answer-reply-fj6s: 09571bc2529055fa
+  req:diagnostic-answers-36ff: fff113a31546bad7

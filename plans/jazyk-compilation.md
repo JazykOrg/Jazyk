@@ -2465,3 +2465,7 @@ Recorded 46 g1194-active-two-1 judgments against 44 exact requirements. Reviewed
 ### Generation 1196
 
 Recorded 46 g1194-active-two-2 judgments against 50 exact requirements. Reviewed remaining eligible source comparisons in disjoint MCP scopes. Held two duplicate candidates and one diagram navigation discrepancy for targeted resolution. The original sealed roster was preserved. Checkpoint took 16.21 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1197
+
+Recorded 38 g1194-active-two-3 judgments against 56 exact requirements. Reviewed remaining eligible source comparisons in disjoint MCP scopes. Held two duplicate candidates and one diagram navigation discrepancy for targeted resolution. The original sealed roster was preserved. Checkpoint took 16.18 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

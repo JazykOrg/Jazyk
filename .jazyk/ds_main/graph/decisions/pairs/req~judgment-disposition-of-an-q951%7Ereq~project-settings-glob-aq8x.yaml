@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:judgment-disposition-of-an-q951~req:project-settings-glob-aq8x
+verdict: consistent
+statements:
+  req:judgment-disposition-of-an-q951: f15b72ba57d919bc
+  req:project-settings-glob-aq8x: 56df78f220d6610e

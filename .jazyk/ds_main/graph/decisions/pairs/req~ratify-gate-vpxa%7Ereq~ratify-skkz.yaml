@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-gate-vpxa~req:ratify-skkz
+verdict: consistent
+statements:
+  req:ratify-gate-vpxa: d0533b4cd554ad0d
+  req:ratify-skkz: 72a80ce6327b62d5

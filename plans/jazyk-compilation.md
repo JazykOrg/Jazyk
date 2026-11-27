@@ -3289,3 +3289,7 @@ Recorded 8 g1403-b1403-1-ready-wave judgments against 9 exact requirements. Veri
 ### Generation 1405
 
 Recorded 8 g1404-b1404-1-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.27 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1406
+
+Recorded 8 g1405-b1405-1-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.50 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

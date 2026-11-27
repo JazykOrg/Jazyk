@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-vwe7
+requirement: req:graph-the-registry-zx84
+statement: Given a non-root entity has 10 direct children and then 16, children-per-entity opens optional then mandatory abstract-entity on that entity.
+given: Given a non-root entity has 10 direct children and then 16,
+then: children-per-entity opens optional then mandatory abstract-entity on that entity.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `children-per-entity` | 9 | 15 | `abstract-entity` (the fan-out variant) |'

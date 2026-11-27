@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-6xm2
+requirement: req:graph-validation-gates-k974
+statement: Given one section is supported by a sourced criterion and another has no extractable obligations, the first can be marked covered and the second can be marked non-normative with a note.
+given: Given one section is supported by a sourced criterion and another has no extractable obligations,
+then: the first can be marked covered and the second can be marked non-normative with a note.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: claim is honest. For prose sections, a requirement or criterion sourced from the section can support a `covered` claim. A section with nothing to extract is `non-normative` with a note, never silently `covered`.

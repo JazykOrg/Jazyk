@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-mbmh
+requirement: req:graph-validation-gates-8gck
+statement: Given a live entity still has a requirement reference, deletion is refused until that dependency is handled.
+given: Given a live entity still has a requirement reference,
+then: deletion is refused until that dependency is handled.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`delete_entity` is rejected while any requirement references the entity or any entity names it as `parent`. The error lists them.'

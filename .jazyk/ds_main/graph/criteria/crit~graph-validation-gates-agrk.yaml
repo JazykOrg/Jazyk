@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-agrk
+requirement: req:graph-validation-gates-b453
+statement: Given a section-reconciliation session attempts to anchor a newly extracted statement on an ordinarily linked document outside its own scope, the write refuses that quote as an anchor for the current batch.
+given: Given a section-reconciliation session attempts to anchor a newly extracted statement on an ordinarily linked document outside its own scope,
+then: the write refuses that quote as an anchor for the current batch.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'In a [`reconcile-section`](./goals/reconcile-section.md) session, a mention or requirement source must cite the section being reconciled or its document. A quote from a document the prose merely links to is rejected (`wrong-document`): the fact is anchored by this document''s own sentence, e.g. a link item''s text.'

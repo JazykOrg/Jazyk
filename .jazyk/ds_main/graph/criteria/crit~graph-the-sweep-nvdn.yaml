@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-sweep-nvdn
+requirement: req:graph-the-sweep-a4qs
+statement: Given closing reconciliation sees legacy uncovered-section and incomplete-build diagnostics with actual work still unfinished, the old markers resolve and the board continues to represent unfinished work as goals.
+given: Given closing reconciliation sees legacy uncovered-section and incomplete-build diagnostics with actual work still unfinished,
+then: the old markers resolve and the board continues to represent unfinished work as goals.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'Legacy `uncovered-section` and `incomplete-build` marker diagnostics resolve at every sweep, even when their sections still await processing. A session never adjudicates them. Unfinished work files no diagnostic: it is the open work the next derivation computes, and the verdict counts it ([convergence](./compilation.md#convergence)). The settle is journaled as `settle-diagnostics`.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-ce20
+requirement: req:graph-validation-gates-k5t5
+statement: Given an alignment changeset leaves one placement proposal undecided, done refuses completion until every proposal is handled.
+given: Given an alignment changeset leaves one placement proposal undecided,
+then: done refuses completion until every proposal is handled.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Batch-level gates run once more when the session calls `done`, per goal kind. In a `place-anchors` session, every proposal is decided (`undecided-proposal`). In a `reconcile-section` session, all quotes still locate, coverage claims only touch the batch's target sections, every stale anchor in the batch is addressed (its quote locates again, or a staged mutation re-records it under its natural key, revises it, or deletes it), every dirty section carries a coverage mark (staged or already recorded; enforced for the explicit `done` only, see [budgets](./sessions.md#budgets)), and a `covered` claim is honest.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-kk3f
+requirement: req:graph-validation-gates-dn4h
+statement: Given a compiler session tries to stage a decree as the provenance of its own inference, the write refuses the decree.
+given: Given a compiler session tries to stage a decree as the provenance of its own inference,
+then: the write refuses the decree.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: A derived provenance names at least one `from` node, every one of them live, and carries `reasoning`. A decree is rejected from a session.

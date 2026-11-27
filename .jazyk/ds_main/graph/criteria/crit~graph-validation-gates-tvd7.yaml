@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-tvd7
+requirement: req:graph-validation-gates-kzww
+statement: Given a timing view's nonempty membership starts with an entity and then names existing requirements, it meets the member-shape rule, while placing a requirement first does not.
+given: Given a timing view's nonempty membership starts with an entity and then names existing requirements,
+then: it meets the member-shape rule, while placing a requirement first does not.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'A view''s `kind` is from the [catalog](./model/view.md#kinds), its `title` is non-empty, and every id in `members`, `excluded`, and `collapse` exists. The member list may be empty. A nonempty member list follows the kind''s row in the catalog: entities for structural kinds (`composite` exactly one), requirements for flow kinds, one entity for `state`, one entity plus requirements for `timing`. `query.parent` resolves to an entity. See [membership](./model/view.md#membership).'

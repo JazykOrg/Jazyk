@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-j0jb
+requirement: req:graph-validation-gates-qx7e
+statement: Given a transition names a valid subject in the requirement's entities but omits its destination state, the transition is refused.
+given: Given a transition names a valid subject in the requirement's entities but omits its destination state,
+then: the transition is refused.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`transition.subject` must exist and be among the requirement''s `entities`; `from` and `to` are non-empty state names. See [transition](./model/requirement.md#transition).'

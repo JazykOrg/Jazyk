@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:identity-downstream-binding-5gkx
+requirement: req:identity-downstream-binding-h99r
+statement: Given a requirement ID referenced by a ledger row is absorbed by a merge, the stored redirect resolves that old ID to the surviving requirement while the stable ledger key remains interpretable.
+given: Given a requirement ID referenced by a ledger row is absorbed by a merge,
+then: the stored redirect resolves that old ID to the surviving requirement while the stable ledger key remains interpretable.
+kind: positive
+source:
+  doc: docs/compiler/concepts/identity.md
+  section: /identity/downstream-binding
+  quote: |-
+    Downstream consumers (generated code, tests, tickets) bind to ids and stay bound. A
+    function generated for `ent:shopping-cart` still traces to the same entity after renames,
+    merges, re-parenting, and any number of rebuilds; the [ledger](../../consumers/gen.md#the-ledger)
+    keys on the same ids. Redirects cover the one case where an id retires: a consumer
+    holding an absorbed id follows its stored redirect to the survivor. See
+    [storage layout](../graph.md#storage-layout).

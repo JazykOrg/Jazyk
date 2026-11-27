@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-what-needs-building-rwmf
+requirement: req:graph-what-needs-building-jeh6
+statement: Given a fresh checkout loads merged committed facts with one current document edit, the work board derives the needed edit work from current inputs without relying on the previous checkout's queue.
+given: Given a fresh checkout loads merged committed facts with one current document edit,
+then: the work board derives the needed edit work from current inputs without relying on the previous checkout's queue.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building
+  quote: 'Work to do is never stored. Every derivation computes it from what is there: the documents on disk, the committed graph, its decisions and sources, and the ledger. A build that stops anywhere loses nothing, and the next one finds the same work again; a merge, a clone, and a hand edit need no bookkeeping, because the next derivation looks at the result. The [reconciler](./reconciler.md#goal-derivation) turns each finding into a goal.'

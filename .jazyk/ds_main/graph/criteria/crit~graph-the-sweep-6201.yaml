@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-sweep-6201
+requirement: req:graph-the-sweep-ck5m
+statement: Given a requirement with a derived criterion is revised while an anchor awaits placement, the criterion becomes revised and the pending anchor is exempt from cleanup until placement.
+given: Given a requirement with a derived criterion is revised while an anchor awaits placement,
+then: the criterion becomes revised and the pending anchor is exempt from cleanup until placement.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'A requirement whose `statement` changed marks its derived criteria revised (`criterion-revised`, via `requirement`): the evidence was written against the old text. An anchor named by a pending [alignment proposal](./alignment.md#what-applies-and-what-is-proposed) is exempt until the `place-anchors` session decides it.'

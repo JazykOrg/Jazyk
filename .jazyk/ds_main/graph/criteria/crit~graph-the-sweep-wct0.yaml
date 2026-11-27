@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-sweep-wct0
+requirement: req:graph-the-sweep-mz6t
+statement: Given a mention no longer has a locating quote and a quoted attribute's source section is gone, the sweep prunes the mention and attribute.
+given: Given a mention no longer has a locating quote and a quoted attribute's source section is gone,
+then: the sweep prunes the mention and attribute.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: An entity mention is pruned when its section is gone or its quote no longer locates in it (a stale mention leaks statements the documents no longer make into later loaded sets). Quoted attributes pointing at removed sections are pruned.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-46fr
+requirement: req:graph-validation-gates-j82t
+statement: Given a goal completion does not satisfy the gate for that goal kind, the claim is refused with the gate identified.
+given: Given a goal completion does not satisfy the gate for that goal kind,
+then: the claim is refused with the gate identified.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Every other kind's gate is on its page under `goals/`; `mark_goal_done` is validated against the kind's gate and a false claim is rejected with the gate named ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).

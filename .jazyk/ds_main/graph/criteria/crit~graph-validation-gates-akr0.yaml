@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-akr0
+requirement: req:graph-validation-gates-8199
+statement: Given a staged mention's quote names neither the entity nor any alias, the quoted mention is refused, and a concept supported without naming uses derived provenance.
+given: Given a staged mention's quote names neither the entity nor any alias,
+then: the quoted mention is refused, and a concept supported without naming uses derived provenance.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: 'An entity created with a `mention` enters with a sentence that names it: the quote carries a word of its name or of an alias (case, a plural ending, words under three letters, and `system` aside). A quote that never names it is refused as `mention-unnamed`; an entity the documents never name enters with `derived` provenance, or not at all.'

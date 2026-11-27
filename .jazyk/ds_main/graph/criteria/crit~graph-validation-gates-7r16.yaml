@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-7r16
+requirement: req:graph-validation-gates-pq7r
+statement: Given a proposed entity name looks like syntax and no explanation is supplied, the naming gate asks for a note that identifies the concept.
+given: Given a proposed entity name looks like syntax and no explanation is supplied,
+then: the naming gate asks for a note that identifies the concept.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: An entity name that looks like syntax rather than a concept (a file path, a CLI flag, a markdown term) is rejected unless the call carries an explaining `note`.

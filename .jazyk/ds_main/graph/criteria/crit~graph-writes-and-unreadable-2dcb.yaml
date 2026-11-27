@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-writes-and-unreadable-2dcb
+requirement: req:graph-writes-and-unreadable-bnns
+statement: Given a commit updates one shard and deletes another, its changed-file writes and deletion precede the journal, and build status is published last.
+given: Given a commit updates one shard and deletes another,
+then: its changed-file writes and deletion precede the journal, and build status is published last.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: 'The order holds: changed node files and records first, then the deletions of removed nodes and lapsed decisions, then the journal entry, then `local/build.yaml`. A commit always changes `local/build.yaml` (its generation moves), so the commit point is always written after the files it covers.'

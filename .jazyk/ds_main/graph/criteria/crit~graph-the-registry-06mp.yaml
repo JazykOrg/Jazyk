@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-06mp
+requirement: req:graph-the-registry-rgg1
+statement: Given an unoverridden object view's instance count rises from 16 to 26, instances-per-object-view opens optional then mandatory split-view work.
+given: Given an unoverridden object view's instance count rises from 16 to 26,
+then: instances-per-object-view opens optional then mandatory split-view work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `instances-per-object-view` | 15 | 25 | `split-view` |'

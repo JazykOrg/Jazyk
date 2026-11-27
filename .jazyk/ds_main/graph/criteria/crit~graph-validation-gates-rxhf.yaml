@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-rxhf
+requirement: req:graph-validation-gates-e2ra
+statement: Given a section already has a staged coverage mark and is marked non-normative with a substantive note, the new mark replaces the earlier staged state.
+given: Given a section already has a staged coverage mark and is marked non-normative with a substantive note,
+then: the new mark replaces the earlier staged state.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: '`set_coverage` with state `non-normative` requires a `note`. A placeholder note (`<nil>`, `none`, `n/a`) counts as absent. Restaging coverage for a section supersedes the earlier staged mark: one coverage mark per section per changeset.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-writes-and-unreadable-b8rx
+requirement: req:graph-writes-and-unreadable-8jd5
+statement: Given native store publication replaces an existing shard with nondefault permissions, the replacement preserves those permissions and the final build status carries the committed generation readers verify.
+given: Given native store publication replaces an existing shard with nondefault permissions,
+then: the replacement preserves those permissions and the final build status carries the committed generation readers verify.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/writes-and-unreadable-files
+  quote: 'Native replacement preserves the existing file permissions. `save` writes `local/build.yaml` last: its generation is the commit point a reader checks. A write that fails is reported with its path and the error, never dropped.'

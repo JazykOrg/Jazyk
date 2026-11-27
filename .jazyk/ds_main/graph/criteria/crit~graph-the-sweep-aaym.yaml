@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-sweep-aaym
+requirement: req:graph-the-sweep-gncq
+statement: Given a deleted requirement was the source for a derived node and a member of an authored view, the derived relationship or machine data updates and the surviving dependent node or view remains for retrace judgment.
+given: Given a deleted requirement was the source for a derived node and a member of an authored view,
+then: the derived relationship or machine data updates and the surviving dependent node or view remains for retrace judgment.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'A deleted requirement takes its edges and its transition with it: relationships and state machines recompute; authored queries re-match. An authored view keeps its member list, and a `view-member-gone` record opens [`retrace`](./goals/retrace.md) on it. A derived node whose `from` names the dead node gets a `node-deleted` record and a `retrace` of its own. Apart from the dissolve rule, the sweep never deletes derived or decreed nodes: their fate is judgment.'

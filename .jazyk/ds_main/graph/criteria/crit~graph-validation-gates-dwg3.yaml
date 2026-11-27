@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-validation-gates-dwg3
+requirement: req:graph-validation-gates-nn6s
+statement: Given a decision diagnostic names existing subjects but omits a prompt, the write refuses the diagnostic.
+given: Given a decision diagnostic names existing subjects but omits a prompt,
+then: the write refuses the diagnostic.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/validation-gates
+  quote: Diagnostic `subjects` must exist. A `decision` diagnostic carries a `prompt`.

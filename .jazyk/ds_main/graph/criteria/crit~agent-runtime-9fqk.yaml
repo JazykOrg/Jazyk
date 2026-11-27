@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-9fqk
+requirement: req:agent-runtime-99vw
+statement: Inspect runtime wiring for native CLI, bundled ACP, hosted and browser execution through GDK inference, tools and compaction. Compare an external executor with an independent runtime.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime
+  quote: The embedded agent uses the public Goose GDK state machine, inference, tool execution and conversation compaction components. The same runtime serves native CLI sessions, the bundled ACP agent, hosted jobs and browser sessions. External executors remain external.

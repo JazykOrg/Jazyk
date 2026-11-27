@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-compaction-fs73
+requirement: req:agent-runtime-compaction-xr74
+statement: Trigger compaction at valid and invalid boundaries. At the valid boundary inspect one committed transition for updated history, summary, usage and accounting with pending pairs and provider metadata intact.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/compaction
+  quote: Jazyk invokes GDK compaction explicitly at valid conversation boundaries. It keeps the upstream compaction templates. The replacement history, summary, usage and accounting identity form one execution transition. Pending tool calls retain their paired results and required provider metadata.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-file-paths-24rk
+requirement: req:agent-workflows-file-paths-fx30
+statement: Present a failed read due to a wrong containing directory. A compliant response checks the containing document and file inventory before suggesting a new file.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/file-paths
+  quote: A missing read establishes only that the requested path is missing. Check the containing document and the available file inventory before proposing a new file.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-requests-and-a1dh
+requirement: req:agent-workflows-requests-and-9skf
+statement: Review a behavior-preserving repair and a proposed behavior change. The former needs no unchanged doc rewrite, and the latter starts with prose and requires explicit ratification when inferred from code.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: An implementation repair that preserves behavior does not require rewriting the docs or recompiling an unchanged graph. A behavior change must update the prose. Reverse compilation can propose documentation for an authorized implementation change, but cannot silently ratify a deviation from existing requirements.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-requests-and-2h2x
+requirement: req:agent-workflows-requests-and-7wxa
+statement: Review saved task, failed workflow and publish traces. Each follows its own gate, recovery preserves evidence, and publication requires authority plus remote verification.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Run a saved task | `execute-task` | Read current task context. Preserve execution and approval gates. | | Diagnose a failed tool or workflow | `recover-workflow` | Repair the named failure within scope. Preserve completed evidence. | | Push, publish, or deploy | `publish` | Use current integration metadata and explicit authority. Verify the actual remote result. |'

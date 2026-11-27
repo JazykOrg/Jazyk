@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-hb5p
+requirement: req:agent-runtime-checkpoints-j4q9
+statement: Interrupt between model response, tool intention and local mutation. Observe persisted ordering and atomic result with MCP snapshot; repeating the same identity returns the result and a changed digest refuses.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: The host saves a model response before dispatching its tools. It saves each tool intention before dispatch. A local mutation, result and MCP checkpoint commit together. A repeated operation identity returns its recorded result. A changed request digest under that identity is rejected.

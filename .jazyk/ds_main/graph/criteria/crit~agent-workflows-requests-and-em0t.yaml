@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-requests-and-em0t
+requirement: req:agent-workflows-requests-and-maw0
+statement: Compare a scoped docs edit, an in-scope code repair and an authorized behavior change. Observe version checks with no implicit compile for the first and the documented ordered workflow for behavior change.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Edit documentation | `edit-documentation` | Make a targeted, version-checked edit. Do not compile implicitly. | | Repair code within existing requirements | `change-code` | Find requirements and ownership. Repair, record, and verify the affected scope. | | Add or change behavior | `change-code`, `edit-documentation` | Update intended behavior in prose first. Reconcile, implement, and verify within authorization. |'

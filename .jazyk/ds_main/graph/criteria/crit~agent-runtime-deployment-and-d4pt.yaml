@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-deployment-and-d4pt
+requirement: req:agent-runtime-deployment-and-a5c4
+statement: Stop a suspended hosted job under a fresh fence. Previously committed workspace remains, staged work disappears, and closed conversations and owed child outcomes require no inference.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/deployment-and-stop
+  quote: 'Stopping a suspended job retains its already committed workspace changes. The host publishes those saved bytes under a fresh ownership fence, closes its running conversations and discards the staged MCP changeset without running the model. A closed parent records each sub-agent turn it still waited for: the turn''s recorded result, or `cancelled`.'

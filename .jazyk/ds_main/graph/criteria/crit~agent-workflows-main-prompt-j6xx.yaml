@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-main-prompt-j6xx
+requirement: req:agent-workflows-main-prompt-ye1d
+statement: Compare execute-task skill text in ordinary task packages with the authored body. Runtime and begin replies retain scoped inputs, gates and evidence without duplicating general policy.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Task execution instructions live in the `execute-task` skill. The task runtime and worker packages embed that same skill body when it is needed. Runtime mechanics remain in the embedded agent contract. Worker contracts and `begin_*` replies retain batch-specific scope, gates, and evidence. They do not replace the conversational policy with a separate copy.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-sub-agents-jhm4
+requirement: req:agent-runtime-sub-agents-2c4q
+statement: Start a child turn as a person and inspect requested-child tracking and parent history. It adds no parent-requested obligation, and its attributed result reaches active steering or saved idle input.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: 'A turn a person starts by prompting a sub-agent is not requested by its parent. The host delivers its result to the parent as an input with `source: {agentId}`: steering for a running parent, or a message appended to an idle parent''s conversation ([prompting a sub-agent](../frontends/subagents.md#prompting-a-sub-agent)).'

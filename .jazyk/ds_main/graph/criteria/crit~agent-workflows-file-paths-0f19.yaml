@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-file-paths-0f19
+requirement: req:agent-workflows-file-paths-xgtv
+statement: Inspect initialization from an agent shell outside the workspace. The initialization context names the actual local or virtual Jazyk root used for project tools.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/file-paths
+  quote: Initialization context names the project filesystem root used by Jazyk. It can be a local directory or a virtual root in a hosted or browser workspace. It does not establish an external agent's shell working directory.

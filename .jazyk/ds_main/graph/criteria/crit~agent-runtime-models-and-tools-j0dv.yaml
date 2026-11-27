@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-models-and-tools-j0dv
+requirement: req:agent-runtime-models-and-tools-qpdz
+statement: Stream text and reasoning before a completed native response. Tool dispatch waits for completion, the receipt retains the emitted prefix for recovery, and compaction publishes no deltas.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: Native HTTP requests use streaming transport. The maintained SSE decoder and GDK collector produce a complete native response before its tools execute. Text and reasoning deltas reach the owner thread while inference is pending. The final message retains the complete response and does not repeat its streamed prefix. The saved model receipt includes the prefix already delivered to the event stream. Restoring that receipt does not repeat the prefix. Compaction summaries do not emit user-facing deltas.

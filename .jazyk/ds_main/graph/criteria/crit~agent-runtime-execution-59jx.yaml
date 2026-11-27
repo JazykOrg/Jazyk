@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-execution-59jx
+requirement: req:agent-runtime-execution-rta2
+statement: Dispatch scoped tools across two workspaces. Calls execute on their workspace owner against the proper virtual filesystem; a missing or mismatched hosted scope refuses.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: The operation pipeline runs on the workspace's owning thread. A tool must not move to a thread that lacks its virtual filesystem scope. Missing or mismatched hosted scope fails closed. Concurrent projects have separate scopes and state.

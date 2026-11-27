@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-models-and-tools-806n
+requirement: req:agent-runtime-models-and-tools-k24r
+statement: Inspect native, host-admitted and browser model routes against one wire fixture. Verify structured calls, reasoning and usage survive without exposing host credentials.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: The native provider uses the configured LocalRouter endpoint and existing configuration precedence. Hosted inference uses the host's admitted transport. Browser inference uses its model host. Public GDK wire helpers preserve tool call, reasoning and usage metadata. Provider credentials remain host capabilities.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-main-prompt-pgwq
+requirement: req:agent-workflows-main-prompt-1cqe
+statement: Compare responses to an in-scope repair and authorized behavior change. The repair follows prose intent, and changed behavior begins with updated prose backed by observed code evidence.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Treat prose as intended behavior and implementation as observed behavior. - Keep code within requirements, or update the docs first for an authorized behavior change. Do not invent requirements to justify an implementation.

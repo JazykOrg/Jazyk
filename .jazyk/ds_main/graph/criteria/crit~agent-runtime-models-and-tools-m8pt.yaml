@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-models-and-tools-m8pt
+requirement: req:agent-runtime-models-and-tools-wggj
+statement: Inspect MCP list and execution across native and virtual hosts. Native remote MCP uses the Rust SDK, hosted and browser calls stay in their virtual workspace, and recovered calls are reauthorized before dispatch.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: Tools come from MCP. A dynamic GDK tool provider delegates list and call operations to the existing serving. Hosted and browser tools execute in process against their virtual workspace. Native remote MCP uses the maintained Rust MCP SDK. Tools are authorized again before execution and after recovery.

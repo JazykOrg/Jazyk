@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-requests-and-dkfs
+requirement: req:agent-workflows-requests-and-9z15
+statement: Review reverse-compile and compile traces. The first identifies code/tests as observed evidence, and the latter reconciles via serving tools and reports blockers and convergence.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/requests-and-responses
+  quote: '| Import or explain undocumented code | `reverse-compile` | Describe observed behavior and tests. Do not turn observation into invented intent. | | Compile or reconcile docs | `compile` | Use the serving''s build path or goal loop. Report convergence and blockers. |'

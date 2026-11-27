@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-models-and-tools-gk4v
+requirement: req:agent-runtime-models-and-tools-kt97
+statement: Submit an ordered response containing a failed tool, a later write, a read and an independent outcome. The later write is skipped with notice, the read and outcome run, and the skip adds no tool error.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: 'One model reply can carry several tool calls. They run in order. After a call in the reply fails, its later calls that are not read-only are skipped with a notice to inspect the failure first, so no write runs on an assumption the failed call broke. Goal outcome calls (`mark_goal_done` and `mark_goal_failed`) still run because each validates its own claim against the staged state. A refused claim does not prevent independent claims in the same reply from being recorded. Later read-only calls still run: one failed lookup does not discard the independent reads issued beside it. The tool registry names the read-only tools: the [read tools](./tools.md#read-tools), the file reads, listings and searches, and the task, ledger, document and skill lookups. A skipped call does not count as another tool error.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-main-prompt-0pzb
+requirement: req:agent-workflows-main-prompt-jdb9
+statement: Review a trace with ambiguous evidence and a requested graph workflow. It surfaces ambiguity, reads the relevant skill, and uses current tools and gates for any change.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/main-prompt
+  quote: Surface ambiguity and contradictions. Never edit compiler state by hand. - Load a workflow skill before its procedure. Follow active packages and gates.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-283z
+requirement: req:agent-runtime-checkpoints-edmw
+statement: Interrupt a parent between nested sessions and restore it. Inspect persisted child intent and active session, cached hosted utility result until acknowledgement, and resumed chat cursor without a repeated opening.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Nested compilation retains the outer tool intention and each active inner session. Hosted utility inference retains its response under a key derived from its prompt. A parent retry reuses the response until it acknowledges that work. Parent progress can be checkpointed between sessions without an active model conversation. A running chat retains its accepted input and event cursor in the same workspace checkpoint. Restoring it does not append the opening input again.

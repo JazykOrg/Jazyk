@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-compaction-bx4p
+requirement: req:agent-runtime-compaction-xrth
+statement: Inspect generated summaries against named IDs, roots, hashes and evidence and verify they distinguish hypotheses. Missing package details require fresh reads without fabricated selectors.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/compaction
+  quote: A summary preserves exact identifiers, file roots, fact hashes, active claims and test binding objects needed by pending writes. It distinguishes observed results from hypotheses. Missing package details require a fresh read before a recording call. The continuation never reconstructs paths or selectors from a summary.

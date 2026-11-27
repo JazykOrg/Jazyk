@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-worker-sessions-fjze
+requirement: req:acp-worker-sessions-p028
+statement: Vary initialize capabilities and transport pin with fixtures and inspect the once-per-run choice. For HTTP inspect ephemeral loopback binding, unique bearer token and closure at session end.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/worker-sessions
+  quote: |-
+    The entry's transport follows the agent's `initialize` reply, decided once per
+       agent when its host starts:
+       - Stdio is the default: the entry names the command and the agent spawns it.
+       - HTTP when the reply advertises `mcpCapabilities.http`: jazyk starts one
+         [MCP over HTTP](./mcp.md#mcp-over-http) server for the session (loopback, a
+         random port, a per-session bearer token in the entry's headers) and lists it as
+         an `http` server. The server stops when the session closes.
+       - Protocol version 1 has no stdio flag (the transport is mandatory on paper), so
+         an agent that advertises HTTP is taken at its word. `JAZYK_ACP_MCP` pins the
+         choice for a run (`stdio` or `http`;
+         [environment tuning](../compiler/project-settings.md#environment-tuning)).

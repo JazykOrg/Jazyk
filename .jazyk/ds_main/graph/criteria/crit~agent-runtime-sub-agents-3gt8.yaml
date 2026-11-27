@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-sub-agents-3gt8
+requirement: req:agent-runtime-sub-agents-wh3q
+statement: Stop, fail or exhaust the parent round budget with children active. Descendant cancellation persists across passes, and cancellation results follow the paired interrupted turn.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/sub-agents
+  quote: The operation's session has the run's id. The run uses one cancellation token for all its passes, and each sub-agent's token is a child of it. On Stop, an error, or the round budget, the runtime cancels that token and appends the operation's `finalize_cancellation` messages after the interrupted turn is paired.

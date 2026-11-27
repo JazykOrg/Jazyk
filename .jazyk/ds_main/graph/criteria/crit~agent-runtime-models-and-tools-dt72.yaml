@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-models-and-tools-dt72
+requirement: req:agent-runtime-models-and-tools-ce1g
+statement: Refuse native tool calling in a provider fixture. The error remains explicit, historical results stay readable and no text-codec fallback runs.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/models-and-tools
+  quote: Models must support native tool calling. A rejected native tool request produces an explicit capability error. There is no text tool codec, toolshim or automatic tool downgrade. Historical transcripts and benchmark results remain readable.

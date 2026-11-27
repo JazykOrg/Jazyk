@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-execution-kz1r
+requirement: req:agent-runtime-execution-5w0k
+statement: Present stopped, suspended, unowned and over-budget inputs at the admission boundary. Verify eligible inputs run once through authorized dispatch, gates and applicable compaction before inference.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/execution
+  quote: The pipeline checks Stop, suspension, ownership and budgets before new work. It delivers accepted input once, executes pending authorized tool calls, applies goal completion gates, compacts when required and admits the next inference.

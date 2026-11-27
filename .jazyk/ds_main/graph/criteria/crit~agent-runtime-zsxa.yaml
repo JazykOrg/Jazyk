@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-zsxa
+requirement: req:agent-runtime-gnvb
+statement: Inspect an execution route and verify Jazyk retains scheduling, tool gates, persistence, budgets and completion. GDK inference runs without deriving goals or invoking legacy text-tool loops.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime
+  quote: Jazyk owns scheduling, prompts, MCP tools, graph context, mutation gates, task grants, budgets, persistence and completion. The runtime does not derive goals or write around their gates. It does not import the Goose application facade. The former embedded loop, text tool protocol and handwritten streaming collector are removed.

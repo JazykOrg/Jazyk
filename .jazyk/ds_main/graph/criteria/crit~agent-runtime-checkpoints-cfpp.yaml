@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-cfpp
+requirement: req:agent-runtime-checkpoints-8tjd
+statement: Interrupt after saving and before admitting a model request. Restoration uses identical identity and bytes without charging a new round, applies restored tool authorization and removes transition-local data after history insertion.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: The exact model request is saved before admission. Restoration uses that saved body and identity, including when a complete response already exists. A newer catalog or prompt affects only a new inference identity. Reformatting a saved inference does not replace its original request. Replaying that already counted inference does not consume another round or exceed the original round budget. Tool dispatch still uses the restored session's current authorization gates. A checkpoint keeps the saved requests and responses of the current transition only. Once a transition ends, its responses are in the conversation and no later inference reuses their identities, so they leave the checkpoint.

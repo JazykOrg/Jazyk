@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-workflows-deferred-skills-8kns
+requirement: req:agent-workflows-deferred-skills-sseh
+statement: List and read workflow skills with no set or loaded graph, including a restricted batch serving. Catalog identities and metadata are stable and the returned body matches authored Markdown.
+kind: positive
+source:
+  doc: docs/frontends/agent-workflows.md
+  section: /agent-workflows/deferred-skills
+  quote: '`list_jazyk_skills` lists their stable names, descriptions, required capabilities, and source paths. `read_jazyk_skill` returns one exact Markdown body. Both tools are read-only, require no document set or graph, and remain available during a batch and in restricted servings.'

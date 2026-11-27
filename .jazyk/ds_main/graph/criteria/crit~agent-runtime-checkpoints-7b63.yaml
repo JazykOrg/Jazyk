@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-7b63
+requirement: req:agent-runtime-checkpoints-zbcr
+statement: Inject a checkpoint write failure and verify new work stops. Debug pruning preserves active capsules and protected recovery state contains no provider keys.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Checkpoint failure stops new work. Debug export pruning cannot remove active recovery state. Checkpoints retain tenant protection and contain no provider keys.

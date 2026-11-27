@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:agent-runtime-checkpoints-ebw8
+requirement: req:agent-runtime-checkpoints-n8ne
+statement: Inspect a restored capsule for absence of transient handles and credentials. Under a valid lease and revision, the active batch resumes first and completed child receipts prevent repeating parent work.
+kind: positive
+source:
+  doc: docs/compiler/agent-runtime.md
+  section: /embedded-agent-runtime/checkpoints
+  quote: Runtime locks, futures, credentials and thread-local scopes are not serialized. Restoration reconstructs handles under a fresh valid lease and validates the recorded workspace revision. The compiler resumes its active batch before choosing new work. A completed batch receipt prevents duplicate parent execution.

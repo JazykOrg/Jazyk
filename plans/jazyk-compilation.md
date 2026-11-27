@@ -2661,3 +2661,7 @@ Reviewed ent:jazyk, ent:native-distribution, ent:parser, ent:scheduler, ent:view
 ### Generation 1245
 
 Recorded 14 g1244-b1244-1-ready-wave judgments against 19 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, leaving the dedicated flip-detection consolidation and pair failure contract clarification open. The original sealed roster was preserved. Checkpoint took 16.40 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1246
+
+Consolidated the abbreviated Build check into the detailed cross-class flip detection rule. The keeper preserves its statement, original Reconciler role, and Diagnostic role. It now also carries the Build role and exact Build checks quote. The former ID redirects to the keeper. Expired only 10 absorbed-endpoint verdicts and affected entity reviews.

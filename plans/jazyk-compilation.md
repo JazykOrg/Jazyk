@@ -2245,3 +2245,7 @@ Placed the exact revised quote in the original ACP section on the existing requi
 ### Generation 1141
 
 Reconciled 1 corrected ACP sections using the existing requirement IDs and exact sources. Restored covered marks and expired 12 statement-dependent pair judgments. Every other pair, requirement and ledger record was preserved.
+
+### Generation 1142
+
+Recorded 46 g1141-pure-1 judgments against 48 exact requirements. Both independent slices were staged concurrently, with disjoint pair endpoints. The original sealed roster was preserved. Checkpoint took 16.85 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

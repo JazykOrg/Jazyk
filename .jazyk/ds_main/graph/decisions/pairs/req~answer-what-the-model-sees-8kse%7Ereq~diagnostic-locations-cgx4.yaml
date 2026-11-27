@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-what-the-model-sees-8kse~req:diagnostic-locations-cgx4
+verdict: consistent
+statements:
+  req:answer-what-the-model-sees-8kse: c08b9bc1faa076f1
+  req:diagnostic-locations-cgx4: 45ec1327cee3e3d7

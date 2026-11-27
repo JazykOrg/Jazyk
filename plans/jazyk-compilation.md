@@ -3165,3 +3165,7 @@ Reviewed ent:generation, ent:human-answer, ent:jazyk, ent:ratification, ent:task
 ### Generation 1374
 
 Recorded 53 g1373-b1373-1-ready-wave judgments against 52 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 15.53 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Binding verdict clarification after generation 1374
+
+The Generation and Binding comparison exposed two different responsibilities in a repeated verdict summary. The ledger derives states in `bootstrap/src/verify/status.rs`. `bootstrap/src/bind.rs` returns the state, reason, and user-facing note. The Bind guide now qualifies verification on complete current criterion evidence and limits the unimplemented case to work before generation over the current facts. The partial and post-generation cases document the reply's distinct notes, including the case where the binding names no implementing files. The Generation guide and runtime stay as the source for exact ledger precedence and source-selection checks. Reconcile the two existing Bind requirements and their four current criteria in place.

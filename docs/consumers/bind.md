@@ -141,20 +141,21 @@ the verdict judges one side of a dispute, and the record says which.
 The bound row's [derived status](./gen.md#status-is-derived-never-stored) classifies
 the requirement:
 
-- Test passes → `verified`. The documentation described behavior the deliverable
-  already has.
-- Test fails and the binding names no implementing files → `unimplemented`. New
-  functionality: the requirement's entity gains a `generate` goal
-  ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is
-  what generation must make pass.
-- Implementing files named and the criterion tests split, some passing and some
-  failing → `partial`: implemented in part, the failing criteria are generation work
-  like an `unimplemented` row. Once a generation over the current facts has landed
-  and a criterion is still red, both read `failing`: generation had its turn
-  ([status](./gen.md#status-is-derived-never-stored)), and the `record_binding` reply's
-  note says so rather than claiming implementing files exist, since a binder that
-  recorded an empty file list after a generation read the contradiction note and
-  asked whether the entity's files had overridden its list.
+- A passing headline with all required criteria bound and passing reads
+  `verified` when the binding is current. The reply says the deliverable
+  satisfies the statement. A passing headline cannot supply a missing
+  criterion verdict.
+- Before generation over the current facts, a failing current binding with no
+  implementing files reads `unimplemented`. The requirement's entity gains a
+  `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)),
+  and the bound test is its acceptance gate. After generation over current facts,
+  a remaining failure reads `failing` even if the binding names no files.
+- The `record_binding` reply reports the derived `status`, `reason`, and `note`.
+  For `partial` with implementing files and mixed criterion verdicts, its note
+  identifies generation work for the failing criteria. For
+  `criteria-failing-after-generation`, the note says generation already ran and
+  directs the author to the `failing-binding` finding. This note also applies to
+  a binding that names no implementing files.
 - Test fails and the binding names implementing files → `failing`. The deliverable
   contradicts the statement. That is a
   [diagnostic](../compiler/model/diagnostic.md) for the author (the docs are wrong,

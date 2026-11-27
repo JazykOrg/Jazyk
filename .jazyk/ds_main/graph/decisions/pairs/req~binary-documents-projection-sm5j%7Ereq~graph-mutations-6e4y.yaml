@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-projection-sm5j~req:graph-mutations-6e4y
+verdict: consistent
+statements:
+  req:binary-documents-projection-sm5j: 3d9e170b650c3132
+  req:graph-mutations-6e4y: 87d10f844b1f5c31

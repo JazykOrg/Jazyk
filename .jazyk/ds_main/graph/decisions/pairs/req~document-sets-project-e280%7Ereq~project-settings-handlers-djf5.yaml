@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-project-e280~req:project-settings-handlers-djf5
+verdict: consistent
+statements:
+  req:document-sets-project-e280: 1e559e94e41f5921
+  req:project-settings-handlers-djf5: 16a09b6e87c7bded

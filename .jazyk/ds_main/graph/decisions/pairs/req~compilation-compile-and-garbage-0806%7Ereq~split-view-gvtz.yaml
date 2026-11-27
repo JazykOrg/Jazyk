@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-0806~req:split-view-gvtz
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-0806: d5d3848dbd3e8edc
+  req:split-view-gvtz: 7d3fd63cb981828c

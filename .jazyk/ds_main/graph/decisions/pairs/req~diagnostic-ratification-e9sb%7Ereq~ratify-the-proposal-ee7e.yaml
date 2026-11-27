@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-e9sb~req:ratify-the-proposal-ee7e
+verdict: consistent
+statements:
+  req:diagnostic-ratification-e9sb: afac5c1b1a7e8e03
+  req:ratify-the-proposal-ee7e: 4e9c93027e4527a1

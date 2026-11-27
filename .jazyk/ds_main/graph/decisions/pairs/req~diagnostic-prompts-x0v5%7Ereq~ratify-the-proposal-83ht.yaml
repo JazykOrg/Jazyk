@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-prompts-x0v5~req:ratify-the-proposal-83ht
+verdict: consistent
+statements:
+  req:diagnostic-prompts-x0v5: 1cee5ec1f157b603
+  req:ratify-the-proposal-83ht: 5302f1585e8b80d1

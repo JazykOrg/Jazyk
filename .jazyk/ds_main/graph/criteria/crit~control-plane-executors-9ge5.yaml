@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-executors-9ge5
+requirement: req:control-plane-executors-ah9m
+statement: Given a kind whose project and global kind and class selectors all name distinct profiles, with both a CLI profile and environment profile present, the CLI profile wins. Removing the CLI flag selects the environment profile, and removing it selects the project kind, global kind, project class, global class, then the ACP fallback as each winning selector is removed.
+given: Given a kind whose project and global kind and class selectors all name distinct profiles, with both a CLI profile and environment profile present,
+then: the CLI profile wins. Removing the CLI flag selects the environment profile, and removing it selects the project kind, global kind, project class, global class, then the ACP fallback as each winning selector is removed.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/executors
+  quote: 'Resolution for one goal kind, first match wins: the `--agent` flag, `JAZYK_ACP_AGENT`, the project then global `[executors].<kind>`, the project then global `[executors].<class>`, and the [ACP agent fallback](./project-settings.md#acp).'

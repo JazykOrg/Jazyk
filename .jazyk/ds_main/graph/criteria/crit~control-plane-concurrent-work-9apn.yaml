@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-concurrent-work-9apn
+requirement: req:control-plane-concurrent-work-6v2k
+statement: A build uses a local endpoint with no explicit executor concurrency limit and has an unfinished lower-tier batch. It runs at most one session by default and opens no higher-tier batch before that opened batch ends.
+given: A build uses a local endpoint with no explicit executor concurrency limit and has an unfinished lower-tier batch.
+then: It runs at most one session by default and opens no higher-tier batch before that opened batch ends.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/concurrent-work
+  quote: 'Work runs concurrently. A build keeps up to `max_sessions` sessions of one [executor](#executors) running at once (default 1 for a local endpoint, so a laptop model still works one batch at a time by resource choice). Readiness keeps its order: a build opens a higher [tier](./reconciler.md#readiness) only after every lower-tier batch it opened has committed or ended ([scheduling](./reconciler.md#scheduling)).'

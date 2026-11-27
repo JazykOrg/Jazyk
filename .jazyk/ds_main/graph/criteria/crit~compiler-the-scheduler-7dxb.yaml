@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-scheduler-7dxb
+requirement: req:compiler-the-scheduler-xmse
+statement: Ready work remains after the build exhausts its budget. The current build parks that work and a later build can derive it again.
+given: Ready work remains after the build exhausts its budget.
+then: The current build parks that work and a later build can derive it again.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: Exhausted budgets [park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.

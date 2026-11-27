@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-scheduler-pxdv
+requirement: req:compiler-the-scheduler-z161
+statement: One cone has cleared its open and parked GC blockers while another still has blocking compile work. The settled cone's GC can become ready independently, using the linked GC gating rule.
+given: One cone has cleared its open and parked GC blockers while another still has blocking compile work.
+then: The settled cone's GC can become ready independently, using the linked GC gating rule.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-scheduler
+  quote: |-
+    A GC goal is ready
+    when the open or parked compile work that blocks its cone under
+    [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
+    synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)).

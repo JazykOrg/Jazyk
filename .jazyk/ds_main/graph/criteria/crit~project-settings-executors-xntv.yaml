@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-executors-xntv
+requirement: req:project-settings-executors-4763
+statement: Given an executor table attempts to configure ratify as a goal-kind key, settings validation rejects the key and names the supported keys.
+given: Given an executor table attempts to configure ratify as a goal-kind key,
+then: settings validation rejects the key and names the supported keys.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/executors
+  quote: A key is a goal kind that runs in a session (`place-anchors`, `reconcile-section`, `rejudge-pair`, `review-entity`, `retrace`, `conform-instance`, `derive-criteria`, `bind`, `generate`, `verify`, `declare-edges`, `dedupe-candidates`, `curate-view`, `split-view`, `abstract-entity`; see [goal derivation](./reconciler.md#goal-derivation)) or a goal class (`compile`, `gc`). Any other key is a settings error naming the accepted keys. - A value names a built-in profile (`embedded`, `claude`, `codex`, or `opencode`) or a profile from `[acp.agents.<name>]`. An unknown name is a settings error naming the available profiles. - `ratify` and `answer` run no session and take no executor.

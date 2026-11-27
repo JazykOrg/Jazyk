@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-acp-e2x0
+requirement: req:project-settings-acp-0r3k
+statement: Given a native build whose selected profile specifies max_sessions below one, its concurrency limit is one, even if a lower-precedence ACP table has a larger value.
+given: Given a native build whose selected profile specifies max_sessions below one,
+then: its concurrency limit is one, even if a lower-precedence ACP table has a larger value.
+kind: positive
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: '`max_sessions`: how many sessions of this profile one build runs at once ([concurrent work](./control-plane.md#concurrent-work)). On `[acp]` it sets the default for every profile. Default 4, and 1 for `embedded` when the LLM base URL is a loopback address (a local model serves one request well at a time). The first value found wins: the profile''s project table, its global table, the project `[acp]`, the global `[acp]`, the default. A value below 1 counts as 1. A build in a browser tab or the hosted runtime runs one session at a time ([scheduling](./reconciler.md#scheduling)).'

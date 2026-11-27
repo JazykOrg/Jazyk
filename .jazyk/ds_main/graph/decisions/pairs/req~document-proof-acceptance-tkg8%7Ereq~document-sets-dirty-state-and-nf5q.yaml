@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-proof-acceptance-tkg8~req:document-sets-dirty-state-and-nf5q
-verdict: consistent
-statements:
-  req:document-proof-acceptance-tkg8: 4a6219497a3bbabb
-  req:document-sets-dirty-state-and-nf5q: 11b7ec1d45a36d69

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:distribution-source-checkout-whr7~req:document-proof-source-and-8bag
-verdict: consistent
-statements:
-  req:distribution-source-checkout-whr7: e7847d170473cee0
-  req:document-proof-source-and-8bag: ce5e7b182f68aa6c

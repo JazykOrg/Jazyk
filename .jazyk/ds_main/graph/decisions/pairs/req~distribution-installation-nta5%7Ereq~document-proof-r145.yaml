@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:distribution-installation-nta5~req:document-proof-r145
-verdict: consistent
-statements:
-  req:distribution-installation-nta5: faa30d0c0f186252
-  req:document-proof-r145: 97bcec47b970e175

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:distribution-editor-adapters-1s0d~req:document-proof-acceptance-f26d
-verdict: consistent
-statements:
-  req:distribution-editor-adapters-1s0d: 245bc0297f5694a5
-  req:document-proof-acceptance-f26d: c7391b3ff1f940bd

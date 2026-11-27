@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-proof-azw6~req:document-proof-evaluation-yxy6
-verdict: consistent
-statements:
-  req:document-proof-azw6: 751a7467ed20bc7b
-  req:document-proof-evaluation-yxy6: 621ddc365a76ed72

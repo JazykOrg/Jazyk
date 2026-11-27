@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-proof-ide-integration-5mk0~req:task-runtime-results-and-cr1m
-verdict: consistent
-statements:
-  req:document-proof-ide-integration-5mk0: 02d6ce716b742469
-  req:task-runtime-results-and-cr1m: 4ee49b3ee26d5974

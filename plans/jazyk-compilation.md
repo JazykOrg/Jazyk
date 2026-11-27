@@ -3129,3 +3129,7 @@ Reviewed ent:control-plane, ent:hosted-runtime, ent:jazyk, ent:task-execution, e
 ### Generation 1365
 
 Recorded 12 g1364-b1364-1-ready-wave judgments against 12 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.43 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1366
+
+Preserved the completed Binary Document Proof and its incoming link as a reference asset. Its saved processing decision is keyed to the exact original bytes. One atomic graph transaction retired the 15 evaluation-only extracted requirements and 151 dependent pair decisions. Verified the integrated Binary Documents requirement, original proof bytes, dependent criteria, views and ledger remain unchanged. Jazyk root leads fell from 106 to 93. Whole-file classification avoids the earlier missing-source persistence defect and leaves the file in Main for reference.

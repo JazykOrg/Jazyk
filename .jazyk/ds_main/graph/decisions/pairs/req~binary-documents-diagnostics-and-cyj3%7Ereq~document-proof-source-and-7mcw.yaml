@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:binary-documents-diagnostics-and-cyj3~req:document-proof-source-and-7mcw
-verdict: consistent
-statements:
-  req:binary-documents-diagnostics-and-cyj3: 16d47055a71df7de
-  req:document-proof-source-and-7mcw: f6a689fcbac043a0

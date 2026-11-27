@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-proof-ide-integration-xs0c~req:document-proof-source-and-yy2f
-verdict: consistent
-statements:
-  req:document-proof-ide-integration-xs0c: 2e86ac231c23aefa
-  req:document-proof-source-and-yy2f: b78ac28a28751bfd

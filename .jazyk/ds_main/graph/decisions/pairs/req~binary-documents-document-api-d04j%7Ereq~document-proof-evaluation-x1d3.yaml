@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:binary-documents-document-api-d04j~req:document-proof-evaluation-x1d3
-verdict: consistent
-statements:
-  req:binary-documents-document-api-d04j: c9fbc7d773cb00b5
-  req:document-proof-evaluation-x1d3: 7af66b93e61b43e5

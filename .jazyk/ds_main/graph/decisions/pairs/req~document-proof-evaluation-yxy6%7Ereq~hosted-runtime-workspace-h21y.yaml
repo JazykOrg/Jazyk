@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-proof-evaluation-yxy6~req:hosted-runtime-workspace-h21y
-verdict: consistent
-statements:
-  req:document-proof-evaluation-yxy6: 621ddc365a76ed72
-  req:hosted-runtime-workspace-h21y: 457b7378e9522549

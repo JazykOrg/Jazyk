@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:binary-documents-diagnostics-and-a6qk~req:document-proof-ide-integration-5mk0
-verdict: consistent
-statements:
-  req:binary-documents-diagnostics-and-a6qk: d99a093e9e8a10e7
-  req:document-proof-ide-integration-5mk0: 02d6ce716b742469

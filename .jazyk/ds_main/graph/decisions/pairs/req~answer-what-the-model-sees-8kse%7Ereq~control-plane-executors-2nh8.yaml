@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-what-the-model-sees-8kse~req:control-plane-executors-2nh8
-verdict: consistent
-statements:
-  req:answer-what-the-model-sees-8kse: 6ffaf1a02ed5bf8d
-  req:control-plane-executors-2nh8: 2f2ff91f5a20e7e7

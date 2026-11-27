@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-tools-hbz5
-statement: Human answer and decline surfaces journal answer or triage. Judgment and generation tools and deterministic checks can attach/modify prompts; no goal-session tools answer them.
+statement: Human answer and decline surfaces journal answer or triage. Judgment sessions attach or revise prompts through report_diagnostic. Chat and writable raw MCP can replace only the prompt through update_diagnostic. Generation and deterministic checks can attach prompts. No goal-session tool answers them.
 entities:
 - ent:jazyk
 sources:

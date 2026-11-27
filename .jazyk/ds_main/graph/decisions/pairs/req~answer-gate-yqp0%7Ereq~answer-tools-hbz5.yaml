@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-gate-yqp0~req:answer-tools-hbz5
-verdict: consistent
-statements:
-  req:answer-gate-yqp0: e45fc05970f9a67c
-  req:answer-tools-hbz5: 83660cdb6146e042

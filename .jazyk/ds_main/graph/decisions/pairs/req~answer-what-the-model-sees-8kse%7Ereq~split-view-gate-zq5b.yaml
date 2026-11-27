@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-what-the-model-sees-8kse~req:split-view-gate-zq5b
-verdict: consistent
-statements:
-  req:answer-what-the-model-sees-8kse: 6ffaf1a02ed5bf8d
-  req:split-view-gate-zq5b: ee9304a0d673a09d

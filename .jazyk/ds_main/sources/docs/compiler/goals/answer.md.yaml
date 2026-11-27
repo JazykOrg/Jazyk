@@ -326,6 +326,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented human diagnostic answer contract this section defines.
     claimedBy: g353
+  /the-answer-goal/created-when:
+    state: covered
+    note: The exact current source supports req:answer-created-when-1d3q with the corrected goal and conversational tool availability.
+    claimedBy: g1114
   /the-answer-goal/gate:
     state: covered
     note: The existing requirements quote the changed lines and record current answer routing and status.
@@ -350,3 +354,11 @@ coverage:
     state: covered
     note: The existing requirements quote the changed lines and record current answer routing and status.
     claimedBy: g1051
+  /the-answer-goal/tools:
+    state: covered
+    note: The exact current source supports req:answer-tools-hbz5 with the corrected goal and conversational tool availability.
+    claimedBy: g1114
+  /the-answer-goal/what-the-model-sees:
+    state: covered
+    note: The exact current source supports req:answer-what-the-model-sees-8kse with the corrected goal and conversational tool availability.
+    claimedBy: g1114

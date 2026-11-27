@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:answer-what-the-model-sees-8kse
-statement: No goal batch claims answer. Loaded nodes show diagnostic rule, severity, message and awaiting status; Project counts human blocks. Sessions can refine existing prompts or resolve lapsed conditions, never answer or duplicate them.
+statement: No goal batch claims Answer. Diagnostics on loaded nodes show rule, severity, message and whether an answer is awaited. Project counts goals blocked on human answers. A goal session never answers a prompt. It can refine the prompt by re-reporting the same diagnostic or resolve an allowed diagnostic whose condition lapsed.
 entities:
 - ent:jazyk
 - ent:diagnostic

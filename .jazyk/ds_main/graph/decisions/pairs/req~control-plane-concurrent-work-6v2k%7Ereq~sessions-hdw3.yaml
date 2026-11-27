@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-concurrent-work-6v2k~req:sessions-hdw3
+verdict: consistent
+statements:
+  req:control-plane-concurrent-work-6v2k: 116aa351b9bec366
+  req:sessions-hdw3: 1a740e5f0bdd2032

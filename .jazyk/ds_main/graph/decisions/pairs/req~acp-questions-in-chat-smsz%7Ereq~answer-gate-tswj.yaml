@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-questions-in-chat-smsz~req:answer-gate-tswj
+verdict: consistent
+statements:
+  req:acp-questions-in-chat-smsz: 78cb3e7fa01a6f0b
+  req:answer-gate-tswj: 8fc0075ca20c005f

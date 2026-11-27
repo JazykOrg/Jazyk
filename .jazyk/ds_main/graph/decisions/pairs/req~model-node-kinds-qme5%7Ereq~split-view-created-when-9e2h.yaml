@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-node-kinds-qme5~req:split-view-created-when-9e2h
+verdict: consistent
+statements:
+  req:model-node-kinds-qme5: 43f93d6f1d881461
+  req:split-view-created-when-9e2h: 8ed03fb1d32b87a0

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-over-limit-views-zwfp~req:split-view-created-when-9e2h
+verdict: consistent
+statements:
+  req:diagrams-over-limit-views-zwfp: 3c0908964fc25086
+  req:split-view-created-when-9e2h: 8ed03fb1d32b87a0

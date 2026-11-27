@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-0tjp
+requirement: req:graph-mutations-ss64
+statement: Given an authorized graph mutation is made within a compiler session before done, it is visible in that session's staged changeset and not yet published to the committed graph.
+given: Given an authorized graph mutation is made within a compiler session before done,
+then: it is visible in that session's staged changeset and not yet published to the committed graph.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: A mutation is one operation on the graph. Sessions stage operations through the [write tools](./tools.md#write-tools) and [view tools](./tools.md#view-tools).

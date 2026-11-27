@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-d6ak
+requirement: req:graph-storage-layout-9q56
+statement: Given a graph commit triggers diagram output, the store publishes canonical and derived graph records and the renderer writes diagram output.
+given: Given a graph commit triggers diagram output,
+then: the store publishes canonical and derived graph records and the renderer writes diagram output.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: The store owns the committed state, `local/build.yaml`, `local/journal/`, and `derived/graph/`. `derived/diagrams/` is build output the renderer rewrites after every commit ([output layout](./diagrams.md#output-layout)). The rest belongs to the control plane, the frontends, and the consumers.

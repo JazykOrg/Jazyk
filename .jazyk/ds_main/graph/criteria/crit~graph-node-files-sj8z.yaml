@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-sj8z
+requirement: req:graph-node-files-0wva
+statement: Given a save changes one node and removes another while a third is untouched, it writes the changed shard, deletes the removed shard and leaves the third shard byte-identical.
+given: Given a save changes one node and removes another while a third is untouched,
+then: it writes the changed shard, deletes the removed shard and leaves the third shard byte-identical.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: A save writes the files whose bytes changed and deletes the files of nodes that left the graph.

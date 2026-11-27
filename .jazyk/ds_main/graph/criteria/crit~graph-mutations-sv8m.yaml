@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-sv8m
+requirement: req:graph-mutations-ygwq
+statement: Given an input classification changes successfully and coverage is recorded for its replacement section, the operations update input classification and section coverage as separate records.
+given: Given an input classification changes successfully and coverage is recorded for its replacement section,
+then: the operations update input classification and section coverage as separate records.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Anchor tools place or orphan anchors. Input tools classify files and record coverage.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-per-node-bumps-xfxg
+requirement: req:graph-per-node-bumps-mc2c
+statement: Given a node's soft limit is bumped above the registry default, its hard limit shifts by the same amount and crossing remains strictly above the applicable limit.
+given: Given a node's soft limit is bumped above the registry default,
+then: its hard limit shifts by the same amount and crossing remains strictly above the applicable limit.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/per-node-bumps
+  quote: The bump is the node's soft threshold; its hard threshold is `n` plus the registry's distance between soft and hard, so escalation keeps its shape and a dismissal never makes the goal mandatory at once. The goal derives only when the count crosses the bump.

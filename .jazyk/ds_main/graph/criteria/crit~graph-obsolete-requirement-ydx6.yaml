@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-obsolete-requirement-ydx6
+requirement: req:graph-obsolete-requirement-ffep
+statement: Given closing reconciliation loads an obsolete classification finding, it resolves the old finding without issuing a new finding under that retired rule.
+given: Given closing reconciliation loads an obsolete classification finding,
+then: it resolves the old finding without issuing a new finding under that retired rule.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/obsolete-requirement-fields
+  quote: Cached findings from retired classification checks resolve during normal closing reconciliation. No new findings are produced for those rules.

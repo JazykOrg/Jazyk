@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-25hh
+requirement: req:graph-mutations-rw7y
+statement: Given an authored requirement transition changes, the derived machine incorporates the new transition without a direct state-machine write.
+given: Given an authored requirement transition changes,
+then: the derived machine incorporates the new transition without a direct state-machine write.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'Relationships, state machines have no mutation at all: they are [derived data](#derived-data).'

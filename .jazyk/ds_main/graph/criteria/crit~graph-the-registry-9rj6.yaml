@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-9rj6
+requirement: req:graph-the-registry-8yzs
+statement: Given an unoverridden entity has 51 led requirements and later reaches 81, requirements-per-entity derives optional abstract-entity at 51 and mandatory abstract-entity at 81.
+given: Given an unoverridden entity has 51 led requirements and later reaches 81,
+then: requirements-per-entity derives optional abstract-entity at 51 and mandatory abstract-entity at 81.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '| `requirements-per-entity` | 50 | 80 | `abstract-entity` |'

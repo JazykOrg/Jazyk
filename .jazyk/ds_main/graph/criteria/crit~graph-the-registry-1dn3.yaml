@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-1dn3
+requirement: req:graph-the-registry-jmdm
+statement: Given a scope has 10 parentless entities, then 16, then 9, its scope-root abstraction is optional, then mandatory, then clear.
+given: Given a scope has 10 parentless entities, then 16, then 9,
+then: its scope-root abstraction is optional, then mandatory, then clear.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: '`children-per-entity` counts one node''s direct children, its [level](./concepts/levels.md#levels). The scope root (the parentless entities of a scope) counts under the same row, its record written on `scope:<scope>` ([the scope root](./concepts/levels.md#the-scope-root)). Crossing soft derives an optional `abstract-entity` goal on the node or the scope with the fan-out change; hard escalates it to mandatory; a count back under soft clears the record without a session ([fan-out](./reconciler.md#fan-out)).'

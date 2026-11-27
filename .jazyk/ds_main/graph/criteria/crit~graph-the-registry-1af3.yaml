@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-1af3
+requirement: req:graph-the-registry-mxv5
+statement: Given a derived unmentioned grouping falls below the minimum group size, the sweep enforces that minimum and a level view continues to use the structural member and edge limits.
+given: Given a derived unmentioned grouping falls below the minimum group size,
+then: the sweep enforces that minimum and a level view continues to use the structural member and edge limits.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: 'Minimum membership is not a limit row: a derived grouping with fewer than two children dissolves in [the sweep](#the-sweep). `members-per-structural-view` and `edges-per-view` bound every level view too, and an over-limit level view renders with its largest subtrees auto-collapsed like any other ([level views](./diagrams.md#level-views)).'

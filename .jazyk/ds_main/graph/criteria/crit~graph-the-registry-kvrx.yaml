@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-registry-kvrx
+requirement: req:graph-the-registry-1geh
+statement: Given a view exceeds the drawn edge limit and contains explicitly listed members, rendering shows an explicit collapse indication while the goal's member count remains based on the listed members.
+given: Given a view exceeds the drawn edge limit and contains explicitly listed members,
+then: rendering shows an explicit collapse indication while the goal's member count remains based on the listed members.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/the-registry
+  quote: 'A violation never truncates a rendering silently: the view renders meanwhile with collapse applied to the largest subtrees, marked as such ([over-limit views](./diagrams.md#over-limit-views)). The two counts differ on purpose: the goal derives from the listed members, the store''s truth, while the renderer judges the members and edges it draws after collapse, so a well-collapsed view can render cleanly while the goal stays open.'

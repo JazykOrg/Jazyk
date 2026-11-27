@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-the-generation-jrz4
+requirement: req:graph-the-generation-svvr
+statement: Given a local checkout commits work, its local build generation advances and the associated journal uses that local generation.
+given: Given a local checkout commits work,
+then: its local build generation advances and the associated journal uses that local generation.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/the-generation
+  quote: 'The generation is a local counter in `local/build.yaml`. Two branches that commit from one base each bump it from the same number, so a committed counter would conflict on every parallel commit. No committed file names a generation: no node marker, no record cause, no verdict. The journal that the generation numbers is local too, so two checkouts can count the same numbers without ever meeting.'

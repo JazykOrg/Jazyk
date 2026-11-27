@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-49r7
+requirement: req:graph-storage-layout-vj4c
+statement: Given only a legacy jazyk-out directory exists and it was not moved into the current output layout, the compiler does not load it as the set's current graph.
+given: Given only a legacy jazyk-out directory exists and it was not moved into the current output layout,
+then: the compiler does not load it as the set's current graph.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: 'A `jazyk-out/` directory from before the name changed is never read and never compiled ([glob](./project-settings.md#glob)): move it to `.jazyk/` to keep its graph, or leave it and the next build reconciles from empty.'

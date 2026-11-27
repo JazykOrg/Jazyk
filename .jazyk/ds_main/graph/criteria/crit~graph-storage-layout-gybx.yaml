@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-gybx
+requirement: req:graph-storage-layout-8097
+statement: Given two builds run concurrently and one records new session costs, the update changes that run's cost record while preserving the other run's record.
+given: Given two builds run concurrently and one records new session costs,
+then: the update changes that run's cost record while preserving the other run's record.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`run_costs`: map of run id → one build''s own `{sessions, tokens, by_kind, by_class}`, one `{sessions, tokens}` line per goal kind and per class (`compile`, `gc`), for the latest builds. A build that opens while no other build runs on the set clears the map and adds its own entry. A build that opens beside a running build keeps the other entries, so builds running at once never reset each other''s ([concurrent work](./control-plane.md#concurrent-work)). A build writes only its own entry, under the store lock.'

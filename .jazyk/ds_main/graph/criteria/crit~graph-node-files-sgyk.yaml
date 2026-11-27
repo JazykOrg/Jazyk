@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-sgyk
+requirement: req:graph-node-files-avts
+statement: Given a node is created and later updated, its YAML stores no creation or update generation and its history is available from the journal.
+given: Given a node is created and later updated,
+then: its YAML stores no creation or update generation and its history is available from the journal.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: When the node was created and last changed. The [journal](#journal) records every commit's mutations, and `jazyk explain` and `jazyk ripple --back` read a node's history from it ([generation markers](./model.md#shared-fields)).

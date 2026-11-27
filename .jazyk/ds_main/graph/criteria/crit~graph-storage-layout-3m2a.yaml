@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-3m2a
+requirement: req:graph-storage-layout-c4qv
+statement: Given local work acquires a lease and starts a set build, its lease and build progress are serialized under the set's local directory.
+given: Given local work acquires a lease and starts a set build,
+then: its lease and build progress are serialized under the set's local directory.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: '`local/` holds what this checkout''s runs leave behind and the next run on the same checkout reads: `build.yaml`, `control.yaml`, `journal/`, workers, leases, drafts, and the locks.'

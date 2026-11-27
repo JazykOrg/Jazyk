@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-qmp6
+requirement: req:graph-node-files-qzdn
+statement: Given a node's encoded filename would exceed 180 bytes, the shortened name uses a safe prefix no longer than 160 bytes plus the FNV-1a suffix, and the loader uses the full in-file ID.
+given: Given a node's encoded filename would exceed 180 bytes,
+then: the shortened name uses a safe prefix no longer than 160 bytes plus the FNV-1a suffix, and the loader uses the full in-file ID.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: 'A file id longer than 180 bytes is shortened: its first 160 bytes (cut before an escape it would split), then `%~`, then the 16 lowercase hex digits of the 64-bit FNV-1a hash of the whole id. E.g.: `ent~a-very-long-name…%~3f2a9c0d1e4b5a67.yaml`. The load reads the full id from the file. The plain form never writes `%~`, so a shortened name never meets a plain one; two shortened ids meet only when both their prefixes and their hashes agree.'

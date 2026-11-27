@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-9ybr
+requirement: req:graph-node-files-pngy
+statement: Given a node shard's decoded filename and in-file ID disagree, loading reports the inconsistency and leaves the store read-only.
+given: Given a node shard's decoded filename and in-file ID disagree,
+then: loading reports the inconsistency and leaves the store read-only.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: The load checks that the `id` matches the file name; a mismatch makes the store read-only.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-storage-layout-kg0z
+requirement: req:graph-storage-layout-1nef
+statement: Given a project selects a set and specifies an out override, the store uses the override in place of its default .jazyk set path.
+given: Given a project selects a set and specifies an out override,
+then: the store uses the override in place of its default .jazyk set path.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout
+  quote: The store lives in the set's directory (`.jazyk/<set-id>/`, beside `jazyk.toml`; `--out DIR` moves it).

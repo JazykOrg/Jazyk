@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-node-files-6wp8
+requirement: req:graph-node-files-ntwr
+statement: Given a node with a map of authored fields is saved, its YAML contains kind and schema comments and full ID, writes fixed-order fields and sorted maps, and ends with a newline.
+given: Given a node with a map of authored fields is saved,
+then: its YAML contains kind and schema comments and full ID, writes fixed-order fields and sorted maps, and ends with a newline.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/node-files
+  quote: A file starts with its two header comment lines, then the node's full `id`, then the node's fields in a fixed order, maps sorted by key, ending in a newline, so a file read alone, piped, or pasted says what it is and which node it is.

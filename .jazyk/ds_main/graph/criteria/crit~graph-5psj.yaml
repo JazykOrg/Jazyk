@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-5psj
+requirement: req:graph-mxbb
+statement: Given a valid commit changes requirement facts that cause new work, the store writes a typed dirtiness record and journals the change while derived facts reflect the committed mutation.
+given: Given a valid commit changes requirement facts that cause new work,
+then: the store writes a typed dirtiness record and journals the change while derived facts reflect the committed mutation.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store
+  quote: The graph store is the persistent home of the [semantic graph](./model.md). It owns identifiers, enforces invariants, recomputes derived data, records every change, and writes the typed dirtiness each commit causes.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-n6b0
+requirement: req:graph-mutations-zntg
+statement: Given unrelated entities are merged and both have conflicting attribute values, the survivor's value stays, references to the absorbed entity are rewired and its ID redirects to the survivor.
+given: Given unrelated entities are merged and both have conflicting attribute values,
+then: the survivor's value stays, references to the absorbed entity are rewired and its ID redirects to the survivor.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: '`merge_entities` keeps one entity, absorbs the other, rewires every reference (requirement `entities`, `edges`, `transition.subject`, view `members`, `excluded`, `collapse`, the `parent` of the absorbed entity''s children), unions aliases, mentions, attributes (the survivor''s attribute stands on a name clash, journaled), `not_about`, `distinct_from` (minus the pair itself), and `limits` (the higher bump stands on a clash), and writes a redirect from the absorbed id to the survivor. Downstream consumers holding the old id follow the redirect. A merge that would make the survivor its own ancestor is rejected.'

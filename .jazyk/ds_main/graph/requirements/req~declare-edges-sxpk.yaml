@@ -4,6 +4,7 @@ id: req:declare-edges-sxpk
 statement: Declare-edges is optional GC for one requirement. It waits until the local cone has no open or parked compile goals, so extraction and judgment settle wording and entity references first.
 entities:
 - ent:relationship
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal

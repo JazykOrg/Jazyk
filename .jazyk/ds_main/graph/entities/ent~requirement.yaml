@@ -21,6 +21,9 @@ not_about:
 - req:context-tools-7et7
 - req:criterion-fields-93yh
 - req:criterion-what-a-good-criterion-61ja
+- req:declare-edges-hints-4e7d
+- req:decompile-the-self-check-35bc
+- req:dedupe-candidates-tools-fd7e
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

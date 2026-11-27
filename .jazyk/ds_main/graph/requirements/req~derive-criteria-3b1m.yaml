@@ -4,6 +4,7 @@ id: req:derive-criteria-3b1m
 statement: Derive-criteria fills missing or stale acceptance evidence. First quote existing observable conditions and outcomes, including an eligible requirement quote. Unsupported evidence enters as a derived proposal.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria

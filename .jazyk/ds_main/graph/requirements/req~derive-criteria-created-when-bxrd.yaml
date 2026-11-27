@@ -4,6 +4,7 @@ id: req:derive-criteria-created-when-bxrd
 statement: Derivation computes work afresh. A requirement lacking criteria waits when an open invented choice or prompted contradiction, decision, or ambiguity names it. Reopen after the question closes.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/created-when

@@ -3213,3 +3213,7 @@ Consolidated the remaining Binding guide restatement into `req:bind-what-the-mod
 ### Generation 1386
 
 Reviewed ent:binding, ent:mcp-server after reconciling the exact Binding status and reply notes. Added 6 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1387
+
+Reviewed ent:requirement after reconciling the exact Binding status and reply notes. Added 3 exact secondary roles and recorded 3 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

@@ -13,6 +13,10 @@ not_about:
 - req:gui-product-file-markings-qcgd
 - req:hosted-runtime-source-and-jwen
 - req:hosted-runtime-source-and-tp56
+- req:mcp-compilation-over-mcp-e8d2
+- req:mcp-toolsets-tcpc
+- req:mcp-transcripts-xcvg
+- req:tools-conversational-repairs-zsye
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

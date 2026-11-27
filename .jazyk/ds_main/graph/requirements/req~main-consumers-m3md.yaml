@@ -4,6 +4,7 @@ id: req:main-consumers-m3md
 statement: Downstream consumers use the semantic graph as input.
 entities:
 - ent:semantic-graph
+- ent:consumers
 sources:
 - doc: docs/main.md
   section: /jazyk/consumers

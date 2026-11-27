@@ -5,6 +5,7 @@ statement: Downstream consumers query one graph entity, requirement, or view at 
 entities:
 - ent:jazyk
 - ent:semantic-graph
+- ent:consumers
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

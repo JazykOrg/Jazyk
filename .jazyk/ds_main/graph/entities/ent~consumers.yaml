@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:consumers
 name: Consumers
+not_about:
+- req:compiler-3jfp
+- req:main-frontends-43av
 definition: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.
 parent: ent:jazyk
 provenance:

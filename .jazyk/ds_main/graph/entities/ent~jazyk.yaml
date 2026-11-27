@@ -8,6 +8,8 @@ not_about:
 - req:agent-context-instructions-s18k
 - req:agent-context-mcp-servers-dnmj
 - req:agent-context-not-picked-up-q62a
+- req:cli-help-wkx9
+- req:cli-ide-agents-3n0k
 stereotype: system
 mentions:
 - doc: docs/main.md

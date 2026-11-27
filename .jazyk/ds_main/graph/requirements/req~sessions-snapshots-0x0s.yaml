@@ -4,6 +4,7 @@ id: req:sessions-snapshots-0x0s
 statement: Snapshots are opt-in, disposable and never read by the compiler. The hosted runtime omits them to avoid per-batch workspace growth.
 entities:
 - ent:session
+- ent:compiler
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/snapshots

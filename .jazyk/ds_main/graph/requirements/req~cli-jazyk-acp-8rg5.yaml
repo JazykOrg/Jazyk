@@ -4,6 +4,7 @@ id: req:cli-jazyk-acp-8rg5
 statement: CLI ACP serves the IDE proxy over stdio and adds Jazyk tools, document edit delegation, slash commands and build status around the downstream agent. It passes through outside projects.
 entities:
 - ent:cli
+- ent:jazyk
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-acp

@@ -3013,3 +3013,7 @@ Reviewed ent:public-site, ent:scheduler, ent:task-execution after transferring e
 ### Generation 1337
 
 Introduced Hosted Runtime from the exact native workspace, projection, hosted execution, and persistence contracts. Transferred 26 exact obligations, bringing Jazyk from 211 lead requirements to 185 and from 11 direct children to 12. The source proposal is pending in the Execution profile section. Host-owned account, billing, scheduling and publication clauses remain in their existing scopes. Preserved all exact statements, quotes, and older pair verdicts. Tracked 26 retired source copies for retraction.
+
+### Generation 1338
+
+Retracted 26 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

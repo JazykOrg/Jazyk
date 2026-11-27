@@ -3,6 +3,7 @@
 id: req:ratify-hints-2p5g
 statement: Show proposal sentence and target, docsgen destination, upstream provenance/reasoning or decree author/time/note, and accept or retract options.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

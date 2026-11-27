@@ -3,6 +3,7 @@
 id: req:ratify-what-the-model-sees-44ew
 statement: Do not assign ratify to sessions. Show loaded provenance, prefer quoted facts on contradiction, and allow refining the proposed derived statement without closing its goal.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-yf7h
 statement: Source permits selected .github and .gitignore, never protected documents or other hidden files. Respect nested-project boundaries including resolved alias paths, even for nonexistent files. This exception does not broaden document discovery.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

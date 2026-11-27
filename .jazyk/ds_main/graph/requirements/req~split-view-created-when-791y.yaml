@@ -3,6 +3,7 @@
 id: req:split-view-created-when-791y
 statement: Derive threshold-crossed for authored views from deterministic counts and registry limits. Carry counts and active thresholds, including per-view soft bumps and highest edge pairs.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

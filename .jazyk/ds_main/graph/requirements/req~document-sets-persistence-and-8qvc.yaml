@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-8qvc
 statement: Set IDs use a normalized slug up to 24 characters plus five lowercase Crockford base-32 characters. Reserve local, accept existing legacy IDs and mint alternate IDs on collision.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

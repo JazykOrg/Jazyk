@@ -3,6 +3,7 @@
 id: req:ratify-created-when-d47e
 statement: Derive ratify from provenance-pending facts. Sessions derive abstract entities and unstated criteria; direct human edits without supporting prose are decrees.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

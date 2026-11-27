@@ -2441,3 +2441,7 @@ Recorded 25 g1188-ready-wave judgments against 29 exact requirements. Verified t
 ### Generation 1190
 
 Recorded 88 quote-backed criteria across 59 requirements and 1 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 37.44 s with 1046.45 MB of open journal. Existing test assertion candidates remain available for later binding and were not executed in this work.
+
+### Generation 1191
+
+Checkpointed 77 exact lead-role corrections under the mandatory Jazyk requirements cap. Jazyk fell from 422 to 345 led requirements. Document Set now leads 41, Documentation 7, Scheduler 8, Diagnostic 49, Compile Goal 77, GC Goal 19, Diagram 78 and Compiler 36. No receiving entity crosses its hard cap. Verified exact statements, source quotes, other roles, edges, transitions and all prior pair verdicts. The writer persisted 44 former reference-derived Jazyk mentions as explicit mentions after their links moved. Verified those are precisely the moved quotes. Nine affected review records and one Documentation lookalike expired. The cap goal remains open.

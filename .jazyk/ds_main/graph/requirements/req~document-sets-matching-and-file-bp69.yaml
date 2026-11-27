@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-bp69
 statement: Folder pickers expand to path/** and include opaque document files. Advanced editing exposes patterns; literal selections escape glob metacharacters.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

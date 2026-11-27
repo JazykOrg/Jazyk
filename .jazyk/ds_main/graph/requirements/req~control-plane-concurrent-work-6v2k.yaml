@@ -3,7 +3,7 @@
 id: req:control-plane-concurrent-work-6v2k
 statement: A build runs at most the selected executor’s max_sessions, defaulting to one for a local endpoint. It waits for opened lower-tier batches to end before starting a higher tier.
 entities:
-- ent:jazyk
+- ent:scheduler
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/concurrent-work

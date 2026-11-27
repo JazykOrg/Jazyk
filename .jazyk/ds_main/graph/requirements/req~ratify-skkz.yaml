@@ -3,6 +3,7 @@
 id: req:ratify-skkz
 statement: Ratify has no session skill or contract paragraph.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

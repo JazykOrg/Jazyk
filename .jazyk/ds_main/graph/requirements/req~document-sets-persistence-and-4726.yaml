@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-4726
 statement: Rename preserves ID, store and evidence; copy mints a fresh ID and empty graph.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

@@ -3,7 +3,7 @@
 id: req:document-sets-project-4pe0
 statement: Set source scopes selected paths under project root. Empty source disables bind/generate/verify, and selection does not release generation. Source replaces legacy deliverable/code paths but worker remains. Select supporting artifacts explicitly.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

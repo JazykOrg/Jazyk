@@ -3,6 +3,7 @@
 id: req:ratify-the-proposal-83ht
 statement: Mechanically file one ratification-pending proposal with the fact commit and render it in docsgen. Use supplied statement/note or compose prose using requirement, entity or attribute values.
 entities:
+- ent:diagnostic
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

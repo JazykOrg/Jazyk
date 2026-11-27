@@ -3,6 +3,7 @@
 id: req:split-view-gate-zq5b
 statement: At done claim recompute limits over staged state and require all crossed counts below or equal soft/bump. Only de-escalating a view can save progress without resolving it; report over-limit.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

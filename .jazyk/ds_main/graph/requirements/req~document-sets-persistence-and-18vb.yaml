@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-18vb
 statement: Removed IDs are never silently reused. An orphan store appears for recovery and implies no membership. Set archive/reset and mismatch must preserve project config and other stores.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

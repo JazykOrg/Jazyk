@@ -3,6 +3,7 @@
 id: req:split-view-created-when-s40w
 statement: Over-limit finding persists until count fits, reopening despite a claimed resolution if still high. Do not create views to cross limits and retain facts in child diagrams or justified exclusions.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

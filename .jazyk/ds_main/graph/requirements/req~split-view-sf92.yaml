@@ -3,6 +3,7 @@
 id: req:split-view-sf92
 statement: Split over-limit views through collapse, justified exclusion, or linked sub-views along documented structure. Preserve all original members and arrows in parent, children or lifted collapse.
 entities:
+- ent:diagram
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

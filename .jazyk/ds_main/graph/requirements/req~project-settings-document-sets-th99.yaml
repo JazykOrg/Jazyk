@@ -3,7 +3,7 @@
 id: req:project-settings-document-sets-th99
 statement: Configure version 1 with ordered sets, each with a minted immutable ID, editable label and its own .jazyk/id store. Zero sets are permitted.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/document-sets

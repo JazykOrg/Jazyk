@@ -3,7 +3,7 @@
 id: req:document-sets-cli-and-lsp-3mqd
 statement: Names and IDs are accepted set selectors. No-selector reads aggregate all; compile defaults to dirty sets. Mutations require a set if more than one exists. Path compile resolves all owning sets. Explicit one-set out cannot overlap other stores or config.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/cli-and-lsp

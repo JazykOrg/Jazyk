@@ -3,7 +3,7 @@
 id: req:binary-documents-projection-3eb1
 statement: 'Project Word hyperlinks to Markdown, preserving relationship targets and prefixing bookmarks with #.'
 entities:
-- ent:jazyk
+- ent:documentation
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents/projection-structure

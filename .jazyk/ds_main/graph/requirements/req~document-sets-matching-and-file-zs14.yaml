@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-zs14
 statement: One resolver serves compiler, explorer, source tools, watchers, ACP and LSP. Mix exact files and ordered globs; last match wins and deduplicate membership.
 entities:
-- ent:jazyk
+- ent:document-set
 - ent:compiler
 sources:
 - doc: docs/compiler/document-sets.md

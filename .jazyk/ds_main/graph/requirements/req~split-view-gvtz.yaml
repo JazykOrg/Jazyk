@@ -3,6 +3,7 @@
 id: req:split-view-gvtz
 statement: Split-view is a GC goal per view, optional above soft limit and mandatory above hard, ready once its cone settles. Level and lifted flow views wait for their open/parked fan-out abstraction before split.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 - ent:containment-level
 sources:

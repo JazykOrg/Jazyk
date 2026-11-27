@@ -3,6 +3,7 @@
 id: req:split-view-what-the-gate-does-nedp
 statement: Semantic structure choice belongs to view skills. Split along documented breaks, fail toward abstraction if container is pressured, or recommend human bump when no honest split exists. Failed mandatory view work blocks convergence.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

@@ -3,6 +3,7 @@
 id: req:answer-created-when-m6d3
 statement: Exclude ratification, previously answered diagnostics, suppressed/wontfix triage, unprompted findings and info other than decision prompts.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/answer.md

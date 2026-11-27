@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-5774
 statement: Typed role edits append explicit opposing exclusions across sets. Later specific selections win; same-role overlap remains and files stay on disk. Requests may carry ordered roleIntents or a singular roleIntent, neither persisted.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

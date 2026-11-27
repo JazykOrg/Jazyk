@@ -3,7 +3,7 @@
 id: req:document-sets-api-and-agents-3aeh
 statement: Use /api/sets for management and its set route for graph. Project aggregates allow a set filter. Graph generations remain per set; cursors and events are project-scoped with set identity where applicable. Reconnect refreshes affected summaries.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/api-and-agents

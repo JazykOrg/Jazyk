@@ -3,7 +3,7 @@
 id: req:document-sets-project-tnwe
 statement: Only [[sets]] declares document sets, including single-set projects. Empty lists are valid. Set IDs are unique and immutable; normalized names are required and unique and may contain spaces or Unicode.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

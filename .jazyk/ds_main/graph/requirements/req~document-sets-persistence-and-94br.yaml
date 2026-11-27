@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-94br
 statement: Remove archives the set definition and detaches while retaining store and files; restore validates names/paths and keeps identity, dirtying changes made while detached. Purge destroys only retained set state and definition.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

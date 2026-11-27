@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-phm9
 statement: Membership removal preserves files, triggers deleted-document reconciliation, and invalidates affected source bindings and checks rather than keeping a clean verdict.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

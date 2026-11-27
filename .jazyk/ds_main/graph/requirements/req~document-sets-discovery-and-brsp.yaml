@@ -3,7 +3,7 @@
 id: req:document-sets-discovery-and-brsp
 statement: Native, WASM and hosted set-dependent requests return 409/no-document-set if none is configured and direct the person to add one. Browsing remains usable.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/discovery-and-opening

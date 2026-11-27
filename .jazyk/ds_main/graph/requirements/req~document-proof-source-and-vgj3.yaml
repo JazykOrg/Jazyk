@@ -3,7 +3,7 @@
 id: req:document-proof-source-and-vgj3
 statement: DOCX and PDF paths become supported document link targets in the proof build.
 entities:
-- ent:jazyk
+- ent:documentation
 sources:
 - doc: docs/compiler/document-proof.md
   section: /binary-document-proof/source-and-projection

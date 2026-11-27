@@ -3,6 +3,7 @@
 id: req:answer-hints-yafw
 statement: Human hints show question, options, freeform availability, replacement target/text, subjects and quotes, reasoning, cause and where to answer. Show both flip justifications for unstable-derivation.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/answer.md

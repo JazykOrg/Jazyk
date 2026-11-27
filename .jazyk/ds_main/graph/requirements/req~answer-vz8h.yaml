@@ -3,6 +3,7 @@
 id: req:answer-vz8h
 statement: A standing Answer goal represents an open, unanswered and undeclined prompted diagnostic with up to four options or freeform. A person supplies the answer. A lapsed condition removes the goal without an answer. The goal is human-blocked in convergence counts, uses one ID per diagnostic and has no session skill.
 entities:
+- ent:compile-goal
 - ent:jazyk
 - ent:diagnostic
 sources:

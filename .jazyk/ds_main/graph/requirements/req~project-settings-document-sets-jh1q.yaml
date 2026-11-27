@@ -3,7 +3,7 @@
 id: req:project-settings-document-sets-jh1q
 statement: A set’s docs, roots and source are ordered patterns. A missing or empty source means no mapping. Set tables override project LLM, ACP, executors, workflow and generation defaults.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/document-sets

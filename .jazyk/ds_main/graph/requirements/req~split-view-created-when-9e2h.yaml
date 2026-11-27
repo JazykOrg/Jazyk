@@ -3,6 +3,7 @@
 id: req:split-view-created-when-9e2h
 statement: Apply registry limits to structural members 20/30, drawn edges 40/60, flow members 12/20, sequence participants 8/12 after applicable lifting, and object instances 15/25.
 entities:
+- ent:diagram
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

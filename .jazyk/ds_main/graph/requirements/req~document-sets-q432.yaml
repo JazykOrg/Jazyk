@@ -3,7 +3,7 @@
 id: req:document-sets-q432
 statement: A project opens all named document sets together. Each owns independent graph, ledger, diagnostics, diagrams and compilation state. Files stay at their chosen paths.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets

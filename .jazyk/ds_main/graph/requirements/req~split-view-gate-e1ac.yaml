@@ -3,6 +3,7 @@
 id: req:split-view-gate-e1ac
 statement: Original members must remain in the parent, structural collapse, staged child views or attributed exclusion. All original relationship contributions remain drawn on parent or a child. Each sub-view is linked and within limits.
 entities:
+- ent:diagram
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

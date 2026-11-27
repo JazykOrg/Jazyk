@@ -20,3 +20,135 @@ mentions:
 - doc: docs/main.md
   section: /jazyk
   quote: '[jazyk.org](https://jazyk.org)'
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents
+  quote: Native Jazyk reads DOCX and text-bearing PDF documents. Original files remain the source. No editable Markdown copy is created. Document sets select these files by the same paths and globs as Markdown. The default native build includes the readers.
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: 'The DOCX projection writes document structure as Markdown, so sections, the outline, and link checks behave as they do for a Markdown document: - A paragraph with a heading level becomes a Markdown heading of that level. The level comes from the paragraph''s outline level, else from its style (`Title`, `Heading1` to `Heading6`, or a style named `heading N`).'
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: A Word hyperlink becomes `[text](target)`. An external link keeps its relationship target verbatim. A bookmark link becomes `[text](#bookmark)`.
+- doc: docs/compiler/binary-documents.md
+  section: /binary-documents/projection-structure
+  quote: 'The markup exists only in the projection. A view that locates a quote in the original reads it as visible text: heading markers are dropped and a link reads as its text. The PDF projection carries no heading or link markup. PDF link annotations are a viewer concern.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/concurrent-work
+  quote: 'Work runs concurrently. A build keeps up to `max_sessions` sessions of one [executor](#executors) running at once (default 1 for a local endpoint, so a laptop model still works one batch at a time by resource choice). Readiness keeps its order: a build opens a higher [tier](./reconciler.md#readiness) only after every lower-tier batch it opened has committed or ended ([scheduling](./reconciler.md#scheduling)).'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/executors
+  quote: The scheduler resolves the executor per kind before it batches. Goals whose kinds resolve to different executors never share a batch ([batching](./reconciler.md#batching)), so every batch has exactly one executor. The resolved profile is recorded on the session's trace and its worker file, and per-kind cost accounting in `build.yaml` (`costs.by_kind`, `costs.by_class`) is what makes the choice informed.
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/source-and-projection
+  quote: Original DOCX and PDF files are authoritative. No editable Markdown copy is created. - The reader produces text, ordered source blocks, a SHA-256 byte revision, and format-specific locations. Projection offsets belong to that revision only.
+- doc: docs/compiler/document-proof.md
+  section: /binary-document-proof/source-and-projection
+  quote: DOCX and PDF paths become supported document-link targets in this build.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets
+  quote: A project contains independent named document sets. Each set has its own graph, ledger, diagnostics, diagrams, and compile state. The project opens every set together. Documents and source files keep their chosen locations.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`[[sets]]` is the only document-set form, including projects with one set. An empty set list is a configured project with no documents assigned. - `id` is immutable and unique. `name` is required and unique within the project after trimming and case folding. Names can contain spaces and Unicode.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`docs` is an ordered pattern list. It can be empty (a set with no documents yet, the first one added later) or temporarily match zero files, e.g. a newly selected empty folder. A list of exclusions alone is rejected. A warning names every positive pattern that currently matches nothing. It does not silently expand the selection.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`roots` is an optional ordered list of entry-point globs over that set''s effective documents. Report unmatched positive patterns. Omission retains the current no-roots behavior, including document scheduling in path order. - `source` is an optional ordered pattern list, empty by default. Empty means no source mapping, not the whole project. A directory selected in the UI becomes explicit globs; it does not impose a folder layout.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: The example uses the minimum keys. The schema must also retain existing generation, lint, handler, executor, and workflow capabilities under a resolved set. For this release the deliverable root is the project folder; `source` selects its allowed paths. An empty source selection disables bind/generate/verify work. Choosing source does not release generation. Existing manual workflow gates still apply. The old `[gen] deliverable` and `code` path settings are replaced by `source`. `[gen] worker` remains. Required manifests or support files outside selected paths need an explicit source selection before generation may write them.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: 'A request that needs a document set, asked of a project that has none (a new folder, or a project still carrying only a root `jazyk.toml` from before document sets), answers `409` with `no-document-set: this project has no document set yet` and says to add one under Document sets. It is a state of the project, never a server failure: every backend (native, WASM, hosted) answers it the same way, and file browsing keeps working.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: One engine resolver computes membership for the explorer, compiler, source tools, watchers, LSP, and ACP. Clients do not approximate globs or infer membership from folder names. - Exact file paths and globs can be mixed. `!` excludes. Later matches override earlier matches, as in current docs matching. Matches are deduplicated.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: The folder picker expands both document and source folders to `path/**`. Document folders include opaque files as whole-file inputs. An advanced editor exposes the actual patterns and exclusions. A literal path picker escapes glob metacharacters.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Source can include the `.github` subtree and `.gitignore` files, including under a selected source folder. These paths appear in file inventories and generation file tools. They still need a source selection and cannot overwrite any set's documents. Other hidden components remain excluded, including `.git`, `.jazyk`, `.env`, `.ssh`, and `.aws`. Traversal, escaping symlinks, and nested project boundaries remain excluded. A symlink alias retains its resolved nested-project boundary, including when the target file is new. This allowance does not change document discovery.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: A document can belong to several sets. Preview lists these overlaps and explains that compilation and cost occur separately. Saving deliberately retains them. Editing that file dirties every claiming set. - Source overlaps are normal. A source badge states scope, not proof that a requirement implements or owns the file. The ledger remains that evidence.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: 'Typed set edits resolve document versus source selections in the shared engine. Selecting a specific file or folder for one role appends its explicit exclusion to the opposing role in every affected set. Later specific selections win. Selecting a document can retain its membership in several document sets. The same applies to source selections. Files never move or disappear. - The request can supply ordered `roleIntents: [{role, patterns}]`. `role` is `docs` or `source`. `patterns` contains positive selections enabled by the edit. `roleIntent` accepts one such assignment. The editor sends picker selections in their selection order. These fields describe the edit and are not configuration.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Without explicit intent, one changed role supplies the selection intent. A new set with broad documents and a specific source folder assigns that folder to source. Broad source `**` preserves documents. Other simultaneous selections with a known conflict require explicit intent. Disjoint edits remain valid. Matching uses the shared glob matcher, not a client glob approximation. Inference ignores positive rules disabled by later exclusions. It never re-enables a selection that the submitted rules exclude.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: 'Preview returns `roleAdjustments: [{setId, role, excluded}]`, the explicit exclusions added to each opposing role, and `affectedSetIds`. Membership `changes` include document `added` and `removed`, and `sourceAdded` and `sourceRemoved`. Empty folders retain their rules before files exist. Preview and save apply the same resolution. Repeating a resolved save adds no rules. An explicit assignment still resolves known opposing claims when the requested pattern arrays equal the current configuration. Rechecking a path is an assignment, including claims from other sets.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Files claimed as documents by any set are excluded from source write scopes in every set. Broad source patterns cannot authorize generation over another set's prose. This guard also applies to unresolved overlaps written through raw TOML. Typed management edits save the explicit exclusions shown in preview.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Membership returns all `{setId, role, matchedPattern}` entries. A folder has an explicit selection marker when its rule selects descendants. A mixed parent has a descendant summary; it is never marked as if all its files shared one role.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Config changes preview added/removed documents and source files for each affected set. Removing membership never deletes the file. Removing a document triggers that set's normal deleted-document reconciliation. Source membership changes invalidate affected bindings and checks. They never silently preserve a clean verdict.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: '```text .jazyk/ jazyk.toml committed: project configuration .gitignore .gitattributes committed: generated README.md committed: generated, the layout in brief local/ project machine state: project.lock, ide.json, removed-sets/, archive/ <set-id>/ store.yaml graph/ sources/ gen/ committed: the current graph, its decisions, its sources, the ledger local/ this checkout''s machine state derived/ rebuilt output ``` Logs (project-wide conversations, grouped job records, transcripts) live in the project''s [log directory](./jazyk-folder.md#logs), outside the repository. Every file is listed in [the .jazyk folder](./jazyk-folder.md).'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: 'Each set lives directly at `.jazyk/<set-id>/` and owns its store. Its id is minted once from its name when the set is created: the [id slug](./model.md#identifiers) of the name cut to 24 characters, then `-` and five random characters of lowercase Crockford base 32 (`0123456789abcdefghjkmnpqrstvwxyz`). E.g. a set named `My set` gets `my-set-ks8mf`, `Checkout API` gets `checkout-api-7q2xd`. A name with no letters or digits gives the slug `set`. The suffix keeps two sets with one name apart and two people creating a set of the same name on two branches from meeting in one folder; a new id that already exists draws again. - An id is lowercase ASCII letters, digits, and `-`, starts with a letter or digit, and is never `local`, the project''s own [local folder](./jazyk-folder.md#local). Ids minted before this rule (`ds_` and 32 hex digits) and hand-written ones such as `ds_main` stay valid: an id never changes.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: A set rename changes only `name`. It preserves IDs, paths, graph, history, and bindings, so after a rename the id's slug can read as the old name. That is expected. Copying a set definition mints an ID from the copy's name and starts an empty graph.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Project-level references carry `setId` and `localId`. JSON graph identifiers use `<kind>:<setId>::<local-tail>` on the wire. The kind prefix stays unchanged. The API decodes these identifiers before accessing a store. Local identifiers on disk stay unchanged. Explicit `setId` and qualified identifiers must agree. Node, goal, generation, trace, diagnostic, and diagram IDs are only unique inside their store. Search results, caches, deep links, and events must carry the set ID. Existing graph IDs stay as-is.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Remove set saves its definition in `removed-sets/<id>.toml`, detaches it from config, and retains its store. Restore validates the saved paths/name and attaches the same ID; files changed while detached are dirty on restore. A separate purge action explicitly deletes retained state and the saved definition. Neither action deletes docs or source.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: Removed IDs cannot be silently reused for an unrelated set. An externally deleted definition leaves an orphaned store visible for recovery; do not infer new memberships from it. - Archive/reset operations target a set store, never the enclosing `.jazyk` folder. A graph-version mismatch must not archive the config or other sets.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/persistence-and-identity
+  quote: All graph changes retain existing provenance and changeset gates. A project operation spanning sets is several identified commits, not a cross-store atomic transaction. Its result reports partial completion honestly.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Each summary has separate execution state, compile-needed status, convergence verdict, source-evidence freshness, and blocked/error counts. “Up to date” does not imply “no problems”. “Source changed” does not imply “docs changed”.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: The all-dirty compile action includes new sets with documents and sets with pending runnable compile work, including invalidated ledger work allowed by their workflow gates. Sets awaiting only a human response are listed as blocked. Empty sets appear as `No documents`, not as successfully compiled. - A set with an open diagnostic answer in `handling` state ([reply](./goals/answer.md#reply)) needs compile. It remains dirty even when its documents match the graph and no compile goal is ready. The all-dirty compile action includes it so the build can process the answer.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: A grouped run records selected set IDs and config revision. It runs one set at a time, in configuration order. Within a set, sessions run up to the executor's `max_sessions`. CLI, ACP, and external workers work beside it; commits synchronize them ([concurrent work](./control-plane.md#concurrent-work)). - Recheck a queued set before it starts. Skip a set that became clean. New dirty sets are left for the next explicit run; watch mode may enqueue a follow-up. Edits during a build retain the existing incremental reconciliation behavior.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Starting the same set twice coalesces pending work by set ID. Different sets must not coalesce as one single-project job. Cancellation stops the current set through existing cancellation and removes the remaining children. Already committed work survives. A failed or human-blocked set does not prevent later independent sets from running. A project-wide failure, e.g. lost folder access, stops the group.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Running work pins its mapping revision. Membership/removal edits affecting a running or queued set return a busy result. The user can cancel it, then save. External config edits cause safe cancellation before any new write uses changed mappings, followed by revalidation. Name-only changes can apply immediately.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: Source writes must check current content hashes and allowed paths at write time. Changing Source membership invalidates a binding that names an excluded implementing file or deliverable test artifact, even when its bytes stay the same. Assigning it to Documents in any set has the same effect. The row needs binding again and cannot retain verified evidence. Files and ledger history are preserved. After a shared source file changes, every set with relevant bindings loses its previously fresh evidence. Project serialization prevents simultaneous Jazyk writes; it does not prove two sets agree semantically. Rebinding and verification establish their respective results. Detect stale writes from external editors too. There is no “last compiled set wins and every other set stays green” behavior.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/api-and-agents
+  quote: Use `/api/sets` for management and `/api/sets/{setId}/...` for graph routes. Project aggregates use project routes with optional set filters. Project-level events carry no set; set events and child jobs always carry one. Event cursors are project-wide while graph generations remain per set. On reconnect, refresh all affected summaries rather than comparing generations across stores.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: Names resolve to immutable IDs. Flags also accept IDs. No-selector aggregate reads show all sets. Bare compile means all dirty sets. Mutations such as generate, bind, decompile, and answering a diagnostic require an explicit set unless exactly one exists. Path-limited compile resolves all sets claiming those paths and prints the targets; it does not silently create sets. `--out`, if retained, requires one explicit set and cannot redirect into another set's store or the project config.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/generated-file-navigation
+  quote: Project output listings prefix each relative path with its set ID. Output reads resolve that prefix before entering the set's store. Rendered diagram links carry the same identity. Shared source-file reads combine ownership across claiming sets.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Each set has an immutable id, minted from its name when it is created (`My set` → `my-set-ks8mf`, see [persistence and identity](./document-sets.md#persistence-and-identity)), and an editable name. Its store is `.jazyk/<id>/`. The project may contain zero sets.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: '`docs`, `roots`, and `source` are ordered pattern lists. `source` is optional. Empty means no source mapping. Project settings are defaults; `[sets.llm]`, `[sets.acp]`, `[sets.executors]`, `[sets.workflow]`, and `[sets.gen]` override them for one set.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/document-sets
+  quote: Binding discovery names missing source mapping before criteria prerequisites. After saving the selection, the agent reloads the board and resolves criteria work before binding.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/docs/glob
+  quote: 'Some paths are never doc input, regardless of the glob: - The resolved [output directory](../frontends/cli.md) (default `.jazyk`, or the `--out` override). The compiler never reads its own output as source. - Any directory whose name starts with `.jazyk` (an older Jazyk left `.jazyk.bak` archives beside the out directory) or with `jazyk-out` (the out directory''s old name, left where it is). - Hidden directories (name starting with `.`), `target`, and `node_modules`.'

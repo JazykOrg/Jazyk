@@ -3,7 +3,7 @@
 id: req:binary-documents-projection-sm5j
 statement: Quote matching in original bytes uses visible text without Markdown heading or link markup. PDF projects neither and leaves annotations to its viewer.
 entities:
-- ent:jazyk
+- ent:documentation
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents/projection-structure

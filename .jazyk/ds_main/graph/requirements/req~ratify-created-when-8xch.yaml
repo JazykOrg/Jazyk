@@ -3,6 +3,7 @@
 id: req:ratify-created-when-8xch
 statement: Views, per-node limit overrides and derived relationships/state machines do not require ratification. Maintain the goal while nonquote provenance stands, ending it on quote or deletion.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

@@ -3,6 +3,7 @@
 id: req:split-view-escalation-and-gr2g
 statement: Mandatory status recomputes at each derivation, allowing de-escalation below hard. Convergence cannot occur with open/failed mandatory split-view.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

@@ -3,6 +3,7 @@
 id: req:split-view-resolving-in-order-38fn
 statement: 'Resolve in order: collapse structural internals and lift relationships with linked detail, exclude members held elsewhere with notes, then split by documented scope, container, stereotype, phase or example. Do not obscure arrows by hiding entities.'
 entities:
+- ent:diagram
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

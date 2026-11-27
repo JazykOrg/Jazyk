@@ -3,7 +3,7 @@
 id: req:document-sets-dirty-state-and-5n2k
 statement: Dirty compile includes new nonempty sets, actionable graph work and approved invalidated ledger work. Human-only work is blocked, empty sets show no documents. Handling an answer needs compile even with current documents.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/dirty-state-and-execution

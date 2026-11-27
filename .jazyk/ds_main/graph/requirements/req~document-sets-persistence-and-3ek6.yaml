@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-3ek6
 statement: Qualify project wire references with setId, localId and node kind. Decode before store access; explicit setId must agree. Per-store IDs can overlap and results, caches, links and events include set identity.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

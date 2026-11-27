@@ -3,6 +3,7 @@
 id: req:split-view-linking-sub-views-k7yx
 statement: Upsert named subviews of same kind or overview with query or members and derived provenance from parent and members. Views do not require ratification.
 entities:
+- ent:diagram
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

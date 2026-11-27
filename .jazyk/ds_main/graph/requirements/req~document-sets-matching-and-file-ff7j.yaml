@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-ff7j
 statement: Infer intent from one changed role or specific source under broad docs. Broad source preserves docs; other conflicting simultaneous choices require intent. Ignore positive patterns defeated by later exclusions.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

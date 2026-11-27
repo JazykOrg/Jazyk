@@ -3,7 +3,7 @@
 id: req:control-plane-executors-2nh8
 statement: Batching resolves each goal kind’s executor and never puts multiple resolved executors in one batch. Trace, worker and build cost data retain executor and per-kind and per-class accounting.
 entities:
-- ent:jazyk
+- ent:scheduler
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/executors

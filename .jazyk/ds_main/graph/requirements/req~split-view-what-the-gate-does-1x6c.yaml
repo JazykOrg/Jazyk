@@ -3,6 +3,7 @@
 id: req:split-view-what-the-gate-does-1x6c
 statement: Done enforces ordinary view validity and delete reason, recomputes touched counts, renders views and derives any over-limit subview goals.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

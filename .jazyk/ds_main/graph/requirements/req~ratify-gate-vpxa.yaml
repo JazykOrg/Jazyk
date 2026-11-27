@@ -3,6 +3,7 @@
 id: req:ratify-gate-vpxa
 statement: Only a locating quote in a live section or deleting the fact closes ratify. Missing active proposals on derived/decree facts produce unjustified-fact diagnostics.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

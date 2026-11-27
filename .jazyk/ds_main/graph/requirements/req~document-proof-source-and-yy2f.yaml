@@ -3,7 +3,7 @@
 id: req:document-proof-source-and-yy2f
 statement: The proof reads original DOCX/PDF bytes, producing ordered text blocks and format-specific locations with SHA-256 byte revision for offsets. There is no editable Markdown copy.
 entities:
-- ent:jazyk
+- ent:documentation
 sources:
 - doc: docs/compiler/document-proof.md
   section: /binary-document-proof/source-and-projection

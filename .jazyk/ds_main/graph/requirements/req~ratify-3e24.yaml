@@ -3,6 +3,7 @@
 id: req:ratify-3e24
 statement: Ratify is a human-blocked compile goal for pending derived or decreed facts. Resolve by supporting quote or retraction. It runs no session, names counts without blocking convergence and uses one node target, with attribute distinguished in change. Units include entities, requirements, criteria and attributes.
 entities:
+- ent:compile-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/ratify.md

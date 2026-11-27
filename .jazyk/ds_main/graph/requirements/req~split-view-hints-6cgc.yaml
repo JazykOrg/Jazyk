@@ -3,6 +3,7 @@
 id: req:split-view-hints-6cgc
 statement: Hints carry full view, crossing counts, weighted collapse opportunities or document break-before hints, sequence participants, linked views, appropriate skill and write tools.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

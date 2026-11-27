@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-7bvy
 statement: Documents in any set are never writable source in any set, even if raw TOML overlaps. Typed edits save exclusions from preview.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

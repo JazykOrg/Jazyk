@@ -3,6 +3,7 @@
 id: req:split-view-tools-f4qh
 statement: Split view uses read/goal tools and view upsert/update/delete with feedback. Never mutate entities/requirements; only delete a newly curated empty subview in this scope.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

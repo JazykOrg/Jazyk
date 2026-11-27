@@ -3,8 +3,8 @@
 id: req:answer-created-when-1d3q
 statement: One diagnostic and goal represent a persistent condition by rule and subjects. Re-reporting revises the existing prompt. Chat and writable raw MCP can replace only the prompt. Changing an unanswered prompt refreshes the goal’s change evidence. Closing, settling or condition disappearance removes the goal. A returning condition can ask again if no answer was given.
 entities:
-- ent:jazyk
 - ent:diagnostic
+- ent:jazyk
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/created-when

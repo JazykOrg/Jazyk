@@ -3,7 +3,7 @@
 id: req:binary-documents-ng7a
 statement: Default native builds read text-bearing DOCX and PDF selected by document set globs. Keep original binary input and do not create an editable Markdown copy.
 entities:
-- ent:jazyk
+- ent:compiler
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents

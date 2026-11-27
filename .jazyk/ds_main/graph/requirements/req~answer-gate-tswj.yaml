@@ -3,6 +3,7 @@
 id: req:answer-gate-tswj
 statement: Suppressed or wontfix triage journals a decline without removing prompt/finding and blocks repeated asking. Acknowledged leaves the goal open.
 entities:
+- ent:diagnostic
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/answer.md

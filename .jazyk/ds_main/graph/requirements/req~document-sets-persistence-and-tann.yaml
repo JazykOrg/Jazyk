@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-tann
 statement: Keep document-set state under immutable set IDs; commit configuration, generated guides, and current graph, sources and ledger. Sessions, derived output and log directories remain checkout-local or external.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

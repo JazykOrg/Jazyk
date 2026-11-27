@@ -3,6 +3,7 @@
 id: req:split-view-batching-bgcq
 statement: Batch related authored views by locality and reuse documented phase breaks. Never create twins automatically. Member reviews can reduce pressure.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

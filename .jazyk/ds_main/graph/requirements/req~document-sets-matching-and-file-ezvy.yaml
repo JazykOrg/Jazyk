@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-ezvy
 statement: Preview returns opposing exclusions, affected sets and doc/source membership diffs. Use identical rules on saves, preserve empty folder rules and avoid duplicate exclusions on repeat. Explicit reassignment resolves opposing claims even unchanged arrays.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

@@ -3,7 +3,7 @@
 id: req:document-sets-persistence-and-hg2r
 statement: Cross-set writes remain separate provenance-gated commits and honestly report partial completion.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/persistence-and-identity

@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-73h1
 statement: Document overlaps are intentional and preview separate compilation and cost. Editing shared documents dirties each set. Source overlap is valid but its badge is only path scope evidence.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

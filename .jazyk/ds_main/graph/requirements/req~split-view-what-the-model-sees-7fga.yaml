@@ -3,6 +3,7 @@
 id: req:split-view-what-the-model-sees-7fga
 statement: Assemble prompt contract, current change, gate and hints, enabling structural or flow skill. Load full view, structural members and lifted relationships as stubs/handles or ordered flow statements and boundaries, participants and linked subviews.
 entities:
+- ent:garbage-collection-goal
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

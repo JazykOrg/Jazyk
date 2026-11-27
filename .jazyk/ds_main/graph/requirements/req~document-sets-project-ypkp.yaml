@@ -3,7 +3,7 @@
 id: req:document-sets-project-ypkp
 statement: Document rules are ordered and may select zero. Reject exclusion-only lists. Warn on unmatched positive rules without expanding scope.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

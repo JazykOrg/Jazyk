@@ -3,6 +3,7 @@
 id: req:split-view-linking-sub-views-yynv
 statement: Link a structural child through collapse of its query parent or ancestor and render navigation on collapsed node. Link flow phases through ordered overview and coarse first-phase-step members; object/deployment can link by exclusion notes naming child ID.
 entities:
+- ent:diagram
 - ent:jazyk
 sources:
 - doc: docs/compiler/goals/split-view.md

@@ -3,7 +3,7 @@
 id: req:document-sets-dirty-state-and-ypzk
 statement: Summaries report distinct execution, compile needs, verdict, source freshness and blocked/error counts. Source freshness does not imply docs freshness, and current docs may have unresolved issues.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/dirty-state-and-execution

@@ -3,7 +3,7 @@
 id: req:project-settings-glob-aq8x
 statement: The output directory, Jazyk legacy and current output folders, hidden directories, target and node_modules are excluded from doc input regardless of configured globs.
 entities:
-- ent:jazyk
+- ent:compiler
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/docs/glob

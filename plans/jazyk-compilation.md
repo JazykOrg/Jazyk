@@ -2669,3 +2669,7 @@ Consolidated the abbreviated Build check into the detailed cross-class flip dete
 ### Failed-pair contract
 
 The comparison of `46c3` and `e9ca` found that a qualifying change can reopen a failed pair through the general failure policy. Clarified that condition in the pair gate. The contract calls for two requirement subjects. The pinned implementation currently stores the composite pair target as one subject. The Feedback agent has the source trace for a focused runtime repair.
+
+### Generation 1249
+
+Placed 1 exact updated quote anchor(s) in `docs/compiler/goals/rejudge-pair.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

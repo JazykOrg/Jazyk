@@ -227,9 +227,11 @@ sections:
       the session cannot honestly decide: a quote that contradicts its own statement in a way
       no `update_requirement` can repair without re-extraction, or two statements whose
       documents changed under the session. A failed goal becomes a `goal-failed`
-      [diagnostic](../model/diagnostic.md) on both requirements; no goal derives on the pair
-      while it is open, and it blocks convergence.
-    hash: aca38331204c0ad2
+      [diagnostic](../model/diagnostic.md) whose subjects are the two requirements.
+      The failure blocks the pair and convergence while it applies.
+      Qualifying changes in evidence can reopen the pair under
+      [parked and failed](../reconciler.md#parked-and-failed).
+    hash: 1ee4ed8899fddfc2
   /the-rejudge-pair-goal/gate/code-block-1:
     title: yaml
     kind: code-block
@@ -430,10 +432,6 @@ coverage:
     state: covered
     note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-duplicate-9eg1.
     claimedBy: g376
-  /the-rejudge-pair-goal/gate:
-    state: covered
-    note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-gate-ev11, req:rejudge-pair-gate-d7b9, req:rejudge-pair-gate-e9ca.
-    claimedBy: g374
   /the-rejudge-pair-goal/hints:
     state: covered
     note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-hints-yzk0.

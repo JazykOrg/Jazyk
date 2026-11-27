@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-bq0d
+requirement: req:context-the-loaded-set-0a3m
+statement: Opening a batch with supporting hints yields initial context packed from those hints within the same loaded-set budget.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'the initially loaded set: the registry''s `pack` computes it for a batch from its goals'' hints, under the budget ([batching](./reconciler.md#batching)). Each goal kind''s page says what its kind loads.'

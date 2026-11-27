@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-nmmd
+requirement: req:context-policy-6kzd
+statement: A budgeted traversal visits parents, mentions, requirements, related and members breadth-first per axis in that order, using document level, path, section order and then ID for ties. The first item that cannot fit leaves a frontier handle.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'The walk is breadth-first per axis in a fixed order (`parents`, `mentions`, `requirements`, `related`, `members`), each frontier in document order (document link level, then path, then section order) with ties broken by id. Size accounting runs during the walk: when the next item would exceed the budget, the walk stops on that frontier and emits a handle instead.'

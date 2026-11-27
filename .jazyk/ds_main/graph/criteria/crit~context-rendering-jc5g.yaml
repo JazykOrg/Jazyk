@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-rendering-jc5g
+requirement: req:context-rendering-chrq
+statement: Loaded status lists one line per item with its ID, depth, counts and sized handles and shows the used and total budget. The skill line follows the items, and any unload advice follows the skill line.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/rendering
+  quote: 'The status block is one line per item: the id, what is loaded (`full`, `stub`, `section body`) with its counts, and the handles in brackets with their sizes. Under the items, the skill index line, then the unload suggestion when there is one. The header carries the used and total budget.'

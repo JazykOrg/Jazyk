@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-axes-q4t2
+requirement: req:context-axes-vm3q
+statement: Entity-to-section mention traversal returns each mentioning section with its quote. Loading the section on the same axis returns the entities it mentions.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`mentions`: entity ↔ section. From an entity, the sections that mention it, each with its quote. From a section, the entities it mentions.'

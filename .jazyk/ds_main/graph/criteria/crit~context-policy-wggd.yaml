@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-wggd
+requirement: req:context-policy-77gz
+statement: Loading a diagnostic returns its fields and subject stubs, and groups and counts the node’s references by axis.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a diagnostic: its fields and its subjects as stubs. - `A`''s edges: every reference `A` stores or is stored on, by [axis](#axes), with a count per axis.'

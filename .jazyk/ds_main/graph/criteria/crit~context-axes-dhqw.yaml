@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-axes-dhqw
+requirement: req:context-axes-rcw1
+statement: Requirements traversal follows entity-to-requirement, section-to-sourced-requirement and requirement-to-entity references. At the next hop it also finds linked entities and their requirements.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/axes
+  quote: '`requirements`: from an entity, its requirements; from a section, the requirements sourced from it; from a requirement, the entities it names. Hop 2 continues to the other entities those requirements tie the target to, and their requirements.'

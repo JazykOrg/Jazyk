@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-the-loaded-set-h35w
+requirement: req:context-the-loaded-set-9gzf
+statement: With loaded-item usage below high water, rendered skill text does not alone trigger context-full even when the combined displayed total reaches the threshold.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/the-loaded-set
+  quote: 'The [skills](./sessions.md#skills) rendered this session show in the same total, but never trigger the load refusal: the high-water mark is measured over the loaded items alone, since a batch with two skills active (extraction and flow-views together pass 26k characters) could otherwise load nothing at all.'

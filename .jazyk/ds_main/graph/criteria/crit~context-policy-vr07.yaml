@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-vr07
+requirement: req:context-policy-k7kw
+statement: The unload advice includes an item unreferenced in tool arguments for six rounds only if no open goal names it as target or hint.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Unload suggestions: the status names candidates that are least recently referenced (not named in any tool call''s arguments for 6 rounds) and not named by any open goal in the batch, as target or hint. Suggestions are advice; the model decides.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-p8f7
+requirement: req:context-policy-8gx4
+statement: A requirement load exposes statement, entity IDs, edges, transition, quoted source or derived provenance, contributed relationships and member views where present.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For a requirement: `statement`, `entities`, `edges`, `transition`, `source` or `provenance`, the pairs its edges contribute to, and the views it belongs to.'

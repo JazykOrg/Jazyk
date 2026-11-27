@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-r288
+requirement: req:context-policy-4mfc
+statement: The status header reports the 96,000-character budget and accounts for loaded items and rendered skill text, including text from an inactive skill.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: The budget is 96000 characters, a registry constant ([budgets](./sessions.md#budgets)). The header counts every loaded item plus the skills rendered this session; an inactive skill keeps its chars, because its text is still in the conversation.

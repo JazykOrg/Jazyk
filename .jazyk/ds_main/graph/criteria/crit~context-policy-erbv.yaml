@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-erbv
+requirement: req:context-policy-950a
+statement: After staging a statement revision or deletion, the loaded item still shows the opening snapshot and adds the matching staged note to its status line.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'Staged work: the set renders the committed snapshot the session began with. An item a staged mutation touches carries a `staged:` note on its line (`staged: delete`, `staged: statement revised`), so the model never mistakes its own pending work for a lost write ([staged mutations](./sessions.md#staged-mutations)).'

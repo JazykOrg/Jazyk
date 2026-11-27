@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:context-policy-hp7e
+requirement: req:context-policy-bjym
+statement: A full entity load exposes its saved identity and attributes, source mentions and quotes, attached obligations, relationship contributions, containing views and its state-machine summary when it is a subject.
+kind: positive
+source:
+  doc: docs/compiler/context.md
+  section: /context/policy
+  quote: 'For an entity: `name`, `aliases`, `definition`, `scope`, `stereotype`, `parent`, `attributes`, `limits`, its mentions with their quotes, its requirements (statement, entities, edges and transition), its relationships with their contribution groups, the views that include it, and its state machine in summary when it is a subject.'

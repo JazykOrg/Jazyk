@@ -5,6 +5,7 @@ statement: The IDE spawns Jazyk ACP over stdio, Jazyk drives a configured downst
 entities:
 - ent:acp-agent
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-ide-proxy

@@ -5,6 +5,7 @@ statement: Embedded ACP initialization keeps Jazyk worker MCP serving on stdio. 
 entities:
 - ent:acp-agent
 - ent:mcp-server
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent

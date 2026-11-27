@@ -5,6 +5,7 @@ statement: Jazyk supplies the generic agent payload, MCP supplies domain tools a
 entities:
 - ent:acp-agent
 - ent:mcp-server
+- ent:jazyk
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent

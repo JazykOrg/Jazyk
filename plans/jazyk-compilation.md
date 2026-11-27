@@ -2181,3 +2181,7 @@ Placed two exact revised quotes in their original Answer sections on the existin
 ### Generation 1125
 
 Reconciled human answers and lapsed diagnostic retirement on the original two requirement IDs and restored both covered sections. The new statements expired exactly 45 dependent pair judgments. The compiler also removed the old Session word-match exclusion for the revised Gate requirement, as specified by the statement-change rule. Verified the receipt, exact sources and remaining graph records independently after the scope check identified that derived exclusion update.
+
+### Generation 1126
+
+Recorded 46 g1125-pure-1 judgments against 50 exact requirements. Staged in parallel with a pair lane sharing no endpoints. Re-audited every exact quote and requirement against its current signed source. The original sealed roster was preserved. Checkpoint took 16.31 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-checks-behw~req:diagnostic-fields-3953
+verdict: consistent
+statements:
+  req:cases-checks-behw: 88e321cb4cb15b79
+  req:diagnostic-fields-3953: be46c423b2d6f28c

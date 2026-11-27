@@ -4,6 +4,7 @@ id: req:gui-product-file-markings-bqz2
 statement: The engine matches product patterns independently of source membership, and frontends use the engine’s markings.
 entities:
 - ent:gui
+- ent:frontends
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/product-file-markings

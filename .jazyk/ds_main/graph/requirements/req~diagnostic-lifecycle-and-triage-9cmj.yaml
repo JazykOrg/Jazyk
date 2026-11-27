@@ -4,6 +4,7 @@ id: req:diagnostic-lifecycle-and-triage-9cmj
 statement: Human triage is separate from lifecycle, retained across checks and journaled as triage. Suppressed findings stay in the store but are hidden from frontends.
 entities:
 - ent:diagnostic
+- ent:frontends
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/lifecycle-and-triage

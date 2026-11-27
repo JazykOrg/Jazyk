@@ -7,6 +7,7 @@ entities:
 - ent:gui
 - ent:cli
 - ent:diagnostic
+- ent:frontends
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path

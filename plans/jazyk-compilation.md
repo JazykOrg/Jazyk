@@ -2337,3 +2337,7 @@ Authored 4 exact source-backed diagram view(s) and verified the saved quote, mem
 ### Generation 1164
 
 Saved the first Jazyk structural checkpoint without claiming completion. The Frontends and Consumers groups follow the authored sections, and six documented compiler responsibilities moved to Compiler. Jazyk now has 15 direct children instead of 28, Compiler has 9, and the new groups have 5 and 4. Verified 17 staged operations and two deterministic ratification notices. Only the 15 parent fields, two new groups and their review and proposal records changed. All requirements, pair judgments, views, sources and ledger remained byte-identical. The requirement cap remains open with 422 led requirements.
+
+### Generation 1165
+
+Reviewed Frontends in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 0 added judgments since the review opened at generation 1164. Added 4 sourced secondary references and 2 exclusions. Preserved all 17,653 prior pair files, authored statements, source records and ledger. Checkpoint took 20.84 s with 0 superseded peer reviews and no conflicts or overwrites.

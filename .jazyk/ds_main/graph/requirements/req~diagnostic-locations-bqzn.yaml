@@ -4,6 +4,7 @@ id: req:diagnostic-locations-bqzn
 statement: All frontends project locations from semantic subjects. Requirement resolves to its sources, entity to defining mention only, and criterion to its source plus owning requirement.
 entities:
 - ent:diagnostic
+- ent:frontends
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/locations

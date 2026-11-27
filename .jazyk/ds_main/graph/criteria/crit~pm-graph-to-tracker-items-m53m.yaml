@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-graph-to-tracker-items-m53m
+requirement: req:pm-graph-to-tracker-items-bzty
+statement: A consumer mapping fixture derives tracker parent-child structure from composition and aggregation where no containment parent defines it, and maps dependency and realization to blocking links.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - [Relationships](../compiler/model/relationship.md) map to structure: `composition` and
+      `aggregation` become parent and child items where `parent` does not already say so,
+      `dependency` and `realization` become blocking links.

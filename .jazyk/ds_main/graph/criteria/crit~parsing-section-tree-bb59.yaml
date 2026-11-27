@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-section-tree-bb59
+requirement: req:parsing-section-tree-t527
+statement: Given a heading-free nonblank text file and a blank-only file, the nonblank file has a parentless, untitled preamble at / needing coverage and the blank-only file has no sections.
+given: Given a heading-free nonblank text file and a blank-only file,
+then: the nonblank file has a parentless, untitled preamble at / needing coverage and the blank-only file has no sections.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    Content before the first heading, and a document with no headings at all, forms a
+    `preamble` section referenced `/`, with no title and no parent. Its whole text is its
+    body: it owes [coverage](./compilation.md#coverage) and derives a `reconcile-section`
+    goal like any heading section with a body. No prose is invisible to extraction because
+    of where it sits. A file of only blank lines yields no sections (that is
+    [`empty-file`](./compilation.md#checks) territory).

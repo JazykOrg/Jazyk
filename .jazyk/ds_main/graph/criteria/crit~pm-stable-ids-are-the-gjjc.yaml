@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-stable-ids-are-the-gjjc
+requirement: req:pm-stable-ids-are-the-05p1
+statement: Running the same tracker synchronization twice updates the original keyed items without creating duplicates. After a graph entity redirect, synchronization folds the absorbed item into the surviving key.
+kind: boundary
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/stable-ids-are-the-traceability-key
+  quote: |-
+    Re-syncing is idempotent: an existing key
+    updates its item and creates no duplicates. A merged entity leaves a redirect
+    ([mutations](../compiler/graph.md#mutations)); the sync follows it and folds the absorbed
+    item into the survivor's.

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:parsing-section-tree-7p0y
+requirement: req:parsing-section-tree-3x1p
+statement: Given a Markdown file starts with preamble and a first heading below level one, that heading names the root, the preamble remains outside its ancestry and later headings nest by nearest shallower heading.
+given: Given a Markdown file starts with preamble and a first heading below level one,
+then: that heading names the root, the preamble remains outside its ancestry and later headings nest by nearest shallower heading.
+kind: positive
+source:
+  doc: docs/compiler/parsing.md
+  section: /parsing/section-tree
+  quote: |-
+    The first heading of a document, whatever its level, is the `root` section: the section
+    that names the document. The document's title is its title, and a bare document name
+    given to `read_section` reads it ([read tools](./tools.md#read-tools)). Every other
+    heading is a `heading`. Headings nest by level under the nearest shallower heading
+    before them; a heading with no shallower heading before it (the root, and any later
+    heading at the top level) has no parent. The preamble is never a parent of a heading.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-write-the-sentence-by-4ysw
+requirement: req:ratify-write-the-sentence-by-pyqb
+statement: When a human edits a sentence matching the pending natural key, its fact is retained with exact quote provenance and the proposal closes. Different wording forms a judgment candidate. Deleting the less supported derived candidate closes its remaining ratification.
+kind: boundary
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/write-the-sentence-by-hand
+  quote: 'The owner may ignore the proposal and write the fact into the documents in their own words, anywhere. The next build''s `reconcile-section` extracts the sentence. When the extraction''s natural key matches the pending fact (a derived or decreed requirement keys on its statement, an entity on name and scope, [identity](../model/requirement.md#identity)), the upsert refreshes its provenance to `quote` and the goal closes. When the wording differs, the quoted statement lands beside the derived one and [`rejudge-pair`](./rejudge-pair.md) judges the pair: the derived statement is the worse-sourced duplicate, and its deletion closes the goal. The proposal is a convenience, never the only door.'

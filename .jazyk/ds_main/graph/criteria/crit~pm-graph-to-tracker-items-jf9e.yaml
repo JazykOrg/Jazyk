@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-graph-to-tracker-items-jf9e
+requirement: req:pm-graph-to-tracker-items-z2rn
+statement: A fixture containing entity maps to an epic keyed by its stable graph ID, each immediate child maps beneath it, and each mapped entity label comes from its stereotype.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - Each [entity](../compiler/model/entity.md) maps to a tracker item. The `parent`
+      tree maps to the item hierarchy: a containing entity is the epic, its children the
+      items under it ([containment](../compiler/model/entity.md#containment)). The
+      `stereotype` is the item's label.

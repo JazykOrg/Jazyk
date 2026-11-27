@@ -3445,3 +3445,9 @@ Committed 55 exact sourced criteria for documentation-generation from the model 
 ### Generation 1443
 
 Committed 76 exact sourced criteria for native-distribution, order-service, parser from the frontends staging scope. Completed native-distribution, order-service. The worker scope opened at generation 1442. The checkpoint took 19.69 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.
+
+### Generation 1444
+
+Committed 29 exact sourced criteria for parser, project-management, ratification from the engine staging scope. Completed parser, project-management, ratification. The worker scope opened at generation 1443. The checkpoint took 19.82 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.
+
+`docs/compiler/parsing.md#format-handlers` and `docs/compiler/project-settings.md#handlers` explicitly mark custom format handlers as planned. Recorded acceptance criteria for the planned per-project setup and first-match dispatch. The graph retains their planned scope. Current parser implementation and verification evidence remain separate.

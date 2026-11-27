@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-j9bp
+requirement: req:pm-gwk0
+statement: A tracker consumer fixture can build its issue, epic and board mapping from the loaded set and graph reads even when no raw document file access is provided.
+kind: negative
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management
+  quote: |-
+    Project management maps the semantic graph onto a tracker (issues, epics, boards). It reads
+    the graph through the [loaded set](../compiler/context.md#the-loaded-set) and the
+    [read tools](../compiler/tools.md#read-tools), never the raw source files.

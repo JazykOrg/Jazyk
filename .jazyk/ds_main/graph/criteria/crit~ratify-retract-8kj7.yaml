@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-retract-8kj7
+requirement: req:ratify-retract-yt72
+statement: A rejected retraction leaves document and graph bytes and recorded answers unchanged. A valid deletion opens retrace and entity review for affected references, without preventing a later build from rederiving supported facts.
+kind: negative
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/the-human-path/retract
+  quote: 'The deletion''s cone opens the usual goals: `retrace` on the views and instances that referenced the fact, `review-entity` on the entities whose facts moved and on the parent that regained the children. The next build re-derives whatever the documents still support. A retract the store refuses lands nothing: the changeset is all or nothing, no answer is recorded on the proposal, and the refusal is the reply, so the proposal stays answerable once the reason is gone.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:pm-graph-to-tracker-items-7j09
+requirement: req:pm-graph-to-tracker-items-mbem
+statement: A sequence or use-case view maps to a story whose member requirements retain the order of the view flow.
+kind: positive
+source:
+  doc: docs/consumers/pm.md
+  section: /project-management/graph-to-tracker-items
+  quote: |-
+    - A flow [view](../compiler/model/view.md) (use case, sequence) maps to a story grouping
+      its member requirements in flow order.

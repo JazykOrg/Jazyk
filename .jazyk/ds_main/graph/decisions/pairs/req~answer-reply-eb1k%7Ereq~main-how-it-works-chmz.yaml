@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-reply-eb1k~req:main-how-it-works-chmz
+verdict: consistent
+statements:
+  req:answer-reply-eb1k: a2fc1310e36958f0
+  req:main-how-it-works-chmz: 93bf6bd8796fbae1

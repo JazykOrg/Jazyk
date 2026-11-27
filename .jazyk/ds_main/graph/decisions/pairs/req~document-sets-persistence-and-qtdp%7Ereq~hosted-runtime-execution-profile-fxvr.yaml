@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-qtdp~req:hosted-runtime-execution-profile-fxvr
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-qtdp: c438429655e2b412
+  req:hosted-runtime-execution-profile-fxvr: 7bedc92e42ce4ab4

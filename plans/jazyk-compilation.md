@@ -3117,3 +3117,7 @@ Grouped exact hosted Workspace and task execution behavior with their existing o
 ### Generation 1362
 
 Retracted 12 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1363
+
+Recorded 49 g1362-b1362-1-ready-wave judgments against 62 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.12 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

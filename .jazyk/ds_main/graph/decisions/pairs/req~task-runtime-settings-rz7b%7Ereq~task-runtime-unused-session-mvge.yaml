@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-settings-rz7b~req:task-runtime-unused-session-mvge
+verdict: consistent
+statements:
+  req:task-runtime-settings-rz7b: b343090c548506d5
+  req:task-runtime-unused-session-mvge: 2d09bb3ea79aeab0

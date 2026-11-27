@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-rendering-beve~req:hosted-runtime-source-and-akf4
+verdict: consistent
+statements:
+  req:diagrams-rendering-beve: 55f9eec2093beb2b
+  req:hosted-runtime-source-and-akf4: 69521e2c1af833f9

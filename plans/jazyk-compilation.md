@@ -2017,3 +2017,7 @@ Verified that commits emit PlantUML for saved views, skip unchanged output with 
 ### Generation 1083
 
 Synchronized the edited overview and incremental-build sections, including the latter code block. The two owned sections await coverage reconciliation. Verified unchanged facts, earlier decisions and unrelated source records.
+
+### Generation 1084
+
+Placed 1 exact revised source anchors in docs/main.md on their original IDs and sections. Queued statement reevaluation only for changed obligations. All 16,764 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.

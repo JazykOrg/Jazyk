@@ -9,4 +9,7 @@ entities:
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works
-  quote: 'Every UML diagram kind renders from the graph on every commit ([diagrams](./compiler/diagrams.md)): there are no diagram elements, only facts and views, so a picture cannot drift from the documents behind it.'
+  quote: |-
+    Each commit computes PlantUML from graph facts and authored views. Changed or missing
+    outputs are written and rendered as needed ([diagrams](./compiler/diagrams.md)). The
+    graph stores facts and views without separate diagram elements.

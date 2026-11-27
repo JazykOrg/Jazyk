@@ -2781,3 +2781,7 @@ Recorded 29 g1275-b1275-1-ready-wave judgments against 38 exact requirements. Ve
 ### External criteria file location
 
 Held `dcfa~gnat` because Project Settings put every criteria file in the set output while Generation documents deliverable-local files for external workers. The current reader tries the set's `gen` directory and falls back to the deliverable, and a built-in source fixture covers a criteria file below the deliverable. Narrowed Project Settings to the built-in location and linked the existing external-worker contract. No engine change.
+
+### Generation 1279
+
+Placed 1 exact updated quote anchor(s) in `docs/compiler/project-settings.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

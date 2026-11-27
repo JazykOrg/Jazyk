@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-mcn8
+requirement: req:tools-validation-and-errors-z52b
+statement: A repeated, over-budget, stale handle or invalid proposal operation reports a scoped repair and leaves saved state intact.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    The named errors a caller meets beyond the gates:
+
+    - `repeated-call`: the third identical call in a session
+      ([repeated calls](./sessions.md#repeated-calls)); `load` of a loaded target and
+      `expand` of a closed handle count.
+    - `context-full`: `load` or `expand` past the high-water mark of the context budget;
+      the error names the unload candidates ([policy](./context.md#policy)).
+    - `unknown-handle`: `expand` on a closed or unknown handle; the error names the open
+      handles ([expansion handles](./context.md#expansion-handles)).
+    - `unknown-anchor`: `place_anchor` or `orphan_anchor` on an id outside the batch's
+      proposals.
+    - `wrong-document`: a quote from a document the reconciled section merely links to.
+    - `undecided-proposal`: `done` in a `place-anchors` session with a proposal undecided.

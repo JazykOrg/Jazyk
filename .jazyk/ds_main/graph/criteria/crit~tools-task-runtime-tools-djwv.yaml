@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-task-runtime-tools-djwv
+requirement: req:tools-task-runtime-tools-r0j0
+statement: Generation, Binding and Verification, writable MCP and ACP can access the shared authorized task execution operations.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/task-runtime-tools
+  quote: |-
+    [Task execution](task-runtime.md#tools-and-access) supplies the shared task and run
+    tools to generation, binding, verification, writable MCP, and ACP sessions.

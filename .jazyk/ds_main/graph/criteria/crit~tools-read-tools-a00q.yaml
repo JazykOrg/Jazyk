@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-read-tools-a00q
+requirement: req:tools-read-tools-qtad
+statement: Graph-facing readers can load and expand the working context, and individual node lookups add stubs rather than silently loading full neighborhoods.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    Graph-facing servings carry the graph read tools. The first four maintain the
+    [loaded set](./context.md#the-loaded-set); the rest are lookups whose subject joins the
+    loaded set as a stub.

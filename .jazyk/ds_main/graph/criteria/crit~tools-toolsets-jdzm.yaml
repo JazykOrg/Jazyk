@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-toolsets-jdzm
+requirement: req:tools-toolsets-ncwa
+statement: The tool list for a multi-kind session includes the union of permitted kind-specific tools and the shared read, goal, feedback and spend operations.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/toolsets
+  quote: |-
+    Sessions see subsets, not the whole catalog: the union of the batch's goal kinds'
+    toolsets ([toolsets](./sessions.md#toolsets)). Every subset carries the
+    [read tools](#read-tools), the [goal tools](#goal-tools),
+    [`report_feedback`](#feedback-tool), and [`report_spend`](#spend-tool); they are listed
+    once here, not per kind. Each kind's page under `goals/` repeats its slice.
+
+    Compile goals:

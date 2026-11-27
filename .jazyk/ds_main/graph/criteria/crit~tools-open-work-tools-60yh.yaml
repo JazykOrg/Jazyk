@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-open-work-tools-60yh
+requirement: req:tools-open-work-tools-mmxv
+statement: Updating view presentation requires a reason and supports clearing query or optional presentation fields with null. Purpose and area stay when omitted.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/open-work-tools
+  quote: |-
+    `update_view` requires `reasoning`. `query: null` removes a query. Null optional
+    presentation fields remove their overrides. Purpose and area remain present.

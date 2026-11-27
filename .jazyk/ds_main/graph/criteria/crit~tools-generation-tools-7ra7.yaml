@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-generation-tools-7ra7
+requirement: req:tools-generation-tools-qbdx
+statement: Begin_generation returns the current entity, grouped requirements, diff, deliverable, fact hash, manifest and existing medium/build. Worker prompts carry shared instructions once; standalone replies carry both. Openings allow concurrent workers, while incompatible later records refuse.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/generation-tools
+  quote: '`begin_generation({entity})`: the full package for one entity: the instructions (the generation contract: both halves per entity, traceability markers, the two test kinds, the parts protocol), the entity''s loaded set, its requirements in generation groups (by component where containment exists), the change diff, the deliverable directory, the `factHash`, the manifest of already generated files with what each holds, and the deliverable''s [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated) and build. Layout, file names, and run commands are the worker''s choices, recorded in the manifest; the medium is not, it is already decided, or the package carries `mediumNote` asking the worker to decide it first with `record_medium`. Opening records the current entity for this serving and makes the worker visible. Other workers can open the same entity. A conflicting later recording is refused. An owned generation batch receives the full generation and execution contracts in its opening prompt. Its replies omit those repeated instructions, including when the worker reopens a different entity. The current package data remains. A standalone serving carries both full contracts.'

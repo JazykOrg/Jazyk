@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-spend-tool-v1t1
+requirement: req:tools-spend-tool-k6s0
+statement: A later spend report for the active batch replaces an earlier report and records agent attribution in the commit journal, without changing graph facts.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/spend-tool
+  quote: |-
+    The figure is the agent's own report of its bill, never an estimate by jazyk; an agent
+    that does not know its usage does not call the tool. The reply is
+    `{recorded, tokens, cached}`. A second call in the same batch replaces the first: the
+    figure is the batch's whole spend so far, not an increment. At the batch's commit the
+    `session` entry's `tokens` and `cachedTokens` take the reported figure and
+    `tokensSource: agent` says where it came from ([journal](./graph.md#journal)), so the
+    cost report can count it apart from measured spend. The tool stages no mutation,
+    counts against no mutation budget, and passes no gate beyond the number check. It is in
+    every [toolset](#toolsets), the read-only servings included; outside an open batch it
+    is refused toward [`jazyk spend`](../frontends/cli.md#jazyk-spend), which stamps a
+    committed entry after the fact.

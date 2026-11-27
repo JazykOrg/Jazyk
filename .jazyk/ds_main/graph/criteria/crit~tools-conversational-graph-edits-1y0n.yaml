@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-graph-edits-1y0n
+requirement: req:tools-conversational-graph-edits-a35h
+statement: An edit_graph transaction validates all ordered operations against one budget and refuses lifecycle, file, task, nested and human-answer calls. Failure saves none; success reports outcomes, generation and pending work.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    `edit_graph` takes `edits`, a non-empty ordered list of `{tool, arguments}`.
+    Each entry calls an authored graph mutation tool. It validates and stages all
+    entries in one session and commits them as one atomic changeset. The mutation
+    budget applies to the entire list. Nested transactions, lifecycle tools, task
+    execution, file writes, and human-answer tools are not entries. Prose dual writes
+    use their dedicated tools. Results contain each entry's reply, `committed`, the
+    new `generation`, and any pending reconciliation effects. Failed validation or
+    commit saves none of the transaction's graph mutations.

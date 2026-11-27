@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-2mzz
+requirement: req:tools-validation-and-errors-w30c
+statement: Empty filler arguments are stripped before comparison and validation, while top-level null stays available for an allowed explicit removal.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    The arguments are normalized once, where every call enters, before any gate or the
+      repeated-call guard reads them: empty values go at any depth, so two calls that
+      differ only in filler are the same call. A top-level `null` stays, since some tools
+      read it as "remove".

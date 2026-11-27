@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-verification-tools-92ng
+requirement: req:tools-verification-tools-erpw
+statement: Begin_verification returns current requirement evidence, implementation paths and per-criterion test guidance. Mixed rows return both kinds of guidance and shared tasks require per-case proof.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    `begin_verification({requirement})`: the package for one row: the statement, quote,
+      and hash; the loaded set; the manifest files; and either the run command
+      (`programmatic`) or the criteria and confirm-steps (`llm`).
+      A saved-task reference includes instructions to use `run_tests` and inspect
+      per-case evidence, not infer a verdict from the container's exit code.
+      `criterionTests` lists every bound test with its criterion id, statement hash,
+      kind, artifact, and current verdict. LLM entries include the criteria text.
+      A mixed row includes both execution guidance and LLM judgment guidance.

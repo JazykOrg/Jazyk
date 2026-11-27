@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-graph-edits-n3es
+requirement: req:tools-conversational-graph-edits-yd73
+statement: A conversational graph edit applies deterministic source loading, with synchronized alignment and journal state saved only if commit succeeds.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Document parsing for a chat edit is local and uses no model. Source alignment and
+    its journal entries persist only with a successful graph transaction, so quotes
+    can refer to current input sections before the first build. A failed edit does
+    not save an unrelated document sync.

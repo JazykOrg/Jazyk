@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-verification-tools-bpyw
+requirement: req:tools-verification-tools-sxzn
+statement: Run_tests builds once and executes selected recorded programmatic rows, records evidence without judging LLM rows, and points prose contradictions to diagnostics.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    `run_tests({requirements?, all?})`: execute the recorded programmatic tests. Its
+      next-step guidance distinguishes a failed generated candidate from an open
+      document diagnostic. It permits authorized candidate repair through existing
+      generation tools and re-verification, never automatic regeneration or silent
+      prose changes. See [derived statuses](../consumers/gen.md#status-is-derived-never-stored).
+      Execution runs the
+      [build](../consumers/gen.md#the-build) first, once, then each selected row's command.
+      `requirements` selects rows (requirement or entity ids); empty runs every
+      non-verified row; `all: true` reruns every programmatic row, verified ones included,
+      the green-light check a worker wants before it stops. Verdicts and evidence are
+      recorded as a side effect and returned. `llm` rows are
+      skipped here; they go through `record_verdict`. This is how a worker verifies without
+      hand-rolling the harness, and it serves in the generation toolset too.

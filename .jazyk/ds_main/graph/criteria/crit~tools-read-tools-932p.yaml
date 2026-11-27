@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-read-tools-932p
+requirement: req:tools-read-tools-9k50
+statement: Expanding a loaded handle admits a frontier within budget. Overflow returns its estimated size and an unload suggestion, and a previously closed handle is recognized.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `expand({handle})`: load the frontier behind a handle, under the same policy. A
+      frontier that does not fit is refused with its size estimate and an unload
+      suggestion. Expanding a closed handle is a repeat.

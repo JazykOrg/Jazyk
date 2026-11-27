@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-conversational-graph-edits-2dz9
+requirement: req:tools-conversational-graph-edits-rzk2
+statement: Graph-only authored mutations require derived provenance or an explicit human decree and open ratification. A quoted fact with accepted replacement instead uses the prose-and-graph path.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/conversational-graph-edits
+  quote: |-
+    Graph-only `edit_fact` calls on entities and requirements take exactly one of
+    `provenance: {derived: {from, reasoning}}` and `decision` (the user's explicit
+    human decision). The former records model judgment as `derived`; the latter
+    records a `decree` with the decision as its note. Neither infers a human decision
+    from the fact that a model called the tool. Both retain ratification proposals.
+    With neither argument, a quoted fact and an accepted sentence in `note` still use
+    the prose dual-write path. View curation does not decree an entity or requirement.

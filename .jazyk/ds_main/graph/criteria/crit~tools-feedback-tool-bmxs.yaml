@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-feedback-tool-bmxs
+requirement: req:tools-feedback-tool-tzvw
+statement: Tool friction sent to report_feedback stays in the local or hosted record log without developer transmission. Document findings instead become diagnostics.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/feedback-tool
+  quote: |-
+    `report_feedback({kind, subject?, message})` is the model's channel back to jazyk's own
+    developers. It reports that a prompt, a skill, a tool, a schema, or an error message is
+    ambiguous, wrong, confusing, or missing something, not that the project's documents are.
+    The channel is the project's feedback log: locally each call appends one line to
+    `<set-id>/feedback.jsonl` in the project's [log directory](./jazyk-folder.md#logs), and
+    nothing is transmitted anywhere; a hosted project's log is kept by its host
+    ([host records](./hosted-runtime.md#host-records)). The tool description and
+    the serving instructions say so, since an agent whose own guard screens outbound data
+    once refused the call as an export to an external destination.
+    Findings about the documents are [diagnostics](./model/diagnostic.md); findings about
+    jazyk are feedback.

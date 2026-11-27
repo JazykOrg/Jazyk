@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-h2js
+requirement: req:tools-validation-and-errors-7sdd
+statement: A tool refusal identifies the violated validation rule and offers a concrete repair. Empty optional filler behaves the same as omission.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    Every call is validated by the [gates](./graph.md#validation-gates). An error names the
+    violated rule and how to repair the call. E.g.:
+
+    ```
+    quote not found in docs/cli.md#/cli/commands; copy the sentence verbatim from the section
+    ```
+
+    Errors are part of the tool design. They are written for a model that will read them and
+    try again. Resolution is lenient toward intent, and that includes shape: an optional
+    argument that is empty (an empty string, an empty list, or an object whose fields are
+    all empty) counts as absent. An all-empty item inside a list argument is dropped the
+    same way. A model that fills every schema field with empty values makes the same call
+    as one that omits them. Some endpoints hand the model every schema field as required,
+    and a model then fills the ones it means to omit.

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-read-tools-t0ry
+requirement: req:tools-read-tools-xf6n
+statement: Unloading subjects removes their handles and restores budget. Read status shows the full loaded view, while a mutation returns its condensed form.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/read-tools
+  quote: |-
+    `unload({target})`: drop an item from the loaded set. Its handles close and later
+      replies stop rendering it. Frees budget for the rest of the session.
+    - `graph_status({})`: re-render the status block in full
+      ([rendering](./context.md#rendering)). A condensed form rides on every mutating
+      reply, so this call is for a model that lost track.

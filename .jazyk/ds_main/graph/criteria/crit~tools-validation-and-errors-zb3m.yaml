@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-validation-and-errors-zb3m
+requirement: req:tools-validation-and-errors-7sen
+statement: A blank transition changes nothing. A valid quote supplied with derivation keeps the quote and reports dropped derivation; other exclusive shapes identify the conflicting inputs and remedy.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/validation-and-errors
+  quote: |-
+    A `transition` that names no state (`from` and `to` both empty) is a filled-in blank
+      and counts as absent.
+    - A fact that arrives with its quote and a derivation both (an entity's `mention`, a
+      requirement's or a criterion's `section` and `quote`, beside `provenance.derived`)
+      keeps the quote, its one provenance, and the derivation is dropped. The reply says
+      so in `note`. A quote that does not locate is still refused (`bad-quote`).
+    - A refusal names the case it met. An exclusive pair that arrives with both says to
+      drop one and which; with neither, it says which to give. E.g., a prompt option with
+      both `edit` and `answer` is told to keep `edit` when the option changes the document.

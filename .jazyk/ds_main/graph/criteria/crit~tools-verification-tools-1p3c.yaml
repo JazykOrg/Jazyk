@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-verification-tools-1p3c
+requirement: req:tools-verification-tools-pdr5
+statement: A shared task runs once per verification pass and imports individual case evidence. Hosted legacy rows remain pending, unbound rows show skips, and suite failures report at most 20 whole identities and 32 KiB with omissions counted.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/verification-tools
+  quote: |-
+    Shared `task:<id>` references execute once per selection, after the build. Mixed
+      selections also run their legacy commands locally; hosted responses list those
+      commands as pending. Task criteria reuse the imported case evidence.
+      The reply separates selected ledger verdicts from `suite` counts across the
+      already executed tasks. `suite.failures` includes at most 20 exact failed case
+      identities and their run, task and report, within 32 KiB. Oversized or excess
+      entries remain counted in `omittedFailures`; included identities are never
+      truncated. No requirement or entity owner is inferred for a case. A selected
+      pass does not imply the entire suite passed. This summary starts no extra run
+      and changes no verdict, gate or goal.
+      An explicitly selected unbound requirement is returned as skipped with binding
+      guidance. An empty execution cannot be reported as passing that requirement.

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-feedback-tool-p3wk
+requirement: req:tools-feedback-tool-skpt
+statement: Feedback limits its message to 4000 characters, accepts optional subject and uses other if the supplied category is outside the named categories.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/feedback-tool
+  quote: |-
+    `kind`: one of `ambiguous`, `wrong`, `confusing`, `missing`, `other`. An unknown value
+      is recorded as `other` rather than rejected.
+    - `subject`: what the feedback is about, e.g. a tool name, an argument, an instruction,
+      a skill.
+    - `message`: what was unclear and what would have helped. Trimmed to 4000 characters.

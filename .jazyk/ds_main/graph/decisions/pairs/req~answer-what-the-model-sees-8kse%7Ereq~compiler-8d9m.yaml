@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-what-the-model-sees-8kse~req:compiler-8d9m
+verdict: consistent
+statements:
+  req:answer-what-the-model-sees-8kse: c08b9bc1faa076f1
+  req:compiler-8d9m: 4097decc05f74c0b

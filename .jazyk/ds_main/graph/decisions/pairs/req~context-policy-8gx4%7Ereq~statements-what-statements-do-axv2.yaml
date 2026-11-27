@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:context-policy-8gx4~req:statements-what-statements-do-axv2
+verdict: consistent
+statements:
+  req:context-policy-8gx4: 66f6411c110d945b
+  req:statements-what-statements-do-axv2: 1a9db2b57a5b4cbe

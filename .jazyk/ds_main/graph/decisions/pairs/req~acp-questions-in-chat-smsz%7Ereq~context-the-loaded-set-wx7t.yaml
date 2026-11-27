@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-questions-in-chat-smsz~req:context-the-loaded-set-wx7t
+verdict: consistent
+statements:
+  req:acp-questions-in-chat-smsz: 78cb3e7fa01a6f0b
+  req:context-the-loaded-set-wx7t: 81667b5d5eda09a9

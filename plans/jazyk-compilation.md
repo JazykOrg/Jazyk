@@ -2773,3 +2773,7 @@ Reviewed ent:document-set, ent:documentation, ent:generation after reconciling t
 ### Generation 1275
 
 Reviewed ent:jazyk, ent:task-execution after reconciling the documentation selection clauses. Added 4 exact secondary roles and recorded 4 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1276
+
+Recorded 29 g1275-b1275-1-ready-wave judgments against 38 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, leaving the external criteria location wording open for authored repair. The original sealed roster was preserved. Checkpoint took 15.80 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

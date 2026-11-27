@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-qy56~req:gen-the-medium-is-decided-once-a5r4
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-qy56: 6d1f383dc94d637a
+  req:gen-the-medium-is-decided-once-a5r4: 731e3fce550e178d

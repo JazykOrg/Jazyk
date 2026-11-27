@@ -2657,3 +2657,7 @@ Reviewed ent:diagnostic, ent:diagram, ent:document-set after the handler, Viewer
 ### Generation 1244
 
 Reviewed ent:jazyk, ent:native-distribution, ent:parser, ent:scheduler, ent:viewer after the handler, Viewer and Native Distribution checkpoints. Added 0 exact secondary roles and recorded 6 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1245
+
+Recorded 14 g1244-b1244-1-ready-wave judgments against 19 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, leaving the dedicated flip-detection consolidation and pair failure contract clarification open. The original sealed roster was preserved. Checkpoint took 16.40 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

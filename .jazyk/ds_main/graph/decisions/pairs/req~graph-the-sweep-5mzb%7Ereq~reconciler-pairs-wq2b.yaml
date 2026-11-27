@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-the-sweep-5mzb~req:reconciler-pairs-wq2b
+verdict: consistent
+statements:
+  req:graph-the-sweep-5mzb: 15bbaa845433758c
+  req:reconciler-pairs-wq2b: 5ca174fdab7fcc26

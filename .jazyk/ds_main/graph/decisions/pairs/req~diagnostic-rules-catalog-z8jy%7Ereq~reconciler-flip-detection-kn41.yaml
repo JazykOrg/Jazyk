@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-rules-catalog-z8jy~req:reconciler-flip-detection-kn41
+verdict: consistent
+statements:
+  req:diagnostic-rules-catalog-z8jy: 064f46bed8f65599
+  req:reconciler-flip-detection-kn41: e397df53dd3a534d

@@ -3,7 +3,7 @@
 id: req:task-runtime-remote-execution-1vj9
 statement: Send local snapshot and return products under revision checks. Hosted source remains intact. MCP and ACP share the adapter; local execution needs no account and remote failure never silently changes backend.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/remote-execution-from-a-local-engine

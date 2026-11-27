@@ -3,6 +3,7 @@
 id: req:workflows-actions-n3zp
 statement: Binding/generation may run focused checks without implying final build or full test; editor shows this permission and CLI gen shares it. Test/review do not rebuild and fail on missing needed artifacts. Existing files are tested with ledger freshness rules.
 entities:
+- ent:workflow
 - ent:jazyk
 sources:
 - doc: docs/compiler/workflows.md

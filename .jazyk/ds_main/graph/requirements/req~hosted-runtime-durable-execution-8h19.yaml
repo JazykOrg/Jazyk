@@ -3,7 +3,7 @@
 id: req:hosted-runtime-durable-execution-8h19
 statement: Hosted execution carries versioned resume capsule, separate suspend signal, admitted asynchronous transport and checkpoint callback. Callback saves execution plus scoped workspace and advances/validates execution sequence.
 entities:
-- ent:jazyk
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/durable-execution

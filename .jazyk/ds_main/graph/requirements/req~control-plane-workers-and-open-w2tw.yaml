@@ -3,6 +3,7 @@
 id: req:control-plane-workers-and-open-w2tw
 statement: Opening a compile, bind, generate or internal session assembles scoped goals, prompt, loaded context and permitted write tools without claiming work. Releases remain approvals.
 entities:
+- ent:control-plane
 - ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md

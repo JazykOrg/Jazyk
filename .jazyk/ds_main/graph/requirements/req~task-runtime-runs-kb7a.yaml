@@ -3,7 +3,7 @@
 id: req:task-runtime-runs-kb7a
 statement: Docker, Podman and hosted share tasks, results and cancellation, with browser execution unavailable. Local Docker/Podman requires no account. Hosted project commands do not run on the API server.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/runs

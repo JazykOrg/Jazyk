@@ -3,8 +3,9 @@
 id: req:control-plane-modes-and-releases-7j3h
 statement: The control file wakes await_changes and monitor. In manual mode the GUI previews the next prompt before release.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

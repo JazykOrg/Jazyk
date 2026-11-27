@@ -3,8 +3,9 @@
 id: req:control-plane-workers-and-open-cxsx
 statement: Workers persist session identity, kind, client, PID, start and heartbeat. A 90-second stale heartbeat is swept on board derivation; register at MCP initialize, GUI job start or CLI run lifetime.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/workers-and-open-work

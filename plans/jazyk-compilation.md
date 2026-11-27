@@ -3109,3 +3109,7 @@ Reviewed ent:agent-context, ent:document-set, ent:frontends, ent:language-server
 ### Generation 1360
 
 Recorded 6 quote-backed criteria across 1 requirements and 1 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 3.11 s with 106.00 MB of open journal. Inspected the existing hosted_chat_receives_project_and_host_agent_context fixture. It covers supplied snapshot and host context, delegated remote calls, and managed-section creation. Later binding still needs to check actual stale-section refresh, configuration-write refresh, and skill-script refusal coverage.
+
+### Generation 1361
+
+Grouped exact hosted Workspace and task execution behavior with their existing owners. Control Plane takes its live authorization, routing and visibility rules. Workflow takes the focused-check boundary. The ledger import remains held because Generation already leads 231 requirements. Mixed host deployment and receipt/accounting clauses retain their current scopes. Transferred 20 responsibilities. ent:control-plane 12→19, ent:hosted-runtime 26→31, ent:jazyk 126→106, ent:task-execution 35→42, ent:workflow 12→13. All statements and exact quotes are preserved. The root cap stays open. The writer carried 12 retired source projections, tracked for exact retraction.

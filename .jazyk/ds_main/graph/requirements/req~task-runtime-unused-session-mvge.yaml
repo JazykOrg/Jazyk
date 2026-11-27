@@ -3,7 +3,7 @@
 id: req:task-runtime-unused-session-mvge
 statement: Remove unused unchanged session-owned tasks at build end only when no ledger, build or generation references remain. Preserve author-created or edited tasks.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/unused-session-tasks

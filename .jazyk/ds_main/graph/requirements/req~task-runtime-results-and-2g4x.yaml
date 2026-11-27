@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-2g4x
 statement: Receipt identity tracks the specific tool invocation. New calls get new intentions; replay retains original destination run and deadline. Parent compiler command identity is stable. Reject incompatible checkpoint operation sets rather than guessing, preserving compatible resume.
 entities:
-- ent:jazyk
+- ent:task-execution
 - ent:compiler
 sources:
 - doc: docs/compiler/task-runtime.md

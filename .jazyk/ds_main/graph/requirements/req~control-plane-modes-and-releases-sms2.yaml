@@ -3,8 +3,9 @@
 id: req:control-plane-modes-and-releases-sms2
 statement: Typed command runs carry a build token across sessions and bypass release gates within their scope, but must satisfy readiness. Gen renews release after binding.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:build
+- ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

@@ -3,8 +3,9 @@
 id: req:control-plane-dispatch-cyas
 statement: Control worker mode internal, agent or any selects GUI release dispatch. Agent delegates to an attached watcher and offers internal execution if absent. Internal starts a GUI job. Any prefers a live agent with internal fallback.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/dispatch

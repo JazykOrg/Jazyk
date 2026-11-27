@@ -3,6 +3,7 @@
 id: req:control-plane-concurrent-work-b0mx
 statement: External consumers open work with begin_goals and publish it with done.
 entities:
+- ent:control-plane
 - ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md

@@ -3,7 +3,7 @@
 id: req:hosted-runtime-execution-profile-chr3
 statement: Hosted profile reads no host filesystem/global config/render settings and starts no lease heartbeat threads. Render diagrams in process without preprocessor; refuse image markup and directives. SVG is available, PNG is unavailable. Host owns running lifetime.
 entities:
-- ent:jazyk
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/execution-profile

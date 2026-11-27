@@ -3,6 +3,7 @@
 id: req:control-plane-workers-and-open-vzht
 statement: The worker registry exposes informational openBy goal membership and never filters or refuses a goal by ownership.
 entities:
+- ent:control-plane
 - ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md

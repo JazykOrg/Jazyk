@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-s28b
 statement: Owned hosted workers import their terminal result before returning relevant tool requests. Validate frozen task, input and result under existing lease without server writes. Checkpoint import receipt with workspace; polls reuse it and historical unaffiliated runs remain read-only. Status shows outcome without bytes; terminal results fetched once.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

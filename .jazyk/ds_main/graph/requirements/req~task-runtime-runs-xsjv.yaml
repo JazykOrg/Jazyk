@@ -3,7 +3,7 @@
 id: req:task-runtime-runs-xsjv
 statement: The host chooses Docker (default) or Podman. Probe availability with deadline and freeze the engine per run for later reads, cancellation and watchdog. Container transfers use engine API without host storage mounts. Platform and registry auth are operator-owned and credentials stay outside project.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/runs

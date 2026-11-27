@@ -3205,3 +3205,7 @@ Consolidated two descriptions of the same `begin_binding` response into `req:bin
 ### Generation 1384
 
 Recorded 13 g1383-b1383-1-ready-wave judgments against 16 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 16.28 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1385
+
+Consolidated the remaining Binding guide restatement into `req:bind-what-the-model-sees-rfcg`. Retained all three exact descriptions and the explicit testConventionsNote contract. Kept the three original quoted criteria byte-identical and reattached the fourth under its existing ID and exact source. Verified redirect installation, exact incident judgment expiry, and unchanged unrelated source and decision records.

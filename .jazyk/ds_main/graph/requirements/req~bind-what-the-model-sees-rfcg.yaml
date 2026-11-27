@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:bind-what-the-model-sees-rfcg
-statement: begin_binding takes a requirement ID and returns the current statement, ordered exact sources and factHash, the entity, graph context, loaded set, deliverable and recorded entity files. The admission reason is current for a voluntary rebind. The package includes criteria and new-test naming suggestions, existing test candidates discovered by ID, slug or statement hash including an earlier ID, open error diagnostics, available medium and divergence warning, build and test conventions. The worker opening carries the execution contract and the reply carries the binding contract. A standalone reply carries both. Opening is stateless and the first recording wins.
+statement: begin_binding takes a requirement ID and returns the current statement, ordered exact sources and factHash, the entity, graph context, loaded set, deliverable and recorded entity files. The admission reason is current for a voluntary rebind. The package includes criteria and new-test naming suggestions, existing test candidates discovered by ID, slug or statement hash including an earlier ID, open error diagnostics, available medium and divergence warning, build and test conventions. The worker opening carries the execution contract and the reply carries the binding contract. A standalone reply carries both. Opening is stateless and the first recording wins. The testConventionsNote explains that recorded run commands and files provide the toolchain and command style to reuse. They do not prescribe the test assertion style.
 entities:
 - ent:binding
 - ent:mcp-server
@@ -25,3 +25,6 @@ sources:
       this reply carries only the full binding contract. A standalone serving carries
       both contracts.
       Stateless on the server; the first recording wins.
+- doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'The contract rides the `begin_binding` reply as `instructions`, with the package: the statement, the quote, the reason, the suggested test name, the decided medium and build when they exist, the entity''s recorded files, the ledger''s recorded conventions (the run commands, the files other rows name: the toolchain and command style to reuse, never an assertion style, and a `testConventionsNote` says so, since an earlier row''s test that read a descriptive object literal once read as the convention to follow),'

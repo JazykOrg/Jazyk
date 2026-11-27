@@ -1,7 +1,7 @@
 # Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:bind-the-bind-goal-nb1t
-requirement: req:bind-the-bind-goal-r3w1
+requirement: req:bind-what-the-model-sees-rfcg
 statement: begin_binding returns instructions and the live statement and source, existing test conventions and entity files; testConventionsNote explains why old command style does not prescribe assertions.
 kind: positive
 source:

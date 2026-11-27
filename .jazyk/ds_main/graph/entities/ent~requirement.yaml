@@ -24,6 +24,8 @@ not_about:
 - req:declare-edges-hints-4e7d
 - req:decompile-the-self-check-35bc
 - req:dedupe-candidates-tools-fd7e
+- req:derive-criteria-created-when-mdvm
+- req:derive-criteria-gate-kbbt
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

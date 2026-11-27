@@ -5,6 +5,7 @@ statement: In a source-mapped generation scope, derive one goal per entity with 
 entities:
 - ent:criterion
 - ent:statement
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/created-when

@@ -3257,3 +3257,7 @@ Reconciled the exact ledger worker opening and conflict text under existing requ
 ### Generation 1397
 
 Reviewed ent:binding, ent:compiler, ent:mcp-server after reconciling the exact Binding status and reply notes. Added 2 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1398
+
+Reviewed ent:requirement after reconciling the exact Binding status and reply notes. Added 4 exact secondary roles and recorded 2 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

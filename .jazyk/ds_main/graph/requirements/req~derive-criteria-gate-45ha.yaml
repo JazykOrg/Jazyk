@@ -4,6 +4,7 @@ id: req:derive-criteria-gate-45ha
 statement: Complete and stated-only require at least one current criterion, with no staged restatement of the requirement. Stated-only records existing document evidence without adding criteria.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/gate

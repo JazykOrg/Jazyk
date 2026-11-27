@@ -4,6 +4,7 @@ id: req:derive-criteria-gate-a4g9
 statement: Open-question verdict requires a supporting live prompted question on the requirement. Reuse standing conflicts; record invented-choice where evidence is missing. The requirement remains unbound until answered.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/gate

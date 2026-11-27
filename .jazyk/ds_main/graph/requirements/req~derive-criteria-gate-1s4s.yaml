@@ -4,6 +4,7 @@ id: req:derive-criteria-gate-1s4s
 statement: A staged derived criterion names its owning requirement and reasoning and proposes ratifiable prose in the requirement's section.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/gate

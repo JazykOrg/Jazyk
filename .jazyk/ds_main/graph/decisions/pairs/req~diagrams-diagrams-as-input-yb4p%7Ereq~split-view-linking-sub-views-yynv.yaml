@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagrams-diagrams-as-input-yb4p~req:split-view-linking-sub-views-yynv
+verdict: consistent
+statements:
+  req:diagrams-diagrams-as-input-yb4p: 332084b2698e7ff3
+  req:split-view-linking-sub-views-yynv: 97c855cf66e425d2

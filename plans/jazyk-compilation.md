@@ -3085,3 +3085,7 @@ Recorded 26 g1352-b1352-2-ready-wave judgments against 27 exact requirements. Ve
 ### Generation 1354
 
 Reviewed ent:jazyk, ent:project-settings, ent:workflow after grouping authored configuration and selected workflow responsibilities. Added 3 exact secondary roles and recorded 7 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1355
+
+Recorded 3 g1354-b1354-1-ready-wave judgments against 4 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.92 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

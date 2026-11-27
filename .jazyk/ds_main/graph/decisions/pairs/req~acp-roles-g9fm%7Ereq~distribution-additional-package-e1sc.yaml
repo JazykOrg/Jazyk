@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-roles-g9fm~req:distribution-additional-package-e1sc
-verdict: consistent
-statements:
-  req:acp-roles-g9fm: 100f4fac6eac92ad
-  req:distribution-additional-package-e1sc: 8460c85bba699dad

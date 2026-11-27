@@ -5,7 +5,15 @@ statement: CLI ACP serves the IDE proxy over stdio and adds Jazyk tools, documen
 entities:
 - ent:cli
 - ent:jazyk
+- ent:acp-agent
+- ent:gui
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-acp
   quote: '`jazyk acp` starts the [IDE-facing ACP proxy](./acp.md#the-ide-proxy) on stdio. An IDE spawns it as its "Jazyk" agent; it drives the configured downstream agent and adds jazyk in between: tool injection, doc edit delegation, slash commands, build status. Outside a jazyk project it is a transparent passthrough. Not meant to be run by hand.'
+- doc: docs/frontends/acp.md
+  section: /acp/roles
+  quote: |-
+    Agent toward the IDE. `jazyk acp` is a stdio process an IDE spawns like any other
+      ACP agent. It proxies to the downstream agent and adds jazyk on the way through:
+      tool injection, doc edit translation, build status. See [the IDE proxy](#the-ide-proxy).

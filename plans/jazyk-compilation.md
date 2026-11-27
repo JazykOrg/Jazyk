@@ -2353,3 +2353,7 @@ Reviewed Compiler, Consumers and Jazyk in a named scope staged alongside the dis
 ### Generation 1168
 
 Recorded 27 g1167-compatible judgments against 35 exact requirements. Held the distinct duplicate proxy pair for one source-preserving merge. The original sealed roster was preserved. Checkpoint took 17.02 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1169
+
+Consolidated the two IDE-facing ACP proxy requirements under the fuller CLI contract. Preserved both exact quotes and the ACP Agent, GUI and Jazyk associations. Rewired Build’s word-match exclusion to the keeper because exposing build status does not give this requirement Build ownership. Expired 15 absorbed-endpoint judgments and 4 affected review records while preserving 17,718 remaining pair shards and all lookalike verdicts. Checkpoint took 20.98 s.

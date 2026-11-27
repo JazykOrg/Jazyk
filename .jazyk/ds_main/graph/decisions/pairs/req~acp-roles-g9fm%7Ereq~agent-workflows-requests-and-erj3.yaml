@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-roles-g9fm~req:agent-workflows-requests-and-erj3
-verdict: consistent
-statements:
-  req:acp-roles-g9fm: 100f4fac6eac92ad
-  req:agent-workflows-requests-and-erj3: 6e8ab7fefa0a6205

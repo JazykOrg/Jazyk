@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:binary-documents-projection-wzk2~req:project-settings-handlers-djf5
-verdict: consistent
-statements:
-  req:binary-documents-projection-wzk2: d261a80d9729cd68
-  req:project-settings-handlers-djf5: 16a09b6e87c7bded

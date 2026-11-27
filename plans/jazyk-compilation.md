@@ -2641,3 +2641,7 @@ Covered the revised Viewer section under its existing `75am` requirement ID. The
 ### Generation 1240
 
 Reconciled `docs/compiler/document-sets.md#/document-sets/project-configuration` under the exact existing source IDs. The exact configuration and source-path clauses cover the planned handler defaults and the current settings rules. Verified coverage and the precise dependent decision changes.
+
+### Generation 1241
+
+Reconciled `docs/compiler/project-settings.md#/project-settings/docs/handlers` under the exact existing source IDs. The custom handler registration and dispatch design is planned. Its matcher, path and precedence use the exact current clause. Verified coverage and the precise dependent decision changes.

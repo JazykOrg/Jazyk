@@ -781,6 +781,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.
     claimedBy: g271
+  /project-settings/docs/handlers:
+    state: covered
+    note: The custom handler registration and dispatch design is planned. Its matcher, path and precedence use the exact current clause.
+    claimedBy: g1241
   /project-settings/docs/linting:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.

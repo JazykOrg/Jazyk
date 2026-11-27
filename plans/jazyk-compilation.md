@@ -3333,3 +3333,7 @@ Recorded 8 g1414-b1414-1-ready-wave judgments against 9 exact requirements. Used
 ### Generation 1416
 
 Recorded 8 g1415-b1415-1-ready-wave judgments against 9 exact requirements. Used the preceding durable receipt to plan the next scheduled roster. Fresh admission verified the complete scope against current exact sources and signed evidence. The original sealed roster was preserved. Checkpoint took 15.61 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1417
+
+Recorded 4 g1416-b1416-1-ready-wave judgments against 5 exact requirements. Used the preceding durable receipt to plan the next scheduled roster. Fresh admission verified the complete scope against current exact sources and signed evidence. The original sealed roster was preserved. Checkpoint took 15.82 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:reconciler-fan-out-qsfk~req:reconciler-link-levels-jkrv
-verdict: consistent
-statements:
-  req:reconciler-fan-out-qsfk: c33b3ee42acd36cf
-  req:reconciler-link-levels-jkrv: e48f4fdd7e82b7b5

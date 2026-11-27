@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:entity-groupings-ns16~req:main-how-it-works-yvj4
-verdict: consistent
-statements:
-  req:entity-groupings-ns16: afb923d1fd7cd4de
-  req:main-how-it-works-yvj4: 4d19deec974e3b54

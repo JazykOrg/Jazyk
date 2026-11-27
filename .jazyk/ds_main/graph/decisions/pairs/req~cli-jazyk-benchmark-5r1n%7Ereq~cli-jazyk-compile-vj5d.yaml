@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:cli-jazyk-benchmark-5r1n~req:cli-jazyk-compile-vj5d
-verdict: consistent
-statements:
-  req:cli-jazyk-benchmark-5r1n: 78a85382849053bd
-  req:cli-jazyk-compile-vj5d: 10b2cbf6ed44d0ac

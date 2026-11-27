@@ -2161,3 +2161,7 @@ Recorded 38 late separate contract judgments against 43 exact requirements. Veri
 ### Generation 1120
 
 Reviewed Entity and Generation in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 38 added judgments since the review opened at generation 1118. Added 2 sourced secondary references and 10 exclusions. Preserved all 17,037 prior pair files, authored statements, source records and ledger. Checkpoint took 20.57 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1121
+
+Consolidated three exact restatements without rewriting their keepers. The fuller fan-out rule keeps Reconciler and its source under Grouping. The containment rule leads its overview source and diagram navigation. Project Settings keeps full profile precedence and the CLI override source. Added redirects for each retired ID. Expired 29 absorbed-endpoint judgments and 5 affected review records while preserving 17,008 remaining pair shards and all lookalike verdicts. Checkpoint took 20.65 s.

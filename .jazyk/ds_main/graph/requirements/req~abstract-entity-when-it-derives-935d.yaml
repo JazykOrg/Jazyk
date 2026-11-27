@@ -6,6 +6,7 @@ entities:
 - ent:grouping
 - ent:containment-level
 - ent:scheduler
+- ent:reconciler
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/the-fan-out-variant/when-it-derives
@@ -28,3 +29,10 @@ sources:
 - doc: docs/compiler/concepts/levels.md
   section: /levels/levels
   quote: A level is bounded by the `children-per-entity` limit ([limits](../graph.md#limits)). Crossing the soft threshold derives an optional [`abstract-entity`](../goals/abstract-entity.md) goal on the node with the `fan-out` change; crossing the hard threshold makes it mandatory ([escalation](../reconciler.md#escalation)). Dropping back under the soft threshold ends the finding without a session.
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: |-
+    - The cone is the node's subtree, the downward walk from the node ([cones](#cones)).
+      The root form's cone is the whole scope. The goal is ready once the open or parked
+      compile work that blocks its cone under [GC gating](#gc-gating) has settled.
+      A level is regrouped over settled children.

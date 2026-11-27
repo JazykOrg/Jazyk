@@ -9,3 +9,6 @@ sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/acp
   quote: 'Like the LLM settings, agent profiles describe the machine as much as the project: the same `[acp]` table in the global config is the machine default, and values resolve per field, highest priority first: 1. CLI flag: `--agent`. 2. Environment variable: `JAZYK_ACP_AGENT` (a profile name). 3. Project `[acp]` in `jazyk.toml`. 4. Global config: `~/.jazyk/config.toml` (or `~/.jazyk.toml`). 5. Built-in default: `embedded`. The `[acp]` agent runs every session unless an [executor](#executors) override names another profile for the session''s goal kind or class.'
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '[Executor overrides](../compiler/project-settings.md#executors) per goal kind or class send some sessions to a different agent.'

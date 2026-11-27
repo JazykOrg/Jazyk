@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:reconciler-cones-5cm6~req:reconciler-fan-out-qsfk
-verdict: consistent
-statements:
-  req:reconciler-cones-5cm6: 907ec400e704e183
-  req:reconciler-fan-out-qsfk: c33b3ee42acd36cf

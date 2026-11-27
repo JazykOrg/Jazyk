@@ -5,6 +5,8 @@ statement: Each level may have authored diagrams. Opening an entity, including b
 entities:
 - ent:containment-level
 - ent:diagram
+- ent:jazyk
+- ent:entity
 sources:
 - doc: docs/compiler/concepts/levels.md
   section: /levels
@@ -18,3 +20,6 @@ sources:
     Each level can have authored diagrams.
     Opening a diagram member shows the level below it
     ([drill-down](./concepts/levels.md#drill-down)).
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Entities nest in one containment tree, levels may have authored diagrams, and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:abstract-entity-gate-bwax
-statement: A caps split meets each crossed soft threshold or effective node bump. A partial split can commit without resolving over-limit work.
+statement: A requirement-count caps split meets the effective soft limit on the requirements the entity leads. A partial split can commit while over-limit work remains open.
 entities:
 - ent:entity
 sources:

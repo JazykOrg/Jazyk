@@ -2053,3 +2053,7 @@ Reviewed MCP Server and Reconciler in a named scope staged alongside the disjoin
 ### Generation 1093
 
 Merged the corrected overview into the matching renderer contract, preserving exact sources, cache checks, authored view input and the absence of separate diagram elements. Absorbed the narrow criterion-reason requirement into the complete Bind trigger without changing its statement. The obsolete narrow Statement exclusion cleared because the keeper already names Statement directly. Verified both redirects, 26 dependent judgment expiries and all 16,789 surviving pair shards.
+
+### Generation 1094
+
+Limited the caps gate statement to the led-requirements count named in its exact source. The original requirement, ordered source and entity roles are retained. Exactly 10 dependent pair decisions expired. The distinct machine-state structural gate gap was reported to the Feedback agent.

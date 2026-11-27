@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-32zv~req:tools-grouping-tools-c65n
+verdict: consistent
+statements:
+  req:statements-declarative-prose-32zv: 1c90815ccc4b2f4c
+  req:tools-grouping-tools-c65n: fc63b2112026ce5d

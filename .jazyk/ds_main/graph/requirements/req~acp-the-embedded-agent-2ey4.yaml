@@ -5,6 +5,7 @@ statement: Client-injected MCP tools have unique names per session. Collisions r
 entities:
 - ent:acp-agent
 - ent:mcp-server
+- ent:session
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent

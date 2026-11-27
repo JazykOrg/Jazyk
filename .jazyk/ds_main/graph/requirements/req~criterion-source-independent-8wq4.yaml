@@ -5,6 +5,7 @@ statement: Merging requirements reparents criteria to the survivor and invalidat
 entities:
 - ent:criterion
 - ent:requirement
+- ent:statement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/source-independent-obligation-hashes

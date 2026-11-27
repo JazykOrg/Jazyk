@@ -4,6 +4,7 @@ id: req:criterion-what-a-good-criterion-61ja
 statement: A criterion that repeats any requirement statement is rejected as criterion-restates. Criteria avoid naming implementation functions, tables or files.
 entities:
 - ent:criterion
+- ent:statement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/what-a-good-criterion-is

@@ -5,6 +5,7 @@ statement: Moving a requirement source preserves its statement hash and criteria
 entities:
 - ent:criterion
 - ent:requirement
+- ent:statement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/source-independent-obligation-hashes

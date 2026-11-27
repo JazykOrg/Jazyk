@@ -4,6 +4,8 @@ id: ent:session
 name: Session
 not_about:
 - req:abstract-entity-what-the-model-exev
+- req:abstract-entity-when-it-derives-935d
+- req:abstract-entity-wwtt
 - req:acp-claude-code-b1h0
 - req:acp-claude-transcript-forwarding-jjwy
 - req:acp-mirroring-into-ides-7dvg

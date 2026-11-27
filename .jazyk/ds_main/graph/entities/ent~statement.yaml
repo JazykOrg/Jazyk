@@ -11,6 +11,8 @@ not_about:
 - req:bind-when-binding-runs-ycmx
 - req:compilation-checks-asxt
 - req:consolidate-requirements-z778
+- req:criterion-identity-djq8
+- req:declare-edges-created-when-27v9
 parent: ent:requirement
 mentions:
 - doc: docs/compiler/concepts/statements.md

@@ -4,6 +4,7 @@ id: req:criterion-lifecycle-j9zs
 statement: Requirement deletion removes its criteria, while statement edits mark derived criteria stale and leave quoted criteria anchored to their source.
 entities:
 - ent:criterion
+- ent:statement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/lifecycle

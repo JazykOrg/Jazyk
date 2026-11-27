@@ -5,6 +5,7 @@ statement: Benchmark, native generation and external MCP share binding contract.
 entities:
 - ent:binding
 - ent:benchmark
+- ent:generation
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/what-the-model-sees

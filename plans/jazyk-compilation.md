@@ -2765,3 +2765,7 @@ Recorded 15 g1271-b1271-2-ready-wave judgments against 15 exact requirements. Ve
 ### Generation 1273
 
 Recorded 2 g1272-b1272-2-ready-wave judgments against 3 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.97 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1274
+
+Reviewed ent:document-set, ent:documentation, ent:generation after reconciling the documentation selection clauses. Added 8 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 1 verified historical notice(s).

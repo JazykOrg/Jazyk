@@ -5,6 +5,7 @@ statement: Binding runs during generation or explicitly on existing source. A re
 entities:
 - ent:binding
 - ent:requirement
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding

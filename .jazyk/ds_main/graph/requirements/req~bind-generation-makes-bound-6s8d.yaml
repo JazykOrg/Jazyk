@@ -5,6 +5,7 @@ statement: Binding owns the tests and generation owns the product. An entity owe
 entities:
 - ent:binding
 - ent:entity
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/generation-makes-bound-tests-pass

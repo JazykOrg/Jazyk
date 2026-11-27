@@ -4,6 +4,7 @@ id: req:bind-the-bind-goal-qy56
 statement: The first binding decides the medium when none is recorded. Diverging test commands warn or reset a medium before any generation has landed.
 entities:
 - ent:binding
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-bind-goal

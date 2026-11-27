@@ -4,6 +4,7 @@ id: req:bind-generation-makes-bound-7kp3
 statement: Generated implementation conforms to the bound tests. If a test needs changing to pass, generation reports the need to re-bind.
 entities:
 - ent:binding
+- ent:generation
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/generation-makes-bound-tests-pass

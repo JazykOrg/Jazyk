@@ -5,6 +5,7 @@ statement: The project root is the deliverable, with generated output beside .ja
 entities:
 - ent:document-set
 - ent:jazyk
+- ent:documentation
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/generation

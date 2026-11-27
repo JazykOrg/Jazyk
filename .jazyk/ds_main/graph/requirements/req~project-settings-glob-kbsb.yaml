@@ -5,6 +5,7 @@ statement: A document set's ordered docs patterns select eligible documentation 
 entities:
 - ent:document-set
 - ent:jazyk
+- ent:documentation
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/docs/glob

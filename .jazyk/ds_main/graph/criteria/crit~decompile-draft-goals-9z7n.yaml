@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-draft-goals-9z7n
+requirement: req:decompile-draft-goals-9j99
+statement: A draft for an implementation with one reproducible bug describes the observed behavior, including the bug. The resulting proposed prose remains available for human review before it becomes intended product behavior.
+kind: quality
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    - Behavior is not requirement. A draft states what the code does; whether that is what
+      the code should do is the author's call at [ratification](#ratification). A bug
+      described faithfully is a correct draft.

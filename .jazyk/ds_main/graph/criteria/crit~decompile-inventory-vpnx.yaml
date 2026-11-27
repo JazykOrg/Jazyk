@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-inventory-vpnx
+requirement: req:decompile-inventory-b2jx
+statement: An inventory fixture with TEST, spec and implementation paths marks the first two as tests, orders them ahead of ordinary source and includes bounded excerpts for readable files while retaining their relative paths.
+kind: boundary
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/inventory
+  quote: |-
+    their top-level directory, with `.` for root-level files. Each inventory entry
+    shows the path, a test flag, and a bounded content excerpt when available. Paths
+    containing `test` or `spec`, ignoring case, receive the flag and sort first.

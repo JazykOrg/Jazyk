@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-hints-9362
+requirement: req:ratify-hints-2p5g
+statement: Open a Ratify preview for a supported derived fact. It shows the proposed sentence and destination, supporting provenance and choices to accept or retract.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/hints
+  quote: 'Rendered for the human, on the goal card and in `jazyk explain`: - The proposed sentence, its target document and section, and the docsgen page that carries the proposal. - For a derived fact: the upstream facts (`from`) and the session''s reasoning. - For a decree: the author, the time, and the note. - The two ways out: accept (`Apply:` the edit) or retract.'

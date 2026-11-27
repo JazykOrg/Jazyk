@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-scope-and-iteration-fbrh
+requirement: req:decompile-scope-and-iteration-d3ba
+statement: With two intended source scopes, drafting and binding only the first leaves the second visible in progress. Completing both clears the unclaimed files in the intended set.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/scope-and-iteration
+  quote: |-
+    Repeating until the report is empty documents the whole project; stopping
+    early documents a subsystem. Progress is visible as a number either way.

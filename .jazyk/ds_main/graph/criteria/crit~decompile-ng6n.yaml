@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-ng6n
+requirement: req:decompile-tnkf
+statement: Submit prose describing an observed code fixture. Normal compilation extracts its statements as requirement facts with exact quotes in the submitted file.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation
+  quote: |-
+    Decompilation goes from code to prose: a project that has documentation for none or
+    part of its code gains documents describing what the code does. It produces
+    documentation files, never graph mutations. Every fact in the graph carries one
+    provenance: a verbatim quote from a document, or a derived or decreed fact carrying a
+    ratification proposal toward one ([provenance](../compiler/model.md#provenance)), so
+    extracting requirements from code directly into the graph would create a second source
+    of truth. Instead, decompilation writes prose, and the normal
+    [compile](../compiler/compiler.md) runs on it. Code is evidence; the docs remain the
+    source.

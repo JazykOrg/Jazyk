@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-ratification-fqar
+requirement: req:decompile-ratification-71yb
+statement: An untouched drafted statement reconciles to ordinary quote provenance with its draft source. The document has its review diagnostic, independent of any derived-fact ratification proposal.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/ratification
+  quote: |-
+    This is
+    distinct from the ratification of graph facts: a drafted document is prose already, so
+    its facts enter the graph with quote provenance and need no
+    [ratification proposal](./docsgen.md#ratification-proposals).

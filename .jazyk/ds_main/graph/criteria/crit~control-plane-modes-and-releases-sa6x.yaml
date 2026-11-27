@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-sa6x
+requirement: req:control-plane-modes-and-releases-tz69
+statement: Before explicit approval, a decompile scope is gated outside the compile board. After approval, submitting that scope’s draft consumes only its approval and persists the remaining scopes.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: Decompile drafts stay outside the board and are gated until `released.decompile` names their scope. `jazyk decompile` and the GUI's decompile action record it; a submitted draft covering a scope consumes it ([decompilation](../consumers/decompile.md#triggering)).

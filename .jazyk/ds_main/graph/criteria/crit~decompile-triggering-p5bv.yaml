@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-triggering-p5bv
+requirement: req:decompile-triggering-katg
+statement: An edit or automatic watcher without explicit decompile release launches no draft session. Approving one named scope makes only that scope eligible for a model-backed drafting run.
+kind: negative
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    Decompilation spends model budget on every draft, so it never runs on save and has no
+    auto mode. `draft-document` goals derive from the unclaimed report but are always
+    gated until a decompile release names their scope:

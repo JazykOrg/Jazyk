@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-2q6h
+requirement: req:place-anchors-ynx8
+statement: Derive alignment work for multiple uncertain anchors in one document. The board lists a single mandatory tier-zero placement goal for that document.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal
+  quote: |-
+    Class: compile. Mandatory. Readiness tier 0.
+    - Unit: one document. Goal id `g:place-anchors:<doc path>`, e.g.
+      `g:place-anchors:docs/orders.md`.
+    - Skill: none. The contract paragraph carries the whole rule.

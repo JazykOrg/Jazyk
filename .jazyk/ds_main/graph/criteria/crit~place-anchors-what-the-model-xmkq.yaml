@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-what-the-model-xmkq
+requirement: req:place-anchors-what-the-model-74p9
+statement: Inspect the placement instructions for an exact candidate and a candidate whose wording changes meaning. They direct preservation of exact identity and reevaluation of the changed case.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+    agent contract, the project block, the goals block, the loaded set. The goal block
+    carries the contract paragraph from
+    [`prompts/goals/place-anchors.md`](./prompts/goals/place-anchors.md): read the section changes
+    first; decide exactly one outcome per proposal; place as-is when the same statement is
+    made in a place that still governs the same subject; re-evaluate when the wording, the
+    scope, or the surrounding section changed what it means; orphan when no candidate makes
+    the statement any more; prefer placing over orphaning, and re-evaluating over placing
+    as-is when in doubt about meaning; a candidate that differs only in spelling,
+    punctuation, formatting, or list position means the same thing; write nothing else.
+    Then the change in one line, the gate in one line, and the hints. No skill is active
+    unless the batch holds another kind.

@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-ttsr
+requirement: req:place-anchors-hdff
+statement: Place an uncertain requirement anchor and request reevaluation. The placement changes only its provenance location and leaves semantic revision to extraction.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal
+  quote: |-
+    `place-anchors` decides where the anchors that [alignment](../alignment.md#anchor-relocation)
+    could not place with certainty belong in one document. An anchor is a requirement's
+    `source` quote or an entity mention. The deterministic pass applies exact moves by
+    itself and leaves the rest as proposals
+    ([what applies and what is proposed](../alignment.md#what-applies-and-what-is-proposed));
+    this goal spends judgment on exactly those. For each proposal the session compares the
+    anchor's previous location and wording with the candidate sections and either places
+    the anchor as it stands, places it and marks it for re-evaluation, or leaves it
+    homeless. The session writes no entities, no requirements, no coverage, and no
+    diagnostics: it moves provenance and sets a flag, and the
+    [`reconcile-section`](./reconcile-section.md) goals that follow do the rest.

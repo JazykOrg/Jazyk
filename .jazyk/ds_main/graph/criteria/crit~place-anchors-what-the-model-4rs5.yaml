@@ -1,0 +1,45 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-what-the-model-4rs5
+requirement: req:place-anchors-what-the-model-2yrb
+statement: Preview a placement with more candidate context than fits. The assembled opening shows alignment evidence and ranked stubs within its excerpt budget.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/what-the-model-sees
+  quote: |-
+    The initially loaded set holds `alignment:<document>` in full, followed by
+    candidate section stubs. The alignment item is also available through `load`.
+    Its budgeted body holds:
+
+    - The section changes block: every operation the deterministic pass computed for the
+      document and for the old sections whose anchors it holds, so the model knows whether
+      it is looking at a rename, a move, a split, or a merge before it reads a quote.
+    - The proposals, one item per anchor: the requirement's `statement` or the entity's
+      name, the previous location and the stored quote with its old excerpt, and the
+      candidates in descending similarity, capped at three per anchor, each with its
+      section reference, title, similarity, whether the quote locates, the `nearest` text
+      when it does not, and an excerpt of up to three lines of context on each side. An
+      over-budget excerpt truncates with a `read_section` pointer
+      ([policy](../context.md#policy)).
+    - The candidate sections as stubs, loadable by handle.
+
+    E.g.:
+
+    ```
+    ## Goals
+    - [g:place-anchors:docs/orders.md] mandatory
+      [contract paragraph]
+      Change: 3 proposals (1 edited, 1 split, 1 deleted), aligned in g412.
+      Gate: every proposal decided.
+      Hints: req:orders-6 quote locates in candidate 1; ent:hold mention: 2 candidates;
+      load docs/orders.md#/orders/expiry
+
+    ## Loaded (6.1k of 24k chars)
+    - alignment:docs/orders.md   3 proposals, 3 section changes
+    - docs/orders.md#/orders/expiry   stub   [loadable: h:docs/orders.md#/orders/expiry:body]
+    Skills: none active; extraction, judgment, flow-views, structural-views, abstraction, conformance (load_skill)
+    ```
+
+    `jazyk preview <goal>` renders the prompt before it is spent
+    ([preview](../sessions.md#preview)).

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-the-self-check-hy84
+requirement: req:decompile-the-self-check-wjre
+statement: A newly extracted draft obligation starts unbound. Its subsequent binding points at the original implementation and checks the extracted behavior against that implementation.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/the-self-check
+  quote: |-
+    A draft that compiles produces requirements, and every one arrives unbound, so the
+    [bind goals](./bind.md#when-binding-runs) run against the very code the draft
+    describes. The expected outcome is `verified` across the board: the code satisfies
+    statements extracted from the code.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-obligation-locations-syh7
+requirement: req:decompile-obligation-locations-vycb
+statement: Reconciling a new draft that restates a saved obligation retains the existing requirement ID and attaches the new exact quote with its draft section instead of creating another obligation.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/obligation-locations
+  quote: |-
+    Draft submission saves the proposed prose. Reconciliation searches for existing
+    obligations and attaches equivalent draft quotes as additional source locations.

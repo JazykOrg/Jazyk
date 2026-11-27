@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-created-when-7hyj
+requirement: req:place-anchors-created-when-hzp3
+statement: Inspect a placement goal for a newly observed document edit. Its cause points to the initial edit journal, and successful placement records the aligned source tree for subsequent ingest.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/created-when
+  quote: |-
+    `cause` is the build's `edit` journal entry that first saw the document change, when
+    this machine's journal holds one ([goal derivation](../reconciler.md#goal-derivation)).
+    The document edit behind it is one of the [edit paths](../compilation.md#edit-paths).
+    One goal per document, whatever the proposal count: the proposals of one document are
+    decided together because the section changes block that explains them is one
+    computation. The commit that resolves the goal rewrites the document's tree in
+    `sources/` to its new shape, each section under its new reference with its old text,
+    so no proposal remains and the edits inside the sections still derive
+    [`reconcile-section`](./reconcile-section.md). A document that gains proposals again on
+    a later edit derives the goal again.

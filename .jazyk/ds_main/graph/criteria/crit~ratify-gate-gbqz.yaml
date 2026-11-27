@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-gate-gbqz
+requirement: req:ratify-gate-vpxa
+statement: Attempt to close a pending Ratify without a locating quote in a live section or deleting the fact. It remains pending; missing proposal support draws an unjustified-fact finding.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/gate
+  quote: 'The fact''s provenance is `quote` (the accepted or hand-written sentence locates verbatim in a live section), or the fact is gone. Nothing else closes it. The deterministic checks agree: a `derived` or `decree` fact without an open proposal is an `unjustified-fact` diagnostic ([checks](../compilation.md#checks)), and the open `ratify` goal with its proposal is what keeps such a fact justified meanwhile.'

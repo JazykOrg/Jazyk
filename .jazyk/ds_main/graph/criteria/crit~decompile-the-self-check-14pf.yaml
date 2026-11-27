@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-the-self-check-14pf
+requirement: req:decompile-the-self-check-35bc
+statement: A decompiled statement contradicted by the original implementation’s evidence records a failing binding and identifies the draft discrepancy without manufacturing an implementation change.
+kind: negative
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/the-self-check
+  quote: |-
+    Any `failing` binding on a decompiled requirement
+    means the draft misdescribed the code (or found flaky behavior), and it surfaces as a
+    diagnostic on the draft, not as generation work. Decompilation ships with its own lie
+    detector.

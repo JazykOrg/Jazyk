@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-triggering-mtmt
+requirement: req:decompile-triggering-qekq
+statement: After approving two decompile scopes, control.yaml lists both under released.decompile. Successful submission for the first removes its entry and retains the second.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/triggering
+  quote: |-
+    - `released.decompile` in `control.yaml` holds the approved scopes; a submitted draft
+      covering a scope consumes it. See
+      [the control plane](../compiler/control-plane.md).

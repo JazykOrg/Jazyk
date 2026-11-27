@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-s4yn
+requirement: req:decompile-4t6x
+statement: An unclaimed source scope derives a separate draft task after explicit approval. It does not add a compile-board goal or change its convergence verdict.
+kind: positive
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation
+  quote: |-
+    Decompilation stays outside the goal board: its work derives from the unclaimed report
+    and a release, never from the dirty set, and it never counts toward convergence.

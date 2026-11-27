@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-inventory-9wjq
+requirement: req:decompile-inventory-2pfz
+statement: Review the drafting evidence for a module with both test and implementation files. The draft identifies public interfaces and entry points from inspected files and cites direct tests for behaviors they exercise.
+kind: quality
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/inventory
+  quote: |-
+    The drafting session inspects the inventory and source files for module boundaries,
+    public interfaces, and entry points. Test names and their assertions supply the
+    primary evidence of observed behavior.

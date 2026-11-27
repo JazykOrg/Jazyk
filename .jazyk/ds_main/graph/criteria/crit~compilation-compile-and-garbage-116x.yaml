@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-116x
+requirement: req:compilation-compile-and-garbage-fyej
+statement: Edit current document prose and inspect the resulting changed obligation before settling it. The open mandatory compile work keeps reconciliation from being reported complete.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: 'Compile goals bring the graph in line with the documents: dirty sections, changed statements needing re-judgment, dangling references, instance conformance, stale ledger rows. They are mandatory.'

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-ratification-6fhw
+requirement: req:decompile-ratification-rgs2
+statement: An unedited compiled draft whose content hash matches its recorded submission has the info-level unratified diagnostic. An authored edit changes the hash and the next reconciliation clears that diagnostic.
+kind: boundary
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/ratification
+  quote: |-
+    A decompiled statement is provisional until a human accepts it. The compiler attaches
+    an `unratified` [diagnostic](../compiler/model/diagnostic.md) (info severity) to every
+    document whose current content hash still equals its drafted hash: nobody has touched
+    it since the machine wrote it. Editing the document, even to accept it with a
+    one-line change, moves the hash and clears the diagnostic. The document is the review
+    surface, and reviewing it is editing it, the same loop as everything else.

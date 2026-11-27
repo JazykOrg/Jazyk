@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decompile-draft-goals-m67n
+requirement: req:decompile-draft-goals-zx58
+statement: The drafted document follows repository prose and heading style and each extracted behavior states an observable condition or result from the underlying implementation.
+kind: quality
+source:
+  doc: docs/consumers/decompile.md
+  section: /decompilation/draft-goals
+  quote: |-
+    - Write prose sections stating the obligations the code observably carries, in the
+      project's documentation voice. Statements must be extractable: the draft is compiler
+      input like any other document ([statements](../compiler/concepts/statements.md)).

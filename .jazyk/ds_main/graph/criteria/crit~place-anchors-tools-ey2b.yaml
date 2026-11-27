@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-tools-ey2b
+requirement: req:place-anchors-tools-kqa5
+statement: Move a source with a locating replacement quote and set reevaluate. The exact quote is stored at the named section and remains flagged for semantic review.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/tools
+  quote: |-
+    The `place-anchors` toolset ([toolsets](../tools.md#toolsets)):
+
+    - The [read tools](../tools.md#read-tools): `load`, `expand`, `unload`, `graph_status`,
+      `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`.
+    - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
+      `load_skill`, `done`.
+    - `place_anchor({id, section, quote?, reevaluate})`: moves the anchor to `section`. A
+      `quote` must locate there and becomes the stored quote; without one the stored quote
+      stays. An entity listed with several mentions is decided once; all of them move.
+      `reevaluate: true` records pending reevaluation so the target `reconcile-section`
+      goal re-reads the anchor. An unlocatable stored quote also makes the anchor stale.

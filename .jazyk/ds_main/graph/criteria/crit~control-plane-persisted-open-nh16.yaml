@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-persisted-open-nh16
+requirement: req:control-plane-persisted-open-7smg
+statement: Immediately after a successful mutation reply, recover the accepted stage from a fresh serving with its current receipt and verify the mutation exists before any checkpoint. Static inspection places the TTL and refresh interval in limits.rs.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Every accepted mutation is saved before the tool replies. TTL and heartbeat values belong in `limits.rs`.

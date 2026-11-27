@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-workers-and-open-rbfe
+requirement: req:control-plane-workers-and-open-4a76
+statement: Native graph publication acquires local/.lock, and native open-work receipt checks and updates use local/.open.lock. A second graph publication observes the shared commit lock even when its work ID differs.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '- The store''s commit lock (`local/.lock`) serializes graph changeset publication ([concurrency](./graph.md#concurrency)). Native `local/.open.lock` separately serializes persisted open-work receipt checks and updates.'

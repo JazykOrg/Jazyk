@@ -5,6 +5,7 @@ statement: Same-place rename journals anchor movement automatically and reopens 
 entities:
 - ent:reconciler
 - ent:graph-store
+- ent:section
 sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed

@@ -5,6 +5,7 @@ statement: Alignment uses stored sources and fresh parses globally. Unchanged do
 entities:
 - ent:parser
 - ent:graph-store
+- ent:section
 sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass

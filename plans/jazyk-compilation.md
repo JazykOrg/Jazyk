@@ -2921,3 +2921,7 @@ Reconciled `docs/compiler/tools.md#/tools/goal-tools`, `docs/compiler/tools.md#/
 ### Generation 1315
 
 Reviewed ent:compile-goal, ent:compiler, ent:diagnostic, ent:entity after reconciling proposal targeting and diagnostic lifecycles. Added 0 exact secondary roles and recorded 6 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1316
+
+Reviewed ent:mcp-server, ent:section after reconciling proposal targeting and diagnostic lifecycles. Added 3 exact secondary roles and recorded 3 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

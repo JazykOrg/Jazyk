@@ -2477,3 +2477,7 @@ Consolidated two Document Set restatements with revised keeper statements and or
 ### Split-view navigation after generation 1198
 
 The current renderer and the pinned compiler link a collapsed entity to its entity card. The card’s `Inside` section shows the authored level diagram when it exists. Aligned three passages with that route. Kept the semantic collapse relationship, subview creation, and separate overview navigation. The authored goal gate remains intact. The embedded prompt wording and actual gate coverage were reported separately to the Feedback agent. The four existing requirement sources will be refreshed without replacing their IDs.
+
+### Generation 1200
+
+Synchronized the corrected split-view guide through Jazyk. Only the Split View source record changed. The three revised passages await same-section anchor placement.

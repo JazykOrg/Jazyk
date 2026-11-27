@@ -173,8 +173,9 @@ sections:
 
       - Through `collapse`, the structural way: the parent collapses an entity, and the
         sub-view is the view of the same kind whose `query.parent` is that entity or whose
-        members are all its descendants. The rendered collapsed node carries a link to the
-        sub-view's picture ([lifting and collapse](../diagrams.md#lifting-and-collapse)).
+        members are all its descendants. The rendered collapsed node links to the entity
+        card. The card's `Inside` section shows the authored diagram for that level when one
+        exists ([lifting and collapse](../diagrams.md#lifting-and-collapse)).
       - Through an `overview`, the flow way: the flow is split by phase into sub-views (a
         sequence view per phase, and a use-case view per phase for the use-case twin), and an
         `overview` view with the parent's title lists one member per phase in phase order. The
@@ -190,7 +191,7 @@ sections:
       list. It carries derived provenance from the parent view and its members
       ([view fields](../model/view.md#fields)); views are not ratified, since a view has no
       sentence to gain.
-    hash: c63d0d9e60e593a7
+    hash: 669198b10f73f36e
   /the-split-view-goal/gate/what-the-gate-does-not-check:
     title: What the gate does not check
     kind: heading
@@ -276,8 +277,9 @@ sections:
       - [g:split-view:view:class/commerce] optional
         This view is over a limit. Load it with its members and their relationships. Resolve
         in order, with reasoning: collapse the entities whose internals the view does not
-        need (each collapsed node links to the sub-view detailing it; create it when none
-        exists), exclude members that belong to another view with notes, then split along
+        need. Keep a linked sub-view detailing each collapsed entity and create it when absent.
+        Rendered nodes link to their entity cards, whose Inside sections show the authored
+        level diagrams when available. Exclude members that belong to another view with notes, then split along
         the structure the documents state, the parent collapsing what each sub-view details.
         Every member and every arrow survives somewhere. Never split along a structure the
         documents do not state; when there is none, fail naming the entity.
@@ -303,7 +305,7 @@ sections:
       - For a flow view: each member's statement on one line with its initiator and receiver,
         the section boundaries marked between members, and the participant set.
       - The sub-views already linked to the view, as stubs.
-    hash: 46ac3650d12b3561
+    hash: f1ab05c334e663a5
   /the-split-view-goal/what-the-model-sees/code-block-1:
     title: text
     kind: code-block
@@ -314,8 +316,9 @@ sections:
       - [g:split-view:view:class/commerce] optional
         This view is over a limit. Load it with its members and their relationships. Resolve
         in order, with reasoning: collapse the entities whose internals the view does not
-        need (each collapsed node links to the sub-view detailing it; create it when none
-        exists), exclude members that belong to another view with notes, then split along
+        need. Keep a linked sub-view detailing each collapsed entity and create it when absent.
+        Rendered nodes link to their entity cards, whose Inside sections show the authored
+        level diagrams when available. Exclude members that belong to another view with notes, then split along
         the structure the documents state, the parent collapsing what each sub-view details.
         Every member and every arrow survives somewhere. Never split along a structure the
         documents do not state; when there is none, fail naming the entity.
@@ -324,7 +327,7 @@ sections:
         Hints: load view:class/commerce; collapse ent:order-service (9 descendants hidden,
         14 arrows lifted); skill structural-views.
       ```
-    hash: ed7c92fedeef14b3
+    hash: 03d1e3483d037a54
   /the-split-view-goal/what-the-model-sees/resolving-in-order:
     title: Resolving in order
     kind: heading
@@ -336,8 +339,9 @@ sections:
       - Collapse first. In a structural view, `update_view` `collapse` on the entities whose
         internals the view does not need: a service in a system view, a chapter in a book
         view, a department in a company view. The hidden subtree's relationships lift to the
-        collapsed node, and the node links to the sub-view detailing it, created with
-        `upsert_view` when none exists.
+        collapsed node. Keep a linked sub-view detailing the entity. Create it with
+        `upsert_view` when absent. The rendered node links to the entity card, whose `Inside`
+        section shows the authored diagram for that level when one exists.
       - Then exclude members that belong to another view, with notes naming it.
       - Then split along the structure the documents state. Structural: one sub-view per child
         container, per scope, or per stereotype (the actors and interfaces in one component
@@ -349,7 +353,7 @@ sections:
       - Never hide an entity to hide an arrow. An arrow that looks wrong is a statement that
         looks wrong: read the contributing requirements (the arrow's justification) and leave
         the finding to the statement's judgment goals.
-    hash: a7a4e607dd0aa1d7
+    hash: ac8ab6eb50b11944
 coverage:
   /the-split-view-goal:
     state: covered
@@ -371,10 +375,6 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented split-view goal contract this section defines.
     claimedBy: g388
-  /the-split-view-goal/gate/linking-sub-views:
-    state: covered
-    note: Quoted requirements capture the documented split-view goal contract this section defines.
-    claimedBy: g388
   /the-split-view-goal/gate/what-the-gate-does-not-check:
     state: covered
     note: Quoted requirements capture the documented split-view goal contract this section defines.
@@ -384,14 +384,6 @@ coverage:
     note: Quoted requirements capture the documented split-view goal contract this section defines.
     claimedBy: g393
   /the-split-view-goal/tools:
-    state: covered
-    note: Quoted requirements capture the documented split-view goal contract this section defines.
-    claimedBy: g395
-  /the-split-view-goal/what-the-model-sees:
-    state: covered
-    note: The exact source quotes preserve the existing prompt contract and point to its current payload.
-    claimedBy: g866
-  /the-split-view-goal/what-the-model-sees/resolving-in-order:
     state: covered
     note: Quoted requirements capture the documented split-view goal contract this section defines.
     claimedBy: g395

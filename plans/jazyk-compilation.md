@@ -2557,3 +2557,7 @@ Recorded 8 g1217-ready-wave judgments against 9 exact requirements. Verified the
 ### Generation 1219
 
 Confirmed Document Set and Graph Store after the layout source consolidation. Audited their shared and independent requirement sets and exact anchors, including the persisted identity boundary. Both definitions still fit. The historical concurrent commit notice remains informative. Only the two review shards changed.
+
+### Generation 1220
+
+Recorded 8 g1219-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.09 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

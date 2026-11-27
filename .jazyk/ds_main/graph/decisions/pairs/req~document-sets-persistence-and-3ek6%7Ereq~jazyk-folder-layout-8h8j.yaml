@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-persistence-and-3ek6~req:jazyk-folder-layout-8h8j
+verdict: consistent
+statements:
+  req:document-sets-persistence-and-3ek6: 27ab1b5b31685332
+  req:jazyk-folder-layout-8h8j: e76d88ea27cfda24

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-layout-8h8j~req:project-settings-generation-gnat
+verdict: consistent
+statements:
+  req:jazyk-folder-layout-8h8j: e76d88ea27cfda24
+  req:project-settings-generation-gnat: b494e5fc34d7d6ef

@@ -2757,3 +2757,7 @@ Reconciled `docs/consumers/gen.md#/generation/the-deliverable` under the exact e
 ### Generation 1271
 
 Reconciled `docs/compiler/project-settings.md#/project-settings/docs/glob`, `docs/compiler/project-settings.md#/project-settings/generation` under their existing source IDs. The exact sourced clause records document selection by the document set patterns and preserves the separate generation scope and metadata rules. Verified every source disposition and precise dependent decision changes.
+
+### Generation 1272
+
+Recorded 15 g1271-b1271-2-ready-wave judgments against 15 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.82 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

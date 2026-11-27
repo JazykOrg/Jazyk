@@ -4,6 +4,7 @@ id: req:mcp-toolsets-fhc4
 statement: Parent generation and binding gates read the current source selection. Matcher repairs preserve admitted settings for identity and completed groups, while current settings govern execution and file authorization.
 entities:
 - ent:mcp-server
+- ent:binding
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

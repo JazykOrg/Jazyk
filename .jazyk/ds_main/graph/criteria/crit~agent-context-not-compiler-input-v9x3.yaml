@@ -1,7 +1,7 @@
 # Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:agent-context-not-compiler-input-v9x3
-requirement: req:agent-context-not-compiler-input-5e3n
+requirement: req:document-sets-project-2j37
 statement: An instruction file exists and a document set selects Markdown by wildcard. Inspect selection before and after adding the literal filename. The wildcard alone omits the instruction file; the literal entry includes it.
 given: An instruction file exists and a document set selects Markdown by wildcard.
 when: Inspect selection before and after adding the literal filename.

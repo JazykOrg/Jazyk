@@ -18,6 +18,9 @@ not_about:
 - req:cli-jazyk-test-5e9x
 - req:compilation-review-and-author-pw2j
 - req:context-axes-bzy5
+- req:context-axes-ce6k
+- req:context-tools-7et7
+- req:criterion-fields-93yh
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

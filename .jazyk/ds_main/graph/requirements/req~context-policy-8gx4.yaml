@@ -4,6 +4,7 @@ id: req:context-policy-8gx4
 statement: Requirement loads present statement, entities, edges, transition, origins, relationship contributions and views.
 entities:
 - ent:loaded-set
+- ent:requirement
 sources:
 - doc: docs/compiler/context.md
   section: /context/policy

@@ -5,6 +5,7 @@ statement: Changing a requirement statement makes its derived criteria stale for
 entities:
 - ent:criterion
 - ent:statement
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/fields

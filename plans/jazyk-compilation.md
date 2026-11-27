@@ -2853,3 +2853,7 @@ Placed 4 exact updated quote anchor(s) in `docs/main.md` under their existing ID
 ### Generation 1297
 
 Reconciled `docs/main.md#/jazyk/how-it-works` under their existing source IDs. The exact paragraph identifies the four authored graph kinds. The verbatim source rule applies to prose-backed requirements and coexists with derived and decreed provenance. Verified every source disposition and precise dependent decision changes.
+
+### Generation 1298
+
+Consolidated two exact overview restatements. Kept the three compiler findings under their specific diagnostics requirement. Kept the free-form statement and the provenance-qualified verbatim source storage rule under the detailed Statements requirement. Preserved both exact quotes and all evidenced roles for each survivor. Verified the three other refreshed overview requirements, fourteen dependent old decisions expired, and the existing criteria, diagram decisions, and ledger were unchanged.

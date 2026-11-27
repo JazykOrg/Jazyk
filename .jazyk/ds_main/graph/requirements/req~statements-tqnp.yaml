@@ -1,11 +1,16 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:statements-tqnp
-statement: A requirement stores its statement and verbatim supporting passages in sources.
+statement: A requirement stores a free-form obligation in its statement field. For a requirement extracted from prose, sources keeps each supporting passage verbatim.
 entities:
 - ent:requirement
 - ent:statement
+- ent:semantic-graph
+- ent:jazyk
 sources:
 - doc: docs/compiler/concepts/statements.md
   section: /statements
   quote: The requirement stores it in its `statement` field and keeps each supporting passage verbatim in its `sources` (see [fields](../model/requirement.md#fields)).
+- doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), with verbatim quotes for obligations extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'

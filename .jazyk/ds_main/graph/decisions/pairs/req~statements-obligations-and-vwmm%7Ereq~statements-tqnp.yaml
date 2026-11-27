@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:statements-obligations-and-vwmm~req:statements-tqnp
-verdict: consistent
-statements:
-  req:statements-obligations-and-vwmm: af14e84e9a8dd838
-  req:statements-tqnp: 7d212fb90f4c03ba

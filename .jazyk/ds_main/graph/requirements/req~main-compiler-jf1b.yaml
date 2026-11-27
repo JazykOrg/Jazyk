@@ -5,7 +5,11 @@ statement: The compiler reports ambiguity, open-endedness, and contradictions as
 entities:
 - ent:compiler
 - ent:diagnostic
+- ent:jazyk
 sources:
 - doc: docs/main.md
   section: /jazyk/compiler
   quote: The compiler reconciles the documentation into the semantic graph, surfaces ambiguity, open-endedness, and contradictions as diagnostics along the way, and draws every view as a diagram.
+- doc: docs/main.md
+  section: /jazyk/preamble
+  quote: Rather than constraining it, we introduce a compiler that surfaces ambiguity, open-endedness, and contradictions in its usage.

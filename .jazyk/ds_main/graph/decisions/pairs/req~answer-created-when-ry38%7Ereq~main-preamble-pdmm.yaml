@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:answer-created-when-ry38~req:main-preamble-pdmm
-verdict: consistent
-statements:
-  req:answer-created-when-ry38: 1940aecaa8880ca1
-  req:main-preamble-pdmm: 209e62e1c3a46f5d

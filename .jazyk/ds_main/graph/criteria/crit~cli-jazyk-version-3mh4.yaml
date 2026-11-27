@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-version-3mh4
+requirement: req:cli-jazyk-version-9gj9
+statement: Version reports build version, commit, store and protocol; --version or -V prints only the version line. Both succeed without reading a project.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-version
+  quote: '`jazyk version [--json]` prints this build''s [version](./distribution.md#versions), its commit, the [store version](../compiler/graph.md#store-version) it reads and writes, and the [editor protocol](./protocol.md). `jazyk --version` (or `-V`) prints the version line alone, e.g. `jazyk 0.2.2+31.ge0fff82`. Both read nothing from the project and exit with 0.'

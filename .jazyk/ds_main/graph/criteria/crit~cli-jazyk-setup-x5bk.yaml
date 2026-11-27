@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-setup-x5bk
+requirement: req:cli-jazyk-setup-fqvj
+statement: Setup with an IDE selector scopes integration rows to that IDE. With no IDE specified, it checks every installed IDE and detected coding agent.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`jazyk setup [ide] [--list] [--remove NAMES]` checks, adds, and removes [agent setup](./mcp.md#agent-setup). With an IDE (any launcher IDE name, e.g. `idea`) it covers that IDE''s rows, as in [IDE agents](#ide-agents); without one, every installed IDE and every detected agent, as in [`jazyk init`](#jazyk-init).'

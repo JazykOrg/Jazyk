@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-ripple-fva5
+requirement: req:cli-jazyk-ripple-se1p
+statement: Ripple draws the generation and goal cause chain from journal entries, including resolving sessions and their justifications. Without a root it starts at the last build’s opening generation.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: '`jazyk ripple [target|generation|doc] [--back]` prints the ripple DAG rooted at a change: every generation the root led to, the goals each generation opened and the sessions that resolved them, each with its cause and its one-line justification. It is a rendering over the [journal](../compiler/graph.md#journal); nothing is stored for it. Without a root it walks the last build: the cascade rooted at the generation the build opened with, the whole-build report.'

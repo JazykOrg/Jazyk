@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-77ds
+requirement: req:cli-jazyk-status-k5ba
+statement: Status reports generated mass with no requirement ownership and its worst entity ratio, plus deliverable files not named by bindings.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'the [unattached remainder](../consumers/gen.md#the-unattached-remainder): generated mass no requirement claims, summed over the ledger, with the worst entity''s ratio, - the [unclaimed report](../consumers/bind.md#the-unclaimed-report): deliverable files no binding names,'

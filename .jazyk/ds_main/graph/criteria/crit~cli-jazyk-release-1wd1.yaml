@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-release-1wd1
+requirement: req:cli-jazyk-release-hsjv
+statement: Release exits 0 for a supported stage and 2 for a stage other than compile or generate.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-release
+  quote: Exit `0`; `2` when the stage is not `compile` or `generate`.

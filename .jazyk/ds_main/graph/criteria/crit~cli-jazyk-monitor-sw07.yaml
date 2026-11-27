@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-monitor-sw07
+requirement: req:cli-jazyk-monitor-a773
+statement: Streaming monitor stays running after its first notice and emits subsequent work notices an external agent can use through MCP.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: 'Stream: the agent runs `jazyk monitor` under its own process monitor (any harness facility that makes a background command''s output lines into events) and acts on each notice through [MCP](./mcp.md#the-work-loop). The process runs until killed.'

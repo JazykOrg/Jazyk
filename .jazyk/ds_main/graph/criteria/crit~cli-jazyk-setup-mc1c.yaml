@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-setup-mc1c
+requirement: req:cli-jazyk-setup-f5w7
+statement: Interactive bare setup checks installed and stale rows, or every row if none is set up. Enter installs selected missing or stale rows, removes deselected installed or stale rows, and reports changes.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: 'Bare, on a terminal: the checklist, each row ticked when its setup is `installed` or `stale` and labeled with its state. When nothing is set up yet every row starts ticked. Enter applies the difference: a ticked row that is `missing` or `stale` is set up, an unticked row that is `installed` or `stale` is removed. The result is one line each for what was added and what was removed.'

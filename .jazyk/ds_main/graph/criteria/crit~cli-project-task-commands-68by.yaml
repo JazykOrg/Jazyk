@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-project-task-commands-68by
+requirement: req:cli-project-task-commands-15a9
+statement: Run-status, run-log and run-cancel consume a run ID and return JSON. Their help displays usage; missing ID, excess args and unknown options exit 2.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/project-task-commands
+  quote: '`jazyk run-status <run-id>`, `jazyk run-log <run-id>`, and `jazyk run-cancel <run-id>` inspect, read, and cancel it. They print JSON and follow the [help](#help) rules: `--help` prints their usage, and a missing id, an extra argument, or an unknown option is a usage error with exit `2`.'

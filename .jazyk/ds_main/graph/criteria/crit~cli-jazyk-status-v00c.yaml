@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-v00c
+requirement: req:cli-jazyk-status-ndxs
+statement: Cost JSON includes the generation range, session categories, total and cached tokens, kind/document groups and current node-normalized cost. Unknown measured figures are null and the report exits 0.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`--costs --json` prints one JSON object with the same content: `first`, `last`, `sessions`, `measured`, `reported` (the agent-reported sessions), `unmeasured`, `tokens`, `cached` (the cached input tokens over the measured sessions, `0` when none reported any), `by_kind` and `by_document` (each a list of `{name, goals, tokens, cached, unmeasured}`, heaviest first), `requirements`, `criteria`, `per_requirement`, `per_criterion`. A figure no session measured is `null` (and `-` in the text), never `0`. Exit `0`.'

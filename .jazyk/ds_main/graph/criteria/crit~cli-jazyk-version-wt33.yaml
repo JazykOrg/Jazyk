@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-version-wt33
+requirement: req:cli-jazyk-version-nnqf
+statement: Version JSON exposes version, release, released, commitsAfter, commit, store and protocol; unknown commitsAfter is null and unknown commit is empty.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-version
+  quote: 'A release prints `jazyk 0.2.2` on the first line. `--json` prints one object: `version`, `release` (the last release), `released`, `commitsAfter` (`null` when unknown), `commit` (empty when unknown), `store`, and `protocol`.'

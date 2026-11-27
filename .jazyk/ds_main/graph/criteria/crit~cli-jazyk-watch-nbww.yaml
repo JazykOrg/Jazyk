@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-watch-nbww
+requirement: req:cli-jazyk-watch-yas6
+statement: Watch debounces native file events or polls if unavailable, and decides whether to compile based on changed matched documents rather than temporary or generated output files.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-watch
+  quote: Recompile on file change, using native file events (with a polling fallback when no watcher is available). Event bursts debounce, and a fingerprint over the matched documents decides whether a build actually runs, so editor temp files and the out directory's own writes never trigger one.

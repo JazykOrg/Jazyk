@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-ripple-37ec
+requirement: req:cli-jazyk-ripple-zvbd
+statement: When locating a node’s latest ripple, standalone check entries do not displace the last goal-bearing cascade that touched it.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'For a target (a node id): the last cascade that touched it, from the human edit at its root through the generations that followed. A cascade is rooted at an entry that carries goals (a session, an edit, a decree); an entry that only records a check run names the node without explaining it, so it is skipped when choosing the root.'

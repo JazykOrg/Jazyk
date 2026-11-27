@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-spend-058v
+requirement: req:cli-jazyk-spend-bx6e
+statement: Spend accepts either a numeric generation or a g-prefixed generation, a positive whole token count and an optional cached count no greater than total.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-spend
+  quote: '`<generation>`: the `session` entry to stamp, `g42` or `42`. - `<tokens>`: the tokens the agent''s endpoint billed for that session, input and output of every round. A whole number above zero. - `--cached N`: the input tokens among them the endpoint served from its prompt cache. At most `<tokens>`.'

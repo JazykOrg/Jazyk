@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-setup-d5dq
+requirement: req:cli-jazyk-setup-d5ry
+statement: In a Git project, setup or a build with no merge driver registers merge.jazyk.driver as jazyk merge-file %O %A %B %P.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: In a git repository, setup also registers the `jazyk` merge driver in the repository's git configuration (`merge.jazyk.driver` set to `jazyk merge-file %O %A %B %P`), which `.jazyk/.gitattributes` names for set files. Every build registers it too when it is missing. See [merging through git](../compiler/jazyk-folder.md#merging-through-git).

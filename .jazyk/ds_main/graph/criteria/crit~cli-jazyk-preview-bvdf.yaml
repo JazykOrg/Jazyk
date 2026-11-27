@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-preview-bvdf
+requirement: req:cli-jazyk-preview-dfe8
+statement: For a human-blocked answer or ratification, preview prints what the human owes and the relevant answer command instead of a session prompt. It exits 1 when no prompt is rendered and 0 when it renders one.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: '`ratify` and `answer` goals have no session; for those `preview` prints what the human owes instead of a prompt, closing with the `jazyk answer` command that lists the options. Exit codes: `0` when a prompt was rendered, `1` when nothing rendered (an empty board, an unknown goal, a target with no goal, a blocked-on-human goal); the reason prints.'

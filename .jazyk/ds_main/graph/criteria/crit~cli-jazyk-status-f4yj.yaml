@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-f4yj
+requirement: req:cli-jazyk-status-edbz
+statement: Cost groups appear in descending token cost and show goal count, tokens, cached tokens, tokens per measured goal and count with unmeasured sessions.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`by kind`: per goal kind, the goals resolved, their tokens, their cached tokens, tokens per measured goal, and the goals whose session was unmeasured. Heaviest kind first.'

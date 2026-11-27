@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-k29n
+requirement: req:cli-jazyk-status-7e0s
+statement: Scoped status displays coverage and the number of entities without interaction evidence. It groups open diagnostics by severity and counts pending ratifications separately.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: |-
+    [coverage](../compiler/compilation.md#coverage) percentage,
+    - the [interaction coverage](../consumers/gen.md#coverage-as-a-graph-query) count of
+      entities with no interaction evidence,
+    - open diagnostics by severity, ratification proposals excluded,
+    - the ratification proposals awaiting an answer, as one count, when any stand
+      ([ratification proposals](../compiler/model/diagnostic.md#ratification-proposals)),

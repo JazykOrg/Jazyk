@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-setup-wn46
+requirement: req:cli-jazyk-setup-0g3w
+statement: For guided setup removal, the command reports where to remove the integration manually. It exits 0 for success, 1 for file I/O failure, and 2 for invalid usage.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: 'A guided step is removed by hand: the line names where. Exit `0` when the command did what it asked, `1` when a file could not be read or written, `2` on a usage error.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-vn76
+requirement: req:cli-jazyk-status-0xdq
+statement: Cost summary shows the journal generation range and measured, reported, and unmeasured counts. When cache data exists it reports cached input share, counting missing cache fields as zero without changing whether the session is measured.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`cost`: the journal''s generation range, the session entries (measured, and agent-reported when any entry carries `tokensSource: agent`, see [spend](#jazyk-spend), and unmeasured), the tokens of both, and, when any entry carries `cachedTokens`, the cached input tokens with their share of the spend ([budgets](../compiler/sessions.md#budgets)). An entry without `cachedTokens` contributes no cached tokens: older entries and endpoints that report no cache read count as 0 cached, never as unmeasured.'

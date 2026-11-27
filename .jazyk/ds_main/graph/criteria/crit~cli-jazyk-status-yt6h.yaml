@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-yt6h
+requirement: req:cli-jazyk-status-zx2a
+statement: Session cost includes billed input and output and divides evenly among resolved goals, or among batch goals when none resolve.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'A `session` entry''s `tokens` is its measured spend: the tokens the endpoint billed, input and output of every round ([budgets](../compiler/sessions.md#budgets)), so the per goal, per requirement, and per criterion figures are costs, not output alone. The spend splits evenly across the goals the entry resolved (the goals of its `batch` when it resolved none).'

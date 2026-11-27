@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-g5qw
+requirement: req:cli-jazyk-status-34s3
+statement: Document cost assigns sections and nodes to their current source document, including a merge survivor or the owning requirement when relevant. A pair shares cost evenly between its sides and sourceless targets use the no-document group.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: '`by document`: per document, the goals that target it, their tokens, their cached tokens, and the unmeasured goals. A goal''s document is its target''s: - a section reference or a document path names it, - a node''s is the document its quote sits in: an entity without a quote of its own takes its first mention''s, a criterion without one takes its requirement''s, a merged node takes its survivor''s, - a pair''s share splits evenly across its two sides, and the goal counts under each side''s document, - a target with no document (a view, a scope, a derived node, a node since deleted) lands under `(no document)`.'

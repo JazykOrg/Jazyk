@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-setup-e4sv
+requirement: req:cli-jazyk-setup-0b50
+statement: Setup trust lists and trusts project MCP servers and skills, and removing trust revokes it. Setup list displays the current trust status and managed AGENTS status.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: '`jazyk setup trust`: list the project''s MCP servers and skills and record them as [trusted](./agent-context.md#trust). `--remove trust` revokes the trust. - `--list` also prints an `agents-md` line (`installed`, `missing`, `stale`, or `off`) and a `trust` line (`trusted`, `untrusted`, `changed`, or `none`).'

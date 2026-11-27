@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-project-discovery-ys3e
+requirement: req:cli-project-discovery-ew4a
+statement: After discovery, compile paths select sets that claim them and each set keeps state under its own output directory. Check and watch refuse positional paths.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/project-discovery
+  quote: 'Paths never skip discovery: the paths `jazyk compile` takes select the document sets that claim them, and `check` and `watch` take no paths. Each set''s state lives in `<root>/.jazyk/<set-id>/`.'

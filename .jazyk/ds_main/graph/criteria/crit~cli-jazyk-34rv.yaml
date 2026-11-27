@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-34rv
+requirement: req:cli-jazyk-mx3g
+statement: The launcher omits Recent when the remembered program is unavailable. A failed setup leaves the saved preference intact.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Recent is omitted if the remembered program is unavailable. A failed setup is not remembered.

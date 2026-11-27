@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-ripple-s7zh
+requirement: req:cli-jazyk-ripple-zt61
+statement: A numeric or g-prefixed generation roots ripple’s forward tree. When it is a build’s opening generation, output includes the whole-build cost totals and parked or failed reasons.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'For a generation (`g87`, or `87`): the full tree forward from it. Rooted at the generation a build opened with, this is the whole-build report: the causality DAG, the cost totals (sessions, tokens, per goal kind), and the parked and failed goals with their reasons (`parked: <goal> (<reason>)`, `failed: <goal> (<reason>)`). A generation doubles as the whole-build report this way.'

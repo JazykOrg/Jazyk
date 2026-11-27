@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-status-9sty
+requirement: req:cli-jazyk-status-248t
+statement: A session with no token field increments unmeasured rather than token spend. With no measured sessions, status reports unknown cost.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'A `session` entry without `tokens` (an external agent drove it, see the [journal](../compiler/graph.md#journal)) is unmeasured: it counts toward the sessions, the goals, and the `unmeasured` columns, never as zero tokens. The per goal, per requirement, and per criterion figures cover measured spend only, and a journal with no measured session says its spend is unknown instead of printing them.'

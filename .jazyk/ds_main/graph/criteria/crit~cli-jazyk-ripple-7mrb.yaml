@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-ripple-7mrb
+requirement: req:cli-jazyk-ripple-g8m2
+statement: Ripple prints a single resolved goal on one line. A multi-goal session instead prints a kind-and-count header and an indented line with each target and justification.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'A session that resolved one goal prints as one line, as above. A batch that resolved several prints a header naming the kinds and the count, then one line per goal with its target and its justification, indented under it:'

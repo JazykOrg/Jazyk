@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-monitor-dxy8
+requirement: req:cli-jazyk-monitor-0jsd
+statement: Monitor text lists at most five ready and three blocked goals, showing human blockers before release gating and summarizing omitted counts. The corresponding JSON notice contains every goal.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: Blocked goals print with their reason (an unanswered prompt, a ratification proposal, a gated release), so the notice says what a human owes. The text notice lists at most five ready goals and three blocked ones, the goals blocked on a human before the gated ones, and counts the rest (`... and N more ready`, `... and N more blocked`); the JSON notice carries every goal.

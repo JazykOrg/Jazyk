@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-monitor-4atk
+requirement: req:cli-jazyk-monitor-w9vm
+statement: Manual-mode monitor describes a gated goal as awaiting release and wakes again when its release lands. Watch connects the same trigger to the internal build loop.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-monitor
+  quote: '`watch` is the same trigger wired to the internal loop instead; the notice an agent reads is the goal batch the internal loop would run. In `manual` [mode](../compiler/control-plane.md#modes-and-releases), gated goals print as "awaiting release" instead of prompting the agent to begin, and the notice fires again when the release lands. `--once` waits for a goal that is actually claimable, so a released click is what makes it exit.'

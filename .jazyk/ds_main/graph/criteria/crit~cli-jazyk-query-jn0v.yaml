@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-query-jn0v
+requirement: req:cli-jazyk-query-1h2g
+statement: CLI query uses graph search and returns one human-readable line or JSON object per matching result. It exits 0 with matches and 1 when none match.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-query
+  quote: '`jazyk query <text> [--json]` runs the [search tool](../compiler/tools.md#read-tools) and prints the matches, one `id (name): definition` line each; `--json` prints one `{"id", "name", "definition"}` object per line instead. Exit `0` when something matched, `1` when nothing did (the text form says so on stderr).'

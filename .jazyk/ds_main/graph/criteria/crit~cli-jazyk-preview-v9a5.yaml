@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-preview-v9a5
+requirement: req:cli-jazyk-preview-4cmw
+statement: Preview renders the selected session prompt without writes or model calls, and the manual-release GUI pane shows the same output.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-preview
+  quote: The rendering is deterministic, so what `preview` prints is what the session will spend; it makes no LLM call and writes nothing. The [GUI](./gui.md) shows the same pane before a release in `manual` mode ([preview](../compiler/sessions.md#preview)).

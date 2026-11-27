@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:project-settings-64g7~req:project-settings-generation-gnat
+verdict: consistent
+statements:
+  req:project-settings-64g7: 4486be1b8001d344
+  req:project-settings-generation-gnat: 86b522f0b75c9f89

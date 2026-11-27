@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-hashing-p3bn~req:parsing-format-handlers-s1jc
+verdict: consistent
+statements:
+  req:binary-documents-hashing-p3bn: 77d71391e1373430
+  req:parsing-format-handlers-s1jc: 020fc2d311300a23

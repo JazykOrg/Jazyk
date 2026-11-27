@@ -3093,3 +3093,7 @@ Recorded 3 g1354-b1354-1-ready-wave judgments against 4 exact requirements. Veri
 ### Generation 1356
 
 Moved the sourced interactive Answer, frontend integration, managed agent context, and document-set scope rules to their exact existing owners. The binary projection hash and LSP range rules have their own existing parser and server owners. Preserved Jazyk and all other supported secondary references. Transferred 9 responsibilities. ent:agent-context 43→44, ent:document-set 54→57, ent:frontends 3→6, ent:jazyk 135→126, ent:language-server 49→50, ent:parser 46→47. All statements and exact quotes are preserved. The root cap stays open. The writer carried 0 retired source projections, tracked for exact retraction.
+
+### Generation 1357
+
+Recorded 45 g1356-b1356-2-ready-wave judgments against 52 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.86 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

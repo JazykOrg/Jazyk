@@ -4,6 +4,7 @@ id: req:bind-what-the-model-sees-72ta
 statement: A bind goal session carries task execution contract in its opening. Begin binding returns its full binding instructions without duplicating execution contract; standalone serving returns both.
 entities:
 - ent:binding
+- ent:task-execution
 sources:
 - doc: docs/compiler/goals/bind.md
   section: /the-bind-goal/what-the-model-sees

@@ -41,6 +41,10 @@ not_about:
 - req:mcp-reaching-each-agent-tvha
 - req:mcp-reaching-each-agent-xe93
 - req:mcp-reaching-each-agent-y16b
+- req:mcp-the-work-loop-e0wx
+- req:pm-release-diffs-from-the-0brz
+- req:project-settings-glob-aq8x
+- req:site-home-z3dx
 stereotype: system
 mentions:
 - doc: docs/main.md

@@ -4,6 +4,7 @@ id: req:sessions-execution-tbbr
 statement: GDK provides the embedded message and tool pipeline. Jazyk owns its operations, MCP session, budgets and gates.
 entities:
 - ent:session
+- ent:jazyk
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/execution

@@ -4,6 +4,7 @@ id: req:tools-task-runtime-tools-r0j0
 statement: Shared task execution tools are available for generation, binding, verification, writable MCP and ACP sessions.
 entities:
 - ent:mcp-server
+- ent:task-execution
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/task-runtime-tools

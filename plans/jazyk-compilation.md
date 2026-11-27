@@ -2253,3 +2253,7 @@ Recorded 46 g1141-pure-1 judgments against 48 exact requirements. Both independe
 ### Generation 1143
 
 Recorded 46 g1141-pure-2 judgments against 51 exact requirements. Both independent slices were staged concurrently, with disjoint pair endpoints. The original sealed roster was preserved. Checkpoint took 16.62 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1144
+
+Recorded 40 g1143-retained judgments against 51 exact requirements. Rechecked all exact evidence after the final document correction. The named review stages disjoint reference additions. The original sealed roster was preserved. Checkpoint took 16.63 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

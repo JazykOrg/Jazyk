@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-anchor-relocation-mk90~req:compilation-multi-location-czk2
+verdict: consistent
+statements:
+  req:alignment-anchor-relocation-mk90: 2f343cdbd591d1ed
+  req:compilation-multi-location-czk2: d3da83beffea9cf5

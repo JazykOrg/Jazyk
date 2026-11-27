@@ -2901,3 +2901,7 @@ Placed 2 exact updated quote anchor(s) in `docs/compiler/tools.md` under their e
 ### Generation 1310
 
 Placed 1 exact updated quote anchor(s) in `docs/compiler/sessions.md` under their existing IDs. Recorded pending reevaluation on the changed requirement provenance obligation. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1311
+
+Reconciled `docs/compiler/sessions.md#/sessions/resolving-failing-parking` under their existing source IDs. The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence. Verified every source disposition and precise dependent decision changes.

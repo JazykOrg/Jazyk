@@ -1054,6 +1054,10 @@ coverage:
     state: covered
     note: 'Quotes cover the repeated calls contract: req:sessions-repeated-calls-dw6y, req:sessions-repeated-calls-yhe9, req:sessions-repeated-calls-nnsm, req:sessions-repeated-calls-875s, req:sessions-repeated-calls-n1ep, req:sessions-repeated-calls-x74t, req:sessions-repeated-calls-dynh.'
     claimedBy: g97
+  /sessions/resolving-failing-parking:
+    state: covered
+    note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.
+    claimedBy: g1311
   /sessions/skills:
     state: covered
     note: 'Quotes cover the skills contract: req:sessions-skills-w81k, req:sessions-skills-agn6, req:sessions-skills-4gyz, req:sessions-skills-ma61, req:sessions-skills-ss8q, req:sessions-skills-yk5c, req:sessions-skills-akw7.'

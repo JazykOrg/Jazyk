@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagnostic-lifecycle-and-triage-t152~req:sessions-resolving-failing-tfmy
-verdict: consistent
-statements:
-  req:diagnostic-lifecycle-and-triage-t152: 5a72e809d458c634
-  req:sessions-resolving-failing-tfmy: 41576727f793a29e

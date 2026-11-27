@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-change-records-46c3~req:sessions-resolving-failing-tfmy
-verdict: consistent
-statements:
-  req:graph-change-records-46c3: 93709303f66e11ea
-  req:sessions-resolving-failing-tfmy: 41576727f793a29e

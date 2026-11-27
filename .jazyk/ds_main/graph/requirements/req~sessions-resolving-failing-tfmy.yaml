@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:sessions-resolving-failing-tfmy
-statement: Marking a goal failed records a target diagnostic and reason. Mandatory failure prevents convergence, and change or explicit retry clears the failure.
+statement: A session can fail a current goal with a validated concrete reason and a target diagnostic. Mandatory failures block convergence and optional failures remain visible. A qualifying evidence change or explicit human retry clears the failure.
 entities:
 - ent:session
 - ent:diagnostic

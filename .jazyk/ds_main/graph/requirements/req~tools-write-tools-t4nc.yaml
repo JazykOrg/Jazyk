@@ -5,6 +5,7 @@ statement: Diagnostic reports use classified rules and natural keys. Prompt opti
 entities:
 - ent:mcp-server
 - ent:compiler
+- ent:diagnostic
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/write-tools

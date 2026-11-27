@@ -4,6 +4,7 @@ id: req:wasm-the-inbox-kph3
 statement: Before its first batch, a tab build runs handling answers in chat serving with diagnostic context. Report handled or failed outcomes and trace events; dual-written prose updates open editors.
 entities:
 - ent:browser-backend
+- ent:diagnostic
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend/the-inbox

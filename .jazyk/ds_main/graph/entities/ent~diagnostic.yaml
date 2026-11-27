@@ -14,6 +14,7 @@ not_about:
 - req:review-entity-gate-xkrb
 - req:review-entity-gate-yk8m
 - req:scopes-scope-in-the-natural-key-0nxy
+- req:workflows-execution-ape7
 parent: ent:semantic-graph
 mentions:
 - doc: docs/main.md

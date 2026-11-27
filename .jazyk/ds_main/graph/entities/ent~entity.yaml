@@ -31,6 +31,7 @@ not_about:
 - req:derive-criteria-created-when-zp2x
 - req:derive-criteria-readiness-v6f7
 - req:derive-criteria-what-the-model-w66v
+- req:diagnostic-rules-catalog-3r9f
 - req:gen-coverage-as-a-graph-query-vgvv
 parent: ent:semantic-graph
 mentions:

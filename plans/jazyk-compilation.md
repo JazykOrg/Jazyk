@@ -2861,3 +2861,7 @@ Consolidated two exact overview restatements. Kept the three compiler findings u
 ### Generation 1299
 
 Recorded 9 g1298-b1298-3-ready-wave judgments against 11 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.12 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1300
+
+Reviewed ent:compiler, ent:diagnostic, ent:diagram, ent:entity, ent:frontends after the exact overview provenance repair and its two restatement merges. Added 10 exact secondary roles and recorded 2 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

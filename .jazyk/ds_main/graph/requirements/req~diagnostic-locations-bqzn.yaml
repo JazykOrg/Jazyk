@@ -5,6 +5,7 @@ statement: All frontends project locations from semantic subjects. Requirement r
 entities:
 - ent:diagnostic
 - ent:frontends
+- ent:entity
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/locations

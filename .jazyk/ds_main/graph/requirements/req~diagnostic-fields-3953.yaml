@@ -4,6 +4,7 @@ id: req:diagnostic-fields-3953
 statement: A diagnostic ID binds rule and hash. Severity is error, warning, info or unsurfaced none. Existing graph IDs and section references identify its subjects; attribute findings name their entity and attribute.
 entities:
 - ent:diagnostic
+- ent:entity
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/fields

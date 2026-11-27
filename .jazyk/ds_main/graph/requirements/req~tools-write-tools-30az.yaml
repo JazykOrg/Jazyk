@@ -5,6 +5,7 @@ statement: Updating a diagnostic prompt preserves human answer and triage. Model
 entities:
 - ent:mcp-server
 - ent:compiler
+- ent:diagnostic
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/write-tools

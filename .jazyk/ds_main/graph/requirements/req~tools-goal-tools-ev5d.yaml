@@ -5,6 +5,7 @@ statement: mark_goal_failed records a concrete reason and target diagnostic. Pla
 entities:
 - ent:compile-goal
 - ent:mcp-server
+- ent:diagnostic
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/goal-tools

@@ -7,6 +7,7 @@ entities:
 - ent:semantic-graph
 - ent:documentation
 - ent:documentation-generation
+- ent:entity
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/ratification-proposals

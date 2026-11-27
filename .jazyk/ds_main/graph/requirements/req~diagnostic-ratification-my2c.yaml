@@ -5,6 +5,7 @@ statement: Proposal text comes from the fact's own statement, definition or stat
 entities:
 - ent:diagnostic
 - ent:statement
+- ent:entity
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/ratification-proposals

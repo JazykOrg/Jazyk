@@ -2021,3 +2021,7 @@ Synchronized the edited overview and incremental-build sections, including the l
 ### Generation 1084
 
 Placed 1 exact revised source anchors in docs/main.md on their original IDs and sections. Queued statement reevaluation only for changed obligations. All 16,764 pair judgments remained byte-identical. Changed provenance expired 0 existing review records.
+
+### Generation 1085
+
+Placed 2 exact revised source anchors in docs/compiler/compilation.md on their original IDs and sections. Queued statement reevaluation only for changed obligations. All 16,764 pair judgments remained byte-identical. Changed provenance expired 1 existing review records.

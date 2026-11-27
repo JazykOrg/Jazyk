@@ -8,4 +8,7 @@ entities:
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/incremental-builds
-  quote: 'The recompute line is the payoff of derived data: the state machine and the sequence view followed the requirement without a session.'
+  quote: |-
+    The recompute line describes derived relationships and state machines following the
+    requirement without a session. The renderer updates diagram output when the emitted
+    PlantUML changes or an output is missing. Authored view membership remains as saved.

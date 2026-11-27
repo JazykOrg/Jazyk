@@ -4,6 +4,7 @@ id: req:mcp-generation-and-verification-er6r
 statement: MCP binding and generation return packages without a staged graph batch. `record_binding` writes the row and `record_generation` writes the manifest after the worker uses its file tools.
 entities:
 - ent:mcp-server
+- ent:binding
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

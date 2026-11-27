@@ -4,6 +4,7 @@ id: req:cli-jazyk-compile-drqg
 statement: CLI compile runs one build per named set, or per set selecting its paths, or per dirty set when no selector is supplied. Unclaimed paths are a usage error.
 entities:
 - ent:cli
+- ent:build
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

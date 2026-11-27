@@ -4,6 +4,7 @@ id: req:cli-jazyk-ripple-zt61
 statement: A generation argument roots the forward DAG. A build’s first generation adds costs and parked or failed goals with reasons.
 entities:
 - ent:cli
+- ent:build
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-ripple

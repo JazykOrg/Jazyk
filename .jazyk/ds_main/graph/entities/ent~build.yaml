@@ -12,6 +12,9 @@ not_about:
 - req:bind-the-bind-goal-r3w1
 - req:bind-the-unclaimed-report-1q4e
 - req:cases-execution-z0g8
+- req:cli-jazyk-acp-8rg5
+- req:cli-jazyk-gen-9jfz
+- req:cli-jazyk-status-6hm7
 parent: ent:jazyk
 mentions:
 - doc: docs/compiler/compilation.md

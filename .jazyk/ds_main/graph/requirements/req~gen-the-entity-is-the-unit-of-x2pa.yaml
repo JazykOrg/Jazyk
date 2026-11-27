@@ -4,6 +4,7 @@ id: req:gen-the-entity-is-the-unit-of-x2pa
 statement: Reuse the exact binding identity, criterion, artifact, kind and selector in boundTests. Resolve paths from the active scope; reload the generation package after a path, identity or reuse refusal.
 entities:
 - ent:generation
+- ent:binding
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation

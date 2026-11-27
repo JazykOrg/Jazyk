@@ -5,6 +5,7 @@ name: Binding
 not_about:
 - req:cases-checks-cj69
 - req:decompile-the-self-check-35bc
+- req:generate-tools-6r5n
 mentions:
 - doc: docs/consumers/bind.md
   section: /binding

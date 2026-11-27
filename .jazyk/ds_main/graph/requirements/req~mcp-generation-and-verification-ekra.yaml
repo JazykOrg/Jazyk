@@ -4,6 +4,7 @@ id: req:mcp-generation-and-verification-ekra
 statement: Contract delivery is tracked before mutation and retained in protected MCP checkpoints. Binding-only batches include the binding contract on begin, and standalone servings include full instructions.
 entities:
 - ent:mcp-server
+- ent:binding
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

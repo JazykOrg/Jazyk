@@ -2009,3 +2009,7 @@ Recorded 51 compiler review cohort 2 judgments against 61 exact requirements. Re
 ### Generation 1081
 
 Recorded 52 compiler review cohort 3 judgments against 54 exact requirements. Reused only exact current statement and quote evidence after source-union merges. Held pairs needing distinct documentation repair or wording review. The original sealed roster was preserved. Checkpoint took 17.56 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Renderer and Ripple documentation
+
+Verified that commits emit PlantUML for saved views, skip unchanged output with an existing SVG, and update a changed or missing rendering without editing authored view membership. Updated the overview and the incremental example to distinguish those duties. The Ripple format reports relationships and machines for a changed requirement stem. Saved both prose edits through hash-guarded Jazyk document writes. The marked example and revised prose will be placed on their existing requirement IDs.

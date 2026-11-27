@@ -70,9 +70,9 @@ lookalikes) once the neighborhood they target has settled. A build interleaves t
 classes in bursts until it [converges](./compiler/compilation.md#convergence). A
 rebuild with no changes derives zero goals and makes zero LLM calls.
 
-Diagrams are projections. Every UML diagram kind renders from the graph on every commit
-([diagrams](./compiler/diagrams.md)): there are no diagram elements, only facts and
-views, so a picture cannot drift from the documents behind it. Downstream consumers work
+Diagrams are projections. Each commit computes PlantUML from graph facts and authored views. Changed or missing
+outputs are written and rendered as needed ([diagrams](./compiler/diagrams.md)). The
+graph stores facts and views without separate diagram elements. Downstream consumers work
 the same way: they query the graph one entity, one requirement, or one view at a time,
 staying in the small-prompt regime where LLMs are reliable.
 

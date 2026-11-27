@@ -440,18 +440,19 @@ renders it:
 ```
 edit g87 docs/orders.md#/orders/holds (human)
 └─ reconcile-section docs/orders.md#/orders/holds g88: req:orders-6 revised (quote, statement, transition guard)
-   │  recomputed at commit: sm:order (held→expired guard), view:sequence/holds
+   │  recomputed at commit: relationships and machines of orders
    ├─ rejudge-pair req:orders-6~req:payment-9 g89: consistent
    └─ bind req:orders-6 g90: row stale (requirement-changed), test rewritten, no file implements 30 days → unimplemented
       └─ generate ent:order g91: files rewritten
          └─ verify req:orders-6 g92: pass
 gc: no goals derived
-converged: 4 sessions, 2 recomputes, 29k tokens
+converged: 4 sessions, 1 recomputes, 29k tokens
 ```
 
 Every line is a journal entry; every indent is a goal with its cause and justification
-on record. The recompute line is the payoff of derived data: the state machine and the
-sequence view followed the requirement without a session. The `bind` line shows the
+on record. The recompute line describes derived relationships and state machines following the
+requirement without a session. The renderer updates diagram output when the emitted
+PlantUML changes or an output is missing. Authored view membership remains as saved. The `bind` line shows the
 cascade's rule: the re-bind reruns the test, and only an `unimplemented` row (a `fail`
 with no implementing file) opens `generate`. The verify line is a journal entry without
 a session: a programmatic row runs its command and records the verdict, and only the

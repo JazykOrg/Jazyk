@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-k21r
+requirement: req:hosted-runtime-execution-profile-n358
+statement: Open a hosted ledger batch using the in-process runner. It gets the assembled worker prompt beyond the begin acknowledgment without starting ACP or project subprocesses.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: Compilation uses the in-process session runner shared with the browser. It invokes the existing MCP tools directly and preserves their gates, identities, and journal. Ledger sessions receive the same assembled batch prompt as native ACP sessions. Their `begin_goals` acknowledgement is not the session prompt. It never starts an ACP process or a customer command on the host. Project executor settings cannot enable host subprocesses.

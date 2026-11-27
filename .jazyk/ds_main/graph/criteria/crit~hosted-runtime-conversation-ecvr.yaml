@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-conversation-ecvr
+requirement: req:hosted-runtime-conversation-jy69
+statement: Suspend a request with an active hosted sub-agent. Its capsule keeps the active turn, and resuming the parent restores the child turn with the same execution context.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/conversation-input-and-model-deltas
+  quote: 'A conversation''s [sub-agents](../frontends/subagents.md) run inside its prompt request, as asynchronous tasks on the request''s thread. They share the execution profile: its model transport, its events, its checkpoints, and its Stop. Each running sub-agent turn is saved in the execution''s capsule and resumes with its parent ([sub-agent checkpoints](../frontends/subagents.md#checkpoints)).'

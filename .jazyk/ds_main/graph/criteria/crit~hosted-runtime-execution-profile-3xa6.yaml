@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-3xa6
+requirement: req:hosted-runtime-execution-profile-f686
+statement: Open an old conversation whose visible saved timeline contains an exact missing human prefix ending in interruption. Repair it once using observed text, leaving healthy history and unavailable tool results untouched.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: Older stopped conversations can retain their visible timeline without the model history it describes. Before a new prompt, the engine detects an exact missing human-message prefix ending in a cancelled or interrupted turn. It adds one bounded historical receipt from that conversation's own saved timeline. The receipt contains observed human and assistant text and tool updates. It does not invent missing tool results or authorize replay. Healthy histories and compacted histories are not expanded. A retained receipt prevents repairing the same prefix again. Missing later history can still be repaired independently.

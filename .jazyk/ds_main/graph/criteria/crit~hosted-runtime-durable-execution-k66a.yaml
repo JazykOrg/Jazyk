@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-durable-execution-k66a
+requirement: req:hosted-runtime-durable-execution-3xhe
+statement: Suspend a hosted build after recording progress. Reopening with its capsule resumes the saved boundary; a missing capsule instead starts from currently derived work.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/durable-execution
+  quote: 'A hosted build''s progress (its batch, the goals it parked, its spend, its reopen counts) is part of the resume capsule, not of the workspace snapshot: the snapshot holds only the committed graph and the set''s local files. A build suspended for a deploy resumes from the capsule where it stopped. The host deletes the capsule when the build ends. A build whose capsule is lost starts over, and its first derivation finds the same work ([a build''s progress](./graph.md#a-builds-progress)).'

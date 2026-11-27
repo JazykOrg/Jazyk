@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-conversation-j2gx
+requirement: req:hosted-runtime-conversation-6wxv
+statement: Resume a conversation-owned job with a durable event cursor beyond the current workspace copy. The next workflow event advances past the cursor and input admission remains open between its batches.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/conversation-input-and-model-deltas
+  quote: An owned job accepts the same `afterN` event watermark as a conversational prompt. Before appending its workflow update, it advances the conversation's next event number past that watermark. The host supplies the durable event cursor when an older workspace snapshot may trail events from a failed prior worker. Admission remains open between worker batches. Ending a batch does not call `Execution.input_close`. The host closes admission when the whole job ends and preserves any undelivered input. A job without a conversation keeps its existing non-conversational execution.

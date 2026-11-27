@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-gr85
+requirement: req:docsgen-ratification-proposals-mamx
+statement: Retract a decree that replaced a quoted value. The prior value and exact source are restored rather than dropping the fact.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: Retracting runs `retract_decree` ([mutations](../compiler/graph.md#mutations)). A derived node or a node created by decree is deleted with reason `retracted`, and the facts derived from it with it; a field decreed over a quoted fact returns to the prior value and source the decree's journal entry recorded. The next build re-derives whatever the documents still support ([the human path](../compiler/goals/ratify.md#the-human-path)).

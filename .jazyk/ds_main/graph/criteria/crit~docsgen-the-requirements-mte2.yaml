@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-mte2
+requirement: req:docsgen-the-requirements-r5rj
+statement: Generate a page with an open diagnostic and exact mention. The diagnostic shows severity, message and triage, and the mention retains its verbatim text.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Open diagnostics`: every open diagnostic whose subjects include the entity or one of its requirements, with severity, message, and triage state. - `## Mentioned in`: the sections that mention the entity, with the verbatim quotes.'

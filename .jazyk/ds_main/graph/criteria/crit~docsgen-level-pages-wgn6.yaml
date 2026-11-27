@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-level-pages-wgn6
+requirement: req:docsgen-level-pages-ms9w
+statement: Add an authored diagram for an existing level and regenerate. The view appears in the area’s diagram list and containment membership stays the same.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/level-pages
+  quote: The page lists zero or more authored diagrams by area. Diagrams do not create or remove containment levels.

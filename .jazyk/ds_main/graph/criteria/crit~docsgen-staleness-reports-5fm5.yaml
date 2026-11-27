@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-staleness-reports-5fm5
+requirement: req:docsgen-staleness-reports-kdr0
+statement: Open the staleness report for several open findings with known anchors. It groups them by anchored section and rule with more affected sections first.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/staleness-reports
+  quote: 'Open [diagnostics](../compiler/model/diagnostic.md) grouped by section give a staleness map of the docs: `<out>/derived/docsgen/staleness.md` lists, per section that any open diagnostic''s subjects anchor in (a requirement through its source, an entity through its first mention), the count per rule, most burdened first, so a reader sees which pages accumulate contradictions, stale anchors, and low-confidence facts.'

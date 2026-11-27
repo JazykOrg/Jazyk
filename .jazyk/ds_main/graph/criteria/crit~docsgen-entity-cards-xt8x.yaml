@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-entity-cards-xt8x
+requirement: req:docsgen-entity-cards-1yr3
+statement: Generate a card for an entity with one child and no view. It still links to its level and child and does not mark the entity as a leaf.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/entity-cards
+  quote: Context and inside diagrams are optional. A node with children and no diagram says that no authored diagram is available and retains child and level links. Only a node with no children is a leaf. Relationship summaries remain available without a picture.

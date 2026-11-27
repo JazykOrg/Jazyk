@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-plain-english-lint-efz5
+requirement: req:docsgen-plain-english-lint-z7jt
+statement: Configure a prose terminology rule in project settings. It is available to review as a configured lint rule.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/plain-english-lint
+  quote: 'Projects declare lint rules in prose in [project settings](../compiler/project-settings.md#docs). E.g.: - terminology bans: never call it a `basket`, the term is `shopping cart`, - style rules: a requirement names its actor, no passive voice.'

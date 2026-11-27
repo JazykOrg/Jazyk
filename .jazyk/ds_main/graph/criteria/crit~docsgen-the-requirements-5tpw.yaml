@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-5tpw
+requirement: req:docsgen-the-requirements-zd5h
+statement: Generate a page with quoted obligations from different sections and a pending derived obligation. Blocks follow document and section order, with nonquoted groups after quoted ones.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: The blocks are grouped by the source document and section they quote, in document order, each group opened by a bold line naming the document and the section title; derived and decreed requirements group last under their provenance.

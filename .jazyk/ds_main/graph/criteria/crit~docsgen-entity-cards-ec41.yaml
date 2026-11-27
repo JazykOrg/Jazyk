@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-entity-cards-ec41
+requirement: req:docsgen-entity-cards-a8s7
+statement: Generate a card with two relevant authored views and neither designated primary. It lists both with their purposes without constructing a primary view.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/entity-cards
+  quote: The card lists related authored diagram references with their purpose, not a synthesized primary view.

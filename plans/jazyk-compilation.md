@@ -3437,3 +3437,7 @@ Committed 85 exact sourced criteria for gui from the frontends staging scope. Th
 The decompilation criteria review found a source-level durability gap. `submit` writes the draft before recording its hash. `record_draft` logs a registry parse or write failure but cannot return it to the caller. The caller can then consume the scope release and report success without provisional draft metadata. Sent this to the Feedback agent as a source finding for isolated validation. No live decompile scope was opened.
 
 For the unused-task sweep, `docs/consumers/gen.md` describes the configuration revision check and replacement followed by separate ledger ownership saves, which matches `task_runtime.rs`. Kept that requirement and based the new criterion on the documented unreadable-ledger preflight. Sent the post-config save failure boundary to the Feedback agent separately.
+
+### Generation 1442
+
+Committed 55 exact sourced criteria for documentation-generation from the model staging scope. Completed documentation-generation. The worker scope opened at generation 1441. The checkpoint took 19.80 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.

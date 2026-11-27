@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-6xxg
+requirement: req:docsgen-ratification-proposals-6rqq
+statement: Reply freeform to a ratification proposal instead of accepting its edit. The response is recorded for handling without adding the reply to prose.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: '- The options. One `edit` option that inserts the sentence at the end of the target section (`{doc, section, old_text, new_text}`, `old_text` empty for an insertion), and one `answer` option, `retract`. Freeform replies instruct an answer session. They are never inserted as document text.'

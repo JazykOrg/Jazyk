@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-7cce
+requirement: req:docsgen-the-requirements-55pe
+statement: Generate relationship sections with contributions of different types or directions. Each group shows its other entity, documented cardinality and supporting requirement IDs.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: '- `## Relationships`: the derived [relationships](../compiler/model/relationship.md), one line per direction-and-type group, with the other member linked to its page, the cardinality, and the contributing requirements by id.'

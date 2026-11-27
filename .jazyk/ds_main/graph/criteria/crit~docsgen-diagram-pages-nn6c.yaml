@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-diagram-pages-nn6c
+requirement: req:docsgen-diagram-pages-zgkb
+statement: Generate a page for an authored view with a purpose and source. The page displays its description, provenance, rendering status, member legend and detail links.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagram-pages
+  quote: A page exists for each authored diagram. It carries purpose, description, provenance, rendering, member legend and explicit links to detail or phases.

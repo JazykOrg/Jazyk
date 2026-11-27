@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-diagrams-on-entity-pages-zp2y
+requirement: req:docsgen-diagrams-on-entity-pages-gzam
+statement: Generate docs for two authored views whose titles do not match the entity name. Relevant views are selected by their authored node records rather than guessed IDs.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/diagrams-on-entity-pages
+  quote: The output does not infer a diagram ID from an entity name or scope.

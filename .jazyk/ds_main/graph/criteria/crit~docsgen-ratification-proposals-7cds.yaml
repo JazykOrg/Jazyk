@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-ratification-proposals-7cds
+requirement: req:docsgen-ratification-proposals-tf6c
+statement: Generate a derived proposal supported by several upstream facts citing one section most often. Its suggested destination is that existing section.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/ratification-proposals
+  quote: '- The target section. For a derived fact, the section quoted by most of its upstream nodes (`from`), nearest the fact''s first entity on a tie; for a decree, the section of the first entity''s first mention.'

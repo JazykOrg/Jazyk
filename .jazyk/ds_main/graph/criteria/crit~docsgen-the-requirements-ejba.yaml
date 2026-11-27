@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-ejba
+requirement: req:docsgen-the-requirements-5mpa
+statement: Open an entity page for a derived entity with a quoted attribute. The header distinguishes attribute provenance and the entity’s own pending proposal.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: the `attributes` (name, type, value, each with its provenance). An entity whose provenance is `derived` or `decree` says so last in the header and links to its proposal.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-7dkg
+requirement: req:docsgen-the-requirements-7h6d
+statement: Remove or merge an entity before a fresh docsgen pass. Its former requirements page is pruned and any redirect identifies the surviving ID.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: A docsgen run renders one human-readable document per entity into `<out>/derived/docsgen/<entity-slug>.md`. `jazyk docsgen` renders the same pages on demand ([CLI](../frontends/cli.md#jazyk-docsgen)). A page whose entity is absent from the graph is pruned, so a link never lands on a dead page; a merged entity's page is pruned with it and the redirect names the survivor ([mutations](../compiler/graph.md#mutations)).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-the-requirements-c5ns
+requirement: req:docsgen-the-requirements-vnn5
+statement: Request navigation from LSP for an entity with a generated requirements document. It links to that page and the requirement’s exact source locations.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/the-requirements-document
+  quote: This is the reading surface between prose and graph. The [LSP](../frontends/lsp.md) links every entity occurrence in a source document to its requirements document, so a reader clicks a concept in a source page and lands on everything the project says about it, with each statement pointing back at the exact source sentence.

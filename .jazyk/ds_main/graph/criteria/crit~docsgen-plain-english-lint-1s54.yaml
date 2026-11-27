@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-plain-english-lint-1s54
+requirement: req:docsgen-plain-english-lint-8bg0
+statement: Follow a source link from nested set output and an internal generated link beside it. The former reaches the project file, while the latter remains within that set’s derived output.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/plain-english-lint
+  quote: Generated source links account for the document set directory. A page directly under `.jazyk/<set-id>/docsgen/` reaches project files with `../../../`. Links within the same graph output remain relative to that set's store.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:docsgen-navigation-without-7v06
+requirement: req:docsgen-navigation-without-kvwf
+statement: Generate navigation for a failed authored view. Its definition and source remain linked and it does not embed a missing image.
+kind: positive
+source:
+  doc: docs/consumers/docsgen.md
+  section: /documentation-generation/navigation-without-diagrams
+  quote: Diagram sections list only actual authored nodes. Empty diagram lists retain parent, children and relationship links. Rendering failures retain links to definitions and source, not dead images.

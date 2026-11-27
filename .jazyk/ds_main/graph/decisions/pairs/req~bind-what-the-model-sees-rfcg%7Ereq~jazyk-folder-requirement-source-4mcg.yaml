@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-what-the-model-sees-rfcg~req:jazyk-folder-requirement-source-4mcg
+verdict: consistent
+statements:
+  req:bind-what-the-model-sees-rfcg: 853dbb176ccd8672
+  req:jazyk-folder-requirement-source-4mcg: 5a04ac846c136a15

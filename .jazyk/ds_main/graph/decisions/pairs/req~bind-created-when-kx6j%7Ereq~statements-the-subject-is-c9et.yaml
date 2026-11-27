@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-created-when-kx6j~req:statements-the-subject-is-c9et
+verdict: consistent
+statements:
+  req:bind-created-when-kx6j: c729af2398aa8c6a
+  req:statements-the-subject-is-c9et: 7c3acd789ab2cf63

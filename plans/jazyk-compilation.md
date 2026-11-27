@@ -3717,3 +3717,7 @@ Recorded 14 structural-data-and-benchmark-2 judgments against 24 exact requireme
 ### Generation 1514
 
 Reviewed five exact entity scopes and kept Benchmark case format separate from the Benchmark execution and evaluation concept. Added the exact secondary Benchmark role on catalog goal-kind coverage. The pre-existing lead, statement, source and criterion were preserved. Derived child ratifications remain open. The checkpoint took 26.29 s and changed only the verified review and reference records.
+
+### Generation 1515
+
+Recorded 1 benchmark-catalog-reference judgments against 2 exact requirements. The requirements specify distinct behavior for case inventory and per-case seeded goal derivation. The original sealed roster was preserved. Checkpoint took 19.41 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

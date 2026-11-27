@@ -643,6 +643,10 @@ coverage:
     state: covered
     note: Covered prose edits, dual writes, decrees and ratification, deliverable edits, deletions, and invented choices with quoted requirements.
     claimedBy: g15
+  /compilation/incremental-builds:
+    state: covered
+    note: Exact current source evidence for req:cli-jazyk-ripple-kg0d, req:compilation-incremental-builds-0txx. Reconciled the deterministic render and trace evidence and preserved the existing requirement identities.
+    claimedBy: g1088
   /compilation/multi-location-obligations:
     state: covered
     note: Quoted requirements cover shared sources, provenance checks, consolidation, and the sweep.

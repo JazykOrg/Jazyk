@@ -2029,3 +2029,7 @@ Placed 2 exact revised source anchors in docs/compiler/compilation.md on their o
 ### Generation 1087
 
 Reconciled and covered the diagram overview at generation 1086 with a contiguous exact source spanning the owned physical lines. The source replacement left three superseded derived mentions in authored entity files. Removed those exact tuples with one Jazyk transaction at generation 1087 after proving they were absent from the signed entity files and referenced by no live requirement. Entity facts are byte-identical to the baseline. Exactly six statement-dependent pair judgments expired.
+
+### Generation 1088
+
+Reconciled docs/compiler/compilation.md#/compilation/incremental-builds using existing requirement IDs and exact sources. Restored exact section coverage and removed 2 superseded derived mention tuples in the same transaction. Revised 1 statement and expired 14 statement-dependent judgments. Preserved every other pair shard and the ledger.

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-incremental-builds-0txx~req:statements-what-statements-do-d3rp
-verdict: consistent
-statements:
-  req:compilation-incremental-builds-0txx: 813b5a25da9d23ad
-  req:statements-what-statements-do-d3rp: c48a59d8746d4ec2

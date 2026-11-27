@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-incremental-builds-0txx~req:model-edge-summary-j5hw
-verdict: consistent
-statements:
-  req:compilation-incremental-builds-0txx: 813b5a25da9d23ad
-  req:model-edge-summary-j5hw: 836c43f017ce0c61

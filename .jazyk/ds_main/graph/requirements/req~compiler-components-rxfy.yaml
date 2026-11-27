@@ -6,6 +6,7 @@ entities:
 - ent:compiler
 - ent:acp-agent
 - ent:build
+- ent:control-plane
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components

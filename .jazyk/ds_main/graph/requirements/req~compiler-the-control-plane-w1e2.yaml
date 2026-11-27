@@ -4,6 +4,7 @@ id: req:compiler-the-control-plane-w1e2
 statement: The control plane enables all work in auto mode and released work in manual mode, exposing common authorization policy to all frontends.
 entities:
 - ent:compiler
+- ent:control-plane
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components/the-control-plane

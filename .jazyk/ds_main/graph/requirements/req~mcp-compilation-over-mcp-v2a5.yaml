@@ -4,6 +4,7 @@ id: req:mcp-compilation-over-mcp-v2a5
 statement: Every MCP compilation batch retains its own open changeset across calls. Batch selection follows the control plane contract.
 entities:
 - ent:mcp-server
+- ent:control-plane
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

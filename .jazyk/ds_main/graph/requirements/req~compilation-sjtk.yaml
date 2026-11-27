@@ -4,6 +4,7 @@ id: req:compilation-sjtk
 statement: The control plane decides whether work is authorized to run.
 entities:
 - ent:build
+- ent:control-plane
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation

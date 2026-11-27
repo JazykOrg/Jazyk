@@ -20,6 +20,11 @@ not_about:
 - req:declare-edges-batching-6dcn
 - req:declare-edges-created-when-cxs1
 - req:declare-edges-gate-x2cp
+- req:declare-edges-sxpk
+- req:declare-edges-what-the-model-gye2
+- req:dedupe-candidates-c7k3
+- req:dedupe-candidates-ps10
+- req:dedupe-candidates-the-lookalike-ta54
 - req:gen-coverage-as-a-graph-query-vgvv
 parent: ent:jazyk
 mentions:

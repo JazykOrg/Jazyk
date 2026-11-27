@@ -4,6 +4,7 @@ id: req:declare-edges-judging-the-type-mehj
 statement: Use dependency for a relationship without a more specific supported type. Declare nothing for incidental context. Composition must agree with containment, whose repairs belong to entity review.
 entities:
 - ent:relationship
+- ent:entity
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/what-the-model-sees/judging-the-type

@@ -5,6 +5,7 @@ statement: Browser keeps replies in handling until next build runs the answer se
 entities:
 - ent:jazyk
 - ent:build
+- ent:session
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/reply

@@ -5,6 +5,7 @@ statement: Session and host boundaries are asynchronous while deterministic comp
 entities:
 - ent:acp-agent
 - ent:compiler
+- ent:session
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/execution

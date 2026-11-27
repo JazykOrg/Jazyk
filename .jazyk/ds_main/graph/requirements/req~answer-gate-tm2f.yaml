@@ -4,6 +4,7 @@ id: req:answer-gate-tm2f
 statement: Apply edit options atomically on answer and route non-edit replies through conversation handling or an answer session. A failed standalone session records failed status and its error without reopening the answer goal. A rerun uses the saved reply.
 entities:
 - ent:jazyk
+- ent:session
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/gate

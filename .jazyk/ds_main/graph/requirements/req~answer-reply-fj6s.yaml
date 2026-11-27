@@ -4,6 +4,7 @@ id: req:answer-reply-fj6s
 statement: A standalone answer session records handled or failed with its session error. Each frontend reads the same store status. A refined prompt with no answer opens a new answer goal.
 entities:
 - ent:jazyk
+- ent:session
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path/reply

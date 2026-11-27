@@ -14,6 +14,8 @@ not_about:
 - req:bind-the-bind-goal-85q0
 - req:bind-the-bind-goal-r8er
 - req:bind-what-the-model-sees-82gv
+- req:cases-case-format-a590
+- req:cli-jazyk-test-5e9x
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

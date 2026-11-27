@@ -5,6 +5,7 @@ statement: A class diagram cardinality edit rewrites the source sentence of the 
 entities:
 - ent:diagram
 - ent:documentation
+- ent:requirement
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/edit-paths

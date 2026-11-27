@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:bind-what-the-verdict-means-gtyy
-statement: Mixed criterion verdicts with implementation files count as partial until a generation against current facts, after which unresolved failures count as failing.
+statement: The record_binding reply reports derived status and reason. Its note for partial identifies generation work for the failing criteria. For criteria-failing-after-generation, it says generation already ran and identifies the failing-binding finding even if the binding names no implementing files.
 entities:
 - ent:binding
 - ent:generation

@@ -355,6 +355,10 @@ coverage:
     state: covered
     note: 'Quoted binding obligations: req:bind-the-unclaimed-report-dxyk, req:bind-the-unclaimed-report-1q4e, req:bind-the-unclaimed-report-9vs7, req:bind-the-unclaimed-report-4g20.'
     claimedBy: g141
+  /binding/what-the-verdict-means:
+    state: covered
+    note: The revised exact Binding quotes distinguish complete evidence and first generation from later findings. The existing criteria now test the same qualifications and reply notes.
+    claimedBy: g1378
   /binding/when-binding-runs:
     state: covered
     note: Exact current source evidence for req:bind-when-binding-runs-mf83, req:bind-created-when-kx6j. Reconciled the deterministic Binding reasons and preserved the existing requirement identities.

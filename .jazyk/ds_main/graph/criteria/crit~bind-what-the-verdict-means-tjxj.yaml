@@ -2,9 +2,9 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:bind-what-the-verdict-means-tjxj
 requirement: req:bind-what-the-verdict-means-m9h4
-statement: A passing current binding reports verified.
+statement: A current passing headline reports verified when every required criterion is bound and passing. The record_binding reply says the deliverable satisfies the statement. A passing headline alone cannot supply missing criterion evidence.
 kind: positive
 source:
   doc: docs/consumers/bind.md
   section: /binding/what-the-verdict-means
-  quote: '- Test passes → `verified`. The documentation described behavior the deliverable already has. - Test fails and the binding names no implementing files → `unimplemented`. New functionality: the requirement''s entity gains a `generate` goal ([incremental regeneration](./gen.md#incremental-regeneration)), and the bound test is what generation must make pass.'
+  quote: '- A passing headline with all required criteria bound and passing reads `verified` when the binding is current. The reply says the deliverable satisfies the statement. A passing headline cannot supply a missing criterion verdict.'

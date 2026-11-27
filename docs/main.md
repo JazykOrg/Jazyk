@@ -49,8 +49,8 @@ Imagine a requirements doc and UML diagrams as a programming language.
 The compiler maintains a persistent [semantic graph](./compiler/model.md) reconciled
 against the documentation. Four authored kinds live in the
 [graph store](./compiler/graph.md): entities, requirements (free-form
-[statements](./compiler/concepts/statements.md), each with a verbatim quote as its
-provenance), [criteria](./compiler/model/criterion.md) (the observable evidence one
+[statements](./compiler/concepts/statements.md), with verbatim quotes for obligations
+extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one
 requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).
 Relationships and state machines are computed from them on every commit.
 Diagrams are explicitly authored after requirement and structural review. The

@@ -2841,3 +2841,7 @@ Placed exact project overview requirements with their existing subjects. Preserv
 ### Generation 1293
 
 Recorded 12 g1292-b1292-1-ready-wave judgments against 17 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding two possible restatements and the overview quote-provenance overstatement for precise repair. The original sealed roster was preserved. Checkpoint took 16.01 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Overview provenance qualification
+
+The overview implied every requirement has a quote. The authored Model contract and implementation support verbatim, derived, and decreed provenance. The overview now limits the quote rule to obligations extracted from prose. The four requirements sharing this paragraph keep their existing IDs and ordered sources, with reevaluation only for the requirement representation statement.

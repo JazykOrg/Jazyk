@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:rejudge-pair-gate-e9ca
-statement: A pair that cannot be judged honestly fails with a diagnostic on its requirements; the failure blocks convergence.
+statement: A pair that cannot be judged honestly records a goal-failed diagnostic with both requirements as subjects. Its failure blocks the pair and convergence while applicable. Qualifying evidence changes can reopen it.
 entities:
 - ent:requirement
 - ent:diagnostic

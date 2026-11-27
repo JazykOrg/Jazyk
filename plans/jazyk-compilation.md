@@ -2673,3 +2673,7 @@ The comparison of `46c3` and `e9ca` found that a qualifying change can reopen a 
 ### Generation 1249
 
 Placed 1 exact updated quote anchor(s) in `docs/compiler/goals/rejudge-pair.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1250
+
+Reconciled `docs/compiler/goals/rejudge-pair.md#/the-rejudge-pair-goal/gate` under the exact existing source IDs. The original failed-pair requirement now records the qualifying evidence exception and the exact two subjects contract. Verified coverage and the precise dependent decision changes.

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:rejudge-pair-created-when-f4md~req:rejudge-pair-gate-e9ca
-verdict: consistent
-statements:
-  req:rejudge-pair-created-when-f4md: 823b976da6cf79e5
-  req:rejudge-pair-gate-e9ca: e359ee911efd87fd

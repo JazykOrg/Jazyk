@@ -432,6 +432,10 @@ coverage:
     state: covered
     note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-duplicate-9eg1.
     claimedBy: g376
+  /the-rejudge-pair-goal/gate:
+    state: covered
+    note: The original failed-pair requirement now records the qualifying evidence exception and the exact two subjects contract.
+    claimedBy: g1250
   /the-rejudge-pair-goal/hints:
     state: covered
     note: Pair judgment behavior covered by verbatim sources for req:rejudge-pair-hints-yzk0.

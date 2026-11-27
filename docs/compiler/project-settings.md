@@ -290,10 +290,12 @@ source = ["src/**", "tests/**"]
 worker = "agentic"
 ```
 
-- The deliverable is the project root. The generated product lands beside
-  `.jazyk/`, and generation metadata (the ledger, criteria files) always stays in the
-  set's out directory. The set's [docs patterns](#glob) select its documentation;
-  the default keeps `docs/` as input.
+- The deliverable is the project root. The generated product lands beside `.jazyk/`.
+  The ledger and criteria files written by the built-in worker stay in the set's
+  output directory. An external worker can write
+  [criteria files](../consumers/gen.md#criteria-files-for-llm-tests) under the
+  deliverable. The set's [docs patterns](#glob) select its documentation.
+  The default keeps `docs/` as input.
 
 - A set's `source` is the generation scope. An empty `source` disables
   `derive-criteria`, bind, generate, and verify work for the set

@@ -2497,3 +2497,7 @@ Recorded 41 g1202-exact-1 judgments against 57 exact requirements. The corrected
 ### Generation 1204
 
 Recorded 10 g1202-exact-2 judgments against 20 exact requirements. The corrected card-navigation and exact source unions were verified before judgment. One further layout restatement is handled independently. The original sealed roster was preserved. Checkpoint took 16.20 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1205
+
+Consolidated the remaining Graph Store layout restatement into the existing layout requirement. Its third exact source preserves that derived outputs rebuild from committed state and native logs live outside the project. Verified the redirect, all roles and source order, 27 expected dependent expiries and every surviving pair shard.

@@ -2269,3 +2269,7 @@ Recorded 25 g1145-retained judgments against 31 exact requirements. All referenc
 ### Generation 1147
 
 Reviewed Documentation, Graph Store and Requirement in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 25 added judgments since the review opened at generation 1145. Added 3 sourced secondary references and 3 exclusions. Preserved all 17,334 prior pair files, authored statements, source records and ledger. Checkpoint took 21.14 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1148
+
+Recorded 46 g1147-pure-1 judgments against 47 exact requirements. Three disjoint pair scopes and the separate Session review staged concurrently. Publications are serialized and the proof verifies every prior decision shard. The original sealed roster was preserved. Checkpoint took 16.72 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

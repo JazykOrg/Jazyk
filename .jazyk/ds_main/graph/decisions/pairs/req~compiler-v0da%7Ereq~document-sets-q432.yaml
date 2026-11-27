@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-v0da~req:document-sets-q432
+verdict: consistent
+statements:
+  req:compiler-v0da: 2b7532e823f6f839
+  req:document-sets-q432: b7962a10656b2bca

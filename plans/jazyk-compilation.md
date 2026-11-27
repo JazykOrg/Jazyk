@@ -2457,3 +2457,7 @@ Recorded 46 g1191-active-one-2 judgments against 50 exact requirements. Parallel
 ### Generation 1194
 
 Recorded 46 g1191-active-one-3 judgments against 56 exact requirements. Parallel workers used disjoint exact requirement endpoints. Each verdict matched the signed source clauses before staging. The original sealed roster was preserved. Checkpoint took 16.50 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1195
+
+Recorded 46 g1194-active-two-1 judgments against 44 exact requirements. Reviewed remaining eligible source comparisons in disjoint MCP scopes. Held two duplicate candidates and one diagram navigation discrepancy for targeted resolution. The original sealed roster was preserved. Checkpoint took 16.17 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

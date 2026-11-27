@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-7f5h
+requirement: req:mcp-compilation-over-mcp-vvaz
+statement: The response's countsNote distinguishes mandatory progress totals from class and kind counts that include optional work.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: A `countsNote` says which counts include optional goals (`open`, `ready`, `parked`, `failed` are the mandatory ones; `by_class` and `by_kind` include both), since a reader once tried to reconcile the block against itself.

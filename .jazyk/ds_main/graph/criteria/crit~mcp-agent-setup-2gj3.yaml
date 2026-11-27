@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-2gj3
+requirement: req:mcp-agent-setup-e697
+statement: A recognized coding-agent executable with no integration row is shown as unsupported when present on PATH.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: A known coding agent with no setup row (`aider`, `amp`, `goose`, `kiro-cli`, `qwen`, `auggie`, `crush`) is listed dim as `unsupported` when its program is on `PATH`.

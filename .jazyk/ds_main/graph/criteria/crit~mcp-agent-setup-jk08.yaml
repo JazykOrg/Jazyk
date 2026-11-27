@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-jk08
+requirement: req:mcp-agent-setup-7z43
+statement: A detected Cursor installation offers an agent setup row and writes its Jazyk entry to .cursor/mcp.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `cursor` | Cursor''s agent | Cursor installed | project file | `.cursor/mcp.json` |'

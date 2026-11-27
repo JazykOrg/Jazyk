@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-0qb0
+requirement: req:mcp-compilation-over-mcp-v2a5
+statement: MCP maintains staged mutations across calls for each compilation batch independently and selects batches through the control-plane contract.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Each goal batch retains its own open changeset between calls. The [control plane](#the-control-plane-over-mcp) defines how a call chooses its batch when several are open. The compile lifecycle uses the following tools.

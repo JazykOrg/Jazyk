@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-en28
+requirement: req:mcp-exact-pair-review-scope-rqc3
+statement: A valid exact scope is the sole opening selector, opens only the requested pairs, and supplies the normal full instruction path.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Pass the `reviewScope` entries to
+    `begin_goals({reviewScope})` to open exactly those pairs. `reviewScope` is an
+    exclusive selector. `full` can still request the full session instructions.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-zx7c
+requirement: req:mcp-generation-and-verification-5r6e
+statement: A coding agent sees generation file tools when serve-files is enabled; writable native and hosted chat enable them by default.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: A coding agent can bring its own file tools. With `--serve-files`, the serving exposes the [generation file tools](../compiler/goals/generate.md#file-and-command-tools).

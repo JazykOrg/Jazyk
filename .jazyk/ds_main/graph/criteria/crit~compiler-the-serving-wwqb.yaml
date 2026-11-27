@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-serving-wwqb
+requirement: req:compiler-the-serving-ztf2
+statement: A staged mutation previews its newly derived work, a repeated operation is guarded, and done validates the batch before commit.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: previews the goals a mutation will open ([bubbling](./reconciler.md#bubbling)), holds the [repeated-call guard](./sessions.md#repeated-calls), and runs the batch gates at `done` ([commit](./sessions.md#commit)).

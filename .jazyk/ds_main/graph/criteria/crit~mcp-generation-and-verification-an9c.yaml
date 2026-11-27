@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-an9c
+requirement: req:mcp-generation-and-verification-621z
+statement: When a tracked deliverable file changes, affected verification rows become stale, and ripple identifies the corresponding journal entries.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'A fix-fail-reverify cycle is self-terminating: editing a deliverable file re-stales exactly the rows whose files hash moved, and the pending list shrinks monotonically once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the whole cascade afterward, one line per journal entry.'

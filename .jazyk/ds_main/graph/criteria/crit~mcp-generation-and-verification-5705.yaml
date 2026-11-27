@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-5705
+requirement: req:mcp-generation-and-verification-3vgq
+statement: A binding or generation serving with no staged graph batch refuses graph mutations and identifies the workflow to use. Once the row is recorded, the failing-binding check can report contradictory evidence.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'There is no batch in these lifecycles, so a graph write outside one is refused with a note that names the channel: a contradiction the tests expose reaches the author through the `failing-binding` check once the row is recorded, since a Codex session generating a handbook tried `report_diagnostic` for one.'

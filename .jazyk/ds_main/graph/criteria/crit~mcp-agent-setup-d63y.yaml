@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-d63y
+requirement: req:mcp-agent-setup-jwsz
+statement: Project setup updates a stale Jazyk entry without changing unrelated entries, comments or format.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Project file: the agent''s project config in the repository. Merged in place, keeping comments, formatting, and other entries; a stale `jazyk` entry is corrected where it is.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-4p04
+requirement: req:mcp-compilation-over-mcp-9q56
+statement: A completion claim with invalid justification or evidence identifies the failing gate. A reasoned failure is accepted, and completion is checked again at commit.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '`mark_goal_done({goal, justification, evidence?})` is validated against the goal kind''s gate when staged and again at commit; a claim the gate refuses comes back with the gate named. `mark_goal_failed({goal, reason})` is always accepted.'

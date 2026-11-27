@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-51xc
+requirement: req:mcp-agent-setup-wcpn
+statement: Detecting the JetBrains ml-llm plugin enables AI Assistant setup and writes the watched .ai/mcp/mcp.json entry under mcpServers.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `ai-assistant` | JetBrains AI Assistant | a JetBrains plugin named `ml-llm` | project file | `.ai/mcp/mcp.json` (`mcpServers`), the project file the plugin watches |'

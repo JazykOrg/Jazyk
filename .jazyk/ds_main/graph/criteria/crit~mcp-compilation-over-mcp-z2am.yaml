@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-z2am
+requirement: req:mcp-compilation-over-mcp-j1qk
+statement: The first batch provides the contract and active skills. Later batches keep project, goal and loaded context blocks even if they omit instructions already delivered.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: batch of a serving ships the agent contract and the active skills in full; later batches elide the contract and any skill already delivered (the agent saw them earlier in the same session), while the project block, the goals block, and the loaded block always ship whole.

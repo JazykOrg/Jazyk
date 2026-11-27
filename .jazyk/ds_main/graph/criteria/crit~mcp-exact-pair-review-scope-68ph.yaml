@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-68ph
+requirement: req:mcp-exact-pair-review-scope-ewfa
+statement: A successful exact opening registers its exact recoverable goal set before returning the receipt. Subsequent pair operations use ordinary verdict tools and gates.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    The opening persists the exact goal set as recoverable work
+    before returning its receipt. A successful opening can then persist pending
+    document alignment. The work uses the ordinary pair tools and gates.

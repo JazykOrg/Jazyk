@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-xqen
+requirement: req:mcp-agent-setup-6z4f
+statement: A detected saoudrizwan.claude-dev extension offers a Cline row that prints the MCP Servers and Configure menu path and JSON to paste.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `cline` | Cline | the `saoudrizwan.claude-dev` extension | guided step | the MCP Servers icon, Configure, Configure MCP Servers, paste the JSON |'

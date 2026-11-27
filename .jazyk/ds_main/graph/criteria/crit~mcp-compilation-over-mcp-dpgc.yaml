@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-dpgc
+requirement: req:mcp-compilation-over-mcp-89h3
+statement: A ready GC batch matching the locality just committed follows the same ordering used by the internal scheduler.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: 'GC goals become ready as their cones settle ([compile and garbage collection](../compiler/compilation.md#compile-and-garbage-collection)). The board offers them in the same order the internal scheduler would, so an external agent runs the same bursts: a GC goal whose locality matches the batch just committed is the next batch.'

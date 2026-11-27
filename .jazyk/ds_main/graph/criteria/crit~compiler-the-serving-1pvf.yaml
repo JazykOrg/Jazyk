@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-serving-1pvf
+requirement: req:compiler-the-serving-1v5a
+statement: Valid goal completion or failure passes the goal's own gate, while an unsupported outcome is refused by that gate.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: The [goal tools](./tools.md#goal-tools) are how a session resolves or fails a goal; the serving checks each claim against the kind's gate.

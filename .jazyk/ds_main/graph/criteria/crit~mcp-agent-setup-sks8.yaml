@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-sks8
+requirement: req:mcp-agent-setup-p3a3
+statement: Detecting opencode on PATH enables its setup row and updates an existing opencode.jsonc or uses opencode.json otherwise.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `opencode` | OpenCode | `opencode` on `PATH` | project file | `opencode.json` (`opencode.jsonc` when that is the file the project has) |'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-ty2n
+requirement: req:mcp-exact-pair-review-scope-tvtk
+statement: Preview aligns documents in memory and leaves the store and open-work registry untouched for invalid and empty requests.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    Preview and validation align documents in memory. An invalid or empty request
+    leaves the store and open work unchanged.

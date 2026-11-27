@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-zgnb
+requirement: req:mcp-agent-setup-khe0
+statement: Detecting pi on PATH enables its setup row and writes the project-local .pi/mcp.json entry.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `pi` | Pi | `pi` on `PATH` | project file | `.pi/mcp.json` |'

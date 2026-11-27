@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-agtr
+requirement: req:mcp-compilation-over-mcp-2m2v
+statement: Workspace openings preserve alignment quote and section text while qualifying structured IDs. Packaged bridge openings identify goals without those structured rows.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: Workspace serving set-qualifies `change.anchors`, `change.staleAnchors`, `alignmentProposals[].anchor`, and `pendingReevaluation`. Proposal text, section references, and dirty lines retain their exact values. Packaged bridge openings carry goal IDs only.

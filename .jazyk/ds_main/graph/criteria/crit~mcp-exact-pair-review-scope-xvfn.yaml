@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-xvfn
+requirement: req:mcp-exact-pair-review-scope-nd1b
+statement: After a snapshot moves, exact opening leaves no new work and reports review-snapshot-moved. Retrying the same selection revalidates its evidence.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    If the inputs move while the request is being checked, `review-snapshot-moved`
+    leaves no work open. Retry the same scope to check each fingerprint again.

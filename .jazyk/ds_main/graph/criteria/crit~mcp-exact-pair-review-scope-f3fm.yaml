@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-exact-pair-review-scope-f3fm
+requirement: req:mcp-exact-pair-review-scope-ztby
+statement: Every exact review verifies current readiness, release and toolsets, then ensures one tier, executor, locality and context budget.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/exact-pair-review-scope
+  quote: |-
+    The serving derives current readiness and runs the scheduler's tier, executor,
+    locality and context packing on the requested pairs. All pairs must fit one
+    batch together. Exact review follows the normal release and toolset gates.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-qav5
+requirement: req:mcp-db14
+statement: Standalone and injected ACP MCP calls to the same tool use shared implementations and enforce the same gates.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp
+  quote: 'The serving has two audiences: an agent that connects on its own (the standalone loops below), and an [ACP session](./acp.md) that gets the serving injected per session ([MCP into ACP sessions](#mcp-into-acp-sessions)). Same tools, same gates.'

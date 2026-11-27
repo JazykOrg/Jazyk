@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-0je8
+requirement: req:mcp-agent-setup-k7tm
+statement: Gemini executable or Code Assist extension detection offers setup whose Jazyk entry is under mcpServers in .gemini/settings.json.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: '| `gemini` | Gemini CLI, Gemini Code Assist | `gemini` on `PATH`, the `google.geminicodeassist` extension | project file | `.gemini/settings.json` (`mcpServers`) |'

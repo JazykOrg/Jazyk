@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-agent-setup-v9b5
+requirement: req:mcp-agent-setup-q98f
+statement: A global integration is offered only without an applicable project file; setup shows its destination and obtains approval before writing.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/agent-setup
+  quote: 'Global file: the agent''s user config, for an agent with no project config. It asks before writing and names the file. `jazyk mcp` started outside a project serves the same tools, so one global entry works for every project.'

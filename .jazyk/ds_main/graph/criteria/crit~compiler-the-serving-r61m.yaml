@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-serving-r61m
+requirement: req:compiler-the-serving-fm0v
+statement: A tool round reports the maintained loaded context, and invalid mutations are refused before staging.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-serving
+  quote: The serving maintains the [loaded set](./context.md#the-loaded-set) and renders its status into every round, stages mutations and validates them as staged ([staged mutations](./sessions.md#staged-mutations)),

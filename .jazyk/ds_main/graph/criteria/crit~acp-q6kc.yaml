@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-q6kc
+requirement: req:acp-5prf
+statement: An ACP session receives Jazyk tools through the MCP serving, and an agent connecting directly to that serving can use its exposed tools.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp
+  quote: '[MCP](./mcp.md) supplies session tools and serves agents that connect directly.'

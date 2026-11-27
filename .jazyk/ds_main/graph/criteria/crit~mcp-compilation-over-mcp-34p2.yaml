@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-compilation-over-mcp-34p2
+requirement: req:mcp-compilation-over-mcp-ehv0
+statement: Ordinary done refuses an unresolved mandatory goal. A checkpoint can persist nonempty validated progress while leaving unfinished work open.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/compilation-over-mcp
+  quote: '- An ordinary `done` requires an outcome for every mandatory goal. `checkpoint: true` saves validated progress and leaves unfinished goals open for a later batch. A checkpoint still runs the applicable batch gates and requires staged work or an outcome.'

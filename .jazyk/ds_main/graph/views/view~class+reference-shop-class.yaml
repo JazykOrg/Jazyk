@@ -1,0 +1,42 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:class/reference-shop-class
+area:
+  target: ent:reference-output
+  extent: selection
+  document: docs/compiler/diagrams.md
+purpose: Which types and relationships appear in the reference class example?
+relationships:
+  mode: selected
+  include:
+  - a: ent:shopping-cart
+    b: ent:order-item
+    type: composition
+  - a: ent:customer
+    b: ent:shopping-cart
+    type: association
+kind: class
+title: Reference shop class
+members:
+- ent:customer
+- ent:shopping-cart
+- ent:order
+- ent:order-item
+provenance:
+  quote:
+    doc: docs/compiler/diagrams.md
+    section: /diagrams/the-emitters/diagram-1
+    quote: |-
+      @startuml
+      class Customer <<actor>> {
+        tier : string
+      }
+      class "Shopping Cart" as Cart
+      class Order {
+        total
+        currency
+      }
+      class "Order Item" as Item
+      Customer -- Cart
+      Cart *-- "1..*" Item
+      @enduml

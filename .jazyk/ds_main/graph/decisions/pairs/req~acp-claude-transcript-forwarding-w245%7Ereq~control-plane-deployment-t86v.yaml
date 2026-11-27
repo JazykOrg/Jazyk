@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-transcript-forwarding-w245~req:control-plane-deployment-t86v
+verdict: consistent
+statements:
+  req:acp-claude-transcript-forwarding-w245: 3eafe67bf6ba376a
+  req:control-plane-deployment-t86v: ef3da736b6c2ead6

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-deployment-t86v~req:task-runtime-results-and-2g4x
+verdict: consistent
+statements:
+  req:control-plane-deployment-t86v: ef3da736b6c2ead6
+  req:task-runtime-results-and-2g4x: 4a03df4cb88bea87

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-durable-execution-z5n6~req:hosted-runtime-models-and-events-jw3r
+verdict: consistent
+statements:
+  req:hosted-runtime-durable-execution-z5n6: 5170a9b9703f5a18
+  req:hosted-runtime-models-and-events-jw3r: e6122d57b4022686

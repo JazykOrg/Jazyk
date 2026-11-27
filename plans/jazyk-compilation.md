@@ -3029,3 +3029,7 @@ The compile release accepted the archival exclusion and batch opening advanced t
 ### Generation 1340
 
 Recorded 47 g1339-b1339-1-ready-wave judgments against 23 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.51 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1341
+
+Recorded 57 g1340-b1340-1-ready-wave judgments against 77 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.74 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-document-api-pyqw~req:task-runtime-results-and-2g4x
+verdict: consistent
+statements:
+  req:binary-documents-document-api-pyqw: f2bffe30e1e7d929
+  req:task-runtime-results-and-2g4x: 4a03df4cb88bea87

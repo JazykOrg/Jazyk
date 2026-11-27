@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:hosted-runtime-conversation-pqtw~req:hosted-runtime-execution-profile-qg93
+verdict: consistent
+statements:
+  req:hosted-runtime-conversation-pqtw: 64278207ed644401
+  req:hosted-runtime-execution-profile-qg93: 758492bd761fe487

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-choosing-a-model-f3ab
+requirement: req:acp-choosing-a-model-3pvb
+statement: Create an ACP session and inspect model-category select configOptions. Apply an advertised choice through session/set_config_option and check the resulting selection.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/choosing-a-model
+  quote: |-
+    The protocol carries the choice: an agent may return `configOptions` from
+    `session/new`, and the client sets one with `session/set_config_option`. A select
+    option in the `model` category is what an IDE renders as a model picker.

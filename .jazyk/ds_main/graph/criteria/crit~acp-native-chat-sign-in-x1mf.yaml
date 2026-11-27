@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-native-chat-sign-in-x1mf
+requirement: req:acp-native-chat-sign-in-aq1k
+statement: Inspect both browser setup routes from the local chooser and their resulting provider records. The machine file is owner-only, credentials are isolated per provider, and a Cloud grant has expiry and inference-only scope.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/native-chat-sign-in
+  quote: |-
+    These commands open the existing local Jazyk Web connection and its agent chooser
+    in a browser. `/login` asks the user to sign in and choose Cloud; `/setup` asks for
+    an endpoint and model there. No API key is entered in chat. This setup connection
+    saves the selected source and separate Cloud and endpoint credentials in
+    `~/.jazyk/chat-provider.json`, with owner-only permissions. It never changes shared project configuration. Cloud
+    credentials are inference-only grants with an expiry, not browser session cookies.

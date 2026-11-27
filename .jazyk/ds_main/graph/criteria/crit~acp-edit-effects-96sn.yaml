@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-edit-effects-96sn
+requirement: req:acp-edit-effects-390z
+statement: Inspect an ACP edit effect for file-kind diff or hunks, graph markdown, zero-based locations and the complete effects metadata.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    `kind` is `edit`.
+    - `content` holds one `diff` block per file (`path` absolute, `oldText` omitted for
+      a new file): the whole file before and after, rebuilt from the file as it stands
+      when the hunk still sits at its line, the changed lines alone otherwise. Then one
+      text block with the graph changes as markdown,
+      one line per node (`**+ New requirement** `req:…`: statement`, then one line per
+      changed field, `before → after`).
+    - `locations` lists each file with its 0-based line, so a client that follows the
+      agent opens the change.
+    - `_meta.jazyk.effects` holds the record itself. A client that reads it renders
+      its own forms (the jazyk.dev editor); one that does not loses nothing.

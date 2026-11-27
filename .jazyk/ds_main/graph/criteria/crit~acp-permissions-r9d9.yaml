@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-permissions-r9d9
+requirement: req:acp-permissions-zem3
+statement: With a scoped worker, request an allowed Jazyk operation and scoped read and an out-of-scope effect. The first requests proceed, the effect is denied, and no human permission prompt occurs.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/permissions
+  quote: |-
+    Two policies, chosen per session kind:
+
+    - Worker sessions answer permission requests by rule: reads and jazyk tool calls are
+      allowed, anything touching files outside the project or the deliverable is
+      rejected. Automated work never blocks on a human.

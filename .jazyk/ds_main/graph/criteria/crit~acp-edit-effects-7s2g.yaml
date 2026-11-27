@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-edit-effects-7s2g
+requirement: req:acp-edit-effects-bdqc
+statement: Compare effect hunk fields against a known before and after. Check both paths, kind, one-based line, created flag and only changed text.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    `files`: one entry per changed hunk, `{path, abs, kind, line, created, oldText,
+      newText}`. `kind` is `doc`, `config`, `source`, or `test`. `line` is the 1-based
+      line the hunk starts at in the new text. `oldText` and `newText` hold only the
+      changed lines, so the model's context stays small.

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-doc-edit-delegation-tn6r
+requirement: req:acp-doc-edit-delegation-6z9x
+statement: Edit a document or settings with a fixture IDE sink and verify delivery to its buffer. Compare direct disk fallback when no sink is available and a refused or timed-out sink that prevents commit.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/doc-edit-delegation
+  quote: |-
+    When a chat tool edits a document or `jazyk.toml`, the write should land where the
+    user is looking: the IDE's unsaved buffer, not just the disk. The injected MCP serving
+    is told to delegate edits (`--edit-sink`); each edit travels to the proxy, which
+    issues the file write upstream and attaches the diff to a tool call update. When the
+    IDE lacks file system support, or nothing listens on the sink, the serving writes the
+    disk directly. The graph commit is the same either way. An edit the IDE refuses, or
+    does not answer in time, fails the tool call: the serving never writes the disk behind
+    an IDE that may still apply or has declined the edit, and a dual write commits nothing.

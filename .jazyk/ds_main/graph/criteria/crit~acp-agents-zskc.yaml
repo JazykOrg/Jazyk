@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-agents-zskc
+requirement: req:acp-agents-44v8
+statement: Inspect resolved launch specifications for default, Claude, Codex and OpenCode. Default starts jazyk agent with files enabled, Claude uses adapter 0.99.0 with the two documented environment values, Codex uses 2.4.0 and OpenCode uses opencode acp.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents
+  quote: |-
+    Some profiles are built in, so naming them is enough (`[acp] agent = "claude"`):
+
+    | name | agent | command |
+    |---|---|---|
+    | `embedded` | jazyk's [embedded agent](#the-embedded-agent) | `jazyk agent` |
+    | `claude` | Claude Code | `npx --yes @agentclientprotocol/claude-agent-acp@0.99.0`, with `CLAUDECODE` cleared |
+    | `codex` | Codex | `npx --yes @agentclientprotocol/codex-acp@2.4.0` |
+    | `opencode` | OpenCode | `opencode acp` |

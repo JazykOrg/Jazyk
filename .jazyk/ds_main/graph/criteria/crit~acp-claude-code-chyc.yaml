@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-claude-code-chyc
+requirement: req:acp-claude-code-c90c
+statement: Resolve a Claude command with CLAUDE_CODE_EXECUTABLE set and inspect the chosen binary. Actual authentication requires a locally authenticated Claude account.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    It needs a logged-in Claude Code on the machine (the adapter's auth method is the
+      terminal login). `CLAUDE_CODE_EXECUTABLE` in the profile's `env` points it at a
+      specific `claude` binary.

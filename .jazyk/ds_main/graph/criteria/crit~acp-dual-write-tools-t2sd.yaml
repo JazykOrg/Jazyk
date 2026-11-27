@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-dual-write-tools-t2sd
+requirement: req:acp-dual-write-tools-hh1z
+statement: Retract one selected source from a multisource requirement and inspect retained sources. Retract its final source and observe deletion plus dependent retrace work.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    - `retract_requirement({id, reason, section?, quote?})` removes the selected
+      sentence and source in one changeset. A requirement with multiple sources needs
+      a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
+      Other locations stay attached. Removing the last source from a quoted requirement deletes the
+      requirement. The deletion writes its
+      [change records](../compiler/graph.md#change-records), so a referencing view or
+      instance gets a `retrace` goal on the next build.

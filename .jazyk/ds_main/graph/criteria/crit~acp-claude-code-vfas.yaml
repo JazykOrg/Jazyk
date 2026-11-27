@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-claude-code-vfas
+requirement: req:acp-claude-code-vv79
+statement: Negotiate file operations with an adapter fixture and inspect root-bound filesystem service. Compare IDE delegation with file tool serving for an agent without an editor.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    The host advertises `fs.readTextFile` and `fs.writeTextFile` and answers both
+      against the project root, and the adapter routes Claude Code's Read and Write through
+      them. The routing is not consistent: a novel's bind run saw five of its reads and one
+      of its writes fail inside the adapter with `No such tool available: Read` while the
+      others succeeded, and the model recovered through Find and the jazyk tools. This is
+      the adapter's, not a missing capability; dropping the advertisement would break
+      [doc edit delegation](#doc-edit-delegation), and `serve_files` is for agents with no
+      editor of their own.

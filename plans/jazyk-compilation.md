@@ -3621,3 +3621,7 @@ Committed 66 exact sourced criteria for mcp-server from the engine staging scope
 ### Generation 1486
 
 Committed 24 exact sourced criteria for mcp-server from the engine staging scope. Completed mcp-server. The worker scope opened at generation 1485. The checkpoint took 21.48 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.
+
+### Generation 1487
+
+Committed 58 exact sourced criteria for acp-agent from the engine staging scope. The criteria goal remains open for its remaining requirements. The worker scope opened at generation 1486. The checkpoint took 21.14 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.

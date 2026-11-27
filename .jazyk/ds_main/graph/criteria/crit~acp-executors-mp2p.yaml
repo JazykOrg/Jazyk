@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-executors-mp2p
+requirement: req:acp-executors-qnpq
+statement: Configure goal overrides and a distinct default profile. Chat, answer and follow resolve the ACP profile; scoped goal work uses applicable overrides.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    Chat sessions, answer sessions, and follow sessions use the `[acp]` agent. The
+      overrides apply to goal work only.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-claude-transcript-forwarding-4zgk
+requirement: req:acp-claude-transcript-forwarding-t1j4
+statement: Feed distinct root and child text and inspect both the forwarded child transcript and the continuation answer. Only root text enters the continuation.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/claude-transcript-forwarding
+  quote: |-
+    Child text stays in the update record
+    and is excluded from the root answer used for conversation continuation.

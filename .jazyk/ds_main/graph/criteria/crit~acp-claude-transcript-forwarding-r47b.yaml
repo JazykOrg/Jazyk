@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-claude-transcript-forwarding-r47b
+requirement: req:acp-claude-transcript-forwarding-caey
+statement: Feed valid Claude child tags on text, thought, tool and plan updates. Each forwarded update retains the original metadata and carries the derived child ID and proxied root parent ID.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-embedded-agent/claude-transcript-forwarding
+  quote: |-
+    The proxy reads `_meta.claudeCode.parentToolUseId` on Claude text, thought, tool,
+    and plan transcript updates. A valid marker identifies a child by
+    `<root-session-id>/claude/<parent-tool-use-id>`. The proxy adds the child ID and
+    proxied root `parentId` under `_meta.jazyk.agent` and keeps the adapter's metadata.
+    The root ID groups flattened transcripts. The adapter marker does not describe a
+    child's depth, title, task, or write scope.

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-answer-sessions-gqy1
+requirement: req:acp-answer-sessions-wvdc
+statement: Record a native non-edit reply without a chat handler or accepted named input. Inspect persistent handling status, one standalone session with diagnostic, context and answer, and a terminal handled or failed result.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/answer-sessions
+  quote: |-
+    Non-edit replies need model handling. A native reply uses one focused standalone
+    answer session when it has neither a chat handler nor
+    [accepted input to a named active conversation](../compiler/model/diagnostic.md#answers-during-a-conversation).
+    The standalone session has the same shape as a worker session with the `chat` serving
+    injected. Its prompt carries the diagnostic, the loaded set for its subjects, the
+    question and the human's reply. The handler acts on the reply and resolves or
+    re-prompts the diagnostic. Recording the reply sets `answer.status` to `handling`.
+    The standalone session records `handled` or `failed` when it lands. Every frontend
+    reads its progress from the store.

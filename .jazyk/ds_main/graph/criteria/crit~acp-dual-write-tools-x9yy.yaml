@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-dual-write-tools-x9yy
+requirement: req:acp-dual-write-tools-0w3q
+statement: Insert accepted prose after a recognized quote or at the section end. The prose and sourced requirement referencing existing entities commit together.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    `add_requirement({doc, section, after_quote?, text, statement, entities})`:
+      inserts `text` into the section (after the located `after_quote`, or at the
+      section's end) and creates the requirement with `text` as its quote, one changeset.
+      The entities must exist; search before naming them.

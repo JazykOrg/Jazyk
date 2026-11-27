@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-edit-effects-r1bn
+requirement: req:acp-edit-effects-c2vs
+statement: Add, update and remove graph nodes including generated links or machines and an authored view. Inspect IDs, titles, complete added/removed records and updated field deltas.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    `graph`: one entry per node that differs after the commit, `{op, kind, id,
+      title}`. `op` is `added`, `updated`, or `removed`. An added or removed node
+      carries `node`, its fields. An updated node carries `changes`, one
+      `{field, before, after}` per changed field. Derived relationships and state
+      machines are included, so an edge change also names the link it moved. Authored
+      views appear when they change.

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-claude-code-58kw
+requirement: req:acp-claude-code-b1h0
+statement: Launch a fixture from an environment containing CLAUDECODE. Inspect the built-in adapter environment for its cleared value and a custom profile for its explicit env configuration.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/claude-code
+  quote: |-
+    Claude Code refuses to start inside another Claude Code session. Every process a
+      Claude Code session spawns carries `CLAUDECODE=1`, jazyk included when an agent
+      drives it, and the adapter's Claude Code inherits it. The refusal reaches jazyk as
+      `session/new` answering `Query closed before response received`; the reason is
+      on the adapter's stderr (`Claude Code cannot be launched inside another Claude
+      Code session`), which the session failure quotes. The profile clears the
+      variable, which is what Claude Code itself says to do. A profile written by hand
+      takes `env` as a subtable, as above; an inline table on the `env` key is not read.

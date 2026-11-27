@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-chat-configuration-commands-407t
+requirement: req:acp-chat-configuration-commands-kja9
+statement: Open setup from two sessions. Inspect independent helper process groups and the one-hour browser connection; change credentials and observe configuration updates in both sessions.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-configuration-commands
+  quote: |-
+    Setup helpers have an independent process group and remain available for one hour,
+    including after saving, so the setup browser stays connected.
+    Credential changes publish standard ACP `config_option_update` notifications to all
+    open conversations, including conversations in other proxy processes.

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-edit-effects-53e2
+requirement: req:acp-edit-effects-dc61
+statement: Inspect completed calls with effects through each specified surface. The tool call carries standard ACP presentation fields in the embedded, proxy, GUI and browser paths.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/edit-effects
+  quote: |-
+    Every ACP surface decorates a completed tool call update whose output carries
+    `effects`: the embedded agent, the [IDE proxy](#the-ide-proxy) (for any agent's
+    call to a jazyk tool), the GUI chat, and the browser tab. The decoration uses
+    standard tool call fields, so any client renders it:

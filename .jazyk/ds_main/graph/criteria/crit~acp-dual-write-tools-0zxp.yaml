@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-dual-write-tools-0zxp
+requirement: req:acp-dual-write-tools-0p6e
+statement: In writable chat use edit_graph for related fact edits with no open compile batch and observe atomic commit. Compare worker-side mutation limited to its active scope.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/dual-write-tools
+  quote: |-
+    Direct authored graph writes are available in writable chat without a compiler
+      batch or release. `edit_graph` groups related edits in one independent atomic
+      transaction. Compiler workers retain their goal scope. See
+      [conversational graph edits](../compiler/tools.md#conversational-graph-edits).

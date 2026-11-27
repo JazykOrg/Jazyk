@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-multi-source-dual-writes-hdqd
+requirement: req:acp-multi-source-dual-writes-wm16
+statement: Attempt a dual write against a requirement with several sources. An ambiguous locator produces a request for clarification, while an exact locator changes one source and preserves the others.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/multi-source-dual-writes
+  quote: |-
+    Dual-write tools identify the specific source being edited. Preserve other locations.
+    An ambiguous multi-source edit requires a location choice before changing prose.

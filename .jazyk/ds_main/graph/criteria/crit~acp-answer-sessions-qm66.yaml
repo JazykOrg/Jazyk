@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-answer-sessions-qm66
+requirement: req:acp-answer-sessions-q2fw
+statement: Record a human reply for an open browser answer goal. The goal closes and the originating browser tab runs handling on its next build.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/answer-sessions
+  quote: |-
+    Recording a human reply resolves the `answer` goal.
+    A browser tab runs the handling session in its next build
+    ([the Inbox in a tab](./wasm.md#the-inbox)).

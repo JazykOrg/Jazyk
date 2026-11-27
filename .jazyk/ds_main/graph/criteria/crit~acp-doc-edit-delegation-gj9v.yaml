@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-doc-edit-delegation-gj9v
+requirement: req:acp-doc-edit-delegation-rsd6
+statement: Inspect platform edit-sink transport selection on Unix and supported Windows. Exchange a JSON-lines fixture request and acknowledgement and verify the documented disk fallback.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/the-ide-proxy/doc-edit-delegation
+  quote: |-
+    The edit transport uses local Unix-domain sockets on macOS and Linux, and the
+    `uds_windows` crate on Windows. Windows requires Windows 10 version 1803 or newer.
+    The message and acknowledgement remain JSON lines on both platforms. The platform
+    adapter does not change the fallback to a direct disk write.

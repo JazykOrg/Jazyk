@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-executors-4cnh
+requirement: req:acp-executors-6cks
+statement: Make GC ready during a fixture session. Matching executor joins the existing session; a different executor is scheduled separately.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/executors
+  quote: |-
+    A GC goal whose cone settles joins the running session only when its executor is
+      the session's agent. Otherwise it waits for its own session, which the scheduler
+      creates as the next burst.

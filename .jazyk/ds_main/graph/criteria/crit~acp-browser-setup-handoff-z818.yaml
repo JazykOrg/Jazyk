@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-browser-setup-handoff-z818
+requirement: req:acp-browser-setup-handoff-rd1c
+statement: Inspect browser login handoff for a challenge and native-only proof. Both existing and newly authenticated browser sessions complete authorization without browser fetch to local project APIs or an inference request.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/browser-setup-handoff
+  quote: |-
+    Cloud sign-in opens the hosted `/account/cli-login` page with a SHA-256 challenge. The
+    native helper retains the proof and exchanges it after browser authorization.
+    The browser never fetches a loopback API during Cloud sign-in. A signed-out user
+    signs in and returns to the pending authorization page. A signed-in user can
+    authorize immediately. The page confirms completion without running a model.

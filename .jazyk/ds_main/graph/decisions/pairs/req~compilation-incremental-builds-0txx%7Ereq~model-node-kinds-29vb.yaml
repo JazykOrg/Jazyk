@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-incremental-builds-0txx~req:model-node-kinds-29vb
+verdict: consistent
+statements:
+  req:compilation-incremental-builds-0txx: 9e8a6b55673ce4ce
+  req:model-node-kinds-29vb: 9974bada852d9190

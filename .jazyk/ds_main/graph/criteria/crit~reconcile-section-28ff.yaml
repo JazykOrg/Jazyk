@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-28ff
+requirement: req:reconcile-section-fv9r
+statement: Derive ingest for one dirty section. It appears as one mandatory tier-one goal with the extraction skill and the section as target.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal
+  quote: |-
+    Class: compile. Mandatory. Readiness tier 1.
+    - Unit: one section. Goal id `g:reconcile-section:<doc>#/<ref>`, e.g.
+      `g:reconcile-section:docs/orders.md#/orders/holds`.
+    - Skill: [`extraction`](../skills/extraction.md).

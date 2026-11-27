@@ -1,0 +1,29 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-gate-cdv9
+requirement: req:reconcile-section-gate-bpqb
+statement: Refresh a sole stale source in its owning section with a locating current quote. The same requirement ID remains, and any independently anchored sources are preserved.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    A `non-normative` note is not one of the three rejected reasons ("it states a fact,
+      not a requirement", "it describes content or appearance, not behavior", "it is not a
+      requirement on the system"). The `suspicious-non-normative` check judges the rest
+      after the build.
+    - Every stale anchor listed in the goal's `change` is addressed: re-recorded through
+      `upsert_requirement` with a fresh verbatim quote (the natural key resolves to the
+      anchor and updates it in place, [identity](../model/requirement.md#identity)), revised
+      through `update_requirement` on the same `id`, or deleted with `delete_requirement`.
+      To replace a sole source in the target section, pass the exact `section` and
+      current verbatim `quote` to `update_requirement`. Include `statement` only when
+      it needs revision. This form replaces the requirement's sources in the named
+      section and preserves its sources elsewhere. For multiple sources in the
+      section, stage each retained exact quote with `add_requirement_source`. If those
+      sources support a revised statement, pair the quote calls with a statement-only
+      `update_requirement` on the same ID. A stale mention is refreshed by an
+      `upsert_entity` carrying a fresh `mention` in the section; a mention left dead is
+      pruned by the sweep at commit.
+    - Every staged quote locates whitespace-insensitively in the section it names, and
+      that section belongs to the document the quote claims (`wrong-document`).

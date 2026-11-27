@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-gate-jbcw
+requirement: req:reconcile-section-gate-6xxd
+statement: Submit a rejected section completion after valid staging and disconnect. The staging persists for recovery, and any checkpoint remains subject to stale anchor and integrity gates.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    `mark_goal_done({goal, justification})` is validated against these and rejected naming
+    the failing rule and the section. `done` runs the same gate over every goal in the
+    batch ([validation gates](../graph.md#validation-gates)) and returns the rule to repair.
+    See [completion and parking](../sessions.md#resolving-failing-parking) and
+    [commit](../sessions.md#commit).
+
+    - A dishonest `covered` claim or an untouched stale anchor refuses completion.
+      The changeset remains staged for repair.
+    - Ending an MCP session without `done` retains accepted staging for
+      [recovery](../../frontends/mcp.md#recoverable-changesets).
+    - An explicit `done({checkpoint: true})` can save valid staged work and accepted outcomes
+      while other goals remain open. Coverage honesty, provenance, stale-anchor and
+      store integrity gates still apply.

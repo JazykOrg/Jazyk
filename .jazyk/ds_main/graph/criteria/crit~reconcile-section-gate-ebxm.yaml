@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-gate-ebxm
+requirement: req:reconcile-section-gate-aq4w
+statement: Fail a section that lacks an honest reconciliation path. The failure retains reviewable diagnostic evidence and prevents convergence.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    `mark_goal_failed({goal, reason})` is for a section that cannot honestly be
+      reconciled: its stale anchors match nothing it says and nothing it deletes, or its
+      text contradicts itself sentence by sentence. A failed goal becomes a `goal-failed`
+      [diagnostic](../model/diagnostic.md) on the section. It blocks convergence and does not hold tier 2
+      ([readiness](../reconciler.md#readiness)).
+
+    Extraction order inside the goal is deliberate: requirements first, entities only as
+    requirements need them. An entity that no statement needs is noise
+    ([what is an entity](../model/entity.md#what-is-an-entity)).

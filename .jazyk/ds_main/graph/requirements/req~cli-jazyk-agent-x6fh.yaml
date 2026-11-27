@@ -5,6 +5,7 @@ statement: CLI agent starts the generic embedded ACP agent using configured LLM 
 entities:
 - ent:cli
 - ent:acp-agent
+- ent:jazyk
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-agent

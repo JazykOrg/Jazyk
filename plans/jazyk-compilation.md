@@ -2793,3 +2793,7 @@ Reconciled the external criteria location in the existing `gnat` requirement. Co
 ### Generation 1281
 
 Retracted the three former criteria-location quote projections created when T1 included the exact list marker. Restored each entity file to its pre-reconciliation authored mentions and preserved the current full source span on the existing requirement. Verified canonical decisions and all other graph files unchanged.
+
+### Generation 1282
+
+Reviewed ent:document-set, ent:documentation, ent:jazyk after reconciling the external criteria file location. Added 2 exact secondary roles and recorded 4 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

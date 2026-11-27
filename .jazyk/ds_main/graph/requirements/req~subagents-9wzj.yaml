@@ -4,6 +4,7 @@ id: req:subagents-9wzj
 statement: Jazyk-managed sub-agents are available from the embedded agent and browser or hosted engine conversations. External ACP agents manage their own.
 entities:
 - ent:acp-agent
+- ent:jazyk
 sources:
 - doc: docs/frontends/subagents.md
   section: /sub-agents

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-mhdj~req:diagnostic-answers-36ff
+verdict: consistent
+statements:
+  req:compilation-convergence-mhdj: 291b8ef6425621cb
+  req:diagnostic-answers-36ff: fff113a31546bad7

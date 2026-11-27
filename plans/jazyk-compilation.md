@@ -2285,3 +2285,7 @@ Recorded 41 g1147-pure-3 judgments against 57 exact requirements. Three disjoint
 ### Generation 1151
 
 Reviewed Semantic Graph and Session in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 133 added judgments since the review opened at generation 1147. Added 3 sourced secondary references and 3 exclusions. Preserved all 17,467 prior pair files, authored statements, source records and ledger. Checkpoint took 23.98 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1152
+
+Consolidated the Docsgen restatement of ratification acceptance into the unchanged canonical Diagnostic requirement. Preserved all three ordered quotes and Documentation Generation as a secondary role. Nine verdicts for the retired ID and four affected review records expired. The new shared docsgen.md mention changes the Documentation and Documentation Generation score from 0.55 to 0.58, so the prior lookalike verdict expired. Verified all unaffected decisions and authored facts remained byte-identical.

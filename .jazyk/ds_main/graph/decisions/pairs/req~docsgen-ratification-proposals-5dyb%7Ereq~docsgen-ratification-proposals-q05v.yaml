@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:docsgen-ratification-proposals-5dyb~req:docsgen-ratification-proposals-q05v
-verdict: consistent
-statements:
-  req:docsgen-ratification-proposals-5dyb: 26ec847baaf02219
-  req:docsgen-ratification-proposals-q05v: 3a929b8dbb9d009b

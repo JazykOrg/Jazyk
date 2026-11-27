@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagnostic-lifecycle-and-triage-y8dq~req:docsgen-ratification-proposals-q05v
-verdict: consistent
-statements:
-  req:diagnostic-lifecycle-and-triage-y8dq: df22dd025ca60307
-  req:docsgen-ratification-proposals-q05v: 3a929b8dbb9d009b

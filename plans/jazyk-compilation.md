@@ -2949,3 +2949,7 @@ Recorded 4 g1320-b1320-1-ready-wave judgments against 5 exact requirements. Veri
 ### Generation 1322
 
 Reviewed 1 exact heuristic flow findings. The candidates cover separate readiness, loading, edge validation, nonstructural disposition, failure and commit checks. Five sourced steps support a successful declaration, but the full candidate area has no shared ordered scenario or transition evidence for its distinct outcomes. Saved current area and candidate hashes. Verified that only the recorded area decision changed. 5 unrelated optional goals were left open.
+
+### Generation 1323
+
+Placed set configuration and routing with Document Set and native editor routing with Language Server. Document Set crosses its soft limit and stays below its hard limit. Transferred 9 responsibilities. ent:document-set 47→54, ent:jazyk 228→219, ent:language-server 47→49. All statements and exact quotes are preserved. The root cap stays open. The writer carried 10 retired source projections, tracked for exact retraction.

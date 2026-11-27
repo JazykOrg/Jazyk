@@ -3,7 +3,7 @@
 id: req:document-sets-cli-and-lsp-yb21
 statement: LSP list/manage/compile are explicit typed workspace commands for extensions. File actions use shared preview/revision checks, and text inspection never causes writes. Generic clients need no Jazyk tree UI.
 entities:
-- ent:jazyk
+- ent:language-server
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/cli-and-lsp

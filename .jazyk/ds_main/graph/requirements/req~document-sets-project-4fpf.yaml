@@ -3,7 +3,7 @@
 id: req:document-sets-project-4fpf
 statement: Sets inherit project LLM, ACP, executor, workflow, generation and lint defaults. Arrays replace and empty arrays clear inherited values. Named agents merge by key and can be disabled, with the same rules proposed for custom format handlers. Resolve the model from CLI, environment, set, project, global and default in order. Keep secrets out of committed configuration.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

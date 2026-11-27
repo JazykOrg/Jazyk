@@ -55,3 +55,33 @@ mentions:
 - doc: docs/main.md
   section: /jazyk
   quote: '[jazyk.org](https://jazyk.org)'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: 'Agent instruction files (`AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, in any folder) are matched only by a pattern that names the file without a wildcard, e.g. `docs/AGENTS.md`. Wildcard patterns in `docs` and `source` skip them: they are instructions to agents ([agent context](../frontends/agent-context.md#not-compiler-input)), not prose about the project or its deliverable.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: Project-level `[llm]`, `[acp]`, `[executors]`, `[workflow]`, and `[gen]` supply shared defaults, with corresponding `[sets.llm]`, `[sets.acp]`, etc. overrides. Linting uses `[linting.rules]` and `[sets.linting.rules]`. This keeps the `docs` path array separate from settings tables. Omitted values inherit. Arrays replace as a whole, and an empty array clears an inherited array. Named agents merge by key, with an explicit disabled flag to remove an inherited entry. - Planned [custom format handlers](./project-settings.md#handlers) use `[handlers.<name>]` and `[sets.handlers.<name>]`. The proposed handler entries use the same named-entry merge and disable rules. - Model resolution keeps CLI → environment → set → project → global → default. Secrets remain outside committed configuration.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: A project does not automatically import nested projects. Its matchers skip nested `.jazyk/jazyk.toml` project boundaries, including under broad recursive globs. Opening the nested folder makes it a separate project. - Reading an arbitrary folder creates no config, graph, or starter documents. `Add document set` saves the first config. `jazyk init` may explicitly create an empty project. Canceling setup leaves the folder untouched.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: 'A project with no `.jazyk/jazyk.toml` whose root `jazyk.toml` still carries the paths from before document sets (`[docs] glob`, and `[roots] files`) gets them back as a suggestion: the `/api/sets` summary carries `suggested: {name, docs, roots}`, and Add document set opens prefilled with it. Nothing is written until the person saves the set; the root file is never read as configuration.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/matching-and-file-roles
+  quote: Normalize paths relative to the project. Reject absolute paths, traversal outside it, and symlinks escaping it. External folders require a later mount contract; choosing a common parent project is the initial way to include sibling folders. - Compiler state, archives, `.git`, build caches, and existing mandatory exclusions remain ineligible. A selected file with no text handler compiles as an opaque whole-file input. Config is a project file, not doc input.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/dirty-state-and-execution
+  quote: The reconciler continues to operate on one resolved set. Project orchestration opens stores as needed, assembles summaries, routes operations, and serializes jobs. Opening a project loads every definition and summary, not every graph into an agent prompt. Graph access stays explicit and subject to existing context budgets.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: LSP indexes all sets for every opened project. Diagnostics carry a readable set name in `source` and stable project/set/diagnostic identity in `data`. Hovers and references group results by set. Duplicate local IDs cannot overwrite each other. Document changes refresh all claiming sets, and source changes refresh relevant bindings. Clearing one set's findings preserves the other sets' diagnostics.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/cli-and-lsp
+  quote: Add explicit `workspace/executeCommand` actions for list/manage/compile with typed project/set arguments. File/folder context menus in an IDE extension call these same commands. Standard code actions expose applicable file operations; a generic LSP client need not implement Jazyk's tree decoration UI. Mutations use the same preview and revision checks as the GUI. They are explicit actions, never side effects of hover or diagnostic requests. This expands today's mostly read-only LSP contract and must be documented as such.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/native-request-contexts
+  quote: Each request resolves its document set from the current configuration. Graph responses qualify identifiers, including references and map keys. Project file paths remain physical paths. Jobs record their set and configuration revision when queued. A changed configuration cancels a queued job before it writes. A group compile visits the selected sets in configuration order. Cancellation stops the current build at its next boundary and skips the remaining sets.
+- doc: docs/frontends/agent-context.md
+  section: /agent-context/the-jazyk-section-of-agents-md/not-compiler-input
+  quote: Agent instruction files (`AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`) are matched only by a document set pattern that names the file without a wildcard. A `**/*.md` set does not compile them ([document sets](../compiler/document-sets.md#project-configuration)).

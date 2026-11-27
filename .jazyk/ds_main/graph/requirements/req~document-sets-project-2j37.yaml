@@ -3,7 +3,7 @@
 id: req:document-sets-project-2j37
 statement: Compiler document and source wildcards skip listed agent context filenames; exact path rules may select them.
 entities:
-- ent:jazyk
+- ent:document-set
 - ent:agent-context
 - ent:compiler
 sources:

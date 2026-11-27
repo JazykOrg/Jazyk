@@ -3,7 +3,7 @@
 id: req:document-sets-discovery-and-acwj
 statement: Project globs exclude nested project boundaries. Opening a nested folder activates its separate project. Browsing or cancelling setup creates nothing; adding a set or init can explicitly create config.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/discovery-and-opening

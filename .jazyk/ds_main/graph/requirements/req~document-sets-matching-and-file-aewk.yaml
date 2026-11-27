@@ -3,7 +3,7 @@
 id: req:document-sets-matching-and-file-aewk
 statement: Normalize paths within project, rejecting absolute paths, traversal and escaping symlinks. External sources require a mount contract; compiler outputs, caches, config and existing mandatory exclusions stay out of documents.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/matching-and-file-roles

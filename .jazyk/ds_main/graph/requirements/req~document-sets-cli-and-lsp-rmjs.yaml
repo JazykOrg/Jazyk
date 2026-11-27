@@ -3,7 +3,7 @@
 id: req:document-sets-cli-and-lsp-rmjs
 statement: LSP indexes all sets in opened projects and qualifies diagnostics with project/set/local identity. Hover and references group by set. Refresh all affected sets without removing unrelated diagnostics.
 entities:
-- ent:jazyk
+- ent:language-server
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/cli-and-lsp

@@ -3,7 +3,7 @@
 id: req:document-sets-native-request-k9wb
 statement: Native requests re-resolve current set mappings and qualify graph IDs, references and map keys. File paths remain physical. Jobs pin config revision and changed config stops queued writes; grouped work visits sets in config order and cancellation stops current and skips remaining.
 entities:
-- ent:jazyk
+- ent:document-set
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/native-request-contexts

@@ -2593,3 +2593,7 @@ Reviewed ent:jazyk, ent:semantic-graph after the source-backed containment check
 ### Generation 1228
 
 Recorded 34 g1227-ready-wave judgments against 48 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.09 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1229
+
+Authored the Compiler composite with its single input boundary and a direct-child query. The compiler materialized the ten queried children in the persisted member list. Verified all eleven rendered members and both exact source-backed arrows in PlantUML and SVG. Resolved Compiler structure coverage; only the expected view shard changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-sub-agent-updates-6t9a~req:compiler-the-acp-bridge-g6hk
+verdict: consistent
+statements:
+  req:acp-sub-agent-updates-6t9a: 3451a4e620fa6dff
+  req:compiler-the-acp-bridge-g6hk: 2f72ec312b8c71ee

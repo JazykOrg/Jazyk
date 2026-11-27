@@ -3201,3 +3201,7 @@ Recorded 49 g1381-b1381-1-ready-wave judgments against 54 exact requirements. Ve
 ### Generation 1383
 
 Consolidated two descriptions of the same `begin_binding` response into `req:bind-what-the-model-sees-rfcg`. Preserved both verbatim sources, the detailed evidence fields and test discovery, and worker versus standalone contract placement. The three existing quoted criteria retained their IDs and bytes. Verified the absorbed ID redirects to the keeper and all unrelated pair and source shards are unchanged. Only 25 incident judgments expired.
+
+### Generation 1384
+
+Recorded 13 g1383-b1383-1-ready-wave judgments against 16 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 16.28 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

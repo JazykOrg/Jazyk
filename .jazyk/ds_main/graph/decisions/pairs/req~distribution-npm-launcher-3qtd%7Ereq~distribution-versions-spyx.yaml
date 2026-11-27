@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:distribution-npm-launcher-3qtd~req:distribution-versions-spyx
+verdict: consistent
+statements:
+  req:distribution-npm-launcher-3qtd: e5ca87dc35032abf
+  req:distribution-versions-spyx: 6f17de9426a9f11e

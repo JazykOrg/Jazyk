@@ -2605,3 +2605,7 @@ Introduced Native Distribution as a derived Jazyk subject from the authored nati
 ### Generation 1231
 
 Retracted 35 formerly projected Jazyk mentions carried forward when Native Distribution requirements moved. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1232
+
+Recorded 31 g1231-b1231-4-ready-wave judgments against 25 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.03 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

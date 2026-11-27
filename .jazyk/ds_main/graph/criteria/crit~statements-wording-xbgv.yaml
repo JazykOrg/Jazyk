@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-xbgv
+requirement: req:statements-wording-dbms
+statement: Extract the stated unknown-order rule from the example. The requirement keeps the unknown order ID condition and the specific 404 response.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Specific. The concrete values, names, and conditions the sentence states stay in the statement. "Handles errors well" states nothing checkable; "returns `404` when the order id is unknown" does.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-9eq6
+requirement: req:statements-hwjk
+statement: Reconcile one source sentence that states two independently checkable duties. The graph records two statements with the same supporting quote, one duty per requirement.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: One obligation. One statement carries one obligation. A sentence carrying several becomes several requirements sharing the quote (see [granularity](#granularity)); a statement is never a paragraph.

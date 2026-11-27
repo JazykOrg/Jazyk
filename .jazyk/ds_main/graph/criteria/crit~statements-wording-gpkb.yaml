@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-gpkb
+requirement: req:statements-wording-j14c
+statement: Compare a plain declarative obligation with one using shall. The validation result depends on a locating quote, existing referenced entities and endpoints, rather than either wording style.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: 'No syntax is prescribed. "Shall" is neither required nor forbidden; a plain declarative sentence is the usual form. No gate checks the shape of a statement: the [validation gates](../graph.md#validation-gates) check that the quote locates, that the requirement references at least one entity, and that its edges run among the entities it references. Wording quality is the extractor''s judgment, carried by the `extraction` skill and graded by benchmarking.'

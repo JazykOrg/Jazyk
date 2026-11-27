@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-5jcm
+requirement: req:statements-declarative-prose-gqys
+statement: Reconcile a sentence beginning with This after the prose names its subject. The new requirement references the previously introduced subject rather than creating an entity for the predicate noun.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'The statement''s subject is the sentence''s own subject, and the requirement references that entity. A pronoun subject ("This", "It") resolves to the subject the document already introduced: "This is a script written in javascript" is an obligation on that subject, referencing its existing entity, never a new `Script` entity minted from the predicate noun.'

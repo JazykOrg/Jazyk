@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-kjk2
+requirement: req:statements-wording-6r4d
+statement: Reread an unchanged sentence and then attach a second matching source in the same entity scopes. The upsert retains the original statement and ID and records both sources.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Stable. Re-reading an unchanged sentence yields the same statement, so the upsert lands on the existing requirement. The natural key is the punctuation-insensitive statement within its entity scopes. An upsert unions matching source locations ([identity](../model/requirement.md#identity)).

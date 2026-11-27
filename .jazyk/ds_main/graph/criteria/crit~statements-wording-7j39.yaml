@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-7j39
+requirement: req:statements-wording-c10c
+statement: Extract a statement that explicitly names two relevant entities. Both appear by name and are referenced, and the subject entity exists before the requirement is created.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Entity-anchored. The subject appears by its entity's name, and so does every other entity the sentence names; the requirement references each of them. A statement whose subject is not an entity in the graph is not extractable until that entity exists.

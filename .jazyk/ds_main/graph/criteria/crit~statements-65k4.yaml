@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-65k4
+requirement: req:statements-3jpm
+statement: Extract an obligation from an ordinary declarative sentence with no modal keyword. Its statement preserves the source terms and remains admissible without adding a template or keyword.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: 'The wording is the model''s: it writes whatever sentence carries the obligation most clearly, in the documents'' own terms. No template and no keyword is prescribed; [wording](#wording) says what a clear statement has.'

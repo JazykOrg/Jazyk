@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-vh56
+requirement: req:statements-the-subject-is-yahf
+statement: Extract a requirement from prose about a slide deck. The result names the relevant deck or its stated part by its graph entity name.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: 'Jazyk does not assume the documents describe software. The subject of a statement is the thing the documents are about and its parts: a service, a slide deck, a book, a course, a schematic, a contract, a department. A statement names that subject by its entity''s name.'

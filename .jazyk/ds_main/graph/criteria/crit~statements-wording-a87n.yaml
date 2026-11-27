@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-wording-a87n
+requirement: req:statements-wording-wchp
+statement: Extract a requirement whose source specifies a bound. The statement preserves the stated bound, while its criterion tests the source-supported boundary without inventing a value from an adverb.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/wording
+  quote: Measured. A concrete bound stays in the statement as stated. Its observable conditions, boundary values and measurement belong in criteria. A bare adverb supplies no invented numeric value.

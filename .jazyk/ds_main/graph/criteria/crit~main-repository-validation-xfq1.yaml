@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-xfq1
+requirement: req:main-repository-validation-pxpm
+statement: From an unchanged test checkout, compare Git status and tracked bytes before and after the Rust test suite. They match, and project fixtures use temporary or in-memory storage.
+kind: negative
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Tests never change the source checkout. They work on temporary or in-memory projects, so a full `cargo test` leaves `git status` as it found it.

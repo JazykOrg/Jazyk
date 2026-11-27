@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-5ydm
+requirement: req:main-repository-validation-7k3n
+statement: An engine change has a passing local validation record for the revision being pushed, timestamped before the push.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Engine validation runs locally before a change is pushed.

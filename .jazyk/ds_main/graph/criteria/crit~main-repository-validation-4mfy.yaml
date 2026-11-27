@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-4mfy
+requirement: req:main-repository-validation-pdr2
+statement: A test-built engine write through its file layer to a checkout-managed path such as AGENTS.md outside the crate target build directories fails before changing the file. The same guard permits a path under the crate target build directory.
+kind: negative
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: A test build refuses, and fails the test, on any write through the engine's file layer into the checkout outside the crate's `target*` build directories, managed files such as `AGENTS.md` included.

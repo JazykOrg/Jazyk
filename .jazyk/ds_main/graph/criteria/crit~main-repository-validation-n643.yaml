@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-n643
+requirement: req:main-repository-validation-t6s9
+statement: For a change to portable engine code, cargo check --locked --target wasm32-unknown-unknown --lib succeeds from bootstrap on the pinned toolchain.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Changes to portable engine code also require `cargo check --locked --target wasm32-unknown-unknown --lib` in `bootstrap/`.

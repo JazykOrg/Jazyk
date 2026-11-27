@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-vdpp
+requirement: req:main-repository-validation-rhyt
+statement: After a source change that affects the binary, the corresponding local validation records a successful cargo build --locked --release and its resulting executable reports the expected source revision.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: After any binary change, finish with `cargo build --locked --release` to refresh the owner's local binary.

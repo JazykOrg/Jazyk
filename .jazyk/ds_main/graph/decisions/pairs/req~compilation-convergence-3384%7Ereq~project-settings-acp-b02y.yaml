@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-convergence-3384~req:project-settings-acp-b02y
+verdict: consistent
+statements:
+  req:compilation-convergence-3384: a4c021ae0bcbdc1c
+  req:project-settings-acp-b02y: fa9402e7deab0966

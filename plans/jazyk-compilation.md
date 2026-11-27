@@ -2561,3 +2561,7 @@ Confirmed Document Set and Graph Store after the layout source consolidation. Au
 ### Generation 1220
 
 Recorded 8 g1219-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.09 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1221
+
+Recorded 8 g1220-ready-wave judgments against 9 exact requirements. Verified the complete currently admitted roster against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.99 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-layout-8h8j~req:model-identifiers-mvk9
+verdict: consistent
+statements:
+  req:jazyk-folder-layout-8h8j: e76d88ea27cfda24
+  req:model-identifiers-mvk9: 86950e723ba03e7f

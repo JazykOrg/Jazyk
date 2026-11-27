@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-criteria-files-for-llm-tests-ssme~req:statements-test-cases-state-21xj
+verdict: consistent
+statements:
+  req:gen-criteria-files-for-llm-tests-ssme: 30cb6e8e1f223522
+  req:statements-test-cases-state-21xj: f44ec4d819393ee5

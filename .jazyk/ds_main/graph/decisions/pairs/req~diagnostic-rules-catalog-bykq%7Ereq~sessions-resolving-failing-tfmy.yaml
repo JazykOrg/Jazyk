@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-rules-catalog-bykq~req:sessions-resolving-failing-tfmy
+verdict: consistent
+statements:
+  req:diagnostic-rules-catalog-bykq: 73fd3a26add496c9
+  req:sessions-resolving-failing-tfmy: 1fa0b4f5f0fcc360

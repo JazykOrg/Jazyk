@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-ppzb~req:model-provenance-fsr0
+verdict: consistent
+statements:
+  req:diagnostic-ratification-ppzb: a5f5fb3d98a23162
+  req:model-provenance-fsr0: 50b76e66869eeedb

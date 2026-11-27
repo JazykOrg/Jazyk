@@ -2929,3 +2929,7 @@ Reviewed ent:mcp-server, ent:section after reconciling proposal targeting and di
 ### Generation 1317
 
 Reviewed ent:session, ent:statement after reconciling proposal targeting and diagnostic lifecycles. Added 7 exact secondary roles and recorded 5 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1318
+
+Recorded 35 g1317-b1317-1-ready-wave judgments against 47 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.78 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

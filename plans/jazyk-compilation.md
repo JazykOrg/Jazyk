@@ -3709,3 +3709,7 @@ Checkpointed the Benchmark abstraction in generation 1510. The documented childr
 ### Generation 1512
 
 Recorded 58 structural-data-and-benchmark-1 judgments against 82 exact requirements. All endpoint hashes and exact sources were verified after the disjoint scopes committed. The comparisons preserve benchmark harness distinctions and sourced semantics for graph data. The original sealed roster was preserved. Checkpoint took 19.58 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1513
+
+Recorded 14 structural-data-and-benchmark-2 judgments against 24 exact requirements. All endpoint hashes and exact sources were verified after the disjoint scopes committed. The comparisons preserve benchmark harness distinctions and sourced semantics for graph data. The original sealed roster was preserved. Checkpoint took 22.12 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

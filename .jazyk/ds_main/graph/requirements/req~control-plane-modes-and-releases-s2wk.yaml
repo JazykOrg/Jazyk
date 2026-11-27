@@ -3,7 +3,7 @@
 id: req:control-plane-modes-and-releases-s2wk
 statement: The board and monitor report release-blocked work, and begin_goals refuses it with awaiting-release. Blocked goals count in the verdict and never hold a cone.
 entities:
-- ent:jazyk
+- ent:control-plane
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

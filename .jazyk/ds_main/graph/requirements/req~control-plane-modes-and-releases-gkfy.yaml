@@ -3,7 +3,7 @@
 id: req:control-plane-modes-and-releases-gkfy
 statement: Explicit CLI and GUI workflow actions or authorized chat requests approve the requested stage and set. release_work preserves modes, omits unrelated goals and may be repeated after bind; separate human and publication approvals remain.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:cli
 - ent:gui
 sources:

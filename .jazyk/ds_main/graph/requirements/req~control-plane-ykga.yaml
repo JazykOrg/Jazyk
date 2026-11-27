@@ -3,7 +3,7 @@
 id: req:control-plane-ykga
 statement: The control plane persists one workflow state file and two directories in the output, shared by compiler, GUI, MCP and monitor. The board determines work; the control plane determines authorization and visibility.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:gui
 sources:
 - doc: docs/compiler/control-plane.md

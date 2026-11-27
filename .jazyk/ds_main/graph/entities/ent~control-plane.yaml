@@ -1,0 +1,23 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:control-plane
+name: Control Plane
+definition: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active.
+parent: ent:jazyk
+provenance:
+  derived:
+    from:
+    - ent:jazyk
+    - req:control-plane-modes-and-releases-6m99
+    - req:control-plane-modes-and-releases-8e68
+    - req:control-plane-modes-and-releases-b547
+    - req:control-plane-modes-and-releases-f14h
+    - req:control-plane-modes-and-releases-gkfy
+    - req:control-plane-modes-and-releases-khbv
+    - req:control-plane-modes-and-releases-mhwz
+    - req:control-plane-modes-and-releases-pb0m
+    - req:control-plane-modes-and-releases-s2wk
+    - req:control-plane-modes-and-releases-v0w3
+    - req:control-plane-modes-and-releases-wyxg
+    - req:control-plane-ykga
+    reasoning: The Control Plane owns policy, workflow modes, release validation and release supersession from the Modes and releases section of control-plane.md. The execution and scheduling machinery keeps its own duties.

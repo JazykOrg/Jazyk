@@ -3,7 +3,7 @@
 id: req:control-plane-modes-and-releases-8e68
 statement: Anchor placement or reconciliation in manual mode needs that document’s current released hash. A later edit re-gates only that document, and a dual write carries its release across matching before and after hashes.
 entities:
-- ent:jazyk
+- ent:control-plane
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

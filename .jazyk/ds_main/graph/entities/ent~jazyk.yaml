@@ -56,3 +56,62 @@ mentions:
 - doc: docs/main.md
   section: /jazyk
   quote: '[jazyk.org](https://jazyk.org)'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane
+  quote: The [goal board](./reconciler.md#goal-derivation) says what work exists. The control plane says whether anyone may act on it and who is acting. It is one file plus two directories in the out directory, so every consumer (the internal loop, the GUI, an agent over MCP, `jazyk monitor`) reads the same intent the same way the board is the same everywhere. Without it, each frontend invents its own policy in process memory and workers fight.
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`control.yaml` holds the workflow policy and the standing approvals: - `compile` and `generate`: `auto` or `manual` (the default). Defaults come from the project''s [`[workflow]`](./project-settings.md#workflow) section; the file records runtime changes (a GUI toggle, a CLI flag) and survives restarts.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A `control.yaml` that does not parse reads as the project defaults with no releases, and it is never overwritten: the next write (a release, a mode change) first moves it aside to `control.yaml.bad`, replacing an older one, and warns naming both files, so the human''s text survives for repair.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`released.compile`: a map of document to the content hash approved for reconciliation. `released.generate`: the graph generation number approved for generation and [binding](../consumers/bind.md). `released.decompile`: the list of scopes approved for [decompilation](../consumers/decompile.md#triggering).'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: The document hash inventory follows the parser's [format handlers](./parsing.md#format-handlers) and includes matched opaque inputs. Files that cannot be read carry an unreadable marker instead of a content hash, so a release cannot make their stored content current.
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'In `auto` mode nothing is gated. In `manual` mode a change still updates the board (dirty sets are hashing, no model runs), but its goals carry `blocked {on: release}` until a release approves them:'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A `place-anchors` or `reconcile-section` goal is blocked until `released.compile` maps its document to the document''s current content hash. Editing after a release re-gates exactly that document. A dual write carries the release with it: when `released.compile` maps the document to its hash before the write, the write maps it to the hash after, since the commit absorbed the new text and nothing in it waits to be read.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A `generate` goal is blocked until `released.generate` equals the graph''s current generation. A commit moves the generation, so new graph facts gate new generation work until the next release. The generate release first syncs the documents on disk into the store, writing the pending `edit` entry a build would write, and approves the generation that results, so the approval covers the state the human sees. A release once approved generation 31 while four deleted documents waited to be journaled; the next serving wrote the entry, the store moved to 32, and every bind goal re-gated one command after its release. - A `bind` goal gates with generation: it writes test files into the deliverable, so the same `released.generate` opens it ([binding](../consumers/bind.md#when-binding-runs)).'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`rejudge-pair`, `review-entity`, `retrace`, `conform-instance`, and `verify` goals are never gated: judgment is the second half of a reconciliation already approved, and verification only exists for recorded generation work. GC goals are never gated either: they follow from approved content, and the prose they propose goes through ratification. The fix-fail-reverify loop stays self-driving. - `ratify` and `answer` goals wait on a human in every mode; a release does not touch them.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A release records the approval: `jazyk release [compile|generate]` from the CLI, the compile and generate actions in the [GUI](../frontends/gui.md#workflow-modes), or an explicit `jazyk compile` or `jazyk gen` (a typed command is an approval; `manual` means nothing acts unprompted, not that prompts need a second prompt). The approval covers an explicit chat request too. A writable native or hosted chat uses `release_work` for the requested stage and document set. It records the current release without changing workflow modes. The agent only calls it for work the user requested, never to act on unrelated pending goals. Binding commits can advance the graph; the same requested workflow can release its generation phase again. Ratification, diagnostic answers, publishing credentials, and external publication keep their separate authorization rules.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: Switching a mode to `auto` is a standing approval of all future work, so only a human makes it (the GUI toggle, a CLI flag, `/config` typed in chat, or the project file); `update_project_settings` refuses `auto` from a model ([project tools](../frontends/acp.md#project-tools)).
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'Gated work is visible everywhere but actionable nowhere: the board renders the block with the release that would lift it, `begin_goals` refuses a blocked goal with an `awaiting-release` error naming that release, and the notices `monitor` prints say "awaiting release" instead of prompting the agent to begin. Blocked goals count in the [verdict](./compilation.md#convergence) as `blocked` and never hold a [cone](./reconciler.md#cones).'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '`open/<work-id>/`: persisted graph changesets, retained on expiry. - `open/<task>~<worker>.yaml`: short-lived ledger and build visibility entries. They carry no staged mutations and may be swept on expiry.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: '- The store''s commit lock (`local/.lock`) serializes graph changeset publication ([concurrency](./graph.md#concurrency)). Native `local/.open.lock` separately serializes persisted open-work receipt checks and updates.'
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: |-
+    Open work has a stable ID independent of batch and worker IDs. The native local
+    [registry](jazyk-folder.md#open-changeset-records) stores the manifest, full event
+    log and compact heartbeat lease under `local/open/<work-id>/`.
+    Hosted work uses the host record store. Browser work uses its in-memory workspace;
+    process-exit survival requires host persistence.
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Every accepted mutation is saved before the tool replies. TTL and heartbeat values belong in `limits.rs`.
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Live work derives informational soft locks on its staged targets. Heartbeats stop when execution detaches. Expired records remain inspectable, unlocked and available for explicit adoption or discard.
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: Adoption changes the owner epoch atomically and records both identities. Active foreign work cannot be discarded. Resume requires the current owner's receipt. Discovery never refreshes expiry.

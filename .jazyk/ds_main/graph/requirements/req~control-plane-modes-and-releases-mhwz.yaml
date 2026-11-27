@@ -3,7 +3,7 @@
 id: req:control-plane-modes-and-releases-mhwz
 statement: Compile release records current document hashes, generate release records graph generation for generation and binding, and decompile release records approved scopes.
 entities:
-- ent:jazyk
+- ent:control-plane
 - ent:binding
 sources:
 - doc: docs/compiler/control-plane.md

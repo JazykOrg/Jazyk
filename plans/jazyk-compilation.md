@@ -3045,3 +3045,7 @@ Recorded 49 g1342-b1342-1-ready-wave judgments against 80 exact requirements. Ve
 ### Generation 1344
 
 Recorded 48 g1343-b1343-1-ready-wave judgments against 76 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.81 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1345
+
+Grouped 12 authored authorization and release obligations under Control Plane and six durable changeset obligations under its Persisted Open Work child. Jazyk leads fell from 185 to 167 and direct children rose from 12 to 13. Both source-backed ratification proposals are pending. Preserved every original statement and exact quote. Identified 18 retired source projections for narrow retraction. Scheduler, separate workflow execution, and decompilation responsibilities retain their own scopes.

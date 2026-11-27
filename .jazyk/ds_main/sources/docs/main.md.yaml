@@ -332,6 +332,10 @@ coverage:
     state: covered
     note: Covered compiler embedding and graph exposure. The linked pages provide navigation.
     claimedBy: g5
+  /jazyk/how-it-works:
+    state: covered
+    note: The exact paragraph identifies the four authored graph kinds. The verbatim source rule applies to prose-backed requirements and coexists with derived and decreed provenance.
+    claimedBy: g1297
   /jazyk/preamble:
     state: covered
     note: The passage establishes the authoring medium and the compiler’s treatment of ambiguity. The general observations about language provide context.

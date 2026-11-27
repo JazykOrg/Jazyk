@@ -2849,3 +2849,7 @@ The overview implied every requirement has a quote. The authored Model contract 
 ### Generation 1296
 
 Placed 4 exact updated quote anchor(s) in `docs/main.md` under their existing IDs. Recorded pending reevaluation on the changed requirement provenance obligation. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1297
+
+Reconciled `docs/main.md#/jazyk/how-it-works` under their existing source IDs. The exact paragraph identifies the four authored graph kinds. The verbatim source rule applies to prose-backed requirements and coexists with derived and decreed provenance. Verified every source disposition and precise dependent decision changes.

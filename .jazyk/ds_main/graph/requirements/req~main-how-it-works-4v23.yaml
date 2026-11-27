@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:main-how-it-works-4v23
-statement: A requirement stores a free-form statement with its verbatim source quote.
+statement: A requirement stores a free-form statement. A requirement extracted from prose keeps its verbatim supporting quotes.
 entities:
 - ent:requirement
 - ent:semantic-graph

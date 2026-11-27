@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:main-how-it-works-4v23~req:requirement-edges-1z9v
-verdict: consistent
-statements:
-  req:main-how-it-works-4v23: 4d548721c6335d3f
-  req:requirement-edges-1z9v: ba12ee2a07507e25

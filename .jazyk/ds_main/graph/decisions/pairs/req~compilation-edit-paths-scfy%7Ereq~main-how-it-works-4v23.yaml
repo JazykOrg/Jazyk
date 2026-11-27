@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compilation-edit-paths-scfy~req:main-how-it-works-4v23
-verdict: consistent
-statements:
-  req:compilation-edit-paths-scfy: c66db3747ea9572e
-  req:main-how-it-works-4v23: 4d548721c6335d3f

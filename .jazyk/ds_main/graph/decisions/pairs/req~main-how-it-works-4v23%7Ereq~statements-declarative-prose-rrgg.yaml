@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:main-how-it-works-4v23~req:statements-declarative-prose-rrgg
-verdict: consistent
-statements:
-  req:main-how-it-works-4v23: 4d548721c6335d3f
-  req:statements-declarative-prose-rrgg: fc0ab12e80c572e6

@@ -3505,3 +3505,7 @@ Recorded 44 g1456-structural-judgments judgments against 67 exact requirements. 
 ### Generation 1458
 
 Reviewed the Graph Store and new Journal definitions against their signed evidence. Added Journal as a secondary entity on six requirements that explicitly write, inspect, or render its committed entries. The checkpoint changed only those role lists and the two fresh review decisions. Existing statements, exact sources, criteria, ledger rows, and pair verdicts stayed byte-identical. Publication took 19.63 s with zero overwrites or conflict notices. The Journal ratification remains pending.
+
+### Generation 1459
+
+Recorded 15 g1458-journal-link-judgments judgments against 19 exact requirements. Verified the full current scope and every exact endpoint source. The 15 judgments distinguish persisted audit entries, frontend commands and their separate output or attribution rules. The original sealed roster was preserved. Checkpoint took 17.19 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

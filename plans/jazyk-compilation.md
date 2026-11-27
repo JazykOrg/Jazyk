@@ -2989,3 +2989,7 @@ Recorded 20 g1330-b1330-1-ready-wave judgments against 34 exact requirements. Ve
 ### Generation 1332
 
 Consolidated the duplicated public download inventory into `req:site-native-downloads-pywp`. Verified the exact npm commands and stable archive and checksum URLs in the site source. The merged requirement preserves both authored quotes, latest URL advancement and independence from native releases. Kept the criterion, its requirement ID, and the saved public site flow byte-identical. Expired 16 judgments that touched the absorbed or revised requirement. All unrelated pair records and source state were unchanged.
+
+### VS Code document-set commands
+
+The existing Language Server commands already use shared preview and revision-checked save. The VS Code picker now uses the server's project root, escapes literal pattern characters, checks containment including symlinks, and sends the chosen role explicitly. Its compile picker lists individual set IDs, matching the server contract. TypeScript checked against locked dependencies, and mocked command tests exercised selection, ordering, cancellation, escaped filenames, and compile dispatch. A standalone pinned globset check confirmed exact escaping. Standard LSP file-operation code actions still need generic client confirmation. The special matcher for agent instruction files still needs to recognize escaped literal patterns.

@@ -967,15 +967,14 @@ impl McpServer {
                                 ));
                             }
                         }
-                        // Opening claims nothing; the first recording wins.
+                        // Publish worker visibility while allowing overlapping opens.
                         // Mirrors docs/compiler/control-plane.md#workers-and-open-work.
                         let _ = crate::control::claim(&self.out, ent, &self.worker_id());
                         self.note_ledger_row(ent);
                     }
                 }
-                // Binding rides the same control plane: it writes test files into the
-                // deliverable, so the generate release gates it, and the requirement
-                // lease makes the claim exclusive.
+                // Binding writes test files into the deliverable, so the generate
+                // release gates it. Opening publishes a nonexclusive worker entry.
                 // Mirrors docs/consumers/bind.md#when-binding-runs.
                 if name == "begin_binding" {
                     let c = crate::control::Control::load(&self.project, &self.out);

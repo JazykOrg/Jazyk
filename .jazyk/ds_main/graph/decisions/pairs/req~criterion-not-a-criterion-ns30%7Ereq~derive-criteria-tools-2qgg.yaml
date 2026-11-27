@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-not-a-criterion-ns30~req:derive-criteria-tools-2qgg
+verdict: consistent
+statements:
+  req:criterion-not-a-criterion-ns30: 35069167fc622fb4
+  req:derive-criteria-tools-2qgg: f108aba8e90c00dc

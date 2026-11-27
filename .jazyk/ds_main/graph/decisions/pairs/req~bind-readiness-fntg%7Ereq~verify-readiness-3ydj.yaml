@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-readiness-fntg~req:verify-readiness-3ydj
+verdict: consistent
+statements:
+  req:bind-readiness-fntg: 2328c2e93a7047ec
+  req:verify-readiness-3ydj: da78724590664d00

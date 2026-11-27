@@ -3217,3 +3217,7 @@ Reviewed ent:binding, ent:mcp-server after reconciling the exact Binding status 
 ### Generation 1387
 
 Reviewed ent:requirement after reconciling the exact Binding status and reply notes. Added 3 exact secondary roles and recorded 3 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1388
+
+Recorded 57 g1387-b1387-1-ready-wave judgments against 61 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.34 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

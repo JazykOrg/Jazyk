@@ -2409,3 +2409,7 @@ Recorded 48 quote-backed criteria across 42 requirements and 1 scoped goal outco
 ### Generation 1182
 
 Reviewed 1 exact heuristic flow findings. Native conversation assembly, managed instruction refresh, and hosted tool admission have different starting events and decisions. Other candidates verify independent precedence, path containment, caps, and visibility rules. The passages do not connect these separate observations into one flow covering this document-wide roster. Saved current area and candidate hashes. Verified each decision and preserved every prior canonical file. 5 unrelated optional goals were left open.
+
+### Binding package documentation after generation 1182
+
+Aligned the bind hints and opening package with the six ledger-change reasons already implemented. A voluntary rebind reports `current`. The package shows current medium and divergence. A divergent binding can clear the medium before any entity is generated, matching the recording contract. Current names and exact selectors remain authoritative for existing tests. The short tool-catalog description is tracked separately with the Feedback agent. Graph alignment and the Binding criteria follow this authored change.

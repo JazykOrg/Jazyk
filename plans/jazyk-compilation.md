@@ -2889,3 +2889,7 @@ The abstraction guide proposed adjacent new documents even though the ratificati
 ### Generation 1307
 
 Placed 1 exact updated quote anchor(s) in `docs/compiler/goals/abstract-entity.md` under their existing IDs. Recorded pending reevaluation on the changed requirement provenance obligation. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1308
+
+Placed 1 exact updated quote anchor(s) in `docs/compiler/model/diagnostic.md` under their existing IDs. Recorded pending reevaluation on the changed requirement provenance obligation. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

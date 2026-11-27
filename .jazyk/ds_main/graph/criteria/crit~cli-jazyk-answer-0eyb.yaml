@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-answer-0eyb
+requirement: req:cli-jazyk-answer-x807
+statement: Passing a prompted diagnostic ID, its answer goal ID, or a ratify goal ID to jazyk answer locates the associated question or proposal.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-answer
+  quote: '`jazyk answer <diagnostic|goal> [--option N | --text "..."]` answers one prompted diagnostic from the terminal: the scriptable form of the LSP code action, the GUI questions panel, and chat''s `answer_diagnostic` ([answers](../compiler/model/diagnostic.md#answers)). The argument is a diagnostic id (`diag:ratification-pending-6`), a `ratify` goal (`g:ratify:ent:funds`, resolved to its proposal), or an `answer` goal (`g:answer:diag:decision-2`).'

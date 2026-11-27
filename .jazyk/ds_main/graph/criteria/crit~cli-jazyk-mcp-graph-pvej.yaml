@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-mcp-graph-pvej
+requirement: req:cli-jazyk-mcp-graph-gmrn
+statement: The MCP command can serve each documented toolset, including benchmark and runtime. Selecting all enables precisely compile, generate, verify, decompile and chat.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-mcp-graph
+  quote: '`jazyk mcp <toolsets>` serves the other [toolsets](./mcp.md#toolsets): `compile` claims goal batches ([compilation over MCP](./mcp.md#compilation-over-mcp)), `generate`, `verify`, `decompile`, `benchmark`, `chat`, and the dedicated task toolset `runtime`. `all` is `compile,generate,verify,decompile,chat`, the entry `jazyk init` writes.'

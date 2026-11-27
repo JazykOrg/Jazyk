@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-help-cvhm
+requirement: req:cli-help-hazm
+statement: Each unsupported, unknown, valueless or malformed option and each excess positional argument produces one usage line on stderr naming the problem and help, exits 2, and performs no write.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/help
+  quote: 'The options a command honors are exactly the ones its help lists. An option a command does not honor, an option jazyk does not define, an option missing its value, a value that is not a whole number where one is required (`--sessions`, `--depth`, `--port`, `--option`), or more positional arguments than the command takes is a usage error: one line naming the problem and the help to read, on stderr, exit `2`. Nothing runs and nothing is written. A misspelled option is never taken for a document path, and a bad `--sessions` value is never taken for an unlimited run.'

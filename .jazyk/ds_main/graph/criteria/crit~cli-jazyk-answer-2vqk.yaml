@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-answer-2vqk
+requirement: req:cli-jazyk-answer-ngxr
+statement: Without either answer flag, the command prints options numbered from zero with edit destinations and replacement text or answer labels, states whether freeform is allowed, exits 1 and leaves project state unchanged. Combining the flags or giving a noninteger option instead produces a usage error.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-answer
+  quote: 'Without `--option` or `--text`: print the question, its options numbered from 0 (`edit` options with their document and replacement text, `answer` options with their label), and whether freeform is accepted, then exit 1. Nothing is written. Both together, or an `--option` that is not a whole number, is a usage error.'

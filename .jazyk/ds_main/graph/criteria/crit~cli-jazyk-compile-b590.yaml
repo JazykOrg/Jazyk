@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-b590
+requirement: req:cli-jazyk-compile-drqg
+statement: Compile runs one build for the named set, every set that claims a positional path, or every dirty set when no selector is supplied. An unclaimed path fails as invalid usage.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '`jazyk compile [path...]` runs one [build](../compiler/compilation.md#a-build) per selected [document set](../compiler/document-sets.md#cli-and-lsp): the set `--set` names, else every set claiming one of the paths, else every dirty set. A path no set claims is a usage error.'

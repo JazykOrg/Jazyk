@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-mcp-graph-rtz8
+requirement: req:cli-jazyk-mcp-graph-phf4
+statement: The initial chat catalog exposes core tools, then lists a workflow’s tools when its skill is read. With --all-tools those tools are listed immediately.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-mcp-graph
+  quote: A chat serving lists a core catalog and adds a workflow's tools when its skill is read; `--all-tools` lists every tool at once ([skill-gated tools](./agent-workflows.md#skill-gated-tools)).

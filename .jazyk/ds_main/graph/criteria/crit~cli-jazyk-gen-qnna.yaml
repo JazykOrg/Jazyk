@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gen-qnna
+requirement: req:cli-jazyk-gen-jm0n
+statement: Invoking jazyk gen supplies release approval for tier-four binding and generation. Verification is not held behind that release.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: '`jazyk gen [entity...]` runs the built-in [generation](../consumers/gen.md) worker over the ledger goals: [`bind`](../compiler/goals/bind.md), [`generate`](../compiler/goals/generate.md), and [`verify`](../compiler/goals/verify.md) sit on the same board at tier 4. `bind` and `generate` are gated by the generate [release](../compiler/control-plane.md#modes-and-releases), and `jazyk gen` is that release. `verify` is not release-gated (verification writes nothing into the deliverable).'

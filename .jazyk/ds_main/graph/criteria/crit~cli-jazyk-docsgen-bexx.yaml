@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-docsgen-bexx
+requirement: req:cli-jazyk-docsgen-vbfe
+statement: The docsgen summary counts pages from all four kinds. Changed or missing diagrams are available to linked pages while unchanged PlantUML is reused, and committed changesets invoke the same rendering.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-docsgen
+  quote: The summary line counts every page written, all four kinds together. The [diagrams](../compiler/diagrams.md#rendering) render with it, skipped for unchanged `.puml` content, so every image link resolves. The same render runs after every committed changeset.

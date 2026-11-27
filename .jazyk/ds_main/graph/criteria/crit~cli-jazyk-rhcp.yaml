@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-rhcp
+requirement: req:cli-jazyk-15rn
+statement: Launcher option rows contain names; moving the cursor changes the single action and file preview under the menu, while earlier choices are retained in terminal scrollback.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Rows show names only. One line below the menu describes the highlighted action and the files it will configure. Moving the cursor updates that line. Earlier choices remain in terminal scrollback; there is no selected-items panel.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-init-5vgr
+requirement: req:cli-jazyk-init-cdyd
+statement: An unknown init MCP, ACP or agent name exits 2 before any writes. A known explicit MCP or ACP choice is configured even if undetected, with exit 0 after a write and 1 when nothing is written.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: 'A `--mcp`, `--agent`, or `--acp` value that names nothing jazyk knows is a usage error before any file is written. A name in `--mcp` or `--acp` that is known but not detected is set up anyway: naming it is the consent. Exit `0` when something was set up, `1` when nothing was written, `2` on a usage error.'

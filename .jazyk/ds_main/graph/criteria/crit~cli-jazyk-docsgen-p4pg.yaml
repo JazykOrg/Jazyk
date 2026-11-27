@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-docsgen-p4pg
+requirement: req:cli-jazyk-docsgen-f49h
+statement: On demand, docsgen writes requirement documents, entity cards, level pages and per-kind diagram pages under derived/docsgen without starting compile. Image links are relative paths into derived/diagrams.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-docsgen
+  quote: '`jazyk docsgen` renders the documentation pages into `<out>/derived/docsgen/` on demand, without compiling: the per-entity requirements documents (each entity''s definition, its requirements with their quotes, its relationships, and the rendered images of its relevant views), the [entity cards](../consumers/docsgen.md#entity-cards) under `entities/`, the [level pages](../consumers/docsgen.md#level-pages) under `levels/`, and the [diagram pages](../consumers/docsgen.md#diagram-pages) under `diagrams/<kind>/`, every image linked relatively into `<out>/derived/diagrams/` ([output layout](../compiler/diagrams.md#output-layout)).'

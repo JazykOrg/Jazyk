@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-coding-agents-gcgx
+requirement: req:cli-coding-agents-yy70
+statement: Selecting a coding CLI configures its Jazyk MCP entry, runs that CLI at the project root and produces no IDE adapter installation.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Choosing an agent CLI configures its Jazyk MCP entry and runs it in the project. It installs no IDE adapter.

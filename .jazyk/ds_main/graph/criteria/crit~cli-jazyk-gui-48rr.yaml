@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gui-48rr
+requirement: req:cli-jazyk-gui-p1ez
+statement: An explicit GUI URL or configured environment value opens the alternate page and admits that origin on the loopback server. Watch authorizes automatic compiling while the default queues work for explicit release.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gui
+  quote: '`--gui-url URL` (or `JAZYK_GUI_URL`) opens another copy of the page (a dev server, a fork) and admits that origin. `--watch` starts in the automatic [compile mode](./gui.md#workflow-modes) (default: changes queue and compiling is an explicit click). Binds `127.0.0.1` only.'

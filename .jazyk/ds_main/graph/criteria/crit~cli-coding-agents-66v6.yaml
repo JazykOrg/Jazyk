@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-coding-agents-66v6
+requirement: req:cli-coding-agents-fd4y
+statement: Selecting Paseo writes agents.providers.jazyk in the selected home config with the installed binary’s absolute path followed by acp --agent embedded, without opening the IDE-agent chooser.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: Paseo is an ACP client in Coding agents, with no IDE-agent selection step. Choosing it registers the built-in Jazyk provider under `agents.providers.jazyk` in `$PASEO_HOME/config.json` (default `~/.paseo/config.json`). Its command is the installed binary's absolute path followed by `acp --agent embedded`.

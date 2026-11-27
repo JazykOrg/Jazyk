@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-eyz9
+requirement: req:cli-9fed
+statement: From a configured project, the CLI can run a build, report the project graph and goal board, and start the selected frontend.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli
+  quote: The CLI is the command line frontend over the [compiler](../compiler/compiler.md). It runs the build, inspects the [graph store](../compiler/graph.md) and the [goal board](../compiler/reconciler.md#goal-derivation), and hosts the other frontends.

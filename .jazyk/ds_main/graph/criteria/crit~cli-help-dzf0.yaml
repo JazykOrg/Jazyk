@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-help-dzf0
+requirement: req:cli-help-j2hs
+statement: Top-level help lists commands once under the four documented usage groups in order and lists common options. Command help and help command both show that command’s applicable args, options and meaningful exit codes.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/help
+  quote: '`jazyk --help` (or `-h`, or `jazyk help`) prints the top-level usage: one line per command, in four groups in this order, plus the common options. The groups put what a person types most at the top and what programs spawn at the bottom: - Start here: `init`, `setup`, `gui`, `sets`, `status`, `compile`, `benchmark`, and one line naming the [launcher''s](#jazyk) choices, each a command. - Actions on the project: `check`, `watch`, `gen`, `test`, `decompile`, `docsgen`, `release`, `answer`, `spend`, `replay`, and the task commands `tasks`, `runs`, `run`, `run-status`, `run-log`, `run-cancel`. - Inspect: `preview`, `explain`, `ripple`, `context`, `query`, `viewer`. - Run by IDEs and agents, not by hand: `mcp`, `acp`, `lsp`, `agent`, `monitor`. - `jazyk <command> --help` prints that command''s usage: its arguments, the options it honors (only those), and its exit codes where they carry meaning. `jazyk help <command>` is equivalent.'

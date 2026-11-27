@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-ysyq
+requirement: req:cli-jazyk-compile-r1nw
+statement: At the start of each GC burst, the CLI prints one gc burst line naming the goal kind, target, triggering count and limit.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: One `gc burst:` line as each [GC burst](../compiler/compilation.md#compile-and-garbage-collection) starts, naming the goal kind, the target, and the count against the [limit](../compiler/graph.md#limits) that opened it.

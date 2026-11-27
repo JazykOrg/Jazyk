@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-3g42
+requirement: req:cli-jazyk-compile-60za
+statement: A selected compile names the selection in its summary and leaves unrelated goals open. A path outside set documents or malformed interval yields a usage error.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'A selected path that is not a document of the set, or a malformed range, is a usage error. The board summary line names the selection (`compile (selection): 4 goals ...`), and goals outside it stay open.'

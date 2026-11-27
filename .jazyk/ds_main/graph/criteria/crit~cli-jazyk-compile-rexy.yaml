@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-rexy
+requirement: req:cli-jazyk-compile-xh40
+statement: After parsing and board derivation, the first compile summary contains the total and per-kind goal counts plus the blocked count.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: 'Terminal output, in order: - The board summary first, once the documents are parsed and the board is derived: the goal count, the count per kind, and the blocked count.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-agent-zmdq
+requirement: req:cli-jazyk-agent-x6fh
+statement: Running jazyk agent exposes a generic ACP agent over stdio using the configured endpoint. Selecting the embedded profile starts that agent.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-agent
+  quote: '`jazyk agent` starts the [embedded ACP agent](./acp.md#the-embedded-agent) on stdio: a generic agent over the configured [LLM endpoint](../compiler/project-settings.md#llm) with no jazyk knowledge. Jazyk spawns it when the `embedded` profile is selected. Not meant to be run by hand.'

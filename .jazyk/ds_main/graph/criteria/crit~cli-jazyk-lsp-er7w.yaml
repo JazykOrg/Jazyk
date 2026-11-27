@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-lsp-er7w
+requirement: req:cli-jazyk-lsp-q22h
+statement: The LSP command serves last committed graph and diagrams through stdio, refreshes after a build, and performs writes only through explicit answer, set management or compile commands.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-lsp
+  quote: '`jazyk lsp [--stdio]` starts the [language server](./lsp.md) on stdio. It serves the last committed graph and its rendered diagrams, and a rebuild refreshes it. It writes only through its explicit [commands](./lsp.md#commands): answering a diagnostic, editing a document set, and `jazyk.compile`, which builds one set with the LLM settings this command resolved.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-q470
+requirement: req:cli-jazyk-compile-egjc
+statement: Compile prints the verdict last. When all mandatory work and checks pass it reports converged, otherwise incomplete with open and failed counts, and in either case it reports blocked and optional counts.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: The verdict last, with its counts. `converged` when no mandatory goal of either class is open or failed and the [checks](../compiler/compilation.md#checks) are clean; the blocked and optional counts ride beside it. `incomplete` otherwise, with the counts of open, failed, blocked, and optional goals.

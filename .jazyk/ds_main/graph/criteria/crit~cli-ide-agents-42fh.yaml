@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-ide-agents-42fh
+requirement: req:cli-ide-agents-fsmr
+statement: 'Selecting the embedded IDE runner installs the thin LSP adapter and registers jazyk acp --agent embedded. VS Code and Cursor also install ACP Client, and Jazyk: Open Chat opens its panel without a model-provider prompt during launcher setup.'
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/ide-agents
+  quote: 'Jazyk installs the editor''s thin LSP adapter and registers `jazyk acp --agent embedded` in the editor''s ACP client. VS Code and Cursor also install ACP Client. `Jazyk: Open Chat` opens that panel; Jazyk is not a Copilot chat participant. The launcher does not ask for a model provider.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-compile-2hv2
+requirement: req:cli-jazyk-compile-zmyz
+statement: Quiet compile emits only the board summary, GC bursts and verdict. Record mode creates graph snapshots per batch for replay extract, while the default creates none.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '`--quiet`: prints the board summary, the `gc burst:` lines, and the verdict only. - `--record`: writes a [graph snapshot](../compiler/sessions.md#snapshots) per batch to the log directory, for `jazyk replay extract`. Without it no snapshot is written.'

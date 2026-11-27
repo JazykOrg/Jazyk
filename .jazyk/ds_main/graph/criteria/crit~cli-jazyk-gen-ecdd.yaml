@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-gen-ecdd
+requirement: req:cli-jazyk-gen-9jfz
+statement: Before generation starts, the run records a medium based on the deliverable, and derives its layout and run commands from source prose. A buildable medium runs its build at the end and reports its output or failure.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-gen
+  quote: The layout and run commands are the generator's choices, derived from the documents; the [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated) is decided once per deliverable, before the first session. When that medium must be built, the run ends by running [the build](../consumers/gen.md#the-build) and says what it produced, or what it said when it failed.

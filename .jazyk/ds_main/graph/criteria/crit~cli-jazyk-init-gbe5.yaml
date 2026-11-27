@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-init-gbe5
+requirement: req:cli-jazyk-init-nzcf
+statement: Interactive initialization lists detected agent MCP and eligible IDE ACP integrations as checked rows. Before an enabled operation writes outside the project, initialization asks for approval.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-init
+  quote: 'Offers [agent setup](./mcp.md#agent-setup) for everything installed: the same checklist as [IDE agents](#ide-agents), across every installed IDE. One row per detected coding agent (jazyk''s tools over MCP), then one row per installed IDE that can host the Jazyk agent (its [ACP registration](./acp.md#registration)). Every row starts ticked; a row whose setup writes a file outside the project asks before writing.'

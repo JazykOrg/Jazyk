@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-xwaa
+requirement: req:cli-jazyk-k8r8
+statement: Inside a project, launcher startup reports project status unless invoked with --setup. A native choice outside a project initializes without compiling except at home or filesystem root; Jazyk Web requires no initialization.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Inside a project, the launcher prints the status first unless `--setup` is set. `--setup` opens the choices without reading the graph. Run `jazyk status` for the full project summary. Outside a project, a native target initializes the current folder without compilation. Jazyk Web can open without initialization. The home directory and filesystem root are refused as initialization targets.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-benchmark-x46y
+requirement: req:cli-jazyk-benchmark-5r1n
+statement: A benchmark invoked with explicit case names runs those cases for the configured agent and model and writes per-set results.yaml and per-case transcripts in the benchmark log directories.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-benchmark
+  quote: Grade whether the configured [agent](../compiler/project-settings.md#acp) and model can drive jazyk's [sessions](../compiler/sessions.md). See [benchmark](../benchmark/benchmark.md); cases per goal kind are deferred there. Results land in `<set-id>/benchmark/results.yaml` in the [log directory](../compiler/jazyk-folder.md#logs), per-case transcripts under `<set-id>/benchmark/trace/`. `jazyk benchmark [case...]` grades [a subset](../benchmark/benchmark.md#running-a-subset) for iterating on one failure.

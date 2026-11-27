@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-answer-pae6
+requirement: req:cli-jazyk-answer-4aeh
+statement: Ratification retract applies without starting an answer session. Other answer options and freeform instructions enter handling, run the foreground answer session, and print its outcome without inserting raw reply text into prose.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-answer
+  quote: 'The retract option of a ratification proposal is deterministic too. Any other option records `handling` and runs an [answer session](./acp.md#answer-sessions) in the foreground, printing its outcome. - `--text "..."`: instructions for the agent, including on a ratification proposal. It records `handling` and runs the answer session. It never inserts the reply directly into a document.'

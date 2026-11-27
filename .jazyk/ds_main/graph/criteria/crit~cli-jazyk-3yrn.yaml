@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cli-jazyk-3yrn
+requirement: req:cli-jazyk-gkq7
+statement: With non-interactive input, bare jazyk prints the catalog without starting a program or prompting. Explicit IDE commands use that IDE’s saved agent or Jazyk.
+kind: positive
+source:
+  doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk
+  quote: Off a terminal, bare `jazyk` prints the catalog without starting a program or asking questions; explicit IDE commands use their remembered agent or Jazyk.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:criterion-source-independent-tgrv~req:statements-wording-wchp
+verdict: consistent
+statements:
+  req:criterion-source-independent-tgrv: 3afe694e9eb9adda
+  req:statements-wording-wchp: 591fdd2d47980bd8

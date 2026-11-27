@@ -2037,3 +2037,7 @@ Reconciled docs/compiler/compilation.md#/compilation/incremental-builds using ex
 ### Generation 1089
 
 Recorded 25 post-rendering comparison cohort 1 judgments against 28 exact requirements. Resumed the same owner epoch and retried only one refused justification. Confirmed the other 24 outcomes and exact endpoint evidence before checkpoint. The original sealed roster was preserved. Checkpoint took 19.83 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1090
+
+Recorded 23 post-rendering comparison cohort 2 judgments against 27 exact requirements. Revalidated exact quote and statement evidence from the offline lookahead after source coverage returned. The original sealed roster was preserved. Checkpoint took 17.41 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

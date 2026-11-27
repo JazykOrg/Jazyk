@@ -3017,3 +3017,7 @@ Introduced Hosted Runtime from the exact native workspace, projection, hosted ex
 ### Generation 1338
 
 Retracted 26 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Archived Binary Document Proof
+
+Main excludes the completed standalone Binary Document Proof from its compile inputs. The evaluation file, fixture code, and link from Binary Documents remain available. Binary Documents defines the integrated reader, API, and original-byte release checks. The archived proof describes an earlier evaluation with its own acceptance rules and text-projection hashing. Before release, verified 15 exclusively proof-sourced requirements, with no linked criteria, views, diagnostics, redirects, or ledger entries. The surviving integrated requirement that cites the proof keeps its original anchor. Jazyk's normal input synchronization will account for the retired source and its incident judgments.

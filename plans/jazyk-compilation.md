@@ -2845,3 +2845,7 @@ Recorded 12 g1292-b1292-1-ready-wave judgments against 17 exact requirements. Ve
 ### Overview provenance qualification
 
 The overview implied every requirement has a quote. The authored Model contract and implementation support verbatim, derived, and decreed provenance. The overview now limits the quote rule to obligations extracted from prose. The four requirements sharing this paragraph keep their existing IDs and ordered sources, with reevaluation only for the requirement representation statement.
+
+### Generation 1296
+
+Placed 4 exact updated quote anchor(s) in `docs/main.md` under their existing IDs. Recorded pending reevaluation on the changed requirement provenance obligation. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

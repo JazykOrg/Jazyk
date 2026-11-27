@@ -190,8 +190,8 @@ sections:
       The compiler maintains a persistent [semantic graph](./compiler/model.md) reconciled
       against the documentation. Four authored kinds live in the
       [graph store](./compiler/graph.md): entities, requirements (free-form
-      [statements](./compiler/concepts/statements.md), each with a verbatim quote as its
-      provenance), [criteria](./compiler/model/criterion.md) (the observable evidence one
+      [statements](./compiler/concepts/statements.md), with verbatim quotes for obligations
+      extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one
       requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).
       Relationships and state machines are computed from them on every commit.
       Diagrams are explicitly authored after requirement and structural review. The
@@ -219,7 +219,7 @@ sections:
 
       Entities nest in one containment tree, levels may have authored diagrams,
       and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).
-    hash: 8b087a632894a59f
+    hash: f25a5ae31e5f8b98
   /jazyk/preamble:
     title: Preamble
     kind: heading
@@ -332,10 +332,6 @@ coverage:
     state: covered
     note: Covered compiler embedding and graph exposure. The linked pages provide navigation.
     claimedBy: g5
-  /jazyk/how-it-works:
-    state: covered
-    note: Exact current source evidence for req:main-how-it-works-5n2w. Reconciled the deterministic render and trace evidence and preserved the existing requirement identities.
-    claimedBy: g1086
   /jazyk/preamble:
     state: covered
     note: The passage establishes the authoring medium and the compiler’s treatment of ambiguity. The general observations about language provide context.

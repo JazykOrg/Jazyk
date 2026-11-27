@@ -11,4 +11,4 @@ sources:
   quote: 'Criterion: the observable evidence one requirement is met, one condition and its outcome with concrete values, quoted from a test case or an example or derived with a proposal; what a test encodes.'
 - doc: docs/main.md
   section: /jazyk/how-it-works
-  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), each with a verbatim quote as its provenance), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'
+  quote: 'Four authored kinds live in the [graph store](./compiler/graph.md): entities, requirements (free-form [statements](./compiler/concepts/statements.md), with verbatim quotes for obligations extracted from prose), [criteria](./compiler/model/criterion.md) (the observable evidence one requirement is met), and [views](./compiler/model/view.md) (what one diagram includes).'

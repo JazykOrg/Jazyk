@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:tools-binding-tools-9r59~req:tools-read-tools-dbf1
-verdict: consistent
-statements:
-  req:tools-binding-tools-9r59: 88ecd08553a61481
-  req:tools-read-tools-dbf1: e56024851886b5d6

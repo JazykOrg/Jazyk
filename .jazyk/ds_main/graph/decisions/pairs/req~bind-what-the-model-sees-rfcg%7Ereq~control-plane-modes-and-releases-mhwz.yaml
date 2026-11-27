@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-what-the-model-sees-rfcg~req:control-plane-modes-and-releases-mhwz
-verdict: consistent
-statements:
-  req:bind-what-the-model-sees-rfcg: 39a9c1564dc678bf
-  req:control-plane-modes-and-releases-mhwz: b0a2db935766a5bb

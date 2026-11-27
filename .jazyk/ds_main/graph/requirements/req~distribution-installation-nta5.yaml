@@ -3,7 +3,7 @@
 id: req:distribution-installation-nta5
 statement: The archive includes PDFium with notices, Rust dependency licenses, and pinned native renderer notices. Graphviz is linked into the executable.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/installation

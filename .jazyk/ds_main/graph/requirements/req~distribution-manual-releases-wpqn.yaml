@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-wpqn
 statement: Npm publication waits up to 30 minutes per registry phase. A timeout may leave an accepted package pending; wait for visibility before a retry.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

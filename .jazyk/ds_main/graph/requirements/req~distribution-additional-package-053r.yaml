@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-053r
 statement: Homebrew supports macOS and glibc Linux on ARM64 and x64. Scoop supports Windows x64.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

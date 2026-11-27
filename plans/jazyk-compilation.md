@@ -2597,3 +2597,7 @@ Recorded 34 g1227-ready-wave judgments against 48 exact requirements. Verified t
 ### Generation 1229
 
 Authored the Compiler composite with its single input boundary and a direct-child query. The compiler materialized the ten queried children in the persisted member list. Verified all eleven rendered members and both exact source-backed arrows in PlantUML and SVG. Resolved Compiler structure coverage; only the expected view shard changed.
+
+### Generation 1230
+
+Introduced Native Distribution as a derived Jazyk subject from the authored native distribution chapter. Its definition proposal targets that chapter and remains pending human ratification. Transferred 35 exact installation and release obligations and 19 to existing Document Set, Scheduler, Parser, Diagnostic and Renderer subjects. Jazyk now leads 291 requirements. The new direct child raises root fan-out from nine to ten, creating a soft crossing below the hard cap. The harness placed the proposal in Manual releases because that section supplies the most cited requirements; the chapter opening is the intended editorial destination. Verified all requirement statements and exact sources and every existing pair record. The writer carried 35 retired source projections into own mentions, tracked for mechanical retraction.

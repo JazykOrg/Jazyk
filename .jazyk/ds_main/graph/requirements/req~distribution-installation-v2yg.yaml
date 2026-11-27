@@ -3,7 +3,7 @@
 id: req:distribution-installation-v2yg
 statement: Direct GitHub archives require checksum verification and complete extraction with lib beside the executable. They require neither Node nor Rust.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/installation

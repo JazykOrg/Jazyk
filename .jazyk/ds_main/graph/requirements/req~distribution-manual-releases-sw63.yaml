@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-sw63
 statement: Local release validation covers launcher, package, workflow and docs checks. Hosted release validation runs native release-profile Rust tests, WASM build checking and Go tests.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

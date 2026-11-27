@@ -3,6 +3,7 @@
 id: req:project-settings-glob-ykxw
 statement: Document glob evaluation is ordered and last match wins. Leading ! excludes, and matched files without handlers compile as opaque whole-file inputs.
 entities:
+- ent:document-set
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

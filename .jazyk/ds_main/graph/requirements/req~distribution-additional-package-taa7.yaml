@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-taa7
 statement: The package-manager generator verifies published archive checksums and pins release URLs. Homebrew revision data comes from a checked-in file and resets with each version.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

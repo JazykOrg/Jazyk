@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-e1sc
 statement: Homebrew and Scoop install from their published Jazyk tap and bucket. Cargo installation uses a locked build with Rust 1.99.1 or newer and platform native compiler tools.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-wm26
 statement: After first release use trusted npm publishing configured for each package and the Jazyk release workflow, then remove the token. The OIDC job provides provenance only for a public source repo. Login and two-factor authentication are interactive.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

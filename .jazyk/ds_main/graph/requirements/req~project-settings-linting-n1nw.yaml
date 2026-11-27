@@ -3,6 +3,7 @@
 id: req:project-settings-linting-n1nw
 statement: Lint config groups plain-English rules by severity. Entity review and checks report lint diagnostics. Warnings pass check and errors fail it.
 entities:
+- ent:diagnostic
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

@@ -3,7 +3,7 @@
 id: req:distribution-installation-qjem
 statement: Native archives support macOS ARM64/x64, glibc Linux ARM64/x64, and Windows x64. Linux needs glibc 2.35 or newer and excludes musl.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/installation

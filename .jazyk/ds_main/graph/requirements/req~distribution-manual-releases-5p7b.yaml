@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-5p7b
 statement: The workflow tests and builds all native targets, bundles pinned checksummed PDFium, smoke-tests extracted archives and local npm installs, and retains failed job dependency caches.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

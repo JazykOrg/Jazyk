@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-7tg3
 statement: Cargo uses the default Graphviz prebuilt download when no local library is available. Its executable requires an external PDFium library via JAZYK_PDFIUM only for PDF input. Native archives bundle PDFium.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

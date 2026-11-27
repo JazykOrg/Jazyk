@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-fn6r
 statement: The workflow publishes Cargo packages with CARGO_REGISTRY_TOKEN and retains Homebrew and Scoop manifests as artifacts. Commit stable manifests with the owner signing identity. The first release publishes the compaction crate before Jazyk; prereleases leave stable manifests intact.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-78t9
 statement: Npm publication follows GitHub, submits all platform packages before polling, and publishes the launcher only when all platforms are public and integrity-verified. Stable uses latest; prereleases use next and GitHub prerelease.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

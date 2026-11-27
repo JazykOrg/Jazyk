@@ -3,6 +3,7 @@
 id: req:project-settings-handlers-djf5
 statement: Project format handlers declare file matcher and implementation path. Check custom handlers before built-ins and dispatch to the first match.
 entities:
+- ent:parser
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

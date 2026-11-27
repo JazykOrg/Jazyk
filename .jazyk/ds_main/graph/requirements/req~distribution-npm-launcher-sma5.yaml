@@ -3,7 +3,7 @@
 id: req:distribution-npm-launcher-sma5
 statement: Windows extraction uses System32/tar.exe. Platform package metadata declares OS, CPU and Linux libc, and optional dependencies match the launcher version exactly.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/npm-launcher

@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-6437
 statement: Release smoke checks run PDF loading and diagram rendering without model calls in extracted and cached distributions. After publication validate clean public npm and archive installs.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

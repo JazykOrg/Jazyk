@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-0581
 statement: The package workflow validates source packages and generates manifests against the published release. Metadata generation uses the workflow revision and source packaging uses the published commit. It retries independently of npm.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

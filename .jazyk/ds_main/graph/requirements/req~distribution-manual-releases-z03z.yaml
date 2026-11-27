@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-z03z
 statement: Manual npm resume takes a completed release source run on master, downloads and verifies its commit and exact manifest against the published release, and resumes without rebuilding.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

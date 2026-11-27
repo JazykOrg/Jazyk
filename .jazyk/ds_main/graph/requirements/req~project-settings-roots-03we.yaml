@@ -3,6 +3,7 @@
 id: req:project-settings-roots-03we
 statement: Root globs select front-door documents. The graph orders reconciliation by link distance from these roots and reports entities unreachable from them.
 entities:
+- ent:document-set
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

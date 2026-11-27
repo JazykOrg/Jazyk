@@ -3,7 +3,7 @@
 id: req:distribution-npm-launcher-pqnt
 statement: The npm launcher resolves JAZYK_BINARY first, then an exact-version platform package, then the cached exact-version GitHub Release download. It rejects unsupported platforms, verifies download checksums, and installs the complete cache atomically.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/npm-launcher

@@ -3,6 +3,7 @@
 id: req:control-plane-executors-kjsg
 statement: An ACP profile executes each session. Per-kind or per-class executor settings override the common profile; the example uses built-in Claude for GC and Embedded for reconciliation.
 entities:
+- ent:scheduler
 - ent:jazyk
 sources:
 - doc: docs/compiler/control-plane.md

@@ -3,7 +3,7 @@
 id: req:distribution-npm-launcher-3qtd
 statement: JAZYK_DOWNLOAD_BASE overrides the release download base. Unix caches respect XDG_CACHE_HOME; Windows uses LOCALAPPDATA when available.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/npm-launcher

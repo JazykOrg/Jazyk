@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-w116
 statement: With publishing enabled, GitHub release creates the version tag at the validated commit and publishes archives, checksums, npm tarballs and the manifest.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

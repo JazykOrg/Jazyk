@@ -3,6 +3,7 @@
 id: req:project-settings-executors-0w3p
 statement: Project executor keys shadow the same global keys. Resolve by goal kind before grouping and share a batch only for one class, tier and executor. Chat, answer and follow sessions use the ACP agent.
 entities:
+- ent:scheduler
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

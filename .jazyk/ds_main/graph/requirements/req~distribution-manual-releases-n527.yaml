@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-n527
 statement: The main release workflow dispatches manually on master only, requires input version to match bootstrap Cargo.toml, and defaults to validation without publishing.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

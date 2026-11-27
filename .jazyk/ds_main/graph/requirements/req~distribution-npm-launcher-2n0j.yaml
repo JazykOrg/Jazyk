@@ -3,7 +3,7 @@
 id: req:distribution-npm-launcher-2n0j
 statement: The launcher preserves child arguments, cwd, environment and standard streams, and forwards signals and exit status. Diagnostics use stderr; protocol output remains on stdout.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/npm-launcher

@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-tpxn
 statement: Find drafts before tag publication and require existing versions to match prepared bytes. Published content is immutable; retries reuse retained artifacts.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

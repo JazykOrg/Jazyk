@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-2s1e
 statement: The release manifest records commit, version and hashes. Publishing consumes validated artifacts without rebuilding.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

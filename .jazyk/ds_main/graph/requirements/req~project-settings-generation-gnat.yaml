@@ -3,6 +3,7 @@
 id: req:project-settings-generation-gnat
 statement: The project root contains generated output and each document set stores its own ledger and criteria metadata. A docs glob can whitelist the root’s source documents.
 entities:
+- ent:document-set
 - ent:jazyk
 sources:
 - doc: docs/compiler/project-settings.md

@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-t81w
 statement: Cargo publishes the patched compaction dependency under jazyk-goose-context-management and Apache-2.0 license. The executable remains jazyk.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

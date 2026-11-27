@@ -3,7 +3,7 @@
 id: req:distribution-dmnd
 statement: The GitHub and npm native channels distribute the same build. npm supplies a Node launcher.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution

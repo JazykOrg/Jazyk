@@ -3,7 +3,7 @@
 id: req:distribution-installation-5amy
 statement: Use Node.js 22 or newer for npx. Global npm installation makes jazyk available as a command.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/installation

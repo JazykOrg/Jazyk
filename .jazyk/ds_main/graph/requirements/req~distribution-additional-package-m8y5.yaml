@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-m8y5
 statement: The standalone source preparation script is followed by Cargo packaging and dry-run publishing. Publish the compaction dependency first. Registry versions are immutable.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

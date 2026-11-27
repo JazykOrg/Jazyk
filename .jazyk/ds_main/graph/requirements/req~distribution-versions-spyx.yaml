@@ -3,7 +3,7 @@
 id: req:distribution-versions-spyx
 statement: Version precedence is the build environment override, packaged crate version, git describe against Jazyk release tags, then Cargo version plus unknown. Release builds and history-less builders supply environment values.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/versions

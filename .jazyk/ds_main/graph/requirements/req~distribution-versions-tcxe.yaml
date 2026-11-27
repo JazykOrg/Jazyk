@@ -3,7 +3,7 @@
 id: req:distribution-versions-tcxe
 statement: A release build reports the version alone. An unreleased build appends the number of commits since the release and commit identity, omitting unknown counts and using +unknown when provenance is unavailable.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/versions

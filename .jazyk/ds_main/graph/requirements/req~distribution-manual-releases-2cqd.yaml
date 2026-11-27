@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-2cqd
 statement: A first npm publication credential requires publish permissions for all six packages including creation, and can be a short-lived token with two-factor bypass. Account authentication alone is insufficient. EOTP requires credential correction or interactive authentication.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

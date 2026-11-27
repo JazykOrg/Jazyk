@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-m305
 statement: Initial publication requires bootstrap npm credentials before release builds. The workflow verifies npm account identity up front and publication permissions when submitting packages.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

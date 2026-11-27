@@ -3,7 +3,7 @@
 id: req:distribution-manual-releases-mhf8
 statement: A rebuild for an existing release must match its hashes. Npm failure leaves archives available and a failed workflow, and corrections require a new version.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/manual-releases

@@ -3,7 +3,7 @@
 id: req:distribution-additional-package-hwp5
 statement: Cargo builds from a standalone tree containing canonical embedded docs, benchmark fixtures and task helper sources, staged without changing the canonical source layout.
 entities:
-- ent:jazyk
+- ent:native-distribution
 sources:
 - doc: docs/frontends/distribution.md
   section: /native-distribution/additional-package-managers

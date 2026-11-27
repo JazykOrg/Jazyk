@@ -3,6 +3,7 @@
 id: req:project-settings-generation-8yq7
 statement: An empty source selection disables criterion derivation, binding, generation and verification. Source patterns limit generation file tools, unclaimed discovery and decompilation; document files and standard excluded directories remain protected.
 entities:
+- ent:document-set
 - ent:jazyk
 - ent:decompilation
 sources:

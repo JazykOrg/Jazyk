@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-aj4j
+requirement: req:compiler-build-lifecycle-hyvh
+statement: Save a human edit that moves an exact anchor, and compare a fuzzy move. The edit and exact alignment are journaled; the uncertain move becomes a placement proposal.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: A human save that dirtied sections journals an `edit` entry. Exact moves apply mechanically and journal an `align` entry. The rest become proposals for [`place-anchors`](./goals/place-anchors.md).

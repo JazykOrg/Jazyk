@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-xpxw
+requirement: req:compilation-checks-dc8d
+statement: Leave a mapped requirement without acceptance evidence. Ledger work waits for criteria while the criterion finding alone does not hold the compile verdict.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'None of these holds the verdict: criteria gate the ledger tier, not compile ([tiers](./reconciler.md#tiers)).'

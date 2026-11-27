@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-z5e6
+requirement: req:compilation-checks-3b4s
+statement: Mark obligation-like prose non-normative and leave another body unprocessed. The first receives a suspicious mark and the second remains pending ingestion.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Coverage: `suspicious-non-normative` for a `non-normative` section whose text still looks normative ([coverage](#coverage)). Unprocessed sections are pending compiler work, not document diagnostics.'

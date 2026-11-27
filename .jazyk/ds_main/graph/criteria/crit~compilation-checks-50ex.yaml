@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-50ex
+requirement: req:compilation-checks-hw9z
+statement: Delete and recreate a natural key across recent builds. The deterministic extraction check reports the repeated replacement as unstable.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: '`unstable-extraction`: a natural key deleted and recreated across recent builds ([flip detection](./reconciler.md#flip-detection)).'

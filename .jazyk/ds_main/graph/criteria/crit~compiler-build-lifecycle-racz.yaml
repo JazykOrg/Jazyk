@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-racz
+requirement: req:compiler-build-lifecycle-fj1h
+statement: Submit Done with broken evidence and then repair it. Only the approved commit applies mutations, refreshes projections and journals its outcomes and newly opened goals.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: 'and `done` runs the batch gates. The changeset commits: mutations applied, derived data recomputed, diagrams rendered, journal entry written with its resolved and opened goals, the resolved goals'' decisions written.'

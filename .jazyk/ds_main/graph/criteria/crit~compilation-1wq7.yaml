@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-1wq7
+requirement: req:compilation-cb3z
+statement: Rebuild after revising source prose that changes a deliverable obligation. The updated graph reflects the revised evidence and affected deliverable, test or view work follows the graph.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: 'A build brings the [graph](./model.md) in line with the documents and the rest of the system in line with the graph: docs, graph, diagrams, deliverable, and tests as one fixed point.'

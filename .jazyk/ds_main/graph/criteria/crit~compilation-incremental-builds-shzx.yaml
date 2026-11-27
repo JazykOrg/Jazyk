@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-shzx
+requirement: req:compilation-incremental-builds-gkpa
+statement: Reconcile a cosmetic text edit that preserves its obligation. The new source text is reflected while the existing graph requirement and downstream work stay unchanged.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: A cosmetic edit → one `reconcile-section` session that stages no mutations → graph unchanged, nothing written but the section's new text in `sources/`, nothing downstream.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-fszf
+requirement: req:compilation-qs2g
+statement: Change a saved document after a completed build. Reconciliation derives the ordered work needed to restore current graph state.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: The [reconciler](./reconciler.md) computes what is stale and orders the work;

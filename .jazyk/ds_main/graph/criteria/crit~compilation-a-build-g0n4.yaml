@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-g0n4
+requirement: req:compilation-a-build-81rt
+statement: Commit a change affecting the PlantUML for one authored view. The sweep runs and the changed view is rendered from the new projection.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: the deterministic sweep runs ([garbage collection](./graph.md#garbage-collection)), and every view whose `.puml` changed renders again ([diagrams](./diagrams.md#rendering)).

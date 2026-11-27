@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-8vkc
+requirement: req:compilation-a-build-tqmx
+statement: Resolve a goal whose verdict is a persistent judgment, then reload the store. The recorded decision provides evidence for that outcome.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: a resolved goal's decision lands in `graph/decisions/` when its kind has one,

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-4g9e
+requirement: req:compilation-incremental-builds-m3qc
+statement: Rebuild after an edit that leaves an existing fact and its decision applicable. The previous graph and judgment are reused rather than recreated.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: Idempotence and convergence replace per-stage caching. The graph, its decisions, and its sources are the cache.

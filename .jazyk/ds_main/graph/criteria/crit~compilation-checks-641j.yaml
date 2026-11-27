@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-641j
+requirement: req:compilation-checks-g16e
+statement: Stop a build with open work and inspect its verdict and findings. The verdict counts the unfinished work without manufacturing a diagnostic for incompleteness.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'Unfinished work files no diagnostic: it is open work, and the verdict counts it.'

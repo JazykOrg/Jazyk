@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-mgzw
+requirement: req:compilation-compile-and-garbage-m03c
+statement: Exercise a repeating compile and GC flip under a tight budget. The build does not alternate indefinitely and gives the applicable compile work priority.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: '[Flip detection](./reconciler.md#flip-detection) and the budgets bound the alternation; compile outranks GC when the build budget is tight.'

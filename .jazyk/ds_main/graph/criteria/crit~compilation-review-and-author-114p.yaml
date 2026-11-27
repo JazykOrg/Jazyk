@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-review-and-author-114p
+requirement: req:compilation-review-and-author-pw2j
+statement: Inspect a build with ready extraction, pending requirement reviews and downstream verification work. Extraction precedes judgment, and implementation and verification use settled graph evidence before final checks.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/review-and-author-diagrams
+  quote: The compilation sequence is extraction, requirement and structural review, diagram review, criteria and implementation, verification, final checks.

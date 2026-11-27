@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-b3hb
+requirement: req:compilation-sjtk
+statement: Open an otherwise ready manually gated goal without approval. The work remains blocked until authorized by the control plane.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: The [control plane](./control-plane.md) decides whether anyone may act on the work at all.

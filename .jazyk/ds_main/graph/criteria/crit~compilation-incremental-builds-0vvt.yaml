@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-0vvt
+requirement: req:compilation-incremental-builds-2e9v
+statement: Rerun binding evidence for an obligation without implementing files. An unimplemented failure opens generation, while a passing bound test does not.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: 'The `bind` line shows the cascade''s rule: the re-bind reruns the test, and only an `unimplemented` row (a `fail` with no implementing file) opens `generate`.'

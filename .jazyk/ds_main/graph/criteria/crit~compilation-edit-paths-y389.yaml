@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-y389
+requirement: req:compilation-edit-paths-z1qm
+statement: Perform one authorized human edit and inspect the next board. The journal has an edit generation and the resulting work derives from the changed facts.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Every human edit enters as one of four paths, and all four end the same way: the next derivation computes the work the edit left, goals derive, sessions run, fixed point restored. Every path journals its own generation, so the root of every ripple is itself a generation ([journal](./graph.md#journal)).'

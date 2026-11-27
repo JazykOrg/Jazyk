@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-bmvk
+requirement: req:compilation-a-build-0n2a
+statement: Resolve a goal twice in one build, each time with the same change reappearing. After the second recurrence it is parked.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: A goal the board re-derives with the same `change` it was just resolved under is a cycle (the commit left the finding behind it true); the second cycle in one build parks the goal ([parked and failed](./reconciler.md#parked-and-failed)), so one goal never spends the build cap.

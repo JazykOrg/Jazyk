@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-qhcs
+requirement: req:compiler-build-lifecycle-0npx
+statement: Change one document and move part of a second one. The build parses both, aligns their sections and derives dirtiness against recorded state.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: Parse every document into its section tree ([parsing](./parsing.md)), align the trees across all documents ([alignment](./alignment.md)), and compute the [dirty set](./reconciler.md#dirty-set).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-mv9b
+requirement: req:compiler-build-lifecycle-h8dp
+statement: Start a build and inspect current build activity before reconciliation work opens. The store is opened and the build has registered.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: Open the store and register the build. Upgrade the immediately preceding store version

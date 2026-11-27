@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-checks-zdpc
+requirement: req:compilation-checks-t38y
+statement: Delete every subject of an open judged diagnostic and run checks. Its settlement is journaled, and legacy uncovered-section markers do not survive the sweep.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/checks
+  quote: 'The checks also settle stranded diagnostics: every open judged diagnostic whose subjects are all missing from the graph is resolved and journaled (`settle-diagnostics`), so a store deleted into a stranded state heals at the next build or board poll instead of staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy `uncovered-section` markers, including those for sections still awaiting processing.'

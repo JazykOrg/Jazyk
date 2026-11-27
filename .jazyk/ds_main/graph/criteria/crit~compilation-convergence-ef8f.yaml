@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-ef8f
+requirement: req:compilation-convergence-b800
+statement: Inspect an incomplete run with parked, failed, blocked and optional goals. Its verdict separately classifies parked mandatory work as open, failed mandatory work, human blocks and optional advice.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: '`incomplete` otherwise, with `open` (open mandatory goals, those this build parked included), `failed` (open `goal-failed` diagnostics on mandatory work), `blocked`, and `optional`. Printed as `incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised`.'

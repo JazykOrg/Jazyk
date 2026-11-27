@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-p1sm
+requirement: req:compilation-a-build-6173
+statement: Settle compile work within a cone while leaving GC due there. Its GC burst can run once the relevant cone has settled.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: 'GC bursts fire as cones quiet: declare-edges, dedupe-candidates, curate-view, split-view, abstract-entity'

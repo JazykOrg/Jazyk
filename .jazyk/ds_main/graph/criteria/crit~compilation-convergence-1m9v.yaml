@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-1m9v
+requirement: req:compilation-convergence-38jy
+statement: Inspect a build after its ready work runs out. The check phase runs before the verdict, and an unprocessed body remains reconciliation work rather than being recorded as covered.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: The build runs deterministic checks before deriving its verdict. The checks record findings as diagnostics, and unprocessed sections remain reconciliation work.

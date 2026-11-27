@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-build-lifecycle-1w32
+requirement: req:compiler-build-lifecycle-hchf
+statement: Open copies of stores with the immediately previous, newer and older format. They upgrade, remain read-only and archive respectively.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/build-lifecycle
+  quote: Upgrade the immediately preceding store version in place. Open newer versions read-only. Archive older versions and start with an empty graph. The first build reconciles against an empty graph.

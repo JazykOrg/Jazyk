@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-convergence-5dhj
+requirement: req:compilation-convergence-way4
+statement: With no remaining mandatory work but one unsuppressed error diagnostic, inspect the verdict. It can say converged and separately show the error count.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'The verdict speaks to work completion, never to document health: a graph can converge with open `error` diagnostics standing. So the verdict never travels alone. Open diagnostic counts by severity (suppressed excluded) ride beside it: in `local/build.yaml` (`diagnostics`), in the empty-board `goals` reply, in the final `done` reply, and in `await_changes` (`openDiagnostics`).'

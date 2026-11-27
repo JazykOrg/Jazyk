@@ -2617,3 +2617,7 @@ Recorded 58 g1232-b1232-2-ready-wave judgments against 75 exact requirements. Ve
 ### Custom handler availability
 
 The `8yb0` and `djf5` comparison exposed conflicting availability language. Parsing already calls custom format handlers planned. The current input scanner and parser dispatch on built-in formats, while the JSON schema describes proposed handler tables. Marked per-project and per-set configuration and dispatch as planned in the public prose and schema descriptions. Preserved the proposed matcher, implementation path, and precedence as the product design. Reconcile the changed sections before settling the held pair.
+
+### Viewer diagram links
+
+The Viewer rewrites entity-card links and relative links to other renderings. The renderer emits entity-card links for collapsed nodes, and the Viewer test fixture separately exercises an existing link between SVG renderings. Corrected the prose to distinguish the two inputs while preserving the existing Viewer behavior.

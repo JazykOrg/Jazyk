@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:split-view-what-the-gate-does-nedp~req:workflows-execution-ys5m
+verdict: consistent
+statements:
+  req:split-view-what-the-gate-does-nedp: 8451a5e1df575a01
+  req:workflows-execution-ys5m: 2611320b884cde46

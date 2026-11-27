@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-t84g
+requirement: req:diagnostic-rules-catalog-q03g
+statement: A section explicitly dispositioned as non-normative but still judged to state an obligation produces a suspicious-non-normative warning in that section.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| [coverage](../compilation.md#coverage) | `suspicious-non-normative` | warning | a `non-normative` section whose text still looks normative |'

@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-q76j
+requirement: req:tools-goal-tools-bsp8
+statement: Complete a goal that records a model judgment. The journal includes its outcome and the persistent decision carries the evidence keyed by decision kind.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    Every session sees the goal tools. They record goal resolutions in the journal; a
+    resolution of a kind that ends in a judgment also writes that judgment as a decision
+    under `graph/decisions/` (`rejudge-pair` a pair, `review-entity` a review,
+    `conform-instance` a conformance, `declare-edges` judged not structural a structure,
+    `dedupe-candidates` kept apart a lookalike), so the next derivation stops finding the
+    work ([what needs building](./graph.md#what-needs-building)). They stage no other
+    graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-locations-d709
+requirement: req:diagnostic-locations-cgx4
+statement: A finding reachable through multiple subjects counts once per document. Resolved, suppressed and severity-none findings are excluded from visible counts, and an unsupported location remains a project-wide finding.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/locations
+  quote: '- The same diagnostic counts once per file and once globally. Multiple subject paths to a file never multiply its count. Resolved and suppressed findings do not count. Severity `none` is not surfaced. - A finding with no supported location stays project-wide. No frontend assigns an arbitrary file or searches the message for a filename.'

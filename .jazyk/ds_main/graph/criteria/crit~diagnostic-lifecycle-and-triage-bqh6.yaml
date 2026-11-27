@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-lifecycle-and-triage-bqh6
+requirement: req:diagnostic-lifecycle-and-triage-y8dq
+statement: An open judgment finding stands until an authorized reasoned resolution or valid deterministic clearance. A pending ratification remains open until its proposal is accepted or retracted.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: '- `open`: the finding stands. - `resolved`: the condition has cleared. Set through `resolve_diagnostic` with a reason, or by the checks when a deterministic finding clears. A ratification proposal resolves only through accept or retract; `resolve_diagnostic` on it is refused.'

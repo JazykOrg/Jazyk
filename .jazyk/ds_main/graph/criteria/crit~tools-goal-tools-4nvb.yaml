@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-4nvb
+requirement: req:tools-goal-tools-27vm
+statement: Load one known and one unknown skill together, then load the known skill again. Results are independent, and the repeated load omits the already delivered payload.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    `load_skill({name})` or `load_skill({names: [...]})`: load one or several
+      [skills](./sessions.md#skills) from the status block's index. Batch results name
+      each skill and return its payload or error independently. A failed entry does not
+      prevent other requested skills from loading. Already delivered skills return a
+      reference without repeating their text. The registry constant `skills-per-session`
+      sets the cap; a refusal names the cap and the skills already rendered.

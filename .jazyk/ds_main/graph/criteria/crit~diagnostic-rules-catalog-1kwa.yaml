@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-1kwa
+requirement: req:diagnostic-rules-catalog-3r9f
+statement: Judgment of fixtures for contradictory obligations, duplicate entities and duplicate requirements records the corresponding distinct rules and documented severities. An intentional restatement can be an informational duplicate-requirement observation.
+kind: quality
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| [`rejudge-pair`](../goals/rejudge-pair.md), [`review-entity`](../goals/review-entity.md) sessions | `contradiction` | warning or error | requirements on an entity that cannot all hold | | `review-entity`, [`dedupe-candidates`](../goals/dedupe-candidates.md) sessions | `duplicate-entity` | warning | two entities that look like one concept | | `rejudge-pair`, `review-entity` sessions, checks | `duplicate-requirement` | warning or info | warning: the same obligation recorded twice; info: the same fact intentionally restated in different documents (both kept) |'

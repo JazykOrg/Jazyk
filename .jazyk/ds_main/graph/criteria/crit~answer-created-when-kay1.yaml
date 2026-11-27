@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-created-when-kay1
+requirement: req:answer-created-when-1d3q
+statement: Re-reporting the same ongoing rule and subjects retains the diagnostic and goal IDs but changes the unanswered prompt evidence. Resolving or clearing its condition removes the goal. If the condition later returns without an answer, it can open a new question.
+kind: boundary
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/created-when
+  quote: 'One goal per diagnostic. A session that finds the same condition again on subjects already carrying an open prompt does not file a second: `report_diagnostic` on the same rule and subjects updates the existing node with the revised prompt. Chat and writable raw MCP can also replace only the prompt with `update_diagnostic`. A rewritten prompt on an unanswered diagnostic refreshes the goal''s `change` without opening a second goal. The goal exists exactly while the diagnostic is `open`, carries a prompt, has no answer, and is not declined. The condition lapsing clears it as much as an answer does: a later session resolves the diagnostic, the check that filed it finds it clear, or its subjects die and the store settles it (`settle-diagnostics`). Nothing records an answer in that case, so a condition that returns asks again.'

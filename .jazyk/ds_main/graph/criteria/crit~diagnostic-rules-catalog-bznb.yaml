@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-bznb
+requirement: req:diagnostic-rules-catalog-e20t
+statement: A missing pinned literal, unsupported graph provenance and a cross-branch composition produce distinct pinned-drift, unjustified-fact and containment mismatch evidence on their affected nodes.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| checks | `pinned-fact-drift` | warning | a literal the docs pin (a path, id, or value in a code span) that the requirement''s bound files never mention | | checks | `unjustified-fact` | error | a fact or rendered element whose provenance walk ends in neither a verbatim quote in a live section nor a `derived` or `decree` fact with live upstream nodes and an open ratification proposal | | checks | `containment-mismatch` | warning | a `composition` edge whose part sits in a different branch of the containment tree than its whole |'

@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-goal-tools-angs
+requirement: req:tools-goal-tools-23wc
+statement: Submit valid JSON evidence encoded as a string, then submit malformed evidence for the same goal. The gate can read the first shape and reports the actual supplied shape when it refuses the second.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/goal-tools
+  quote: |-
+    `evidence` may arrive as a JSON string: the tool parses it
+      before the gate reads it, and a refusal says what shape arrived (a bare array, a
+      string that is not JSON, an object with other keys), since a local model once met the
+      same `bad-evidence` line for every shape it tried.

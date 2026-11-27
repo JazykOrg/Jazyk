@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-aqys
+requirement: req:diagnostic-rules-catalog-z8jy
+statement: Independent fixtures report unused or unreachable entities and stale provenance. Repeated inverse extraction or containment states trigger instability and preserve the affected pair or target for human review.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| [checks](../compilation.md#checks) | `unused-entity` | warning | an entity with no referencing requirements and no children | | checks | `unreachable-entity` | warning | an entity not reachable from the declared roots | | checks | `stale-provenance` | warning | a `quote` that fails to locate in its section | | checks | `unstable-extraction` | warning | a natural key deleted and recreated across recent builds | | checks | `unstable-derivation` | warning | a natural key a GC commit and a compile commit flip back and forth; the pair parks, both justifications ride in `reasoning`, and the `prompt` asks which direction holds |'

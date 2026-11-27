@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-lifecycle-and-triage-73bw
+requirement: req:diagnostic-lifecycle-and-triage-9cmj
+statement: Suppression journals a triage change without resolving the diagnostic. After rerunning checks and reopening the project, its store record and triage remain while frontend counts and findings omit it.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/lifecycle-and-triage
+  quote: '- `triage` is orthogonal to `lifecycle`. A `suppressed` diagnostic stays in the graph and keeps being updated, but frontends do not surface it. The compiler shall never overwrite a human-set `triage` value. A triage change is journaled as a `triage` entry. See [journal](../graph.md#journal).'

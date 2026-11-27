@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-3mxq
+requirement: req:diagnostic-rules-catalog-68nf
+statement: Separate verification and graph fixtures surface a failed binding, missing criteria, a restated criterion and inconsistent outcomes at the same given and when conditions as distinct findings.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| checks | `failing-binding` | warning | a bound requirement whose implementing files exist and whose tests fail: the deliverable contradicts the statement | | checks | `criterion-missing` | warning or info | a requirement with no criterion: warning when the set has a nonempty `source`, info otherwise | | checks, `upsert_criterion` gate | `criterion-restates` | warning | a criterion whose normalized text equals its requirement''s statement | | checks | `criteria-conflict` | warning | two criteria about one entity with the same `given` and `when` and different `then`: one situation observed two ways |'

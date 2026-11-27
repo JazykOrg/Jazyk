@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-fields-42ah
+requirement: req:diagnostic-fields-gavm
+statement: A diagnostic can carry a prompt and its subsequent human answer, both visible when loaded, while generation markers remain in memory.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/fields
+  quote: '- `prompt`: an optional question or proposal attached to the finding. See [prompts](#prompts). - `answer`: the human response, once one arrives. See [answers](#answers). - `created` and `updated`: generation markers.'

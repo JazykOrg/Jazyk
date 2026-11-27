@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-g6n3
+requirement: req:compiler-division-of-labor-rqkc
+statement: An authored finding includes the model’s reasoned severity, and the resulting entity definition and requirement statement use the model’s evidence-backed wording.
+kind: quality
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: severity of a finding, and the wording of definitions and statements,

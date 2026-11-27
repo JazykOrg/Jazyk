@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-answers-0p14
+requirement: req:diagnostic-answers-36ff
+statement: A non-edit answer journals handling, then chooses the accepting chat handler or a standalone native session. The latter records handled or failed. An independently refused deterministic retract leaves no answer record.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/answers
+  quote: |-
+    - Choosing an `answer` option or replying freeform journals an `answer` entry
+      and records the text with `status: handling`. The chat's agent handles the reply
+      with its tools. A native reply uses a standalone
+      [answer session](../../frontends/acp.md#answer-sessions) when it has neither a chat
+      handler nor [accepted input to a named active conversation](#answers-during-a-conversation).
+      The handler resolves the diagnostic or updates its prompt and leaves it open.
+      The standalone session records `handled` or `failed` with the failure in `error`.
+      The retract option of a ratification proposal runs deterministically without a model.
+      A refused retract records no answer ([retract](../goals/ratify.md#retract)).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-prompts-79f5
+requirement: req:diagnostic-prompts-aa21
+statement: A contradiction can name a criterion and its owning requirement, a duplicate requirement names both candidates, and a valid prompt section resolves from either local or set-qualified reference.
+kind: positive
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/prompts
+  quote: 'A [criterion](./criterion.md) is a subject like any node: a test case that contradicts the rule it exercises is a `contradiction` with the requirement and the criterion as its two subjects. `duplicate-requirement` names both sides in `subjects`; one subject is refused, since a finding whose message names a second statement that its subjects do not is a finding the other side never sees. The `section` takes either reference form: `/ref` or the full `doc.md#/ref` the loaded set displays.'

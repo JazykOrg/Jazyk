@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:diagnostic-rules-catalog-5y9z
+requirement: req:diagnostic-rules-catalog-n94r
+statement: A 6,001-character section, a 41-section document and a matched empty file trigger their respective warnings. A missing in-project relative document link warns and a link outside the root is ignored for this check.
+kind: boundary
+source:
+  doc: docs/compiler/model/diagnostic.md
+  section: /diagnostic/rules-catalog
+  quote: '| checks | `section-too-large` | warning | a section body over 6000 chars; split it | | checks | `doc-too-large` | warning | a document over 40 sections; split it | | checks | `empty-file` | warning | a matched file with no content | | checks | `broken-link` | warning | a relative link to a missing document in a supported format. Subjects are the source document and normalized target, with current source locations in the message. The check ignores links that escape the project root |'

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-reply-3bcz
+requirement: req:answer-reply-fj6s
+statement: A standalone answer run stores handled on success and failed with the actual session error on failure. Reading from every applicable frontend gives the same outcome, and a refined question without a saved answer derives a new goal.
+kind: boundary
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: |-
+    A standalone answer session records `answer.status: handled` when it lands,
+      or `failed` with its session error. Every frontend reads the same progress from
+      the store.
+    - A re-prompt is a new question: the refined prompt carries no answer yet, and a new
+      `answer` goal derives for it.

@@ -3,7 +3,7 @@
 id: req:task-runtime-5z5v
 statement: Use reusable test suite tasks, independent of the number of requirements or criteria. Case bindings select report entries. Split suites only at useful execution or isolation boundaries.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution

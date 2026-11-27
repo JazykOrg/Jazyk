@@ -3,7 +3,7 @@
 id: req:task-runtime-settings-bkqe
 statement: Refuse protected state, secrets, unsafe paths, symlinks, device files and duplicate or conflicting pattern classes. Cache cannot overwrite input. Use dot for root cwd and report validation errors with task, fields and pattern.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/settings

@@ -3,7 +3,7 @@
 id: req:task-runtime-settings-jhxj
 statement: Classify project-relative globs as retained products, disposable successful cache, or JUnit reports. Empty defaults, log retention and existing changed files are independent. New unmatched outputs are transient.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/settings

@@ -3,7 +3,7 @@
 id: req:task-runtime-runs-ey6g
 statement: run_task normally returns immediately. wait true polls without inference until terminal status, task timeout plus 600 seconds, cancel/suspend, or poll failure. Reply retains run and last status plus wait_error when appropriate; later use wait_run. Stop cancels, suspension preserves deadline and leaves run active.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/runs

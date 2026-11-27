@@ -3,7 +3,7 @@
 id: req:task-runtime-settings-fvh0
 statement: A project permits 100 tasks with unique IDs of at most 60 ASCII letters, digits, underscores or hyphens. Bound metadata and environment values and reject unknown fields.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/settings

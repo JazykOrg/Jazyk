@@ -2721,3 +2721,7 @@ Reviewed ent:agent-context, ent:garbage-collection-goal, ent:jazyk, ent:parser a
 ### Generation 1261
 
 Recorded 5 quote-backed criteria across 2 requirements and 1 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 2.72 s with 92.14 MB of open journal. Existing test assertion candidates remain available for later binding and were not executed in this work.
+
+### Generation 1262
+
+Introduced Task Execution as a derived Jazyk subject from its saved task, settings, frozen-run and result contracts. Transferred 17 exact obligations to it, bringing Jazyk’s lead count from 274 to 257 and direct children from ten to eleven. The ratification is pending. The harness chose Settings by its exact source tally and the proposed definition names the chapter opening. Preserved all exact statements, quotes, and older pair verdicts. Tracked 17 retired source copies for retraction.

@@ -3,7 +3,7 @@
 id: req:task-runtime-v4qb
 statement: Projects store zero or more tasks by stable ID, name, description and shell command. Build, test and delivery specify purpose. Agents select a saved operation from its name and description.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution

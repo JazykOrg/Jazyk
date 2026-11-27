@@ -3,7 +3,7 @@
 id: req:task-runtime-runs-s9xp
 statement: Freeze task and project input and issue durable run ID. Execute one command in fresh isolation, collect bounded results and destroy environment. Retry as a new run and return the original for identical operation IDs.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/runs

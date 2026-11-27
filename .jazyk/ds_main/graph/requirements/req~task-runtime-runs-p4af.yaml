@@ -3,7 +3,7 @@
 id: req:task-runtime-runs-p4af
 statement: Snapshot docs, source, tests, assets and redacted settings, excluding credentials, history, Git internals and nested projects. Private Jazyk paths stay excluded except owning redacted config and generated ignore. Symlink aliases cannot reach other project files.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/runs

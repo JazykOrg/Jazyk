@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-rcxy
 statement: Product matches never grant writes to docs, protected paths or nested projects. Outside product edits remain reviewable and valid retained artifacts may be replaced later without becoming Source.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

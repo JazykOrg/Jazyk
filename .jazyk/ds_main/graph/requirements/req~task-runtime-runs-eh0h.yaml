@@ -3,7 +3,7 @@
 id: req:task-runtime-runs-eh0h
 statement: Run through /bin/sh -c with arguments and environment passed as data. Freeze current eligible writes, including before generation recording. Inspect actual input digest/evidence before inferring omissions from source_revision.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/runs

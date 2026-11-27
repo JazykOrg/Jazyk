@@ -3,7 +3,7 @@
 id: req:task-runtime-rnbk
 statement: Inspect current task context and dependency and runner configuration before defining tasks. Prefer fresh JUnit discovery and shared tasks. One run_tests call executes a shared task once; later calls use fresh runs.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution

@@ -46,3 +46,54 @@ mentions:
 - doc: docs/main.md
   section: /jazyk
   quote: '[jazyk.org](https://jazyk.org)'
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: A project defines zero or more `[[tasks]]` in `.jazyk/jazyk.toml`. Each has a stable `id`, `name`, `description`, and shell `command`. Build, test, and delivery are purposes, not task types. The agent chooses by name and description. A command can invoke a script but does not require a script file.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: A test task is a reusable project operation, such as `test`, `test-unit` or `test-browser`. A requirement or criterion identifies a test case, not a task or container. Related checks extend the existing suite and use its ordinary runner. Different toolchains, isolation needs or independently useful suites can justify separate tasks. The agent chooses the useful execution boundary.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: Before defining a task, inspect `task_context`, the dependency and runner configuration, and existing test commands. Prefer a stable command that discovers the suite and emits fresh JUnit cases. Each binding selects its own case from that report. Adding a criterion does not require editing the saved task. A single `run_tests` call can select several requirements or entities and runs each shared task once. A later call starts a new run, even when the task is unchanged.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: '`run_task` accepts `task_id`, `expected_revision`, `operation_key`, and optional `size`, `timeout_seconds`, and `wait`. It has no per-run arguments or environment override. Test selection belongs to the saved command and runner today. Do not invent an `args`, `inputs` or `env` field, clone a task per criterion to simulate one, or rewrite a task between criteria when its normal suite already covers them.'
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`, `cache`, and `reports`. Defaults are `python:3.12-slim`, project root, `small`, and 1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most 7200 seconds. Environment values are non-secret. Cloud provider credentials never enter task environments. Arbitrary publication credentials are not granted by TOML.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: IDs contain up to 60 ASCII letters, digits, underscores, and hyphens. A project supports 100 tasks. Names, descriptions, commands, and environment values are bounded. Unknown fields and duplicate IDs are rejected.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Edits preserve unrelated settings and compare the configuration hash. Task and document-set edits share the short configuration lock and atomic replacement. The hash is checked again while that lock is held, so a concurrent edit cannot replace a newer matcher or task list. A task edit cannot change a submitted run.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: File globs are project-relative. `products` retain generated outputs. `cache` marks disposable files restored before execution and saved only after command success. `reports` identifies JUnit results. These fields default to empty. Logs and changes to existing eligible project files are retained independently. New unmatched files are transient.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/settings
+  quote: Protected compiler state, secrets, unsafe symlinks, traversal paths, device files, and conflicting classifications are refused. Cache never overwrites input. Use `cwd = "."` for the project root. An identical pattern cannot appear twice, including across `products`, `cache`, and `reports`. Put test report patterns in `reports`. Validation errors name the offending task, field, and pattern, including both fields when a pattern is repeated.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Submission freezes the task and project input. It returns a durable run ID. The host executes one command in a fresh isolated environment, captures bounded results, and destroys the environment. No interactive shell, appended command, or deadline extension exists. A retry is a new run. Repeated operation IDs return the original run and cannot dispatch twice.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: 'By default `run_task` returns the run ID immediately. With `wait = true`, the host waits for the run in code and returns its terminal status in the same reply. Waiting makes no model inference per state change. It ends early, with the current non-terminal status, when the owning operation is cancelled, the worker is asked to suspend, or the wait outlasts the task timeout plus 600 seconds. Cancellation also stops the run. Suspension leaves the run running. A poll that fails, including a hosted poll interrupted by suspension or cancellation, ends the wait the same way: the reply keeps the run ID and its last status and adds `wait_error`. A non-terminal reply means: continue with `wait_run`. The reply is an ordinary tool result, so a suspended worker resumes after it without an uncertain pending call. Waiting adds no saved state and does not change the run''s fixed deadline.'
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Inputs include documentation, source, tests, assets, and project settings with credential fields removed. They exclude credentials, Git internals, runtime history, conversations, and other projects. A nested `.jazyk/jazyk.toml` stops the input walk. Private `.jazyk` paths at any depth stay excluded, except the owning project's redacted configuration and generated ignore file. Symlink aliases cannot expose another project.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: The command runs through `/bin/sh -c`. Arguments and environment are passed as data. Concurrent source edits do not change the input snapshot. The input includes current eligible workspace writes, including writes made before `record_generation`. A run's `source_revision` alone does not establish that it omitted those writes. Inspect its input digest and retained evidence before diagnosing a stale snapshot.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Results include logs, file changes, products, test cases, frozen input identity, and termination. Imports compare revisions and preserve newer edits. Binary products remain binary files. Historical results remain readable after container teardown. `task_context` history and the `run_task`, `inspect_run`, `wait_run`, and `cancel_run` replies omit log text, including idempotent starts and cleanup. Repeated context requests do not reload historical logs into the model context. `read_run_log` and `search_run_log` read the retained log in bounded parts.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: An owned worker's MCP status replies name the frozen task by `id` and `name` instead of repeating its definition. They carry one `result`, without a duplicate `summary`. All lifecycle, input identity, termination, error, and result fields remain available. Saved task definitions and the retained execution result do not change. HTTP task views keep their full response. A standalone MCP serving also keeps the full response.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Successful products and per-case evidence enter the workspace only when its eligible input still matches the frozen snapshot. An intervening edit leaves the result in run history. Source changes from a command remain reviewable changes; they do not silently overwrite source. Existing files outside `products` stay as run output until an agent or person applies them through ordinary file edits.
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Product selection does not grant writes to Documents, protected paths, or nested projects. Submitted input changes outside `products` stay reviewable. Public artifacts such as `target/*.jar` can be retained and replaced by a later run without becoming Source.

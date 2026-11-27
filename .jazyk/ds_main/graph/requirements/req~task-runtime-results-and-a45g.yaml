@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-a45g
 statement: Retain logs, files, products, cases, frozen input identity and termination. Imports protect newer revisions. Products keep binary bytes. History survives teardown; normal status and context omit logs, which dedicated tools page.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

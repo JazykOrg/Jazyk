@@ -3,7 +3,7 @@
 id: req:task-runtime-hhsp
 statement: run_task takes task ID, revision and operation key, with optional size, timeout and wait. Saved commands and runners select tests; reject per-run arguments or environment overrides.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution

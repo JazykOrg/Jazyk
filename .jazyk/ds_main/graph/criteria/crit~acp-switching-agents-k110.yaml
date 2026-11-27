@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:acp-switching-agents-k110
+requirement: req:acp-switching-agents-wbc6
+statement: Given Cloud chat has no grant, discovery and picker changes open no browser, and the first human message initiates browser sign-in.
+given: Given Cloud chat has no grant,
+then: discovery and picker changes open no browser, and the first human message initiates browser sign-in.
+kind: positive
+source:
+  doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: |-
+    Cloud is always a picker choice. Its first human message opens browser sign-in
+    when no valid Cloud grant exists. Discovery and picker changes never open a
+    browser. Endpoint credentials are entered in the browser setup form, never chat.
+    Cloud and endpoint credentials coexist in the private machine chat-provider file.
+    An authentication rejection explains which provider needs setup, offers the setup
+    flow and does not describe a 401 as a transient error.

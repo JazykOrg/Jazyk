@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-payload-files-n60d
+requirement: req:sessions-payload-files-7vxx
+statement: Given an unescaped template value contains literal JSON and Mustache-looking text, rendering inserts the value once without interpreting its inserted syntax as another placeholder.
+given: Given an unescaped template value contains literal JSON and Mustache-looking text,
+then: rendering inserts the value once without interpreting its inserted syntax as another placeholder.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: '- A placeholder is `{{{name}}}` (unescaped Mustache). Rendering is one pass, so a quoted value that holds template syntax is never filled again. JSON braces remain literal. `.md.mustache` files support comments and file-relative partials.'

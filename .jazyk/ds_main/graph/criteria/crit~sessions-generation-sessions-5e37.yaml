@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-5e37
+requirement: req:sessions-generation-sessions-8p7m
+statement: Given graph work remains unfinished through normal turns and one recovery, the worker gets at most three reminders in total and the original budget still applies.
+given: Given graph work remains unfinished through normal turns and one recovery,
+then: the worker gets at most three reminders in total and the original budget still applies.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: An embedded graph worker that ends a model turn with an open batch receives up to three continuation reminders in the same session. Each reminder names the remaining goals from its current staged state. It directs the worker to repair refused evidence and finish with explicit `done`, without restarting extraction or repeating accepted mutations. A lack of inspected evidence is unfinished work, not an observed blocker. Only an observed blocker justifies `mark_goal_failed`. The reminder count is checkpointed and survives recovery and compaction. It does not reset request budgets or bypass any gate. Stop, suspension, transport errors and quota pauses do not trigger a new model request. Exhausting the reminders leaves the staged changeset recoverable and reports an unfinished batch.

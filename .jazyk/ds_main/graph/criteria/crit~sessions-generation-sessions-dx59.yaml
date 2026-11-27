@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-dx59
+requirement: req:sessions-generation-sessions-vt27
+statement: Given a binding worker completes via its injected MCP tools, the required ledger record is made and its goal gate clears before done publishes completion.
+given: Given a binding worker completes via its injected MCP tools,
+then: the required ledger record is made and its goal gate clears before done publishes completion.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: '- The names and shapes follow the Agent Client Protocol''s client-provided tools (its file-system and terminal methods), served through the injected MCP serving like every other jazyk tool ([MCP into sessions](../frontends/mcp.md#mcp-into-acp-sessions)). - The finish contract is record, then `done`: the session records its row or manifest, marks the goal done with a one-line justification, and ends with `done`. The gate reads the [ledger](../consumers/gen.md#the-ledger), never the model''s word: no current row, no resolution (up to four attempts, then parked), and a row recorded without a mark still resolves the goal at the next derivation.'

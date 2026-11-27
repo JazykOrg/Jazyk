@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-live-input-and-progress-767k
+requirement: req:sessions-live-input-and-progress-a4sn
+statement: Given a streaming provider attempt emits visible output and then fails, the output already displayed remains visible and the attempt is not silently retried.
+given: Given a streaming provider attempt emits visible output and then fails,
+then: the output already displayed remains visible and the attempt is not silently retried.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/live-input-and-progress
+  quote: Native provider streams emit answer and thought deltas separately. Complete messages remain the source of history and tool arguments. The final assembled response is not emitted again. Partial output is retained when a model attempt fails. An attempt with visible output is not retried automatically. Round and tool timing events carry monotonic durations.

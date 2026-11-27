@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-conversational-harness-qtxa
+requirement: req:sessions-conversational-harness-z17n
+statement: Given legacy imported history contains an exact generated prefix confirmed by transcript human text and another unknown prefix, recovery removes only the validated prefix and a second normalization makes no further change.
+given: Given legacy imported history contains an exact generated prefix confirmed by transcript human text and another unknown prefix,
+then: recovery removes only the validated prefix and a second normalization makes no further change.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/conversational-harness-context
+  quote: Old conversations can contain generated contracts joined to human messages. The engine removes only a recognized exact generated prefix whose remaining text matches recorded human-message text, including consecutive merged human messages. An unrecognized prefix, missing transcript evidence, or a user quotation stays intact. Migration is idempotent and does not remove tool or assistant history.

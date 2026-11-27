@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-j37t
+requirement: req:sessions-budgets-rhbx
+statement: Given build budget is tight with eligible compile work and optional GC work both ready, the scheduler prefers opening compile work before starting another GC burst.
+given: Given build budget is tight with eligible compile work and optional GC work both ready,
+then: the scheduler prefers opening compile work before starting another GC burst.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: 'When the cap is tight, compile outranks GC: the scheduler stops opening GC bursts before it stops compile batches. Exhaustion parks every open goal ([convergence](./compilation.md#convergence)).'

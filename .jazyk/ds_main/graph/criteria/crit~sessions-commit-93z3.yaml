@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-commit-93z3
+requirement: req:sessions-commit-rgdd
+statement: Given an inline final claim fails in done after earlier calls staged valid work, the tool rolls back effects of the refused call while retaining the earlier staging.
+given: Given an inline final claim fails in done after earlier calls staged valid work,
+then: the tool rolls back effects of the refused call while retaining the earlier staging.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: Calling `done({summary, goals?, checkpoint?})` runs the batch gates. `goals` is a list of final `{goal, justification, evidence?}` claims, validated by the same code as `mark_goal_done`. A session can claim its final resolutions and request commit in one call. Earlier claims can still use `mark_goal_done` when later work depends on their result. A refused inline claim or batch gate rolls back this call's claims and staged effects, leaving earlier work intact for repair.

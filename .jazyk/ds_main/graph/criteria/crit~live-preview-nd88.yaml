@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-nd88
+requirement: req:live-preview-1j5x
+statement: Given accepted graph staging has not been committed, the client can display provisional authored nodes while committed graph reads and build verdict still reflect published state.
+given: Given accepted graph staging has not been committed,
+then: the client can display provisional authored nodes while committed graph reads and build verdict still reflect published state.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Compilation keeps one atomic changeset per session. Accepted tool calls can expose
+    a provisional display of authored graph nodes before that changeset commits.
+    The preview is not a graph read, a persisted mutation, or a successful build.

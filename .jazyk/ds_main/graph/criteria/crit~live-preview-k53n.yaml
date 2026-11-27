@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-k53n
+requirement: req:live-preview-2a81
+statement: Given a hosted job has a session preview but has not published its durable generation and terminal event, clients keep the displayed preview provisional.
+given: Given a hosted job has a session preview but has not published its durable generation and terminal event,
+then: clients keep the displayed preview provisional.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    A hosted adapter may persist only after the entire job. Internal session commits
+      remain provisional to its clients until the adapter publishes the durable
+      generation and terminal job event.

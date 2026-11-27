@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-nn97
+requirement: req:live-preview-q823
+statement: Given a session preview cannot represent an accepted compound change, the provisional display clears instead of presenting a partial snapshot as complete.
+given: Given a session preview cannot represent an accepted compound change,
+then: the provisional display clears instead of presenting a partial snapshot as complete.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    A session starts with its committed base. Accepted graph writes replace the
+      cumulative preview. Unsupported compound mutations and oversized snapshots
+      clear the preview rather than presenting an incomplete graph as current.

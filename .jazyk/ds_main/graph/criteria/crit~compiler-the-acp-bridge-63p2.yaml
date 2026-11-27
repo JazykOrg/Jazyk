@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-acp-bridge-63p2
+requirement: req:compiler-the-acp-bridge-p53p
+statement: Given a native unscoped build is configured with an external ACP executor, Jazyk connects as ACP client and drives worker sessions through that profile.
+given: Given a native unscoped build is configured with an external ACP executor,
+then: Jazyk connects as ACP client and drives worker sessions through that profile.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-acp-bridge
+  quote: |-
+    Native unscoped builds run worker sessions over the
+    [ACP bridge](../frontends/acp.md#worker-sessions). Jazyk is the ACP client of the
+    configured external agent or [embedded agent](../frontends/acp.md#the-embedded-agent).

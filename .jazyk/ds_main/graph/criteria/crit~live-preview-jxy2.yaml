@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-jxy2
+requirement: req:live-preview-cqtq
+statement: Given accepted staging is rendered as a preview, the result comes from the session snapshot and accepted operations without retrying mutation gates or changing committed provenance.
+given: Given accepted staging is rendered as a preview,
+then: the result comes from the session snapshot and accepted operations without retrying mutation gates or changing committed provenance.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Preview construction reads the session snapshot and staged operations. It does
+      not call the store commit path, change identities, run gates again, or write
+      model decisions. A preview cannot grant a write capability.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-2r2w
+requirement: req:sessions-generation-sessions-vmc1
+statement: Given a ledger worker's first normal turn ends without completing its target and recovery follows, only one continuation reminder is used across both runs and cancellation or token-budget termination does not gain an extra reminder.
+given: Given a ledger worker's first normal turn ends without completing its target and recovery follows,
+then: only one continuation reminder is used across both runs and cancellation or token-budget termination does not gain an extra reminder.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: The embedded ledger worker receives one continuation reminder when it ends a model turn without a successful `done`. The reminder asks it to finish all assigned rows or report the observed blocker in `done.summary`. The reminder is checkpointed with the conversation and is not repeated after recovery. It preserves completed writes and evidence. A second normal turn end still finishes the session. The request budget, cancellation and transport failures retain their existing limits. A provider response cut off by its output token limit is reported as such when the session cannot continue, rather than as a completed normal turn.

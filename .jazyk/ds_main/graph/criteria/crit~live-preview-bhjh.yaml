@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-bhjh
+requirement: req:live-preview-k9vs
+statement: Given a graph write call returns a rejection, the trace keeps structured call data without marking the mutation accepted.
+given: Given a graph write call returns a rejection,
+then: the trace keeps structured call data without marking the mutation accepted.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Tool trace events carry a short `activity` derived from structured arguments
+      and accepted results. E.g. `Person created` requires a successful result with
+      `created: true`. Rejected calls never receive successful wording. Raw tool names,
+      arguments, and results remain available for inspection.

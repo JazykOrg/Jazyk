@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-s4ft
+requirement: req:sessions-budgets-x2rj
+statement: Given reported usage includes cached input tokens over multiple turns, the journal sums usage across turns and reports cached input separately without subtracting it from total metered tokens.
+given: Given reported usage includes cached input tokens over multiple turns,
+then: the journal sums usage across turns and reports cached input separately without subtracting it from total metered tokens.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: 'Cached input tokens ride beside the bill. A provider that caches the prompt prefix reports how much of the input it served from that cache: OpenAI chat completions in `usage.prompt_tokens_details.cached_tokens`, an Anthropic-compatible endpoint in `usage.cache_read_input_tokens`. Both response paths (a body, a stream) read both names; an endpoint that reports neither counts 0. The figure is a share of the input, not a deduction from it: the bill stays what the endpoint billed, and the cached share says how much of it was priced at the cache rate. The embedded agent reports both per round in its usage update''s meta (`jazyk.tokens`, `jazyk.cachedTokens`), the runner sums them over the turn, and the journal entry carries them as `tokens` and `cachedTokens` ([journal](./graph.md#journal)); `jazyk status --costs` prints the cached share beside the spend ([status](../frontends/cli.md#jazyk-status)).'

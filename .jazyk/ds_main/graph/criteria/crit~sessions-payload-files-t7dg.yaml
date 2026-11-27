@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-payload-files-t7dg
+requirement: req:sessions-payload-files-k6t3
+statement: Given a model tool is exposed by the registry at runtime, its description is served alongside its schema from the embedded model-facing payload.
+given: Given a model tool is exposed by the registry at runtime,
+then: its description is served alongside its schema from the embedded model-facing payload.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: 'Every model-facing text lives in a payload file under `goals/prompts/` or `skills/`, embedded into the binary at compile time. Code assembles payloads and fills their placeholders; it never carries prompt prose of its own. Tool descriptions are the one exception: they live in the tool registry beside their schemas ([tools](./tools.md)).'

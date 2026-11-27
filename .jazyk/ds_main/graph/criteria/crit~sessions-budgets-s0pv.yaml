@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-s0pv
+requirement: req:sessions-budgets-7jab
+statement: Given the default model request budgets are used, the system computes available input from the 131072-token context after reserving up to 65536 output tokens and starts compaction at 80 percent of that input allowance.
+given: Given the default model request budgets are used,
+then: the system computes available input from the 131072-token context after reserving up to 65536 output tokens and starts compaction at 80 percent of that input allowance.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: '- Model context: 131072 tokens, separate from the character budget of the loaded graph. Reserve the requested output allowance before deciding to compact history. The default output allowance is 65536 tokens, including reasoning. Provider ceilings and explicit lower settings still apply. Compaction starts at 80 percent of the remaining input allowance.'

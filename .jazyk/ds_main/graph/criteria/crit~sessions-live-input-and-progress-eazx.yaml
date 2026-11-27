@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-live-input-and-progress-eazx
+requirement: req:sessions-live-input-and-progress-yt2p
+statement: Given steering input is received while the embedded worker is between safe delivery boundaries, delivery waits for a safe boundary, then the input is added to conversation history before its delivery is recorded.
+given: Given steering input is received while the embedded worker is between safe delivery boundaries,
+then: delivery waits for a safe boundary, then the input is added to conversation history before its delivery is recorded.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/live-input-and-progress
+  quote: The embedded loop accepts ordered human inputs at safe boundaries. Steering keeps cumulative round and failure budgets. It never grants permission or bypasses a gate. The host records delivery only after history insertion.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-budgets-mvkg
+requirement: req:sessions-budgets-9ssy
+statement: Given an external ACP session remains idle beyond the configured idle timeout, Jazyk stops waiting at the configured bound without taking over the agent's inference loop.
+given: Given an external ACP session remains idle beyond the configured idle timeout,
+then: Jazyk stops waiting at the configured bound without taking over the agent's inference loop.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/budgets
+  quote: An external agent bounds its own loop, and the idle timeout (`JAZYK_ACP_IDLE_TIMEOUT`, [worker sessions](../frontends/acp.md#worker-sessions)) bounds them all.

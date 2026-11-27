@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-payload-files-n2fg
+requirement: req:sessions-payload-files-k5mf
+statement: Given shipped goal prompt fragments are enumerated in the table fixture, the fixture resolves all placeholders and detects a missing gate line for a goal kind.
+given: Given shipped goal prompt fragments are enumerated in the table fixture,
+then: the fixture resolves all placeholders and detects a missing gate line for a goal kind.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/payload-files
+  quote: 'A table test names every section with its placeholders: each renders with all of them filled and none left over, and every goal kind has its gate line.'

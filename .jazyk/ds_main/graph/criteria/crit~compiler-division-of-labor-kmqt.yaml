@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-kmqt
+requirement: req:compiler-division-of-labor-7949
+statement: Given initial graph loads would exceed the model's context budget, the harness limits the offered context instead of copying every graph fact into the prompt.
+given: Given initial graph loads would exceed the model's context budget,
+then: the harness limits the offered context instead of copying every graph fact into the prompt.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'the [loaded set](./context.md#the-loaded-set): what the model sees, under a budget,'

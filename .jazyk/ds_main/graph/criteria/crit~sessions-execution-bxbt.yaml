@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-execution-bxbt
+requirement: req:sessions-execution-tbbr
+statement: Given the embedded agent receives a provider call and a Jazyk tool result, GDK carries the messages while Jazyk's session enforces tool budgets and mutation gates.
+given: Given the embedded agent receives a provider call and a Jazyk tool result,
+then: GDK carries the messages while Jazyk's session enforces tool budgets and mutation gates.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: The embedded message and tool execution pipeline comes from the public GDK. Jazyk owns its application operations, MCP session state, budgets and gates. See [the embedded runtime](./agent-runtime.md) for compaction and recovery.

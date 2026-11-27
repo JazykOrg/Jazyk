@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-a-build-pk30
+requirement: req:compilation-a-build-s65y
+statement: Given a session opens one scheduled batch, its initial prompt contains the assigned goals, their loaded local context and a summary of remaining work.
+given: Given a session opens one scheduled batch,
+then: its initial prompt contains the assigned goals, their loaded local context and a summary of remaining work.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/a-build
+  quote: The session sees exactly the batch's goals, the loaded graph for their locality, and one summary line for the rest.

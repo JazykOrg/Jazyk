@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-130q
+requirement: req:sessions-0pjt
+statement: Given one physical file belongs to two document sets and a physical file operation inspects it, the operation reports both memberships while each set keeps its own store directory.
+given: Given one physical file belongs to two document sets and a physical file operation inspects it,
+then: the operation reports both memberships while each set keeps its own store directory.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions
+  quote: Each set owns `.jazyk/<set-id>/`; project file operations share the physical files and report every membership.

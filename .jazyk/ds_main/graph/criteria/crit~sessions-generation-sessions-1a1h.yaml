@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-generation-sessions-1a1h
+requirement: req:sessions-generation-sessions-2p7x
+statement: Given worker file tools operate with a deliverable root, ordinary project file reads and writes use relative paths and remain inside that deliverable.
+given: Given worker file tools operate with a deliverable root,
+then: ordinary project file reads and writes use relative paths and remain inside that deliverable.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/generation-sessions
+  quote: '- The file tools are sandboxed to the deliverable directory: paths are relative to it, and a path that escapes it is rejected. The [task tools](./tools.md#task-runtime-tools) run saved commands in finite containers, with project-relative paths and fixed timeouts.'

@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:live-preview-1vwx
+requirement: req:live-preview-zdw3
+statement: Given a reconnect gets a newer cumulative preview and then an older revision for the running job, the client retains the newer preview and discards the older revision.
+given: Given a reconnect gets a newer cumulative preview and then an older revision for the running job,
+then: the client retains the newer preview and discards the older revision.
+kind: positive
+source:
+  doc: docs/compiler/live-preview.md
+  section: /live-compilation-preview
+  quote: |-
+    Preview events are cumulative and ordered within the job. Reconnecting clients
+      replay only the current running job and reject older revisions. A missing or
+      truncated preview disables the provisional display until a fresh snapshot.

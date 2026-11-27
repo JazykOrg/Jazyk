@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-execution-rmgm
+requirement: req:sessions-execution-jn0w
+statement: Given equivalent Jazyk scope opens under two different ACP agents, the worker brief is provider-neutral and its protocol recognizes the already-open batch.
+given: Given equivalent Jazyk scope opens under two different ACP agents,
+then: the worker brief is provider-neutral and its protocol recognizes the already-open batch.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/execution
+  quote: '- The assembled prompt travels as the session prompt. It is agent-neutral: the contract, the goals, the loaded graph, and the protocol line, the same text for every agent. `begin_goals` for the batch answers with a short acknowledgement; the serving already holds the batch.'

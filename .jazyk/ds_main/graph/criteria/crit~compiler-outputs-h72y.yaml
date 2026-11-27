@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-outputs-h72y
+requirement: req:compiler-outputs-hq52
+statement: Given a native session retains a transcript and an opted-in replay snapshot, both are saved under external project logs, outside the project repository.
+given: Given a native session retains a transcript and an opted-in replay snapshot,
+then: both are saved under external project logs, outside the project repository.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: 'Logs, outside the project ([logs](./jazyk-folder.md#logs)): session transcripts, the ACP session store, `report_feedback` entries, replay snapshots.'

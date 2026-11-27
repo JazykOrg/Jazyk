@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-commit-ffrs
+requirement: req:sessions-commit-r2vw
+statement: Given a valid nonempty checkpoint stages changes for a batch with unclaimed siblings, the checkpoint commits accepted changes and outcomes and leaves unclaimed goals open without inventing coverage.
+given: Given a valid nonempty checkpoint stages changes for a batch with unclaimed siblings,
+then: the checkpoint commits accepted changes and outcomes and leaves unclaimed goals open without inventing coverage.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'An explicit `checkpoint: true` saves valid staged work and accepted outcomes while leaving unclaimed goals open. It does not require coverage marks for those open goals. All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts, and store integrity gates still apply. A checkpoint cannot declare incomplete work done. An empty checkpoint with no mutations or recorded outcomes is refused.'

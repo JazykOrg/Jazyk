@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:sessions-provider-reasoning-x5cr
+requirement: req:sessions-provider-reasoning-q7b2
+statement: Given a provider stream emits reasoning-summary deltas and stops before a complete tool-call response, the deltas are flagged as summaries and the partial response cannot be used as a completed tool invocation.
+given: Given a provider stream emits reasoning-summary deltas and stops before a complete tool-call response,
+then: the deltas are flagged as summaries and the partial response cannot be used as a completed tool invocation.
+kind: positive
+source:
+  doc: docs/compiler/sessions.md
+  section: /sessions/provider-reasoning-summaries
+  quote: 'A provider reasoning summary is distinct from ordinary reasoning and the answer. The model delta field is `reasoning_summary`. A `modelText` trace event can carry `summary: true`. An absent flag retains ordinary reasoning behavior. Completed provider items are checkpointed with the inference receipt. A partial stream never serves as a completed tool-call response.'

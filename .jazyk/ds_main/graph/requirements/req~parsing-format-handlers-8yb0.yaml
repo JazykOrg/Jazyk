@@ -4,6 +4,7 @@ id: req:parsing-format-handlers-8yb0
 statement: Per-project handler configuration is planned under project settings.
 entities:
 - ent:parser
+- ent:project-settings
 sources:
 - doc: docs/compiler/parsing.md
   section: /parsing/format-handlers

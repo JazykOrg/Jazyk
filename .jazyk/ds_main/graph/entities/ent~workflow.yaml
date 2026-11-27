@@ -2,6 +2,13 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:workflow
 name: Workflow
+not_about:
+- req:agent-workflows-deferred-skills-gnt4
+- req:agent-workflows-main-prompt-jdb9
+- req:agent-workflows-requests-and-7wxa
+- req:benchmark-agent-run-benchmarks-g5vv
+- req:cases-checks-cj69
+- req:cli-jazyk-mcp-graph-phf4
 definition: A Workflow is an engine-owned job that executes selected actions in order for one document set and retains its results independently of the editor page.
 parent: ent:jazyk
 provenance:

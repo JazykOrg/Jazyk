@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:project-settings
 name: Project Settings
+not_about:
+- req:benchmark-runs-c2hk
 definition: Project Settings defines Jazyk’s project configuration, including how the engine discovers the configuration and resolves its fields and defaults.
 parent: ent:jazyk
 provenance:

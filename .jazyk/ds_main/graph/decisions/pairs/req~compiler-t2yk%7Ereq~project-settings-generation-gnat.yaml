@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-t2yk~req:project-settings-generation-gnat
+verdict: consistent
+statements:
+  req:compiler-t2yk: 303823d444c38a66
+  req:project-settings-generation-gnat: 86b522f0b75c9f89

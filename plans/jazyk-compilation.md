@@ -2801,3 +2801,7 @@ Reviewed ent:document-set, ent:documentation, ent:jazyk after reconciling the ex
 ### Generation 1283
 
 Recorded 12 g1282-b1282-1-ready-wave judgments against 16 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.38 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1284
+
+Recorded 4 g1283-b1283-1-ready-wave judgments against 5 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.18 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

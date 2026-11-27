@@ -2961,3 +2961,7 @@ Retracted 10 formerly projected Jazyk mentions carried forward during the existi
 ### Generation 1325
 
 Recorded 58 g1324-b1324-1-ready-wave judgments against 75 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.52 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1326
+
+Recorded 13 g1325-b1325-2-ready-wave judgments against 14 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.95 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

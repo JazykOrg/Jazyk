@@ -2121,3 +2121,7 @@ Recorded 30 retained separate contract judgments against 37 exact requirements. 
 ### Generation 1110
 
 Reviewed Requirement, Scheduler, Semantic Graph and Session in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 0 added judgments since the review opened at generation 1109. Added 9 sourced secondary references and 3 exclusions. Preserved all 17,068 prior pair files, authored statements, source records and ledger. Checkpoint took 20.48 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Answer prompt tool availability
+
+Verified the pinned compiler and current source construct the goal tools from per-goal slices. Goal sessions refine a matching diagnostic by re-reporting it with the same rule and subjects. Chat and writable raw MCP can use the prompt-only update tool. Corrected three passages in the Answer guide through one hash-guarded document write. Preserved the human-only answer rule, handling of a lapsed condition, and the existing native reply routing. The three existing source anchors will be reconciled on their original IDs.

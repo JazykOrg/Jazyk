@@ -73,9 +73,9 @@ What derives no goal of this kind:
 
 One goal per diagnostic. A session that finds the same condition again on subjects
 already carrying an open prompt does not file a second: `report_diagnostic` on the same
-rule and subjects resolves to the existing node, and `update_diagnostic` rewrites its
-prompt in place. A rewritten prompt on an unanswered diagnostic refreshes the goal's
-`change` without opening a second goal.
+rule and subjects updates the existing node with the revised prompt. Chat and writable
+raw MCP can also replace only the prompt with `update_diagnostic`. A rewritten prompt
+on an unanswered diagnostic refreshes the goal's `change` without opening a second goal.
 
 The goal exists exactly while the diagnostic is `open`, carries a prompt, has no
 answer, and is not declined. The condition lapsing clears it as much as an answer
@@ -126,10 +126,9 @@ sees the diagnostic like any open diagnostic on a node it loads: the
 [loaded set](../context.md#the-loaded-set) lists open diagnostics on a loaded node with
 their rule, severity, and message, and marks one that awaits an answer. The
 `## Project` block counts the goals blocked on human answers, so a session knows the
-question exists and is not its to answer. A session never answers a prompt, and it
-never files a second one for the same condition: it may sharpen the question with
-`update_diagnostic`, or resolve the diagnostic when the quotes show the condition has
-lapsed.
+question exists and is not its to answer. A goal session never answers a prompt. It may
+sharpen the question by re-reporting the same diagnostic with `report_diagnostic`, or
+resolve a diagnostic it is allowed to judge when the quotes show the condition has lapsed.
 
 ## The human path
 
@@ -237,11 +236,11 @@ No session tools. The human's tools: `answer_diagnostic({id, option?, text?})` i
 and the triage controls that decline a question. Every answer lands the same `answer`
 entry; every decline lands a `triage` entry.
 
-The tools that create the goal belong to sessions and workers:
-`report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})` and
-`update_diagnostic({id, prompt})` in the judgment toolsets
-([write tools](../tools.md#write-tools)), `record_generation`'s invented choices
-([generation tools](../tools.md#generation-tools)), and the checks that attach prompts
+Judgment sessions attach or revise prompts through
+`report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})`
+([write tools](../tools.md#write-tools)). Chat and writable raw MCP can replace only the
+prompt with `update_diagnostic({id, prompt})`. `record_generation` files invented
+choices ([generation tools](../tools.md#generation-tools)). Checks can attach prompts
 mechanically.
 
 `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

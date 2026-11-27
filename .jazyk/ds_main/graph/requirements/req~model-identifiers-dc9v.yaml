@@ -3,7 +3,7 @@
 id: req:model-identifiers-dc9v
 statement: Criterion IDs take the requirement’s stem and hash its ID with the criterion statement.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 sources:
 - doc: docs/compiler/model.md
   section: /model/identifiers

@@ -3,7 +3,7 @@
 id: req:model-identifiers-78nm
 statement: Graph IDs use stable name or source stems and hash suffixes as needed, avoiding collisions against existing and staged IDs.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 - ent:graph-store
 sources:
 - doc: docs/compiler/model.md

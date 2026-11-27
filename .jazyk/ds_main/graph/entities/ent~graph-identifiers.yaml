@@ -1,0 +1,23 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:graph-identifiers
+name: Graph Identifiers
+definition: Graph identifiers define how authored and derived graph records are addressed and how identity survives ordinary edits.
+parent: ent:semantic-graph
+provenance:
+  derived:
+    from:
+    - ent:semantic-graph
+    - req:model-identifiers-1f98
+    - req:model-identifiers-22ee
+    - req:model-identifiers-3eck
+    - req:model-identifiers-46az
+    - req:model-identifiers-5gyr
+    - req:model-identifiers-78nm
+    - req:model-identifiers-dc9v
+    - req:model-identifiers-mvk9
+    - req:model-identifiers-psnj
+    - req:model-identifiers-y7hw
+    - req:model-identifiers-z36b
+    - req:model-node-kinds-be7g
+    reasoning: This is the documented responsibility in docs/compiler/model.md and its sourced neighboring compiler contracts. Graph identifiers define how authored and derived graph records are addressed and how identity survives ordinary edits. Move only the exact listed Semantic Graph-led statements, preserving all other existing roles.

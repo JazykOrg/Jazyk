@@ -3,7 +3,7 @@
 id: req:model-identifiers-y7hw
 statement: Relationship IDs use lexically ordered member entity slugs, and state-machine IDs use the subject slug.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 sources:
 - doc: docs/compiler/model.md
   section: /model/identifiers

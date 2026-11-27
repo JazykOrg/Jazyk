@@ -3,7 +3,7 @@
 id: req:model-identifiers-mvk9
 statement: The graph store mints each node ID at creation and keeps it immutable.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 - ent:graph-store
 sources:
 - doc: docs/compiler/model.md

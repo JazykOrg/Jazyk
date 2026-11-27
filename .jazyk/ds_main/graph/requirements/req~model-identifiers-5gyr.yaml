@@ -3,7 +3,7 @@
 id: req:model-identifiers-5gyr
 statement: Entity IDs use their creation-time name slug and a name-seeded hash suffix on collision. Rename preserves the ID.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 - ent:entity
 sources:
 - doc: docs/compiler/model.md

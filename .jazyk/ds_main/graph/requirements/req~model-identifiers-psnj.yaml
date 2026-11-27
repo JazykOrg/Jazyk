@@ -3,7 +3,7 @@
 id: req:model-identifiers-psnj
 statement: Diagnostic IDs hash the rule with sorted subjects.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 - ent:diagnostic
 sources:
 - doc: docs/compiler/model.md

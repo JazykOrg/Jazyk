@@ -3,7 +3,7 @@
 id: req:model-identifiers-3eck
 statement: Section IDs join the document path and internal reference with a hash delimiter. Goal IDs contain kind and target, and loaded sets mint expansion handles.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 sources:
 - doc: docs/compiler/model.md
   section: /model/identifiers

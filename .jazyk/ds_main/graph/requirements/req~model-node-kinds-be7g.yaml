@@ -3,7 +3,7 @@
 id: req:model-node-kinds-be7g
 statement: An entity is keyed by name, scope and supplied parent. Quoted requirements key by scopes and normalized statement, criteria by requirement and statement, and views by kind and title.
 entities:
-- ent:semantic-graph
+- ent:graph-identifiers
 sources:
 - doc: docs/compiler/model.md
   section: /model/node-kinds

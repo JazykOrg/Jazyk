@@ -2033,3 +2033,7 @@ Reconciled and covered the diagram overview at generation 1086 with a contiguous
 ### Generation 1088
 
 Reconciled docs/compiler/compilation.md#/compilation/incremental-builds using existing requirement IDs and exact sources. Restored exact section coverage and removed 2 superseded derived mention tuples in the same transaction. Revised 1 statement and expired 14 statement-dependent judgments. Preserved every other pair shard and the ledger.
+
+### Generation 1089
+
+Recorded 25 post-rendering comparison cohort 1 judgments against 28 exact requirements. Resumed the same owner epoch and retried only one refused justification. Confirmed the other 24 outcomes and exact endpoint evidence before checkpoint. The original sealed roster was preserved. Checkpoint took 19.83 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

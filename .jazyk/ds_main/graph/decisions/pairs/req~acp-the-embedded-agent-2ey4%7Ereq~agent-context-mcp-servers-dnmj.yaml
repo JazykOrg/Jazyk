@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-2ey4~req:agent-context-mcp-servers-dnmj
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-2ey4: ef43b1d54a3a4c33
+  req:agent-context-mcp-servers-dnmj: 301c31a71ae41f3c

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-ide-proxy-t5ns~req:acp-worker-sessions-p028
+verdict: consistent
+statements:
+  req:acp-the-ide-proxy-t5ns: 0421d720fae7cb0e
+  req:acp-worker-sessions-p028: 1965cb5779ccaffe

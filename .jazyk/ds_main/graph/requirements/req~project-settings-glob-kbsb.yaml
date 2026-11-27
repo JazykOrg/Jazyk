@@ -8,4 +8,4 @@ entities:
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/docs/glob
-  quote: 'The [deliverable directory](#generation) is excluded too, but through the glob rather than unconditionally: an implicit `!<deliverable>/**` pattern runs before the configured patterns, so a later inclusion whitelists paths back in. With the defaults (deliverable `.`, glob `docs/**/*.md`) the whole project is excluded as generated product and the `docs/` tree is included again as source.'
+  quote: A set's `docs` patterns select documentation within the exclusions above, including when the [deliverable](#generation) is the project root. The default `docs/**/*.md` pattern admits the `docs/` tree.

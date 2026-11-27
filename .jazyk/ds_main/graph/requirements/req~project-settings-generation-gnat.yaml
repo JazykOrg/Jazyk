@@ -8,4 +8,4 @@ entities:
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/generation
-  quote: The deliverable is the project root. The generated product lands beside `.jazyk/`, and generation metadata (the ledger, criteria files) always stays in the set's out directory. The project root is excluded from doc input except where the docs glob whitelists it (see [glob](#glob)); the default glob keeps `docs/` as source.
+  quote: The deliverable is the project root. The generated product lands beside `.jazyk/`, and generation metadata (the ledger, criteria files) always stays in the set's out directory. The set's [docs patterns](#glob) select its documentation; the default keeps `docs/` as input.

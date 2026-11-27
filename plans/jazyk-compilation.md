@@ -2741,3 +2741,7 @@ Recorded 56 g1264-b1264-1-ready-wave judgments against 75 exact requirements. Ve
 ### Document membership wording
 
 The pending Document Set/Glob comparison exposed confusing wording in Project Settings and Generation. The resolved-set compiler matcher internally starts from a root exclusion and then evaluates the ordered docs patterns. Workspace-wide lookup evaluates each set's docs patterns directly. Both require a positive match for admission, subject to the relevant path exclusions. The public rule now describes eligible documentation selected by the set's patterns and keeps the generation source selection separate. No engine behavior changed.
+
+### Generation 1268
+
+Placed 2 exact updated quote anchor(s) in `docs/compiler/project-settings.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

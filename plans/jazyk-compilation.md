@@ -2001,3 +2001,7 @@ Consolidated the matching level-shape, failure, provenance and ACP transport obl
 ### Generation 1079
 
 Recorded 52 compiler review cohort 1 judgments against 49 exact requirements. Reused only exact current statement and quote evidence after source-union merges. Held pairs needing distinct documentation repair or wording review. The original sealed roster was preserved. Checkpoint took 16.99 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1080
+
+Recorded 51 compiler review cohort 2 judgments against 61 exact requirements. Reused only exact current statement and quote evidence after source-union merges. Held pairs needing distinct documentation repair or wording review. The original sealed roster was preserved. Checkpoint took 16.25 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

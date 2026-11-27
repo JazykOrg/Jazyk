@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-store-fkz6~req:model-shared-fields-yh8n
+verdict: consistent
+statements:
+  req:compiler-the-store-fkz6: e9f526bb1432123d
+  req:model-shared-fields-yh8n: ec713cbab2ae5b90

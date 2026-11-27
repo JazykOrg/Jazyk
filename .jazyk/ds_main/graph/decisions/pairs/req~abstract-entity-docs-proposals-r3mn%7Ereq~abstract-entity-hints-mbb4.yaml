@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:abstract-entity-docs-proposals-r3mn~req:abstract-entity-hints-mbb4
-verdict: consistent
-statements:
-  req:abstract-entity-docs-proposals-r3mn: 86ee941775d555bc
-  req:abstract-entity-hints-mbb4: c001b99632e443cb

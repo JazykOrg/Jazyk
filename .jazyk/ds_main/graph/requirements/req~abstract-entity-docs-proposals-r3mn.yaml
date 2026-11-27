@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:abstract-entity-docs-proposals-r3mn
-statement: Write a derived definition in domain language. The harness selects the parent definition section or a neighboring subdocument, with the model citing an intended section in reasoning.
+statement: Write the derived definition in domain language. The harness uses primary source locations of the derived.from facts to choose an existing section, and the reasoning names the intended location for review.
 entities:
 - ent:entity
 - ent:section

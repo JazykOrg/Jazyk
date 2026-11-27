@@ -796,6 +796,10 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-after-the-split-ghxk, req:abstract-entity-after-the-split-zabr.
     claimedBy: g385
+  /the-abstract-entity-goal/gate/docs-proposals:
+    state: covered
+    note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.
+    claimedBy: g1312
   /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-decision-at-9nbr, req:abstract-entity-the-decision-at-88pf.

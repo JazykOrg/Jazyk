@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:abstract-entity-docs-proposals-r3mn~req:review-entity-gate-mns9
-verdict: consistent
-statements:
-  req:abstract-entity-docs-proposals-r3mn: 86ee941775d555bc
-  req:review-entity-gate-mns9: e6fd0593d30945ba

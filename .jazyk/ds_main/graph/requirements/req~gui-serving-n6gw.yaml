@@ -4,6 +4,7 @@ id: req:gui-serving-n6gw
 statement: Jazyk launches the external editor with the local port and session token. --gui-url or JAZYK_GUI_URL sets the admitted editor origin, with both supported loopback names for local development.
 entities:
 - ent:gui
+- ent:jazyk
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

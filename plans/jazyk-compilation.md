@@ -2537,3 +2537,7 @@ Retracted 44 formerly projected Jazyk mentions that the writer had persisted as 
 ### Generation 1214
 
 Recorded 13 g1213-thirteen judgments against 15 exact requirements. Preserved separately observable lifecycle, file-format and navigation obligations. The Jazyk entity review staged disjoint fact writes. The original sealed roster was preserved. Checkpoint took 15.93 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1215
+
+Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 13 added judgments since the review opened at generation 1213. Added 1 sourced secondary references and 5 exclusions. Preserved all 18,151 prior pair files, authored statements, source records and ledger. Checkpoint took 19.73 s with 0 superseded peer reviews and no conflicts or overwrites.

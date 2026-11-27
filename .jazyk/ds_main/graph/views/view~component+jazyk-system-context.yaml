@@ -1,0 +1,79 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:component/jazyk-system-context
+area:
+  target: ent:jazyk
+  extent: selection
+notes:
+- targets:
+  - ent:frontends
+  text: Frontends expose the graph to tools and users.
+- targets:
+  - ent:acp-agent
+  text: The ACP agent can be embedded or external.
+perspective: context
+purpose: Where does Jazyk receive authored input and connect to editors and worker agents?
+relationships:
+  mode: selected
+  include:
+  - a: ent:documentation
+    b: ent:parser
+    type: association
+  - a: ent:parser
+    b: ent:reconciler
+    type: association
+  - a: ent:reconciler
+    b: ent:scheduler
+    type: association
+  - a: ent:scheduler
+    b: ent:session
+    type: association
+  - a: ent:session
+    b: ent:acp-agent
+    type: association
+  - a: ent:acp-agent
+    b: ent:session
+    type: association
+  - a: ent:session
+    b: ent:semantic-graph
+    type: association
+  - a: ent:semantic-graph
+    b: ent:cli
+    type: association
+  - a: ent:semantic-graph
+    b: ent:mcp-server
+    type: association
+  - a: ent:semantic-graph
+    b: ent:language-server
+    type: association
+  - a: ent:semantic-graph
+    b: ent:viewer
+    type: association
+  - a: ent:semantic-graph
+    b: ent:gui
+    type: association
+kind: component
+title: Jazyk system context
+members:
+- ent:jazyk
+- ent:documentation
+- ent:parser
+- ent:reconciler
+- ent:scheduler
+- ent:session
+- ent:acp-agent
+- ent:semantic-graph
+- ent:frontends
+provenance:
+  derived:
+    from:
+    - ent:jazyk
+    - ent:documentation
+    - ent:parser
+    - ent:reconciler
+    - ent:scheduler
+    - ent:session
+    - ent:acp-agent
+    - ent:semantic-graph
+    - ent:frontends
+    reasoning: Trace authored input through parsing, reconciliation, scheduling and session tools to the semantic graph. Show the worker exchange and lift sourced interface connections to Frontends.

@@ -1,0 +1,34 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/jazyk-level
+area:
+  target: ent:jazyk
+  extent: area
+purpose: Which named entities sit directly within Jazyk?
+kind: composite
+title: Jazyk level
+members:
+- ent:jazyk
+- ent:acp-agent
+- ent:benchmark
+- ent:compiler
+- ent:consumers
+- ent:control-plane
+- ent:document-set
+- ent:documentation
+- ent:frontends
+- ent:hosted-runtime
+- ent:native-distribution
+- ent:project-settings
+- ent:repository-validation
+- ent:session
+- ent:task-execution
+- ent:workflow
+query:
+  parent: ent:jazyk
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:jazyk
+    reasoning: Show the root and its direct contained entities. Child architecture is described in its own detail; do not add manually invented connectors.

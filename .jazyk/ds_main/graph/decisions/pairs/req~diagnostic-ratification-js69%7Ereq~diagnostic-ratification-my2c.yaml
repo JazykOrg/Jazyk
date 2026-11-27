@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagnostic-ratification-js69~req:diagnostic-ratification-my2c
-verdict: consistent
-statements:
-  req:diagnostic-ratification-js69: b675565bab13bc4b
-  req:diagnostic-ratification-my2c: 0b8b1bd48ef184a1

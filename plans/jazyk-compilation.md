@@ -2909,3 +2909,7 @@ Reconciled `docs/compiler/sessions.md#/sessions/resolving-failing-parking` under
 ### Generation 1312
 
 Reconciled `docs/compiler/goals/abstract-entity.md#/the-abstract-entity-goal/gate/docs-proposals` under their existing source IDs. The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence. Verified every source disposition and precise dependent decision changes.
+
+### Generation 1313
+
+Reconciled `docs/compiler/model/diagnostic.md#/diagnostic/ratification-proposals` under their existing source IDs. The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence. Verified every source disposition and precise dependent decision changes.

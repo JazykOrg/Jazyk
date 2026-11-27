@@ -570,6 +570,10 @@ coverage:
     state: covered
     note: Diagnostic behavior covered by verbatim sources for req:diagnostic-prompts-atrd, req:diagnostic-prompts-a594, req:diagnostic-prompts-x0v5, req:diagnostic-prompts-9g3d, req:diagnostic-prompts-f2wv, req:diagnostic-prompts-9xsy, req:diagnostic-prompts-aa21.
     claimedBy: g267
+  /diagnostic/ratification-proposals:
+    state: covered
+    note: The exact revised clause records the current proposal, diagnostic or failed-goal behavior with its existing scoped evidence.
+    claimedBy: g1313
   /diagnostic/rules-catalog:
     state: covered
     note: The revised `broken-link` wording is quoted in req:diagnostic-rules-catalog-n94r and covers the changed lines. Adjacent warning predicates and source excerpts stay intact.

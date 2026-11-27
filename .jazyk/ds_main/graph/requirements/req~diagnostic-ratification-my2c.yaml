@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:diagnostic-ratification-my2c
-statement: Proposal text comes from the fact's own statement, definition or stated attribute. A decree overwrites its former quote; a new derived fact appends to an existing section selected from provenance, parent or first entity.
+statement: Proposal text comes from the fact’s statement, definition or attribute. Source-backed decrees replace the former quote. For a new fact, use the existing section supported by the most primary sources of its derived inputs, or fall back to the first location on its subject or entities.
 entities:
 - ent:diagnostic
 - ent:statement

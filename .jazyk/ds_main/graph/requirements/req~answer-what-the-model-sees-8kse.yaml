@@ -4,6 +4,7 @@ id: req:answer-what-the-model-sees-8kse
 statement: No goal batch claims answer. Loaded nodes show diagnostic rule, severity, message and awaiting status; Project counts human blocks. Sessions can refine existing prompts or resolve lapsed conditions, never answer or duplicate them.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/what-the-model-sees

@@ -4,6 +4,7 @@ id: req:bind-the-bind-goal-x3bw
 statement: An open error does not prevent binding. Its diagnostic is carried in the package, and resulting evidence is filed as contradicted.
 entities:
 - ent:binding
+- ent:diagnostic
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/the-bind-goal

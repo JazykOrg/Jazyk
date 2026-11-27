@@ -18,6 +18,7 @@ not_about:
 - req:graph-concurrency-ppsv
 - req:gui-api-jhy6
 - req:gui-api-yz30
+- req:project-settings-environment-vmnf
 parent: ent:entity
 mentions:
 - doc: docs/compiler/concepts/levels.md

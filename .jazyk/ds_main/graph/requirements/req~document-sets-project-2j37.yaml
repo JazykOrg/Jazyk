@@ -5,6 +5,7 @@ statement: Compiler document and source wildcards skip listed agent context file
 entities:
 - ent:jazyk
 - ent:agent-context
+- ent:compiler
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

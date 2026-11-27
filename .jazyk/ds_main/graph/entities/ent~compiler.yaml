@@ -9,6 +9,10 @@ not_about:
 - req:cli-jazyk-monitor-mz3z
 - req:distribution-additional-package-e1sc
 - req:document-sets-matching-and-file-aewk
+- req:gui-api-d3hw
+- req:gui-product-file-markings-qcgd
+- req:hosted-runtime-source-and-jwen
+- req:hosted-runtime-source-and-tp56
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

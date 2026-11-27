@@ -4,6 +4,7 @@ id: req:lsp-capabilities-dtsb
 statement: Entity hover shows definition, containment breadcrumb, at most one authored context image and a child-count link to the authored inside diagram or containment level. Link card, requirements and parent level; show pending provenance proposal when applicable.
 entities:
 - ent:language-server
+- ent:containment-level
 sources:
 - doc: docs/frontends/lsp.md
   section: /lsp/capabilities

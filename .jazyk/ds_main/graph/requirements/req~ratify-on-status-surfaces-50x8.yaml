@@ -4,6 +4,7 @@ id: req:ratify-on-status-surfaces-50x8
 statement: Count ratification as blocked alongside convergence. CLI shows counts, watch transitions and explain provenance and proposed target.
 entities:
 - ent:jazyk
+- ent:cli
 sources:
 - doc: docs/compiler/goals/ratify.md
   section: /the-ratify-goal/on-status-surfaces

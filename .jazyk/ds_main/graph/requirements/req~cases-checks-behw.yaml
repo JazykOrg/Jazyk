@@ -6,6 +6,7 @@ entities:
 - ent:benchmark
 - ent:relationship
 - ent:entity
+- ent:diagnostic
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/checks

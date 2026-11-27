@@ -4,6 +4,7 @@ id: req:hosted-runtime-models-and-events-jw3r
 statement: Each request receives an Execution with model, admitted transport, cancellation and optional trace. Transport returns complete response and optional streamed text and reasoning. Host owns credentials, accounting, deadlines and interruption; compiler checks stop around calls and between turns.
 entities:
 - ent:jazyk
+- ent:compiler
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/models-and-events

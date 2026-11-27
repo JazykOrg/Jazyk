@@ -4,6 +4,7 @@ id: req:binary-documents-document-api-z5dv
 statement: Binary projection contains text, ordered blocks, locations and reader limits. Locate a diagnostic only for a unique quote in current revision and keep all unlocated diagnostics.
 entities:
 - ent:jazyk
+- ent:diagnostic
 sources:
 - doc: docs/compiler/binary-documents.md
   section: /binary-documents/document-api

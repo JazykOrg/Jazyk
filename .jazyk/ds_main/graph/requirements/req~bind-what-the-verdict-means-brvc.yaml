@@ -4,6 +4,7 @@ id: req:bind-what-the-verdict-means-brvc
 statement: A failed test against existing implementation files yields a failing-binding diagnostic for a human decision about the source or code.
 entities:
 - ent:binding
+- ent:diagnostic
 sources:
 - doc: docs/consumers/bind.md
   section: /binding/what-the-verdict-means

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-checks-0x37
+requirement: req:state-machine-checks-2pxf
+statement: A deterministic machine check finds a dead-end state or an unhandled event. The finding leaves the transition facts unchanged; the owner supplies whether the state is final or what the event should do in prose.
+when: A deterministic machine check finds a dead-end state or an unhandled event.
+then: The finding leaves the transition facts unchanged; the owner supplies whether the state is final or what the event should do in prose.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: The checks are deterministic and file no judgment. Whether a dead end is final or a gap, and what an unhandled event should do, are questions for the document owner, asked through the diagnostic and answered in prose.

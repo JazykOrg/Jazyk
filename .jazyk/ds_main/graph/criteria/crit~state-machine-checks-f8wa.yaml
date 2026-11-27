@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-checks-f8wa
+requirement: req:state-machine-checks-wcmg
+statement: Every machine state has an incoming transition. The unreachable-state check emits no warning.
+when: Every machine state has an incoming transition.
+then: The unreachable-state check emits no warning.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: '- `unreachable-state` (warning): a state no path from the initial state reaches. A state nothing enters is itself an initial state, so what this catches is a group of states that only enter each other, detached from the flow. With several candidate initial states, reachability is computed from all of them jointly. With no candidate (every state has an incoming transition), the check does not fire. One diagnostic per machine, the message naming the states.'

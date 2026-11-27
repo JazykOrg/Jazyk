@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-checks-9d6e
+requirement: req:state-machine-checks-tqk4
+statement: A transition is supported by restated requirements that merge into one arrow; run checks. The duplicate contribution does not produce a self-conflict warning.
+when: A transition is supported by restated requirements that merge into one arrow; run checks.
+then: The duplicate contribution does not produce a self-conflict warning.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: The machine checks run on every derived machine at the end of every build and on `jazyk check`. They read the merged arrows, so a restated transition never trips a check that its single statement would not. They file diagnostics with the subject entity among the `subjects`, update them in place while the condition holds, and resolve them when it clears. See [checks](../compilation.md#checks).

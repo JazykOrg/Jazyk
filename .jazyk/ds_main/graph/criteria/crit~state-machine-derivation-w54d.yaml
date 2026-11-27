@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-w54d
+requirement: req:state-machine-derivation-mtn6
+statement: The last transition of a subject is removed. Recomputation removes that machine; any authored state or timing view remains available to render without it.
+when: The last transition of a subject is removed.
+then: Recomputation removes that machine; any authored state or timing view remains available to render without it.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- A machine whose last transition disappears is removed during recomputation. An authored `state` or `timing` view remains and renders without the machine.'

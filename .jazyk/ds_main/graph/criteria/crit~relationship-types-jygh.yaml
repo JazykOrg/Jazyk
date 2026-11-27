@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-types-jygh
+requirement: req:relationship-types-7vbf
+statement: Collapse contributions of different ranked relation types onto one shown directed pair. The collapsed arrow uses the strongest applicable type in the stated order from generalization through dependency.
+when: Collapse contributions of different ranked relation types onto one shown directed pair.
+then: The collapsed arrow uses the strongest applicable type in the stated order from generalization through dependency.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/types
+  quote: 'The UML set, seven types. Six of them rank, strongest first, and the rank decides what a collapsed arrow shows: generalization → realization → composition → aggregation → association → dependency'

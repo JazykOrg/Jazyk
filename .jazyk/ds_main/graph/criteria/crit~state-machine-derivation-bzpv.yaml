@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-bzpv
+requirement: req:state-machine-derivation-wjxx
+statement: Contributions use placed and Placed and spell the same payment succeeds trigger with different casing or whitespace. They share the first document-order spelling in the derived machine.
+when: Contributions use placed and Placed and spell the same payment succeeds trigger with different casing or whitespace.
+then: They share the first document-order spelling in the derived machine.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- State names compare after trimming, lowercasing, and collapsing whitespace. The stored spelling is the first occurrence in document order. Triggers and guards compare the same way.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-recompute-vs8e
+requirement: req:relationship-recompute-e61m
+statement: Change one edge while keeping another relationship's contributions identical. Only the affected pair's contribution contents change; the unrelated relationship record remains byte-equivalent.
+when: Change one edge while keeping another relationship's contributions identical.
+then: Only the affected pair's contribution contents change; the unrelated relationship record remains byte-equivalent.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/recompute
+  quote: '- A requirement edge contributes to its own pair and direction. A relationship with unchanged contributions retains the same node contents.'

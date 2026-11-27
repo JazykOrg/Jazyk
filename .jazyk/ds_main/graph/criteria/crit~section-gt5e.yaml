@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:section-gt5e
+requirement: req:section-q5re
+statement: When an opaque input is selected, the parsed document exposes precisely one whole-file section of kind `blob`, and its generated envelope cannot supply source-quote evidence.
+kind: positive
+source:
+  doc: docs/compiler/model/section.md
+  section: /section
+  quote: 'A section is a unit of document structure: a heading and its body, or a fenced block inside that body (a code block or a diagram). An opaque input has one whole-file `blob` section. Prose sections form a tree per document. They carry no semantic meaning. All meaning lives in [entities](./entity.md), [requirements](./requirement.md), and [views](./view.md) extracted from section text, and in what derives from them. A blob is interpreted through its referring documents and linked requirements. Its generated envelope is not prose evidence.'

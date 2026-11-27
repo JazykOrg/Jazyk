@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-3gp4
+requirement: req:declare-edges-9de7
+statement: Judge a multi-entity statement whose quote explicitly connects its entities. The staged edge identifies the supported direction and type, and carries a cardinality only when stated.
+when: Judge a multi-entity statement whose quote explicitly connects its entities.
+then: The staged edge identifies the supported direction and type, and carries a cardinality only when stated.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal
+  quote: 'Goal: decide the edges of one requirement that names several entities and declares none. A multi-entity statement is what makes the graph a graph, and an edge is a claim the sentence makes ("the order service provides the checkout API"), never something membership implies. The model reads the statement and its verbatim quote, declares each pair the sentence ties structurally (directional, typed, with cardinality when a count is stated), or records that the statement is not structural. Relationships recompute from the result at commit ([recompute](../model/relationship.md#recompute)), so every arrow a view draws walks back to a sentence.'

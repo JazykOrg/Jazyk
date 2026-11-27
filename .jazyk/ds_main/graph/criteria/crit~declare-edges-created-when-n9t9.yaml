@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-created-when-n9t9
+requirement: req:declare-edges-created-when-27v9
+statement: Extraction records a requirement and its supported edges in the same call. The requirement opens no fallback declare-edges goal.
+when: Extraction records a requirement and its supported edges in the same call.
+then: The requirement opens no fallback declare-edges goal.
+kind: negative
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/created-when
+  quote: '- A requirement extracted with its edges in the same call never derives the goal. The [extraction skill](../skills/extraction.md) asks for edges beside every statement, so this goal is the net for what extraction left implicit, not the normal path.'

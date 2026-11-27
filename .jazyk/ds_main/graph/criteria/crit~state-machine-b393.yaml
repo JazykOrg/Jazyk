@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-b393
+requirement: req:state-machine-tzv8
+statement: Commit two requirement transitions for the Order subject. The derived graph contains a single sm:order with both transitions, while the graph exposes no authored machine mutation.
+when: Commit two requirement transitions for the Order subject.
+then: The derived graph contains a single sm:order with both transitions, while the graph exposes no authored machine mutation.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine
+  quote: 'A state machine is a derived node: one per [entity](./entity.md) that any [requirement](./requirement.md) `transition` names as subject. It is never written directly, and there is no write tool for it. On every commit the store recomputes each subject''s machine from the transitions, exactly as relationships are recomputed from edges. See [derived data](../graph.md#derived-data).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-checks-k539
+requirement: req:state-machine-checks-x59v
+statement: Two states in a machine have no outgoing transition. One informational dead-end-state diagnostic names both states.
+when: Two states in a machine have no outgoing transition.
+then: One informational dead-end-state diagnostic names both states.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: '- `dead-end-state` (info): a state with no outgoing transition. It is the subject''s final state or a requirements gap; a human acknowledges the former. One diagnostic per machine, the message naming the states.'

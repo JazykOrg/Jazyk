@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-rendering-yegt
+requirement: req:state-machine-rendering-sf7h
+statement: The authored timing view has no applicable measure. It emits only the machine lane without any time marks.
+when: The authored timing view has no applicable measure.
+then: It emits only the machine lane without any time marks.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: '- An authored `timing` view draws the machine as a lane. It takes the first criterion `measure` on a requirement in the view or referring to a view entity. Without a measure, the lane has no marks. See [kinds](./view.md#kinds).'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:section-fields-e19c
+requirement: req:section-fields-37rb
+statement: When a fenced block occurs under a heading, the loaded block names that heading as parent and its sibling position follows the order of blocks and child headings in the source. The parent raw still contains the block text.
+kind: positive
+source:
+  doc: docs/compiler/model/section.md
+  section: /section/fields
+  quote: '- `order`: position among siblings. - `parent`: the internal reference of the parent section. The preamble, the root (the document''s first heading, whatever its level), and a later top-level heading have none ([section tree](../parsing.md#section-tree)). - `raw`: the verbatim source text. A block''s `raw` repeats inside its parent''s. A `blob` instead carries the generated input envelope, never quotable prose. Its reference is `/` and its line range is `[0, 0]`.'

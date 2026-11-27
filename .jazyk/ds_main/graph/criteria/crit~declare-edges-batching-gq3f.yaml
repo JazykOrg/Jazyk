@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-batching-gq3f
+requirement: req:declare-edges-batching-6dcn
+statement: Ready declare-edges goals share an entity and fit a single batch. Their batch groups the shared neighborhood, with locality traceable to that entity.
+when: Ready declare-edges goals share an entity and fit a single batch.
+then: Their batch groups the shared neighborhood, with locality traceable to that entity.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/created-when/batching
+  quote: 'Requirements that share an entity form one locality ([batching](../reconciler.md#batching)). A batch holds the `declare-edges` goals of one neighborhood, so the session judges the pairs of one entity together and declares them consistently: one whole, one set of parts, one interface and its realizer. A burst often lands in the session that just settled the neighborhood''s reviews ([bubbling](../reconciler.md#bubbling)).'

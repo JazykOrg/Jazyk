@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:section-references-gv9k
+requirement: req:section-references-mm4n
+statement: The stated Compile heading is addressed as `docs/cli.md#/cli/commands/compile`.
+kind: positive
+source:
+  doc: docs/compiler/model/section.md
+  section: /section/references
+  quote: A section reference joins the document path and the internal reference with `#`. The internal reference is the section's path inside the document, derived from heading slugs; a block's is its parent's followed by `/<kind>-<n>`. E.g. `docs/cli.md#/cli/commands/compile`, `docs/cli.md#/cli/commands/diagram-1`. See [references](../parsing.md#references).

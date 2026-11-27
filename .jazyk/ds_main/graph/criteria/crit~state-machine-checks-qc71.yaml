@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-checks-qc71
+requirement: req:state-machine-checks-p6x9
+statement: Two arrows leave the same state on one trigger with distinct normalized guards. No nondeterministic-transition warning joins this pair.
+when: Two arrows leave the same state on one trigger with distinct normalized guards.
+then: No nondeterministic-transition warning joins this pair.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/checks
+  quote: '- `nondeterministic-transition` (warning): two transitions out of one state on the same trigger with overlapping guards. Guards overlap when either transition has none or when both guards are equal after normalization. Two distinct guards are taken as disjoint, because the model wrote them to distinguish the transitions. One diagnostic per pair of arrows, the contributing requirements of both arrows as subjects.'

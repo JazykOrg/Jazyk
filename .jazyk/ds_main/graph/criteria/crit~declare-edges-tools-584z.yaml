@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-tools-584z
+requirement: req:declare-edges-tools-knqf
+statement: List the active declare-edges tools for a goal session. The package includes edge update, read, goal and feedback tools and omits report_diagnostic.
+when: List the active declare-edges tools for a goal session.
+then: The package includes edge update, read, goal and feedback tools and omits report_diagnostic.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/tools
+  quote: '`inspect_input` reads a selected file''s byte identity and processing decision without parsing it. The `declare-edges` [toolset](../tools.md#toolsets): the [read tools](../tools.md#read-tools) (`load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`), the [goal tools](../tools.md#goal-tools) (`mark_goal_done`, `mark_goal_failed`, `load_skill`, `done`), `update_requirement`, and [`report_feedback`](../tools.md#feedback-tool). One write tool, one field: the goal declares edges and nothing else. No `report_diagnostic`: a sentence the session cannot type is a failed goal with the reason on the requirement, not a finding, and the entity''s next review files what the author can act on. See [write tools](../tools.md#write-tools). `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

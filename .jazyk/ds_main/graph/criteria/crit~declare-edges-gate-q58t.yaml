@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:declare-edges-gate-q58t
+requirement: req:declare-edges-gate-5t03
+statement: Commit a valid edges-only update introducing a composition edge. The relationship updates and the pair-judgment statement hash stays stable, while the affected ends' review fact hashes reflect the composition.
+when: Commit a valid edges-only update introducing a composition edge.
+then: The relationship updates and the pair-judgment statement hash stays stable, while the affected ends' review fact hashes reflect the composition.
+kind: positive
+source:
+  doc: docs/compiler/goals/declare-edges.md
+  section: /the-declare-edges-goal/gate
+  quote: At `done`, the per-mutation gates hold and a clean batch commits ([commit](../sessions.md#commit)). The commit recomputes the relationships ([derived data](../graph.md#derived-data)) and the views that show the pair redraw at the same commit. An edges-only `update_requirement` leaves the statement hash alone, so no pair is judged again ([pairs](../reconciler.md#pairs)). A `composition` edge changes the fact hash of both ends, so [`review-entity`](./review-entity.md#created-when) sees it on its next review.

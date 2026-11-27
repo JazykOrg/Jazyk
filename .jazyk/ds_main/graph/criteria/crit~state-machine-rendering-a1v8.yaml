@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-rendering-a1v8
+requirement: req:state-machine-rendering-48nv
+statement: An activity view includes the authored payment transitions as members. The branch label in the emitted PlantUML uses payment succeeds.
+when: An activity view includes the authored payment transitions as members.
+then: The branch label in the emitted PlantUML uses payment succeeds.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: '- The `activity` view kind reads transitions among its members for branch labels.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:section-coverage-5jn4
+requirement: req:section-coverage-trpa
+statement: After an extraction session makes a supported `set_coverage` covered claim, the section persists as `covered` with its claimant and leaves the remaining unprocessed coverage count.
+kind: positive
+source:
+  doc: docs/compiler/model/section.md
+  section: /section/coverage
+  quote: Every section carries a coverage state in the store (`unprocessed`, `covered`, or `non-normative`, with a `note` and `claimedBy`). Coverage is the completeness meter of a build. `reconcile-section` sessions set it through `set_coverage`. See [coverage](../compilation.md#coverage).

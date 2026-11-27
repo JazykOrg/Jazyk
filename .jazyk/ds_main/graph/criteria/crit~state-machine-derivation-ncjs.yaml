@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-ncjs
+requirement: req:state-machine-derivation-rzat
+statement: A subject machine has 21 distinct states with the documented hard limit 20. The board derives mandatory abstract-entity for its subject.
+when: A subject machine has 21 distinct states with the documented hard limit 20.
+then: The board derives mandatory abstract-entity for its subject.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- A machine over `states-per-state-machine` (12 soft, 20 hard) is the `threshold-crossed` change and opens [`abstract-entity`](../goals/abstract-entity.md) on the subject, since the machine derives from the subject''s requirements. A bump in the subject''s `limits` raises the threshold. See [limits](../graph.md#limits).'

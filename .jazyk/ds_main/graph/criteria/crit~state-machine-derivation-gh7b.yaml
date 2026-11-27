@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-derivation-gh7b
+requirement: req:state-machine-derivation-6jcs
+statement: A requirement names the Order entity as its transition subject and lists Order among its entities. Its transition appears in Order’s machine with that requirement listed as a contributor.
+when: A requirement names the Order entity as its transition subject and lists Order among its entities.
+then: Its transition appears in Order’s machine with that requirement listed as a contributor.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/derivation
+  quote: '- Every requirement whose `transition.subject` is the entity contributes one transition. The gates guarantee the subject is listed in the requirement''s `entities` and exists.'

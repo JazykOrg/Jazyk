@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:relationship-recompute-7gz9
+requirement: req:relationship-recompute-x4zg
+statement: Commit both directions and multiple types, including an untyped edge. One unordered pair record contains separately ordered directed type groups, with the untyped edge in dependency.
+when: Commit both directions and multiple types, including an untyped edge.
+then: One unordered pair record contains separately ordered directed type groups, with the untyped edge in dependency.
+kind: positive
+source:
+  doc: docs/compiler/model/relationship.md
+  section: /relationship/recompute
+  quote: 'On every commit, after the changeset lands: - Every entry in every requirement''s `edges` contributes one edge `{a, b, type, cardinality?}`, an untyped edge as `dependency`. - Edges group by unordered pair into one relationship node, then by `(a, b, type)` into contributions. Contributions and their `requirements` are ordered by id, so the file diffs cleanly.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:state-machine-rendering-f7wj
+requirement: req:state-machine-rendering-sf7h
+statement: A timing view’s selected requirement carries a 2-second measure. The emitted machine lane contains time marks @0 and @2.
+when: A timing view’s selected requirement carries a 2-second measure.
+then: The emitted machine lane contains time marks @0 and @2.
+kind: positive
+source:
+  doc: docs/compiler/model/state-machine.md
+  section: /state-machine/rendering
+  quote: '- An authored `timing` view draws the machine as a lane. It takes the first criterion `measure` on a requirement in the view or referring to a view entity. Without a measure, the lane has no marks. See [kinds](./view.md#kinds).'

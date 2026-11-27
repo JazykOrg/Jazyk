@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:document-sets-project-2j37~req:task-runtime-asset-symlinks-in-1ph4
+verdict: consistent
+statements:
+  req:document-sets-project-2j37: 5463a0983019d80f
+  req:task-runtime-asset-symlinks-in-1ph4: ea0e4d67ebef2fd1

@@ -5,6 +5,7 @@ statement: Compiler sessions share one tool registry. Hosted and browser session
 entities:
 - ent:compiler
 - ent:mcp-server
+- ent:jazyk
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/components/the-serving

@@ -15,6 +15,11 @@ not_about:
 - req:cli-jazyk-merge-file-3axf
 - req:cli-jazyk-p461
 - req:cli-jazyk-setup-d5ry
+- req:cli-jazyk-setup-fw4s
+- req:cli-jazyk-status-j2gx
+- req:cli-jazyk-vvky
+- req:compilation-checks-kd7b
+- req:compiler-outputs-614v
 stereotype: system
 mentions:
 - doc: docs/main.md

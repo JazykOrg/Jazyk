@@ -2509,3 +2509,7 @@ Reviewed ent:compile-goal, ent:compiler, ent:diagnostic, ent:diagram, ent:docume
 ### Generation 1207
 
 Reviewed ent:documentation, ent:garbage-collection-goal, ent:graph-store against their current exact attached sources and all board suggestions. Added 0 exact secondary roles and 0 word exclusions. Recorded 1 separate lookalike decisions, preserved every prior pair record, and verified 0 affected peer review invalidations. No overwrites or conflict notices.
+
+### Generation 1208
+
+Reviewed ent:jazyk, ent:scheduler against their current exact attached sources and all board suggestions. Added 1 exact secondary roles and 5 word exclusions. Recorded 0 separate lookalike decisions, preserved every prior pair record, and verified 0 affected peer review invalidations. No overwrites or conflict notices.

@@ -3,7 +3,7 @@
 id: req:task-runtime-tools-and-access-c1md
 statement: Task context reports projectRoot and dot cwd. Make deliverable cwd relative to project root; do not add its basename. Product, cache and report globs stay project-relative.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/tools-and-access

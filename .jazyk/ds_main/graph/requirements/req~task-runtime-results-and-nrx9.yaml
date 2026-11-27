@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-nrx9
 statement: Task context optionally selects task_ids, indexing all unselected tasks with identity and description. Empty list requests index; unknown IDs refuse. Full config edit requires full default list. Owned worker caps history to five, supports cursor paging and keeps definitions and metadata; polls omit file snapshots.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

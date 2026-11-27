@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-aqca
 statement: Read log offsets count Unicode characters from zero with next_offset. Search offsets skip lines from zero, bound matching lines and return one-based line numbers. Search first; read bounded neighboring context.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

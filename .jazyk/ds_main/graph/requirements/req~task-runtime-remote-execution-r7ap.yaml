@@ -3,7 +3,7 @@
 id: req:task-runtime-remote-execution-r7ap
 statement: Select hosted project runtime and private access token file using host environment, never project TOML or model tools. Require HTTPS off loopback and refuse redirects.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/remote-execution-from-a-local-engine

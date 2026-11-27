@@ -2805,3 +2805,7 @@ Recorded 12 g1282-b1282-1-ready-wave judgments against 16 exact requirements. Ve
 ### Generation 1284
 
 Recorded 4 g1283-b1283-1-ready-wave judgments against 5 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.18 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1285
+
+Extended existing Task Execution ownership to its exact remaining runtime, asset, cancellation, recovery and safe publication responsibilities without adding a containment child. Existing secondary roles and the independent existing ratification proposal are retained. Transferred 17 responsibilities. ent:jazyk 257→240, ent:task-execution 17→34. All statements and exact quotes are preserved. The root cap stays open. The writer carried 17 retired source projections, tracked for exact retraction.

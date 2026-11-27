@@ -3,7 +3,7 @@
 id: req:task-runtime-local-supervision-f920
 statement: Publication and cache promotion share finalization lock with cancellation; committed finalization wins over later cancellation.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/local-supervision-and-ownership

@@ -3,7 +3,7 @@
 id: req:task-runtime-local-supervision-qv54
 statement: Separate local run owner and observer. Cancelling its MCP build or ACP owner stops child runs only; disconnection and other owners do not. Supervisor cancels independently of tools.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/local-supervision-and-ownership

@@ -3,7 +3,7 @@
 id: req:task-runtime-cancellation-and-y614
 statement: Cancel any active execution stage idempotently without usage requirement. Stop intent blocks dispatch and promotion. Signal process tree then terminate after grace; fixed deadline survives disconnect and detached children cannot retain the run.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/cancellation-and-limits

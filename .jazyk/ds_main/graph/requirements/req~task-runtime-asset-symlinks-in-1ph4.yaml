@@ -3,7 +3,7 @@
 id: req:task-runtime-asset-symlinks-in-1ph4
 statement: Materialize exact target bytes of validated direct Source-to-selected-asset symlinks. Reject broken/invalid source links, exclude other links and refuse writing products through symlinks.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/asset-symlinks-in-snapshots

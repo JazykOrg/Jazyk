@@ -3,7 +3,7 @@
 id: req:task-runtime-results-and-cr1m
 statement: read_run_changes defaults to changed outputs and lists them without a path. Select version input plus path to inspect frozen eligible bytes. Missing/protected paths refuse. Large/binary files use base64 with no apply/promotion.
 entities:
-- ent:jazyk
+- ent:task-execution
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/results-and-verification

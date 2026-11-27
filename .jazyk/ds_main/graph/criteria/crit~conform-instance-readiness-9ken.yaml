@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-readiness-9ken
+requirement: req:conform-instance-readiness-wx77
+statement: Inspect conformance readiness with unresolved extraction for the instance evidence. Judgment waits, then compares the settled example with the applicable type facts.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/readiness
+  quote: '- Tier 2: ready when no tier 0 or 1 goal is open or parked ([readiness](../reconciler.md#readiness)). The example''s section and the type''s sections are settled before they are compared.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-cb6h
+requirement: req:main-repository-validation-hv5y
+statement: The engine CI concurrency key distinguishes event and ref, and cancel-in-progress is enabled for a newer run in the same group. Separate groups do not cancel each other via that key.
+kind: boundary
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Superseded runs of the same event and ref are cancelled.

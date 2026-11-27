@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-ba72
+requirement: req:main-repository-validation-g4p5
+statement: Evaluating both default and release-validation engine CI paths retains rustfmt, WASM and runtime-worker Go checks in each.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Both modes retain the formatting, WASM, and Go checks.

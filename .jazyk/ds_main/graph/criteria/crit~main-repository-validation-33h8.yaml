@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-33h8
+requirement: req:main-repository-validation-7mmy
+statement: In static evaluation of a manual dispatch with release_validation enabled, the selected Rust jobs build release and test release profile while the default test-profile step is skipped. With the flag disabled the test-profile step runs and both release steps skip.
+kind: boundary
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: A manual dispatch with `release_validation=true` replaces Rust test-profile validation with a release build and release-profile tests.

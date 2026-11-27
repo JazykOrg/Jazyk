@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-containment-vdqg
+requirement: req:entity-containment-0dkv
+statement: Place a composition part under an unrelated branch. Its relationship and parent evidence expose containment-mismatch until the conflict is repaired.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/containment
+  quote: '- Composition consistency. Where the documents state a whole-part, the statement yields a `composition` edge (the whole as `a`, the part as `b`) and the session sets `parent` on the part to match. A `composition` never crosses the tree sideways: for every `composition` contribution, the part''s `parent` and the whole are comparable, meaning one contains the other or they are the same node. A part with no `parent` is always consistent. A part and a whole in separate branches draw `containment-mismatch`. E.g. `ent:order-item` (parent `ent:order-service`) composed into `ent:shopping-cart` (parent `ent:order-service`) is consistent; the same part under `ent:inventory-service` is a mismatch. See [checks](../compilation.md#checks).'

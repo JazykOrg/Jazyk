@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-tools-wxgb
+requirement: req:conform-instance-tools-avrk
+statement: Inspect a conformance serving during identity disagreement. It can read authored views and file ambiguity without creating or deleting entities or editing views or coverage.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/tools
+  quote: 'This goal has no creation, deletion, coverage, or view write tools. The object emitter uses `instantiation` edges to name instance types in an existing [authored view](../model/view.md#membership). View curation is [GC](../graph.md#garbage-collection). An example that proves to be a type, or two instances that are one example, is not a conformance finding: the session files `duplicate-entity` or `ambiguity` with `report_diagnostic` naming the entities, and the type''s next [`review-entity`](./review-entity.md) goal judges it with the statements loaded whole. `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

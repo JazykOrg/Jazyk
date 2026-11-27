@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-gate-p76n
+requirement: req:conform-instance-gate-3r3e
+statement: Submit conformance evidence for an instance with inherited attributes, one outgoing non-instantiation link and incoming containment. The verdict covers attributes and that outgoing link, leaving containment to the parent.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/gate
+  quote: '`mark_goal_done({goal, justification, evidence})` carries `evidence` with one verdict per attribute the type declares and one per link the instance carries: its outgoing edges other than the `instantiation` edge to its type, as the `links` hint lists them. An inbound `composition` or `aggregation` from a container is the container''s edge, not a link of the instance, and takes no verdict.'

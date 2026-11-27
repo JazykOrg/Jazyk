@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-naax
+requirement: req:compiler-division-of-labor-3gfc
+statement: Encounter two names for a source-supported same concept. Judgment searches existing facts, then merges the equivalent concept with its existing identity preserved.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'same-vs-different: whether a concept already exists in the graph (search before create), and merging when it does,'

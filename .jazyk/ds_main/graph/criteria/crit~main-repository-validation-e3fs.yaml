@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-e3fs
+requirement: req:main-repository-validation-d2g3
+statement: A delivery record that cites hosted CI names the run URL, conclusion, inputs and the exact tested commit SHA.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Record the run URL, conclusion, inputs, and exact commit SHA when using hosted evidence.

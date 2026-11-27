@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-gate-x8f9
+requirement: req:abstract-entity-gate-qj6b
+statement: Reparent an existing concept using a supported whole-part claim. Its containment remains acyclic and consistent with its stated composition, and the derived claim receives a proposal.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate
+  quote: '- Docs proposals staged, mechanically: the commit that lands a derived fact files its `ratification-pending` diagnostic and writes the `provenance-pending` record, and one [`ratify`](./ratify.md) goal derives per sub-entity, blocked on a human. The gate checks the material the proposal needs: the definition sentence, and the `reasoning` naming the section it targets. - An existing entity re-parented under the target (a noun the documents already have as an entity elsewhere) has no new fact of its own to ratify, so the session stages the derived requirement that states the whole-part ([docs proposals](#docs-proposals)) and the gate checks it is there. - `parent` stays acyclic and agrees with stated composition ([validation gates](../graph.md#validation-gates)).'

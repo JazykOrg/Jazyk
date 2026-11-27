@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-gate-w713
+requirement: req:conform-instance-gate-mkp6
+statement: Complete a conforming instance whose current graph needs no mutations. The justified verdict can commit without authoring an unrelated graph change.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/gate
+  quote: '`done` runs the same gate over every goal in the batch and the per-mutation gates on what was staged ([validation gates](../graph.md#validation-gates)): a re-anchored value''s quote locates, `report_diagnostic` subjects exist, a prompt''s `old_text` locates in the section it names. When the instance conforms as stored, the session stages nothing and marks the goal done with a justification naming what was compared. `mark_goal_failed({goal, reason})` is for an instance that instantiates two unrelated types and documents that do not say which governs. A failed goal becomes a `goal-failed` [diagnostic](../model/diagnostic.md) on the instance; it blocks convergence.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-created-when-gj94
+requirement: req:conform-instance-created-when-7ncz
+statement: Commit a conformance repair for an instance after its type changed. The decision records the committed instance and type hashes and the same evidence does not immediately reopen it.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/created-when
+  quote: '`detail` names the type and what differs. A change on a type changes the hash every one of its instances checks against, so a type with many worked examples fans out to that many goals, batched together. Resolving the goal writes `graph/decisions/conformance/<instance>.yaml` with both hashes the commit leaves, so the session''s own repairs do not reopen it:'

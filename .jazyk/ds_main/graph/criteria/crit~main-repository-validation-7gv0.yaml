@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-7gv0
+requirement: req:main-repository-validation-31qb
+statement: A normal verified engine push to master can finish with no associated engine CI run and no additional workflow dispatch event.
+kind: negative
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: An absent CI run after pushing to `master` is expected. Do not dispatch a replacement after each task.

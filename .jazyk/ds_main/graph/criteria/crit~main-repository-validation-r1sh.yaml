@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-repository-validation-r1sh
+requirement: req:main-repository-validation-cp94
+statement: Engine CI sets a 30-minute timeout on its Rust job and 10 minutes on its Go helper job.
+kind: boundary
+source:
+  doc: docs/main.md
+  section: /jazyk/repository-validation
+  quote: Rust jobs have a 30-minute limit and Go jobs a 10-minute limit.

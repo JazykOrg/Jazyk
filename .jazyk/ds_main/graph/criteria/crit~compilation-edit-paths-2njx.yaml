@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-2njx
+requirement: req:compilation-edit-paths-jjn6
+statement: Accept an edit that changes prose and one entity’s mentions in a dual write. The commit records the touched review decision without reopening equivalent review work.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'A human edit is the review: the person just read the sentence, and the mention it adds to each entity it names is the quote they confirmed, so a `dual-write` commit writes each touched entity''s review decision with its new fact hash and opens no `review-entity`; an answer whose chosen option carries a suggested edit lands the same way (journal entry `answer` with the prose edit).'

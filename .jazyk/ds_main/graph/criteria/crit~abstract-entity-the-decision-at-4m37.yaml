@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-the-decision-at-4m37
+requirement: req:abstract-entity-the-decision-at-9nbr
+statement: Stage a supported new structure under the root. The same checkpoint retains the decision prompt and individual ratification proposals for its derived facts.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree
+  quote: 'When the target is a containment root with no children, and no requirement states a whole-part with it as the whole, the split proposes component structure where the documents state none. That is the same move at the top of the tree, with one more step: the session files a `decision` diagnostic on the target ([rules catalog](../model/diagnostic.md#rules-catalog)) with a [prompt](../model/diagnostic.md#prompts): one question naming the proposed parts, one `answer` option per candidate structure (the split as staged, the entity kept whole, and any alternative the requirements support), `freeform: true`. The commit writes `prompt-unanswered`, and the blocked [`answer`](./answer.md) goal derives. - The split lands with the diagnostic. The decision is the owner''s chance to overrule at the structural level, not a gate on the session: the ratification proposals per part ask about each sentence, the decision asks about the shape.'

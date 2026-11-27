@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:conform-instance-readiness-sxca
+requirement: req:conform-instance-readiness-r4zp
+statement: With multiple ready instances of one type, examine their work pack. They can share a neighborhood, while a missing type link routes through Retrace first.
+kind: positive
+source:
+  doc: docs/compiler/goals/conform-instance.md
+  section: /the-conform-instance-goal/readiness
+  quote: '- Locality is the node neighborhood ([batching](../reconciler.md#batching)): the instances of one type batch together, and with the type''s `review-entity` goal when it is open. A pattern across siblings is then one finding on the type, not one per instance. - A `retrace` on the instance (its `instantiation` requirement deleted) runs in the same tier; an instance with no type is repaired or deleted there, not conformed.'

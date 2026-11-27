@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:abstract-entity-hints-3es7
+requirement: req:abstract-entity-hints-mbb4
+statement: Open abstraction for a subject with an oversized state machine. The package exposes the limit, subject machine and requirements or handles, while candidate nouns remain advisory.
+kind: positive
+source:
+  doc: docs/compiler/goals/abstract-entity.md
+  section: /the-abstract-entity-goal/hints
+  quote: 'The hint computer emits, per goal: - `load <ent>`: the entity in full and every requirement on it, across all documents; over-budget lists become handles. - `<count> > <limit> (<limit name>, soft <s>, hard <h>)`: the change, one line per crossed limit. - `load sm:<entity-slug>`: for the state limit, the machine with its states and transitions. - `group <noun> (<n> requirements, <section>)`: candidate cohesion groups, best first: content tokens (minus the entity''s own name tokens and function words such as `every`, `from`, `must`) recurring across at least three of the entity''s statements, shown as the word the statements use (never a stem), with the section where most of them are quoted. Suggestions from token counts, never judgments; the gate is the truth.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-groupings-kn46
+requirement: req:entity-groupings-w6ta
+statement: Show a grouping in a coarse authored view while its children are collapsed. Their effects lift to that grouping without transferring requirement ownership.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/groupings
+  quote: '- A grouping carries no requirements of its own. Lifting carries members'' edges and flows into [authored views](./view.md) that show the grouping. See [lifting and collapse](../diagrams.md#lifting-and-collapse).'

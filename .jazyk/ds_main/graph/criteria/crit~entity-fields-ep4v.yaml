@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-fields-ep4v
+requirement: req:entity-fields-a6sn
+statement: Upsert an attribute using its existing name and a new supported value. The attribute updates in place with its own provenance.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `parent`: the containing entity. One tree, unlimited depth. See [containment](#containment). - `attributes`: `[{name, type?, value?, provenance}]`. A `type` where prose states structure ("an order carries a total and a currency"). A `value` where the entity is an instance ("priced in EUR"). Behavior is never an attribute; it is a requirement. Each attribute carries its own [provenance](../model.md#provenance). `name` is the attribute''s key within the entity: an upsert naming an existing attribute refreshes it.'

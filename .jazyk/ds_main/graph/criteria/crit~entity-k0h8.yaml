@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-k0h8
+requirement: req:entity-1d20
+statement: Extract the same supported concept from two documents. Both sources resolve to one entity with one evolving definition.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity
+  quote: 'An entity is a domain concept. Each entity carries one living `definition` that the compiler refines as documents are reconciled. One concept, one node: there is never a per-document copy of an entity.'

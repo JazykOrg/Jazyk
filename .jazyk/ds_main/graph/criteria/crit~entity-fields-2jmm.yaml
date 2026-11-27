@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-fields-2jmm
+requirement: req:entity-fields-95pe
+statement: Render an entity explicitly stereotyped as an actor. Its convention controls actor presentation while its saved parent still controls containment.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/fields
+  quote: '- `stereotype`: a free-form judged label: `system`, `service`, `interface`, `actor`, `table`, `character`, `department`, whatever the model judges the medium calls the concept. Nothing enumerates the allowed values, and the harness keys on structure, not on the label: an entity is interface-like because something realizes it, a container because it has children. Two labels are conventions the renderer and the provider check recognize: `actor` draws as an actor, and `interface` counts as interface-like before anything realizes it. The stereotype is a judgment, recorded with `reasoning` and backed by the entity''s mentions like every other fact on the node.'

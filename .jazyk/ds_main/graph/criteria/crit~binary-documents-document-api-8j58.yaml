@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-document-api-8j58
+requirement: req:binary-documents-document-api-cja5
+statement: Submit an existing DOCX with a stale baseHash, a new binary import with no hash, and an existing PDF replacement. Verify the stale save returns 409, the new import creates exclusively, and the PDF replacement returns 405.
+kind: boundary
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/document-api
+  quote: '`PUT /api/docs/document?path=...` accepts `base64` and `baseHash`. Existing DOCX saves require the current byte revision. A mismatch returns `409`. New DOCX or PDF imports omit `baseHash` and create exclusively. Existing PDF writes return `405`. The destination may be any project file path (see [`/api/project/text`](../frontends/gui.md#api)), inside a document set or not.'

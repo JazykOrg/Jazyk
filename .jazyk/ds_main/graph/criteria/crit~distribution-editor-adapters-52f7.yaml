@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-editor-adapters-52f7
+requirement: req:distribution-editor-adapters-1s0d
+statement: Inspect the editor adapter release workflow and archive contents. Verify no runtime is packaged and a regular master push cannot publish the adapter release.
+kind: negative
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/editor-adapters
+  quote: The release contains no Jazyk runtime. It is not published by a normal master push.

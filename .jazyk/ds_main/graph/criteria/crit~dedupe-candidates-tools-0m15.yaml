@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:dedupe-candidates-tools-0m15
+requirement: req:dedupe-candidates-tools-jeqx
+statement: List authored views and diagram suppressions through the read tools. Verify both return saved records without changing their graph fields.
+kind: positive
+source:
+  doc: docs/compiler/goals/dedupe-candidates.md
+  section: /the-dedupe-candidates-goal/tools
+  quote: '`list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-ghxp
+requirement: req:main-how-it-works-chmz
+statement: Resolve a goal through its session tools. Verify the completion saves the stated justification with the outcome and refuses a completion missing that evidence.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A [session](./compiler/sessions.md), one LLM session per goal batch over a bounded [loaded set](./compiler/context.md) of the graph, resolves them with tools and justifies each resolution.

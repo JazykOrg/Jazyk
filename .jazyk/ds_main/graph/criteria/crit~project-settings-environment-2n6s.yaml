@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-2n6s
+requirement: req:project-settings-environment-xr8z
+statement: Run a local fixture command exceeding a short JAZYK_COMMAND_TIMEOUT. Verify the harness terminates it and records exit 124 in the test or build evidence.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_COMMAND_TIMEOUT`: seconds one shell command may run (default 1800): a recorded build or test under `jazyk test`. Past it the harness kills the command and records exit `124` ([a test that could not run says nothing](../consumers/gen.md#a-test-that-could-not-run-says-nothing)).'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-execution-3gwy
+requirement: req:workflows-execution-ja2a
+statement: Prepare a delivery candidate and reload without selecting and confirming publication. Verify reload performs no publication or artifact download.
+kind: negative
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Publication remains a managed delivery operation. A workflow can prepare the candidate, then the editor offers the selected deliveries with their destination and existing confirmation. Publication is never selected by default. Reloading must not silently repeat a publication. Downloads are explicit artifact actions.

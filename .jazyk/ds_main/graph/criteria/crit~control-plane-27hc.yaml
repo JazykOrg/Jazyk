@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-27hc
+requirement: req:control-plane-ptt7
+statement: Open an isolated project in a service-backed runtime. Verify the service schedules its work and persists its snapshot through that runtime.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane
+  quote: A service can run projects through the isolated [hosted runtime](./hosted-runtime.md). The service owns project scheduling and snapshot persistence.

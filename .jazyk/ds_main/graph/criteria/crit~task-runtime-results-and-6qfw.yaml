@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-6qfw
+requirement: req:task-runtime-results-and-6x47
+statement: Report a successful task exit with one selected case missing or ambiguous. Verify a single-row rerun and a benchmark check both leave that case without a reliable pass or fail.
+kind: boundary
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Single-row reruns and benchmark checks use the same task adapter. They judge the selected case, not the whole command's exit code. A skipped, missing, ambiguous, or incomplete result cannot count as a successful test or a falsifiable failure.

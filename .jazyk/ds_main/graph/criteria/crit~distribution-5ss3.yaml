@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-5ss3
+requirement: req:distribution-6x4g
+statement: Read published npm package metadata and editor routing. Verify each package homepage is jazyk.org and the editor is served from jazyk.dev.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution
+  quote: Every npm package declares `https://jazyk.org` as its homepage. The editor remains at `jazyk.dev`.

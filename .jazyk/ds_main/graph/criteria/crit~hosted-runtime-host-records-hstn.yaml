@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-host-records-hstn
+requirement: req:hosted-runtime-host-records-z6t2
+statement: Load a snapshot with legacy .jazyk/local/records files and a missing current stream key. Verify the engine leaves the legacy files unchanged, reads the missing stream as empty, and preserves order for newly appended entries.
+kind: boundary
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: Files an earlier version wrote under `.jazyk/local/records/` stay in the snapshot as they are. The engine never reads, writes, or removes them; the host imports them into its own store. - A local run writes conversations and feedback to the [log directory](./jazyk-folder.md#logs), a browser run to the page's storage. The host chooses retention and compression. The engine only requires that a stream it reads back holds what it appended, in order, and treats a missing key as empty.

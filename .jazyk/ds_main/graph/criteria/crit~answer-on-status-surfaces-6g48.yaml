@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-on-status-surfaces-6g48
+requirement: req:answer-on-status-surfaces-22za
+statement: Open an unanswered question and then a failed answer-handler state. Verify the GUI compile card reports awaiting answer and links to the question, and a failed handler shows the error with a retry path.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/on-status-surfaces
+  quote: The GUI board shows a card in the compile column, blocked with the reason `awaiting answer`, linking to the questions panel; the inspector shows the prompt on each subject ([GUI](../../frontends/gui.md)). A `failed` handling shows on the same card and in the panel, with the error and a way to run the reply again. - The LSP shows the diagnostic inline with its code actions; hover on a subject names the open question. - Chat lists it in the session-start summary and under `/questions`. - [Docsgen](../../consumers/docsgen.md#the-requirements-document) lists it under the subject entity's open diagnostics with the question.

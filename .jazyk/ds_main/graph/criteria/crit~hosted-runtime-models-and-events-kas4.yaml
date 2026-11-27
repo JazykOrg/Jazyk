@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-models-and-events-kas4
+requirement: req:hosted-runtime-models-and-events-jw3r
+statement: Cancel the admitted hosted execution at a model or tool boundary. Verify the engine observes cancellation before further dispatch and uses the host-supplied callbacks and complete response.
+kind: boundary
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/models-and-events
+  quote: Each request receives an `Execution`. It names the model and supplies a transport callback, cancellation flag, and optional trace callback. The async transport accepts an OpenAI-compatible chat request and returns a complete response. An optional streaming transport also delivers text and reasoning deltas. The host owns provider authentication, accounting, call deadlines, and cancellation of an in-flight transport. It must bound every call. The compiler checks cancellation before and after calls and between agent turns.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:ratify-on-status-surfaces-vw6n
+requirement: req:ratify-on-status-surfaces-9j7z
+statement: Inspect a pending proposal in the GUI and LSP. Verify the inspector provenance walk reaches the proposal, the graph work is blocked awaiting ratification, and the LSP offers Apply and Answer.
+kind: positive
+source:
+  doc: docs/compiler/goals/ratify.md
+  section: /the-ratify-goal/on-status-surfaces
+  quote: The GUI board shows a card in the compile column, blocked with the reason `awaiting ratification`, linking to the proposal; the inspector's justification walk ends at the open proposal instead of a quote ([GUI](../../frontends/gui.md)). - The LSP shows the `ratification-pending` diagnostic at the target section with `Apply:` and `Answer:` code actions; docsgen renders the proposal on the entity's page; chat lists it under `/questions` and in the session-start summary. - `goals({})` over MCP lists it as `blocked` with the reason.

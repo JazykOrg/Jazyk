@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-reply-pkg3
+requirement: req:answer-reply-eb1k
+statement: A non-edit reply closes its Answer goal and persists handling. Without an accepting named conversation or chat handler, a native standalone run receives the stored diagnostic question, reply and subjects, has no goal tools, and commits its changes under the saved answer cause.
+kind: boundary
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: |-
+    Choosing an `answer` option or replying freeform records the text on the node with
+    `answer.status: handling` and resolves the goal. A model then acts on it:
+
+    - In a chat session, the session's own agent acts on the reply with the chat serving's
+      tools, then resolves the diagnostic (`resolve_diagnostic`) or refines its question
+      and leaves it open (`update_diagnostic`).
+    - A native reply uses a standalone [answer session](../../frontends/acp.md#answer-sessions)
+      when it has neither a chat handler nor
+      [accepted input to a named active conversation](../model/diagnostic.md#answers-during-a-conversation).
+      It has the same shape as a worker session with the `chat` serving injected. Its
+      prompt carries the diagnostic, question, reply and subjects in the loaded set.
+      The handler acts on the reply and resolves or re-prompts. It runs without a goal
+      batch or goal tools. Its writes follow the ordinary [commit rules](../graph.md#concurrency).
+      The recorded answer is its cause.

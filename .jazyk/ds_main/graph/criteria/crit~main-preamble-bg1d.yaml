@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-preamble-bg1d
+requirement: req:main-preamble-gjm9
+statement: Compile a short project described by a plain-language obligation. Verify the resulting requirement carries the stated behavior and points to its natural-language source.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/preamble
+  quote: This project introduces a new higher-level programming language that allows developers to define software in natural language.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-what-the-model-sees-32td
+requirement: req:answer-what-the-model-sees-8kse
+statement: An open human-answer diagnostic contributes to blocked-human counts and its loaded relation includes rule, severity, message and awaiting-answer status. No model goal batch includes an actionable Answer; re-reporting may refine the prompt without replying.
+kind: negative
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/what-the-model-sees
+  quote: 'No session claims an `answer` goal, and no contract paragraph exists for it. A session sees the diagnostic like any open diagnostic on a node it loads: the [loaded set](../context.md#the-loaded-set) lists open diagnostics on a loaded node with their rule, severity, and message, and marks one that awaits an answer. The `## Project` block counts the goals blocked on human answers, so a session knows the question exists and is not its to answer. A goal session never answers a prompt. It may sharpen the question by re-reporting the same diagnostic with `report_diagnostic`, or resolve a diagnostic it is allowed to judge when the quotes show the condition has lapsed.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-3bfz
+requirement: req:project-settings-environment-6ew9
+statement: Compare trace output from a synthetic run with JAZYK_VERBOSE set to 0 and a nonzero value. Verify only the nonzero run includes full loaded sets and raw fixture payloads.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_VERBOSE`: when set to a non-empty value other than `0`, emit verbose [trace events](./sessions.md#trace-events) including full loaded sets and raw payloads.'

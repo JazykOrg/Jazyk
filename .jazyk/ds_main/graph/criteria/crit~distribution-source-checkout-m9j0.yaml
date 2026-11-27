@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-source-checkout-m9j0
+requirement: req:distribution-source-checkout-whr7
+statement: Check a source checkout on platforms with different newline defaults. Verify source and embedded text retain LF, opaque fixture bytes match Git, and release metadata decodes as UTF-8.
+kind: boundary
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/source-checkout
+  quote: '`.gitattributes` keeps source and embedded text payloads at LF on every platform. Other files retain their committed bytes, including opaque document fixtures. Release metadata from Cargo is UTF-8.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-zv01
+requirement: req:main-how-it-works-3x7m
+statement: Inspect a graph with dirty source and a settled structural threshold crossing. Verify the board identifies the reconciliation as compile work and the structural repair as garbage collection.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Goals come in two classes. Compile goals bring the graph in line with the documents. Garbage collection (GC) goals restructure it (splitting dense entities and views, declaring edges, merging lookalikes) once the neighborhood they target has settled.

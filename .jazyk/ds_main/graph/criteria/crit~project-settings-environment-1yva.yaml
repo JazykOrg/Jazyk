@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-1yva
+requirement: req:project-settings-environment-qadt
+statement: Let an instrumented ACP worker stop emitting updates under a short idle timeout. Verify Jazyk cancels the guarded session after the configured interval and the default is 1800 seconds.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_ACP_IDLE_TIMEOUT`: seconds a [worker session](../frontends/acp.md#worker-sessions) may go without an update before jazyk cancels it (default 1800).'

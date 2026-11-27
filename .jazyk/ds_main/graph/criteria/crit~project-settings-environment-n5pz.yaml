@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-n5pz
+requirement: req:project-settings-environment-f4tr
+statement: Capture consecutive synthetic native model requests with a configured completion cap. Verify every request retains that max_tokens value and oversize native responses are refused at the 16 MiB bound.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_MAX_COMPLETION_TOKENS`: cap on one response''s completion, sent as `max_tokens` on every request (default 65536). The runtime does not switch codecs, remove the cap, or boost a later response. Native responses are bounded to 16 MiB.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:distribution-versions-bw73
+requirement: req:distribution-versions-05cr
+statement: Query the same engine build through CLI version output, HTTP ping and MCP and LSP serverInfo. Verify all local surfaces expose the identical build string.
+kind: positive
+source:
+  doc: docs/frontends/distribution.md
+  section: /native-distribution/versions
+  quote: Every build names its version in one string. `jazyk --version`, `jazyk version` ([cli](./cli.md#jazyk-version)), `GET /api/ping`, the MCP and LSP `serverInfo`, and Jazyk Cloud report the same string.

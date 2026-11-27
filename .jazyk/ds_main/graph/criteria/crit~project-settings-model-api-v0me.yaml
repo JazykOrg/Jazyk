@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-model-api-v0me
+requirement: req:project-settings-model-api-za49
+statement: Round-trip a complete synthetic provider response containing opaque fields and a visible summary. Verify retained continuation carries the opaque items separately from the display channels and never substitutes the summary for provider evidence.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: The shared GDK formats requests and parses complete responses. The harness retains provider output separately from visible text because the GDK projection can omit opaque fields. Text, reasoning, and provider summaries have separate event channels. Summaries are display data, never a substitute for continuation items.

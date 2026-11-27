@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-llm-d92a
+requirement: req:project-settings-llm-ccch
+statement: Stream answer, reasoning and summary from a controlled native provider fixture. Verify they remain separate, incomplete tool arguments never run, and the selected API does not switch after submission.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: '`base_url`: the base URL of the selected API. Native requests use streaming. Answer, reasoning, and summary deltas remain separate. Only a complete response supplies executable tool calls. The client never changes APIs after submission.'

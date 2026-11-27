@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-host-records-051m
+requirement: req:hosted-runtime-host-records-5qmj
+statement: Emit hosted trace events and feedback. Verify the host records them through its private sink outside the exported workspace and the compiler produces the same goals without those logs.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/host-records
+  quote: 'Some engine data is a log, not project state: chat conversations (the timeline the editor shows and the history the model reads) and `report_feedback` entries. A hosted run writes no transcript of its own: its trace events reach the host through the event sink, and the host keeps them. Nothing reads it to compile, it grows with use, and it is private to whoever produced it. A host keeps it in a record store of its own, never in the workspace snapshot and never in git.'

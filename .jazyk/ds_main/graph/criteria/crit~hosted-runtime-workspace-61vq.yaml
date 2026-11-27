@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-workspace-61vq
+requirement: req:hosted-runtime-workspace-h21y
+statement: Compare a hosted request with valid committed work followed by an ordinary failure against a request that panics. Verify the first may persist the checkpoint and separately reports failure, and the panic leaves the starting snapshot unchanged.
+kind: boundary
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: The host gives each project one writer and persists the exported snapshot with a revision check. An ordinary failed or blocked build can include valid committed changes. The host saves that snapshot and reports the compiler verdict. A panic rolls back the entire request snapshot and returns a distinct failure. Staged changes still pass the existing commit gates before they enter a snapshot.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-reply-h60m
+requirement: req:answer-reply-rk5h
+statement: A browser reply remains handling until the next build runs its answer session ahead of the first compile batch. Its committed change is journaled as answer, and newly opened goals point to that generation.
+kind: positive
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: 'In a browser tab nothing runs in the background: the reply waits with `handling`, and the next build runs the answer session before its first batch ([the Inbox in a tab](../../frontends/wasm.md#the-inbox)). - The session''s changeset journals as an `answer` entry naming the diagnostic, with the mutations it staged; every goal those mutations open carries that generation as its cause, so [`jazyk ripple`](../../frontends/cli.md#jazyk-ripple) roots the cascade at the human''s reply.'

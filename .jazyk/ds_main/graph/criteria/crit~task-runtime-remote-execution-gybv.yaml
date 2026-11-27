@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-remote-execution-gybv
+requirement: req:task-runtime-remote-execution-pj4v
+statement: Use a project runtime token in an isolated hosted authorization fixture. Verify it permits task execution and retained reads only, rejects edits and grant creation, and stops working after expiry or revocation.
+kind: boundary
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/remote-execution-from-a-local-engine
+  quote: The Cloud project owner creates a project-scoped token in Tasks settings. The token permits execution and retained run reads, not project editing, account operations, or credential grants. It expires after 30 days and can be revoked. Cloud limits and billing apply.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-6am6
+requirement: req:main-how-it-works-d02r
+statement: Open one scheduled goal batch with the model transport instrumented. Verify the batch receives one session and its loaded graph items obey the session context budget.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A [session](./compiler/sessions.md), one LLM session per goal batch over a bounded [loaded set](./compiler/context.md) of the graph, resolves them with tools and justifies each resolution.

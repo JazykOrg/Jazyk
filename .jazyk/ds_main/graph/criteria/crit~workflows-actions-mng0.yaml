@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:workflows-actions-mng0
+requirement: req:workflows-actions-q1r4
+statement: Compare a selected bind action with a selected generate action. Verify bind records evidence against existing source and generate may create source and tests together while filling missing bindings.
+kind: positive
+source:
+  doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`bind`: inspect existing source and create or update requirement bindings. This is an explicit action, not a prerequisite for generation. - `generate`: develop product source and its tests together. The coding agent chooses their order, reuses existing checks, and runs checks when they can guide implementation. Missing bindings are completed in this action.'

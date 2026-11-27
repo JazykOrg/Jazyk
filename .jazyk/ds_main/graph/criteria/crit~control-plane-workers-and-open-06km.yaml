@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-workers-and-open-06km
+requirement: req:control-plane-workers-and-open-z6wd
+statement: Open the same goals from two workers. Verify both can open, later publication serializes, disjoint field changes survive replay and an overwritten field is reported.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: Nothing claims work. Any number of workers (the internal loop, an MCP agent, a chat conversation, a sub-agent, a second `jazyk compile`) may open the same goals at once. Commits serialize publication. Later commits merge fields and report overwrites ([commit conflicts](./graph.md#commit-conflicts)).

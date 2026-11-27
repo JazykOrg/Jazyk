@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-b3bb
+requirement: req:main-how-it-works-4tvf
+statement: Navigate an authored entity with direct children. Verify its next level shows those nested entities under their one containment parent.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Entities nest in one containment tree, levels may have authored diagrams, and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).

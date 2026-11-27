@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:binary-documents-diagnostics-and-3zyq
+requirement: req:binary-documents-diagnostics-and-cyj3
+statement: Offer a text-based edit for a binary document. Verify the package bytes remain unchanged, with DOCX edits routed through the native format save and no save path for a PDF replacement.
+kind: negative
+source:
+  doc: docs/compiler/binary-documents.md
+  section: /binary-documents/diagnostics-and-agents
+  quote: Text-based suggested edits must not rewrite binary packages. DOCX human edits go through the format editor and binary save endpoint. PDF remains read-only.

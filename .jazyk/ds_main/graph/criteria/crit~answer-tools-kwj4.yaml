@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:answer-tools-kwj4
+requirement: req:answer-tools-hbz5
+statement: A session can report or refine an answer prompt but has no tool that records the human reply. A human reply journals an answer and a decline journals triage. Writable raw MCP can update a prompt separately without marking it answered.
+kind: negative
+source:
+  doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/tools
+  quote: 'No session tools. The human''s tools: `answer_diagnostic({id, option?, text?})` in chat ([chat tools](../tools.md#chat-tools)), the LSP code action, the GUI questions panel, and the triage controls that decline a question. Every answer lands the same `answer` entry; every decline lands a `triage` entry. Judgment sessions attach or revise prompts through `report_diagnostic({rule, severity, subjects, message, reasoning, prompt?})` ([write tools](../tools.md#write-tools)). Chat and writable raw MCP can replace only the prompt with `update_diagnostic({id, prompt})`. `record_generation` files invented choices ([generation tools](../tools.md#generation-tools)). Checks can attach prompts mechanically.'

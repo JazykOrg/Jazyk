@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-modes-and-releases-b547~req:project-settings-workflow-5820
+verdict: consistent
+statements:
+  req:control-plane-modes-and-releases-b547: 7fed3012687aa6d5
+  req:project-settings-workflow-5820: 5c58aaa3162dd7eb

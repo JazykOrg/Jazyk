@@ -2957,3 +2957,7 @@ Placed set configuration and routing with Document Set and native editor routing
 ### Generation 1324
 
 Retracted 10 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1325
+
+Recorded 58 g1324-b1324-1-ready-wave judgments against 75 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.52 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

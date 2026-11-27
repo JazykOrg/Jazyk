@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-2yy0
+requirement: req:model-ec3f
+statement: Load a saved fact into a session and make an authorized update through a write tool. Stored changes reflect that tool action, with the loaded set serving as the read path.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model
+  quote: It is stored in the [graph store](./graph.md), read through the [loaded set](./context.md#the-loaded-set), and modified only through [write tools](./tools.md#write-tools) during [sessions](./sessions.md).

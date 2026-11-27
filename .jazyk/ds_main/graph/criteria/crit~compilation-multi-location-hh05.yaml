@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-multi-location-hh05
+requirement: req:compilation-multi-location-czk2
+statement: Attach a second source to an existing requirement from another section. That source can support coverage of its own section without recreating the requirement.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/multi-location-obligations
+  quote: Coverage accepts any requirement source in the section, including an attached source on an existing requirement.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-9c64
+requirement: req:main-architecture-b912
+statement: Inspect Generation work for a stored requirement. Its input includes the semantic graph requirement that the generation work is meant to satisfy.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store --> Gen;

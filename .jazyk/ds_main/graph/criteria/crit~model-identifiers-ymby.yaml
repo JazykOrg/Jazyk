@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-ymby
+requirement: req:model-identifiers-22ee
+statement: Create a quoted requirement at docs/catalog.md#/catalog/search. Its ID uses the catalog-search stem, while a derived requirement without a source location uses x.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Requirement: `req:<stem>-<hash>`. The stem is the id slug of the source document''s file stem and the last segment of its section reference (the segment dropped when the section is the document''s root or preamble). For a quoted requirement, the hash uses the entity scopes and normalized statement. E.g. `req:catalog-search-9k2d` for a statement in `docs/catalog.md#/catalog/search`. A derived or decreed requirement uses stem `x` and hashes the normalized statement with sorted derivation sources when present.'

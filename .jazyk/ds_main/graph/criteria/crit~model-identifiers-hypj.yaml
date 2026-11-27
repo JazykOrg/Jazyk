@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-hypj
+requirement: req:model-identifiers-dc9v
+statement: Create a criterion whose quote lives outside its owner document. It uses the requirement stem and hashes its owner ID and criterion statement.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Criterion: `crit:<stem>-<hash>`, the stem of its requirement (whatever section its own quote sits in, so a requirement''s criteria read as one family), the hash of the requirement id and the statement. E.g. `crit:catalog-search-m3qa`.'

@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-incremental-builds-mv9x
+requirement: req:compilation-incremental-builds-0txx
+statement: Change a requirement so its relationship or transition changes in an existing authored view. Derived facts and any affected render output update without a session, while saved view membership stays equal.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/incremental-builds
+  quote: |-
+    on record. The recompute line describes derived relationships and state machines following the
+    requirement without a session. The renderer updates diagram output when the emitted
+    PlantUML changes or an output is missing. Authored view membership remains as saved. The `bind` line shows the

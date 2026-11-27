@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-ryev
+requirement: req:compilation-edit-paths-nq2m
+statement: Reject the prose rewrite for a fact edit. The original source bytes stay intact and the edit follows the graph-only decree path.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'When no proposed rewrite is accepted, the edit falls through to the decree path: the compiler never rewrites a source document without an accepted proposal.'

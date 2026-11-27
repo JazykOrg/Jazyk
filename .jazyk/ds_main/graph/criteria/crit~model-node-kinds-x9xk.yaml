@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-x9xk
+requirement: req:model-node-kinds-9eym
+statement: Reconcile prose that already states a choice. The choice can be extracted as a requirement, while a separate unresolved decision is stored as a prompted diagnostic.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: A decision is a diagnostic with a `prompt` (rule `decision`). A decision the documents state is prose, extracted like any other statement.

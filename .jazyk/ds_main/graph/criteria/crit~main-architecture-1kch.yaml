@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-1kch
+requirement: req:main-architecture-dzvt
+statement: Commit a graph change that makes known work newly due. The next board reflects the new goal derived from that stored change.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Store -- "re-derive" --> Board;

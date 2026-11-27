@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-7k0y
+requirement: req:model-identifiers-y7hw
+statement: Commit a relationship whose input endpoints are named in reverse lexical order. The derived relationship ID orders their entity slugs lexically.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'Relationship: `rel:<slug-a>~<slug-b>`, the two member entity slugs in lexical order. Derived, recomputed on commit.'

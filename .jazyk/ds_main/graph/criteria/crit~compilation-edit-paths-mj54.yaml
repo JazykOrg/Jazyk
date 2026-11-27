@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-mj54
+requirement: req:compilation-edit-paths-kkgp
+statement: Retract a decree affecting an entity. The decree is removed and the next derivation requests entity review instead of recording a review for unseen facts.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'Retracting deletes the decree and writes no review: the facts that remain were not what the person read, so `review-entity` derives.'

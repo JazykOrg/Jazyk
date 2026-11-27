@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-outputs-qz7s
+requirement: req:compiler-outputs-5gnv
+statement: Inspect a set’s committed files after marking a source section covered. The document’s stored section tree contains its coverage, while store.yaml carries the store version.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`sources/`: section trees and coverage per document, as the graph last reflected them. - `store.yaml`: the store `version`.'

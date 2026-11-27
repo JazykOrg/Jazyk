@@ -3569,3 +3569,7 @@ Committed 27 exact sourced criteria for entity from the engine staging scope. Co
 The compile worktree ran short of disk space because historical MCP transcripts occupied 4.4 GB. After the signed generation 1468 checkpoint, transparently compressed 33 closed transcripts through the filesystem, preserving every byte, original paths, ownership, file mode, and modification times. Verified the four active traces were untouched. Recovered 1,501,618,176 allocated bytes and resumed larger criteria checkpoints. Historical board and stage-proof archives also retain verified decoded bytes.
 
 One controlled full board read at generation 1468 produced a 6,873,524-byte JSON-RPC wrapper and appended 4,437,451 bytes to the serving’s transcript. Sent the measured trace cost and the Journal provenance/role-move findings to the Feedback agent.
+
+### Generation 1474
+
+Committed 80 exact sourced criteria for semantic-graph from the engine staging scope. The criteria goal remains open for its remaining requirements. The worker scope opened at generation 1473. The checkpoint took 20.51 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.

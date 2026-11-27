@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-wyva
+requirement: req:model-identifiers-1f98
+statement: Slugify an input with accented letters, repeated punctuation and more than 32 characters. The result uses lowercase ASCII and single hyphens within 32 characters, while an input without slug characters yields x.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'The slug part of an id is the id slug of a text: the text transliterated to ASCII, lowercased, every run of characters other than letters and digits written as one `-`, leading and trailing `-` dropped, and cut to at most 32 characters at the last `-` that fits (a single word longer than 32 is cut at 32). An empty slug is `x`.'

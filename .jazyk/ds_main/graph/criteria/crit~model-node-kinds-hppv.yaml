@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-hppv
+requirement: req:model-node-kinds-3tbz
+statement: Read the heading structure for a reflected document. Its section entries are in the per-document source record without corresponding semantic node files.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Section: a unit of document structure. Sections carry no semantic meaning and are stored per document, not in `graph/`.'

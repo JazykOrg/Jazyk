@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-store-d6he
+requirement: req:compiler-the-store-jqy4
+statement: Change authored evidence so a new goal becomes due. The goal appears in derivation without adding a persisted graph goal record.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: 'It stores no work: goal derivation computes it ([what needs building](./graph.md#what-needs-building)).'

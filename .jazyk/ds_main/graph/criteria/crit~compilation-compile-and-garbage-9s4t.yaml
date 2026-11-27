@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-compile-and-garbage-9s4t
+requirement: req:compilation-compile-and-garbage-6mwc
+statement: Commit a deletion that leaves an orphaned fact and a stranded diagnostic. After the sweep, the orphan is gone, its tombstone can be resolved and the diagnostic is settled.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/compile-and-garbage-collection
+  quote: 'GC also names the store''s deterministic sweep at commit (orphaned facts deleted, tombstone redirects left, stranded diagnostics settled):'

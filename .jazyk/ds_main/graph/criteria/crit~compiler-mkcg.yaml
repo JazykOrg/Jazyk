@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-mkcg
+requirement: req:compiler-qtr3
+statement: Recompile a changed supported statement on an existing graph. The graph remains the build artifact and the existing fact is updated in place.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: The graph is the build artifact. It is edited in place, never regenerated.

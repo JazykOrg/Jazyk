@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-edge-summary-52cv
+requirement: req:model-edge-summary-xsp3
+statement: Inspect a diagnostic and a derived fact with saved inputs. The diagnostic subjects resolve to graph nodes and derived provenance resolves to the upstream supporting nodes.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/edge-summary
+  quote: '| `subjects` | diagnostic | any node | | `from` | derived provenance | upstream nodes |'

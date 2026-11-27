@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-w8m7
+requirement: req:compilation-edit-paths-143n
+statement: Accept a ratification with the proposed wording and inspect the next derivation. Its section hash is current and the confirmed mention opens no new review; replacing its statement wording can still reopen pair judgments.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'The commit absorbs the new section hashes like a dual write, so the inserted sentence dirties no section and no `reconcile-section` follows it: the flip is the ratify changeset''s own work, never a later session''s. An accepted proposal is a human edit too: the accepting `ratify` commit writes the touched entities'' review decisions, so the mention the landed sentence adds opens no `review-entity`; a sentence the person reworded no longer matches its pair decisions, and `rejudge-pair` derives per neighbor.'

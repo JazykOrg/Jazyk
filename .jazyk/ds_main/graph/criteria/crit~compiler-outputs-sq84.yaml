@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-outputs-sq84
+requirement: req:compiler-outputs-zdxn
+statement: Inspect derived output for a set with relationships, a state machine, an authored view and entity documentation. Their rebuilt data appear in the corresponding relationship, state-machine, diagram and docsgen paths.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`derived/`: rebuilt from the committed files. The derived graph kinds (`graph/relationships/`, `graph/state-machines/`), `diagrams/` (one `.puml` and one `.svg` per view under `<kind>/<slug>`, `.png` beside them on request, see [output layout](./diagrams.md#output-layout)), and `docsgen/` (one requirements document per entity, see [documentation generation](../consumers/docsgen.md#the-requirements-document)).'

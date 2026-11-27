@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-avq5
+requirement: req:compilation-edit-paths-djrr
+statement: Approve a proposed replacement and inspect the tracked source and graph. Both changes land in the same dual-write entry.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: The model proposes the sentence rewrite, the human accepts it, and the prose replacement commits with the graph mutation in one changeset (journal entry `dual-write`).

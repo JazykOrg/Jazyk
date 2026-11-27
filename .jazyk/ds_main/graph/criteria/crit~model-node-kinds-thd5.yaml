@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-thd5
+requirement: req:model-node-kinds-29vb
+statement: Commit changes to an existing view member’s graph relationships. The authored membership persists and commit recomputation does not manufacture a new view.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'View: the stored half of a diagram: which nodes one diagram includes, never how it looks. All views are authored. Commit recomputation never creates a diagram.'

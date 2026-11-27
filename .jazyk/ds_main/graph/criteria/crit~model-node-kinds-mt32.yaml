@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-mt32
+requirement: req:model-node-kinds-xq9z
+statement: Rebuild from unchanged evidence with an existing diagnostic and an open goal. The diagnostic retains identity, while the goal is derived from current work without a stored goal node.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Diagnostic: a recorded judgment (a contradiction, an ambiguity, a conformance finding, a pending decision). Diagnostics are nodes, so they are sticky by construction. Diagnostics record findings and questions. [Goals](./reconciler.md#goal-derivation) carry work and are never stored.'

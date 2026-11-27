@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-0vxy
+requirement: req:model-node-kinds-w6at
+statement: Reconcile a sentence that relates named entities and states a transition. Its stored atomic obligation carries the explicitly stated edge and transition alongside its statement.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Requirement: one atomic obligation, a free-form `statement` about one or more entities, carrying the `edges` and optional `transition` the statement states.'

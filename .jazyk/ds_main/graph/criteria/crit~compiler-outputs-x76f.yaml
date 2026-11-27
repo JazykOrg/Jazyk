@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-outputs-x76f
+requirement: req:compiler-outputs-d7n3
+statement: Inspect a set with saved graph nodes and a prior decision. Each node is persisted as its own YAML file in the appropriate graph directory and the decision is retained for later builds.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/outputs
+  quote: '`graph/`: the semantic graph, the primary output, one file per node ([node files](./graph.md#node-files)): `entities/`, `requirements/`, `criteria/`, `views/`, `diagnostics/`, `redirects/`, and `decisions/`, the judgments made on purpose so no later build asks again.'

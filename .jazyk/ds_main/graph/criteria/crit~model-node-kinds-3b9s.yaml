@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-3b9s
+requirement: req:model-node-kinds-mfk0
+statement: Inspect an instance with a type and a concrete attribute. Its type is reached through an instantiation relationship and the value stays on the instance.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: An instance is an entity tied to its type by an `instantiation` relationship, its values on `attributes`.

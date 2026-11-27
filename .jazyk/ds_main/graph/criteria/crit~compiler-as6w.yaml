@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-as6w
+requirement: req:compiler-n0c7
+statement: Rebuild with unchanged facts already bound by a downstream test or view. Their existing identities still resolve after compilation.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: Entities, requirements, views, and diagnostics keep their identity across builds, so everything downstream (generated code, tests, tickets, triage, pictures) stays bound.

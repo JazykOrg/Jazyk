@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-x658
+requirement: req:compilation-coverage-r3he
+statement: Inspect an input section before reconciliation has assigned coverage. Its state is unprocessed.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: '`unprocessed`: not yet reconciled.'

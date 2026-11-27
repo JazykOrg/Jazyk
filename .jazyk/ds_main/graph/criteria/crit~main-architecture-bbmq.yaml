@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-bbmq
+requirement: req:main-architecture-3wd9
+statement: Open the local GUI for a project with stored compilation output. Its API exposes the state read from the same graph store.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api
+  quote: starts a loopback HTTP API over the [graph store](../compiler/graph.md), a live event stream, and the [language server](./lsp.md) over WebSocket.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-coverage-gx7a
+requirement: req:compilation-coverage-d6m0
+statement: Run deterministic checks on a non-normative section whose body contains shall. It receives a suspicious-non-normative finding.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/coverage
+  quote: 'Checks flag `non-normative` sections whose text still looks normative (`suspicious-non-normative`). "Looks normative" is a cheap deterministic signal: the body says `shall`, uses obligation verbs (supports, manages, handles, provides, requires, allows, stores, can be performed, is responsible), or holds definition-list bullets (`` - `name` - description ``).'

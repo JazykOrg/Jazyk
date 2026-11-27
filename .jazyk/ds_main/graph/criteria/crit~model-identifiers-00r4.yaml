@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-identifiers-00r4
+requirement: req:model-identifiers-z36b
+statement: Create a use-case view and a second view with a title that yields the same ID slug. The kind is usecase and the distinct colliding view uses a suffix based on kind and title.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/identifiers
+  quote: 'View: `view:<kind>/<slug>`, the kind segment being the catalog kind with its hyphens removed (`use-case` → `usecase`) and the id slug of the title at creation time. When that id is taken, `-<hash>` of kind and title follows. E.g. `view:sequence/checkout`, `view:usecase/checkout`.'

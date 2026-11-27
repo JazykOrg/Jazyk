@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-store-khdz
+requirement: req:compiler-the-store-rqnm
+statement: Submit an invalid changeset and then a valid change to a sourced graph fact. The first is refused without partial publication and the second journals its generation and refreshes derived state.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-store
+  quote: It commits [changesets](./graph.md#changesets) atomically behind the validation gates, recomputes [derived data](./graph.md#derived-data) on every commit, journals every generation, and runs the deterministic sweep half of [garbage collection](./graph.md#garbage-collection).

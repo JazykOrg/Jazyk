@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-edge-summary-jzne
+requirement: req:model-edge-summary-j5hw
+statement: Follow a graph change with one view member dependent on the edited fact and another unrelated member. Dirtiness reaches the dependent one through its justification path, while context traversal remains subject to its load budget.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/edge-summary
+  quote: The [loaded set](./context.md#axes) walks `parents`, `mentions`, `requirements`, `related` (relationships, `instantiation` included), and `members` under a budget. The [dirty set](./reconciler.md#dirty-set) walks the same edges plus view membership, so a change reaches exactly the nodes with a justification path through it. The [ledger](../consumers/gen.md#the-ledger) is not part of the graph. Its rows point into it.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-7j66
+requirement: req:model-node-kinds-qjt1
+statement: Commit an authored requirement carrying a relationship edge. The requirement records the authored write, and the relationship projection follows from the commit without a derived-node write.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: The graph stores four authored kinds and derives the rest. Authored content enters through write tools during sessions or through human edits. Derived content is recomputed by the store on every commit and has no write tool.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-gphv
+requirement: req:compilation-edit-paths-490x
+statement: Remove a requirement that supplies a relationship or transition and contributes to view membership. The derived relationship, machine and query membership recompute without the removed fact.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: Derived data (relationships, state machines, query membership) simply recomputes.

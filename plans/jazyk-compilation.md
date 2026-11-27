@@ -1977,3 +1977,7 @@ Recorded 38 post-Binding comparison cohort 3 judgments against 40 exact requirem
 ### Generation 1073
 
 Reviewed Jazyk in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 118 added judgments since the review opened at generation 1069. Added 6 sourced secondary references and 0 exclusions. Preserved all 16,590 prior pair files, authored statements, source records and ledger. Checkpoint took 20.55 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1074
+
+Recorded 28 follow-up comparison cohort 1 judgments against 29 exact requirements. Verified the latest full board and exact requirement evidence for the prepared follow-up judgments, including the corrected Binding reason clauses. The original sealed roster was preserved. Checkpoint took 16.52 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-coverage-b91a~req:model-node-kinds-gzq6
+verdict: consistent
+statements:
+  req:compilation-coverage-b91a: 2f9fcfbeee9f7714
+  req:model-node-kinds-gzq6: badd297959da2968

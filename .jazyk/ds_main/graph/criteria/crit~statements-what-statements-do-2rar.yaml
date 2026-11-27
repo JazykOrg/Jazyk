@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-what-statements-do-2rar
+requirement: req:statements-what-statements-do-yz1c
+statement: Detect two contradictory source-backed requirements. The graph keeps the obligation statements and records the disagreement in a diagnostic on the requirements.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: A contradiction, a duplicate, or an ambiguity in a sentence is a [diagnostic](../model/diagnostic.md) filed against the requirement, never a caveat written into the statement.

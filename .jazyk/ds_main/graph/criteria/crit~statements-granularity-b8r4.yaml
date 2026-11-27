@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-granularity-b8r4
+requirement: req:statements-granularity-60xj
+statement: Compare obligations that can fail independently with values covered by one indivisible check. The extracted statements separate the former so each can be verified independently.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'Neither direction is a goal in itself. Never shred one behavior into fragments to raise the count, and never fuse independent obligations to lower it. When unsure, ask what the failing test would be called: one honest test name per requirement is the right density. No count is graded; usefulness is.'

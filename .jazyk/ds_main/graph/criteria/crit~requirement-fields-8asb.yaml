@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-fields-8asb
+requirement: req:requirement-fields-taxk
+statement: Inspect a requirement with a stated transition. It stores a free-form obligation and at least one entity, with the transition present only where the text supports it.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `statement`: the obligation, free-form text. One statement, one obligation. See [granularity](../concepts/statements.md#granularity). - `entities`: the entity ids the statement is about. At least one. Multi-entity statements are encouraged: they are what makes the graph a graph. - `edges`: `[{a, b, type?, cardinality?}]`, the relationships this statement causes. See [edges](#edges). - `transition`: `{subject, from, to, trigger?, guard?}`, present when the statement describes a state change. See [transition](#transition).'

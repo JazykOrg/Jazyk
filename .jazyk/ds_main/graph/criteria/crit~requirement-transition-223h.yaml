@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-transition-223h
+requirement: req:requirement-transition-xcxg
+statement: Commit an authored transition on a requirement. The derived machine includes the transition and supplies its source evidence when the lifecycle is shown in an authored view.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/transition
+  quote: 'Transitions are the source of the derived [state machine](./state-machine.md): the store recomputes the subject''s machine on every commit, and the machine checks run on it. A transition supplies lifecycle and interaction evidence for authored diagrams.'

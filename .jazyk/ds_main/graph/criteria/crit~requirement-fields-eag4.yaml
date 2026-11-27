@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-fields-eag4
+requirement: req:requirement-fields-nrxk
+statement: Find a saved quote spanning consecutive sentences with different whitespace from the document. It locates in the named section without a character offset.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/fields
+  quote: '- `sources`: a non-empty list of `{doc, section, quote}` locations for an obligation extracted from prose. Each quote is verbatim, located by whitespace-insensitive string search, and may span consecutive sentences within its section.'

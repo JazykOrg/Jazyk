@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-edges-zttw
+requirement: req:requirement-edges-z6yg
+statement: Record two structurally distinct edges in one obligation. The graph keeps both with their authored actor-to-target direction.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/edges
+  quote: 'Edges are plural, directional, typed, and carry cardinality: - Plural: one sentence, several arrows. "System A calls system B''s API endpoint" yields `A→endpoint dependency` and `A→B dependency` at once. - Directional: `a` acts on `b`. The whole is `a` of a `composition`, the realizer is `a` of a `realization`, the instance is `a` of an `instantiation`, the dependent is `a` of a `dependency`, the specific is `a` of a `generalization`.'

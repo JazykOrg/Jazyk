@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-hints-kstr
+requirement: req:rejudge-pair-hints-yzk0
+statement: Open pair review for a selected pair with an existing diagnostic and other waiting neighbors. Hints identify the overlap signal, diagnostic and pending partner context.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/hints
+  quote: 'Computed by the harness and rendered under the goal block: - Why the pair exists: `revised req:orders-6 (statement, quote); shares ent:order and tokens hold, expire`, or `sticky: diag:contradiction-3`, or `req:payment-9 (deleted in g413: duplicate); diag:contradiction-3 names it`. - The pair''s score (the neighbor score, [pairs](../reconciler.md#pairs)) and, per side, how many of its pairs wait under the cap: `score 4; req:orders-6: 3 pair(s) waiting, req:payment-9: none waiting`. - Whether the two quote the same document: merge duplicates regardless of source document. - The open diagnostics naming either side, with `(deleted)` on dead subjects. - `load req:<id>` when a side is not in the loaded set in full. - `skill judgment`, and the tool per verdict: duplicate, `merge_requirements`; contradiction, `report_diagnostic` `contradiction` with a prompt; consistent, `mark_goal_done` alone.'

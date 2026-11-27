@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:consolidate-requirements-r1x9
+requirement: req:consolidate-requirements-ezys
+statement: Merge two previously stored equivalent requirements and reread both IDs. The survivor retains all source locations and the absorbed ID resolves to it.
+kind: positive
+source:
+  doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '`merge_requirements` preserves the union of source locations and redirects absorbed IDs. The goal also serves `update_requirement` and `report_diagnostic`.'

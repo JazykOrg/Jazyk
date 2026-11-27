@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:consolidate-requirements-pf6d
+requirement: req:consolidate-requirements-b3t1
+statement: Inspect the tool catalog when opening a consolidation batch. It includes graph and diagram-decision reads plus completion, failure, skill and feedback tools.
+kind: positive
+source:
+  doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: Read with `load`, `expand`, `unload`, `graph_status`, `search`, `read_section`, `get_entity`, `get_view`, `diagnostics`, and `inspect_input`. Complete or fail the batch with `mark_goal_done`, `mark_goal_failed`, and `done`. The session also serves `load_skill`, `report_feedback`, and `report_spend`. Read authored diagrams with `list_views` and decisions with `list_diagram_suppressions`.

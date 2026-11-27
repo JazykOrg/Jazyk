@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-transition-fpz2
+requirement: req:requirement-transition-jzt6
+statement: Stage a transition whose subject is absent from the requirement’s entities. It is refused; a valid transition records its distinct event and optional condition and may normalize both endpoints to the same state.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/transition
+  quote: '`transition: {subject, from, to, trigger?, guard?}` says the statement describes the subject entering a state: - `subject`: the entity whose state changes. It is listed in `entities` (a gate). - `from` and `to`: state names, free-form, compared after trimming, lowercasing, and collapsing whitespace. `from` may equal `to`: the subject stays put and the event is handled. - `trigger`: the event. `guard`: the condition under which the transition fires.'

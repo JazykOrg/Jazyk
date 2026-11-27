@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-test-cases-state-8x8e
+requirement: req:statements-test-cases-state-21xj
+statement: Reconcile a stated test case with concrete values in its lead-in. Its criterion retains those values and locates the lead-in as evidence.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/test-cases-state-obligations
+  quote: The criterion quotes the case's lead-in line and carries the concrete values.

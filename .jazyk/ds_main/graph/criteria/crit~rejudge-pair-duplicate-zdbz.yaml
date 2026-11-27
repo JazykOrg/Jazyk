@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-duplicate-zdbz
+requirement: req:rejudge-pair-duplicate-9eg1
+statement: Merge duplicate requirements with compatible criterion and edge evidence. The survivor retains the evidence and exact sources, and the old ID redirects.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/duplicate-consolidation
+  quote: A `duplicate` verdict calls `merge_requirements`. Union all sources and reconcile criteria, edges and transitions. Keep one immutable id and redirect the loser. Cross-document repetition supplies another location on the same obligation. `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

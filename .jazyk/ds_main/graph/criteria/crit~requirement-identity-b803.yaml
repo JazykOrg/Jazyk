@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-b803
+requirement: req:requirement-identity-msf4
+statement: Merge two supported requirements with existing views and dependent evidence. References follow the survivor, and passing evidence matched to a different obligation hash no longer verifies it.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: |-
+    - `merge_requirements` unions sources, entities and edges, reparents criteria,
+      and redirects the loser to the survivor. Conflicting transitions require an explicit
+      reconciliation before merging. Ledger rows, views, diagnostics and derived references
+      follow redirects. Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
+      remain tied to their exact live endpoints. A merge preserves valid decisions already
+      recorded for the survivor. Decisions on the absorbed requirement expire.

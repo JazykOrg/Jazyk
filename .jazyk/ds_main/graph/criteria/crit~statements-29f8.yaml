@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-29f8
+requirement: req:statements-tqnp
+statement: Inspect a requirement supported by multiple prose passages. The obligation is stored in its free-form statement field and each source retains its exact quote.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements
+  quote: The requirement stores it in its `statement` field and keeps each supporting passage verbatim in its `sources` (see [fields](../model/requirement.md#fields)).

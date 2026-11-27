@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-observable-criteria-t4k4
+requirement: req:requirement-observable-criteria-mqq8
+statement: Inspect a requirement stating a measurable bound. The graph keeps its obligation unclassified and records the observable test conditions through its criterion.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/observable-criteria
+  quote: A requirement needs no classification. Its statement carries the obligation. Concrete bounds, observable conditions, outcomes and test shape belong in [criteria](./criterion.md). Edges and transitions supply graph structure and interaction evidence without classifying the statement.

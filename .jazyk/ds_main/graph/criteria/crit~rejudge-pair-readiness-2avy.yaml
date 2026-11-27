@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-readiness-2avy
+requirement: req:rejudge-pair-readiness-ekz9
+statement: Open a pair with unsettled alignment and ingest work. It waits, then eligible related pairs can share loaded requirement context before nearby entity review.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/readiness
+  quote: '- Tier 2: ready when no tier 0 or 1 goal is open or parked ([readiness](../reconciler.md#readiness)). Both sides'' sections are settled before the statements are judged; a statement still being extracted is not worth judging. - Locality is the node neighborhood ([batching](../reconciler.md#batching)): a changed requirement''s pair goals batch together, and with the `review-entity` goals of the entities they share when the budget allows, pairs first in the batch order so the entity review sees the pairs'' verdicts. A changed requirement loaded once serves all its pairs.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-created-when-werm
+requirement: req:rejudge-pair-created-when-6vs1
+statement: 'When opposite orderings refer to the same pair, derive it once. Compare one requirement with more than eight candidates: a pinned finding takes priority and the excess remains without judgments.'
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/created-when
+  quote: 'A requirement with no neighbor, no sticky partner, and no open diagnostic naming it derives no pair goal. Two requirements that are each other''s neighbors are one goal: judging A against B is judging B against A. Resolving the goal writes the pair''s decision, `graph/decisions/pairs/<a~b>.yaml`, with both statement hashes, and the next derivation finds nothing to judge until a side changes again. A requirement takes part in at most `pairs-per-requirement` (8) open pairs at once: pinned pairs (sticky, a dead diagnostic subject, parked in this build) open first, the rest by score, and a pair whose side is full waits, no goal until a slot frees; a waiting pair writes no decision ([pairs](../reconciler.md#pairs)).'

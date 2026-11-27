@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-the-subject-is-a7tn
+requirement: req:statements-the-subject-is-zrfg
+statement: Extract an obligation written with the subject The system. Its entity reference resolves to the actual documented system even if the placeholder remains in the sentence.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/the-subject-is-whatever-the-documents-describe
+  quote: '"The system" is a placeholder, never an entity. When the documents themselves say "the system", the statement keeps the phrase or names the real subject, and the requirement references the entity the documents mean. Minting `System`, `Order System`, or any name built from the placeholder invents a component the documents do not describe.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-obligations-and-5sj4
+requirement: req:statements-obligations-and-70e3
+statement: Extract the same obligation from two documents, one phrased across consecutive sentences. One requirement retains both exact source locations, including the contiguous multi-sentence quote.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/obligations-and-locations
+  quote: One obligation may be stated across consecutive sentences or repeated in several sections and documents. Store one requirement with every supporting source location.

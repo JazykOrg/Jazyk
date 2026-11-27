@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-what-statements-do-cs9b
+requirement: req:statements-what-statements-do-kejt
+statement: Add a newly matching graph member to an area with an existing authored view. The saved membership remains authored while a curation finding can surface the later match.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: 'Which flow or diagram a requirement appears in is view membership: diagrams are explicitly authored, and `curate-view` reviews later membership matches. A statement carries no view. See [membership](../model/view.md#membership) and [diagram review](../goals/diagram-coverage.md).'

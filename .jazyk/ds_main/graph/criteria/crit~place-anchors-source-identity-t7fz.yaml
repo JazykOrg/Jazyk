@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:place-anchors-source-identity-t7fz
+requirement: req:place-anchors-source-identity-47e4
+statement: Place one of several proposed source anchors on the same requirement using its exact from locator. The intended anchor moves and the other locations remain.
+kind: positive
+source:
+  doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/source-identity
+  quote: |-
+    An anchor names one requirement source, including its document, section, and quote.
+    Placement or orphaning changes only that source and preserves the other locations.
+
+    `place_anchor` and `orphan_anchor` accept `from: {doc, section, quote}` to
+    select one source. A requirement with several proposals requires this selector.
+    Completion and proposal retirement identify each source by its quote as well as
+    its document and section.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-tpxh
+requirement: req:rejudge-pair-sxxq
+statement: Inspect the scheduled goal for a pair of requirements in reverse input order. One mandatory tier-two goal uses sorted endpoints and the judgment skill.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 2. - Unit: one pair. Goal id `g:rejudge-pair:req:a~req:b`, the smaller id first, e.g. `g:rejudge-pair:req:orders-6~req:payment-9`. - Skill: [`judgment`](../skills/judgment.md).'

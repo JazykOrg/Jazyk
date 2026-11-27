@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-declarative-prose-08gf
+requirement: req:statements-declarative-prose-xe0k
+statement: Search for the subject already introduced in source before adding a requirement. If the subject text cannot denote an entity, attach the obligation to its documented owner in that scope.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/declarative-prose-states-obligations
+  quote: 'The subject is always an entity: mint it when search finds nothing that means the same concept. One exception: when the grammatical subject is barred from being an entity (a flag, a path, a command, a value), the requirement attaches to the owning entity in scope instead ("The flags `--verbose` and `--quiet` control logging" is a requirement on the CLI).'

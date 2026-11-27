@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-m0f1
+requirement: req:requirement-vb2a
+statement: Extract a plain declarative sentence tied to a known entity. The requirement retains a testable obligation without needing a fixed statement template.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement
+  quote: The model writes the statement in whatever wording carries it best. The guidance points at clarity (specific, testable, entity-anchored, one obligation per statement) without prescribing a syntax. See [statements](../concepts/statements.md).

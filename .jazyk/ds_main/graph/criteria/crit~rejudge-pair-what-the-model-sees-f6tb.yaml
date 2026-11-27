@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-what-the-model-sees-f6tb
+requirement: req:rejudge-pair-what-the-model-sees-jc4c
+statement: Preview a scheduled pair batch. The assembled prompt is displayed without opening a model execution for that batch.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/what-the-model-sees
+  quote: '`jazyk preview <goal>` renders the prompt before it is spent ([preview](../sessions.md#preview)).'

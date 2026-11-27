@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-independent-evv8
+requirement: req:alignment-independent-x9qq
+statement: Move one source of a requirement containing two independent anchors. The other source stays unchanged, and consecutive sentences in the moved quote locate together despite whitespace differences.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/independent-requirement-anchors
+  quote: |-
+    Alignment tracks every requirement source separately. Moving or orphaning one
+    location preserves all other locations on the requirement. A multi-sentence quote
+    locates as one contiguous whitespace-insensitive passage within its section.

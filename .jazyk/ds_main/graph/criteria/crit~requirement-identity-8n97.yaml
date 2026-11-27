@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:requirement-identity-8n97
+requirement: req:requirement-identity-ba48
+statement: Remove one of two supported source locations and verify that the requirement survives. Removing the final quote of the quoted requirement removes its dependent criteria as well.
+kind: positive
+source:
+  doc: docs/compiler/model/requirement.md
+  section: /requirement/identity
+  quote: '- `remove_requirement_source` removes exactly the named location. Reconciliation of section A removes only A''s obsolete anchors. Removing the last source deletes the requirement and its criteria. Derived and decreed facts have no quote sources.'

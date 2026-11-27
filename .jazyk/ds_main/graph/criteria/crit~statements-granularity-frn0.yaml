@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-granularity-frn0
+requirement: req:statements-granularity-an16
+statement: Review extracted requirements for two separately implementable duties. Each statement can be implemented and independently checked without hiding one duty in a broad paragraph.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/granularity
+  quote: 'Granularity is a judgment call, not arithmetic. The graph exists to build and verify the deliverable: record a requirement where a builder needs it to build the right thing and a tester can check it on its own. Two tests decide where to split:'

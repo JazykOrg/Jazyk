@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:consolidate-requirements-xvqz
+requirement: req:consolidate-requirements-qfa8
+statement: Consider a connected duplicate cluster with unsettled compile work in its cone. Consolidation waits and changes from optional above soft to mandatory above hard when the cone settles.
+kind: positive
+source:
+  doc: docs/compiler/goals/consolidate-requirements.md
+  section: /the-consolidate-requirements-goal
+  quote: '`consolidate-requirements` consolidates clusters of near-identical obligations. - Class: GC. Optional at the soft limit and mandatory at the hard limit. - Unit: one connected cluster from the mechanical duplicate-requirement signal. - Limits live in `limits.rs`. - Ready only when no open compile goal remains in the cluster''s cone.'

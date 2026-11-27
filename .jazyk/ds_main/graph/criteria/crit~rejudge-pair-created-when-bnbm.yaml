@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-created-when-bnbm
+requirement: req:rejudge-pair-created-when-f4md
+statement: Rederive a previously judged pair with unchanged normalized statements and then change one obligation. The existing decision suppresses the first derivation and the changed statement makes the pair eligible again.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/created-when
+  quote: '`change` is the goal''s identity across re-derivations: a pair judged consistent in one build derives again only when a side changes in substance again, because only then do the decision''s hashes stop matching. ```yaml # Jazyk decision: two requirements judged against each other. Written by jazyk. # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json id: req:orders-6~req:payment-9 verdict: consistent statements: req:orders-6: 9f2c41aa07b3d118 req:payment-9: 41d0e7c2b9aa6f30 ``` A verdict that files or keeps a diagnostic writes the decision with `verdict: diagnosed`: the diagnostic carries the finding, and the pair is not asked again while both statements hold.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:rejudge-pair-created-when-7rkq
+requirement: req:rejudge-pair-created-when-7vkc
+statement: Change a requirement participating in an existing pair diagnostic. The next derivation exposes the updated pair again with diagnostic evidence rather than treating the old verdict as current.
+kind: positive
+source:
+  doc: docs/compiler/goals/rejudge-pair.md
+  section: /the-rejudge-pair-goal/created-when
+  quote: 'Work is computed, never stored ([what needs building](../graph.md#what-needs-building)). Three findings derive the goal ([pairs](../reconciler.md#pairs)): - A candidate pair with no current judgment. For every requirement the reconciler computes the neighbor set deterministically: requirements sharing an entity with it, scored by overlapping content tokens (statement tokens minus stop words and the shared entities'' own name tokens, reduced to crude stems), at least two shared tokens, best six by score. A neighbor pair derives a goal when no [`pairs/` decision](../jazyk-folder.md#graphdecisionskindidyaml) holds statement hashes that match both statements now: never judged, or either side changed in substance (normalized text, not punctuation) since. The finding is a `requirement-revised` [change record](../graph.md#change-records), computed per derivation. - Sticky pairs: an open `contradiction` or `duplicate-requirement` diagnostic ties two requirements. When either side is created or revised, the other is a neighbor whatever the token overlap says, so editing one side of a known pair always re-judges the other. - A surviving subject of an open pair diagnostic whose other subject is gone (`node-deleted`). The goal shows the dead subject marked `(deleted)`; the session resolves the diagnostic when the finding died with the requirement, or refiles it against the surviving statements. A diagnostic left with no existing subject at all is settled by the store at commit (`settle-diagnostics`, [journal](../graph.md#journal)); no goal derives for it.'

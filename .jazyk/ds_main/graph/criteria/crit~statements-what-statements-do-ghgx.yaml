@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:statements-what-statements-do-ghgx
+requirement: req:statements-what-statements-do-axv2
+statement: Commit an edge-bearing requirement and a multi-entity requirement missing a structural edge. The first contributes to a relationship, while the second can derive edge judgment.
+kind: positive
+source:
+  doc: docs/compiler/concepts/statements.md
+  section: /statements/what-statements-do-not-express
+  quote: Relationships derive from the `edges` a requirement declares, never from the statement text. A sentence that names two entities without declaring an edge contributes no arrow; when the sentence is structural, the `declare-edges` goal asks for the edge. See [relationship types](../model/relationship.md#types) and [derived data](../graph.md#derived-data).

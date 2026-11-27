@@ -4,6 +4,7 @@ id: req:agent-context-jrc7
 statement: Jazyk maintains a managed section in project AGENTS.md that describes the project and its workflows to coding agents.
 entities:
 - ent:agent-context
+- ent:jazyk
 sources:
 - doc: docs/frontends/agent-context.md
   section: /agent-context

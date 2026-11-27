@@ -2,6 +2,12 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:jazyk
 name: Jazyk
+not_about:
+- req:agent-context-hosted-context-kmbp
+- req:agent-context-hosted-context-xdz4
+- req:agent-context-instructions-s18k
+- req:agent-context-mcp-servers-dnmj
+- req:agent-context-not-picked-up-q62a
 stereotype: system
 mentions:
 - doc: docs/main.md

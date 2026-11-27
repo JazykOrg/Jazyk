@@ -1765,6 +1765,10 @@ coverage:
     state: covered
     note: The staged exact quote covers both changed bullets on readable part contents, recorded test artifacts, and the bounded entry check.
     claimedBy: g753
+  /generation/the-deliverable:
+    state: covered
+    note: The exact sourced clause records document admission by the document set patterns and preserves the separate generation scope and metadata rules.
+    claimedBy: g1270
   /generation/the-deliverable-is-the-artifact-never-a-description-of-it:
     state: covered
     note: Verbatim source anchors cover the workflow obligations. Example deliverable formats and the configuration sample illustrate the contract.

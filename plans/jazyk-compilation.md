@@ -2749,3 +2749,7 @@ Placed 2 exact updated quote anchor(s) in `docs/compiler/project-settings.md` un
 ### Generation 1269
 
 Placed 1 exact updated quote anchor(s) in `docs/consumers/gen.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1270
+
+Reconciled `docs/consumers/gen.md#/generation/the-deliverable` under the exact existing source IDs. The exact sourced clause records document admission by the document set patterns and preserves the separate generation scope and metadata rules. Verified coverage and the precise dependent decision changes.

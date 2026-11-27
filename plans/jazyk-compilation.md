@@ -3061,3 +3061,7 @@ Recorded 47 g1346-b1346-1-ready-wave judgments against 68 exact requirements. Ve
 ### Generation 1348
 
 Reviewed ent:control-plane, ent:jazyk, ent:persisted-open-work after grouping sourced control and changeset responsibilities. Added 4 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1349
+
+Recorded 4 g1348-b1348-1-ready-wave judgments against 7 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.60 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

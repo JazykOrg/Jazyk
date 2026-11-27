@@ -733,8 +733,9 @@ session with an explicit deliverable directory keeps paths relative to that dire
   [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
   and build. Layout, file names, and run commands are the worker's choices, recorded
   in the manifest; the medium is not, it is already decided, or the package carries
-  `mediumNote` asking the worker to decide it first with `record_medium`. Stateless on
-  the server: beginning claims nothing and holds nothing; the first recording wins.
+  `mediumNote` asking the worker to decide it first with `record_medium`. Opening
+  records the current entity for this serving and makes the worker visible. Other
+  workers can open the same entity. A conflicting later recording is refused.
   An owned generation batch receives the full generation and execution contracts
   in its opening prompt. Its replies omit those repeated instructions, including
   when the worker reopens a different entity. The current package data remains.
@@ -796,7 +797,9 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
   An owned worker batch receives the execution contract in its opening prompt, so
   this reply carries only the full binding contract. A standalone serving carries
   both contracts.
-  Stateless on the server; the first recording wins.
+  Opening records the current requirement for this serving and makes the worker
+  visible. Other workers can open the same requirement. A conflicting later
+  recording is refused.
 - `record_binding({requirement, files, tests?, test?, verdict?, evidence?})`: record the
   row: the implementing files (an empty list is a finding), one test per
   [criterion](./model/criterion.md) under `tests`

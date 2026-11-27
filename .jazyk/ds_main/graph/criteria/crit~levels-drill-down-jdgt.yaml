@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-drill-down-jdgt
+requirement: req:levels-drill-down-rkm1
+statement: For a card with known parent, siblings, children, relationships and an authored view, open its level. Each available category points to the corresponding graph facts or view.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/drill-down
+  quote: Cards and level pages list children, parent, siblings, relationships, and relevant authored views.

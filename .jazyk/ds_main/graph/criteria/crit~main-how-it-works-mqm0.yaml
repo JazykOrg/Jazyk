@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-mqm0
+requirement: req:main-how-it-works-dsnr
+statement: Open an entity with known contained entities. The interface shows the directly contained level, including when navigation started outside a diagram.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: Entities nest in one containment tree, levels may have authored diagrams, and digging into an entity shows the level below it ([levels](./compiler/concepts/levels.md)).

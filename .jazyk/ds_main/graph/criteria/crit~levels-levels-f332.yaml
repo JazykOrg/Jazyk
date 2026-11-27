@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-levels-f332
+requirement: req:levels-levels-9x97
+statement: Open levels for two branches of different depths. Each shows its own direct children and excludes descendants at deeper levels; neither branch needs padding to align depths.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: 'A level is a node''s set of direct children. It is never a global horizontal slice. The tree is the structure, and uneven depths are fine: one branch may stop at a service while another goes down to classes.'

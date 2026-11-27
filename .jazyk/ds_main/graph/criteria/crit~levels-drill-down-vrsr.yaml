@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-drill-down-vrsr
+requirement: req:levels-drill-down-w9bh
+statement: Open a parent that has a child but no authored view. The UI still exposes the child as navigable and identifies the parent as non-leaf.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/drill-down
+  quote: Containment supplies navigation regardless of authored diagrams. Cards and level pages list children, parent, siblings, relationships, and relevant authored views. A missing view never makes an entity a leaf.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-5q6h
+requirement: req:levels-vrh1
+statement: Inspect the parent recorded on an entity and open its parent’s level. That level contains the entity using the same parent relationship, with no independent level membership to reconcile.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: This is the top half of the containment tree, not a second structure. The tree is the `parent` field on entities ([containment](../model/entity.md#containment)).

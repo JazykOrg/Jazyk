@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-the-scope-root-m9ky
+requirement: req:levels-the-scope-root-3amf
+statement: Load a scope root containing nested entities. Its response exposes the top-level entities as stubs and does not flatten their descendants into that root level.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/the-scope-root
+  quote: Loading `scope:<scope>` renders the top level as stubs.

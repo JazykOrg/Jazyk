@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-levels-vqj1
+requirement: req:levels-levels-hkvy
+statement: Create a supported grouping over existing entities. The grouping carries a definition and a ratification proposal, with original requirements still attached to their subjects and relationships available through lifting.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/levels
+  quote: Higher levels carry no requirements of their own. Lifting covers edges and flows. A grouping gets a definition and a ratification proposal, nothing more. Derived summary statements stay out until a diagram needs one.

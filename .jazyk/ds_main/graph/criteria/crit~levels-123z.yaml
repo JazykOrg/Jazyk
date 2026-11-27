@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-123z
+requirement: req:levels-x3ww
+statement: Render a view with a relationship whose descendant endpoint is hidden and two of its ancestors are shown. The relationship attaches to the nearest shown ancestor.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: Rendering already lifts a relationship that touches a hidden descendant to the nearest shown ancestor ([lifting and collapse](../diagrams.md#lifting-and-collapse)).

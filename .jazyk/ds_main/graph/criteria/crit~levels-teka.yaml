@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-teka
+requirement: req:levels-m051
+statement: Represent supported concepts at different branch depths. The containment model retains the authored and judged parent chains without imposing a uniform terminal depth.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: 'Nothing here is a fixed depth: the tree is as deep as the documents and the model''s judgment make it.'

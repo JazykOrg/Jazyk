@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-22p9
+requirement: req:levels-6twp
+statement: Open an entity by selecting it as a member of an authored view. The next page shows the containment level directly below that entity and makes any authored diagrams for that level available.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels
+  quote: Each level can have authored diagrams describing its entities and behavior. Digging into an entity shows the level below it.

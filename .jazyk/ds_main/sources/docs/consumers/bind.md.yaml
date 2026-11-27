@@ -294,9 +294,9 @@ sections:
         the recorded test judges a sentence the graph does not hold.
       - `criterion-unbound`: the requirement has a criterion without a recorded test.
       - `criterion-changed`: a criterion's statement hash differs from the hash saved with its test.
-      - `artifact-gone`: the test artifact is gone from disk, or a programmatic artifact no
-        longer contains the declared test name (the test was renamed or deleted by hand).
-        Nothing judges the requirement, so the session searches for the test again.
+      - `artifact-gone`: the saved test artifact is missing or fails its artifact checks.
+        A programmatic check can fail when its declared test name is absent. An LLM test
+        can fail criteria-file validation. The session searches for usable test evidence.
       - `source-selection-changed`: a recorded implementing file or deliverable test
         artifact left this set's current Source selection, including a file assigned to
         Documents by another set. Re-bind to allowed files or record no implementation.
@@ -324,7 +324,7 @@ sections:
       ([command](./gen.md#command)).
       Over MCP, `binding_tasks` lists the open goals and `begin_binding` opens the row; the first recording wins
       ([workers and open work](../compiler/control-plane.md#workers-and-open-work)).
-    hash: 80c1dd466960ed9d
+    hash: 7541658aeb374f16
 coverage:
   /binding:
     state: covered
@@ -358,7 +358,3 @@ coverage:
     state: covered
     note: 'Quoted binding obligations: req:bind-what-the-verdict-means-m9h4, req:bind-what-the-verdict-means-gtyy, req:bind-what-the-verdict-means-brvc, req:bind-what-the-verdict-means-zfgt.'
     claimedBy: g133
-  /binding/when-binding-runs:
-    state: covered
-    note: 'Quoted binding obligations: req:bind-when-binding-runs-f18a, req:bind-when-binding-runs-q1ma, req:bind-when-binding-runs-ycmx, req:bind-when-binding-runs-mf83, req:bind-when-binding-runs-c7ed, req:bind-when-binding-runs-yw4w, req:bind-when-binding-runs-wec7, req:bind-when-binding-runs-gv0b, req:bind-when-binding-runs-zp91.'
-    claimedBy: g136

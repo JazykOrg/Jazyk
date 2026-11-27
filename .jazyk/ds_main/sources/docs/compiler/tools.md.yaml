@@ -115,8 +115,8 @@ sections:
       - `binding_tasks({entity?})` (rows sorted by entity with a `byEntity` count, since generation
         works per entity and a session once bound an entity's rows by hand to make its task
         useful): requirements owing a binding, the targets of the open
-        [`bind`](./goals/bind.md) goals, with a `reason` (`unbound`, `requirement-changed`,
-        `artifact-gone`). Deterministic; no model involved.
+        [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
+        [when binding runs](../consumers/bind.md#when-binding-runs).
       - `begin_binding({requirement})`: the package for one requirement: the instructions
         (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
         directions get a test, the two test kinds, falsifiability, the naming scheme), the
@@ -142,7 +142,7 @@ sections:
         [derived status](../consumers/gen.md#status-is-derived-never-stored) classifies the
         requirement (`verified`, `unimplemented`, `failing`); the `bind` goal's gate reads
         the landed row.
-    hash: 90bfbca3ba11236d
+    hash: 26f17eb0649ca8e0
   /tools/chat-tools:
     title: Chat tools
     kind: heading
@@ -1424,10 +1424,6 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-authored-diagram-q067, req:tools-authored-diagram-n6ez cover the section’s stated behavior.
     claimedBy: g314
-  /tools/binding-tools:
-    state: covered
-    note: Quoted requirements req:tools-binding-tools-bkzy, req:tools-binding-tools-9r59, req:tools-binding-tools-zjrm cover the section’s stated behavior.
-    claimedBy: g300
   /tools/chat-tools:
     state: covered
     note: Updated exact quotes on the existing requirements for selected-source revision and retargeted retraction.

@@ -2601,3 +2601,7 @@ Authored the Compiler composite with its single input boundary and a direct-chil
 ### Generation 1230
 
 Introduced Native Distribution as a derived Jazyk subject from the authored native distribution chapter. Its definition proposal targets that chapter and remains pending human ratification. Transferred 35 exact installation and release obligations and 19 to existing Document Set, Scheduler, Parser, Diagnostic and Renderer subjects. Jazyk now leads 291 requirements. The new direct child raises root fan-out from nine to ten, creating a soft crossing below the hard cap. The harness placed the proposal in Manual releases because that section supplies the most cited requirements; the chapter opening is the intended editorial destination. Verified all requirement statements and exact sources and every existing pair record. The writer carried 35 retired source projections into own mentions, tracked for mechanical retraction.
+
+### Generation 1231
+
+Retracted 35 formerly projected Jazyk mentions carried forward when Native Distribution requirements moved. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

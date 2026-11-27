@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-traceability-efcv
+requirement: req:gen-traceability-gch4
+statement: Given a requirement or criterion has an immutable ID and current statement, its suggested test name includes that identity and eight hexadecimal characters derived from the statement, while the ledger retains the actual selector.
+given: Given a requirement or criterion has an immutable ID and current statement,
+then: its suggested test name includes that identity and eight hexadecimal characters derived from the statement, while the ledger retains the actual selector.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    - The suggested test name embeds the requirement or criterion ID and the first eight
+      hexadecimal characters of its statement hash. E.g. `req_catalog_3_a1b2c3d4`.
+      The ledger records the actual test name and selector and compares the stored
+      statement hash with the current statement to detect stale bindings.

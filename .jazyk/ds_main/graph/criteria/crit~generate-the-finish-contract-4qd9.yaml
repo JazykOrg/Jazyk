@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-the-finish-contract-4qd9
+requirement: req:generate-the-finish-contract-8rs8
+statement: Given recorded generation includes a valid requirement site marker in a file and the ledger contains an unrelated dead row, recording saves the site as anchored evidence and prunes the dead row.
+given: Given recorded generation includes a valid requirement site marker in a file and the ledger contains an unrelated dead row,
+then: recording saves the site as anchored evidence and prunes the dead row.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/the-finish-contract
+  quote: '`record_generation` records the manifest (every file written, one test row per requirement, the build when the medium is built) and the invented choices. Recording strips every single-line marker comment (`req:<id> hash:<hash8>`) from the manifest files and records each as an anchored site on its requirement''s row ([traceability](../../consumers/gen.md#traceability)), updates both ledger maps, and [prunes rows](../../consumers/gen.md#deletion-prunes-the-ledger) whose requirement left the graph.'

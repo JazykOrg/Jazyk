@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-the-finish-contract-423h
+requirement: req:generate-the-finish-contract-e01c
+statement: Given an allowed asset link is created in the deliverable through the asset tools, inspection can identify it and removal removes that link.
+given: Given an allowed asset link is created in the deliverable through the asset tools,
+then: inspection can identify it and removal removes that link.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/the-finish-contract
+  quote: '`link_asset`, `inspect_asset_link`, and `remove_asset_link` manage native or virtual asset symlinks. See [asset links](../tools.md#asset-links). `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.'

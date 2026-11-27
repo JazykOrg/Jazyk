@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-f4ff
+requirement: req:generate-ys95
+statement: Given a generation worker has one entity's scope and a valid existing bound check, it can reuse that check, choose source or test order, and record one entity manifest in the settled medium.
+given: Given a generation worker has one entity's scope and a valid existing bound check,
+then: it can reuse that check, choose source or test order, and record one entity manifest in the settled medium.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal
+  quote: '`generate` develops one entity''s part of the deliverable and its tests, reuses existing checks, and records the manifest. The agent chooses when to write source and tests. The medium is decided once per deliverable before any generation runs (below); the session implements, it never re-decides. See [generation](../../consumers/gen.md).'

@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-traceability-zgbm
+requirement: req:gen-traceability-ga1q
+statement: Given a marker names a requirement in a different document set, recording leaves the marker in the file and does not create a site for it.
+given: Given a marker names a requirement in a different document set,
+then: recording leaves the marker in the file and does not create a site for it.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    - A marker may use a local requirement ID or the current document set's qualified
+      ID, e.g. `req:ds_main::catalog-3`. Recording resolves the latter to the local
+      requirement. A marker naming another document set remains unchanged and anchors
+      nothing in this set.

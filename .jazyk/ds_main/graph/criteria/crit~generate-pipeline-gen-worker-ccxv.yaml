@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-pipeline-gen-worker-ccxv
+requirement: req:generate-pipeline-gen-worker-22p2
+statement: Given a one-shot pipeline manifest response fails a gate and its permitted correction still does not satisfy it, the pipeline stops without recording a successful generation.
+given: Given a one-shot pipeline manifest response fails a gate and its permitted correction still does not satisfy it,
+then: the pipeline stops without recording a successful generation.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/what-the-model-sees/pipeline-gen-worker-pipeline
+  quote: 'A fixed sequence of one-shot completions, each with the generation contract as the system prompt: one ask per product part (dense entities split into groups of `{GROUP}` requirements), one for the tests, one for the manifest. No tools; the harness writes the returned files itself, applies the same manifest gates with one corrective retry per complaint, and records. The pipeline resolves the same goal through the same ledger.'

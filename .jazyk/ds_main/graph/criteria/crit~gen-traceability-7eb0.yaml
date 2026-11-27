@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gen-traceability-7eb0
+requirement: req:gen-traceability-dq0h
+statement: Given one requirement quotes prose and another is derived from existing facts, the first exposes its verbatim source and the second exposes derived source IDs and reasoning.
+given: Given one requirement quotes prose and another is derived from existing facts,
+then: the first exposes its verbatim source and the second exposes derived source IDs and reasoning.
+kind: positive
+source:
+  doc: docs/consumers/gen.md
+  section: /generation/traceability
+  quote: |-
+    Every quote-provenanced requirement carries a verbatim `quote`
+    ([shared fields](../compiler/model.md#shared-fields)); a derived or decreed one carries
+    its upstream nodes or its author, and a ratification proposal toward a quote
+    ([provenance](../compiler/model.md#provenance)). The trail from deliverable to prose has

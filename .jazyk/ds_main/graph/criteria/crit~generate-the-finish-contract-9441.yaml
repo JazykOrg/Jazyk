@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:generate-the-finish-contract-9441
+requirement: req:generate-the-finish-contract-1gfg
+statement: Given a built deliverable has multiple recorded programmatic rows, the worker runs the build once before the recorded tests, saves their verdicts and submits a justified completion.
+given: Given a built deliverable has multiple recorded programmatic rows,
+then: the worker runs the build once before the recorded tests, saves their verdicts and submits a justified completion.
+kind: positive
+source:
+  doc: docs/compiler/goals/generate.md
+  section: /the-generate-goal/tools/the-finish-contract
+  quote: '`run_tests` then verifies the programmatic rows: the build first, once, then each row''s command; verdicts land as a side effect. The session marks the goal done with a one-line justification and ends with `done`. A session that ends without recording has failed the goal.'

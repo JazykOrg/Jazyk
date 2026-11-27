@@ -20,6 +20,8 @@ not_about:
 - req:cli-jazyk-vvky
 - req:compilation-checks-kd7b
 - req:decision-only-checkpoint-7vgt
+- req:distribution-additional-package-fn6r
+- req:distribution-versions-spyx
 - req:document-sets-persistence-and-8qvc
 - req:jazyk-folder-every-file-begins-h69w
 - req:jazyk-folder-gitattributes-zap6
@@ -29,6 +31,10 @@ not_about:
 - req:mcp-reaching-each-agent-22w5
 - req:mcp-reaching-each-agent-391j
 - req:mcp-reaching-each-agent-4gea
+- req:mcp-reaching-each-agent-6cfk
+- req:mcp-reaching-each-agent-6s2e
+- req:mcp-reaching-each-agent-fxpy
+- req:mcp-reaching-each-agent-m6d5
 stereotype: system
 mentions:
 - doc: docs/main.md

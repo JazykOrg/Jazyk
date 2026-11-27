@@ -2653,3 +2653,7 @@ Recorded 15 g1241-ready-wave judgments against 18 exact requirements. Verified t
 ### Generation 1243
 
 Reviewed ent:diagnostic, ent:diagram, ent:document-set after the handler, Viewer and Native Distribution checkpoints. Added 4 exact secondary roles and recorded 2 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1244
+
+Reviewed ent:jazyk, ent:native-distribution, ent:parser, ent:scheduler, ent:viewer after the handler, Viewer and Native Distribution checkpoints. Added 0 exact secondary roles and recorded 6 word exclusions. Verified exact provenance and no pair or ratification changes.

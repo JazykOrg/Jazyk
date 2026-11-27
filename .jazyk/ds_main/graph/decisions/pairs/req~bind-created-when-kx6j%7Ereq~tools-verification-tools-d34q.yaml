@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-created-when-kx6j~req:tools-verification-tools-d34q
-verdict: consistent
-statements:
-  req:bind-created-when-kx6j: c729af2398aa8c6a
-  req:tools-verification-tools-d34q: 7e754b3501c730c0

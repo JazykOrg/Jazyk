@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:bind-created-when-e68m~req:bind-created-when-kx6j
-verdict: consistent
-statements:
-  req:bind-created-when-e68m: 7ccc52ca17b25e61
-  req:bind-created-when-kx6j: c729af2398aa8c6a

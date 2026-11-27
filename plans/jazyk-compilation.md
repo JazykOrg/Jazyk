@@ -1949,3 +1949,7 @@ Placed 1 exact revised source anchors in docs/compiler/tools.md on their origina
 ### Generation 1066
 
 Reconciled docs/consumers/bind.md#/binding/when-binding-runs using existing requirement IDs and exact sources. Restored section coverage, revised 1 statement and expired 7 judgments that depended on that statement. All other pair shards and the ledger were preserved.
+
+### Generation 1067
+
+Reconciled docs/consumers/bind.md#/binding/when-binding-runs using existing requirement IDs and exact sources. Cleared the shared reevaluation after the lower link level reopened the Consumer section. The corrected statement is supported by the complete Binding rules in Consumer and the Goal source. Retained existing coverage. Revised 1 statement and expired 27 statement-dependent judgments. Preserved every other pair shard and the ledger.

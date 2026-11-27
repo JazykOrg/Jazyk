@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:bind-created-when-kx6j
-statement: A computed ledger-stale disagreement opens binding and carries the reason in detail.reason. Causes include an absent row, a changed statement, a missing artifact, or a recorded path outside current Source.
+statement: A computed ledger-stale disagreement opens binding and carries the reason in detail.reason. A missing row, changed requirement statement, invalid Source selection, missing or invalid test artifact, or missing or stale criterion test can open the goal.
 entities:
 - ent:binding
 - ent:statement

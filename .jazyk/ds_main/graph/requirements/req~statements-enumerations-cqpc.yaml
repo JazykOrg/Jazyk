@@ -5,6 +5,7 @@ statement: Preserve literal identifiers and backticks in statements so binding c
 entities:
 - ent:requirement
 - ent:statement
+- ent:binding
 sources:
 - doc: docs/compiler/concepts/statements.md
   section: /statements/enumerations

@@ -5,6 +5,7 @@ statement: The failing-binding check reports failed executable evidence for exis
 entities:
 - ent:build
 - ent:diagnostic
+- ent:generation
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks

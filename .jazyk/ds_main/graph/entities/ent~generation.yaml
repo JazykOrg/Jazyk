@@ -10,6 +10,10 @@ not_about:
 - req:benchmark-report-mwz7
 - req:cli-jazyk-ripple-zt61
 - req:cli-jazyk-status-39s2
+- req:cli-jazyk-status-k81y
+- req:compilation-checks-e2z0
+- req:compilation-edit-paths-z1qm
+- req:compiler-the-store-rqnm
 parent: ent:consumers
 mentions:
 - doc: docs/main.md

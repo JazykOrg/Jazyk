@@ -5,6 +5,7 @@ statement: Compile release records current document hashes, generate release rec
 entities:
 - ent:control-plane
 - ent:binding
+- ent:generation
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

@@ -5,6 +5,7 @@ statement: begin_binding returns requirement source and hash, loaded context, th
 entities:
 - ent:mcp-server
 - ent:requirement
+- ent:binding
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/binding-tools

@@ -4,6 +4,7 @@ id: req:project-settings-document-sets-pwwa
 statement: The bind workflow reports missing source mapping before criteria prerequisites. After setting a scope, reload the board and resolve criteria before binding.
 entities:
 - ent:document-set
+- ent:binding
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/document-sets

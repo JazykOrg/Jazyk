@@ -4,6 +4,7 @@ id: req:task-runtime-tools-and-access-693y
 statement: Binding and generation use ordinary tasked suites within their budget, repair owned files and choose useful sequencing without requiring a failing baseline. Extraction and judgment get no default execution authority and cannot schedule goals.
 entities:
 - ent:jazyk
+- ent:binding
 sources:
 - doc: docs/compiler/task-runtime.md
   section: /task-execution/tools-and-access

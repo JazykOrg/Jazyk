@@ -8,6 +8,7 @@ entities:
 - ent:documentation
 - ent:documentation-generation
 - ent:entity
+- ent:statement
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/ratification-proposals

@@ -4,6 +4,7 @@ id: req:entity-containment-0dkv
 statement: A whole-part statement records composition from whole to part and a corresponding parent. The part parent must be comparable to the whole or absent; cross-branch contributions open containment-mismatch.
 entities:
 - ent:entity
+- ent:statement
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/containment

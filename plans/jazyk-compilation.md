@@ -2869,3 +2869,7 @@ Reviewed ent:compiler, ent:diagnostic, ent:diagram, ent:entity, ent:frontends af
 ### Generation 1301
 
 Reviewed ent:jazyk, ent:requirement after the exact overview provenance repair and its two restatement merges. Added 6 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1302
+
+Reviewed ent:semantic-graph, ent:statement after the exact overview provenance repair and its two restatement merges. Added 4 exact secondary roles and recorded 2 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

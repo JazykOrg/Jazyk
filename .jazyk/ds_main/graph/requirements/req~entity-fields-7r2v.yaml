@@ -4,6 +4,7 @@ id: req:entity-fields-7r2v
 statement: Record a review's unreferenced word-match requirements in not_about. Exclude them from later review hints and clear the entry when the requirement statement changes.
 entities:
 - ent:entity
+- ent:statement
 sources:
 - doc: docs/compiler/model/entity.md
   section: /entity/fields

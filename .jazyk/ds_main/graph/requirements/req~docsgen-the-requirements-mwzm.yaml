@@ -4,6 +4,7 @@ id: req:docsgen-the-requirements-mwzm
 statement: Docsgen omits a source quote substantively equal to the statement after normalizing wording, punctuation, modal terms, links and endings.
 entities:
 - ent:documentation-generation
+- ent:statement
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/the-requirements-document

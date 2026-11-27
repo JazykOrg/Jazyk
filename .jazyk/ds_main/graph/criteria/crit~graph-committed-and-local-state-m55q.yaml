@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-committed-and-local-state-m55q
+requirement: req:graph-committed-and-local-state-w33r
+statement: Given a set is published with graph decisions, covered sources and ledger evidence, the committed tree includes those records and the store version with open and resolved diagnostics.
+given: Given a set is published with graph decisions, covered sources and ledger evidence,
+then: the committed tree includes those records and the store version with open and resolved diagnostics.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/committed-and-local-state
+  quote: 'Committed, per set: the top level of the set directory. `store.yaml`, the graph (diagnostics open and resolved, so a judgment stays sticky across checkouts), its decisions, `sources/`, and `gen/` ([the ledger](../consumers/gen.md#the-ledger)). The current state only: no work queue, no history.'

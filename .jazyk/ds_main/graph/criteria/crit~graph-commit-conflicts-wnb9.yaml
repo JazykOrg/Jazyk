@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-wnb9
+requirement: req:graph-commit-conflicts-qswr
+statement: Given a staged update references a node absorbed by a merge before replay, the store follows its live redirect and still applies integrity checks to the resolved reference.
+given: Given a staged update references a node absorbed by a merge before replay,
+then: the store follows its live redirect and still applies integrity checks to the resolved reference.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Creates use natural keys and references follow redirects. Missing targets and invalid references retain the integrity gates and return a repair message.

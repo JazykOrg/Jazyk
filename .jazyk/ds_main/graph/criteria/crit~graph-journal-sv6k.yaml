@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-sv6k
+requirement: req:graph-journal-sbjk
+statement: Given an external edit changes a section and alignment finds an exact move, the edit and align entries identify the changed section and applied move, respectively.
+given: Given an external edit changes a section and alignment finds an exact move,
+then: the edit and align entries identify the changed section and applied move, respectively.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`edit`: a human save that dirtied sections. Written at the start of a build when the parse finds changes, one mutation per dirtied or removed section, so the root of every ripple is itself a generation. Carries `dirtied`. - `align`: alignment''s mechanical moves and the proposals it left pending, once per build.'

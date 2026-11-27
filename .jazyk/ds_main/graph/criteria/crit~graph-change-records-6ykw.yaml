@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-6ykw
+requirement: req:graph-change-records-vkzm
+statement: Given a view exceeds its applicable limit and a separate query match still needs curation, the respective view split and curation goals derive from their own evidence.
+given: Given a view exceeds its applicable limit and a separate query match still needs curation,
+then: the respective view split and curation goals derive from their own evidence.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `threshold-crossed` | a count over its node''s limit ([limits](#limits)) | `split-view`, `abstract-entity` | | `lookalike` | an entity pair over the score threshold with no `lookalikes/` decision at its current score | `dedupe-candidates` | | `query-match` | a node an authored view''s query matches that its `curation/` decision does not list | `curate-view` |'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-qzw3
+requirement: req:graph-changesets-02j0
+statement: Given two changesets stage the same natural-key entity with different mentions, the later commit folds the creation into the existing entity and preserves both mentions.
+given: Given two changesets stage the same natural-key entity with different mentions,
+then: the later commit folds the creation into the existing entity and preserves both mentions.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: 'Commits serialize on `.lock`. At commit time the store reconciles staged creates against nodes committed since the session''s snapshot (a dual write, a decree, another session): a staged create whose natural key matches an existing node becomes an update on that node, with mentions unioned.'

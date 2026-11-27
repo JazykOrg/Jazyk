@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-a0j2
+requirement: req:graph-commit-conflicts-b6qb
+statement: Given another live changeset has already staged a write to the same target, the second mutation can stage with a warning identifying the other work.
+given: Given another live changeset has already staged a write to the same target,
+then: the second mutation can stage with a warning identifying the other work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Staging a mutation on another live changeset's target succeeds with a warning. The warning names the work and staged changes, and says that a later commit will report merge conflicts if the other work commits first. No override or review acknowledgment is required. Merely overlapping work opens no review goals.

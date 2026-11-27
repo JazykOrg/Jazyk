@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-e1s6
+requirement: req:graph-mutations-h4rz
+statement: Given a session completes a goal after staging authorized work, the completion is journaled and its corresponding open change record is cleared.
+given: Given a session completes a goal after staging authorized work,
+then: the completion is journaled and its corresponding open change record is cleared.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'Dual-write operations can stage `edit_doc_prose`. The [chat tools](./tools.md#chat-tools) and GUI inspector also stage fact edits, decree retractions, and limit bumps. `mark_goal_done` and `mark_goal_failed` are not mutations: they record goal resolutions in the journal and clear or keep change records ([goal tools](./tools.md#goal-tools)).'

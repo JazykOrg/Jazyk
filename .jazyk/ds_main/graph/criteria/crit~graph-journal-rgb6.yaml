@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-rgb6
+requirement: req:graph-journal-r07n
+statement: Given two journal entries modify the same node, a mutation lookup returns the newest matching entry first.
+given: Given two journal entries modify the same node,
+then: a mutation lookup returns the newest matching entry first.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`mutations` is how a node finds the commits that created and changed it, and how a goal finds its cause: both lookups read entries newest first and stop at the first hit. A changeset that [rebased](#commit-conflicts) onto commits it did not stage against carries `rebased_from`: the generation it loaded.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-9skt
+requirement: req:graph-commit-conflicts-sf9q
+statement: Given a rebased commit overwrites a field modified after its opening generation, the report identifies the node, field and prior value, generation and author, and the journal records rebased_from.
+given: Given a rebased commit overwrites a field modified after its opening generation,
+then: the report identifies the node, field and prior value, generation and author, and the journal records rebased_from.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: An overwrite of a field changed since the opening generation is reported with node, field, prior value, prior generation and prior author. The journal retains these details and `rebased_from`.

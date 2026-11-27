@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-xz9a
+requirement: req:graph-changesets-01d6
+statement: Given separate human triage and a deterministic check commit, both use the store commit path and each gets its own generation.
+given: Given separate human triage and a deterministic check commit,
+then: both use the store commit path and each gets its own generation.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: Sessions are not the only writers. A human save that dirties sections, alignment's mechanical moves, a dual write, a decree, a ratification, a triage, an answer, and a check run each commit through the same path and take a generation of their own. The [journal kinds](#journal) name them.

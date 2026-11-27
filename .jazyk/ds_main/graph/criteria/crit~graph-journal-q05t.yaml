@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-q05t
+requirement: req:graph-journal-b7z7
+statement: Given a resolved goal opens a downstream goal in its committing mutation, the journal preserves the resolution justification and opening cause for ripple to follow.
+given: Given a resolved goal opens a downstream goal in its committing mutation,
+then: the journal preserves the resolution justification and opening cause for ripple to follow.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: 'Every kind can carry `resolved_goals` (each with its one-line `justification`, and `evidence` where the gate wanted some) and `opened_goals` (each with its `cause`: generation, mutation index, and the edge or computation it traveled). The ripple DAG is derivable, never stored: start at a generation, follow `opened_goals` to the generations that resolved them, repeat; or walk backward from any node''s `updated` marker to the `edit` entry that started everything.'

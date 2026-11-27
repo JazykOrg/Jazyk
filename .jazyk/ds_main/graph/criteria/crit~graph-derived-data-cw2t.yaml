@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-cw2t
+requirement: req:graph-derived-data-00at
+statement: Given one machine has exactly one state without incoming transitions and another has more than one, the first has that state as initial and the second has no initial state.
+given: Given one machine has exactly one state without incoming transitions and another has more than one,
+then: the first has that state as initial and the second has no initial state.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'State machines derive from requirement `transition` fields. One node `sm:<entity-slug>` per entity any transition names as subject: `states` is the union of named states, `initial` is the one state no transition reaches (absent when there are none or several), and each transition carries its requirement. See [derivation](./model/state-machine.md#derivation).'

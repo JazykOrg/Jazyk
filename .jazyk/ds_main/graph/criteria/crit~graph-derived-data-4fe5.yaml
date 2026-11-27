@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-4fe5
+requirement: req:graph-derived-data-55jt
+statement: Given multiple requirements contribute opposite directions and an untyped edge between one entity pair, the relationship groups the contributions under that pair by direction and type and represents the untyped edge as a dependency.
+given: Given multiple requirements contribute opposite directions and an untyped edge between one entity pair,
+then: the relationship groups the contributions under that pair by direction and type and represents the untyped edge as a dependency.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'Relationships are a materialized view over requirement `edges`. On commit the store groups edges by unordered entity pair, one node `rel:<a>~<b>` per pair, and inside it by direction and type: each contribution `{a, b, type, cardinality?, requirements}` carries the requirements behind it.'

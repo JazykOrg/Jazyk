@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-kf5n
+requirement: req:graph-derived-data-8g3s
+statement: Given a board derivation looks up facts for multiple goals, it builds transient fact indices once for the pass and does not persist them.
+given: Given a board derivation looks up facts for multiple goals,
+then: it builds transient fact indices once for the pass and does not persist them.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'Derived indices are computed once per derivation and never stored. A commit, a [board derivation](./reconciler.md#goal-derivation), and the [checks](./compilation.md#checks) each build them from the facts at their start and pass them down: the document levels from the stamped roots, the requirement and entity document orders, parent to children, entity to the requirements naming it, the [levels](./concepts/levels.md#levels) with their members and flow views (a reference reaches the levels its ancestor chain passes through, so each edge and each requirement is visited once per level it reaches), the referrer index the [cone](./reconciler.md#cones) walk follows, and the name token index [lookalike scoring](./goals/dedupe-candidates.md) pairs by. An index is a function of the facts it reads, so what is derived through it is what the scan it replaces derives. The lookups a board derivation and the sweep repeat per goal or per entity (the requirements naming an entity, the instance types, a level''s members) answer from indices built on first use within that derivation and dropped at its end.'

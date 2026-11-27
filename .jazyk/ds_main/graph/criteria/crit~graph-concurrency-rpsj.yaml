@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-concurrency-rpsj
+requirement: req:graph-concurrency-etak
+statement: Given a human edit commits between a session's opening and its completion, the later changeset replays against the human-edited store under the commit lock.
+given: Given a human edit commits between a session's opening and its completion,
+then: the later changeset replays against the human-edited store under the commit lock.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: 'Work is concurrent and claims nothing: any number of sessions, builds, and agents stage changesets against the same store, and the commit lock orders their commits. See [workers and open work](./control-plane.md#workers-and-open-work). - Human paths (chat dual writes, decrees, triage, answers) commit under the same lock, between or during sessions. A session that staged against an older generation rebases onto them at commit ([commit conflicts](#commit-conflicts)).'

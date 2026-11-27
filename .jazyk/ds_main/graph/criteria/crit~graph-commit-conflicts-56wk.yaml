@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-commit-conflicts-56wk
+requirement: req:graph-commit-conflicts-hp80
+statement: Given a staging operation has returned acceptance, its mutation can be read from the existing local open-work record after reload.
+given: Given a staging operation has returned acceptance,
+then: its mutation can be read from the existing local open-work record after reload.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets/commit-conflicts
+  quote: Open changesets persist before accepted tool replies. Their runtime records live in `local/open/<work-id>/`, never in committed graph files.

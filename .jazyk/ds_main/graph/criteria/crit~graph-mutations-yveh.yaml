@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-yveh
+requirement: req:graph-mutations-gqpw
+statement: Given an entity has a standalone authored mention that can be retracted, the mention operation can remove that exact reference from the existing entity.
+given: Given an entity has a standalone authored mention that can be retracted,
+then: the mention operation can remove that exact reference from the existing entity.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Entity tools create, update, delete, merge, group, and dissolve entities. `retract_entity_mention` removes an independently sourced mention.

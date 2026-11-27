@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-e8fy
+requirement: req:graph-change-records-sgve
+statement: Given a person accepts a proposal whose prose changes an entity's evidence, the accepting commit records that entity's review decision.
+given: Given a person accepts a proposal whose prose changes an entity's evidence,
+then: the accepting commit records that entity's review decision.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: 'A human edit through a dual write or an accepted ratification writes the entity''s review the same way: the person reviewed it.'

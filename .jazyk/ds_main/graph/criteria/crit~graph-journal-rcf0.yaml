@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-rcf0
+requirement: req:graph-journal-j1p9
+statement: Given grouping changes an entity's parent, the journaled mutation includes the previous parent for replay.
+given: Given grouping changes an entity's parent,
+then: the journaled mutation includes the previous parent for replay.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: A mutation that moves an entity's `parent` (`update_entity`, `remove_parent` included, `edit_fact`, `group_entities`, `dissolve_entity`, the sweep's dissolve) records the prior parent in its journal mutation, so the reparent flip replays from the journal alone ([flip detection](./reconciler.md#flip-detection)).

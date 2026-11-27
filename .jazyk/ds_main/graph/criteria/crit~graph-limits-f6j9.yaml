@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-limits-f6j9
+requirement: req:graph-limits-t50t
+statement: Given a project attempts to tune a structural limit through its ordinary settings, effective thresholds still come from compiled limits absent a node-specific decree.
+given: Given a project attempts to tune a structural limit through its ordinary settings,
+then: effective thresholds still come from compiled limits absent a node-specific decree.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits
+  quote: Limits make readability computed, not taste. They are built into the binary, in the registry below, and are not project settings ([project settings](./project-settings.md) carries none).

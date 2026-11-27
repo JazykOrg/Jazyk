@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-49gg
+requirement: req:graph-change-records-x7fg
+statement: Given a requirement source becomes stale because its quote stops locating, the change identifies the affected record subject and names the quote propagation route.
+given: Given a requirement source becomes stale because its quote stops locating,
+then: the change identifies the affected record subject and names the quote propagation route.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '`subject` is a node id, a full section reference `doc.md#/ref`, a pair `a~b`, or `scope:<scope>` (the scope root''s `threshold-crossed` finding, see [fan-out](./reconciler.md#fan-out)). `via` names the reference or computation that carried it (`section`, `entities`, `members`, `parent`, `from`, `ledger`, and the rest of the closed list in [change records](./reconciler.md#change-records)).'

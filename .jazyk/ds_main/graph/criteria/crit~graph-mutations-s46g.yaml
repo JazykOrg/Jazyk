@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-s46g
+requirement: req:graph-mutations-9154
+statement: Given a new entity natural key is upserted and later mutated through its returned ID, the store mints the ID once and the mutation keeps it.
+given: Given a new entity natural key is upserted and later mutated through its returned ID,
+then: the store mints the ID once and the mutation keeps it.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'The store mints ids from natural keys: `ent:<slug>`, `req:<stem>-<hash>`, `crit:<stem>-<hash>`, `view:<kind>/<slug>`, `diag:<rule>-<hash>`. No id carries a counter, so two branches that create different nodes never mint the same id, and two branches that extract the same statement mint the same one. A mutation never supplies a new id, only references existing ones. See [identifiers](./model.md#identifiers).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-842h
+requirement: req:graph-changesets-9z20
+statement: Given staged work is disconnected before completion, the staged changes remain recoverable and explicit abandonment discards them without committing.
+given: Given staged work is disconnected before completion,
+then: the staged changes remain recoverable and explicit abandonment discards them without committing.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: A crash, disconnect, stopped session, or exhausted session preserves its changeset. Only explicit completion commits it. Explicit abandonment discards staged content.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-changesets-ph54
+requirement: req:graph-changesets-d3be
+statement: Given an atomic staged changeset contains otherwise valid writes but fails a batch gate at done, none of its staged mutations are published.
+given: Given an atomic staged changeset contains otherwise valid writes but fails a batch gate at done,
+then: none of its staged mutations are published.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/changesets
+  quote: 'Mutations are not applied one by one. A [session](./sessions.md#staged-mutations) stages mutations into a changeset, and `done` runs the batch gates. The changeset commits atomically: - every staged mutation is applied,'

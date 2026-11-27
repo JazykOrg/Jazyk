@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-concurrency-jwet
+requirement: req:graph-concurrency-kqmn
+statement: Given an in-memory reader on the writer thread encounters an existing commit marker, the marker is treated as leftover state rather than a simultaneous writer.
+given: Given an in-memory reader on the writer thread encounters an existing commit marker,
+then: the marker is treated as leftover state rather than a simultaneous writer.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: A store in an in-memory workspace is read and written by one thread, so a reader never meets a commit in progress there and a marker in it is always a leftover.

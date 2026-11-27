@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-5syz
+requirement: req:graph-derived-data-16pb
+statement: Given a query matches another eligible member for an authored view, the match expands that view and can prompt curation without minting a default view.
+given: Given a query matches another eligible member for an authored view,
+then: the match expands that view and can prompt curation without minting a default view.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: Query membership expands existing authored diagrams and supplies curation work. No default diagram definition is created, rewritten or removed by recomputation.

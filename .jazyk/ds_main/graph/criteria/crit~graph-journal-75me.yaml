@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-75me
+requirement: req:graph-journal-y800
+statement: Given one journal file is unreadable and other files remain valid, the reader skips the unreadable file, emits a process warning and does not make the store read-only.
+given: Given one journal file is unreadable and other files remain valid,
+then: the reader skips the unreadable file, emits a process warning and does not make the store read-only.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: 'An entry that does not parse is skipped with one warning naming the file (`[jazyk] warning: journal entry ... skipped`), once per process. The journal is the trail, not the graph: a torn entry makes nothing read-only ([writes and unreadable files](#writes-and-unreadable-files)), but it is never silent, since a missing generation hides a cause from `jazyk ripple` and a spend from the cost report.'

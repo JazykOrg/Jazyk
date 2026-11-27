@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-ew5h
+requirement: req:graph-mutations-ab9h
+statement: Given an existing requirement receives a valid additional source, the requirement tool attaches the source without replacing the requirement ID.
+given: Given an existing requirement receives a valid additional source,
+then: the requirement tool attaches the source without replacing the requirement ID.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Requirement tools create, update, delete and merge obligations. `add_requirement_source` and `remove_requirement_source` manage source locations.

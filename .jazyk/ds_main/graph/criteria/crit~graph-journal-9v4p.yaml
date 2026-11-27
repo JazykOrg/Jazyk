@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-9v4p
+requirement: req:graph-journal-pcsh
+statement: Given a person decrees a replacement for a previously quoted field, the journal identifies the human author and note and records the prior value and source.
+given: Given a person decrees a replacement for a previously quoted field,
+then: the journal identifies the human author and note and records the prior value and source.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`decree`: a human write with no prose behind it (`edit_fact` alone, a node added by decree, `bump_limit`, `retract_decree`). Carries `author`, `note`, and on a mutation written over a quoted value, the prior value and source. - `dual-write`: a prose replacement and its graph mutation in one changeset.'

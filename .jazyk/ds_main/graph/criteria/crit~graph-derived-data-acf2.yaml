@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-acf2
+requirement: req:graph-derived-data-70y8
+statement: Given two requirement sources contribute the same exact mention to an entity, loading the committed graph exposes it once without rewriting the entity shard.
+given: Given two requirement sources contribute the same exact mention to an entity,
+then: loading the committed graph exposes it once without rewriting the entity shard.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: 'A committed requirement adds its source as a mention on every entity it references (deduplicated). An entity reused by reference accumulates cross-document presence without an explicit `upsert_entity` call. These mentions are derived: an entity file omits them and a load adds them back ([node files](#node-files)), so a new requirement never rewrites the files of the entities it names.'

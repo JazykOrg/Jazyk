@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-derived-data-4s74
+requirement: req:graph-derived-data-hgz1
+statement: Given a commit changes a requirement transition, the new state-machine data is recomputed from the authored fact without a direct derived-data mutation.
+given: Given a commit changes a requirement transition,
+then: the new state-machine data is recomputed from the authored fact without a direct derived-data mutation.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/derived-data
+  quote: Derived data is recomputed on every commit and never written by a tool. It cannot drift from the facts because it is a function of them.

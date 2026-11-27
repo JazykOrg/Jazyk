@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-committed-and-local-state-ezk1
+requirement: req:graph-committed-and-local-state-jzsj
+statement: Given a hosted source projection is exported after a graph commit, it exposes the current committed set files.
+given: Given a hosted source projection is exported after a graph commit,
+then: it exposes the current committed set files.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/committed-and-local-state
+  quote: The [hosted runtime](./hosted-runtime.md#source-and-delivery-projections) publishes the same committed files.

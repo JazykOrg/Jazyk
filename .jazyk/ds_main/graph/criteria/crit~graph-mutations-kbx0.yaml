@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-mutations-kbx0
+requirement: req:graph-mutations-c16c
+statement: Given two same-scope entities share a name under different parents, an upsert that omits parent lists the candidates and asks for a parent.
+given: Given two same-scope entities share a name under different parents,
+then: an upsert that omits parent lists the candidates and asks for a parent.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: Upserts key on a natural key, not an id. For entities the natural key is `name` plus `scope`, and `parent` joins the key when the caller supplies it. An upsert without `parent` matches when exactly one entity with that name and scope exists, whatever its parent; several matches is an error naming the candidates and asking for `parent`. See [the natural key under containment](./concepts/identity.md#the-natural-key-under-containment).

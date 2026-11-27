@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-journal-rxez
+requirement: req:graph-journal-myc1
+statement: Given an endpoint does not report cached-input token usage, the trace does not invent a cachedTokens measurement.
+given: Given an endpoint does not report cached-input token usage,
+then: the trace does not invent a cachedTokens measurement.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/journal
+  quote: '`cachedTokens` is the part of the input the endpoint served from its prompt cache, when it reported one ([budgets](./sessions.md#budgets)): stamped and split the same way, absent when the endpoint reported none. A session an external agent drove ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)) spends tokens the harness never sees, so its entry carries no `tokens` at all rather than claiming zero: reading `tokens: 0` on every session, a person would price a build at nothing. The agent can report its own bill instead: [`report_spend`](./tools.md#spend-tool) during the batch, or [`jazyk spend`](../frontends/cli.md#jazyk-spend) on the committed entry, sets `tokens` (and `cachedTokens`) to the agent''s figure and marks it `tokensSource: agent`, so the cost report counts it apart from what the harness measured. An entry without `tokensSource` was measured by the harness. `rounds` counts the session''s rounds, or an external agent''s tool calls.'

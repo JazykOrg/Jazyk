@@ -3,7 +3,7 @@
 id: req:cases-case-format-qpse
 statement: A reconcile-section target identifies a document. Its batch contains each coverage-bearing section in document order. Fenced blocks belong to their holding section and bare headings carry no marks.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/case-format

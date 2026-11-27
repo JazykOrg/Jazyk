@@ -3,7 +3,7 @@
 id: req:cases-case-format-k95c
 statement: Cases have a unique name, skill description and scoring tier. Optional par rounds compare effort with tier defaults.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/case-format

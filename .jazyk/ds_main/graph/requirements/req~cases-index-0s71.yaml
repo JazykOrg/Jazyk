@@ -3,7 +3,7 @@
 id: req:cases-index-0s71
 statement: The benchmark accepts a subset by case YAML name. Multiple YAML blocks in one file may name distinct cases.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/index

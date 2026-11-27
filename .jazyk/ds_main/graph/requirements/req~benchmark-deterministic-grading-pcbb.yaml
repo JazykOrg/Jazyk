@@ -3,7 +3,7 @@
 id: req:benchmark-deterministic-grading-pcbb
 statement: Benchmark checks deterministically inspect staged mutations and sandbox results, using graph state, ledger, files, command exit codes, or recorded verdicts as applicable.
 entities:
-- ent:benchmark
+- ent:deterministic-grading
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/deterministic-grading

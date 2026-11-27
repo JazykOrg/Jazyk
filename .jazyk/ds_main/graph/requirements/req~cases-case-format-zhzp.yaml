@@ -3,7 +3,7 @@
 id: req:cases-case-format-zhzp
 statement: Optional deliverable files seed verification evidence or present binding candidates. Fixtures may seed lint rules. Deterministic assertions all must pass. Cases with scripted steps run as replays and are skipped by the benchmark.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/case-format

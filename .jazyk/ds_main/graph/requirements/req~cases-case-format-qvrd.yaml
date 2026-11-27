@@ -3,7 +3,7 @@
 id: req:cases-case-format-qvrd
 statement: The fixture restricts visible documents to its Markdown map. It optionally seeds graph entities, requirements, views, criteria and section coverage with their documented fields. Seeded views are curated.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/case-format

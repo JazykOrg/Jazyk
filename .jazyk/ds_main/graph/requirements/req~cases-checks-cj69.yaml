@@ -3,7 +3,7 @@
 id: req:cases-checks-cj69
 statement: Workflow checks grade generated requirement rows, tests, falsifiability and verification verdicts. Binding checks read derived status and rerun recorded programmatic tests. A failing-test assertion requires at least one recorded test and all those tests to exit nonzero.
 entities:
-- ent:benchmark
+- ent:deterministic-grading
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/checks

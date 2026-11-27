@@ -3,7 +3,7 @@
 id: req:cases-ancr
 statement: A predefined benchmark case combines one goal, a fixture and deterministic assertions. Case Markdown includes a title, skill description and one case per fenced YAML definition conforming to the schema.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases

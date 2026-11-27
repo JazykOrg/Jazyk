@@ -3,7 +3,7 @@
 id: req:benchmark-deferred-cases-zzz5
 statement: A benchmark case selects a goal by kind and target.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 - ent:session
 sources:
 - doc: docs/benchmark/benchmark.md

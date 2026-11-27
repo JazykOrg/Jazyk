@@ -3,7 +3,7 @@
 id: req:cases-4p7n
 statement: The benchmark catalog has cases for twelve goal kinds. The deferred cases list identifies remaining goal kinds.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases

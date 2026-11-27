@@ -3,7 +3,7 @@
 id: req:cases-checks-z7a1
 statement: The requirementMerged benchmark check requires exactly one of two distinct original requirement IDs to survive, the absorbed ID to redirect to it, and every listed source to remain attached and locate verbatim in its section, ignoring whitespace.
 entities:
-- ent:benchmark
+- ent:deterministic-grading
 - ent:requirement
 sources:
 - doc: docs/benchmark/cases.md

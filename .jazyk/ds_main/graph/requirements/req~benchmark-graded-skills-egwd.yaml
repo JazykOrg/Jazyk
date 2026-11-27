@@ -3,7 +3,7 @@
 id: req:benchmark-graded-skills-egwd
 statement: Case selectors accept names from each case YAML name field, including suffixed names.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/graded-skills

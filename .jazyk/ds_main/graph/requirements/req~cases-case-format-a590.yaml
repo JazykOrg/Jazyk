@@ -3,7 +3,7 @@
 id: req:cases-case-format-a590
 statement: Case goal targets follow the goal kind. Entity IDs serve review and generation; requirement IDs serve verify, declare-edges and bind. Pair goals use sorted IDs. View and grouping goals use their corresponding view, entity or scope target. Derived goal kinds use the seeded fixture.
 entities:
-- ent:benchmark
+- ent:benchmark-case-format
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/case-format

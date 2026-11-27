@@ -3,7 +3,7 @@
 id: req:cases-checks-ff2g
 statement: Deliverable assertions count regex matches in named files and count included paths after excluding optional patterns. Missing files fail a file-match assertion.
 entities:
-- ent:benchmark
+- ent:deterministic-grading
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/checks

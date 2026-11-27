@@ -3,7 +3,7 @@
 id: req:cases-checks-w2nq
 statement: Containment checks count direct children, verify resolved parents and require derived grouping provenance and direct children to match the same member set.
 entities:
-- ent:benchmark
+- ent:deterministic-grading
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/checks

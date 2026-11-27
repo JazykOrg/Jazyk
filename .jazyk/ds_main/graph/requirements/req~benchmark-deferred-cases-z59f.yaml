@@ -3,7 +3,7 @@
 id: req:benchmark-deferred-cases-z59f
 statement: Benchmark requirement checks match the requirement statement field.
 entities:
-- ent:benchmark
+- ent:deterministic-grading
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/deferred-cases

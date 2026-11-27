@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-incremental-builds-0txx~req:model-shared-fields-0j1v
+verdict: consistent
+statements:
+  req:compilation-incremental-builds-0txx: 9e8a6b55673ce4ce
+  req:model-shared-fields-0j1v: 263512dec8612d2f

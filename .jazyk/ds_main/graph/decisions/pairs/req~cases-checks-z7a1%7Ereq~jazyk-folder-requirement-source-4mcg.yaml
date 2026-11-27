@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-checks-z7a1~req:jazyk-folder-requirement-source-4mcg
+verdict: consistent
+statements:
+  req:cases-checks-z7a1: ac4af45ba19c2ccb
+  req:jazyk-folder-requirement-source-4mcg: 5a04ac846c136a15

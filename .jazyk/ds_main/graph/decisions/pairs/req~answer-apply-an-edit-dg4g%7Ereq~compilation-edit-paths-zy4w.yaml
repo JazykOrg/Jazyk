@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-apply-an-edit-dg4g~req:compilation-edit-paths-zy4w
+verdict: consistent
+statements:
+  req:answer-apply-an-edit-dg4g: 49b32ee40caa54e1
+  req:compilation-edit-paths-zy4w: b0280565264abd21

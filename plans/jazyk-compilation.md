@@ -2761,3 +2761,7 @@ Reconciled `docs/compiler/project-settings.md#/project-settings/docs/glob`, `doc
 ### Generation 1272
 
 Recorded 15 g1271-b1271-2-ready-wave judgments against 15 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.82 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1273
+
+Recorded 2 g1272-b1272-2-ready-wave judgments against 3 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.97 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

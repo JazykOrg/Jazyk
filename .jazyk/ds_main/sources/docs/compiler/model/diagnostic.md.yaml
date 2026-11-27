@@ -424,9 +424,10 @@ sections:
         because the statement is the proposal.
       - A decree on a fact that had a quote targets the fact's former source section, and
         `old_text` is the former quote: the edit overwrites the sentence.
-      - A new fact targets the section that sources most of its `from` facts (a sub-entity: the
-        section that defines its parent; a decree with no upstream: the first mention of its
-        first entity), and `old_text` is empty: the sentence is appended to the section's body.
+      - A new derived fact targets the section named by the most primary source locations of
+        its `from` facts. With no such location, use the subject's primary location, then the
+        first available location among its entities. A new decree uses the same fallback.
+        An insertion leaves `old_text` empty and appends the sentence to the section's body.
       - The target is always an existing section. An oversized section or document keeps its
         `section-too-large` or `doc-too-large` advice to split; the proposal never creates a
         document, and it follows the section wherever a split moves it.
@@ -463,7 +464,7 @@ sections:
       diagnostic at the target section with `Apply:` and `Answer:` code actions; the GUI board
       shows the goal blocked with the reason `awaiting ratification`. A `derived` or `decree`
       fact with no open proposal is `unjustified-fact`.
-    hash: ee288aa37817bda6
+    hash: e696a25eec1ab1b8
   /diagnostic/ratification-proposals/code-block-1:
     title: yaml
     kind: code-block
@@ -569,10 +570,6 @@ coverage:
     state: covered
     note: Diagnostic behavior covered by verbatim sources for req:diagnostic-prompts-atrd, req:diagnostic-prompts-a594, req:diagnostic-prompts-x0v5, req:diagnostic-prompts-9g3d, req:diagnostic-prompts-f2wv, req:diagnostic-prompts-9xsy, req:diagnostic-prompts-aa21.
     claimedBy: g267
-  /diagnostic/ratification-proposals:
-    state: covered
-    note: Diagnostic behavior covered by verbatim sources for req:diagnostic-ratification-prf1, req:diagnostic-ratification-e9sb, req:diagnostic-ratification-p3bq, req:diagnostic-ratification-my2c, req:diagnostic-ratification-ppzb, req:diagnostic-ratification-js69, req:diagnostic-ratification-9cde.
-    claimedBy: g268
   /diagnostic/rules-catalog:
     state: covered
     note: The revised `broken-link` wording is quoted in req:diagnostic-rules-catalog-n94r and covers the changed lines. Adjacent warning predicates and source excerpts stay intact.

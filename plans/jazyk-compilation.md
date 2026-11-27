@@ -2885,3 +2885,7 @@ Recorded 60 g1303-b1303-2-ready-wave judgments against 64 exact requirements. Ve
 ### Ratification targets, diagnostic visibility and failed-goal evidence
 
 The abstraction guide proposed adjacent new documents even though the ratification code always proposes an edit to a source location. It counts primary anchors in `derived.from`, including for a sub-entity. The Diagnostic contract now records that rule and the subject/entity fallback. The tool guide qualifies which serving can see staged findings for prompt updates. The Sessions and Tools descriptions now scope failure suppression to the failed goal and link the exact reason and evidence rules. These are prose corrections to the existing implementation.
+
+### Generation 1307
+
+Placed 1 exact updated quote anchor(s) in `docs/compiler/goals/abstract-entity.md` under their existing IDs. Recorded pending reevaluation on the changed requirement provenance obligation. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

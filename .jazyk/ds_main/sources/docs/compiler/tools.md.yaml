@@ -636,8 +636,8 @@ sections:
         `TODO`, under twelve characters) is refused as `bad-reason`, since a failed
         mandatory goal blocks convergence and one once landed by a slip. The commit files a
         `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
-        reason, so the failure surfaces on the thing itself everywhere it renders, and no
-        goal derives on that target while it is open. A failed mandatory goal blocks
+        reason, so the failure surfaces on the thing itself everywhere it renders. The
+        failed goal stays closed while the diagnostic applies. A failed mandatory goal blocks
         convergence; a failed optional goal is recorded and stands
         ([parked and failed](./reconciler.md#parked-and-failed)).
       - `load_skill({name})` or `load_skill({names: [...]})`: load one or several
@@ -663,7 +663,7 @@ sections:
         without committing ([budgets](./sessions.md#budgets)). Over MCP, `beginNext: true` claims the next
         ready batch in the same call ([compilation tools](#compilation-tools)). `done` is
         exempt from the repeated-call guard, so repairing a rejected `done` is legitimate.
-    hash: 17d5a922cc0c0f94
+    hash: c264319c13589435
   /tools/input-classification:
     title: Input classification
     kind: heading
@@ -1311,8 +1311,8 @@ sections:
         on the field. A diagnostic with an
         unanswered prompt opens the blocked [`answer`](./goals/answer.md) goal. The reply
         carries the finding's `id` (a re-report answers with the id it updates), and the
-        session's own staged findings are visible to `diagnostics`, `update_diagnostic`,
-        and `resolve_diagnostic`.
+        session's own staged findings are visible to `diagnostics` and `resolve_diagnostic`,
+        and to `update_diagnostic` on servings that expose it.
       - `update_diagnostic({id, prompt})`: replace the prompt on an open diagnostic (pass
         `null` to remove it). The finding itself is edited through `report_diagnostic`'s
         natural-key upsert; this tool only maintains the question. Never touches a human-set
@@ -1359,7 +1359,7 @@ sections:
         and resolves its ratification proposal (or removes that member from a shared
         proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
       - `delete_criterion({id, reason})`: a criterion the documents no longer support.
-    hash: c16104132a27ea83
+    hash: 1ed823fca78b6854
   /tools/write-tools/grouping-tools:
     title: Grouping tools
     kind: heading
@@ -1460,10 +1460,6 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-generation-tools-d7jm, req:tools-generation-tools-h86k, req:tools-generation-tools-8s6z, req:tools-generation-tools-qbdx, req:tools-generation-tools-b9r4, req:tools-generation-tools-nzgr, req:tools-generation-tools-yv47 cover the section’s stated behavior.
     claimedBy: g300
-  /tools/goal-tools:
-    state: covered
-    note: Quoted requirements req:tools-goal-tools-bsp8, req:tools-goal-tools-eg8d, req:tools-goal-tools-tg5s, req:tools-goal-tools-a42g, req:tools-goal-tools-zfe7, req:tools-goal-tools-23wc, req:tools-goal-tools-ev5d, req:tools-goal-tools-27vm, req:tools-goal-tools-ecrf, req:tools-goal-tools-yfmx cover the section’s stated behavior.
-    claimedBy: g291
   /tools/input-classification:
     state: covered
     note: Quoted requirements req:tools-input-classification-9k6d, req:tools-input-classification-sg33 cover the section’s stated behavior.
@@ -1504,10 +1500,6 @@ coverage:
     state: covered
     note: The revised logical lines are quoted by the existing view update requirement with the empty-members exception explicit.
     claimedBy: g549
-  /tools/write-tools:
-    state: covered
-    note: The exact orphan_anchor quote covers stale anchors, pending placement protection, conditional deletion and mention pruning.
-    claimedBy: g921
   /tools/write-tools/grouping-tools:
     state: covered
     note: Quoted requirements req:tools-grouping-tools-ehak, req:tools-grouping-tools-hg26, req:tools-grouping-tools-c65n cover the section’s stated behavior.

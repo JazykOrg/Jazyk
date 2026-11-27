@@ -535,15 +535,14 @@ sections:
         `settle_pairs`, one claim for several pairs: each entry is validated like a
         `mark_goal_done` claim and records one resolution with its own justification
         ([goal tools](./tools.md#goal-tools)).
-      - `mark_goal_failed({goal, reason})` is always accepted. A goal that cannot honestly be
-        accomplished (documents too deeply contradictory, a target that stopped making
-        sense, a repair the tools cannot express) must be failable, or the board fills with
-        dishonestly resolved goals. Failure files a `goal-failed`
-        [diagnostic](./model/diagnostic.md) on the goal's target with the reason, so the
-        failure surfaces on the thing itself everywhere it renders, and no goal derives on that
-        target while the diagnostic is open. A failed mandatory goal blocks convergence; a
-        failed optional goal is recorded and stands. A change to the target resolves the
-        diagnostic, and so does a person retrying it.
+      - `mark_goal_failed({goal, reason})` is available for a goal in the session. Give a
+        concrete reason that passes the [goal tool's validation](./tools.md#goal-tools). A
+        goal that cannot honestly be accomplished must be failable. Failure files a
+        `goal-failed` [diagnostic](./model/diagnostic.md) on the goal's target with the
+        reason. The failed goal stays closed while the diagnostic applies. A failed mandatory
+        goal blocks convergence. A failed optional goal is recorded and remains visible.
+        A [qualifying change](./reconciler.md#parked-and-failed) or an explicit human retry
+        clears the diagnostic.
       - Parking is neither. A goal that a session leaves unresolved and unfailed stays open
         for another session in the same build. The build parks it after four counted
         attempts. Cancellation and endpoint failures that spent nothing do not count.
@@ -559,7 +558,7 @@ sections:
       ([bubbling](./reconciler.md#bubbling)). Dismissing a limit goal is a graph write, not
       goal state: the node's own limit is raised with decree provenance
       ([per-node bumps](./graph.md#per-node-bumps)).
-    hash: 70badaf71b0b57e6
+    hash: acd715fd47ce596e
   /sessions/skills:
     title: Skills
     kind: heading
@@ -1055,10 +1054,6 @@ coverage:
     state: covered
     note: 'Quotes cover the repeated calls contract: req:sessions-repeated-calls-dw6y, req:sessions-repeated-calls-yhe9, req:sessions-repeated-calls-nnsm, req:sessions-repeated-calls-875s, req:sessions-repeated-calls-n1ep, req:sessions-repeated-calls-x74t, req:sessions-repeated-calls-dynh.'
     claimedBy: g97
-  /sessions/resolving-failing-parking:
-    state: covered
-    note: 'Quotes cover the resolving failing parking contract: req:sessions-resolving-failing-7y00, req:sessions-resolving-failing-p511, req:sessions-resolving-failing-tfmy, req:sessions-resolving-failing-kp2f, req:sessions-resolving-failing-jq0f, req:sessions-resolving-failing-yjtp.'
-    claimedBy: g102
   /sessions/skills:
     state: covered
     note: 'Quotes cover the skills contract: req:sessions-skills-w81k, req:sessions-skills-agn6, req:sessions-skills-4gyz, req:sessions-skills-ma61, req:sessions-skills-ss8q, req:sessions-skills-yk5c, req:sessions-skills-akw7.'

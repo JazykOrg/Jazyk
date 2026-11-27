@@ -242,10 +242,9 @@ sections:
       - The sentence is the sub-entity's `definition`, written in the documents' vocabulary as
         prose the author would keep: "The order service contains a pricing module that
         computes totals and applies discounts." Never graph jargon.
-      - The harness picks the target section ([the proposal](./ratify.md#the-proposal)): the
-        section that defines the parent, or a new sub-document beside it when that section is
-        over its size threshold. The session's `reasoning` names the section it has in mind,
-        for the reviewer.
+      - The harness chooses an existing target section using the sub-entity's
+        `derived.from` primary source locations ([the proposal](./ratify.md#the-proposal)).
+        The session's `reasoning` names its intended section for the reviewer.
       - One proposal per fact. A parent that gains three parts is three definitions, or one
         derived requirement naming the three. The session may stage that requirement:
         `upsert_requirement` with `provenance: {derived: {from, reasoning}}` in place of
@@ -261,7 +260,7 @@ sections:
         and mentions back to its parent ([retract](./ratify.md#retract)); the owner may also
         write the sentence by hand, and the next `reconcile-section` lands on the pending fact
         under its natural key ([write the sentence by hand](./ratify.md#write-the-sentence-by-hand)).
-    hash: e3fc8c7b43378433
+    hash: 4c8e2d6c4d5a9127
   /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree:
     title: The decision at the top of the tree
     kind: heading
@@ -797,10 +796,6 @@ coverage:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-after-the-split-ghxk, req:abstract-entity-after-the-split-zabr.
     claimedBy: g385
-  /the-abstract-entity-goal/gate/docs-proposals:
-    state: covered
-    note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-docs-proposals-r3mn, req:abstract-entity-docs-proposals-ycpp, req:abstract-entity-docs-proposals-sq0a.
-    claimedBy: g383
   /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree:
     state: covered
     note: Entity abstraction behavior covered by verbatim sources for req:abstract-entity-the-decision-at-9nbr, req:abstract-entity-the-decision-at-88pf.

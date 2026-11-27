@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:review-entity-t19d
+requirement: req:review-entity-dpqe
+statement: Inspect an entity requiring review. It has one mandatory tier-two goal and receives the judgment skill.
+kind: positive
+source:
+  doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal
+  quote: '- Class: compile. Mandatory. Readiness tier 2. - Unit: one entity. Goal id `g:review-entity:ent:<slug>`. - Skill: [`judgment`](../skills/judgment.md).'

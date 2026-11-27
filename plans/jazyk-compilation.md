@@ -3561,3 +3561,11 @@ Committed 80 exact sourced criteria for diagram, engine-ci from the engine stagi
 ### Generation 1472
 
 Committed 80 exact sourced criteria for engine-ci, entity from the engine staging scope. Completed engine-ci. The worker scope opened at generation 1471. The checkpoint took 20.61 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.
+
+### Generation 1473
+
+Committed 27 exact sourced criteria for entity from the engine staging scope. Completed entity. The worker scope opened at generation 1472. The checkpoint took 19.99 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.
+
+The compile worktree ran short of disk space because historical MCP transcripts occupied 4.4 GB. After the signed generation 1468 checkpoint, transparently compressed 33 closed transcripts through the filesystem, preserving every byte, original paths, ownership, file mode, and modification times. Verified the four active traces were untouched. Recovered 1,501,618,176 allocated bytes and resumed larger criteria checkpoints. Historical board and stage-proof archives also retain verified decoded bytes.
+
+One controlled full board read at generation 1468 produced a 6,873,524-byte JSON-RPC wrapper and appended 4,437,451 bytes to the serving’s transcript. Sent the measured trace cost and the Journal provenance/role-move findings to the Feedback agent.

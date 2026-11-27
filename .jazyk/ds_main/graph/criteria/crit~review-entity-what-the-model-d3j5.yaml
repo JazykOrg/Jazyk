@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:review-entity-what-the-model-d3j5
+requirement: req:review-entity-what-the-model-gtzg
+statement: Review two confirmed equivalents and a genuinely distinct obligation. The merge retains all duplicate sources and the distinct obligation remains independent.
+kind: positive
+source:
+  doc: docs/compiler/goals/review-entity.md
+  section: /the-review-entity-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
+    agent contract, the active skills, the project block, the goals block, the loaded set.
+    The goal block carries the contract paragraph from
+    [`prompts/goals/review-entity.md`](./prompts/goals/review-entity.md): read the requirements as a
+    whole; refresh the definition, stereotype, and parent only when the statements support
+    it; set the part's `parent` where a stated composition leaves it unset; judge every
+    listed lookalike, merging name variants and synonyms and keeping
+    fields, parts, states, roles, thresholds, instances, and child concepts apart; add a
+    missing reference with `update_requirement` passing only `id` and `entities`. Merge
+    confirmed equivalents and retain all their sources. Keep genuinely distinct requirements.
+    Keep uncertain pairs and record the unresolved distinction. Only report what the author can
+    act on, with severity `error` only when two statements cannot both hold; add missing
+    edges with `update_requirement` passing only `id` and `edges`; resolve lapsed
+    diagnostics and refile those naming a dead subject; when in doubt keep both and file;
+    mark done with no mutation when everything is coherent. Then the change in one line,
+    the gate in one line, and the hints.

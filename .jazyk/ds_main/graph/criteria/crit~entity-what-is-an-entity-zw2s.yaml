@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:entity-what-is-an-entity-zw2s
+requirement: req:entity-what-is-an-entity-vzfb
+statement: Reconcile one sentence using two names for the same subject. The graph has one entity and uses the alternate wording as an alias.
+kind: positive
+source:
+  doc: docs/compiler/model/entity.md
+  section: /entity/what-is-an-entity
+  quote: 'One sentence, one subject: a sentence that names its subject twice introduces one entity, not two. "This software is a warehouse management system" defines a single concept; "this software" and "warehouse management system" are the same node, the second wording an alias.'

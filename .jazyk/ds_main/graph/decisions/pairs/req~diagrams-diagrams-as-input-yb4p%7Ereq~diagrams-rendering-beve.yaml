@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:diagrams-diagrams-as-input-yb4p~req:diagrams-rendering-beve
-verdict: consistent
-statements:
-  req:diagrams-diagrams-as-input-yb4p: 332084b2698e7ff3
-  req:diagrams-rendering-beve: 90f61b90ddc6f89d

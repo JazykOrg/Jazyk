@@ -30,3 +30,6 @@ sources:
 - doc: docs/consumers/bind.md
   section: /binding/when-binding-runs
   quote: '- `unbound`: the requirement has no row. It is new (just extracted), or the whole ledger is (an adopted project). - `requirement-changed`: the `statement` hash moved. The requirement was reworded, so the recorded test judges a sentence the graph does not hold.'
+- doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: '- `criterion-unbound`: the requirement has a criterion without a recorded test. - `criterion-changed`: a criterion''s statement hash differs from the hash saved with its test.'

@@ -2049,3 +2049,7 @@ Recorded 23 post-rendering comparison cohort 3 judgments against 29 exact requir
 ### Generation 1092
 
 Reviewed MCP Server and Reconciler in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 71 added judgments since the review opened at generation 1088. Added 0 sourced secondary references and 0 exclusions. Preserved all 16,815 prior pair files, authored statements, source records and ledger. Checkpoint took 21.18 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1093
+
+Merged the corrected overview into the matching renderer contract, preserving exact sources, cache checks, authored view input and the absence of separate diagram elements. Absorbed the narrow criterion-reason requirement into the complete Bind trigger without changing its statement. The obsolete narrow Statement exclusion cleared because the keeper already names Statement directly. Verified both redirects, 26 dependent judgment expiries and all 16,789 surviving pair shards.

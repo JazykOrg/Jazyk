@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-created-when-1tnk
+requirement: req:retrace-created-when-ta5x
+statement: Remove two referenced nodes from one authored target. Both dead pointers appear on one Retrace goal, which retires after the remaining target has no broken references.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/created-when
+  quote: |-
+    Several dead references on one target fold into one goal
+    ([change records](../reconciler.md#change-records)). The commit that resolves the goal
+    removes every dead reference the session did not re-point, so the finding ends; deleting
+    the target ends it too.

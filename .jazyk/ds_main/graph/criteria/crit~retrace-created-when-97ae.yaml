@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-created-when-97ae
+requirement: req:retrace-created-when-3teb
+statement: Try deleting an entity whose current authored or containment references would dangle. The gate refuses the deletion, while an explicit merge can rewire supported references.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/created-when
+  quote: |-
+    Deleting an entity still referenced by requirements or named as a `parent` is refused
+    ([mutations](../graph.md#mutations)), so `entities`, `transition`, and `parent` never
+    dangle. A requirement deleted while entities reference it is the ordinary case: those
+    entities' fact hashes change, which derives [`review-entity`](./review-entity.md),
+    not a retrace; `retrace` derives only where a stored reference or a provenance on the
+    live node names the dead one. A merge rewrites every reference mechanically and derives
+    no retrace. A section removed from a document kills its quotes, the sweep deletes the
+    requirements they anchored, and the findings above follow from those deletions.

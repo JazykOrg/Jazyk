@@ -1,0 +1,56 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-what-the-model-3zpg
+requirement: req:reconcile-section-what-the-model-5q76
+statement: Preview an ingest goal with changed text, stale sources and known subjects. Its initial package includes those anchors and stubs and the assembled extraction instructions.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/what-the-model-sees
+  quote: |-
+    The `extraction` skill is active from the first round: the kind names it, and loading a
+    section brings it anyway ([skills](../sessions.md#skills)). The skill carries the
+    sentence test, granularity, enumerations, code blocks, test cases, quotes, entities,
+    edges, transitions, attributes, stability, and coverage honesty; the doctrine
+    behind it is [statements](../concepts/statements.md).
+
+    The initially loaded set for the batch holds, per section:
+
+    - The section body, whole, with the diff marked from the record (each added line
+      prefixed `+ `, the removed lines listed under it), or truncated with `read_section` pointers when it exceeds its share
+      of the budget; its parent chain as titles, for orientation.
+    - Under the body, the requirements already sourced from the section: id, `statement`,
+      quote, entities, edges and transition. An unchanged statement is a no-op, and a
+      coverage claim sees what the section already yielded.
+    - The stale anchors, each with its statement or entity name, its dead quote, and its
+      former section.
+    - The linked-from block: mentions and requirement quotes in other documents whose links
+      resolve to this document, capped at twelve, and the `primarySubject` or
+      `candidateSubjects` line ([incoming links](#incoming-links)).
+    - The known entities: those mentioned in the document first, then the rest of the graph
+      as a count with a `search` pointer; each a stub (name, one definition line,
+      stereotype) ([policy](../context.md#policy)).
+
+    E.g.:
+
+    ```
+    ## Goals
+    - [g:reconcile-section:docs/orders.md#/orders/holds] mandatory
+      [contract paragraph]
+      Change: 1 line added, 1 removed (edit g412); 1 stale anchor.
+      Gate: coverage mark staged or recorded; stale anchors addressed; every quote locates;
+      every added line accounted for.
+      Hints: 3 requirements already sourced; stale req:orders-6 "held orders expire after
+      21 days"; primarySubject: ent:order (Order); 14 known entities, search before create;
+      skill extraction
+
+    ## Loaded (9.8k of 24k chars)
+    - docs/orders.md#/orders/holds   section body, with the diff marked; 3 requirements sourced
+    - linked from docs/main.md#/systems   "[Orders](./orders.md)" introduced ent:order
+    - ent:order    stub (definition only)   [7 requirements loadable: h:ent:order:requirements]
+    - ent:hold, ent:payment   stubs
+    skills: extraction (active); judgment, flow-views, structural-views, abstraction, conformance (load_skill)
+    ```
+
+    `jazyk preview <goal>` renders the prompt before it is spent
+    ([preview](../sessions.md#preview)).

@@ -1,0 +1,25 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:retrace-created-when-cy5c
+requirement: req:retrace-created-when-agc2
+statement: Remove a node included in an authored view and inspect the resulting work. Retrace names the missing view reference and includes deletion provenance when available.
+kind: positive
+source:
+  doc: docs/compiler/goals/retrace.md
+  section: /the-retrace-goal/created-when
+  quote: |-
+    Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
+    The goal derives from two [change record](../graph.md#change-records) kinds, both
+    computed per derivation from references that name no live node
+    ([garbage collection](../graph.md#garbage-collection)):
+
+    - `view-member-gone`: a node listed in a curated view's `members`, `excluded`, or
+      `collapse` no longer exists. The subject is the view; `via` is the list (`members`,
+      `excluded`, `collapse`); `detail` names the dead node and its position in the list,
+      and the reason and generation of its deletion when this machine's journal holds them. Authored presentation references also participate. A query is re-matched at the same commit
+      ([membership](../model/view.md#membership)).
+    - `node-deleted`: a live node still points at a node that no longer exists, `via`
+      naming the reference: `from` on derived provenance (an entity, view, or
+      requirement synthesized from the dead node), `edges` on the requirement that stated
+      an instance's `instantiation` (the instance lost its type), `attributes` (an
+      attribute whose provenance quote died with its section).

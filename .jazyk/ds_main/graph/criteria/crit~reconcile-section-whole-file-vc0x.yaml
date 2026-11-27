@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconcile-section-whole-file-vc0x
+requirement: req:reconcile-section-whole-file-5a1b
+statement: Try marking an opaque input non-normative when a current source selects it as an asset. The gate rejects that coverage claim before staging.
+kind: positive
+source:
+  doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/whole-file-inputs
+  quote: |-
+    Invalid blob coverage is rejected before staging, so a failed goal can be saved
+    without retaining an unsupported coverage claim. An explicitly failed goal may
+    finish without marking its sections. Its failure remains visible and blocks
+    convergence. Staged coverage claims still pass their normal validation.
+    The blob follows prose documents in ingest order and waits for referring documents. Its coverage is invalidated when its bytes
+    or referring section context changes. A `non-normative` mark requires a specific
+    reason and is rejected while a requirement references the input. Delivery remains
+    [referenced-asset generation](../../consumers/gen.md#referenced-assets).
+
+    `classify_input` selects whole-file asset processing or normal document parsing. See [asset classification](../parsing.md#asset-classification).

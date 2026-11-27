@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cases-execution-7rck~req:replays-running-replays-1873
+verdict: consistent
+statements:
+  req:cases-execution-7rck: df0b05ab8647d72b
+  req:replays-running-replays-1873: ef426964754a579c

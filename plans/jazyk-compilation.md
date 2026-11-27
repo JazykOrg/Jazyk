@@ -3705,3 +3705,7 @@ Checkpointed the Semantic Graph abstraction in generation 1508. The documented c
 ### Generation 1511
 
 Checkpointed the Benchmark abstraction in generation 1510. The documented children Deterministic grading, Benchmark case format took 20 lead roles, changing the parent count from 156 to 136. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. Derived child ratifications remain open. Staging used 354,485,096 journal bytes. One exact native graph repair removed 18 detached reference mentions and restored the previously authored Benchmark file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.
+
+### Generation 1512
+
+Recorded 58 structural-data-and-benchmark-1 judgments against 82 exact requirements. All endpoint hashes and exact sources were verified after the disjoint scopes committed. The comparisons preserve benchmark harness distinctions and sourced semantics for graph data. The original sealed roster was preserved. Checkpoint took 19.58 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-workspace-fzpc
+requirement: req:hosted-runtime-workspace-22ga
+statement: Attempt workspace import using a normalized relative path and then paths with rejected components. The valid input remains usable and invalid names are refused.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: A workspace is a map from project-relative file paths to bytes. It contains source documents, `.jazyk/jazyk.toml`, the graph, human decisions, generation ledger, and other project files. Paths must be normalized relative paths. Absolute paths, parent traversal, backslashes, colons, null bytes, and empty path components are rejected.

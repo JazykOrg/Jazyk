@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-symlink-snapshots-rds2
+requirement: req:hosted-runtime-symlink-snapshots-cyex
+statement: Project a supported symlink entry. Its target text retains the normal map shape and the symlinks metadata identifies it for Git mode 120000 without a new manifest.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/symlink-snapshots
+  quote: Text delivery projections carry `symlinks`, the candidate paths whose text is a relative link target. Git consumers use mode `120000` for those entries. Ordinary text maps keep their existing shape. This is entry metadata in the projection, not a project manifest file.

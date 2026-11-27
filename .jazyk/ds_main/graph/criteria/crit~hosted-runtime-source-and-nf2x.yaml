@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-source-and-nf2x
+requirement: req:hosted-runtime-source-and-tp56
+statement: Project a workspace with an authored doc, canonical config, generated implementation and private history. Existing authored files and config remain in the Source map, while generated and hidden records are excluded.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/source-and-delivery-projections
+  quote: '`source` keeps authored files that still exist, plus the resolved `.jazyk/jazyk.toml` configuration and documentation inputs. Deleted files disappear. Graph state, conversations, compiler backups, Git internals, and ledger-owned generated files are excluded. The host records new authored membership when a person imports or creates a file.'

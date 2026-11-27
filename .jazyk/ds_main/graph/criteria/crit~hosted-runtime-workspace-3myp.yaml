@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-workspace-3myp
+requirement: req:hosted-runtime-workspace-zc4q
+statement: Open a hosted Workspace containing a legacy snapshots directory for a selected set. The request removes that directory and does not add per-batch graph captures or trace transcripts to project bytes.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/workspace-snapshots
+  quote: A hosted workspace keeps no per-batch replay state. A batch writes no [graph snapshot](./sessions.md#snapshots) and no trace transcript into the snapshot. A hosted request removes legacy `snapshots/` directories from its resolved set stores.

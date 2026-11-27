@@ -2729,3 +2729,7 @@ Introduced Task Execution as a derived Jazyk subject from its saved task, settin
 ### Generation 1263
 
 Retracted 17 formerly projected Jazyk mentions carried forward when Task Execution requirements moved. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1264
+
+Recorded 33 g1263-b1263-3-ready-wave judgments against 17 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.72 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

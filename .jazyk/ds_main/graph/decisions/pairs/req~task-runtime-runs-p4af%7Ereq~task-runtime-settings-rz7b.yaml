@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-runs-p4af~req:task-runtime-settings-rz7b
+verdict: consistent
+statements:
+  req:task-runtime-runs-p4af: 37049d5dadc716ee
+  req:task-runtime-settings-rz7b: b343090c548506d5

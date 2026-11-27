@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-1s55
+requirement: req:compiler-division-of-labor-9ve1
+statement: Given an ingest session completes a normative section and reads a selected non-normative section, its recorded goal outcome has a justification and the two section dispositions are covered and non-normative respectively.
+given: Given an ingest session completes a normative section and reads a selected non-normative section,
+then: its recorded goal outcome has a justification and the two section dispositions are covered and non-normative respectively.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'justifications: why a goal is done or why it cannot be, and marking sections covered or non-normative.'

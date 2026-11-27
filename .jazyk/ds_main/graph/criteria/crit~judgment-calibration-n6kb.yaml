@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:judgment-calibration-n6kb
+requirement: req:judgment-calibration-qspt
+statement: Given an unchanged build reloads a documented diagnostic whose supporting facts have not changed, its diagnostic node and severity remain the same.
+given: Given an unchanged build reloads a documented diagnostic whose supporting facts have not changed,
+then: its diagnostic node and severity remain the same.
+kind: positive
+source:
+  doc: docs/compiler/concepts/judgment.md
+  section: /judgment/calibration
+  quote: |-
+    A diagnostic's severity stays stable across builds unless the underlying facts
+      materially change. Diagnostics are sticky nodes, reconciled rather than regenerated, so
+      a rebuild over unchanged documents does not reshuffle severities. See
+      [diagnostic](../model/diagnostic.md).

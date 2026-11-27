@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-8ena
+requirement: req:tools-c208
+statement: Given the same read tool is exposed to an in-process compiler session and a stdio MCP client, both use the registry schema and dispatch to the same implementation.
+given: Given the same read tool is exposed to an in-process compiler session and a stdio MCP client,
+then: both use the registry schema and dispatch to the same implementation.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    The tool registry is the graph's only interface for models. One registry, one set of
+    schemas, served two ways:
+
+    - in-process, to [sessions](./sessions.md) during compilation,
+    - over stdio as an MCP server (`jazyk mcp <toolsets>`), to external agents. See
+      [MCP](../frontends/mcp.md).
+
+    Both servings dispatch the same implementations, so the tools an external agent uses are
+    exactly the tools the compiler uses.

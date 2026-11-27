@@ -1,0 +1,21 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:scopes-authoring-ygn0
+requirement: req:scopes-authoring-nv18
+statement: Given deduplication judges two public entity IDs to be one concept, the merge preserves an absorbed ID redirect to the surviving concept.
+given: Given deduplication judges two public entity IDs to be one concept,
+then: the merge preserves an absorbed ID redirect to the surviving concept.
+kind: positive
+source:
+  doc: docs/compiler/concepts/scopes.md
+  section: /scopes/authoring
+  quote: |-
+    To keep same-named concepts apart, state the scope in the prose. E.g. "this `Order` is
+      internal to the billing service." The model captures it during a
+      [`reconcile-section`](../goals/reconcile-section.md) session.
+    - To make two mentions one concept, leave them public and let the documents agree. A
+      duplicate that slips through under two names is repaired with `merge_entities`: by a
+      [`review-entity`](../goals/review-entity.md) goal when the entity's own neighborhood
+      shows a lookalike, by a [`dedupe-candidates`](../goals/dedupe-candidates.md) goal
+      when a cross-document lookalike scores high. Both leave a redirect from the absorbed
+      id. See [identity](./identity.md#operations-preserve-identity).

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-4n40
+requirement: req:compiler-division-of-labor-ce8j
+statement: Given an authored view and a stale, unprotected source location eligible for deterministic cleanup, the harness can render the view and sweep that location without a model-authored cleanup decision.
+given: Given an authored view and a stale, unprotected source location eligible for deterministic cleanup,
+then: the harness can render the view and sweep that location without a model-authored cleanup decision.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: '[rendering](./diagrams.md#rendering) and [garbage collection](./graph.md#garbage-collection).'

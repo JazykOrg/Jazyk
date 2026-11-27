@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:judgment-the-review-asymmetry-anhq
+requirement: req:judgment-the-review-asymmetry-tn58
+statement: Given an attempted rejudge-pair completion omits the required verdict evidence, the gate refuses completion as incomplete.
+given: Given an attempted rejudge-pair completion omits the required verdict evidence,
+then: the gate refuses completion as incomplete.
+kind: positive
+source:
+  doc: docs/compiler/concepts/judgment.md
+  section: /judgment/the-review-asymmetry
+  quote: |-
+    Judgment gates verify completeness, not correctness. The `rejudge-pair` gate checks that
+    a verdict with reasoning exists per neighbor; it cannot know that a `consistent` verdict
+    is true. Verdict quality is measured by the [benchmark](../../benchmark/benchmark.md),
+    not by a gate.

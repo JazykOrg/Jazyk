@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-hjyc
+requirement: req:tools-ae9t
+statement: Given a model mutation changes graph facts in a way that creates work, the harness derives the new goals from those facts and the mutation tool does not accept an enqueue request.
+given: Given a model mutation changes graph facts in a way that creates work,
+then: the harness derives the new goals from those facts and the mutation tool does not accept an enqueue request.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools
+  quote: |-
+    The catalog is deliberately small. Weak models handle few, simple tools better than many
+    clever ones. No tool enqueues work: the model writes graph state, the harness derives the
+    [goals](./reconciler.md#goal-derivation).

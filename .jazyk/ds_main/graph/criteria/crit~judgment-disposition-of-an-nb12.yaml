@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:judgment-disposition-of-an-nb12
+requirement: req:judgment-disposition-of-an-xf94
+statement: Given the documents explicitly leave an actionable design choice to a human, the decision diagnostic carries its question and alternatives and a corresponding answer goal.
+given: Given the documents explicitly leave an actionable design choice to a human,
+then: the decision diagnostic carries its question and alternatives and a corresponding answer goal.
+kind: positive
+source:
+  doc: docs/compiler/concepts/judgment.md
+  section: /judgment/disposition-of-an-ambiguity
+  quote: |-
+    A decision the documents leave open is a diagnostic too: rule `decision`, with a `prompt`
+    carrying the question and the options, answered by a human through the
+    [`answer`](../goals/answer.md) goal. See [prompts](../model/diagnostic.md#prompts).
+    Generation grades what it had to invent the same way: each invented choice is an
+    `invented-choice` diagnostic, error, warning, or suppressible info by the scope of the
+    invention. See [generation](../../consumers/gen.md).

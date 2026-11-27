@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-rq39
+requirement: req:compiler-division-of-labor-f44y
+statement: Given natural-key upserts retry one entity and a subsequent valid merge absorbs it into a survivor, retries retain the same ID, and the absorbed ID resolves to the survivor after a reload.
+given: Given natural-key upserts retry one entity and a subsequent valid merge absorbs it into a survivor,
+then: retries retain the same ID, and the absorbed ID resolves to the survivor after a reload.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'identity: ids minted once, natural keys, redirects on merge, and the [graph store](./graph.md) with its [validation gates](./graph.md#validation-gates),'

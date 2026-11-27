@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-tn4d
+requirement: req:main-how-it-works-fy13
+statement: Given a successful compile has exited, a fresh process reads the resulting semantic graph as the build artifact.
+given: Given a successful compile has exited,
+then: a fresh process reads the resulting semantic graph as the build artifact.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: The graph is the build artifact, and compilation is a goal board.

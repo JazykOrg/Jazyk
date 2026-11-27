@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-division-of-labor-f1fc
+requirement: req:compiler-division-of-labor-h5tq
+statement: Given a source section explicitly states an entity, attribute, typed edge and state transition, an extraction judgment stages each supported kind from the section and records its statement.
+given: Given a source section explicitly states an entity, attribute, typed edge and state transition,
+then: an extraction judgment stages each supported kind from the section and records its statement.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/division-of-labor
+  quote: 'extraction: statements, entities, edges, transitions, and attributes from a section,'

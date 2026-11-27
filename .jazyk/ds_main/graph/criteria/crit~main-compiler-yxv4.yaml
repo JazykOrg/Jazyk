@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-compiler-yxv4
+requirement: req:main-compiler-zh1y
+statement: Given two authored views in a settled compile fixture, each view has a generated diagram.
+given: Given two authored views in a settled compile fixture,
+then: each view has a generated diagram.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/compiler
+  quote: The compiler reconciles the documentation into the semantic graph, surfaces ambiguity, open-endedness, and contradictions as diagnostics along the way, and draws every view as a diagram.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-ba4s
+requirement: req:main-how-it-works-44pg
+statement: Given an immediate repeat of a converged compile with unchanged inputs, it derives zero goals and makes zero LLM calls.
+given: Given an immediate repeat of a converged compile with unchanged inputs,
+then: it derives zero goals and makes zero LLM calls.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A rebuild with no changes derives zero goals and makes zero LLM calls.

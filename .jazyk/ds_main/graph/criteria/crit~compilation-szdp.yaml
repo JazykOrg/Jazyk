@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-szdp
+requirement: req:x-qjmb
+statement: Given a build reconciles changed documentation for one selected document set, its settled graph reflects that documentation and supplies the graph against which that set's diagrams, deliverable and tests are aligned.
+given: Given a build reconciles changed documentation for one selected document set,
+then: its settled graph reflects that documentation and supplies the graph against which that set's diagrams, deliverable and tests are aligned.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: 'A build brings the [graph](./model.md) in line with the documents and the rest of the system in line with the graph: docs, graph, diagrams, deliverable, and tests as one fixed point.'

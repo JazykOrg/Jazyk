@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-62k0
+requirement: req:compiler-3pzy
+statement: Given the compiler has reconciled a documented requirement and the process exits, a fresh process loading the project graph can query that reconciled requirement.
+given: Given the compiler has reconciled a documented requirement and the process exits,
+then: a fresh process loading the project graph can query that reconciled requirement.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler
+  quote: The compiler maintains a persistent [semantic graph](./model.md) that mirrors the project's documentation.

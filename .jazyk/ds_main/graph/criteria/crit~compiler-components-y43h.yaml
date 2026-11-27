@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-components-y43h
+requirement: req:compiler-components-rxfy
+statement: Given the compiler architecture is enumerated by build component and frontend-shared component, five of the seven belong to the compiler proper and the control plane and ACP bridge are shared by every frontend.
+given: Given the compiler architecture is enumerated by build component and frontend-shared component,
+then: five of the seven belong to the compiler proper and the control plane and ACP bridge are shared by every frontend.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components
+  quote: Seven components carry a build. Five are the compiler proper. The control plane and the ACP bridge are shared with every frontend.

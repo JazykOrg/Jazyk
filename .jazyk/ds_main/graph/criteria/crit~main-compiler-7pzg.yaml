@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-compiler-7pzg
+requirement: req:main-compiler-jf1b
+statement: Given two authored obligations are judged contradictory, the compiler records a contradiction diagnostic alongside graph facts.
+given: Given two authored obligations are judged contradictory,
+then: the compiler records a contradiction diagnostic alongside graph facts.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/compiler
+  quote: The compiler reconciles the documentation into the semantic graph, surfaces ambiguity, open-endedness, and contradictions as diagnostics along the way, and draws every view as a diagram.

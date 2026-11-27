@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-8306
+requirement: req:main-how-it-works-7mrc
+statement: Given a build first derives ready compile work and that work makes an affected GC cone ready, the build can run a GC burst after the compile burst and continue until convergence.
+given: Given a build first derives ready compile work and that work makes an affected GC cone ready,
+then: the build can run a GC burst after the compile burst and continue until convergence.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: A build interleaves the two classes in bursts until it [converges](./compiler/compilation.md#convergence).

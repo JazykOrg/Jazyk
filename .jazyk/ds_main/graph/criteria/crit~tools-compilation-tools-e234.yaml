@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:tools-compilation-tools-e234
+requirement: req:tools-compilation-tools-hexy
+statement: Given an MCP worker opens one scheduled batch and performs an authorized graph mutation, the mutation stays in the batch changeset and is subject to the same gates as the in-process session.
+given: Given an MCP worker opens one scheduled batch and performs an authorized graph mutation,
+then: the mutation stays in the batch changeset and is subject to the same gates as the in-process session.
+kind: positive
+source:
+  doc: docs/compiler/tools.md
+  section: /tools/compilation-tools
+  quote: |-
+    Compilation over MCP is goal-based: the agent claims goal batches from
+    [the board](./reconciler.md#goal-derivation), staging graph writes into an open
+    changeset exactly as an in-process session does. Several batches may be open per
+    serving ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).

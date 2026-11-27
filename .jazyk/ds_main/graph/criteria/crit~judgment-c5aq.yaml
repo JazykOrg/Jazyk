@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:judgment-c5aq
+requirement: req:judgment-wytq
+statement: Given a judgment records reasoning for a diagnostic and an explanation for a completed goal, the resulting diagnostic and goal outcome each retain their own explanation for audit.
+given: Given a judgment records reasoning for a diagnostic and an explanation for a completed goal,
+then: the resulting diagnostic and goal outcome each retain their own explanation for audit.
+kind: positive
+source:
+  doc: docs/compiler/concepts/judgment.md
+  section: /judgment
+  quote: |-
+    `reasoning` is the recorded why, stored next to what it explains. See
+    [shared fields](../model.md#shared-fields). It appears in several places, but it is one
+    idea:
+
+    - On extracted facts (entities, requirements, views, attributes): why the fact is shaped
+      this way, drawn from the documents' own explanation. E.g. "email must be unique because
+      it is the login identifier."
+    - On derived provenance (`{from, reasoning}`): why the synthesized fact follows from its
+      upstream nodes. See [provenance](../model.md#provenance).
+    - On [diagnostics](../model/diagnostic.md): why this severity was chosen at an ambiguity
+      point. The compiler's judgment is LLM-backed, so recording it makes the call auditable.
+    - On goal resolutions: `mark_goal_done` carries a justification of one or two sentences,
+      and `mark_goal_failed` a reason. See
+      [resolving, failing, parking](../sessions.md#resolving-failing-parking).

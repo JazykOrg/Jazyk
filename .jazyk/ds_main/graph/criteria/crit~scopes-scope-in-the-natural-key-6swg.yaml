@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:scopes-scope-in-the-natural-key-6swg
+requirement: req:scopes-scope-in-the-natural-key-0nxy
+statement: Given billing and fulfillment prose explicitly distinguish their same-named Order concepts by named scope, the graph retains separate identities and their shared name alone does not produce an ambiguity diagnostic.
+given: Given billing and fulfillment prose explicitly distinguish their same-named Order concepts by named scope,
+then: the graph retains separate identities and their shared name alone does not produce an ambiguity diagnostic.
+kind: positive
+source:
+  doc: docs/compiler/concepts/scopes.md
+  section: /scopes/scope-in-the-natural-key
+  quote: |-
+    Two same-named entities in different named contexts stay distinct, with no diagnostic.
+    The separation is intentional and recorded in the documents, so it is not ambiguity to
+    flag.

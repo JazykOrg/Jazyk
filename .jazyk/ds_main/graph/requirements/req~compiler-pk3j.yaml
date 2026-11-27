@@ -3,7 +3,7 @@
 id: req:compiler-pk3j
 statement: A build converges when no mandatory goal remains open or failed. Diagnostic counts accompany the verdict.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compiler.md

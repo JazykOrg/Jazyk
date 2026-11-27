@@ -3,7 +3,7 @@
 id: req:compilation-a-build-hksd
 statement: The deterministic tail checks, regenerates requirements documents, and stores the verdict when readiness or budget ends the build.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:documentation-generation
 sources:
 - doc: docs/compiler/compilation.md

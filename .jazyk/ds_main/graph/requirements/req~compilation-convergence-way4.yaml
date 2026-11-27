@@ -3,7 +3,7 @@
 id: req:compilation-convergence-way4
 statement: A graph can converge while error diagnostics remain open. Reports include unsuppressed diagnostic counts by severity with the verdict.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

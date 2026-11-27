@@ -3,7 +3,7 @@
 id: req:compilation-convergence-ppx6
 statement: Open or failed mandatory fan-out work prevents convergence. Optional fan-out is counted as advice.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:garbage-collection-goal
 sources:
 - doc: docs/compiler/compilation.md

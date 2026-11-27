@@ -3,7 +3,7 @@
 id: req:compilation-convergence-texd
 statement: The build verdict stores state and open, failed, blocked, and optional counts in local/build.yaml.
 entities:
-- ent:build
+- ent:build-verdict
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

@@ -3,7 +3,7 @@
 id: req:compilation-checks-t38y
 statement: Checks settle and journal open judged diagnostics whose subjects all disappeared. The sweep clears legacy uncovered-section markers.
 entities:
-- ent:build
+- ent:deterministic-checks
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

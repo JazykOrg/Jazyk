@@ -3,7 +3,7 @@
 id: req:compilation-convergence-38jy
 statement: The build runs deterministic checks before its verdict. Checks file diagnostics and unprocessed sections remain reconciliation work.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

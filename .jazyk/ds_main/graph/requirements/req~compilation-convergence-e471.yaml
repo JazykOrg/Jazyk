@@ -3,7 +3,7 @@
 id: req:compilation-convergence-e471
 statement: The verdict is converged when no mandatory goal of either class remains open or failed. Blocked work and optional advice appear in their own counts.
 entities:
-- ent:build
+- ent:build-verdict
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

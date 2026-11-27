@@ -3,7 +3,7 @@
 id: req:compiler-build-lifecycle-3brj
 statement: When work is no longer ready, checks and docsgen run before the verdict. The next build can resume remaining work.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:documentation-generation
 sources:
 - doc: docs/compiler/compiler.md

@@ -3,7 +3,7 @@
 id: req:compilation-checks-3vp1
 statement: Matched files that cannot be read or projected yield parse-error. Unknown formats compile as blobs, and legacy unsupported-format findings resolve.
 entities:
-- ent:build
+- ent:deterministic-checks
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

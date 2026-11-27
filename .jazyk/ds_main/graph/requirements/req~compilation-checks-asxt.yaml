@@ -3,7 +3,7 @@
 id: req:compilation-checks-asxt
 statement: The failing-binding check reports failed executable evidence for existing implementation, implementation contradicting the statement, and criterion failures after current generation.
 entities:
-- ent:build
+- ent:deterministic-checks
 - ent:diagnostic
 - ent:generation
 sources:

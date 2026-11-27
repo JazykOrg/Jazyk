@@ -3,7 +3,7 @@
 id: req:compilation-convergence-c7yx
 statement: A build with only blocked work shows convergence together with the blocked count.
 entities:
-- ent:build
+- ent:build-verdict
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

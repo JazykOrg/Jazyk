@@ -3,7 +3,7 @@
 id: req:compilation-checks-6m74
 statement: Provider checks flag an interface with a dependent and zero realizations or more than one realization.
 entities:
-- ent:build
+- ent:deterministic-checks
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

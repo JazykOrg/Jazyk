@@ -3,7 +3,7 @@
 id: req:compilation-checks-s8fa
 statement: At the close of each build, level-shape checks hard fan-out and derived groupings with fewer than two children. Missing diagram coverage opens review work without a level-shape or flow-placement error.
 entities:
-- ent:build
+- ent:deterministic-checks
 - ent:diagnostic
 - ent:diagram
 - ent:containment-level

@@ -3,7 +3,7 @@
 id: req:compilation-convergence-c6tp
 statement: A refused verdict write reports unsaved with its reason and cannot report successful convergence.
 entities:
-- ent:build
+- ent:build-verdict
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

@@ -3,7 +3,7 @@
 id: req:compilation-convergence-0j77
 statement: Budget exhaustion preserves open and parked work for the next build, and a session ending without passing its gate leaves its work open.
 entities:
-- ent:build
+- ent:build-verdict
 - ent:session
 sources:
 - doc: docs/compiler/compilation.md

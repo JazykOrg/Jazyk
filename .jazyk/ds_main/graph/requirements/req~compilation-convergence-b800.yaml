@@ -3,7 +3,7 @@
 id: req:compilation-convergence-b800
 statement: The incomplete verdict counts open mandatory work including parked work, failed mandatory work, blocked work and optional advice.
 entities:
-- ent:build
+- ent:build-verdict
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/convergence

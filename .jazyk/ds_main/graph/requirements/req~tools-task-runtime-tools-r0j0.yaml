@@ -5,6 +5,7 @@ statement: Shared task execution tools are available for generation, binding, ve
 entities:
 - ent:mcp-server
 - ent:task-execution
+- ent:binding
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/task-runtime-tools

@@ -4,6 +4,7 @@ id: req:verify-what-the-model-sees-ksfm
 statement: LLM criteria files produced by generation or binding are test artifacts.
 entities:
 - ent:criterion
+- ent:binding
 sources:
 - doc: docs/compiler/goals/verify.md
   section: /the-verify-goal/what-the-model-sees

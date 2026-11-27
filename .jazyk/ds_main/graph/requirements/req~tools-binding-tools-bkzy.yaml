@@ -5,6 +5,7 @@ statement: Binding builds requirement-ledger records without graph mutation. bin
 entities:
 - ent:mcp-server
 - ent:requirement
+- ent:binding
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/binding-tools

@@ -4,6 +4,7 @@ id: req:wasm-chat-y70w
 statement: Tab chat retains compilation but omits shell-requiring binding, generation and verification. ACP slash commands are unavailable; slash input travels as plain text.
 entities:
 - ent:browser-backend
+- ent:binding
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend/chat

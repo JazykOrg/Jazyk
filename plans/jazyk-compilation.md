@@ -3209,3 +3209,7 @@ Recorded 13 g1383-b1383-1-ready-wave judgments against 16 exact requirements. Ve
 ### Generation 1385
 
 Consolidated the remaining Binding guide restatement into `req:bind-what-the-model-sees-rfcg`. Retained all three exact descriptions and the explicit testConventionsNote contract. Kept the three original quoted criteria byte-identical and reattached the fourth under its existing ID and exact source. Verified redirect installation, exact incident judgment expiry, and unchanged unrelated source and decision records.
+
+### Generation 1386
+
+Reviewed ent:binding, ent:mcp-server after reconciling the exact Binding status and reply notes. Added 6 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).

@@ -5,6 +5,7 @@ statement: Tab jobs requiring native shell or unavailable capability refuse with
 entities:
 - ent:browser-backend
 - ent:decompilation
+- ent:binding
 sources:
 - doc: docs/frontends/wasm.md
   section: /browser-backend/what-a-tab-does-not-do

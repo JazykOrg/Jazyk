@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-decompile-dsg8~req:cli-jazyk-status-4b8a
+verdict: consistent
+statements:
+  req:cli-jazyk-decompile-dsg8: c8d789d9aa87429f
+  req:cli-jazyk-status-4b8a: 8b53e477585ed3ff

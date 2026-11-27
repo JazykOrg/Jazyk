@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:model-provenance-2jrh~req:model-provenance-trzv
+verdict: consistent
+statements:
+  req:model-provenance-2jrh: 44d0f53385595b64
+  req:model-provenance-trzv: 43ce025bc3566694

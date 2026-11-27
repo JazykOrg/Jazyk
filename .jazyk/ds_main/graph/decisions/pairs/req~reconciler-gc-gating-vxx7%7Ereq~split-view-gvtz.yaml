@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-gc-gating-vxx7~req:split-view-gvtz
+verdict: consistent
+statements:
+  req:reconciler-gc-gating-vxx7: 1954e61f487a4b2c
+  req:split-view-gvtz: 7d3fd63cb981828c

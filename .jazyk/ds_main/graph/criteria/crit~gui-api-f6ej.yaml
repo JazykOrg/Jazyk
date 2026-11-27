@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-f6ej
+requirement: req:gui-api-13sp
+statement: The generation pending route lists open binding and generation work. An entity package request for an unknown identity returns 404.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/gen/pending`, `GET /api/gen/package/{entity}`: the open `generate` and `bind` goals as [generation](../consumers/gen.md) rows, and the per-entity generation package a session receives (`404` for an unknown entity).'

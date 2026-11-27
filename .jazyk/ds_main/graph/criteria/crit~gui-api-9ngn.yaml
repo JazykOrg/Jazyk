@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-9ngn
+requirement: req:gui-api-ycd5
+statement: Journal lists selected generations newest first and includes goal opening causes and resolution justifications.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/journal?from=&to=&limit=`: [journal](../compiler/graph.md#journal) entries for a generation range, paginated, newest first. Each entry carries its `resolved_goals` with their justifications and its `opened_goals` with their causes.'

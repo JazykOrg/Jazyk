@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-ska0
+requirement: req:gui-api-7d61
+statement: The recent-projects response gives each project's root, document or deliverable shape and status.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/projects`: the projects this server has opened, newest first, each with its root, its shape (documents only, documents and product, product only), and its status summary ([home](#home)).'

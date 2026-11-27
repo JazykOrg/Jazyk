@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-qe24
+requirement: req:gui-api-1grf
+statement: Explain returns change evidence and blockers for a goal ID, and reports the affected goal cone for a node or section target.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/explain?target=`: for a goal id, the change record that produced it, what its readiness says, and what blocks it; for a node id or a section reference, the cone of goals a change to it would open. The same rendering as `jazyk explain`.'

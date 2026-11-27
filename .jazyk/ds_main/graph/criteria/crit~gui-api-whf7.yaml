@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-whf7
+requirement: req:gui-api-6690
+statement: Diagram coverage lists current and covered findings with identity, family, levels, area hash and suppression state; a noneligible finding refuses suppression.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/diagram-coverage`: current diagram review findings with `id`, `target`, `family`, suggested `kinds`, `count`, soft and hard thresholds, `areaHash`, `covered`, `suppressed`, and `mandatory`. Findings include covered areas so a human can inspect the current analysis. Source-backed findings cannot be suppressed.'

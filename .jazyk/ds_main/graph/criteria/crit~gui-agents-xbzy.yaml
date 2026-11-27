@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-agents-xbzy
+requirement: req:gui-agents-rcag
+statement: Concurrent build sessions become distinct rows, reflecting start, section and terminal entries. An active job with no session yields one fallback row.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: 'Build sessions come from the running job''s trace: a session opens at `sessionStart`, moves with `section`, and closes with its terminal event. Several sessions of one build run at once ([concurrent work](../compiler/control-plane.md#workers-and-open-work)), and each is a row. A running job with no open session is one row.'

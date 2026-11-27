@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-p3hh
+requirement: req:gui-api-xf75
+statement: Structured routes under /api exchange JSON and file or download routes use their endpoint-specific representations.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: The API lives under `/api`. Structured endpoints exchange JSON. File and download routes return the formats specified for each route. Reads load the store the same

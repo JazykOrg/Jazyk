@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-dc5h
+requirement: req:gui-api-kz7v
+statement: A valid triage edit accepts acknowledged, suppressed or wontfix, or null to clear, and records a triage changeset.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/diagnostics/{id}/triage` with `{triage}`: set the human [triage state](../compiler/model/diagnostic.md#lifecycle-and-triage) (`acknowledged`, `suppressed`, `wontfix`, or null to clear). The write commits through the store as a journaled changeset (`kind: triage`).'

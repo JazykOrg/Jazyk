@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-04wc
+requirement: req:gui-api-j940
+statement: Find ranks names before text, sorts ties by kind and target, reports omitted kinds and exhausted budget, and returns at most eight hits per kind.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: A name match ranks before a text match. Hits order by rank, then kind (files, sections, entities, requirements, criteria, views), then their path or id. Each kind keeps at most 8 hits. `more` names the kinds with more hits than that, and `truncated` is true when the text budget ran out before every file was read.

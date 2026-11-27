@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-m5yx
+requirement: req:gui-api-wzge
+statement: Feedback listing is newest first and caller-attributed, defaults to 200 and caps at 2000. Missing or unreadable logs yield an empty list.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/feedback?limit=`: the [feedback log](../compiler/tools.md#feedback-tool), newest first, capped (default 200, maximum 2000). Each entry carries the model''s report plus the references that name its caller. An unreadable or absent log is an empty list, never an error.'

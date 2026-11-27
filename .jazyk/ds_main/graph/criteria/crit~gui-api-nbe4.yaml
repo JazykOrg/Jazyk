@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-nbe4
+requirement: req:gui-api-7w5w
+statement: The docsgen endpoint for an entity slug returns that entity's rendered requirements document.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/docsgen/{slug}`: the rendered per-entity requirements document.'

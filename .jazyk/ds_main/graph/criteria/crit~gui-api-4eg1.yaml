@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-4eg1
+requirement: req:gui-api-tz2b
+statement: Diff clamps an end beyond current history and reconstructs values across the selected generations. A start below one or after the end returns 400.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/diff?from=&to=`: per-node before and after between two generations, reconstructed by replaying the journal. `to` past the current generation is clamped to it; `from` below 1 or above `to` is `400`.'

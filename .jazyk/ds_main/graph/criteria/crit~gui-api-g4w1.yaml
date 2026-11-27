@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-g4w1
+requirement: req:gui-api-xxn0
+statement: Product overview reports medium, build, up to three distinct test commands and the content appropriate to its medium.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/product/overview`: what the [overview](#overview) shows. `kind` is `written`, `built`, `program`, or `none`; the reply carries the recorded `medium` and `build`, the test run `commands` (the first three distinct, `moreCommands` counting the rest), and per kind: `parts` (each prose file''s path and text, in reading order, with `order` saying `index` or `names`), `artifacts` (each path with whether it `exists`, its `size`, and its content type), or `readme` (its path, the tree it came from, `deliverable` or `docs`, and its text).'

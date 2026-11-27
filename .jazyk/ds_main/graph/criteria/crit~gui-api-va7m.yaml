@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-va7m
+requirement: req:gui-api-pn58
+statement: Overview returns status rollups including verification and excludes board counts.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/overview`: the same summary without the board counts, plus verification counts by [derived status](../consumers/gen.md#status-is-derived-never-stored). The viewer-style rollup, served live.'

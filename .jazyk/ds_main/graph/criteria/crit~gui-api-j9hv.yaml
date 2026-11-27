@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-j9hv
+requirement: req:gui-api-yz30
+statement: Diagram-page JSON includes diagram identity, level, drawn entities, flow steps and nearby views.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/views/{id}/page`: the view''s [diagram page](../consumers/docsgen.md#diagram-pages) as JSON: `id`, `kind`, `title`, `level` (the level target and its breadcrumb), `drawn` (`{id, name, stereotype, levelView}` in drawing order), `steps` (flow kinds: `{requirement, statement, from, to}`), and `around` (`{sameLevel, above, below}` as view ids).'

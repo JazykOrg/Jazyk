@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-0hww
+requirement: req:gui-backends-and-capabilities-1cvg
+statement: The project menu labels persistence from the active backend and its mode, distinguishing server, browser and demo forms.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: 'Where a project''s changes go is said once, in the [project menu](#the-project-menu), from `backend` and `persistence`, in one line: `Saved in this browser only`, `Saved to <folder>` (with the mode), `Demo: edits are saved in this browser`, `Demo: changes stay in this tab` (with `persistence: memory`), or `Saved on this computer by jazyk` for a server.'

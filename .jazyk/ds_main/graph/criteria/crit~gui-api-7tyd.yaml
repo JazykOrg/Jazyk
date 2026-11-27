@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-7tyd
+requirement: req:gui-api-3rrk
+statement: The graph response includes every supported node kind, redirects and the current generation.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/graph`: every node kind (entities, requirements, criteria, views, relationships, state machines, diagnostics, redirects) plus the generation counter.'

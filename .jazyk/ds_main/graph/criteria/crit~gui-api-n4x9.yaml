@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-n4x9
+requirement: req:gui-api-x6hn
+statement: Output read uses extension-derived content types, returns 400 for invalid paths and 404 for missing paths, and cannot leave visible relative output.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/out/file?path=`: one file under the out directory, as its bytes with the content type its extension names (`image/svg+xml` for `.svg`, `image/png` for `.png`, `text/markdown` for `.md`, `text/plain` for `.puml`, `.yaml`, `.txt`, `.json`, and `.jsonl`, the types `GET /api/deliverable/raw` adds, and `application/octet-stream` otherwise). Read-only, no write verb. The path is relative to the out directory and validated: no absolute path, no traversal, no hidden component, no symlink escape; a path that leaves the out directory is refused with `400`, a missing file is `404`.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-ph11
+requirement: req:gui-api-4tsd
+statement: The project response returns root, output and deliverable paths, selection, roots, executors and nonsecret LLM settings while omitting API key material.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/project`: project root, out directory, docs glob, roots, deliverable directory, the [executors](../compiler/project-settings.md#executors), and the LLM model and base URL. The API key is never served.'

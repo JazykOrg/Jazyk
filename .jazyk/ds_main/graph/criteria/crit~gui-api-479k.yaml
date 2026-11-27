@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-479k
+requirement: req:gui-api-bp4s
+statement: Status exposes store version and generation, verdict and cost, active runs and parked goals, graph counts, diagnostics, coverage and board state.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/status`: `store.yaml` and `local/build.yaml` (the store version, the generation, the [verdict](../compiler/compilation.md#convergence) with its counts, the costs), the running build''s `parked` goals each with its `reason` (none when no build runs), the open `goal-failed` diagnostics, `runs` (every running build of the set from its [run file](../compiler/graph.md#a-builds-progress): its command, sessions, spend, batches in flight, and parked goals), plus node counts, the coverage fraction, open diagnostics by severity, and the board counts. The same summary as `jazyk status`.'

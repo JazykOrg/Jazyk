@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-te5p
+requirement: req:gui-api-f8c0
+statement: Context API renders the requested target and expandable handles using the same loaded-set representation.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/context?target=&depth=`: what [`load`](../compiler/context.md#tools) renders for the target: the loaded set of that one load, with its expansion handles.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-agents-8pr4
+requirement: req:gui-agents-wpcn
+statement: A child snapshot reports its ancestry, assigned task and write scope, and child completion appears as attributed input and a user-message event in the parent.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: 'A chat session snapshot (`GET /api/chat/sessions`, `GET /api/chat/sessions/{id}`) carries `parentId`, `rootId`, `depth`, `task`, and `write`. A sub-agent''s transcript is an ordinary conversation. A result delivered to a parent is an `input` and a `user_message` with `source: {agentId}`.'

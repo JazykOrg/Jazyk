@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-6kka
+requirement: req:gui-api-c042
+statement: Authored view listing includes kind, title, member and edge counts, and current limit state.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/views`: every authored [view](../compiler/model/view.md), with kind, title, member count, edge count, and where it stands against the [limits registry](../compiler/graph.md#limits).'

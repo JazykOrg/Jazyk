@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-agents-f8n3
+requirement: req:gui-agents-c42z
+statement: Input to an idle child starts its next turn, while input to a running child steers it; native child input uses the ACP update path.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: A prompt to an idle sub-agent's session starts its next turn ([prompting a sub-agent](./subagents.md#prompting-a-sub-agent)), and input to a running one steers it. In the native server both travel through [sub-agent updates](./acp.md#sub-agent-updates).

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-rg7g
+requirement: req:gui-api-adg6
+statement: Document inventory returns source hashes, graph staleness, unsuppressed diagnostic severity and counts of open goals by kind.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/docs`: the matched documents with their content hashes, whether each is stale against the graph (on-disk hash differs from the reconciled hash), its open diagnostics counted by severity, and its open goals counted by kind. A diagnostic counts toward each document returned by the shared [diagnostic location resolver](../compiler/model/diagnostic.md#locations). Suppressed diagnostics never count.'

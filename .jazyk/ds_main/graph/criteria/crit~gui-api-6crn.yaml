@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-6crn
+requirement: req:gui-api-fqb2
+statement: Coverage API returns each document's section tree and its coverage states.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/coverage`: per document, the section tree and the [coverage](../compiler/compilation.md#coverage) map.'

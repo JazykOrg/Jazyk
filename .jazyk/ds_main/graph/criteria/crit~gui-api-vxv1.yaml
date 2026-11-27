@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-vxv1
+requirement: req:gui-api-c9bs
+statement: A graph-only authorized fact edit records a decree; the reply reports committed generation and the newly pending ratification diagnostic.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`{decree: true}` on a quote-provenanced fact, or any edit of a derived or decree fact: the edit lands graph-only with `decree` provenance and queues a [ratification proposal](../compiler/model/diagnostic.md#ratification-proposals). The reply names the generation and the `ratification-pending` diagnostic.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-kwfh
+requirement: req:gui-api-h2jp
+statement: A permitted human diagram edit uses shared validators and publishes one atomic graph commit without a model.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`POST /api/diagrams/edit`: one explicit human diagram operation, with `tool` and `arguments`. The allowed tools are `upsert_view`, `update_view`, `delete_view`, `suppress_diagram_coverage`, and `unsuppress_diagram_coverage`. Creates, updates, and suppression require a nonempty human `decision`. Deletes and unsuppression require a reason. The endpoint uses the same tool validators and atomic graph commit as writable chat. It starts no model session.'

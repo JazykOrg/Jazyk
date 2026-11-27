@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-backends-and-capabilities-3pq6
+requirement: req:gui-backends-and-capabilities-etdf
+statement: Capabilities distinguishes server rendering from none. Browser-only tabs do not generate SVG, while demos may supply pre-rendered output.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/backends-and-capabilities
+  quote: '`rendering`: `server` or `none`. A tab renders no `.svg`; a demo seed ships its renderings.'

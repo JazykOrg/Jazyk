@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-km96
+requirement: req:gui-api-tcxc
+statement: Tree returns scope roots and entities with direct children in document order, child counts and optional level-view ID.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/tree`: the containment tree, one node per scope root (`scope:<scope>`) and per entity, each with its children in document order, its child count, and its level view id when it has one (`null` on a leaf). The tree panel and the breadcrumb draw from it ([levels](../compiler/concepts/levels.md#the-scope-root)).'

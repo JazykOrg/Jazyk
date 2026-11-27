@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-api-xy7w
+requirement: req:gui-api-cmmj
+statement: Project file listing reports relative paths and sizes, output and deliverable location and docs pattern. Skipped build or dependency files appear only when selected as explicit saved products.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/api
+  quote: '`GET /api/project/files`: every file under the project directory (the folder of `jazyk.toml`), recursively, each `{path, size}` relative to it, dot-folders and the out directory included. `.git` and files whose names start with `.env` are left out. `node_modules` and `target` are omitted except for files matching a saved task''s `products` globs. These retained products can be read, but the ordinary restrictions on editing build folders still apply. Secret paths and symlinks to secret paths cannot be exposed through product globs. Beside the list: `deliverable` and `out`, the product and out directories relative to the project directory (absent when outside it), and `docsGlob`. The [navigator](#workspace) draws its tree from it.'

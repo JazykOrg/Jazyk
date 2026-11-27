@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:gui-agents-prc9
+requirement: req:gui-agents-a8ja
+statement: Browser conversation-tree replies and updates use the same shape as native conversation replies, while browser builds inside requests add no agent-tree build row.
+kind: positive
+source:
+  doc: docs/frontends/gui.md
+  section: /local-editor-api/agents
+  quote: The browser engine serves the same route and event for its [conversations](./wasm.md#chat). Its builds run inside the request, so it lists no build rows.

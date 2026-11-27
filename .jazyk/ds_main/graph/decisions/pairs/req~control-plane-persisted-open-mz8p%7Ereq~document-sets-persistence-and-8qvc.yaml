@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:control-plane-persisted-open-mz8p~req:document-sets-persistence-and-8qvc
-verdict: consistent
-statements:
-  req:control-plane-persisted-open-mz8p: fbef7f9d024a9588
-  req:document-sets-persistence-and-8qvc: 581fe813928d1303

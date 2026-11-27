@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-sets-persistence-and-qtdp~req:document-sets-persistence-and-tann
-verdict: consistent
-statements:
-  req:document-sets-persistence-and-qtdp: c438429655e2b412
-  req:document-sets-persistence-and-tann: af4a77b6fc0b82b2

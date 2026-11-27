@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:binary-documents-document-api-cja5~req:document-sets-persistence-and-8qvc
-verdict: consistent
-statements:
-  req:binary-documents-document-api-cja5: 7a6719b8aaeef05b
-  req:document-sets-persistence-and-8qvc: 581fe813928d1303

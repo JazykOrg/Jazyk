@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:jazyk-folder-graph-kind-id-yaml-hfrf~req:jazyk-folder-layout-8h8j
-verdict: consistent
-statements:
-  req:jazyk-folder-graph-kind-id-yaml-hfrf: e6cb56857bf6bfc0
-  req:jazyk-folder-layout-8h8j: a13e568a69dd651c

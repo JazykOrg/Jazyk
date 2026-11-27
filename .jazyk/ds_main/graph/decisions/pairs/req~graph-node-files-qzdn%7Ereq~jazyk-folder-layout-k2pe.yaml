@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-node-files-qzdn~req:jazyk-folder-layout-k2pe
-verdict: consistent
-statements:
-  req:graph-node-files-qzdn: 7d00d30f2508cc13
-  req:jazyk-folder-layout-k2pe: 13af9bf03ede0e7f

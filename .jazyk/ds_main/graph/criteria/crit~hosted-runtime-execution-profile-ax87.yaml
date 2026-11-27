@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-ax87
+requirement: req:hosted-runtime-execution-profile-fxvr
+statement: Open a hosted conversation with instruction files and a skill in the workspace snapshot plus a global layer in Execution.agent_context. The conversation receives the snapshot instructions and skill and the supplied global layer.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: 'Hosted conversations receive the project''s [agent context](../frontends/agent-context.md) from the snapshot: instruction files and skills. The host''s global layer and its remote MCP servers arrive through `Execution.agent_context` ([hosted context](../frontends/agent-context.md#hosted-context)).'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-8bxz
+requirement: req:hosted-runtime-execution-profile-fxvr
+statement: Save configuration from inside the hosted engine. The exported AGENTS.md snapshot reflects the refreshed Jazyk-managed section.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: Configuration writes inside the engine refresh it as they do natively.

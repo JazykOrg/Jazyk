@@ -3105,3 +3105,7 @@ Recorded 9 g1357-b1357-1-ready-wave judgments against 11 exact requirements. Ver
 ### Generation 1359
 
 Reviewed ent:agent-context, ent:document-set, ent:frontends, ent:language-server, ent:parser after moving the precise native interface and binary document responsibilities. Added 0 exact secondary roles and recorded 0 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1360
+
+Recorded 6 quote-backed criteria across 1 requirements and 1 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 3.11 s with 106.00 MB of open journal. Inspected the existing hosted_chat_receives_project_and_host_agent_context fixture. It covers supplied snapshot and host context, delegated remote calls, and managed-section creation. Later binding still needs to check actual stale-section refresh, configuration-write refresh, and skill-script refusal coverage.

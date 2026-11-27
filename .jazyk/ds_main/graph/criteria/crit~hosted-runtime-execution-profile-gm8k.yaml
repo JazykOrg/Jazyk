@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-gm8k
+requirement: req:hosted-runtime-execution-profile-fxvr
+statement: Read a project skill containing a script in a hosted conversation. The engine does not execute the skill script.
+kind: negative
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The engine opens no connection for a remote server and never runs a skill script.

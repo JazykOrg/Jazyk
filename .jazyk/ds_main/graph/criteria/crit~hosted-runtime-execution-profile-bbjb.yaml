@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-bbjb
+requirement: req:hosted-runtime-execution-profile-fxvr
+statement: On an existing hosted workspace before a writable job, call Workspace::sync_agents_md(false). The exported AGENTS.md contains the refreshed Jazyk-managed section.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The host creates the [jazyk section of `AGENTS.md`](../frontends/agent-context.md#the-jazyk-section-of-agentsmd) in a new project with `Workspace::sync_agents_md(true)` and refreshes it with `Workspace::sync_agents_md(false)` before a writable job.

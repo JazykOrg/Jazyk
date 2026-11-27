@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:hosted-runtime-execution-profile-5tz1
+requirement: req:hosted-runtime-execution-profile-fxvr
+statement: Call a remote MCP tool supplied in Execution.agent_context from a hosted conversation. The call uses the host-provided tool without opening an engine-side connection to that remote server.
+kind: positive
+source:
+  doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: The host's global layer and its remote MCP servers arrive through `Execution.agent_context` ([hosted context](../frontends/agent-context.md#hosted-context)). The engine opens no connection for a remote server and never runs a skill script.

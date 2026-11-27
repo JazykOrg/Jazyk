@@ -2725,3 +2725,7 @@ Recorded 5 quote-backed criteria across 2 requirements and 1 scoped goal outcome
 ### Generation 1262
 
 Introduced Task Execution as a derived Jazyk subject from its saved task, settings, frozen-run and result contracts. Transferred 17 exact obligations to it, bringing Jazyk’s lead count from 274 to 257 and direct children from ten to eleven. The ratification is pending. The harness chose Settings by its exact source tally and the proposed definition names the chapter opening. Preserved all exact statements, quotes, and older pair verdicts. Tracked 17 retired source copies for retraction.
+
+### Generation 1263
+
+Retracted 17 formerly projected Jazyk mentions carried forward when Task Execution requirements moved. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

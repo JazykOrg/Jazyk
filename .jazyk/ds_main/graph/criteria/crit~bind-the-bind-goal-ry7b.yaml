@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-ry7b
+requirement: req:bind-the-bind-goal-7kbg
+statement: If a located existing test still judges the current criterion, a new binding retains its existing test name and runner selector.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: Requirement IDs remain stable within a graph. IDs and statement hashes locate candidate tests. Inspect each candidate against the current criterion. Keep a valid existing test's name and runner selector. Use the suggested name for a newly written test.

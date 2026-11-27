@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-wgxh
+requirement: req:bind-47m2
+statement: After binding one requirement with implementation and test evidence, its ledger row lists the files that carry it, its criterion tests and their recorded verdicts.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding
+  quote: 'A binding ties one requirement to the deliverable: the files that carry it (possibly none), the tests that judge its criteria, and the recorded verdicts. The binding is the requirement''s row in the [ledger](./gen.md#the-ledger); this page defines how rows are born.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-tools-m8kj
+requirement: req:bind-tools-yc9k
+statement: A worker profile with serve_files enabled adds file and command tools to the binding serving, alongside binding, generation and goal tools.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/tools
+  quote: 'The session''s serving runs in `generate` mode ([toolsets](../tools.md#toolsets)): - The [read tools](../tools.md#read-tools): the loaded-set tools `load`, `expand`, `unload`, `graph_status`, and the lookups `search`, `read_section`, `get_entity`, `get_view`, `diagnostics` ([context](../context.md#tools)). - The [goal tools](../tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`, `load_skill`, `done`. - The [binding tools](../tools.md#binding-tools): `binding_tasks`, `begin_binding`, `record_binding({requirement, files, test, verdict, evidence?})`. - The [generation tools](../tools.md#generation-tools) `generation_tasks`, `begin_generation`, `record_medium`, `record_generation`, and `run_tests`: binding and generation share the serving because they share the worker persona. - [`report_feedback`](../tools.md#feedback-tool). - The [file and command tools](./generate.md#file-and-command-tools) when the agent''s profile sets [`serve_files`](../project-settings.md#acp); a coding agent brings its own.'

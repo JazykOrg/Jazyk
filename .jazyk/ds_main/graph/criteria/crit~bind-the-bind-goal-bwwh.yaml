@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-bwwh
+requirement: req:bind-the-bind-goal-qy56
+statement: If no medium is recorded when the first binding needs a test, that binding chooses and records its toolchain medium.
+kind: boundary
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: The package uses the [ledger change reasons above](#created-when). A binding that first encounters an undecided medium records it. Divergence can clear that choice before any entity is generated. After generation it reports the divergence and keeps the recorded medium ([medium and divergence](../../consumers/bind.md#the-bind-goal)).

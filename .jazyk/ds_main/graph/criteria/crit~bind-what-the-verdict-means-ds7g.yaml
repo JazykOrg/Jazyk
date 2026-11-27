@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-verdict-means-ds7g
+requirement: req:bind-what-the-verdict-means-zfgt
+statement: A Bind package for a requirement with criteria supplies criteriaFrontMatter at requirement and criterion scope with sourceSelection, and a rejected criteria path must be corrected before any evidence there is recorded.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: The package supplies `criteriaFrontMatter` for each criterion and the requirement, and `sourceSelection` for allowed deliverable paths. A rejected criteria write must be repaired before recording. `list_document_sets` shows the source globs; `update_document_set` can include the intended criteria path without adding docs.

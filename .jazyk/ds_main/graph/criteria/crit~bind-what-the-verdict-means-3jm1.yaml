@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-verdict-means-3jm1
+requirement: req:bind-what-the-verdict-means-brvc
+statement: If a bound test fails and implementing files are present, checks emit failing-binding for a human decision instead of silently starting regeneration.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/what-the-verdict-means
+  quote: '- Test fails and the binding names implementing files → `failing`. The deliverable contradicts the statement. That is a [diagnostic](../compiler/model/diagnostic.md) for the author (the docs are wrong, or the code is), filed by the `failing-binding` [check](../compiler/compilation.md#checks) since the binding loop has no batch of its own to file into, never a silent regeneration: rewriting existing code because a sentence disagrees with it is a decision, not a default.'

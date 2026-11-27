@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-8cne
+requirement: req:bind-the-bind-goal-x3bw
+statement: A requirement named in an open error can still be bound; its package includes openDiagnostics, and recording evidence places that row in the contradicted map with a corresponding response.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'A requirement under an open `error` diagnostic binds anyway. The package names the diagnostic (`openDiagnostics`), the row lands in the ledger''s `contradicted` map, and the reply says so ([rows recorded over an open contradiction](./gen.md#rows-recorded-over-an-open-contradiction)): the verdict judges one side of a dispute, and the record says which.'

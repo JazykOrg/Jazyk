@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-th4q
+requirement: req:bind-9t1m
+statement: For a document set with empty Source selection, the board does not open criteria or binding work for the set.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal
+  quote: A document set with no `source` selection waits for source mapping before criteria or binding. `list_document_sets` exposes the selection and configuration hash; `update_document_set` saves the generated implementation and test paths without changing the set's identity or documents. The next board derives criteria work.

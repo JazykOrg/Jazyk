@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-when-binding-runs-0dnx
+requirement: req:bind-when-binding-runs-c7ed
+statement: After an implementing file becomes Documents for another set, the previous binding row and files stay in place while Bind reopens with source-selection-changed.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: '- `source-selection-changed`: a recorded implementing file or deliverable test artifact left this set''s current Source selection, including a file assigned to Documents by another set. Re-bind to allowed files or record no implementation. The previous files and row remain until the binding is replaced.'

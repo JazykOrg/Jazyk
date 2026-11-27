@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-gate-5ypb
+requirement: req:bind-gate-2ddn
+statement: A failing test on a requirement with no implementation files can still be recorded as a current binding row and satisfy the Bind gate.
+kind: negative
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/gate
+  quote: The verdict is not part of the gate. A failing test on an unimplemented requirement is the intended outcome, and a failing test on implemented files is a finding, never a reason to withhold the row.

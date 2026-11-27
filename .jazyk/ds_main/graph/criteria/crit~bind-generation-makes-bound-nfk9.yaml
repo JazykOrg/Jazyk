@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-generation-makes-bound-nfk9
+requirement: req:bind-generation-makes-bound-7kp3
+statement: If complying with a bound test would require changing its asserted interface, the generation session reports re-binding work without silently rewriting that test.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/generation-makes-bound-tests-pass
+  quote: '- The bound test defines the interface, and the product conforms to it. A generation session that cannot make a bound test pass without changing it reports that; the repair is a re-bind, never a quiet rewrite of the judge.'

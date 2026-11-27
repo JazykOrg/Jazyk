@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-portable-file-names-we2c
+requirement: req:bind-portable-file-names-5tta
+statement: A discovered candidate saved in a nested deliverable directory is returned with a relative path containing forward-slash separators on native platforms.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/portable-file-names
+  quote: Test candidates use deliverable-relative paths with `/` separators on every native platform. Native filesystem separators do not enter their serialized file names.

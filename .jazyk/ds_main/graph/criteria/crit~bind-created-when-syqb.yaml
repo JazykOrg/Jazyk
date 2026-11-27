@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-created-when-syqb
+requirement: req:bind-created-when-e68m
+statement: Removing a bound requirement from the graph leaves no bind goal for its old ID.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/created-when
+  quote: '`cause` is the commit that moved the statement (a `reconcile-section` session''s `update_requirement`) or, for a test file deleted by hand, the `edit` journal entry the build writes when it notices the deliverable changed ([edit paths](../compilation.md#edit-paths)). The row comparison is recomputed on every derivation, so the goal exists exactly while the row is absent or stale and disappears the moment a current row lands. A requirement that left the graph derives nothing: its row is [pruned](../../consumers/gen.md#deletion-prunes-the-ledger), never bound.'

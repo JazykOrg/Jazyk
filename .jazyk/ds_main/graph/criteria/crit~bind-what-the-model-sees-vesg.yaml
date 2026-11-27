@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-what-the-model-sees-vesg
+requirement: req:bind-what-the-model-sees-82gv
+statement: A Bind goal’s assembled prompt shows its claim instructions, change and gate before loading the full requirement and one entity stub.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/what-the-model-sees
+  quote: |-
+    The session prompt is [assembled](../sessions.md#the-prompt) like every session's:
+    the agent contract, the project block, the goals block, the loaded set. The goal
+    block for a `bind` goal carries the contract paragraph from
+    [`prompts/goals/bind.md`](./prompts/goals/bind.md) (claim the requirement with `begin_binding`,
+    follow the package, record the row, never touch implementation files), the change in
+    one line, the gate in one line, and the hints. The last hint names the resolving
+    calls: `begin_binding`, then `record_binding`. The loaded set holds the requirement
+    in full and its entity as a stub.

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-tools-te8j
+requirement: req:bind-tools-kahc
+statement: A Bind session calling write_text_file on a ledger-recorded implementation path receives a refusal naming the owning entity.
+kind: negative
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/tools
+  quote: 'Test and criteria files are the only files a bind session writes. A `write_text_file` to a path the ledger records as an entity''s implementing file is rejected with the owner named: binding observes, generation changes.'

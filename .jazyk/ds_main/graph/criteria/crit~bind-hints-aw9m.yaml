@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-hints-aw9m
+requirement: req:bind-hints-b3ra
+statement: When a Bind goal derives for an existing stale ledger row, its hints show the applicable ledger change reason and that row’s recorded test name.
+kind: positive
+source:
+  doc: docs/compiler/goals/bind.md
+  section: /the-bind-goal/hints
+  quote: 'Computed by the harness and rendered under the goal block: - The [reason for the ledger change](#created-when). If a previous row exists, report its recorded test name. - `load ent:<owner>` when the owning entity is not in the loaded set. - The entity''s recorded files (`entityFiles`): start the search there.'

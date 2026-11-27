@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-when-binding-runs-vswx
+requirement: req:bind-when-binding-runs-wec7
+statement: With an earlier-tier goal still open in its cone, a criterion-bearing Bind goal waits; in manual mode it also waits for a generate release.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/when-binding-runs
+  quote: 'A `bind` goal sits in the ledger tier (tier 4): it becomes ready when no goal of the earlier tiers is open in the requirement''s cone, so the statement is final before a test encodes it ([readiness](../compiler/reconciler.md#readiness)). Batches group by locality: the requirements of one entity, and under containment the entities of one component subtree, so one session searches one part of the deliverable ([batching](../compiler/reconciler.md#batching)). The goal writes test files into the deliverable, so in `manual` mode it is blocked on the generate [release](../compiler/control-plane.md#modes-and-releases) beside generation; a blocked goal counts in the verdict.'

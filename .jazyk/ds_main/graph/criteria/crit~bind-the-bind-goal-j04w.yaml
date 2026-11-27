@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-bind-goal-j04w
+requirement: req:bind-the-bind-goal-s9x4
+statement: Recording current failing evidence with no implementation files settles the Bind goal. Its response previews generate on the owning entity.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-bind-goal
+  quote: 'never on the model''s word: `mark_goal_done` is validated against the row and rejected naming the gate otherwise, and a session that recorded the row and ended without marking still resolves the goal at the next derivation. The verdict is not part of the gate: a failing test on an unimplemented requirement is the intended outcome. The reply to `record_binding` previews what the row opens ([bubbling](../compiler/reconciler.md#bubbling)): an `unimplemented` row opens `generate` on the owning entity.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-requirement-locations-h3ab
+requirement: req:bind-requirement-locations-s16f
+statement: Requesting binding by a redirected requirement ID opens the survivor’s row.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/requirement-locations
+  quote: Binding reads every requirement source and follows requirement redirects. Adding or removing a location alone preserves requirement hashes and current test bindings.

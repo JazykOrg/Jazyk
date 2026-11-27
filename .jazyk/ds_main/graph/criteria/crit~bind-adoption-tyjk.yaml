@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-adoption-tyjk
+requirement: req:bind-adoption-6jp5
+statement: An adopted entity with every requirement row verified has no generate goal, even though its document carries no existing-versus-new annotations.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/adoption
+  quote: A document mixing existing and new functionality needs no annotation saying which is which; the code is the arbiter, requirement by requirement. An adopted entity whose rows all read `verified` derives no `generate` goal.

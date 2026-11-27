@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:bind-the-unclaimed-report-avgz
+requirement: req:bind-the-unclaimed-report-9vs7
+statement: With an unclaimed path in the project, await_changes includes it and the decompilation worklist consumes that unclaimed path.
+kind: positive
+source:
+  doc: docs/consumers/bind.md
+  section: /binding/the-unclaimed-report
+  quote: '- The report surfaces in `jazyk status`, in the [GUI](../frontends/gui.md), in the whole-build report, and in `monitor` and `await_changes` payloads. - It is the worklist [decompilation](./decompile.md) consumes: unclaimed territory is exactly what has no docs yet.'

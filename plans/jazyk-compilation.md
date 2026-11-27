@@ -2809,3 +2809,7 @@ Recorded 4 g1283-b1283-1-ready-wave judgments against 5 exact requirements. Veri
 ### Generation 1285
 
 Extended existing Task Execution ownership to its exact remaining runtime, asset, cancellation, recovery and safe publication responsibilities without adding a containment child. Existing secondary roles and the independent existing ratification proposal are retained. Transferred 17 responsibilities. ent:jazyk 257→240, ent:task-execution 17→34. All statements and exact quotes are preserved. The root cap stays open. The writer carried 17 retired source projections, tracked for exact retraction.
+
+### Generation 1286
+
+Retracted 17 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

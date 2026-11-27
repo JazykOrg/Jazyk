@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-checks-8zfg
+requirement: req:cases-checks-a3me
+statement: Given a deterministic check contains an invalid regular expression or more than one assertion key, the evaluator rejects the malformed check instead of counting it as passing.
+given: Given a deterministic check contains an invalid regular expression or more than one assertion key,
+then: the evaluator rejects the malformed check instead of counting it as passing.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Every check is one object with one key. An entity is named by id or by exact name or
+    alias; a view or requirement by id. Patterns are regular expressions matched
+    case-insensitively; an invalid pattern fails the check.

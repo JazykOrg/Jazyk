@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-results-file-z88a
+requirement: req:benchmark-results-file-7ctg
+statement: Given a measured embedded benchmark finishes for a set, its results.yaml is saved under that set's log directory.
+given: Given a measured embedded benchmark finishes for a set,
+then: its results.yaml is saved under that set's log directory.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: A measured embedded benchmark run writes `<set-id>/benchmark/results.yaml` in the log directory.

@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-derived-goals-ss3a
+requirement: req:cases-derived-goals-m98p
+statement: Given the exact requested derived kind and target do not occur in the seeded sandbox, the benchmark reports a fixture failure instead of borrowing evidence from another goal.
+given: Given the exact requested derived kind and target do not occur in the seeded sandbox,
+then: the benchmark reports a fixture failure instead of borrowing evidence from another goal.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/execution/derived-goals
+  quote: |-
+    The board derives over the seeded sandbox ([goal derivation](../compiler/reconciler.md#goal-derivation))
+      and the case's goal is `g:<kind>:<target>` on it, `change` and hints intact. A
+      fixture that derives no such goal is a fixture error.
+    - Readiness is not consulted: the seeding commit leaves compile goals open in every
+      cone (each section is unprocessed), and readiness is scheduling, not a precondition
+      of the session ([snippets](./benchmark.md#snippets-from-a-real-project)).
+    - The turn runs as a snippet does, one goal with its derived change, and the checks run
+      over the sandbox after its commit. A `curate-view` case grades query matches.

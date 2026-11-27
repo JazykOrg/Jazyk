@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-7mz4
+requirement: req:benchmark-snippets-from-a-real-map5
+statement: Given a snippet target is readiness-blocked and the caller supplies force, the snippet admits the target and records the readiness constraints it skipped.
+given: Given a snippet target is readiness-blocked and the caller supplies force,
+then: the snippet admits the target and records the readiness constraints it skipped.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: '`--force` runs a blocked goal anyway, printing what it skipped past: readiness is scheduling, not a precondition of the session, and a GC goal whose cone holds thirty review goals is worth iterating on before those close (the snippet records that the run was forced).'

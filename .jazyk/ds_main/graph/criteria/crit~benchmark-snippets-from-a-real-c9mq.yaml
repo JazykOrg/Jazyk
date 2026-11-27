@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-c9mq
+requirement: req:benchmark-snippets-from-a-real-7jw4
+statement: Given endpoint grading is requested, the runner checks availability with one small completion before preparing case requests.
+given: Given endpoint grading is requested,
+then: the runner checks availability with one small completion before preparing case requests.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: 'Before grading, one tiny completion probes the endpoint: a dead or misrouted endpoint fails one probe, not every case.'

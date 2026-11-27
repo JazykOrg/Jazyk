@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-prepare-c1x1
+requirement: req:decision-only-checkpoint-prepare-gkg3
+statement: Given the checkpoint input has fewer than 80 distinct ready, eligible, justified consistent pairs, the benchmark rejects the outcomes input.
+given: Given the checkpoint input has fewer than 80 distinct ready, eligible, justified consistent pairs,
+then: the benchmark rejects the outcomes input.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/prepare-the-inputs
+  quote: |-
+    - Provide an ordered JSON array of exactly 80 distinct pair goals and their actual
+      one- or two-sentence justifications. Use ready `rejudge-pair` goals whose two live
+      statements can hold independently and have no open pair finding. The tool gate
+      checks the justification and evidence contract. The author of the input verifies
+      the substance of each judgment. Each row has the following shape.

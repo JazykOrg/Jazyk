@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-results-file-aqzp
+requirement: req:benchmark-results-file-qhj5
+statement: Given a measured report contains a failed case and runtime usage, its result includes codec verdicts and scores, efficiency and throughput, case rounds and tokens, and the first failed check.
+given: Given a measured report contains a failed case and runtime usage,
+then: its result includes codec verdicts and scores, efficiency and throughput, case rounds and tokens, and the first failed check.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: the workflow verdicts, tier scores, efficiency, throughput, and each case's score, rounds, tokens, and first failing check, per codec,

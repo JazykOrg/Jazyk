@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-n13b
+requirement: req:cases-4p7n
+statement: Given the signed benchmark catalog is inventoried by distinct graded goal kinds, it covers twelve kinds and the deferred inventory lists the remaining declared exclusions.
+given: Given the signed benchmark catalog is inventoried by distinct graded goal kinds,
+then: it covers twelve kinds and the deferred inventory lists the remaining declared exclusions.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases
+  quote: |-
+    Cases exist for twelve goal kinds: the four the landing graded first
+    (`reconcile-section`, `review-entity`, `generate`, `verify`) and eight added after it
+    (`rejudge-pair`, `declare-edges`, `derive-criteria`, `dedupe-candidates`,
+    `curate-view`, `split-view`, `abstract-entity`, `bind`). The kinds still without a case are listed under
+    [deferred cases](./benchmark.md#deferred-cases).

@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-checks-ka89
+requirement: req:cases-checks-ff2g
+statement: Given a file-match check references an absent deliverable file, the check fails rather than treating the missing file as empty contents.
+given: Given a file-match check references an absent deliverable file,
+then: the check fails rather than treating the missing file as empty contents.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/checks
+  quote: |-
+    Two more read the deliverable's files, for the
+    [conventions](../consumers/gen.md#file-ownership-and-conventions) a generated
+    deliverable follows (a pinned manifest, a package named for its owner, one entry
+    point), which no test the model writes grades:
+
+    - `fileMatches {path, pattern, min?, max?}`: the number of matches of the pattern in
+      the deliverable file at `path` (deliverable-relative) is within bounds. A missing
+      file fails the check. `max: 0` over `"(latest|\*)"` says no dependency is
+      unpinned; `min: 1` over a `"name"` pattern says the package is named for its owner.
+    - `fileCount {pathPattern, excludePattern?, min?, max?}`: the number of files under
+      the deliverable whose deliverable-relative path matches `pathPattern`, and does not
+      match `excludePattern` when one is given, is within bounds. `max: 1` over the
+      modules that are not tests says the deliverable has one entry point and no duplicate
+      of it. See [gen-node](./cases/gen-node.md).

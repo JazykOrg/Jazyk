@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-1hqe
+requirement: req:benchmark-snippets-from-a-real-23j0
+statement: Given a project goal is selected for a benchmark snippet, the snippet derives that goal from a sandboxed copy of the selected documents and Jazyk state.
+given: Given a project goal is selected for a benchmark snippet,
+then: the snippet derives that goal from a sandboxed copy of the selected documents and Jazyk state.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: 'A snippet seeds it from a real project at a real moment: `jazyk benchmark --project <dir> --goal <goal-id>` copies the project (its documents and its `.jazyk`) into a sandbox, derives the [board](../compiler/reconciler.md#goal-derivation) there, and runs'

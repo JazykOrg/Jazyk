@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-azcy
+requirement: req:benchmark-snippets-from-a-real-mzj6
+statement: Given a snippet names an applicable goal with nonempty change evidence and hints, the one session receives that same derived change and hints for the named goal.
+given: Given a snippet names an applicable goal with nonempty change evidence and hints,
+then: the one session receives that same derived change and hints for the named goal.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: there, and runs exactly one session holding that one goal, with the goal's derived `change` and hints intact (a fan-out goal carries its coupling candidates, a rejudge-pair goal its shared entity).

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-h1c6
+requirement: req:benchmark-runs-32hn
+statement: Given an external agent is selected for grading, the benchmark case uses the agent-run serving flow.
+given: Given an external agent is selected for grading,
+then: the benchmark case uses the agent-run serving flow.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: An external agent is graded through the [agent-run serving](#agent-run-benchmarks).

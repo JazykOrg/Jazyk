@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-running-a-subset-9k5h
+requirement: req:benchmark-running-a-subset-7q2e
+statement: Given the caller explicitly requests two known benchmark cases, only those cases are selected for grading.
+given: Given the caller explicitly requests two known benchmark cases,
+then: only those cases are selected for grading.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/running-a-subset
+  quote: '`jazyk benchmark [case...]` grades only the named cases (e.g. `jazyk benchmark density reuse`), for iterating on one failure without paying for the full set.'

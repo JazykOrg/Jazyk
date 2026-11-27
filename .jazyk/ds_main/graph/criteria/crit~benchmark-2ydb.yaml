@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-2ydb
+requirement: req:benchmark-wj2e
+statement: Given the chosen profile is embedded, the reported benchmark subject identifies the embedded model and endpoint whose compiler capability is assessed.
+given: Given the chosen profile is embedded,
+then: the reported benchmark subject identifies the embedded model and endpoint whose compiler capability is assessed.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark
+  quote: The benchmark decides whether a specific configuration (an agent profile, and for the embedded agent a model and endpoint) is capable of doing so.

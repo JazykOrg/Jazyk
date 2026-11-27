@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-results-file-28mx
+requirement: req:benchmark-results-file-jbny
+statement: Given a measured benchmark result is serialized, its run time is recorded as Unix seconds.
+given: Given a measured benchmark result is serialized,
+then: its run time is recorded as Unix seconds.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: '`gradedAt`: unix seconds of the run.'

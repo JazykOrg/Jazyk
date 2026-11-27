@@ -1,0 +1,22 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-run-the-vddp
+requirement: req:decision-only-checkpoint-run-the-qacy
+statement: Given the local Python checkpoint runner is invoked with baseline, candidate, input snapshot and outcomes plus optional repetition settings, its command-line interface accepts those configured local inputs without requiring a service account.
+given: Given the local Python checkpoint runner is invoked with baseline, candidate, input snapshot and outcomes plus optional repetition settings,
+then: its command-line interface accepts those configured local inputs without requiring a service account.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/run-the-comparison
+  quote: |-
+    Run with Python 3.11 or newer and PyYAML 6 on macOS or Linux. Use `--scratch` to
+    select an existing temporary parent directory if needed.
+
+    ```sh
+    python3 scripts/benchmark-review-checkpoint.py \
+      --baseline /path/to/baseline/jazyk \
+      --candidate /path/to/candidate/jazyk \
+      --snapshot /path/to/prepared/project \
+      --outcomes /path/to/consistent-pairs.json \
+      --repeat 3 --phase-trace > checkpoint.json

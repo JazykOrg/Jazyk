@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-what-fzxf
+requirement: req:decision-only-checkpoint-what-6kcy
+statement: Given a checkpoint repetition records begin, settle and done timing, the report includes their round-trip wire bytes and timings, aggregates medians, and keeps journal and decision bytes separate.
+given: Given a checkpoint repetition records begin, settle and done timing,
+then: the report includes their round-trip wire bytes and timings, aggregates medians, and keeps journal and decision bytes separate.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    The timings cover the local MCP round trips for `begin_goals` (claim),
+    `settle_pairs` (settle), and `done`. Wire byte counts include the JSON-RPC newline
+    and exclude unrelated notifications. Setup, board reads, evidence checks, and
+    cleanup are outside these timings. Individual samples and per-binary medians are
+    reported for each outcome count. Journal and decision file sizes are reported
+    separately from wire bytes.

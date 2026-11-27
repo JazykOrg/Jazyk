@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-what-7r5g
+requirement: req:decision-only-checkpoint-what-j973
+statement: Given a fresh serving observes a durable verdict key or statement hash different from the expected pair evidence, the benchmark fails semantic verification even if timing was recorded.
+given: Given a fresh serving observes a durable verdict key or statement hash different from the expected pair evidence,
+then: the benchmark fails semantic verification even if timing was recorded.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    After the measured process exits, a fresh serving reads the ready goal IDs from the
+    trial's disk state. The benchmark compares the initial and final ready IDs across
+    binaries, verifies that settled goals disappeared, and checks the exact durable
+    pair identities, `consistent` verdicts, and both statement hashes. It checks the
+    journal's exact goal IDs, justifications, and evidence. The report fails on any
+    semantic mismatch, including a mismatch between repetitions. Binary SHA-256s and
+    snapshot and outcome fingerprints identify the inputs to the comparison.

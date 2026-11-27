@@ -1,0 +1,26 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-case-format-pn71
+requirement: req:cases-case-format-zhzp
+statement: Given a case declares scripted steps for replay, the ordinary benchmark excludes it while replay can use the supplied fixture state and supporting files.
+given: Given a case declares scripted steps for replay,
+then: the ordinary benchmark excludes it while replay can use the supplied fixture state and supporting files.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: |-
+    `deliverable` (optional): map of deliverable-relative path → content, written under
+        the sandbox's deliverable directory before the session runs. In a verification
+        case these are the implementing files the judged row names, and the harness builds
+        the ledger row and its criteria file from the target requirement. In a `bind` case
+        they are the deliverable as the session finds it, tests included, and no ledger row
+        exists.
+      - `lint` (optional): project [lint rules](../compiler/project-settings.md#docs)
+        the session runs under, as `warnings` and `errors` lists.
+    - `assert`: an array of checks. All must pass. Each check is deterministic and runs over
+      the staged mutations and the resulting graph. Patterns are regular expressions,
+      matched case-insensitively. See [checks](#checks).
+    - `steps` (replays only): the scripted calls of a [replay](./replays.md#replay-format).
+      A case with `steps` is a replay: `jazyk benchmark` skips it and `jazyk replay` runs
+      it.

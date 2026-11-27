@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-tt66
+requirement: req:benchmark-snippets-from-a-real-hrgh
+statement: Given a live-project snippet completes, its outcome changes neither benchmark history nor capability grades.
+given: Given a live-project snippet completes,
+then: its outcome changes neither benchmark history nor capability grades.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: A snippet never lands in the history and is never a capability grade.

@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-run-the-b3y0
+requirement: req:decision-only-checkpoint-run-the-p3bp
+statement: Given a checkpoint snapshot input contains a symlink, validation refuses it before starting a trial.
+given: Given a checkpoint snapshot input contains a symlink,
+then: validation refuses it before starting a trial.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/run-the-comparison
+  quote: |-
+    The input cap is 64 MiB and
+    20,000 filesystem entries. The script refuses symlinks and uses independent files
+    for every copy. It checks for the snapshot size plus 512 MiB of free scratch space
+    and caps individual child files at 128 MiB. Native transcripts are suppressed.
+    Each call has a default timeout of 120 seconds. The report contains measurements
+    and verification digests without the full tool payloads.

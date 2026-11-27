@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-kgze
+requirement: req:benchmark-snippets-from-a-real-bw6v
+statement: Given a case fixture resolves a reportable artifact through its Source selection, the worker and report importer use the same resolved artifact path and source rules.
+given: Given a case fixture resolves a reportable artifact through its Source selection,
+then: the worker and report importer use the same resolved artifact path and source rules.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: The worker and report importer resolve the same artifact paths and source selection.

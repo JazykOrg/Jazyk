@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-pw17
+requirement: req:benchmark-runs-c2hk
+statement: Given a runnable benchmark fixture is materialized, its settings and input documents exist as files in its sandbox before opening the session.
+given: Given a runnable benchmark fixture is materialized,
+then: its settings and input documents exist as files in its sandbox before opening the session.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: Each runnable fixture has project settings and its input documents on disk.

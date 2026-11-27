@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:decision-only-checkpoint-what-hxp7
+requirement: req:decision-only-checkpoint-what-vjma
+statement: Given an empty checkpoint is attempted as the control, the refusal is timed and abandonment leaves generation, decisions, journal and ready goals unchanged.
+given: Given an empty checkpoint is attempted as the control,
+then: the refusal is timed and abandonment leaves generation, decisions, journal and ready goals unchanged.
+kind: positive
+source:
+  doc: docs/benchmark/decision-only-checkpoint.md
+  section: /decision-only-checkpoint-benchmark/what-each-trial-measures
+  quote: |-
+    - **0 outcomes.** Claim the same batch, skip `settle_pairs`, and time the expected
+      `empty-checkpoint` refusal from `done(checkpoint: true)`. Abandon the unchanged
+      batch outside the timed calls. The control requires unchanged generation, pair
+      decisions, journal files, and ready goal IDs. Its `done` duration measures a
+      rejected no-op request.

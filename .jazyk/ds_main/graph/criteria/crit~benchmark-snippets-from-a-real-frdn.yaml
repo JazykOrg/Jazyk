@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-frdn
+requirement: req:benchmark-snippets-from-a-real-z37e
+statement: Given a snippet target is readiness-blocked and force is absent, the snippet refuses the target and identifies the blockers.
+given: Given a snippet target is readiness-blocked and force is absent,
+then: the snippet refuses the target and identifies the blockers.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: a goal that is not ready is an error naming what blocks it (the compile goals still open in its cone, a release, a human).

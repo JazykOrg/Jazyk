@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-x013
+requirement: req:benchmark-snippets-from-a-real-c1dv
+statement: Given a named snippet goal has a parked state, snippet selection accepts that goal as open work.
+given: Given a named snippet goal has a parked state,
+then: snippet selection accepts that goal as open work.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: A parked goal runs as an open one (parked is the next build's work, and the snippet is that build's session).

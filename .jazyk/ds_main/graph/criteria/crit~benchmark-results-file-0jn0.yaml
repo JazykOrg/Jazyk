@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-results-file-0jn0
+requirement: req:benchmark-results-file-pk0r
+statement: Given two reports use different case definition hashes, the comparison does not present their grades as directly comparable.
+given: Given two reports use different case definition hashes,
+then: the comparison does not present their grades as directly comparable.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/results-file
+  quote: '`caseSetHash`: a hash over every embedded case definition. Two results compare only when their hashes match; a verdict quoted without its hash is stale after any case edit,'

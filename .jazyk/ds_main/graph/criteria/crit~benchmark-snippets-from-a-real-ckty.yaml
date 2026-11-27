@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-snippets-from-a-real-ckty
+requirement: req:benchmark-snippets-from-a-real-3hae
+statement: Given a benchmark case session finishes, its named trace in the log directory contains the complete message transcript.
+given: Given a benchmark case session finishes,
+then: its named trace in the log directory contains the complete message transcript.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/snippets-from-a-real-project
+  quote: Every case session writes its full message transcript to `<set-id>/benchmark/trace/<codec>-<case>.json` in the [log directory](../compiler/jazyk-folder.md#logs), so a failed check is diagnosed from what the model actually saw and said, not from the score line.

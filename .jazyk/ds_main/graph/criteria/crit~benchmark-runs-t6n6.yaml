@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:benchmark-runs-t6n6
+requirement: req:benchmark-runs-gz6w
+statement: Given a generation fixture is materialized, its recorded graph and ledger live under .jazyk/ds_main while generated deliverable files are rooted at the sandbox project.
+given: Given a generation fixture is materialized,
+then: its recorded graph and ledger live under .jazyk/ds_main while generated deliverable files are rooted at the sandbox project.
+kind: positive
+source:
+  doc: docs/benchmark/benchmark.md
+  section: /benchmark/runs
+  quote: |-
+    Its
+      graph and ledger live under `.jazyk/ds_main`, and generated files live under
+      the sandbox project root, which is the
+      deliverable.

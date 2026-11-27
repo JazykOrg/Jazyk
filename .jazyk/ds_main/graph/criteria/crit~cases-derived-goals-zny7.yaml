@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:cases-derived-goals-zny7
+requirement: req:cases-derived-goals-7rjj
+statement: Given a seeded fixture specifies a child before its required parent and also contains an invalid reference, fixture intake orders valid parent creation first and rejects the invalid setup before execution.
+given: Given a seeded fixture specifies a child before its required parent and also contains an invalid reference,
+then: fixture intake orders valid parent creation first and rejects the invalid setup before execution.
+kind: positive
+source:
+  doc: docs/benchmark/cases.md
+  section: /cases/execution/derived-goals
+  quote: |-
+    The fixture is seeded through one commit: every entity, requirement, criterion, and
+      view of `given.graph` lands as a `create` mutation in one changeset, parents before
+      children, under the same commit path a build uses
+      ([mutations](../compiler/graph.md#mutations)). The commit writes the change records
+      the fixture implies: `threshold-crossed` on a level or a view over a limit,
+      `edges-missing` on a multi-entity requirement without edges, `requirement-created` on
+      every requirement, `query-match` on a seeded query view whose query picks up seeded
+      entities; the lookalike score is computed at derivation. A fixture the commit
+      refuses (an unknown parent, a quote that does not locate) fails the case as a
+      fixture error, never as a model failure. The fixture's `deliverable` files are
+      written beside the commit, so a `bind` goal finds them.

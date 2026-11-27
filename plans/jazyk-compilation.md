@@ -2701,3 +2701,7 @@ Recorded 3 g1254-ready-wave judgments against 4 exact requirements. Verified the
 ### Generation 1256
 
 Transferred 13 Dedupe goal obligations to Garbage Collection Goal, two native binary-reader obligations to Parser, and two configuration obligations to Agent Context. Verified all 17 exact statements and quotes, and preserved every prior pair verdict. Jazyk now leads 274 requirements. The root cap stays open. The writer carried 15 retired source projections, tracked for exact retraction.
+
+### Generation 1257
+
+Retracted 15 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-open-work-visibility-35a7
+requirement: req:reconciler-open-work-visibility-8qsy
+statement: Given workers stage overlapping changes without committing them, the overlap itself opens no review goal.
+given: Given workers stage overlapping changes without committing them,
+then: the overlap itself opens no review goal.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/open-work-visibility
+  quote: Staging overlap creates no review goal. Normal dirtiness and goal derivation follow actual committed changes.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-goal-derivation-hygz
+requirement: req:reconciler-goal-derivation-ea7k
+statement: Given pair candidates are supplied in reverse requirement ID order, the derived goal ID uses its kind and the target pair with the lower requirement ID first.
+given: Given pair candidates are supplied in reverse requirement ID order,
+then: the derived goal ID uses its kind and the target pair with the lower requirement ID first.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: '- `target` is a node id, a section reference (`doc.md#/ref`), a document path, a pair (`req:a~req:b`, smaller id first), or `scope:<scope>` (the top level of a scope, its parentless entities; `scope:public` for the default scope, see [the scope root](./concepts/levels.md#the-scope-root)). The goal id is `g:<kind>:<target>`.'

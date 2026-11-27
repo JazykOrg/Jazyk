@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-parked-and-failed-ddnk
+requirement: req:reconciler-parked-and-failed-xykg
+statement: Given a failed verify goal's ledger row becomes current and verified, the goal ceases to derive and its goal-failed diagnostic resolves.
+given: Given a failed verify goal's ledger row becomes current and verified,
+then: the goal ceases to derive and its goal-failed diagnostic resolves.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- A ledger goal (`bind`, `generate`, `verify`) the ledger no longer derives is simply gone, parked or not: the ledger judges what landed, so a verify goal parked mid-run whose row reads verified since has nothing to resume. A `goal-failed` diagnostic on a ledger goal resolves the same way when the ledger no longer derives it.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-65e2
+requirement: req:reconciler-scheduling-fx8b
+statement: Given the session cap is hit with an active batch still running and other goals open, the build opens no new sessions, lets the active batch finish, and then parks remaining open goals.
+given: Given the session cap is hit with an active batch still running and other goals open,
+then: the build opens no new sessions, lets the active batch finish, and then parks remaining open goals.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- The session cap and the dead-endpoint breaker stop the loop from opening sessions. The sessions in flight finish and commit; then the open goals park. - A build in a browser tab or in the [hosted runtime](./hosted-runtime.md) runs one session at a time, whatever `max_sessions` says.'

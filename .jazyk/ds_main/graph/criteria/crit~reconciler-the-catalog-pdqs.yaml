@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-pdqs
+requirement: req:reconciler-the-catalog-dysc
+statement: Given a set has source selection and an eligible requirement without any criterion or pending answer, the requirement contributes to its entity's mandatory tier-four derive-criteria goal.
+given: Given a set has source selection and an eligible requirement without any criterion or pending answer,
+then: the requirement contributes to its entity's mandatory tier-four derive-criteria goal.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`derive-criteria`](./goals/derive-criteria.md) | compile | 4 | M | entity | a requirement with stale criteria or with no criterion and no pending answer, in a set with a nonempty `source` | | [`bind`](./goals/bind.md) | compile | 4 | M | requirement | `ledger-stale` (`goal: bind`: no current row) | | [`generate`](./goals/generate.md) | compile | 4 | M | entity | `ledger-stale` (`goal: generate`: facts differ from the ledger, `unimplemented` rows) | | [`verify`](./goals/verify.md) | compile | 4 | M | ledger row | `ledger-stale` (`goal: verify`: the derived status says action) |'

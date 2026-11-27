@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-knt9
+requirement: req:reconciler-scheduling-rz6z
+statement: Given a board offers goals from several localities in its highest ready tier, the session receives exactly one scheduled batch whose goals fit the context budget.
+given: Given a board offers goals from several localities in its highest ready tier,
+then: the session receives exactly one scheduled batch whose goals fit the context budget.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- Derive the board. Take the highest ready [tier](#readiness) that has an open goal; goals an interrupted run of the same build parked resume first. - Group the ready goals by [locality](#batching) and fill one batch under the context budget. - Run one session for the batch ([execution](./sessions.md#execution)). The session prompt lists exactly the batch''s goals and one summary line for the rest.'

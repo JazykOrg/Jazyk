@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-54a7
+requirement: req:reconciler-pairs-2jx1
+statement: Given two lexical neighbors share an entity and already have a decision matching both statement hashes, derivation does not open a new pair judgment for those unchanged endpoints.
+given: Given two lexical neighbors share an entity and already have a decision matching both statement hashes,
+then: derivation does not open a new pair judgment for those unchanged endpoints.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'A `rejudge-pair` goal targets one pair of requirements. Neighbor selection is the reconciler''s, never the model''s. For every requirement, the neighbor set is computed deterministically, and a neighbor is a candidate when no `pairs/` decision holds the statement hashes of both sides now (a new requirement has none; a changed statement or a source `quote` changed in substance, normalized text and not punctuation, no longer matches its hash): - candidates are requirements sharing an entity with it,'

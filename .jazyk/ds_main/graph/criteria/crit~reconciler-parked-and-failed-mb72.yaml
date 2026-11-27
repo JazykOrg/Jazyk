@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-parked-and-failed-mb72
+requirement: req:reconciler-parked-and-failed-a46e
+statement: Given an active build parks a goal and its progress is reloaded, the goal remains parked in that build and still counts as open work.
+given: Given an active build parks a goal and its progress is reloaded,
+then: the goal remains parked in that build and still counts as open work.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: 'Parked is a build''s progress, failed is the graph''s. Neither is a stored work queue. - Parked goals live in the build that parked them ([a build''s progress](./graph.md#a-builds-progress)): in memory and in the build''s run file while it runs, then in the machine-local `local/run.yaml` when it ends, so the next `jazyk compile` on that machine resumes them, or in the host''s database for a hosted build paused and resumed. They count as open in the verdict meanwhile (`incomplete`). Another checkout, which has no `run.yaml`, derives the same goals again from the same findings. Unfinished work is never silent, and it needs no committed record.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-6xda
+requirement: req:reconciler-pairs-0866
+statement: Given two candidate statements share an entity, its displayed name, one substantive stem and function words, pair scoring counts the shared entity and substantive stem while dropping the shared entity name tokens and function words.
+given: Given two candidate statements share an entity, its displayed name, one substantive stem and function words,
+then: pair scoring counts the shared entity and substantive stem while dropping the shared entity name tokens and function words.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- each is scored by overlapping content tokens (statement tokens minus stop words and the shared entities'' own name tokens, reduced to crude stems, so "reverses" meets "reverse" and "sorting" meets "sort") plus the count of shared entities. The stop words are the function words (articles, prepositions, pronouns, auxiliaries, quantifiers such as `their`, `has`, `once`, `every`, `within`), and a token under three letters drops unless it is a number, since a five-document handbook once derived 113 pair goals on shared tokens like `s`, `at`, and `their`.'

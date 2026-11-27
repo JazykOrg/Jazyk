@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-k3qb
+requirement: req:reconciler-scheduling-tc1c
+statement: Given a build with max_sessions set to two and more than two available batches for that profile, no more than two sessions run at once and each receives one batch.
+given: Given a build with max_sessions set to two and more than two available batches for that profile,
+then: no more than two sessions run at once and each receives one batch.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: One build runs one loop. It keeps up to `max_sessions` sessions running, each with one batch ([concurrent work](./control-plane.md#concurrent-work)); with `max_sessions = 1` the loop is the sequential one below.

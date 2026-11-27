@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-0smt
+requirement: req:reconciler-the-catalog-a0k9
+statement: Given one pending fact proposal and one unanswered diagnostic prompt, the board represents them as tier-four ratify and answer work blocked on humans.
+given: Given one pending fact proposal and one unanswered diagnostic prompt,
+then: the board represents them as tier-four ratify and answer work blocked on humans.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`ratify`](./goals/ratify.md) | compile | 4 | B | fact | `provenance-pending` | | [`answer`](./goals/answer.md) | compile | 4 | B | diagnostic | `prompt-unanswered` |'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-9z8s
+requirement: req:reconciler-scheduling-kygy
+statement: Given a build rederives while one of its goals is in an open batch, that goal is not assigned to a second batch and the new batch cannot reuse the in-flight batch label.
+given: Given a build rederives while one of its goals is in an open batch,
+then: that goal is not assigned to a second batch and the new batch cannot reuse the in-flight batch label.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- A goal this build has in flight forms no other batch. Batch ids skip the ids of the build''s batches in flight, so two sessions never share a label.'

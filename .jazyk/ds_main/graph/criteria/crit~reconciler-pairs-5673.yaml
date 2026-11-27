@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-5673
+requirement: req:reconciler-pairs-r1fj
+statement: Given two changed requirements select each other as neighbors, derivation opens one shared goal with the lower requirement ID first.
+given: Given two changed requirements select each other as neighbors,
+then: derivation opens one shared goal with the lower requirement ID first.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'A requirement with no undecided neighbor, no sticky partner, and no open diagnostic naming it derives no pair goal. A pair is one goal, `g:rejudge-pair:req:a~req:b`, carried by the smaller id: judging A against B is judging B against A, so two changed requirements that neighbor each other derive one goal, not two. The reach is lexical by design: a contradiction expressible only through concrete example values shares no tokens with its opposite and derives no pair. `review-entity` is the net for those; it sees the entity''s whole statement set. A pair waiting under the cap is not one of those: it opens later, and the review waits for it like any open pair.'

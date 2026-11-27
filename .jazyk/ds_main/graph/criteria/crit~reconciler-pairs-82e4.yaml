@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-82e4
+requirement: req:reconciler-pairs-qq2v
+statement: Given a document's opening section and a later section supply otherwise distinct statements with one shared entity and one shared content token, the intro-versus-steps rule admits the pair and adds one point.
+given: Given a document's opening section and a later section supply otherwise distinct statements with one shared entity and one shared content token,
+then: the intro-versus-steps rule admits the pair and adds one point.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- an intro-versus-steps restatement (both sourced in one document, one in its opening section, the other in a later section) qualifies with one shared entity and one shared content token, typically the verb stem, and scores one more: an opening paragraph summarizes the steps below it (`expenses-5` against `expenses-6` share `expense claim` and `file` and nothing else).'

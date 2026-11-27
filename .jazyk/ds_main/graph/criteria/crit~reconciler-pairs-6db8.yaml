@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-6db8
+requirement: req:reconciler-pairs-4k7g
+statement: Given a shared entity has eight requirements with a token present in four, its boilerplate token contributes neither to matching nor to the shared-token hints for that entity.
+given: Given a shared entity has eight requirements with a token present in four,
+then: its boilerplate token contributes neither to matching nor to the shared-token hints for that entity.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- an entity''s boilerplate never counts as a shared token: a content token carried by at least four of the statements naming the entity, and by at least half of them, is the wording every statement of that entity shares, not a sign that two of them say the same thing. The pair''s shared entities each contribute their boilerplate, and the pair hint drops those words too. Six operation bullets of one user management page ("The user management system supports a `createUser` operation that ...", `deleteUser`, `passwordReset`, ...) once opened twenty-three pair goals on `supports` and `operation` alone; with the boilerplate out, the two bullets about a password still pair on `password`, and the rest derive nothing. - Best six by score.'

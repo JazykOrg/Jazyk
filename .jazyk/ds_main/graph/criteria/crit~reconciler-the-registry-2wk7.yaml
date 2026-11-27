@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-registry-2wk7
+requirement: req:reconciler-the-registry-y5m1
+statement: Given a kind-specific completion claim lacks the batch gate's required evidence while its individual mutations are valid, the batch gate refuses completion at mark_goal_done or done.
+given: Given a kind-specific completion claim lacks the batch gate's required evidence while its individual mutations are valid,
+then: the batch gate refuses completion at mark_goal_done or done.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `gates(changeset)`: the batch gate `mark_goal_done` and `done` validate, on top of the store''s [per-mutation gates](./graph.md#validation-gates). - `prompt`: the contract paragraph, a payload file under `goals/prompts/` embedded at compile time ([the prompt](./sessions.md#the-prompt)).'

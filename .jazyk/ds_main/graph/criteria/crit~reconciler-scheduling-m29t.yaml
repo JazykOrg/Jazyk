@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-m29t
+requirement: req:reconciler-scheduling-6y3b
+statement: Given a completed session changes which goals are ready and frees an executor slot, the build rederives the board before using the free slot.
+given: Given a completed session changes which goals are ready and frees an executor slot,
+then: the build rederives the board before using the free slot.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: '- When a session ends, re-derive the board and fill the free slots. - A session that ends without landing its batch, a commit conflict it did not repair included, follows the [retry rule](#parked-and-failed): goals another commit resolved count as resolved, and the rest spend one of their four attempts.'

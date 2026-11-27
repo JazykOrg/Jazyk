@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-open-work-visibility-3zqj
+requirement: req:reconciler-open-work-visibility-few7
+statement: Given a worker has live persisted work on a goal that is otherwise ready, the board exposes its work ID and owner in openBy while keeping the goal visible and ready.
+given: Given a worker has live persisted work on a goal that is otherwise ready,
+then: the board exposes its work ID and owner in openBy while keeping the goal visible and ready.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/open-work-visibility
+  quote: Board `openBy` derives from live persisted work and carries its stable work ID and owner identity. It never hides goals or changes readiness. Expired work remains available through open-work discovery.

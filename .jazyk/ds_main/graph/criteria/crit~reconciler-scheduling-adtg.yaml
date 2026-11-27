@@ -1,0 +1,17 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-scheduling-adtg
+requirement: req:reconciler-scheduling-ejh9
+statement: Given two executor profiles both have ready work and different max_sessions limits, each profile's running sessions are bounded by its own cap independently.
+given: Given two executor profiles both have ready work and different max_sessions limits,
+then: each profile's running sessions are bounded by its own cap independently.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/scheduling
+  quote: |-
+    - A GC goal is ready once the open or parked compile work that blocks its cone under
+      [GC gating](#gc-gating) has settled.
+    - Each executor runs at most its `max_sessions` sessions at once. Slots are counted
+      per executor profile, so a cheap extraction profile and a strong GC profile fill
+      their own slots.

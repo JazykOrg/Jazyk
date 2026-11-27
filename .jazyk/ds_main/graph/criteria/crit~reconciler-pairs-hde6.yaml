@@ -1,0 +1,24 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-hde6
+requirement: req:reconciler-pairs-2fte
+statement: Given an existing exact-pair verdict temporarily falls below ranking admission without either endpoint ID or statement changing, the decision remains reusable when that pair returns to the ranked pool.
+given: Given an existing exact-pair verdict temporarily falls below ranking admission without either endpoint ID or statement changing,
+then: the decision remains reusable when that pair returns to the ranked pool.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: |-
+    An `edit` option's answer on a pair's diagnostic is
+    that pair's judgment and writes the decision the same way
+    ([answers](./model/diagnostic.md#answers)). A goal that leaves the board without a
+    resolution (a pair waiting under the cap below, a side deleted by another goal) writes
+    no decision. An accepted verdict is written for its exact pair even if the pair
+    leaves the ranking before the commit. A recorded verdict stays reusable when the
+    pair returns to the ranking and both live IDs and statement hashes still match.
+    A requirement revision that opens re-review invalidates its decisions even
+    while its pairs are outside the ranking.
+    A merge reuses a matching decision already recorded for the survivor and its
+    neighbor. A judgment that only named the absorbed requirement cannot settle a
+    pair with the survivor, even when both requirements had the same statement.

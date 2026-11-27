@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-tiers-dbyc
+requirement: req:reconciler-tiers-1cm5
+statement: Given a prior-tier goal is blocked on its failure diagnostic and another prior-tier goal remains parked, the parked goal holds the later tier. Once only the blocked goal remains it is counted as blocked without holding that tier.
+given: Given a prior-tier goal is blocked on its failure diagnostic and another prior-tier goal remains parked,
+then: the parked goal holds the later tier. Once only the blocked goal remains it is counted as blocked without holding that tier.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: '- Open and parked goals hold the later tiers. Blocked goals do not, a goal blocked on a `goal-failed` diagnostic included: a section the model could not reconcile, or a document awaiting a release, must not wedge every judgment behind it. They count in the [verdict](./compilation.md#convergence) instead.'

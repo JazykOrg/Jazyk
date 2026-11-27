@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-goal-derivation-mdeb
+requirement: req:reconciler-goal-derivation-9wtf
+statement: Given two processes independently derive a goal from the same committed mutation and evidence, they match the goal by its change and report the same known journal generation, mutation index and propagation edge.
+given: Given two processes independently derive a goal from the same committed mutation and evidence,
+then: they match the goal by its change and report the same known journal generation, mutation index and propagation edge.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: '- `change` is the attached evidence and the goal''s identity: re-deriving the board matches a goal to its predecessor by the change, so a goal survives across builds and processes without being stored. - `cause` names the committed change that made the finding true: the generation, the mutation index within it (`0` for store-level causes), and the edge or computation that carried the dirtiness. It is read from this machine''s journal, the newest entry whose mutations touched the subject ([change records](./graph.md#change-records)), and is absent when no local entry did (a fresh checkout, work merged from another branch).'

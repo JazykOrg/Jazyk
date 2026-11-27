@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-link-levels-vrza
+requirement: req:reconciler-link-levels-jfez
+statement: Given a configured root can reach the same document by paths of unequal length, the board assigns the shortest breadth-first link level and recomputes it if the shorter link is removed.
+given: Given a configured root can reach the same document by paths of unequal length,
+then: the board assigns the shortest breadth-first link level and recomputes it if the shorter link is removed.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/link-levels
+  quote: 'Link levels order tier 1: breadth-first over the document link graph from the [roots](./project-settings.md#roots), resolved from `jazyk.toml` against the documents on disk at every derivation and never stamped into the store.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-tdb0
+requirement: req:reconciler-pairs-pw1m
+statement: Given the statement words reverse and reverses are compared, pair scoring produces the same content stem, while the hint and lookalike tokenizer's suffix-only form retains the terminal e.
+given: Given the statement words reverse and reverses are compared,
+then: pair scoring produces the same content stem, while the hint and lookalike tokenizer's suffix-only form retains the terminal e.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: One tokenizer and one stemmer serve every token comparison. The tokens are the words of the statement's [normalized form](./graph.md#mutations). The stem drops one suffix (`ing`, `ed`, `s`) from a word that keeps three letters, then a trailing `e` from a stem longer than three letters, so "files" and "filed" both land on `fil`. The goal hints' token lists (the shared tokens of a `rejudge-pair` change, the cohesion groups of `abstract-entity`) and the lookalike name tokens of [`dedupe-candidates`](./goals/dedupe-candidates.md#the-lookalike-score) stop at the suffix stage, because their stems ride in goal changes and remembered lookalike scores,

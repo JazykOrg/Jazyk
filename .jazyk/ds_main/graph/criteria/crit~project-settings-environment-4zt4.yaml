@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:project-settings-environment-4zt4
+requirement: req:project-settings-environment-kr2x
+statement: A process with JAZYK_PLANTUML unset uses the in-process renderer. With a fake configured renderer path, the next process invokes that renderer instead.
+kind: boundary
+source:
+  doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_PLANTUML`: path to the official PlantUML native binary, selecting it as the renderer behind the render seam for the process ([the renderer](./diagrams.md#the-renderer)). Unset, the in-process renderer draws every view.'

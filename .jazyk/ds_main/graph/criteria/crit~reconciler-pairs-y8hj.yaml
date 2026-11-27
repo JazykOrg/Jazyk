@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-pairs-y8hj
+requirement: req:reconciler-pairs-qqdp
+statement: Given two transitions share a subject but differ in a from or to endpoint, they are excluded from the requirement pair pool and remain available to machine checks.
+given: Given two transitions share a subject but differ in a from or to endpoint,
+then: they are excluded from the requirement pair pool and remain available to machine checks.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: '- two transitions of one subject with different `from` or `to` never pair: they are siblings of one state machine, distinct by construction, and the machine''s checks (`nondeterministic-transition`) judge their conflicts; six transition bullets of a hiring page once opened twenty-eight pairs, every one consistent. - a pair whose requirements both carry a `transition` with the same subject and the same `from` and `to` qualifies on its own and scores two more: a restated transition is the likeliest duplicate (`expenses-1` against `expenses-15`, one sentence in the opening paragraph and one in the steps).'

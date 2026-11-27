@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-readiness-yvse
+requirement: req:reconciler-readiness-4b6v
+statement: Given alignment and extraction are both owed, with an unrelated settled GC cone, the compile tiers order alignment before extraction while GC readiness is evaluated through its cone.
+given: Given alignment and extraction are both owed, with an unrelated settled GC cone,
+then: the compile tiers order alignment before extraction while GC readiness is evaluated through its cone.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness
+  quote: 'Ordering inside compile is small and internal: alignment before ingest, ingest before judgment, judgment before ledger work. Tiers carry it. GC goals sit outside the tiers and wait for their cone instead.'

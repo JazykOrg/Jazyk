@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-g2g8
+requirement: req:reconciler-the-catalog-8n6m
+statement: Given a changed entity and a dangling view reference both qualify for compile work, the board derives mandatory tier-two review-entity and retrace goals on their respective targets.
+given: Given a changed entity and a dangling view reference both qualify for compile work,
+then: the board derives mandatory tier-two review-entity and retrace goals on their respective targets.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: '| [`rejudge-pair`](./goals/rejudge-pair.md) | compile | 2 | M | pair | `requirement-revised` (no current `pairs/` decision), sticky pairs, `node-deleted` | | [`review-entity`](./goals/review-entity.md) | compile | 2 | M | entity | `entity-changed` | | [`retrace`](./goals/retrace.md) | compile | 2 | M | node | `view-member-gone`, `node-deleted` | | [`conform-instance`](./goals/conform-instance.md) | compile | 2 | M | instance | `instance-changed` |'

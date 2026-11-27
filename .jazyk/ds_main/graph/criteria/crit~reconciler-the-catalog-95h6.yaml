@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-catalog-95h6
+requirement: req:reconciler-the-catalog-tt3a
+statement: Given an operator releases decompilation for one scope, the release governs that scope's draft work outside the compiler goal board.
+given: Given an operator releases decompilation for one scope,
+then: the release governs that scope's draft work outside the compiler goal board.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-catalog
+  quote: 'Decompilation stays outside the board: draft work is released per scope ([decompilation](../consumers/decompile.md#triggering)).'

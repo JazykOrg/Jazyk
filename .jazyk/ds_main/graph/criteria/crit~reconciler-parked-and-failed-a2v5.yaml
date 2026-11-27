@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-parked-and-failed-a2v5
+requirement: req:reconciler-parked-and-failed-x6m6
+statement: Given a goal remains unresolved after four fresh sessions exhaust their rounds, the build parks the goal.
+given: Given a goal remains unresolved after four fresh sessions exhaust their rounds,
+then: the build parks the goal.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- Parked means "ran out of road": a session that exhausted its rounds without meeting the gate gets up to four attempts, each with a fresh session, then its goals park; a build that hits its cap (8 × the distinct goals derived so far in the build + 64 sessions, the count cumulative over every board of the build) parks every open goal.'

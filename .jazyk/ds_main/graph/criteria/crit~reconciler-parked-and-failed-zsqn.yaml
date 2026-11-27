@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-parked-and-failed-zsqn
+requirement: req:reconciler-parked-and-failed-vqva
+statement: Given sessions fail a mandatory goal and an optional goal, the mandatory failure is a warning that blocks convergence while the optional failure is informational.
+given: Given sessions fail a mandatory goal and an optional goal,
+then: the mandatory failure is a warning that blocks convergence while the optional failure is informational.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/parked-and-failed
+  quote: '- Failed means the session said so: `mark_goal_failed({goal, reason})` is always available, because a goal that cannot be accomplished (documents too deeply contradictory, a target that makes no sense any more) must be failable, or the board fills with dishonestly resolved goals. The `goal-failed` diagnostic sits on the target itself, so the failure surfaces everywhere the target renders. It is a warning on a mandatory goal, which blocks convergence while it is open, and info on an optional one.'

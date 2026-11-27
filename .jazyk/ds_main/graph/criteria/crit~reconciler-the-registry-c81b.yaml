@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-the-registry-c81b
+requirement: req:reconciler-the-registry-4hxf
+statement: Given a registered goal kind is exposed on the shared board, the registry supplies its kind, class and target unit for display.
+given: Given a registered goal kind is exposed on the shared board,
+then: the registry supplies its kind, class and target unit for display.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/the-registry
+  quote: '- `kind`: the name. `class`: compile or GC. `unit`: what one target is (document, section, pair, entity, node, requirement, ledger row, view), so the board and the GUI can render it.'

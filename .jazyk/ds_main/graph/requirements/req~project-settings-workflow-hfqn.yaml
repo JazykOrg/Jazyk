@@ -3,7 +3,7 @@
 id: req:project-settings-workflow-hfqn
 statement: Compile and generate default to manual releases. Automatic watcher execution is opt-in. Explicit compile, gen and watch commands authorize their own work.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/workflow

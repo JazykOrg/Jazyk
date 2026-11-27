@@ -3,7 +3,7 @@
 id: req:workflows-execution-ape7
 statement: Compile ends only with no open/parked mandatory graph work or mandatory goal-failed diagnostic, independent of unselected ledger. Retain incomplete verdict and counts, up to five blocker reasons and count of others.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

@@ -3,7 +3,7 @@
 id: req:workflows-execution-ta6g
 statement: Review stops on model transport failure without judgments fabricated. Unfinished normal/round-limited ledger targets retain identity, stop and unmet gate while other targets may proceed; stopped denotes early action halt.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

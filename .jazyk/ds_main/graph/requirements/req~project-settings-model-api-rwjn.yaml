@@ -3,7 +3,7 @@
 id: req:project-settings-model-api-rwjn
 statement: Set API to default chat_completions or responses using normal field precedence. Reasoning summary is auto, concise, detailed or omitted, with independent provider/model support and predispatch validation.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/model-api-selection

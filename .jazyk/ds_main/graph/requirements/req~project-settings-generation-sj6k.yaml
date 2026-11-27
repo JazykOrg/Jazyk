@@ -3,7 +3,7 @@
 id: req:project-settings-generation-sj6k
 statement: Legacy gen.deliverable is accepted and ignored. Tools use project root and source patterns without writing that setting.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/generation

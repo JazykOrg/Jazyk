@@ -3,7 +3,7 @@
 id: req:project-settings-llm-0m9b
 statement: Configure model and environment-key reference; a literal API key is accepted, with environment references preferred in tracked files. Temperature defaults zero and negative omits it.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/llm

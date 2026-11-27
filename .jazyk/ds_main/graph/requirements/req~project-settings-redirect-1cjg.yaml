@@ -3,7 +3,7 @@
 id: req:project-settings-redirect-1cjg
 statement: Project settings accept .jazyk/jazyk.toml, with project-relative document paths. Root jazyk.toml no longer redirects.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/redirect

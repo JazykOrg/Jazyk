@@ -3,7 +3,7 @@
 id: req:project-settings-generation-39j0
 statement: The documented graph supplies the deliverable medium. The project configuration does not declare content type.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/generation

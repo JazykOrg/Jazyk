@@ -3,7 +3,7 @@
 id: req:project-settings-generation-49gb
 statement: Select built-in gen worker agentic (default) to run tool-based sessions, or pipeline for fixed file replies.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/generation

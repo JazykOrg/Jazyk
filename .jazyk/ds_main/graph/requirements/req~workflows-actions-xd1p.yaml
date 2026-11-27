@@ -3,7 +3,7 @@
 id: req:workflows-actions-xd1p
 statement: Compile reconciles graph, docs, diagrams and diagnostics. Leave ledger goals open and do not release generation.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/actions

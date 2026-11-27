@@ -3,7 +3,7 @@
 id: req:project-settings-environment-x1hf
 statement: JAZYK_TEMPERATURE overrides the configured temperature, defaults to zero, and negative omits it.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/environment-tuning

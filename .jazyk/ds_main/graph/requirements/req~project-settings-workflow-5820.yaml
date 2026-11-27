@@ -3,7 +3,7 @@
 id: req:project-settings-workflow-5820
 statement: Workflow worker selects internal, agent or any (default) for GUI release dispatch.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/workflow

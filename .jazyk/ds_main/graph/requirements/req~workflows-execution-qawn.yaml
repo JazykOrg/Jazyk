@@ -3,7 +3,7 @@
 id: req:workflows-execution-qawn
 statement: A workflow has 1–100 ordered known actions. Reject repeated actions or task IDs. Record each sequential action result, name and state. Checkpoint frozen tasks and finished steps, resume current without repeating finished, and suspend without failure.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

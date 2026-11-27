@@ -3,7 +3,7 @@
 id: req:workflows-xyay
 statement: A workflow job runs ordered selected actions for one set. Engine owns execution, traces, results and cancellation independent of the editor page lifetime.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows

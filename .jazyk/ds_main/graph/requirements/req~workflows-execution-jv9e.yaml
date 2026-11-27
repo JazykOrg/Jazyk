@@ -3,7 +3,7 @@
 id: req:workflows-execution-jv9e
 statement: Failure and cancellation halt later steps. Failed checks are not delivery evidence and selected completion does not mean convergence. A source-selection-changed skip fails test and preserves row/files until rebinding.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

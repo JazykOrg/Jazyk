@@ -3,7 +3,7 @@
 id: req:project-settings-mcp-servers-tm0n
 statement: Configure stdio MCP with command, args and env, or streamable HTTP with URL and headers. Disabled entries are skipped. Secrets are supplied from environment references.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/mcp-servers

@@ -3,7 +3,7 @@
 id: req:document-sets-discovery-and-74va
 statement: Invalid config reports the parse error and retains browsing/editing but blocks mapped operations, without stale fallback for writes.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/discovery-and-opening

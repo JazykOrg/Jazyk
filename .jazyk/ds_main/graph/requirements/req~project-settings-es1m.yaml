@@ -3,7 +3,7 @@
 id: req:project-settings-es1m
 statement: A project is detected by its .jazyk/jazyk.toml. The CLI walks upwards to the nearest configuration and resolves paths from the project folder. The project settings schema documents the format.
 entities:
-- ent:jazyk
+- ent:project-settings
 - ent:cli
 sources:
 - doc: docs/compiler/project-settings.md

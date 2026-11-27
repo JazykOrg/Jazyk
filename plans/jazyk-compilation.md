@@ -3065,3 +3065,7 @@ Reviewed ent:control-plane, ent:jazyk, ent:persisted-open-work after grouping so
 ### Generation 1349
 
 Recorded 4 g1348-b1348-1-ready-wave judgments against 7 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.60 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1350
+
+Grouped 20 authored configuration obligations under Project Settings and 12 ordered job obligations under Workflow. Jazyk leads fell from 167 to 135, with 15 direct children. Both proposals remain pending. The configuration allocation preserves the separate scope of engine settings consumers and the Workflow allocation preserves independent Control Plane policy. Preserved all original statements and exact quote tuples. Found 33 retired source projections for narrow retraction.

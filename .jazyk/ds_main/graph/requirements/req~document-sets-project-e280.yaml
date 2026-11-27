@@ -3,7 +3,7 @@
 id: req:document-sets-project-e280
 statement: The canonical project file is .jazyk/jazyk.toml, with paths based at the project folder. Machine config is separate. Configuration version 1 is independent of graph and editor versions.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

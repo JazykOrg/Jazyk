@@ -3,7 +3,7 @@
 id: req:document-sets-project-pm64
 statement: Shared typed config editing uses maintained TOML tools and expected config hash. Preserve comments, order and unrelated settings, refuse stale edits with current revision, and save atomically.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/project-configuration

@@ -3,7 +3,7 @@
 id: req:workflows-execution-6pwx
 statement: Report saved unfinished attempts by work ID, batch and mutation/goal counts, explaining project-chat recovery. A lookup failure never implies work lost.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

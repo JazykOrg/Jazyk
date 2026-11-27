@@ -3,7 +3,7 @@
 id: req:workflows-actions-0pff
 statement: Build runs ledger artifact build once as needed. Test runs current programmatic bindings without generation edits; review judges current files by model criteria without generating files.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/actions

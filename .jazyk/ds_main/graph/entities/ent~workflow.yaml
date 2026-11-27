@@ -1,0 +1,23 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:workflow
+name: Workflow
+definition: A Workflow is an engine-owned job that executes selected actions in order for one document set and retains its results independently of the editor page.
+parent: ent:jazyk
+provenance:
+  derived:
+    from:
+    - ent:jazyk
+    - req:workflows-actions-0pff
+    - req:workflows-actions-5rnb
+    - req:workflows-actions-ep49
+    - req:workflows-actions-xd1p
+    - req:workflows-execution-41cr
+    - req:workflows-execution-6pwx
+    - req:workflows-execution-72zw
+    - req:workflows-execution-ape7
+    - req:workflows-execution-jv9e
+    - req:workflows-execution-qawn
+    - req:workflows-execution-ta6g
+    - req:workflows-xyay
+    reasoning: The Execution section of Selected workflows defines the engine job state and retained actions and results. The Actions section supplies its selected operations, and the Control Plane remains the authorization and release owner.

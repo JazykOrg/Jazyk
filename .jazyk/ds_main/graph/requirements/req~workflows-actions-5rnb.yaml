@@ -3,7 +3,7 @@
 id: req:workflows-actions-5rnb
 statement: Task actions execute saved stable task IDs in selection order. A workflow can include multiple tasks.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/actions

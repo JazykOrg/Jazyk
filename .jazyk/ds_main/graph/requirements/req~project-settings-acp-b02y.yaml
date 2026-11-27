@@ -3,7 +3,7 @@
 id: req:project-settings-acp-b02y
 statement: ACP profile selection follows CLI, environment, project, global, then embedded. A kind or class executor can override the ACP profile for sessions.
 entities:
-- ent:jazyk
+- ent:project-settings
 - ent:cli
 sources:
 - doc: docs/compiler/project-settings.md

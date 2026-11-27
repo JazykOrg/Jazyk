@@ -3,7 +3,7 @@
 id: req:workflows-execution-41cr
 statement: A selection restricts applicable graph goals and ledger rows to selected sections. Compile requires its selected mandatory work only. Bind, generate, test and review without targets succeed without sessions. Bind/gen prerequisites are selected only; build/task ignore selection.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/execution

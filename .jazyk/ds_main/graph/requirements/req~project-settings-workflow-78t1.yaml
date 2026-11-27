@@ -3,7 +3,7 @@
 id: req:project-settings-workflow-78t1
 statement: Project workflow settings supply defaults. Runtime control.yaml stores overrides without writing config, and deletion resets to defaults.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/workflow

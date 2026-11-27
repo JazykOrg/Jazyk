@@ -56,3 +56,102 @@ mentions:
 - doc: docs/main.md
   section: /jazyk
   quote: '[jazyk.org](https://jazyk.org)'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: '`.jazyk/jazyk.toml` describes the whole project. Its parent `.jazyk` directory is metadata, never the project root. All document, source, root, handler, and tool paths resolve from the project folder. Machine settings stay in `~/.jazyk/config.toml`; that file never marks a project. - `version = 1` versions the new configuration schema, independently of graph and editor protocol versions.'
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/project-configuration
+  quote: Use maintained TOML parsing and editing crates. Typed edits preserve unrelated settings, comments, and ordering. Do not extend the current handwritten TOML subset. Every management edit supplies the config hash it read; a stale hash returns a conflict with the current revision. Parsing, validation, preview, and commit use one shared service across transports. Saves use atomic replacement.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: CLI discovery walks up to the nearest `.jazyk/jazyk.toml`. - GUI folder opening uses the selected folder as its boundary. If it belongs to an ancestor project, offer that project explicitly instead of silently showing files outside the selected folder. An explicitly created nested project is allowed. - LSP supports each declared workspace folder and its discovered project. It also reacts when a new config is saved in an initially unconfigured workspace.
+- doc: docs/compiler/document-sets.md
+  section: /document-sets/discovery-and-opening
+  quote: Invalid config keeps file browsing and config editing available. Show the parse error and suspend operations that require its mappings. Do not use stale mappings for writes while silently falling back to the last valid config.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings
+  quote: A project is a folder with `.jazyk/jazyk.toml`. Paths resolve from that folder, not from `.jazyk`. The CLI discovers the nearest config while walking upward. The schema is [`project-settings.schema.yaml`](./project-settings.schema.yaml).
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/redirect
+  quote: Root `jazyk.toml` redirects are no longer read. Define the document paths relative to the containing project in `.jazyk/jazyk.toml`.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: '`model`: the model id. - `api_key_env`: the environment variable holding the API key. A literal `api_key` may be given instead. Prefer `api_key_env` in tracked files. - `temperature`: sampling temperature. Default 0. A negative value omits the field. Some models require their default temperature.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: 'The endpoint, model, and credentials describe the machine, not the project, so their recommended home is a global config at `~/.jazyk/config.toml` (or `~/.jazyk.toml`) with the same `[llm]` table. The global config is the machine default; a project `[llm]` overrides it, so a project that names its own model wins. Effective values resolve per field, highest priority first: 1. CLI flag: `--llm-base-url`, `--model`, `--api-key`, `--llm-api`, `--reasoning-summary`. 2. Environment variable: `JAZYK_LLM_BASE_URL`, `JAZYK_MODEL`, `JAZYK_API_KEY`, `JAZYK_LLM_API`, `JAZYK_REASONING_SUMMARY`. 3. Set `[sets.llm]`, then project `[llm]` in `.jazyk/jazyk.toml`. 4. Global config: `~/.jazyk/config.toml` (or `~/.jazyk.toml`). 5. Built-in default.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/llm
+  quote: These settings feed the [embedded agent](../frontends/acp.md#the-embedded-agent). An external [ACP agent](../frontends/acp.md#agents) brings its own model and ignores them.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: '`[acp.agents.<name>]`: one profile per agent. `command` and `args` launch it; `env` adds environment variables; `serve_files` (default `false`) makes jazyk serve the [file and command tools](./goals/generate.md#file-and-command-tools) into the agent''s `generate` sessions, for agents that bring no editor of their own.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/acp
+  quote: 'Like the LLM settings, agent profiles describe the machine as much as the project: the same `[acp]` table in the global config is the machine default, and values resolve per field, highest priority first: 1. CLI flag: `--agent`. 2. Environment variable: `JAZYK_ACP_AGENT` (a profile name). 3. Project `[acp]` in `jazyk.toml`. 4. Global config: `~/.jazyk/config.toml` (or `~/.jazyk.toml`). 5. Built-in default: `embedded`. The `[acp]` agent runs every session unless an [executor](#executors) override names another profile for the session''s goal kind or class.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '`deliverable`: accepted and ignored. An older file may still carry it, but no tool writes it, and generation always uses the project root and the set''s `source`.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: '`worker`: the built-in generation worker. `agentic` (default) runs each [`generate`](./goals/generate.md) goal as a session with file and command tools; `pipeline` keeps the fixed file-reply sequence, for models too weak to drive tools.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/generation
+  quote: The project file never says what the deliverable is. The medium is a fact the documents state, reaching workers through the graph; see [the deliverable](../consumers/gen.md#the-deliverable).
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: '`compile`, `generate`: `manual` (default) or `auto`. `manual` gates the work behind a [release](./control-plane.md#modes-and-releases): goals wait on the board, nothing acts until approved. `auto` lets a watcher act on changes as they land; it spends LLM budget, so it is opt-in. Explicit commands (`jazyk compile`, `jazyk gen`, `jazyk watch`) are their own approval and run under either mode.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: '`worker`: who acts on a GUI release. `internal`, `agent`, or `any` (default). See [dispatch](./control-plane.md#dispatch).'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/workflow
+  quote: These are defaults; the live values sit in `control.yaml` in the set's `local/` directory, where a GUI toggle or CLI flag changes them at runtime without editing the project file. Deleting `control.yaml` returns to the defaults.
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/mcp-servers
+  quote: '`command`, `args`, `env`: a stdio server. - `url`, `headers`: a streamable HTTP server. - `enabled = false` skips the entry. - Secrets belong in environment variables, referenced as `${VAR}`.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/environment-tuning
+  quote: '`JAZYK_TEMPERATURE`: overrides `temperature` (default 0). A negative value omits the field for models that only accept their default.'
+- doc: docs/compiler/project-settings.md
+  section: /project-settings/model-api-selection
+  quote: '`[llm].api` selects `chat_completions` (default) or `responses`. `--llm-api` and `JAZYK_LLM_API` use the existing per-field configuration precedence. `[llm].reasoning_summary`, `--reasoning-summary`, and `JAZYK_REASONING_SUMMARY` select `auto`, `concise`, or `detailed`. An absent summary setting requests no summary. Summary support belongs to the exact provider and model. Responses support does not establish summary support. Invalid settings fail before dispatch.'
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows
+  quote: A workflow runs an ordered selection of actions for one document set. The engine owns execution, cancellation, traces, and results. The editor selects actions. A workflow is a job, so closing its page does not stop its engine actions.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`compile`: reconcile documents, graph, diagrams, and diagnostics. Ledger goals stay open. A workflow compile never releases generation as a side effect.'
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`build`: run the ledger''s artifact build once. A written product needs no build. - `test`: run existing programmatic bindings. Do not generate or repair files. - `review`: judge existing files against model criteria. Do not generate files.'
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: '`task`: execute one saved project task by its stable ID. Multiple tasks are allowed. Their selection order is their execution order.'
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/actions
+  quote: The default product workflow is `compile` → `generate` → `build` → `test` → `review`. It does not create and run every requirement test before source exists. The coding agent can start from source, a test, or a small working slice. Its completion gate still requires implementation and current requirement evidence. Related checks share a saved suite task and container run where practical.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A request includes an ordered, nonempty `steps` array, with at most 100 actions. Unknown actions and duplicate actions or task IDs are refused. Actions run sequentially. Each action records its name, result, and state in the job result. The execution checkpoint retains the frozen task definitions, current action and completed results. Restoration resumes the active action before selecting another one. Completed actions retain their results and do not execute again. Deployment suspension retains the current action and does not record a failed result.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Failure or cancellation stops subsequent actions. A failed check never counts as successful publication evidence. Unselected mandatory goals remain visible on the board. Finishing a selected workflow does not imply whole-project convergence. A test skipped because its binding left current Source (`source-selection-changed`) fails the test action and stops subsequent actions. Re-bind before testing again. The skipped row and its files remain unchanged.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Compile completion and generation readiness are separate checks. A compile action finishes when no mandatory graph work remains open or parked and no `goal-failed` diagnostic is open on mandatory work. Ledger work not selected by the action does not prevent compile completion. An incomplete compile keeps its report, including its verdict and counts, beside the reason the workflow stopped. The error names up to five blocking goals, their states, and stored parking or failure reasons, followed by the count of further blockers.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: It directs the user to those blockers instead of asking them to run the compile that just failed. When saved unfinished attempts exist, the report lists their work IDs, batch names, mutation counts, and goal counts under `unfinishedWork`. The error states that this work is saved for recovery in project chat and is not committed. A record lookup failure is reported without claiming that work was lost.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: A ledger action checks what was committed before reporting a session error. A completed binding or valid generation manifest remains successful after a later model error. When required work did not land, a model or runtime error stops the action before the next target. The result retains that reason beside the completed and failed counts. Unattempted targets are not counted as failed.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: Review stops on a model transport error without inventing judgments for the remaining rows. An unfinished ledger target after a normal turn end or a round limit keeps its target, stop reason, and unmet gate in the action's `error`. Other targets may still run. The result's `stopped` field is reserved for an early action halt.
+- doc: docs/compiler/workflows.md
+  section: /selected-workflows/execution
+  quote: 'A workflow can carry a [selection](./compilation.md#selected-builds). It narrows every action that runs goals or ledger rows: - `compile` runs only selected goals. It finishes when no mandatory graph goal in the selection remains open, parked, or failed. Work outside the selection does not hold it. - `bind`, `generate`, `test`, and `review` take the entities and requirements anchored in the selected sections as their targets. An action with no selected target reports `Nothing in the selection` and succeeds without a session. - Before `bind` and `generate`, only the selected documents must be compiled, and only selected mandatory graph work must be finished. - `build` and `task` actions ignore the selection. They run as usual.'
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-compile
+  quote: '[Executor overrides](../compiler/project-settings.md#executors) per goal kind or class send some sessions to a different agent.'

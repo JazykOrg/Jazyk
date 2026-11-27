@@ -3,7 +3,7 @@
 id: req:workflows-actions-ep49
 statement: Default workflow is compile, generate, build, test and review. Implementation and test development can start on either side and must produce current evidence. Reuse shared tasks for related checks.
 entities:
-- ent:jazyk
+- ent:workflow
 sources:
 - doc: docs/compiler/workflows.md
   section: /selected-workflows/actions

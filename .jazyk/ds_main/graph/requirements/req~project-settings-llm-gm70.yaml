@@ -3,7 +3,7 @@
 id: req:project-settings-llm-gm70
 statement: Embedded agent uses Jazyk LLM settings. External ACP agents use their own model settings.
 entities:
-- ent:jazyk
+- ent:project-settings
 sources:
 - doc: docs/compiler/project-settings.md
   section: /project-settings/llm

@@ -3509,3 +3509,7 @@ Reviewed the Graph Store and new Journal definitions against their signed eviden
 ### Generation 1459
 
 Recorded 15 g1458-journal-link-judgments judgments against 19 exact requirements. Verified the full current scope and every exact endpoint source. The 15 judgments distinguish persisted audit entries, frontend commands and their separate output or attribution rules. The original sealed roster was preserved. Checkpoint took 17.19 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1460
+
+Committed 3 exact sourced criteria for grouping from the engine staging scope. Completed grouping. The worker scope opened at generation 1459. The checkpoint took 20.28 s and reported zero conflicts or overwrites. Verified that only the expected criterion shards were added. Test binding has not run.

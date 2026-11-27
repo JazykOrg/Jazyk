@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:levels-naming-ehnk
+requirement: req:levels-naming-qd46
+statement: When a similarly named entity represents a peer or another level, the new group uses a scoped name and leaves the original entity and its level unchanged.
+kind: positive
+source:
+  doc: docs/compiler/concepts/levels.md
+  section: /levels/naming
+  quote: 'When the `near-duplicate` gate refuses an area''s name against such a peer, the grouping takes the heading''s name or a qualified one, and the peer stays a member of its own heading''s grouping. A sibling that already holds children is the area and takes the members. A lookalike elsewhere in the tree (a Billing Handler under Request handling while the billing classes sit under the data model) names another level''s concept: the grouping qualifies its name (Billing classes), and never moves the members under it, since that would cross levels.'

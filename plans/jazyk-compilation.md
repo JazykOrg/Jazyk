@@ -2621,3 +2621,7 @@ The `8yb0` and `djf5` comparison exposed conflicting availability language. Pars
 ### Viewer diagram links
 
 The Viewer rewrites entity-card links and relative links to other renderings. The renderer emits entity-card links for collapsed nodes, and the Viewer test fixture separately exercises an existing link between SVG renderings. Corrected the prose to distinguish the two inputs while preserving the existing Viewer behavior.
+
+### Generation 1236
+
+Placed 2 exact updated quote anchor(s) in `docs/compiler/document-sets.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

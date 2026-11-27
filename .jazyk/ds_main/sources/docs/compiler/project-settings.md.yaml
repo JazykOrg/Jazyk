@@ -237,16 +237,17 @@ sections:
     raw: |
       ### Handlers
 
-      Custom [format handlers](./parsing.md#format-handlers) are registered per project. A
-      handler has a `matcher` (which files it claims) and a `path` (the implementation). Custom
-      handlers are tried before built-in ones; the first handler to claim a file wins.
+      Custom [format handlers](./parsing.md#format-handlers) are planned. The proposed configuration
+      registers handlers per project. Each handler has a `matcher` for the files it claims and a
+      `path` to its implementation. The planned dispatcher tries custom handlers before built-in
+      ones and uses the first handler to claim a file.
 
       ```toml
       [handlers.drawio]
       matcher = "docs/**/*.drawio"
       path = "./handlers/drawio.wasm"
       ```
-    hash: f746d9cbd9cc250d
+    hash: 3fed3c6d32c8def4
   /project-settings/docs/handlers/code-block-1:
     title: toml
     kind: code-block
@@ -777,10 +778,6 @@ coverage:
     note: Quoted requirements capture the documented project settings this section defines.
     claimedBy: g283
   /project-settings/docs/glob:
-    state: covered
-    note: Quoted requirements capture the documented project settings this section defines.
-    claimedBy: g271
-  /project-settings/docs/handlers:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.
     claimedBy: g271

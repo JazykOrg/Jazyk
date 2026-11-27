@@ -2837,3 +2837,7 @@ Reviewed ent:agent-context, ent:compiler, ent:jazyk, ent:task-execution after co
 ### Generation 1292
 
 Placed exact project overview requirements with their existing subjects. Preserved all independently supported secondary roles and authored source quotes. Transferred 12 responsibilities. ent:compile-goal 77→78, ent:compiler 37→41, ent:consumers 0→1, ent:containment-level 18→19, ent:diagram 78→79, ent:frontends 0→2, ent:garbage-collection-goal 32→33, ent:jazyk 240→228, ent:requirement 66→67. All statements and exact quotes are preserved. The root cap stays open. The writer carried 0 retired source projections, tracked for exact retraction.
+
+### Generation 1293
+
+Recorded 12 g1292-b1292-1-ready-wave judgments against 17 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding two possible restatements and the overview quote-provenance overstatement for precise repair. The original sealed roster was preserved. Checkpoint took 16.01 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

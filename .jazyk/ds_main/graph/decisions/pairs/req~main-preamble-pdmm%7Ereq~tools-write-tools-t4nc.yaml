@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-preamble-pdmm~req:tools-write-tools-t4nc
+verdict: consistent
+statements:
+  req:main-preamble-pdmm: 209e62e1c3a46f5d
+  req:tools-write-tools-t4nc: 0c34b1db6b24df11

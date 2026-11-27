@@ -2789,3 +2789,7 @@ Placed 1 exact updated quote anchor(s) in `docs/compiler/project-settings.md` un
 ### Generation 1280
 
 Reconciled the external criteria location in the existing `gnat` requirement. Covered the exact Generation section. Verified the two applied operations, ten dependent old statement verdicts invalidated, and three identical prior quote projections carried when the leading bullet was added to the quoted span. The live source remains exact and the projection-only copies are queued for retraction.
+
+### Generation 1281
+
+Retracted the three former criteria-location quote projections created when T1 included the exact list marker. Restored each entity file to its pre-reconciliation authored mentions and preserved the current full source span on the existing requirement. Verified canonical decisions and all other graph files unchanged.

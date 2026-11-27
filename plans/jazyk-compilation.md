@@ -2613,3 +2613,7 @@ Recorded 31 g1231-b1231-4-ready-wave judgments against 25 exact requirements. Ve
 ### Generation 1233
 
 Recorded 58 g1232-b1232-2-ready-wave judgments against 75 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, leaving the planned custom-handler mismatch open for authored repair. The original sealed roster was preserved. Checkpoint took 15.96 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Custom handler availability
+
+The `8yb0` and `djf5` comparison exposed conflicting availability language. Parsing already calls custom format handlers planned. The current input scanner and parser dispatch on built-in formats, while the JSON schema describes proposed handler tables. Marked per-project and per-set configuration and dispatch as planned in the public prose and schema descriptions. Preserved the proposed matcher, implementation path, and precedence as the product design. Reconcile the changed sections before settling the held pair.

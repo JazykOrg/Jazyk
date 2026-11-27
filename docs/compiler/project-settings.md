@@ -91,9 +91,10 @@ they are instructions to a model, not prose about the subject
 
 ### Handlers
 
-Custom [format handlers](./parsing.md#format-handlers) are registered per project. A
-handler has a `matcher` (which files it claims) and a `path` (the implementation). Custom
-handlers are tried before built-in ones; the first handler to claim a file wins.
+Custom [format handlers](./parsing.md#format-handlers) are planned. The proposed configuration
+registers handlers per project. Each handler has a `matcher` for the files it claims and a
+`path` to its implementation. The planned dispatcher tries custom handlers before built-in
+ones and uses the first handler to claim a file.
 
 ```toml
 [handlers.drawio]

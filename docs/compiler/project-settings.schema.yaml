@@ -176,8 +176,8 @@ properties:
     additionalProperties: false
   handlers:
     type: object
-    description: Custom format handlers, keyed by handler name. Tried before built-in
-      handlers
+    description: Planned custom format handlers, keyed by handler name. Custom handlers
+      would run before built-in handlers.
     additionalProperties:
       type: object
       description: One handler configuration
@@ -503,8 +503,8 @@ properties:
           additionalProperties: false
         handlers:
           type: object
-          description: Custom format handlers, keyed by handler name. Tried before
-            built-in handlers
+          description: Planned custom format handlers, keyed by handler name. Custom handlers
+            would run before built-in handlers.
           additionalProperties:
             type: object
             description: One handler configuration

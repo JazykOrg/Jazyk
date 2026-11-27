@@ -1,0 +1,4 @@
+# Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/review.json
+id: ent:semantic-graph
+facts: 9a779e23c3ac20be

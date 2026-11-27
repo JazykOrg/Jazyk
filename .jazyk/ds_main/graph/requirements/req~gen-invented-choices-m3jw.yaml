@@ -4,6 +4,7 @@ id: req:gen-invented-choices-m3jw
 statement: Generation resolves unspecified choices provisionally and records each choice statement, scope, rationale and affected requirements. Each distinct choice opens a sticky invented-choice diagnostic.
 entities:
 - ent:generation
+- ent:diagnostic
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices

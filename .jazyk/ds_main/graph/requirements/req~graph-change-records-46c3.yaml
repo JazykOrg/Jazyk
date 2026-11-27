@@ -5,6 +5,7 @@ statement: An explicitly failed goal commits a goal-failed diagnostic naming its
 entities:
 - ent:graph-store
 - ent:reconciler
+- ent:diagnostic
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/what-needs-building/change-records

@@ -4,6 +4,7 @@ id: req:docsgen-the-requirements-r5rj
 statement: Entity pages show open diagnostic severity, message and triage for the entity and its requirements, plus mentions with verbatim quotes.
 entities:
 - ent:documentation-generation
+- ent:diagnostic
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/the-requirements-document

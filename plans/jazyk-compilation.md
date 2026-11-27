@@ -2297,3 +2297,7 @@ Recorded 46 g1152-pure-1 judgments against 45 exact requirements. Both pair scop
 ### Generation 1154
 
 Recorded 35 g1152-pure-2 judgments against 56 exact requirements. Both pair scopes remained disjoint from each other and from every proposed named-review reference. The original sealed roster was preserved. Checkpoint took 16.68 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1155
+
+Reviewed Diagnostic, Documentation, Documentation Generation and Semantic Graph in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 81 added judgments since the review opened at generation 1152. Added 3 sourced secondary references and 3 exclusions. Preserved all 17,539 prior pair files, authored statements, source records and ledger. Verified the separate Documentation generation verdict at score 0.58. Checkpoint took 20.68 s with 0 superseded peer reviews and no conflicts or overwrites.

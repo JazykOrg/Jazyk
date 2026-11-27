@@ -2,6 +2,10 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:diagnostic
 name: Diagnostic
+not_about:
+- req:document-proof-evaluation-x1d3
+- req:gen-rows-recorded-over-an-open-1hh3
+- req:gen-rows-recorded-over-an-open-f4bf
 parent: ent:jazyk
 mentions:
 - doc: docs/main.md

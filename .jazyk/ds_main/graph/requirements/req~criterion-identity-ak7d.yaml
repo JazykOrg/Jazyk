@@ -4,6 +4,7 @@ id: req:criterion-identity-ak7d
 statement: Criterion upserts match owning requirement and punctuation-insensitive statement, so retries reuse the same node.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/identity

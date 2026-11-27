@@ -5,6 +5,7 @@ statement: Requirement deletion removes its criteria, while statement edits mark
 entities:
 - ent:criterion
 - ent:statement
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/lifecycle

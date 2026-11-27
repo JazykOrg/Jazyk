@@ -4,6 +4,7 @@ id: req:criterion-fields-h2ye
 statement: Each criterion has one requirement owner. A case shared by requirements is recorded once per owner.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/fields

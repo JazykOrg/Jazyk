@@ -4,6 +4,7 @@ id: req:criterion-fields-z1dn
 statement: A criterion may reuse its requirement’s quote when it supports the whole observation without invented values. Its verbatim source can be in another section or document.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/fields

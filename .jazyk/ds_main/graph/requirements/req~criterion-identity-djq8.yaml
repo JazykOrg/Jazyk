@@ -4,6 +4,7 @@ id: req:criterion-identity-djq8
 statement: A criterion ID uses its owning requirement’s document stem or x for no document, independent of the criterion’s source section. It hashes the requirement ID and statement.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/model/criterion.md
   section: /criterion/identity

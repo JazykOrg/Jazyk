@@ -20,6 +20,7 @@ not_about:
 - req:context-axes-ce6k
 - req:context-tools-7et7
 - req:criterion-fields-93yh
+- req:criterion-what-a-good-criterion-61ja
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

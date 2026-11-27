@@ -2685,3 +2685,7 @@ Recorded 15 g1250-ready-wave judgments against 18 exact requirements. Verified t
 ### Generation 1252
 
 Reviewed ent:build, ent:diagnostic, ent:reconciler after the repeated-reversal merge and failed-pair clarification. Added 6 exact secondary roles and recorded 6 word exclusions. Verified exact provenance and no pair or ratification changes.
+
+### Generation 1253
+
+Reviewed ent:requirement after the repeated-reversal merge and failed-pair clarification. Added 5 exact secondary roles and recorded 1 word exclusions. Verified exact provenance and no pair or ratification changes.

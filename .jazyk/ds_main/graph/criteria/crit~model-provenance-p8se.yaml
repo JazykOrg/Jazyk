@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-p8se
+requirement: req:model-provenance-cxrd
+statement: Inspect a quoted requirement and a derived requirement without a source sentence. The former has a nonempty list of source quotes and the latter has separate provenance.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Requirement: non-empty `sources: [{doc, section, quote}]` is the quote form. `provenance` carries the other two kinds. A requirement has exactly one of non-empty `sources` or `provenance`.'

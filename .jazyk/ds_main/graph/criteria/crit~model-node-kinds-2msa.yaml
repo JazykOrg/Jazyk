@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-node-kinds-2msa
+requirement: req:x-beya
+statement: Read the semantic graph for a supported domain concept. It is present as an authored entity with its recorded definition and containment parent.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Entity: a domain concept with one living `definition`, a free-form `stereotype`, a `parent` in one containment tree, and `attributes`.'

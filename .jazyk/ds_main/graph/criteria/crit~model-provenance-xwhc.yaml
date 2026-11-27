@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-xwhc
+requirement: req:model-provenance-trzv
+statement: Commit an authored view with model-derived provenance and live supported members. Its evidence can close through those members, and the view itself does not open ratification.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'View: `provenance` is `derived` for model choices, `decree` for human choices, and `quote` for a view authored from a source diagram block. Views are projections. They do not open ratification goals. Their justification closes through their members.'

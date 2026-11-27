@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-fcbz
+requirement: req:model-provenance-thmm
+statement: Inspect a fact with accepted exact source prose and a separate fact created by human decree. Each records just one provenance kind.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Every fact carries [provenance](./compiler/model.md#provenance): a verbatim quote, a derivation from upstream facts, or a human decree.'

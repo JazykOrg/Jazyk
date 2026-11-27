@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-pw4r
+requirement: req:model-provenance-2jrh
+statement: Compile prose disagreeing with a human decree. The compiler leaves the decree and its ratification pending and exposes a diagnostic rather than overwriting it.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: '`decree`: authored by a human directly on the graph (an inspector edit, a chat tool, a limit bump). A decree outranks derivation, not the documents: prose that contradicts it draws a diagnostic, and its ratification proposal stands until the decree is written into the documents or retracted. The compiler never overwrites a decree.'

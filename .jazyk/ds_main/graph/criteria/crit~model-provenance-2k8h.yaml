@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-2k8h
+requirement: req:model-provenance-fsr0
+statement: Inspect two attributes of the same entity, one stated in prose and one human-decreed. Each keeps its own provenance independently of the other.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Attribute: each attribute carries its own `provenance`, any of the three kinds.'

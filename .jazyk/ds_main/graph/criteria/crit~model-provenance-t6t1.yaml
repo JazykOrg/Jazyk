@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-t6t1
+requirement: req:model-provenance-yjx3
+statement: Change whitespace within a stored quote and then change its words. Whitespace alone still locates, while a quote no longer present in the section is reported as a stale anchor.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: '`quote`: extracted from prose. The `quote` is the verbatim sentence or phrase, located in the section''s text by whitespace-insensitive string search (any run of whitespace matches any other), never by character offsets. Offsets break on every edit. Quotes survive unrelated edits and fail loudly when their text changes. A quote that stops locating is a stale anchor: the [dirty set](./reconciler.md#dirty-set) picks it up, and a quote left dead draws `stale-provenance`.'

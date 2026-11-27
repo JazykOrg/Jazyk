@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:model-provenance-ryyd
+requirement: req:model-provenance-4sys
+statement: Commit a derived or decreed entity, requirement or attribute with no accepted source sentence. A human-blocked ratification appears and contributes to the verdict’s blocked count.
+kind: positive
+source:
+  doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: Ratification pressure pushes every fact toward `quote`. A `derived` or `decree` fact on an entity, a requirement, or an attribute opens a blocked [`ratify` goal](./goals/ratify.md) and rides in the verdict's `blocked` count.

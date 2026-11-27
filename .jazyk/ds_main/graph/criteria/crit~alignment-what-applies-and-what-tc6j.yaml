@@ -1,0 +1,27 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-what-applies-and-what-tc6j
+requirement: req:alignment-what-applies-and-what-w395
+statement: Given the same current files and committed sources contain a pending placement, repeated derivations return the same old excerpt and candidates while the old section stays available until placement settles.
+given: Given the same current files and committed sources contain a pending placement,
+then: repeated derivations return the same old excerpt and candidates while the old section stays available until placement settles.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    Proposals are never stored. Every derivation runs the deterministic pass again and
+    computes the same proposals, each carrying the old location, the old quote, an excerpt
+    of the old section around it, and its candidates. A structured
+    [MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
+    the original reference when that section survives. Proposals stay repeatable
+    because `sources/` moves only when the work it implies commits:
+
+    - An exact move rewrites the anchors and the document's entry in `sources/` at once.
+    - A document with proposals keeps its old sections in `sources/` until its
+      `place-anchors` commit has decided every proposal; that commit rewrites the entry.
+    - A changed section keeps its old text in `sources/` until the `reconcile-section`
+      commit that covers it writes the new text and hash.
+
+    So a build that stops before the decision loses nothing: the next derivation finds the
+    same proposals and the same dirty sections ([what needs building](./graph.md#what-needs-building)).

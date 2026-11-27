@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compiler-the-goal-board-geeb
+requirement: req:compiler-the-goal-board-px3a
+statement: Given two processes derive independently from the same settled checkpoint and unchanged inputs, they report the same empty board.
+given: Given two processes derive independently from the same settled checkpoint and unchanged inputs,
+then: they report the same empty board.
+kind: positive
+source:
+  doc: docs/compiler/compiler.md
+  section: /compiler/components/the-goal-board
+  quote: Any process computes the same board, an interrupted build resumes anywhere, and a no-op rebuild derives an empty board.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-cones-kf3y
+requirement: req:reconciler-cones-j8zc
+statement: Given a pair goal has exactly one member in an entity's cone, the pair goal is considered within that cone.
+given: Given a pair goal has exactly one member in an entity's cone,
+then: the pair goal is considered within that cone.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/cones
+  quote: A compile goal is in the cone when its target is a node in the cone, when its target is a pair with a member in the cone, when its target section anchors a node in the cone (a requirement `source` or an entity mention points into that section), or when its target document contains such a section.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-bubbling-wdq8
+requirement: req:reconciler-bubbling-p2tc
+statement: Given successive validated staged operations preview the same downstream goal opening, the tool reply surfaces the opening and counts repeated previews in opensRepeated.
+given: Given successive validated staged operations preview the same downstream goal opening,
+then: the tool reply surfaces the opening and counts repeated previews in opensRepeated.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/bubbling
+  quote: 'Downstream work is never silent and never model-invented. Staged mutations are validated when staged ([staged mutations](./sessions.md#staged-mutations)), and the same computation previews what the mutation will open and what it will make ready. The tool reply says so. E.g.: ``` ok: delete_requirement req:orders-6 staged this delete will open: retrace view:usecase/holds (member gone), retrace ent:order (statement gone) ``` A goal line previewed once in a session is not repeated on later replies: the reply counts it under `opensRepeated` instead, since an extraction batch of nineteen statements about one entity once read the same review line on every upsert.'

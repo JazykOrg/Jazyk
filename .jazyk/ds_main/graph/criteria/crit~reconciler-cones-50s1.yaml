@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-cones-50s1
+requirement: req:reconciler-cones-5cm6
+statement: Given a scope contains two parentless branches and explain targets that scope root, explain includes affected goals in both branches and their descendants within the scope.
+given: Given a scope contains two parentless branches and explain targets that scope root,
+then: explain includes affected goals in both branches and their descendants within the scope.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/cones
+  quote: 'The cone of a leaf entity is its requirements, its views, the derived facts built on it, and the sections that anchor them. The cone of a top-level «system» entity is most of the graph, which is correct: abstracting the top of the tree must wait for everything under it. The target `scope:<scope>` names the scope root ([the scope root](./concepts/levels.md#the-scope-root)); its cone is the downward walk from every parentless entity of the scope, which is the whole scope, so the top level is regrouped only when everything in the scope has settled ([fan-out](#fan-out)). The same computation answers `jazyk explain <target>`: the goals a change to the target would open ([`jazyk explain`](../frontends/cli.md#jazyk-explain)).'

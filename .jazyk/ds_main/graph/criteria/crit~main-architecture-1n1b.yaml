@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-architecture-1n1b
+requirement: req:main-architecture-sy1q
+statement: Given the reconciler derives an eligible goal from a changed input, the scheduler consumes that goal in its batch selection.
+given: Given the reconciler derives an eligible goal from a changed input,
+then: the scheduler consumes that goal in its batch selection.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/architecture
+  quote: Board --> Scheduler;

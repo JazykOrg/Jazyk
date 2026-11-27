@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-escalation-1b8q
+requirement: req:reconciler-escalation-nsey
+statement: Given five consecutive sessions each fail without spending tokens and leave work open, the breaker parks remaining work and reports the last error as its reason.
+given: Given five consecutive sessions each fail without spending tokens and leave work open,
+then: the breaker parks remaining work and reports the last error as its reason.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'A dead endpoint trips a breaker before the cap: five consecutive failed sessions that spent no tokens park what is open the same way, the last error named in the reason, because an endpoint answering only errors (a rate limit, an outage) must not grind the session cap into hundreds of futile attempts. A failure naming a rate limit (HTTP 429, a rate, usage, or quota limit, an agent''s "hit your limit") trips the breaker at once, since a quota does not reset between sessions, and so does one saying the prompt does not fit the model''s context ("too large", "too long", "context length"), since the fixed part of a session''s prompt is the same for every batch and a retry cannot help (a browser''s built-in model once failed every batch of a sync that way before the cap).'

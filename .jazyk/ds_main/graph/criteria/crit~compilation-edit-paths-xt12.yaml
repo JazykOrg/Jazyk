@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-xt12
+requirement: req:compilation-edit-paths-wfdj
+statement: Given a statement with a recorded pair decision is revised and its neighbor remains a candidate, the earlier decision no longer applies and the board derives rejudge-pair for that neighbor.
+given: Given a statement with a recorded pair decision is revised and its neighbor remains a candidate,
+then: the earlier decision no longer applies and the board derives rejudge-pair for that neighbor.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'A revised statement still owes its judgment against other requirements: its pair decisions no longer match its statement, so `rejudge-pair` derives per neighbor ([pairs](./reconciler.md#pairs)).'

@@ -1,0 +1,19 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-what-applies-and-what-csss
+requirement: req:alignment-what-applies-and-what-173b
+statement: Given a heading is renamed in place without changing its body, the body quote moves to the new section reference in the align record without a proposal, and the newly named section is dirty without inherited coverage.
+given: Given a heading is renamed in place without changing its body,
+then: the body quote moves to the new section reference in the align record without a proposal, and the newly named section is dirty without inherited coverage.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: |-
+    A rename applies mechanically too: the anchors under the old reference are rewritten
+      to the new one and the rewrite is journaled in the same `align` entry. The body is
+      unchanged, so every quote in it still locates and no proposal is made; a quote taken
+      from the heading line itself no longer locates and surfaces as a stale anchor on the
+      renamed section. The section is dirty (`section-dirty`, outcome `edited`), and its
+      coverage is not carried: the `reconcile-section` session that reads the new heading
+      marks it again.

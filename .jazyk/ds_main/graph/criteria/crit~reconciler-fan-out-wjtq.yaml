@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-wjtq
+requirement: req:reconciler-fan-out-kh71
+statement: Given a scope's parentless entity count crosses its children limit while no individual node does, the board derives an abstract-entity goal on the scope root.
+given: Given a scope's parentless entity count crosses its children limit while no individual node does,
+then: the board derives an abstract-entity goal on the scope root.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: An [`abstract-entity`](./goals/abstract-entity.md) goal derives on a node whose direct children exceed the `children-per-entity` limit, or on the scope root when its parentless entities do ([levels](./concepts/levels.md#levels), [the scope root](./concepts/levels.md#the-scope-root)). This is the fan-out variant of the goal, beside the caps variant on requirement and state counts. The harness counts and computes coupling; the model names and judges.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-ayag
+requirement: req:reconciler-dirty-set-n60j
+statement: Given an edited surviving section displaces an anchor to a fuzzy candidate and leaves another with no candidate, the section is dirty, the first gets a placement proposal, and the second is stale.
+given: Given an edited surviving section displaces an anchor to a fuzzy candidate and leaves another with no candidate,
+then: the section is dirty, the first gets a placement proposal, and the second is stale.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- edited, split, merged, or removed section → dirty where it still exists; its anchors are relocated to their best candidate as proposals for the [`place-anchors` goal](./goals/place-anchors.md), and anchors with no candidate become stale anchors.'

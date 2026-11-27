@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-bubbling-qqer
+requirement: req:reconciler-bubbling-wgxk
+statement: Given a staged edit previews work that cannot join the session and the agent drops that edit before done, the preview does not produce a committed downstream goal.
+given: Given a staged edit previews work that cannot join the session and the agent drops that edit before done,
+then: the preview does not produce a committed downstream goal.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/bubbling
+  quote: '- Everything else waits for a later batch. A previewed goal that never materializes (the mutation was dropped before `done`) opens nothing.'

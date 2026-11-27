@@ -1,0 +1,20 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-the-place-anchors-goal-x8wm
+requirement: req:alignment-the-place-anchors-goal-8m0s
+statement: Given one document has a parked placement while another dirty document has no placement proposals, the first document's reconciliation waits, and the second derives no place-anchors goal.
+given: Given one document has a parked placement while another dirty document has no placement proposals,
+then: the first document's reconciliation waits, and the second derives no place-anchors goal.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-place-anchors-goal
+  quote: |-
+    The `place-anchors` goals sit in [readiness tier 0](./reconciler.md#readiness), all
+    documents at once: placing anchors needs no vocabulary from the roots, and every ingest
+    session benefits from seeing the anchors in their new place. A document with pending
+    proposals blocks its own `reconcile-section` goals until the `place-anchors` goal
+    commits; a `place-anchors` goal this build parked parks the document's ingest with it. A build with
+    no proposals derives no `place-anchors` goal, so a no-op rebuild still makes zero LLM
+    calls. The store never reaps an anchor named by a pending proposal:
+    [garbage collection](./graph.md#garbage-collection) waits for the decision.

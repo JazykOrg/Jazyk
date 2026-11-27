@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-9jrg
+requirement: req:reconciler-fan-out-9jxw
+statement: Given an unoverridden parent has first ten, then sixteen, then nine children, its children-per-entity finding is optional at ten, mandatory at sixteen and absent at nine, with via limits when present.
+given: Given an unoverridden parent has first ten, then sixteen, then nine children,
+then: its children-per-entity finding is optional at ten, mandatory at sixteen and absent at nine, with via limits when present.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- The finding is `threshold-crossed` with `detail.limit: children-per-entity`, computed by the limit counts ([the registry](./graph.md#the-registry): soft 9, hard 15). Its subject is the node, or `scope:<scope>` for the scope root; `via` is `limits`. It is level-triggered like every threshold finding: crossing soft derives the goal optional, hard makes it mandatory at every derivation, and a count back under soft ends it without a session ([escalation](#escalation)).'

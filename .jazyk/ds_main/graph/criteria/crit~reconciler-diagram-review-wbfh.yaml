@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-diagram-review-wbfh
+requirement: req:reconciler-diagram-review-ajtz
+statement: Given mandatory diagram review is open for one area and optional diagram advice remains in another, downstream criteria and ledger work are held in the first area by mandatory review and not by the optional advice in the second.
+given: Given mandatory diagram review is open for one area and optional diagram advice remains in another,
+then: downstream criteria and ledger work are held in the first area by mandatory review and not by the optional advice in the second.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/diagram-review
+  quote: Review and author diagrams follows requirement judgment and structural review, before criteria and implementation. The `diagram-coverage` compile kind occupies tier 3; criteria and ledger work occupy tier 4. Optional diagram advice does not block downstream work. Mandatory review holds the affected area until diagrams answer its question or a permitted suppression is saved. It never waits for the criteria or implementation it precedes. Unrelated areas can proceed.

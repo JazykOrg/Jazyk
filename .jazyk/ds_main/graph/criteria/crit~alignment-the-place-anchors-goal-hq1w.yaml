@@ -1,0 +1,15 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-the-place-anchors-goal-hq1w
+requirement: req:alignment-the-place-anchors-goal-2qgg
+statement: Given two anchors in one document needing placement, the board presents one place-anchors goal for that document with both old locations, old wording and candidate excerpts.
+given: Given two anchors in one document needing placement,
+then: the board presents one place-anchors goal for that document with both old locations, old wording and candidate excerpts.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-place-anchors-goal
+  quote: |-
+    One `place-anchors` goal per document holding proposals. The model sees each anchor's
+    previous location and wording, its new candidates and their wording, and decides per
+    anchor:

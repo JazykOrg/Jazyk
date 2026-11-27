@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-change-records-35hr
+requirement: req:reconciler-change-records-mzyg
+statement: Given reconciliation commits a section's source synchronization and covered outcome, the finding condition clears and its former goal is absent from the next derivation.
+given: Given reconciliation commits a section's source synchronization and covered outcome,
+then: the finding condition clears and its former goal is absent from the next derivation.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: '- A goal is resolved when its finding stops: the session''s commit changes the graph (the section is reconciled and its source synced, the dead member is retraced) or writes the decision the kind''s gate asks for.'

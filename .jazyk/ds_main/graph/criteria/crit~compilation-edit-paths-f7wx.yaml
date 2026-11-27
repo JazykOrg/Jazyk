@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:compilation-edit-paths-f7wx
+requirement: req:compilation-edit-paths-1vnx
+statement: Given a removed section contained a quote with no surviving exact location, the alignment exposes its displaced anchor and reconciliation proceeds after placement to decide the anchored fact.
+given: Given a removed section contained a quote with no surviving exact location,
+then: the alignment exposes its displaced anchor and reconciliation proceeds after placement to decide the anchored fact.
+kind: positive
+source:
+  doc: docs/compiler/compilation.md
+  section: /compilation/edit-paths
+  quote: 'A removed section leaves its anchors homeless: `place-anchors` and `reconcile-section` decide what the facts anchored there become (re-recorded elsewhere, revised, or deleted).'

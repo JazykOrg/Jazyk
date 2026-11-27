@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-batching-ag93
+requirement: req:reconciler-batching-q1re
+statement: Given ready ledger goals for entities in two different component groups, the scheduler does not batch work across those component group roots.
+given: Given ready ledger goals for entities in two different component groups,
+then: the scheduler does not batch work across those component group roots.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: '- view locality: goals of the same kind batch through the view''s members. - level locality: an `abstract-entity` goal on a node or on `scope:<scope>` has node locality through the level''s members, the direct children or the scope''s parentless entities ([fan-out](#fan-out)). - ledger locality: `bind`, `generate`, and `verify` goals join through their entity''s component group root, so the ready goals of one component subtree form one batch ([grouping by component](../consumers/gen.md#grouping-by-component)). A flat graph has no groups, and the ledger goals batch per entity.'

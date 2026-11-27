@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-bubbling-mj04
+requirement: req:reconciler-bubbling-srd5
+statement: Given a committed mutation opens a new downstream goal, its journal entry records the goal in opened_goals, its trace emits a goal event, and watch shows the opening.
+given: Given a committed mutation opens a new downstream goal,
+then: its journal entry records the goal in opened_goals, its trace emits a goal event, and watch shows the opening.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/bubbling
+  quote: '- At commit the previews become real goals with causes, recorded as `opened_goals` in the journal entry, and the trace prints a `goal` event per goal ([trace events](./sessions.md#trace-events)). `jazyk watch` prints one line per goal opened or resolved.'

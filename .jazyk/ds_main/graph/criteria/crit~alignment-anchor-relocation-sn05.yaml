@@ -1,0 +1,23 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-anchor-relocation-sn05
+requirement: req:alignment-anchor-relocation-mk90
+statement: Given a dirty old section whose quote occurs in a matched destination section and also in a different document, relocation searches the matched destination first, and a mention derived from that source follows the source rather than getting an independent placement.
+given: Given a dirty old section whose quote occurs in a matched destination section and also in a different document,
+then: relocation searches the matched destination first, and a mention derived from that source follows the source rather than getting an independent placement.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/anchor-relocation
+  quote: |-
+    Section matching supplies candidates and order. The quote decides. An anchor is a
+    requirement's `source`, or an entity mention of its own: a mention that coincides with a
+    requirement's source was derived from it at commit and follows the requirement wherever
+    it is placed. For every anchor in an old section that is not `unchanged`:
+
+    - locate the quote (whitespace-insensitive, as every [gate](./graph.md#validation-gates)
+      does) in the matched new section or sections; a hit is a candidate with
+      `quoteLocates: true`,
+    - otherwise in every other new section of the same document, then in every document.
+      The search is whitespace-insensitive everywhere: a quote rewrapped across lines in
+      another file still locates,

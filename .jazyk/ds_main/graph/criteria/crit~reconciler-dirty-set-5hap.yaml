@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-5hap
+requirement: req:reconciler-dirty-set-nkz4
+statement: Given a document contains both an unresolved anchor proposal and a stale source, alignment-pending names the document and lists the proposal, and anchor-stale names the old section and lists the stale node and reason.
+given: Given a document contains both an unresolved anchor proposal and a stale source,
+then: alignment-pending names the document and lists the proposal, and anchor-stale names the old section and lists the stale node and reason.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- `anchor-stale`: the subject is the section reference the anchor points to, even when that section is gone. `detail` lists the anchored nodes and why each is stale (`no-candidate`, `quote-missing`). - `alignment-pending`: the subject is the document path. `detail` carries the proposals alignment computed for it ([what applies and what is proposed](./alignment.md#what-applies-and-what-is-proposed)). A derivation recomputes them; a `place-anchors` session''s placements change the graph, so a placed anchor is no longer proposed.'

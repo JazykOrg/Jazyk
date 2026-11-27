@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-change-records-bztd
+requirement: req:reconciler-change-records-6sc6
+statement: Given a ledger binding becomes stale after its bound requirement changes, derivation reports ledger-stale with bind as the goal and the reason derived from the row's status.
+given: Given a ledger binding becomes stale after its bound requirement changes,
+then: derivation reports ledger-stale with bind as the goal and the reason derived from the row's status.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: 'The ledger goals share one change kind, `ledger-stale`, which is derived and never stored: the ledger comparison runs at every derivation and yields a `ledger-stale` change wherever the ledger and the graph disagree, `detail.goal` naming the kind and `detail.reason` the [derived status](../consumers/gen.md#status-is-derived-never-stored) behind it: - `bind` on a requirement with no current row (`unbound`, `requirement-changed`, `artifact-gone`). - `generate` on an entity whose facts differ from the ledger (`facts-changed`) or one of whose requirements has an `unimplemented` row: the requirement is bound and nothing implements it, so the bound test is the acceptance gate ([the cascade](../consumers/gen.md#the-cascade)). - `verify` on a requirement whose row says action (`never-run`, `test-changed`, `code-changed`, `runner-failed`).'

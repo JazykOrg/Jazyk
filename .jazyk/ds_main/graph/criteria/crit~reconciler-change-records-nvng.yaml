@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-change-records-nvng
+requirement: req:reconciler-change-records-26jw
+statement: Given a durable judgment and a requirement statement changed since its recorded evidence hash, derivation detects the mismatch against the current graph value.
+given: Given a durable judgment and a requirement statement changed since its recorded evidence hash,
+then: derivation detects the mismatch against the current graph value.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/change-records
+  quote: 'Current graph state alone cannot say "revised since last judged". The decisions can: a judgment made on purpose is stored in the graph with a hash of what it judged ([decisions](./graph.md#what-needs-building)), and a derivation compares the hash with the graph now.'

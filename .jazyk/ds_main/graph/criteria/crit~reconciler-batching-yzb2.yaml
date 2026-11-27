@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-batching-yzb2
+requirement: req:reconciler-batching-9m3e
+statement: Given initially loaded goal support would cross the high-water mark, the target is loaded in full, eligible support can appear as stubs, and a goal whose loads do not fit waits for another batch.
+given: Given initially loaded goal support would cross the high-water mark,
+then: the target is loaded in full, eligible support can appear as stubs, and a goal whose loads do not fit waits for another batch.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/batching
+  quote: 'The skills of the batch''s goal kinds render into the same session context budget (96000 characters, a [registry constant](./graph.md#limits)), so the registry''s `pack` computes the batch''s initially loaded set from the goals'' hints under what the skill payloads leave; a goal whose loads do not fit waits for the next batch. The initial set never passes the high-water mark: a goal''s own target always loads full, and a supporting item that would land the set past the mark enters as a stub instead ([policy](./context.md#policy)).'

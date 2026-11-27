@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-escalation-c382
+requirement: req:reconciler-escalation-h1nr
+statement: Given a session fails before spending any tokens on its admitted goals, their remaining attempt counts do not decrease.
+given: Given a session fails before spending any tokens on its admitted goals,
+then: their remaining attempt counts do not decrease.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/escalation
+  quote: 'A session that failed without spending a token never counts as its goals'' attempt: the model never saw them, so their four attempts stay theirs. A novel build under an exhausted quota had parked goals on attempts no model made, 302 in its last minutes.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-fan-out-1gvm
+requirement: req:reconciler-fan-out-nrw3
+statement: Given two direct children have one shared requirement through their descendants and one derived relationship between descendant endpoints, both contributions lift to the two children and their grouping affinity is two.
+given: Given two direct children have one shared requirement through their descendants and one derived relationship between descendant endpoints,
+then: both contributions lift to the two children and their grouping affinity is two.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/fan-out
+  quote: '- `weight(a, b)` is the number of requirements referencing both `a` and `b` plus the number of derived relationships between them. Descendants count: a requirement or a relationship on a descendant lifts to the child it sits under, so a leaf''s edges reach the level.'

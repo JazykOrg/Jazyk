@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-goal-derivation-9c7q
+requirement: req:reconciler-goal-derivation-3c5q
+statement: Given two derived goals carry an active build park and an outstanding human dependency respectively, the former reports parked with its reason and the latter reports blocked with the dependency.
+given: Given two derived goals carry an active build park and an outstanding human dependency respectively,
+then: the former reports parked with its reason and the latter reports blocked with the dependency.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation
+  quote: '- `state` is `open`, `blocked {on}` (a human answer, a ratification, a release, a `goal-failed` diagnostic on the target), or `parked {reason}` (inside the build that parked it). - `hints` are computed and honest: what to load, which skill explains the shape, which tool typically resolves the kind. They are suggestions; the gate is the truth.'

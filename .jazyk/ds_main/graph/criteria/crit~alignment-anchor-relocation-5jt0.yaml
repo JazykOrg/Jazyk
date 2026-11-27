@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:alignment-anchor-relocation-5jt0
+requirement: req:alignment-anchor-relocation-9ddy
+statement: Given an anchor with more than three candidate locations at or above 0.3 and another below 0.3, the proposal exposes the three highest-scoring qualifying locations in descending order.
+given: Given an anchor with more than three candidate locations at or above 0.3 and another below 0.3,
+then: the proposal exposes the three highest-scoring qualifying locations in descending order.
+kind: positive
+source:
+  doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/anchor-relocation
+  quote: |-
+    A candidate scoring under `0.3` is discarded. Candidates are ordered by descending
+    similarity and capped at three per anchor (`alignment-candidates`), the ones the
+    session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`,
+    `quoteLocates`, `similarity`, `nearest`) or `homeless`.

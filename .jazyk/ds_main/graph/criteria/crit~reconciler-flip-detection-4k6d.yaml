@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-flip-detection-4k6d
+requirement: req:reconciler-flip-detection-newa
+statement: Given a session upserts an already-recorded conclusion without changing its facts, no mutation lands and no additional finding opens on that branch.
+given: Given a session upserts an already-recorded conclusion without changing its facts,
+then: no mutation lands and no additional finding opens on that branch.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/flip-detection
+  quote: 'Flip detection and the budgets bound the alternation between the classes and the alternation of a child between parents. With them, idempotence makes convergence a fixed point rather than a loop: a session that re-derives an unchanged conclusion stages a no-op upsert, no mutation lands, no finding changes, and that branch of the cascade dies.'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-c6wg
+requirement: req:reconciler-dirty-set-pnt5
+statement: Given a dirty section's current text no longer contains a committed source quote, its document's stale anchors include that source and the dirty section maps to the requirement it anchors.
+given: Given a dirty section's current text no longer contains a committed source quote,
+then: its document's stale anchors include that source and the dirty section maps to the requirement it anchors.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: '- Anchors whose quote fails to locate in their section on disk join the stale anchors of their document. - Map dirty sections to affected graph nodes through mentions and requirement sources.'

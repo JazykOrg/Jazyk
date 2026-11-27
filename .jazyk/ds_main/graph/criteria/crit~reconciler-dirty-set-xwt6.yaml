@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:reconciler-dirty-set-xwt6
+requirement: req:reconciler-dirty-set-yq7s
+statement: Given committed alignment applies exact moves and syncs sections in one build, its journal records a single align generation with the applied moves and synchronized sources.
+given: Given committed alignment applies exact moves and syncs sections in one build,
+then: its journal records a single align generation with the applied moves and synchronized sources.
+kind: positive
+source:
+  doc: docs/compiler/reconciler.md
+  section: /reconciler/dirty-set
+  quote: 'A build writes the result of its own alignment: the exact moves it applied and the sections it synced land in `sources/` under one `align` generation, and a human save that dirtied sections journals as an `edit` generation, so every ripple roots in one ([journal](./graph.md#journal)).'

@@ -2137,3 +2137,7 @@ Placed three exact revised quotes in their original Answer sections on the exist
 ### Generation 1114
 
 Reconciled 3 corrected Answer sections using the existing requirement IDs and exact sources. Restored covered marks and expired 63 statement-dependent pair judgments. Every other pair, requirement and ledger record was preserved.
+
+### CLI test verdict evidence
+
+Verified current and pinned verification runners distinguish legacy command exit status from saved-task JUnit verdicts. The CLI guide now describes the uniquely matched case from a complete collection and explains when it stays unverified. The LLM criterion check and command options are unchanged. Saved the correction through Jazyk with an exact quote for the existing kty5 requirement.

@@ -833,9 +833,12 @@ without running anything.
 `jazyk test [target...]` runs [verification](../consumers/gen.md#runners): the
 [`verify`](../compiler/goals/verify.md) goals. With no arguments it processes every
 runnable ledger row; entity ids select their requirements' rows; requirement ids select
-rows directly. `programmatic` rows execute their recorded command (exit 0 is a pass);
-`llm` rows run the in-process harness, judging the criteria against the requirement's
-`statement`. `--kind programmatic|llm` filters; `--force` also reruns `verified` rows;
+rows directly. Legacy `programmatic` tests run their recorded command and pass on
+exit 0. A `programmatic` test that references a saved task uses the result of its
+uniquely matched JUnit case from a complete collection. Skipped, missing, ambiguous,
+or uncollected cases remain unverified. `llm` rows run the in-process harness,
+judging the criteria against the requirement's `statement`. `--kind programmatic|llm`
+filters; `--force` also reruns `verified` rows;
 `--list` prints the derived status table (one row per requirement: id, `statement`,
 status, and for a row that is not `verified` the reason and the repair the ledger
 names, e.g. `stale-test  the test file changed  rerun: jazyk test req:orders-6`)

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-the-requirements-mwzm~req:statements-3jpm
+verdict: consistent
+statements:
+  req:docsgen-the-requirements-mwzm: 799f4582c4ca6a51
+  req:statements-3jpm: 752f20901ef0105b

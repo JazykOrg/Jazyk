@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-ratification-ppzb~req:review-entity-readiness-4y22
+verdict: consistent
+statements:
+  req:diagnostic-ratification-ppzb: a5f5fb3d98a23162
+  req:review-entity-readiness-4y22: a9b816fc5896e307

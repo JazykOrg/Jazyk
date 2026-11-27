@@ -2873,3 +2873,7 @@ Reviewed ent:jazyk, ent:requirement after the exact overview provenance repair a
 ### Generation 1302
 
 Reviewed ent:semantic-graph, ent:statement after the exact overview provenance repair and its two restatement merges. Added 4 exact secondary roles and recorded 2 word exclusions. Verified exact provenance, refreshed separate lookalike decisions where offered, and resolved 0 verified historical notice(s).
+
+### Generation 1303
+
+Recorded 29 g1302-b1302-1-ready-wave judgments against 35 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence, holding explicitly identified documentation discrepancies or duplicate candidates for separate repair. The original sealed roster was preserved. Checkpoint took 15.64 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -2481,3 +2481,7 @@ The current renderer and the pinned compiler link a collapsed entity to its enti
 ### Generation 1200
 
 Synchronized the corrected split-view guide through Jazyk. Only the Split View source record changed. The three revised passages await same-section anchor placement.
+
+### Generation 1201
+
+Placed four exact revised quotes in their original Answer sections on the existing requirement IDs. Preserved the statements and every pair verdict pending constrained reevaluation.

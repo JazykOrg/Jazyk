@@ -2389,3 +2389,7 @@ Recorded 4 g1175-ready-wave judgments against 6 exact requirements. Verified the
 ### Generation 1177
 
 Recorded 75 quote-backed criteria across 58 requirements and 3 scoped goal outcomes. Verified exact provenance and each generated criterion record against the staged source evidence. Staging and durable readback took 33.28 s with 902.70 MB of open journal. Existing test assertion candidates remain available for later binding and were not executed in this work.
+
+### Generation 1178
+
+Reviewed three mandatory heuristic flow findings covering 50 requirements across edge declaration, relationship projection, and the state machine compiler. Each candidate came from an acceptance criterion condition, without a transition or dependency signal. The quoted facts describe separate eligibility, projection, validation, or rendering rules. Saved exact hash-guarded suppressions because a shared flow would imply unsupported order. The source-backed state views, all authored requirements and criteria, and all prior decision shards stayed byte-identical. Five unrelated optional goals were not claimed.

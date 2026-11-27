@@ -1,0 +1,56 @@
+id: flow:scope:public:docs/compiler/goals/declare-edges.md
+boundary:
+  target: scope:public
+  parent: null
+  scope: null
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: scope:public
+family: flow
+candidates:
+  req:declare-edges-9de7: c6ef2dba27f6c016
+  req:declare-edges-batching-6dcn: 5d31b3fe993d29a7
+  req:declare-edges-created-when-27v9: 5c8b9b3e7d028043
+  req:declare-edges-created-when-bts4: c369ba19fe44539e
+  req:declare-edges-created-when-cxs1: 48bfb83999c7f0cf
+  req:declare-edges-gate-5t03: 7f0d6c70758ef892
+  req:declare-edges-gate-70qb: 48d0c2d0cbfd8f29
+  req:declare-edges-gate-gv2a: e1284880083f039f
+  req:declare-edges-gate-x2cp: 64603a2006478e67
+  req:declare-edges-hints-4e7d: f66e72ea234db1c7
+  req:declare-edges-judging-the-type-0qeg: 9bd2c6e2571d85af
+  req:declare-edges-judging-the-type-mehj: 92139313e39458cf
+  req:declare-edges-sxpk: eb2f03e5e32e87b0
+  req:declare-edges-tools-knqf: 5a028779e8e8493a
+  req:declare-edges-what-the-model-gye2: b5686ce736452b30
+kinds:
+- activity
+- sequence
+- communication
+count: 15
+soft: 3
+hard: 11
+reason: The candidates describe alternative eligibility, prompt, validation and commit rules for edge declaration. Their acceptance setup conditions are independent checks and do not supply a single scenario, message sequence or process path.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:declare-edges-9de7
+    - req:declare-edges-batching-6dcn
+    - req:declare-edges-created-when-27v9
+    - req:declare-edges-created-when-bts4
+    - req:declare-edges-created-when-cxs1
+    - req:declare-edges-gate-5t03
+    - req:declare-edges-gate-70qb
+    - req:declare-edges-gate-gv2a
+    - req:declare-edges-gate-x2cp
+    - req:declare-edges-hints-4e7d
+    - req:declare-edges-judging-the-type-0qeg
+    - req:declare-edges-judging-the-type-mehj
+    - req:declare-edges-sxpk
+    - req:declare-edges-tools-knqf
+    - req:declare-edges-what-the-model-gye2
+    reasoning: The candidates describe alternative eligibility, prompt, validation and commit rules for edge declaration. Their acceptance setup conditions are independent checks and do not supply a single scenario, message sequence or process path.

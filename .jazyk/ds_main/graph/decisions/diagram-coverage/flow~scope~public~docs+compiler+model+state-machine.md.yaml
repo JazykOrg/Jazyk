@@ -1,0 +1,64 @@
+id: flow:scope:public:docs/compiler/model/state-machine.md
+boundary:
+  target: scope:public
+  parent: null
+  scope: null
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: scope:public
+family: flow
+candidates:
+  req:state-machine-5192: b81caadfd3144b0e
+  req:state-machine-5qw1: 7fe0583280d72f3d
+  req:state-machine-checks-2pxf: 3208f25ec38bab5d
+  req:state-machine-checks-p6x9: 64d99b40e1bdeefb
+  req:state-machine-checks-tqk4: 266ebf12f6914141
+  req:state-machine-checks-wcmg: c9dfcfe6c3ba50ba
+  req:state-machine-checks-x59v: 04a05a8f74ad10ab
+  req:state-machine-checks-zmvg: 752846ac94a034e5
+  req:state-machine-derivation-65eb: 960369a0f3f5eabc
+  req:state-machine-derivation-6jcs: a8995564feb0db7c
+  req:state-machine-derivation-m8as: 259faacac8c2e6c5
+  req:state-machine-derivation-mtn6: 2956fd76b7d43080
+  req:state-machine-derivation-rzat: 4b287bb2173ad2a8
+  req:state-machine-derivation-txvc: d33c1740bd7ac780
+  req:state-machine-derivation-wjxx: 647ef280fb8a1462
+  req:state-machine-rendering-1s4n: 4140c558755523d9
+  req:state-machine-rendering-48nv: 455cc1bbce57351c
+  req:state-machine-rendering-sf7h: 17bfb73a863a733c
+  req:state-machine-tzv8: a12e3694000bfe21
+kinds:
+- activity
+- sequence
+- communication
+count: 19
+soft: 3
+hard: 11
+reason: The criteria independently check transition projection, normalization, deterministic diagnostics, bounds, and rendering. They do not describe a shared workflow. The sourced Order lifecycle is already shown in the authored state view with placed, paid, and held states.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:state-machine-5192
+    - req:state-machine-5qw1
+    - req:state-machine-checks-2pxf
+    - req:state-machine-checks-p6x9
+    - req:state-machine-checks-tqk4
+    - req:state-machine-checks-wcmg
+    - req:state-machine-checks-x59v
+    - req:state-machine-checks-zmvg
+    - req:state-machine-derivation-65eb
+    - req:state-machine-derivation-6jcs
+    - req:state-machine-derivation-m8as
+    - req:state-machine-derivation-mtn6
+    - req:state-machine-derivation-rzat
+    - req:state-machine-derivation-txvc
+    - req:state-machine-derivation-wjxx
+    - req:state-machine-rendering-1s4n
+    - req:state-machine-rendering-48nv
+    - req:state-machine-rendering-sf7h
+    - req:state-machine-tzv8
+    reasoning: The criteria independently check transition projection, normalization, deterministic diagnostics, bounds, and rendering. They do not describe a shared workflow. The sourced Order lifecycle is already shown in the authored state view with placed, paid, and held states.

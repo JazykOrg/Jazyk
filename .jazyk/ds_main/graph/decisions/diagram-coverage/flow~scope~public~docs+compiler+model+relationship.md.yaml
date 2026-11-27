@@ -1,0 +1,58 @@
+id: flow:scope:public:docs/compiler/model/relationship.md
+boundary:
+  target: scope:public
+  parent: null
+  scope: null
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: scope:public
+family: flow
+candidates:
+  req:relationship-3vqa: c10abea9221bd606
+  req:relationship-fields-3vz4: f1d9ac7e4869aee0
+  req:relationship-fields-e1xz: af2df3a0ca2ba0c8
+  req:relationship-fields-v27e: 558ab4e8cbfc656c
+  req:relationship-recompute-ctwg: 7d86218a23094bd8
+  req:relationship-recompute-e61m: d3fe991ce9210047
+  req:relationship-recompute-g298: 7089ad6d92f330ad
+  req:relationship-recompute-x4zg: efe94fd8b52d971e
+  req:relationship-rendering-08nq: 0bb41ebeebcb6717
+  req:relationship-rendering-n2r2: b6d933e65517dcdd
+  req:relationship-rendering-zsqs: 068b1b56fec1a1e5
+  req:relationship-types-18s9: 8a8a1155c6ea5798
+  req:relationship-types-21nq: 98ea6835ee0e4bda
+  req:relationship-types-49rb: ac88380e6a10bf79
+  req:relationship-types-7vbf: bb4513473d55dc8e
+  req:relationship-wg8h: cd26d776b22c7e21
+kinds:
+- activity
+- sequence
+- communication
+count: 16
+soft: 3
+hard: 11
+reason: The candidates describe relationship schema, type definitions, recomputation invariants and rendering of derived groups. Their acceptance setup conditions do not describe a shared runtime interaction or an ordered scenario, and a flow would imply ordering the sources do not establish.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:relationship-3vqa
+    - req:relationship-fields-3vz4
+    - req:relationship-fields-e1xz
+    - req:relationship-fields-v27e
+    - req:relationship-recompute-ctwg
+    - req:relationship-recompute-e61m
+    - req:relationship-recompute-g298
+    - req:relationship-recompute-x4zg
+    - req:relationship-rendering-08nq
+    - req:relationship-rendering-n2r2
+    - req:relationship-rendering-zsqs
+    - req:relationship-types-18s9
+    - req:relationship-types-21nq
+    - req:relationship-types-49rb
+    - req:relationship-types-7vbf
+    - req:relationship-wg8h
+    reasoning: The candidates describe relationship schema, type definitions, recomputation invariants and rendering of derived groups. Their acceptance setup conditions do not describe a shared runtime interaction or an ordered scenario, and a flow would imply ordering the sources do not establish.

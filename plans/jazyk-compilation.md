@@ -2973,3 +2973,7 @@ Reviewed ent:document-set, ent:jazyk, ent:language-server after transferring sou
 ### Generation 1328
 
 Placed the exact bridge, release, cancellation settings and human goal duties with their already established subjects. Compile Goal reaches its hard limit of 80 leads. Transferred 8 responsibilities. ent:compile-goal 78→80, ent:decompilation 25→26, ent:frontends 2→3, ent:jazyk 219→211, ent:native-distribution 35→36, ent:public-site 30→31, ent:scheduler 15→16, ent:task-execution 34→35. All statements and exact quotes are preserved. The root cap stays open. The writer carried 5 retired source projections, tracked for exact retraction.
+
+### Generation 1329
+
+Retracted 5 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.

@@ -2533,3 +2533,7 @@ Recorded 18 g1211-eighteen judgments against 21 exact requirements. Verified exa
 ### Generation 1213
 
 Retracted 44 formerly projected Jazyk mentions that the writer had persisted as independent mentions when their references moved at generation 1191. Verified the pre-transfer durable entity contained only the authored main-page anchor, and none of the 44 sources still projects from a live Jazyk reference. Preserved the original anchor, all exact requirement quotes, all other entity fields, and every prior pair verdict. Jazyk applied all 44 retractions atomically through edit_graph.
+
+### Generation 1214
+
+Recorded 13 g1213-thirteen judgments against 15 exact requirements. Preserved separately observable lifecycle, file-format and navigation obligations. The Jazyk entity review staged disjoint fact writes. The original sealed roster was preserved. Checkpoint took 15.93 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

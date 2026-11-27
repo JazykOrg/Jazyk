@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:split-view-created-when-s40w~req:split-view-linking-sub-views-yynv
+verdict: consistent
+statements:
+  req:split-view-created-when-s40w: 4b9e8f2394606ce0
+  req:split-view-linking-sub-views-yynv: 97c855cf66e425d2

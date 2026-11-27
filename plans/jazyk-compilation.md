@@ -2813,3 +2813,7 @@ Extended existing Task Execution ownership to its exact remaining runtime, asset
 ### Generation 1286
 
 Retracted 17 formerly projected Jazyk mentions carried forward during the existing-owner reassignment. Verified each was absent as an independent stored mention before reassignment and is no longer projected by a live Jazyk reference. Preserved the authored main-page anchor, all exact requirement quotes, and every prior verdict.
+
+### Generation 1287
+
+Recorded 20 g1286-b1286-3-ready-wave judgments against 16 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.91 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

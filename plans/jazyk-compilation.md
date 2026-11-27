@@ -2693,3 +2693,7 @@ Reviewed ent:requirement after the repeated-reversal merge and failed-pair clari
 ### Generation 1254
 
 Recorded 48 g1253-ready-wave judgments against 54 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 16.10 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1255
+
+Recorded 3 g1254-ready-wave judgments against 4 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.89 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

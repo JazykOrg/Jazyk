@@ -2753,3 +2753,7 @@ Placed 1 exact updated quote anchor(s) in `docs/consumers/gen.md` under their ex
 ### Generation 1270
 
 Reconciled `docs/consumers/gen.md#/generation/the-deliverable` under the exact existing source IDs. The exact sourced clause records document admission by the document set patterns and preserves the separate generation scope and metadata rules. Verified coverage and the precise dependent decision changes.
+
+### Generation 1271
+
+Reconciled `docs/compiler/project-settings.md#/project-settings/docs/glob`, `docs/compiler/project-settings.md#/project-settings/generation` under their existing source IDs. The exact sourced clause records document selection by the document set patterns and preserves the separate generation scope and metadata rules. Verified every source disposition and precise dependent decision changes.

@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:project-settings-glob-kbsb
-statement: An implicit deliverable exclusion runs before configured patterns. Later matches can whitelist source docs; the default keeps docs/** even when the deliverable is project root.
+statement: A document set's ordered docs patterns select eligible documentation even when its deliverable is the project root. The default docs/**/*.md pattern selects the docs tree.
 entities:
 - ent:document-set
 - ent:jazyk

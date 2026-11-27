@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:project-settings-generation-gnat
-statement: The project root contains generated output and each document set stores its own ledger and criteria metadata. A docs glob can whitelist the root’s source documents.
+statement: The project root is the deliverable, with generated output beside .jazyk. Each set keeps its own ledger and criteria metadata in its output directory. The set's docs patterns select the documentation.
 entities:
 - ent:document-set
 - ent:jazyk

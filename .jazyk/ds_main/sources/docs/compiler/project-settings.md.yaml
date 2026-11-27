@@ -774,6 +774,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.
     claimedBy: g283
+  /project-settings/docs/glob:
+    state: covered
+    note: The exact sourced clause records document selection by the document set patterns and preserves the separate generation scope and metadata rules.
+    claimedBy: g1271
   /project-settings/docs/handlers:
     state: covered
     note: The custom handler registration and dispatch design is planned. Its matcher, path and precedence use the exact current clause.
@@ -794,6 +798,10 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.
     claimedBy: g275
+  /project-settings/generation:
+    state: covered
+    note: The exact sourced clause records document selection by the document set patterns and preserves the separate generation scope and metadata rules.
+    claimedBy: g1271
   /project-settings/llm:
     state: covered
     note: Quoted requirements capture the documented project settings this section defines.

@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:document-sets-matching-and-file-ezvy~req:project-settings-glob-kbsb
-verdict: consistent
-statements:
-  req:document-sets-matching-and-file-ezvy: c23eb34b0079e11b
-  req:project-settings-glob-kbsb: 5f137cb103e7c13e

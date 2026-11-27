@@ -2261,3 +2261,7 @@ Recorded 40 g1143-retained judgments against 51 exact requirements. Rechecked al
 ### Generation 1145
 
 Reviewed ACP Agent, Build, Decompilation and Diagnostic in a named scope staged alongside the disjoint pair batches. Verified all original canonical bytes before replay and exactly 40 added judgments since the review opened at generation 1143. Added 8 sourced secondary references and 5 exclusions. Preserved all 17,309 prior pair files, authored statements, source records and ledger. Checkpoint took 20.90 s with 0 superseded peer reviews and no conflicts or overwrites.
+
+### Generation 1146
+
+Recorded 25 g1145-retained judgments against 31 exact requirements. All references in the concurrent entity batch touch different requirement endpoints. The original sealed roster was preserved. Checkpoint took 17.73 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

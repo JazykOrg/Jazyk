@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-context-the-jazyk-section-131x~req:project-settings-agents-gd7p
+verdict: consistent
+statements:
+  req:agent-context-the-jazyk-section-131x: 04b72bf5fd940c8f
+  req:project-settings-agents-gd7p: 125d62a048ed3a8b

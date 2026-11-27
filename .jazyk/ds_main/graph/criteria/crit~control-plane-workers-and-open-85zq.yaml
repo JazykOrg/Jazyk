@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-workers-and-open-85zq
+requirement: req:control-plane-workers-and-open-w2tw
+statement: A ready opening returns the selected batch, prompt and loaded context, with write scope for its goals. A write outside the opening scope is refused and a peer still sees the goals as openable.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/workers-and-open-work
+  quote: 'Opening work (`begin_goals`, `begin_binding`, `begin_generation`, an internal session) builds a scoped package: the goals, the prompt, the loaded context, and write tools limited to those goals. It takes nothing from anyone. Releases still gate it ([modes and releases](#modes-and-releases)): a release is an approval, not a lock.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:main-how-it-works-g32w
+requirement: req:main-how-it-works-zmp5
+statement: A downstream consumer can retrieve one requested entity, requirement or view by its ID without loading unrelated graph nodes in the response.
+kind: positive
+source:
+  doc: docs/main.md
+  section: /jazyk/how-it-works
+  quote: 'Downstream consumers work the same way: they query the graph one entity, one requirement, or one view at a time, staying in the small-prompt regime where LLMs are reliable.'

@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-dry4
+requirement: req:control-plane-modes-and-releases-gkfy
+statement: An explicit Compile release for one set records that stage without switching workflow mode or approving another set or stage. A later explicit Generate release after binding can refresh its generation approval without authorizing publication or recording a human answer.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'A release records the approval: `jazyk release [compile|generate]` from the CLI, the compile and generate actions in the [GUI](../frontends/gui.md#workflow-modes), or an explicit `jazyk compile` or `jazyk gen` (a typed command is an approval; `manual` means nothing acts unprompted, not that prompts need a second prompt). The approval covers an explicit chat request too. A writable native or hosted chat uses `release_work` for the requested stage and document set. It records the current release without changing workflow modes. The agent only calls it for work the user requested, never to act on unrelated pending goals. Binding commits can advance the graph; the same requested workflow can release its generation phase again. Ratification, diagnostic answers, publishing credentials, and external publication keep their separate authorization rules.'

@@ -3409,3 +3409,7 @@ Committed 9 exact sourced criteria from the engine staging scope. Completed goal
 ### Generation 1435
 
 Committed 63 exact sourced criteria from the model staging scope. Completed goals: criterion, customer. The disjoint worker scope opened at generation 1434; this checkpoint took 19.74 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.
+
+### Generation 1436
+
+Committed 20 exact sourced criteria from the engine staging scope. Completed goals: consumers, control-plane. The disjoint worker scope opened at generation 1434; this checkpoint took 19.01 s and reported no conflicts or overwrites. Verified that only the expected criterion shards were added. Existing test coverage has not been claimed.

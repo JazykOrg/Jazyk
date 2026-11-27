@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-dispatch-20c7
+requirement: req:control-plane-dispatch-cyas
+statement: Given a GUI release and a live attached watcher, agent mode and any mode delegate to that watcher while internal mode starts a local job. Without a watcher, agent mode offers an internal run and any mode starts one.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/dispatch
+  quote: '`worker` in `control.yaml` (`internal`, `agent`, or `any`, default `any`) resolves who acts on a release from the GUI: - `agent`: the GUI records the release and stops; the attached agent''s watcher does the work. No agent registered means the GUI says so and offers the internal run. - `internal`: the GUI runs its own job. - `any`: prefer a live registered agent, fall back to internal. Commits make the race harmless either way.'

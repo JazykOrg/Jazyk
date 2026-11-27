@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-jsbz
+requirement: req:control-plane-modes-and-releases-wyxg
+statement: The same authored edit derives a dirty goal in auto and manual mode without a model call merely to derive the board. When the goal is otherwise ready, only manual mode adds the release blocker.
+kind: boundary
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'In `auto` mode nothing is gated. In `manual` mode a change still updates the board (dirty sets are hashing, no model runs), but its goals carry `blocked {on: release}` until a release approves them:'

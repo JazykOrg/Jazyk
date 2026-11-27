@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-a8n6
+requirement: req:control-plane-modes-and-releases-f14h
+statement: With no saved control file, compile and generate modes match workflow defaults. After a runtime mode change, reopening the project reads the saved mode from control.yaml without changing the other stage.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: '`control.yaml` holds the workflow policy and the standing approvals: - `compile` and `generate`: `auto` or `manual` (the default). Defaults come from the project''s [`[workflow]`](./project-settings.md#workflow) section; the file records runtime changes (a GUI toggle, a CLI flag) and survives restarts.'

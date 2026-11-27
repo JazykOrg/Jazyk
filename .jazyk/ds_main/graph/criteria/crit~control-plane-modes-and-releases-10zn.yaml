@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-10zn
+requirement: req:control-plane-modes-and-releases-7j3h
+statement: A saved control release wakes a waiting MCP change call and monitor. In manual mode the GUI exposes the upcoming prompt before writing the release.
+kind: positive
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: 'Every watcher wakes on it: the control file is a watched surface of [`await_changes`](../frontends/mcp.md#the-work-loop) and `jazyk monitor`, so the release a user clicks is the trigger an attached agent acts on. In `manual` mode the GUI shows the next batch''s prompt before the release ([preview](./sessions.md#preview)), so the approval is of what the model will see.'

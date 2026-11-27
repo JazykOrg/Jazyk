@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:control-plane-modes-and-releases-9csy
+requirement: req:control-plane-modes-and-releases-khbv
+statement: The release inventory includes a parser-selected opaque readable document with its hash and a selected unreadable document with an unreadable marker. Approving that inventory cannot make the unreadable source current.
+kind: negative
+source:
+  doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: The document hash inventory follows the parser's [format handlers](./parsing.md#format-handlers) and includes matched opaque inputs. Files that cannot be read carry an unreadable marker instead of a content hash, so a release cannot make their stored content current.

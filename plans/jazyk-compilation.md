@@ -3501,3 +3501,7 @@ Publication materialized 16 detached requirement-derived references as authored 
 ### Generation 1457
 
 Recorded 44 g1456-structural-judgments judgments against 67 exact requirements. Independently read all exact endpoint sources. The shared build-state quote supports two complementary requirements: field inventory and the locked per-run update/reset contract. Kept both and recorded their consistency. The original sealed roster was preserved. Checkpoint took 16.49 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1458
+
+Reviewed the Graph Store and new Journal definitions against their signed evidence. Added Journal as a secondary entity on six requirements that explicitly write, inspect, or render its committed entries. The checkpoint changed only those role lists and the two fresh review decisions. Existing statements, exact sources, criteria, ledger rows, and pair verdicts stayed byte-identical. Publication took 19.63 s with zero overwrites or conflict notices. The Journal ratification remains pending.

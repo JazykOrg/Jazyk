@@ -5,6 +5,7 @@ statement: ACP worker outcomes come from committed store and journal evidence, n
 entities:
 - ent:acp-agent
 - ent:session
+- ent:journal
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/worker-sessions

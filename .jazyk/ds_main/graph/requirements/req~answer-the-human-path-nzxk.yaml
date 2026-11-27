@@ -8,6 +8,7 @@ entities:
 - ent:cli
 - ent:diagnostic
 - ent:jazyk
+- ent:journal
 sources:
 - doc: docs/compiler/goals/answer.md
   section: /the-answer-goal/the-human-path

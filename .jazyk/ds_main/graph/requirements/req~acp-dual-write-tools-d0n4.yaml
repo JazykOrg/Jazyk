@@ -5,6 +5,7 @@ statement: The journal records dual-write and decree entries so ripple can ancho
 entities:
 - ent:acp-agent
 - ent:requirement
+- ent:journal
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/chat-sessions/dual-write-tools

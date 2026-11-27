@@ -5,6 +5,7 @@ statement: Ripple renders journal entries as lines and goals as indented rows wi
 entities:
 - ent:cli
 - ent:build
+- ent:journal
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-ripple

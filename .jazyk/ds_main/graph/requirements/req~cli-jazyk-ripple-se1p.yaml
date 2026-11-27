@@ -5,6 +5,7 @@ statement: Ripple derives a causality DAG from journal entries, showing generati
 entities:
 - ent:cli
 - ent:build
+- ent:journal
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-ripple

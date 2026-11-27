@@ -1957,3 +1957,7 @@ Reconciled docs/consumers/bind.md#/binding/when-binding-runs using existing requ
 ### Generation 1068
 
 Reconciled docs/compiler/goals/bind.md#/the-bind-goal/created-when using existing requirement IDs and exact sources. Restored exact section coverage. Revised 0 statement and expired 0 statement-dependent judgments. Preserved every other pair shard and the ledger.
+
+### Generation 1069
+
+Reconciled docs/compiler/tools.md#/tools/binding-tools using existing requirement IDs and exact sources. Restored exact section coverage. Revised 0 statement and expired 0 statement-dependent judgments. Preserved every other pair shard and the ledger.

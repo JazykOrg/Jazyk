@@ -1424,6 +1424,10 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-authored-diagram-q067, req:tools-authored-diagram-n6ez cover the section’s stated behavior.
     claimedBy: g314
+  /tools/binding-tools:
+    state: covered
+    note: Exact current source evidence for req:tools-binding-tools-bkzy. Reconciled the deterministic Binding reasons and preserved the existing requirement identities.
+    claimedBy: g1069
   /tools/chat-tools:
     state: covered
     note: Updated exact quotes on the existing requirements for selected-source revision and retargeted retraction.

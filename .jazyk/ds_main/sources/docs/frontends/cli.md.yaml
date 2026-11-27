@@ -1608,6 +1608,10 @@ coverage:
     state: covered
     note: 'The line `entities with no interaction evidence: 3` is an illustrative sample value for the interaction count already sourced from the Status text. The bound JSON field is sourced from the updated field list.'
     claimedBy: g669
+  /cli/commands/jazyk-test:
+    state: covered
+    note: The exact current source supports req:cli-jazyk-test-kty5 with the corrected saved-task and legacy verification semantics.
+    claimedBy: g1118
   /cli/commands/jazyk-version:
     state: covered
     note: Quoted requirements record the behavior and options specified by the CLI section.

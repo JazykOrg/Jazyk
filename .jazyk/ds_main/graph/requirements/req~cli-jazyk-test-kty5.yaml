@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:cli-jazyk-test-kty5
-statement: Programmatic verification runs its recorded command with exit zero as pass. LLM verification judges criteria against the requirement statement.
+statement: Legacy programmatic verification uses the recorded command exit status, with zero a pass. Saved-task programmatic verification uses the uniquely matched JUnit case from complete collection, leaving skipped, missing, ambiguous or uncollected cases unverified. LLM verification judges criteria against the requirement statement.
 entities:
 - ent:cli
 - ent:requirement

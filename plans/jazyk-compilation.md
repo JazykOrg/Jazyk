@@ -3133,3 +3133,7 @@ Recorded 12 g1364-b1364-1-ready-wave judgments against 12 exact requirements. Ve
 ### Generation 1366
 
 Preserved the completed Binary Document Proof and its incoming link as a reference asset. Its saved processing decision is keyed to the exact original bytes. One atomic graph transaction retired the 15 evaluation-only extracted requirements and 151 dependent pair decisions. Verified the integrated Binary Documents requirement, original proof bytes, dependent criteria, views and ledger remain unchanged. Jazyk root leads fell from 106 to 93. Whole-file classification avoids the earlier missing-source persistence defect and leaves the file in Main for reference.
+
+### Generation 1367
+
+Released the updated compile input and covered the archived proof through the existing Binary Documents requirement, which refers to the tested reader profile. The referenced-input gate identified the exact incoming requirement after the first coverage attempt. The selected scope remained empty until the valid covered note. Verified the single source coverage change, including its claim generation, and preserved the original file, classification digest, and integrated link.

@@ -27,3 +27,8 @@ sections:
         ]
       }
     hash: da1751282d76b5e7
+coverage:
+  /:
+    state: covered
+    note: req:binary-documents-4w00 cites this file for its completed reader evaluation and tested profile. The linked Binary Documents text carries the product requirement.
+    claimedBy: g1367

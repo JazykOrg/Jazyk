@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:declare-edges-gate-70qb~req:decompile-the-self-check-35bc
+verdict: consistent
+statements:
+  req:declare-edges-gate-70qb: c4cb0f611ffb71e2
+  req:decompile-the-self-check-35bc: f35af476b7e86370

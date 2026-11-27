@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-cancellation-and-bq55
+requirement: req:task-runtime-cancellation-and-y614
+statement: Given a task is still queued and its owner cancels it twice, the stop intent remains in place and the command is never dispatched.
+given: Given a task is still queued and its owner cancels it twice,
+then: the stop intent remains in place and the command is never dispatched.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: Cancel is available while queued, provisioning, executing, collecting, or stopping. It is idempotent and does not require remaining usage. Stop intent prevents queued dispatch and further promotion. A supervisor signals the process tree, then forcibly terminates the environment after a bounded grace period. A detached child cannot keep the run alive. API/client disconnection does not remove the fixed deadline.

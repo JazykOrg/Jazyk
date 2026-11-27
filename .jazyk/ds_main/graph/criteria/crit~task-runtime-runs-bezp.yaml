@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-runs-bezp
+requirement: req:task-runtime-runs-p4af
+statement: Given snapshot intake reads the owning project configuration containing credential fields and sources beside a nested project, it includes redacted owning configuration and selected inputs while excluding credentials and nested project files.
+given: Given snapshot intake reads the owning project configuration containing credential fields and sources beside a nested project,
+then: it includes redacted owning configuration and selected inputs while excluding credentials and nested project files.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Inputs include documentation, source, tests, assets, and project settings with credential fields removed. They exclude credentials, Git internals, runtime history, conversations, and other projects. A nested `.jazyk/jazyk.toml` stops the input walk. Private `.jazyk` paths at any depth stay excluded, except the owning project's redacted configuration and generated ignore file. Symlink aliases cannot expose another project.

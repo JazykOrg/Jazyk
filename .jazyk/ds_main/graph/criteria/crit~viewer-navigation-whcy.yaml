@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-navigation-whcy
+requirement: req:viewer-navigation-dhhw
+statement: Entering the same mixed-case filter text matches a card by ID, display name, or body text throughout the graph. Nonmatching cards are hidden until the filter is cleared.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/navigation
+  quote: One text filter narrows every card at once. Matching is case-insensitive over ids, names, and text.

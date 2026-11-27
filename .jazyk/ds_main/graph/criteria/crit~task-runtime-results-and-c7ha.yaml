@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-c7ha
+requirement: req:task-runtime-results-and-s28b
+statement: Given the owning hosted worker waits for its run to become terminal and then checks it again, its workspace has imported the terminal result before the first reply and the later check reuses the import receipt.
+given: Given the owning hosted worker waits for its run to become terminal and then checks it again,
+then: its workspace has imported the terminal result before the first reply and the later check reuses the import receipt.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: An owned hosted worker imports its submitted run's terminal result into its active workspace before returning `run_task`, `wait_run`, or `inspect_run`. A following tool or task sees those products while the worker still owns the project lease. The worker uses the frozen task and input identity, validates the retained result, and applies the same input comparison as other imports. It does not acquire a second lease or write the server filesystem. Browser-only execution stays unavailable. The submission and import receipt live in the protected execution capsule and enter the ordinary checkpoint with the workspace. Repeated polls reuse the import outcome. They do not overwrite a later edit to an imported product or reimport old test evidence. Historical runs without that worker's submission receipt remain read-only. A resumed worker uses the same run and receipt. Status replies include the import outcome without retained file bytes. Internal build and test calls use this same import path and fetch a terminal result once. Completed executions retain no submission files in the workspace.

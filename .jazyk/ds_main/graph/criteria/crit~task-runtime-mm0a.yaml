@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-mm0a
+requirement: req:task-runtime-hhsp
+statement: Given a run_task call includes the required saved identity fields and attempts to pass per-call arguments, the unsupported arguments are rejected instead of changing the saved command.
+given: Given a run_task call includes the required saved identity fields and attempts to pass per-call arguments,
+then: the unsupported arguments are rejected instead of changing the saved command.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution
+  quote: '`run_task` accepts `task_id`, `expected_revision`, `operation_key`, and optional `size`, `timeout_seconds`, and `wait`. It has no per-run arguments or environment override. Test selection belongs to the saved command and runner today. Do not invent an `args`, `inputs` or `env` field, clone a task per criterion to simulate one, or rewrite a task between criteria when its normal suite already covers them.'

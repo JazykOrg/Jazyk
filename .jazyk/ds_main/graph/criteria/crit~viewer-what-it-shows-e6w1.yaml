@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-e6w1
+requirement: req:viewer-what-it-shows-4k7q
+statement: A structural view card lists the entities drawn by the view. A flow view card preserves step order, independently identifies each lifted participant and links nearby view cards.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: '`drawn`: the legend under the diagram, the same one docsgen writes: one line per drawn entity in drawing order, a link to its card, its `stereotype`, and, when the entity has a level view, a link to that view''s card marked `level below`. - `steps` (flow kinds only): the members in order, each the requirement id linked to its card, the statement, and `initiator → receiver` as links to their cards, lifted as the diagram draws them. - `around`: the other views of the same level, the level view of the level above, and the level views of the drawn entities that have one, each a link to its view card.'

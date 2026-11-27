@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-r2fg
+requirement: req:task-runtime-results-and-d40x
+statement: Given the workspace's eligible input changes after submission but before a successful result comes back, the result remains reviewable without importing its products or case evidence over the newer workspace.
+given: Given the workspace's eligible input changes after submission but before a successful result comes back,
+then: the result remains reviewable without importing its products or case evidence over the newer workspace.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Successful products and per-case evidence enter the workspace only when its eligible input still matches the frozen snapshot. An intervening edit leaves the result in run history. Source changes from a command remain reviewable changes; they do not silently overwrite source. Existing files outside `products` stay as run output until an agent or person applies them through ordinary file edits.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-local-supervision-s248
+requirement: req:task-runtime-local-supervision-f920
+statement: Given publication and cache promotion have already finalized before cancellation arrives, the late cancellation leaves the committed result in place.
+given: Given publication and cache promotion have already finalized before cancellation arrives,
+then: the late cancellation leaves the committed result in place.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/local-supervision-and-ownership
+  quote: Publication and cache promotion share a finalization lock with cancellation. Once finalization commits, later cancellation cannot change its outcome.

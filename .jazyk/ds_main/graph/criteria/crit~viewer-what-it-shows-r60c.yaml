@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-r60c
+requirement: req:viewer-what-it-shows-jc8s
+statement: An entity with scope, named aliases, quoted mentions and linked requirements shows that identity, definition and all of those authored details in its shared entity card.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Entities: id, `name`, `scope` when not `public`, `definition`, `aliases`, mentions (document, section, and the located `quote`), the requirements referencing the entity, and the sections of the [entity card](../consumers/docsgen.md#entity-cards) (the shared card model, `card.rs`), every link an anchor to another card in the same file: - `sits in`: the breadcrumb from the scope root down to the entity, each ancestor a link to its card (the scope root to its level section), the entity itself last and unlinked. This is the link up.'

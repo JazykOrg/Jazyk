@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-qght
+requirement: req:viewer-what-it-shows-598y
+statement: Inline SVG rendering keeps allowed geometry and local fragment or relative links. Active content and disallowed attributes are discarded, and unparseable SVG is omitted.
+kind: negative
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'The rendering, inline. The viewer reads `<out>/derived/diagrams/<kind>/<slug>.svg` at render time and embeds it as an `<svg>` element: sanitized by an allowlist over an XML parse (only static drawing, text, structure, paint, and filter elements and their geometry and presentation attributes survive; `script`, `foreignObject`, `style`, `image`, and animation elements drop with their subtrees; `on*` attributes drop; a link stays only as a fragment or a relative path, judged on the decoded value; the XML declaration, comments, and processing instructions drop; a file that does not parse renders no image),'

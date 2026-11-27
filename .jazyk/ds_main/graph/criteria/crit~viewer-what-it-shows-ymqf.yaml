@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-what-it-shows-ymqf
+requirement: req:viewer-what-it-shows-fbms
+statement: Each rendered containment level has one section with breadcrumbs, its own node details and diagrams, and its direct members in document order.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/what-it-shows
+  quote: 'Levels: one anchored section per level (every node with a level view, and the scope root), the file''s form of the docsgen [level page](../consumers/docsgen.md#level-pages). A section carries, in order: - The breadcrumb: the chain from the scope root down to the node, each ancestor a link to its level section (an ancestor with one child has no level and links to its card instead), the node itself last and unlinked. This is the link up. - The header: the node''s name, `stereotype`, and `definition`, with a link to its card (the scope root: the scope name). A `derived` or `decree` node says so. - `diagrams`: the level''s views as links to their view cards, the structural view first, then the flow views per level. The rendering lives on the view card. - `members`: the direct children in document order, each a link to its card with its `stereotype` and `definition`, and, when the member has a level of its own, a link to its level section with its child count. This is the link down. An outside entity a level view includes through a lifted edge is not a member.'

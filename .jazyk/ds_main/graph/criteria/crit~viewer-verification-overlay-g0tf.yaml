@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-verification-overlay-g0tf
+requirement: req:viewer-verification-overlay-s1sm
+statement: Two renders from the same saved graph and ledger produce the same overlay states and leave the canonical graph and ledger files byte-identical.
+kind: positive
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: 'When the [ledger](../consumers/gen.md#the-ledger) exists, the viewer overlays verification state, derived at render time exactly as [`verification_tasks`](../compiler/tools.md#verification-tools) derives it:'

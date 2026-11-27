@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-runs-zft3
+requirement: req:task-runtime-runs-kb7a
+statement: Given the same saved task is submitted in a browser-only workspace with no execution adapter, execution reports unavailable instead of silently using a native or hosted backend.
+given: Given the same saved task is submitted in a browser-only workspace with no execution adapter,
+then: execution reports unavailable instead of silently using a native or hosted backend.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs
+  quote: Local Docker, Podman, and hosted execution share task, manifest, result, and cancellation contracts. Browser-only execution returns unavailable. Local execution requires no Cloud account. A project command never runs on the hosted API server.

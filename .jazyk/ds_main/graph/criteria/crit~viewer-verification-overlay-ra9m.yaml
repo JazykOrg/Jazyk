@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-verification-overlay-ra9m
+requirement: req:viewer-verification-overlay-ak8f
+statement: Entities of separate fixtures show green with all requirements verified, red with a failing requirement, amber with stale evidence, and gray with no generated evidence.
+kind: boundary
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer/verification-overlay
+  quote: 'Each entity card aggregates its requirements: all verified reads green, any failing reads red, any stale reads amber, none generated reads gray.'

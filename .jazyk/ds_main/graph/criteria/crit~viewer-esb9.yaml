@@ -1,0 +1,10 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:viewer-esb9
+requirement: req:viewer-vwje
+statement: With an uncompiled document edit on disk, rendering the viewer still represents the persisted graph, opens no compiler session and leaves the committed graph bytes unchanged.
+kind: negative
+source:
+  doc: docs/frontends/viewer.md
+  section: /viewer
+  quote: It renders what is on disk; it never compiles.

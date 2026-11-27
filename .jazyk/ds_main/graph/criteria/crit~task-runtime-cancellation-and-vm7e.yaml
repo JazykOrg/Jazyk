@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-cancellation-and-vm7e
+requirement: req:task-runtime-cancellation-and-hncs
+statement: Given a local Docker task's supervisor exits while its run is still active, the independently supervised watchdog terminates execution at the fixed deadline.
+given: Given a local Docker task's supervisor exits while its run is still active,
+then: the independently supervised watchdog terminates execution at the fixed deadline.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/cancellation-and-limits
+  quote: Setup, command, collection, and shutdown have separate bounds. Allocation and cleanup have independent host supervision. Local Docker has a separate deadline watchdog process. It removes overdue containers even if the run supervisor exits. Logs and transfers have size limits.

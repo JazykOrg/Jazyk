@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-e2yc
+requirement: req:task-runtime-results-and-vs3d
+statement: Given an owned worker inspects a finished run, the reply has frozen task ID and name, lifecycle fields and one result without repeating the definition or a duplicate summary.
+given: Given an owned worker inspects a finished run,
+then: the reply has frozen task ID and name, lifecycle fields and one result without repeating the definition or a duplicate summary.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: An owned worker's MCP status replies name the frozen task by `id` and `name` instead of repeating its definition. They carry one `result`, without a duplicate `summary`. All lifecycle, input identity, termination, error, and result fields remain available. Saved task definitions and the retained execution result do not change. HTTP task views keep their full response. A standalone MCP serving also keeps the full response.

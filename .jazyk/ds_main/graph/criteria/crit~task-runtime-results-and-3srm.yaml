@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-results-and-3srm
+requirement: req:task-runtime-results-and-rcxy
+statement: Given a product pattern matches a path selected as another set's Documents, result promotion cannot write that path.
+given: Given a product pattern matches a path selected as another set's Documents,
+then: result promotion cannot write that path.
+kind: positive
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/results-and-verification
+  quote: Product selection does not grant writes to Documents, protected paths, or nested projects. Submitted input changes outside `products` stay reviewable. Public artifacts such as `target/*.jar` can be retained and replaced by a later run without becoming Source.

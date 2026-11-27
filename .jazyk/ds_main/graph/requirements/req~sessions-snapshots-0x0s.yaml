@@ -5,6 +5,7 @@ statement: Snapshots are opt-in, disposable and never read by the compiler. The 
 entities:
 - ent:session
 - ent:compiler
+- ent:hosted-runtime
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/snapshots

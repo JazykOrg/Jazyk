@@ -4,6 +4,7 @@ id: req:derive-criteria-created-when-zp2x
 statement: In a source-mapped generation scope, derive one goal per entity with an unmet criterion or stale derived criterion after the requirement statement changed.
 entities:
 - ent:criterion
+- ent:statement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/created-when

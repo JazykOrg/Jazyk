@@ -4,6 +4,7 @@ id: req:declare-edges-gate-5t03
 statement: Commit rebuilds relationships and affected views. Edge-only updates retain the statement hash; composition changes the fact hashes of the endpoints.
 entities:
 - ent:relationship
+- ent:statement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/gate

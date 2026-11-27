@@ -4,6 +4,7 @@ id: req:diagnostic-ratification-my2c
 statement: Proposal text comes from the fact's own statement, definition or stated attribute. A decree overwrites its former quote; a new derived fact appends to an existing section selected from provenance, parent or first entity.
 entities:
 - ent:diagnostic
+- ent:statement
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/ratification-proposals

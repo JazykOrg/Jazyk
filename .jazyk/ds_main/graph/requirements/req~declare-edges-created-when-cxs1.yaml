@@ -4,6 +4,7 @@ id: req:declare-edges-created-when-cxs1
 statement: Record a nonstructural decision until statement or entity references change. An edge supplied by any path closes the finding; deletion removes the requirement and its swept decision.
 entities:
 - ent:relationship
+- ent:statement
 sources:
 - doc: docs/compiler/goals/declare-edges.md
   section: /the-declare-edges-goal/created-when

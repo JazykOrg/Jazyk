@@ -12,6 +12,8 @@ not_about:
 - req:consolidate-requirements-z778
 - req:criterion-identity-djq8
 - req:declare-edges-created-when-27v9
+- req:decompile-draft-goals-xx60
+- req:docsgen-the-requirements-k8vw
 parent: ent:requirement
 mentions:
 - doc: docs/compiler/concepts/statements.md

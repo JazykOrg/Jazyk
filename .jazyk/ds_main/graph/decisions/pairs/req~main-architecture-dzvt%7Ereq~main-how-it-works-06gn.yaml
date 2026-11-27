@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-architecture-dzvt~req:main-how-it-works-06gn
+verdict: consistent
+statements:
+  req:main-architecture-dzvt: e1ad7487aaf8e249
+  req:main-how-it-works-06gn: 4c1913916e840570

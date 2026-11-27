@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:main-architecture-ajew~req:main-architecture-ta4g
+verdict: consistent
+statements:
+  req:main-architecture-ajew: b8052c5391bff871
+  req:main-architecture-ta4g: 4a7a67db6f2d4b30

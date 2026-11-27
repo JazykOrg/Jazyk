@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-drill-down-rkm1~req:lsp-capabilities-dtsb
+verdict: consistent
+statements:
+  req:levels-drill-down-rkm1: f6fa64212b1352af
+  req:lsp-capabilities-dtsb: 3836b070fa6d75b9

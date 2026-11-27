@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:docsgen-level-pages-261n~req:lsp-capabilities-dtsb
+verdict: consistent
+statements:
+  req:docsgen-level-pages-261n: c3708ad5041a2f18
+  req:lsp-capabilities-dtsb: 3836b070fa6d75b9

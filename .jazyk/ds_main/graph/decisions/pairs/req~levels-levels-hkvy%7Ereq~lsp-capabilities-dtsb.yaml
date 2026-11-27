@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:levels-levels-hkvy~req:lsp-capabilities-dtsb
+verdict: consistent
+statements:
+  req:levels-levels-hkvy: a89905c544152ced
+  req:lsp-capabilities-dtsb: 3836b070fa6d75b9

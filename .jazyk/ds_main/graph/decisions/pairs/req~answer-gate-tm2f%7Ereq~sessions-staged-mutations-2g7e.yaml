@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:answer-gate-tm2f~req:sessions-staged-mutations-2g7e
+verdict: consistent
+statements:
+  req:answer-gate-tm2f: c8a4137fe35aa1a0
+  req:sessions-staged-mutations-2g7e: f7b1602c27f0bd1a

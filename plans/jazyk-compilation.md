@@ -2945,3 +2945,7 @@ Recorded 21 g1319-b1319-1-ready-wave judgments against 25 exact requirements. Ve
 ### Generation 1321
 
 Recorded 4 g1320-b1320-1-ready-wave judgments against 5 exact requirements. Verified the complete currently admitted roster from one scheduled batch against exact sources and signed evidence before checkpointing. The original sealed roster was preserved. Checkpoint took 15.83 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1322
+
+Reviewed 1 exact heuristic flow findings. The candidates cover separate readiness, loading, edge validation, nonstructural disposition, failure and commit checks. Five sourced steps support a successful declaration, but the full candidate area has no shared ordered scenario or transition evidence for its distinct outcomes. Saved current area and candidate hashes. Verified that only the recorded area decision changed. 5 unrelated optional goals were left open.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-symlink-entries-934r
+requirement: req:wasm-symlink-entries-6t37
+statement: Refuse begin_goals when starting browser batch work. The refusal is reported before model execution and does not infer tool availability from a failed open.
+when: Refuse begin_goals when starting browser batch work.
+then: The refusal is reported before model execution and does not infer tool availability from a failed open.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/symlink-entries
+  quote: An in-process runner validates the `begin_goals` reply before model execution. A refused claim returns its actual error without a model call. The tool catalog is read after a successful claim or recovery restore, so it matches the active batch.

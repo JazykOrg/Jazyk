@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-7gqh
+requirement: req:site-home-2mdg
+statement: Read the home pitch. It shows the path from documentation through requirements and criteria to design, code and tests, and describes one test per requirement.
+when: Read the home pitch.
+then: It shows the path from documentation through requirements and criteria to design, code and tests, and describes one test per requirement.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: '- The pitch: a compiler that turns documentation → requirements → acceptance criteria → architecture → design → source code → tests, one test per requirement.'

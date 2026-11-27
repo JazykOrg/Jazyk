@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-kvk0
+requirement: req:wasm-chat-zytm
+statement: Cancel a browser turn while its model response is pending. The turn records cancellation, rejects the pending model promise and ignores its late response.
+when: Cancel a browser turn while its model response is pending.
+then: The turn records cancellation, rejects the pending model promise and ignores its late response.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- `POST /api/chat/sessions/{id}/cancel` is answered by the page, since the worker is inside the turn. The browser bridge records cancellation and rejects pending model promises. A late reply is discarded, and the turn stops as `cancelled`.'

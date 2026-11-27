@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-filesystem-h337
+requirement: req:wasm-filesystem-q9tx
+statement: Seed an in-memory file at a nested path. The exact bytes are readable and the tree lists implied parent directories.
+when: Seed an in-memory file at a nested path.
+then: The exact bytes are readable and the tree lists implied parent directories.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: 'The tree holds paths and bytes. A directory is implied by any file under it, so a project seeded as a flat list of files needs no directory records. The host fills it before the backend boots: - `reset()` empties the tree. The host calls it before seeding another project, so a second demo opened in the tab does not inherit the first one''s files. - `seed_file(path, bytes)` writes one file. - `boot(root)` adopts the seeded tree and returns the resolved project. A tree without `jazyk.toml` boots with defaults so setup can save its configuration. - `list_files()` answers every path, and `read_file(path)` one file''s bytes, for a host that wants to persist or download what the session produced.'

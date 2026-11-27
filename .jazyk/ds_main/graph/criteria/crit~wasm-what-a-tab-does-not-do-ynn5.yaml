@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-what-a-tab-does-not-do-ynn5
+requirement: req:wasm-what-a-tab-does-not-do-7qd5
+statement: Inspect browser diagram capabilities for PlantUML output. The compiler returns source without converting it to SVG or PNG, leaving conversion to the editor.
+when: Inspect browser diagram capabilities for PlantUML output.
+then: The compiler returns source without converting it to SVG or PNG, leaving conversion to the editor.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/what-a-tab-does-not-do
+  quote: '- No compiler conversion to `.svg` or `.png`. Editors can render supplied PlantUML in a browser worker. See [diagrams](#diagrams). - No file watching. The only way onto the machine is a folder the person opened or saved to, or a download. - No [benchmark](../benchmark/benchmark.md).'

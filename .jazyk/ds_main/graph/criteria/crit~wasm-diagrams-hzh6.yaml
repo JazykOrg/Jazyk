@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-diagrams-hzh6
+requirement: req:wasm-diagrams-s1vn
+statement: Read a view when a seeded SVG's adjacent PlantUML differs from the current one. The response includes current PlantUML and does not reuse that stale SVG.
+when: Read a view when a seeded SVG's adjacent PlantUML differs from the current one.
+then: The response includes current PlantUML and does not reuse that stale SVG.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/diagrams
+  quote: The compiler's SVG and PNG converters stay native. Its PlantUML emission, lifting, collapse, over-limit handling and renderer preparation run on both targets. `GET /api/views/{id}` always carries the current PlantUML. It reuses a seeded SVG only when its adjacent PlantUML exactly matches current emission.

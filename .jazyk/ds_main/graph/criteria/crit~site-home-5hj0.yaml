@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-5hj0
+requirement: req:site-home-d5y5
+statement: Read the IDE section of the home pitch. It describes navigating a sentence to its requirement, design, code and tests, seeing diagnostics inline and running on the user's coding AI.
+when: Read the IDE section of the home pitch.
+then: It describes navigating a sentence to its requirement, design, code and tests, seeing diagnostics inline and running on the user's coding AI.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: The docs open in an IDE, each sentence linked to its requirement, design, code, and tests, the diagnostics inline. The compiler runs on the reader's own coding AI.

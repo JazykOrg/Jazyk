@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-style-vz57
+requirement: req:site-style-kh8n
+statement: Inspect links and images in the sample architecture section. Diagram paths are relative to site assets copied from compiled output, without links into an example checkout or output directory.
+when: Inspect links and images in the sample architecture section.
+then: Diagram paths are relative to site assets copied from compiled output, without links into an example checkout or output directory.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/style
+  quote: '- Example diagram images are real renderings, copied into `site/` as static assets from a built example''s `.jazyk/`. A page never links into an example directory or into an out directory; links between pages and to assets are relative to the site.'

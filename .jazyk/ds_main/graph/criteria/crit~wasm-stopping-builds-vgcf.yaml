@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-stopping-builds-vgcf
+requirement: req:wasm-stopping-builds-qsmr
+statement: Stop a browser build after a commit but with another changeset still staged. Completed commits remain, the uncommitted changeset is discarded and the job ends cancelled.
+when: Stop a browser build after a commit but with another changeset still staged.
+then: Completed commits remain, the uncommitted changeset is discarded and the job ends cancelled.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/stopping-builds
+  quote: The page sends cancellation for the selected running job and rejects an outstanding model promise. The compiler checks cancellation before another request or tool call. Late model replies are ignored. Completed session commits remain; staged work and provisional display are discarded. The job ends `cancelled`. An explicit Build resets the flag and derives remaining work from saved documents. Stop suppresses automatic follow-up builds until an explicit Build.

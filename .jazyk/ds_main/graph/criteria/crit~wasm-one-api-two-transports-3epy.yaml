@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-one-api-two-transports-3epy
+requirement: req:wasm-one-api-two-transports-5agj
+statement: Evaluate a shared web API read on the same project snapshot through both transports. Both wrappers expose the same shared JSON value or status-coded refusal.
+when: Evaluate a shared web API read on the same project snapshot through both transports.
+then: Both wrappers expose the same shared JSON value or status-coded refusal.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/one-api-two-transports
+  quote: '- `crate::webapi` holds the values: `status_value`, `board_value`, `preview_value`, `explain_value`, `ripple_value`, `views_value`, `view_value`, `tree_value`, `card_value`, `page_value`, and the [product](#the-product)''s `deliverable_value`, `deliverable_file`, `deliverable_baseline`, `matrix_value`, `matrix_export`, `gen_pending_value`, `gen_package_value`, `verify_pending_value`, `docsgen_value`, `out_list`, and `out_file`, and [the Inbox](#the-inbox)''s `inbox_value`, `questions_value`, `triage_value`, and `answer_value`, and the [workflow modes](#workflow-modes-in-a-tab)'' `watch_value` and `watch_write`. Each takes a [store](../compiler/graph.md) (or a project and an out directory) and answers a JSON value, or a refusal with its status and reason. Nothing in it knows about a transport.'

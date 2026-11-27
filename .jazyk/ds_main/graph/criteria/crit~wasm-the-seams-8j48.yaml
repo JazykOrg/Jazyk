@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-seams-8j48
+requirement: req:wasm-the-seams-ream
+statement: Inspect the library target gates for wasm32. System-dependent modules such as ACP and LSP are excluded while the answer engine remains available.
+when: Inspect the library target gates for wasm32.
+then: System-dependent modules such as ACP and LSP are excluded while the answer engine remains available.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams
+  quote: Modules that need a process, a socket, a terminal, or file watching are gated off the wasm build in `src/lib.rs`, including `acp`, `cli`, `gui`, `lsp`, `viewer`, `benchmark`, `jsonrpc`, `launcher`, and `replay`. The answer engine is shared.

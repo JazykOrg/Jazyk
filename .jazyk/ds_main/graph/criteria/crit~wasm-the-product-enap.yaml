@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-product-enap
+requirement: req:wasm-the-product-bsfe
+statement: Read a binary product or project file through the browser raw endpoint. The payload identifies path, size and content type and contains base64 that reconstructs the source bytes.
+when: Read a binary product or project file through the browser raw endpoint.
+then: The payload identifies path, size and content type and contains base64 that reconstructs the source bytes.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- `GET /api/deliverable/raw`: one product file''s bytes, a built artifact the overview renders or downloads. The tab''s envelope carries JSON, so the body is `{ "path", "size", "contentType", "base64" }`, the bytes base64-encoded, and the page decodes it into the same bytes the server sends. - `GET /api/project/raw`: one project file''s bytes, text or not, for a preview, in the same `{ "path", "size", "contentType", "base64" }` body as `GET /api/deliverable/raw`.'

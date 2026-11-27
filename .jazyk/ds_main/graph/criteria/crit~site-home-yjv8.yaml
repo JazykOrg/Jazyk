@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-yjv8
+requirement: req:site-home-eh9f
+statement: Inspect the Architecture row of the home example. It places the ledger top-level component, Checkout class and Checkout sequence renders side by side.
+when: Inspect the Architecture row of the home example.
+then: It places the ledger top-level component, Checkout class and Checkout sequence renders side by side.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: '- Architecture: three diagrams side by side. The sort utility is one entity, so the diagrams are the ledger example''s, real renderings copied into the site: the top level''s component view, the Checkout level''s class view, and the Checkout sequence view.'

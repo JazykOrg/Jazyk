@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-trace-7qjn
+requirement: req:wasm-the-trace-8ef5
+statement: A running browser build emits a trace event. The worker posts the event as it occurs and the workbench renders the same event format as native SSE.
+when: A running browser build emits a trace event.
+then: The worker posts the event as it occurs and the workbench renders the same event format as native SSE.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-trace
+  quote: The native server streams [trace events](../compiler/sessions.md#trace-events) over SSE. The browser backend posts each event to the page as the asynchronous build emits it. Model replies, cancellation and accepted inputs can reach a suspended operation. Project requests stay serialized. Events travel from inside the running build, and the page pushes it through the same path a streamed event takes. The workbench renders a browser build exactly as it renders a server one, and the page's console carries the same events one line each.

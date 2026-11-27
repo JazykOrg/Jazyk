@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-filesystem-5zym
+requirement: req:wasm-filesystem-2a31
+statement: Resolve a native isolated-workspace path containing parent segments. The join is normalized using the logical /project root and rejected if it escapes that root.
+when: Resolve a native isolated-workspace path containing parent segments.
+then: The join is normalized using the logical /project root and rejected if it escapes that root.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: Virtual workspace paths use `/` on every host. The isolated native tree uses `/project` as a logical root, including on Windows. It has no drive letter. Native joins are normalized before lookup and snapshot names use `/`. Confinement checks require this root and reject traversal outside it and drive-qualified paths.

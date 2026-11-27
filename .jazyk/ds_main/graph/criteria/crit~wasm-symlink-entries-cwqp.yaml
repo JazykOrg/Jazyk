@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-symlink-entries-cwqp
+requirement: req:wasm-symlink-entries-1tg1
+statement: Seed a relative symlink in the portable tree. Inspection preserves a distinct link entry and resolving it follows its relative target.
+when: Seed a relative symlink in the portable tree.
+then: Inspection preserves a distinct link entry and resolving it follows its relative target.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/symlink-entries
+  quote: The in-memory filesystem distinguishes regular file bytes from a symlink's relative target. `seed_symlink` restores a link entry; `read_link` inspects it without following it. Reads and canonical paths resolve links with cycle detection. Removing a link removes only the link. Text writes cannot edit assets through links. Snapshots and browser persistence retain entry types, including dangling links, without a manifest file. The worker emits a `symlink` filesystem event with the path and target.

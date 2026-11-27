@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-the-editor-5jwt
+requirement: req:site-the-editor-2ye9
+statement: Compare ownership of marketing-site and editor deployment. This repository's site script publishes jazyk.org, while the separate Cloud repository owns the editor deployment.
+when: Compare ownership of marketing-site and editor deployment.
+then: This repository's site script publishes jazyk.org, while the separate Cloud repository owns the editor deployment.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/the-editor
+  quote: The private repository owns [editor deployment](https://github.com/JazykOrg/jazyk-cloud/blob/master/docs/editor/deployment.md). Its local extraction is reviewed before a live-site handoff. This repository's `site/deploy.sh` and site workflow own jazyk.org only.

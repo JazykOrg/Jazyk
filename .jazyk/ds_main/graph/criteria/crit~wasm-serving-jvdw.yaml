@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-serving-jvdw
+requirement: req:wasm-serving-efva
+statement: A delayed model response arrives after another request owns the worker's active exchange. The reply cannot satisfy the unrelated model request.
+when: A delayed model response arrives after another request owns the worker's active exchange.
+then: The reply cannot satisfy the unrelated model request.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/serving
+  quote: Hosts serialize project operations while delivering model replies, cancellation and accepted inputs independently. A late model response cannot satisfy another request. Offline caching, browser feature policy and deployment belong to the [browser application](https://github.com/JazykOrg/jazyk-cloud/blob/master/docs/editor/browser.md#serving).

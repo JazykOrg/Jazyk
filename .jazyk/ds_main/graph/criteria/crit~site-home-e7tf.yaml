@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-e7tf
+requirement: req:site-home-1xvr
+statement: Read the Tests and Code steps of the home example. The named tests correspond to the displayed requirement and criteria, and the code step shows the condensed generated program.
+when: Read the Tests and Code steps of the home example.
+then: The named tests correspond to the displayed requirement and criteria, and the code step shows the condensed generated program.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: '- Tests: the generated tests that assert the criteria above, named for their requirements. - Code: the generated program, condensed.'

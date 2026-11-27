@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-serving-1cnp
+requirement: req:wasm-serving-8tjy
+statement: Issue a browser request requiring model work through the synchronous request surface. The synchronous request rejects model-dependent execution.
+when: Issue a browser request requiring model work through the synchronous request surface.
+then: The synchronous request rejects model-dependent execution.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/serving
+  quote: The model bridge uses promises and request identities. It does not require `SharedArrayBuffer` or `Atomics.wait`. A synchronous `request` export remains for deterministic operations and refuses model-driven routes. `request_async` awaits model-driven execution and returns the same response envelope.

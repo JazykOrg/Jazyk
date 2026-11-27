@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-diagrams-gxep
+requirement: req:wasm-diagrams-xxtd
+statement: Read a view for which no matching SVG exists. The response supplies prepared PlantUML and element link pairs for editor rendering.
+when: Read a view for which no matching SVG exists.
+then: The response supplies prepared PlantUML and element link pairs for editor rendering.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/diagrams
+  quote: When no matching SVG exists, `renderSource` carries prepared PlantUML and element link pairs. An editor can convert it through `plantuml-little-web` and `graphviz-anywhere-web` in a bounded worker. The editor restores those links on rendered elements, retains the document set on navigation, and sanitizes the SVG. This draws newly authored and edited diagrams without a model or a native server. The compiler does not persist the browser's SVG or rasterize PNG files.

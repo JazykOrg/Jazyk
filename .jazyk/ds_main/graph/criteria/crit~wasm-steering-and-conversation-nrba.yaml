@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-steering-and-conversation-nrba
+requirement: req:wasm-steering-and-conversation-9443
+statement: Deliver text while a browser conversation is running between tool calls. The loop admits it at the next safe boundary and emits its delivery only after inserting it into history.
+when: Deliver text while a browser conversation is running between tool calls.
+then: The loop admits it at the next safe boundary and emits its delivery only after inserting it into history.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery
+  quote: A running conversation accepts ordered text inputs without a second model loop. The page bounds each input and sends it to the worker through an independent message. The worker drains it before model requests, between tool calls, and before turn completion. A completed tool keeps its real result. Unstarted stale calls receive skipped results before the follow-up enters history. Delivery is emitted only after history insertion. Stop cancels pending work and does not start another turn.

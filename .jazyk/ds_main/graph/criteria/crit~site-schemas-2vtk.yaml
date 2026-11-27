@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-schemas-2vtk
+requirement: req:site-schemas-5016
+statement: Compare the tracked JSON of a sourced schema with its generated serialization. The file retains YAML key order, two-space indentation and a trailing newline; a missing, changed or unsourced file fails the mirror check.
+when: Compare the tracked JSON of a sourced schema with its generated serialization.
+then: The file retains YAML key order, two-space indentation and a trailing newline; a missing, changed or unsourced file fails the mirror check.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/schemas
+  quote: The YAML file in `docs/` is the source. `site/schemas/<name>.json` is its JSON form, the same document with the same key order, two-space indented, ending in a newline. It is committed beside the site and never edited by hand. An engine test converts every `docs/**/*.schema.yaml` that names a `https://jazyk.org/schemas/` `$id` and fails when a JSON file is missing, differs, or has no source. `JAZYK_WRITE_SCHEMAS=1` makes the same test write the files.

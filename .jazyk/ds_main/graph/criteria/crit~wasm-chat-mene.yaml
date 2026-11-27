@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-mene
+requirement: req:wasm-chat-3tt1
+statement: Run a browser chat turn that would otherwise request a permission. The browser loop emits no runtime permission request.
+when: Run a browser chat turn that would otherwise request a permission.
+then: The browser loop emits no runtime permission request.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- No permission requests: the loop never asks. - The running conversation lives in the worker. The host can save and restore its history through the [conversation recovery routes](#steering-and-conversation-recovery). Restoring a running turn marks it interrupted.'

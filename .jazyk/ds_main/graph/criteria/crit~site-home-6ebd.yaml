@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-home-6ebd
+requirement: req:site-home-z3dx
+statement: Open the home hero. It shows Jazyk, /ˈjazɪk/, and English as a programming language.
+when: Open the home hero.
+then: It shows Jazyk, /ˈjazɪk/, and English as a programming language.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/pages/home
+  quote: '- Hero: "Jazyk", pronunciation "/ˈjazɪk/", subtitle "English as a programming language".'

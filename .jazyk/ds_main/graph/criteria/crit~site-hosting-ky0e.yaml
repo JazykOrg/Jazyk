@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-hosting-ky0e
+requirement: req:site-hosting-7trp
+statement: Inspect deployment sync and invalidation rules. HTML and schemas receive no cache, other assets receive one week of cache, and invalidation follows the sync.
+when: Inspect deployment sync and invalidation rules.
+then: HTML and schemas receive no cache, other assets receive one week of cache, and invalidation follows the sync.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/hosting
+  quote: '- Deploying is `site/deploy.sh`: sync everything but HTML and schemas with a week of cache, the HTML files and the [schemas](#schemas) with no cache, then invalidate the distribution.'

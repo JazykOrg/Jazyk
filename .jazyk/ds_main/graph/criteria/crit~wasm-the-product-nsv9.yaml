@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-product-nsv9
+requirement: req:wasm-the-product-00ah
+statement: Open a carried browser product with stored ledger and docsgen output. The shared API exposes the seeded product and generated pages without rebuilding them.
+when: Open a carried browser product with stored ledger and docsgen output.
+then: The shared API exposes the seeded product and generated pages without rebuilding them.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: 'A project that carries its product carries it into the tab: the [deliverable](../consumers/gen.md#the-deliverable) folder, the [ledger](../consumers/gen.md#the-ledger) under `.jazyk/<set-id>/gen/`, the criteria files, and generated pages under `.jazyk/<set-id>/derived/docsgen/` are files in that tree. Every read of the product is served from them, through the same `crate::webapi` functions the server answers with, so the [Product](./gui.md#product) lens shows in a tab what it shows on a machine:'

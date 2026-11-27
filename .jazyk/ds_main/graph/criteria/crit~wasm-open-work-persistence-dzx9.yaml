@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-open-work-persistence-dzx9
+requirement: req:wasm-open-work-persistence-g874
+statement: Accept a mutation in browser open work. The virtual workspace contains the staged change before the tool reports success.
+when: Accept a mutation in browser open work.
+then: The virtual workspace contains the staged change before the tool reports success.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/open-work-persistence
+  quote: Staged graph changesets persist in the engine's in-memory workspace before tool success. Timers heartbeat attached work. Ending a turn stops its heartbeat without removing staging. Expired work remains available for explicit adoption or discard.

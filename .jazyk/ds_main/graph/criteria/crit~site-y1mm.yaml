@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-y1mm
+requirement: req:site-tnnn
+statement: Identify the public project's canonical website. It is hosted at jazyk.org.
+when: Identify the public project's canonical website.
+then: It is hosted at jazyk.org.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site
+  quote: The public site for the project is hosted at [jazyk.org](https://jazyk.org).

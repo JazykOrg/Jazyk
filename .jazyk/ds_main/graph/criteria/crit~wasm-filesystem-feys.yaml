@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-filesystem-feys
+requirement: req:wasm-filesystem-gz2t
+statement: Mutate the portable project's tree after a cached store or board read. The change counter advances and the next read derives from the changed tree.
+when: Mutate the portable project's tree after a cached store or board read.
+then: The change counter advances and the next read derives from the changed tree.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-seams/filesystem
+  quote: 'The tree changes only through the backend''s own calls, so it keeps a change count, raised by every write, removal, rename, copy, seed, and reset. Reads of an unchanged tree reuse their last answer: - Loading a set''s store returns a copy of the last load of that out directory while the count holds still. - Computing a set''s [board](../compiler/reconciler.md#goal-derivation) returns a copy of the last board for the same out directory and resolved project settings while the count holds still. A board that lists open batches is never reused: a worker''s entry ages out with time, not with a write.'

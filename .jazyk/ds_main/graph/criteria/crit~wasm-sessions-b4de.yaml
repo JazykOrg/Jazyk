@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-sessions-b4de
+requirement: req:wasm-sessions-b3ap
+statement: Commit a browser-run compiler batch. Its landed changes are identified from the journal and pass the shared batch and mutation gates.
+when: Commit a browser-run compiler batch.
+then: Its landed changes are identified from the journal and pass the shared batch and mutation gates.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/sessions
+  quote: The browser uses the shared [GDK runtime](../compiler/agent-runtime.md). Its in-process runner opens the same MCP serving and goal batch as native execution. The gates, staged changeset and atomic commit are shared. What landed is read from the journal, never inferred from the model's final text.

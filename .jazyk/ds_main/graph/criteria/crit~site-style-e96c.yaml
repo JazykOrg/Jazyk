@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:site-style-e96c
+requirement: req:site-style-mhk2
+statement: Inspect the site's source and deployment path. Pages are hand-editable static HTML with Tailwind loaded via CDN and no framework build or bundling step.
+when: Inspect the site's source and deployment path.
+then: Pages are hand-editable static HTML with Tailwind loaded via CDN and no framework build or bundling step.
+kind: positive
+source:
+  doc: docs/site.md
+  section: /site/style
+  quote: '- Static HTML, one hand-editable file per page, styled with Tailwind classes from its CDN script. No build step, no framework, no bundler.'

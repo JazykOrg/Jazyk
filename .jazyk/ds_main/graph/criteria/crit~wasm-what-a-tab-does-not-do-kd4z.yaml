@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-what-a-tab-does-not-do-kd4z
+requirement: req:wasm-what-a-tab-does-not-do-r3zq
+statement: Request a tab job that depends on an unavailable native shell capability. The job refuses with HTTP 501 rather than attempting the command.
+when: Request a tab job that depends on an unavailable native shell capability.
+then: The job refuses with HTTP 501 rather than attempting the command.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/what-a-tab-does-not-do
+  quote: '- No [generation](../consumers/gen.md), [binding](../consumers/bind.md), verification, or [decompilation](../consumers/decompile.md) runs: each shells out to the deliverable''s build and test commands, or runs a session with command tools, and `crate::sys::run_shell` has no shell. The jobs answer `501`, and the pages hide the actions that would start them (build, check, audit, document), as they hide any action a missing [capability](./gui.md#backends-and-capabilities) asks for. The product the project carries still reads: see [the product](#the-product).'

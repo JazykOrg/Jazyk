@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-symlink-entries-amg0
+requirement: req:wasm-symlink-entries-h84y
+statement: Apply a portable symlink write to a browser folder API that cannot create symlinks. The write remains pending and is not substituted with copied bytes.
+when: Apply a portable symlink write to a browser folder API that cannot create symlinks.
+then: The write remains pending and is not substituted with copied bytes.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/symlink-entries
+  quote: A browser folder connection retains a symlink write as a pending change when its folder API cannot create native links. It must not replace the link with a copy. Native connections write actual filesystem symlinks. Standalone delivery and task exports resolve allowed asset links into regular file bytes.

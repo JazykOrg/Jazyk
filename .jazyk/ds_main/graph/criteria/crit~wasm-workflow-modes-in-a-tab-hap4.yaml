@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-workflow-modes-in-a-tab-hap4
+requirement: req:wasm-workflow-modes-in-a-tab-s5af
+statement: Change browser Build mode, then reopen the project. The shared control endpoint restores the saved mode from local/control.yaml.
+when: Change browser Build mode, then reopen the project.
+then: The shared control endpoint restores the saved mode from local/control.yaml.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/workflow-modes-in-a-tab
+  quote: 'The [workflow modes](./gui.md#workflow-modes) are control-plane state in a tab too: `local/control.yaml` in the tab''s out directory, read and written through `crate::control`, which compiles for both targets. `GET /api/watch` and `PUT /api/watch` answer from `crate::webapi::workers`, the server''s own `watch_value` and `watch_write`, and a mode set in the tab is kept with the project like any other file.'

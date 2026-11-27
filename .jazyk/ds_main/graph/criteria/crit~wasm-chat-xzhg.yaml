@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-xzhg
+requirement: req:wasm-chat-14zm
+statement: Apply an accepted chat edit in a read-only browser folder. The edit lands in the virtual tree while the filesystem write remains held.
+when: Apply an accepted chat edit in a read-only browser folder.
+then: The edit lands in the virtual tree while the filesystem write remains held.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- The same [gates](../compiler/graph.md#validation-gates), the same staged changesets, the same [dual writes](./acp.md#dual-write-tools). A chat edit to a document lands in the tree. With a [folder](#a-folder-on-disk) open it follows the folder''s mode: applied in writing mode, held in read-only mode. In a stored project it is stored like any edit ([browser storage](#browser-storage)).'

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-the-product-9y8k
+requirement: req:wasm-the-product-tv2k
+statement: Open the browser verification matrix over seeded ledger and files. Requirement status derives from those records and the matrix supports CSV and Markdown exports.
+when: Open the browser verification matrix over seeded ledger and files.
+then: Requirement status derives from those records and the matrix supports CSV and Markdown exports.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/the-product
+  quote: '- `GET /api/verify/matrix`: the trace matrix, every requirement with its [derived status](../consumers/gen.md#status-is-derived-never-stored), and the Tests page built from it. The status is derived from the ledger and the files in the tree, the same way it is derived from the files on disk. `?format=csv` and `?format=md` answer the export as text, and the page saves it as a file. - `GET /api/verify/pending`, `GET /api/gen/pending`, `GET /api/gen/package/{entity}`: what verification and generation owe, and the package a generation session would receive.'

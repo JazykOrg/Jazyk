@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-steering-and-conversation-ckxm
+requirement: req:wasm-steering-and-conversation-qvv6
+statement: Submit two identified text inputs to the same running conversation. They are retained in order and admitted one at a time using the session and stable message identifiers.
+when: Submit two identified text inputs to the same running conversation.
+then: They are retained in order and admitted one at a time using the session and stable message identifiers.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/steering-and-conversation-recovery
+  quote: Input messages include the target `sessionId` and stable `messageId`. The page retains ordered inputs and publishes one at a time. Worker admission acknowledges queueing, not insertion into model history. An input rejected because admission has closed stays queued on the page. Changing projects clears the worker's input queue. Model replies, cancellation and input messages bypass the project operation queue.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-one-api-two-transports-p5sc
+requirement: req:wasm-one-api-two-transports-dy8t
+statement: Request an unsupported route from a browser backend and read project metadata. The route refuses with HTTP 501 and a reason, and project metadata identifies backend wasm.
+when: Request an unsupported route from a browser backend and read project metadata.
+then: The route refuses with HTTP 501 and a reason, and project metadata identifies backend wasm.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/one-api-two-transports
+  quote: 'A route the browser backend does not serve answers `501` naming what it is, so the app degrades one panel at a time instead of failing whole. `GET /api/project` carries `backend: "wasm"` when the browser is serving, which is how the app knows to hide what a tab cannot do.'

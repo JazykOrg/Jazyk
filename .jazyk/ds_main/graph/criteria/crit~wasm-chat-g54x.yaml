@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-chat-g54x
+requirement: req:wasm-chat-d0kn
+statement: Read the browser chat descriptor before an in-page model is ready. It still identifies the embedded agent, with the UI handling unavailable inference separately.
+when: Read the browser chat descriptor before an in-page model is ready.
+then: It still identifies the embedded agent, with the UI handling unavailable inference separately.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/chat
+  quote: '- The descriptor says `agent: embedded` in a tab whether or not a model is ready; `model` says whether it is. While it is not `in-page`, the pane says the chat needs the model and shows the [model sources](#model-sources) chooser with its load button, the one the action button''s popover shows.'

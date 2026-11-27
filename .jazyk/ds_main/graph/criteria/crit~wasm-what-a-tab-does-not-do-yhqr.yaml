@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:wasm-what-a-tab-does-not-do-yhqr
+requirement: req:wasm-what-a-tab-does-not-do-tj4d
+statement: Inspect runtime capabilities of a browser build. ACP, LSP and external executors are unavailable, while browser chat runs in-process.
+when: Inspect runtime capabilities of a browser build.
+then: ACP, LSP and external executors are unavailable, while browser chat runs in-process.
+kind: positive
+source:
+  doc: docs/frontends/wasm.md
+  section: /browser-backend/what-a-tab-does-not-do
+  quote: '- No [LSP](./lsp.md), no [ACP](./acp.md), no external [executors](./acp.md#agents): all three need a process or a socket. [Chat](#chat) runs the loop in the worker instead of an agent. - No binding, generation, or verification in chat, and no slash commands. See [chat](#chat).'

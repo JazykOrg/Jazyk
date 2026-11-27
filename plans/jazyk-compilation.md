@@ -2745,3 +2745,7 @@ The pending Document Set/Glob comparison exposed confusing wording in Project Se
 ### Generation 1268
 
 Placed 2 exact updated quote anchor(s) in `docs/compiler/project-settings.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.
+
+### Generation 1269
+
+Placed 1 exact updated quote anchor(s) in `docs/consumers/gen.md` under their existing IDs. Recorded pending reevaluation on changed availability obligations. Verified all other surviving canonical graph bytes. Coverage is handled in the subsequent section checkpoint.

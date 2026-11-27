@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-hy4c
+requirement: req:graph-change-records-fmwr
+statement: Given a requirement names multiple entities but has no edges or saved structure decision for its statement, it produces the edges-missing condition that derives declare-edges.
+given: Given a requirement names multiple entities but has no edges or saved structure decision for its statement,
+then: it produces the edges-missing condition that derives declare-edges.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |'

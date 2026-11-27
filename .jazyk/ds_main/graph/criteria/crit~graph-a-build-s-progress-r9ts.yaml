@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-r9ts
+requirement: req:graph-a-build-s-progress-8k1s
+statement: Given a durable local change record remains after reload and an unrelated finding can be recomputed from disk, the local generation is at least that record's generation, and the recomputed finding needs no local persisted record.
+given: Given a durable local change record remains after reload and an unrelated finding can be recomputed from disk,
+then: the local generation is at least that record's generation, and the recomputed finding needs no local persisted record.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: 'A record stays until its work resolves, so an interrupted `jazyk compile` resumes where it stopped. A finding computed from the committed files is never written there: the next load computes it again. The generation never falls below one a record in the file names.'

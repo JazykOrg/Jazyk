@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-5c7j
+requirement: req:graph-a-build-s-progress-91bx
+statement: Given hosted build progress is saved before a service restart, subsequent execution resumes that progress and removes the progress record when the build finishes.
+given: Given hosted build progress is saved before a service restart,
+then: subsequent execution resumes that progress and removes the progress record when the build finishes.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: 'A hosted build keeps the same in the host''s database, so a build paused for a deploy resumes where it stopped, and the host purges it when the build ends ([durable execution](./hosted-runtime.md#durable-execution)). Losing it costs nothing but the order and the causes: the next derivation finds the same work.'

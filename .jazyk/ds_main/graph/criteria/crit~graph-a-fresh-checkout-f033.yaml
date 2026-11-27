@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-fresh-checkout-f033
+requirement: req:graph-a-fresh-checkout-86s6
+statement: Given a document differs externally in one section and no local aggregate document hash exists yet, comparison to committed source section hashes marks the changed section dirty and leaves identical sections clean.
+given: Given a document differs externally in one section and no local aggregate document hash exists yet,
+then: comparison to committed source section hashes marks the changed section dirty and leaves identical sections clean.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: A document edited outside Jazyk (on GitHub, in another editor) holds sections that hash differently from its committed record under `sources/`. The next sync marks those sections dirty, and only they reconcile ([dirty set](./reconciler.md#dirty-set)). A document without a local content hash is compared section by section; one whose sections all match dirties nothing.

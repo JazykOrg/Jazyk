@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-76hn
+requirement: req:graph-7qma
+statement: Given a deterministic store operation updates a requirement in one selected document set, the operation changes that set's existing graph without invoking an LLM or creating a replacement graph.
+given: Given a deterministic store operation updates a requirement in one selected document set,
+then: the operation changes that set's existing graph without invoking an LLM or creating a replacement graph.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store
+  quote: The store is deterministic code. No LLM runs inside it. Each document set owns one graph, edited in place across builds.

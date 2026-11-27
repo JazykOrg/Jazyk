@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-change-records-zf8p
+requirement: req:graph-change-records-8j49
+statement: Given journaled parent changes move the same child from its original parent and then return it, journal replay detects a reparent flip and the flip handler parks the applicable work.
+given: Given journaled parent changes move the same child from its original parent and then return it,
+then: journal replay detects a reparent flip and the flip handler parks the applicable work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/change-records
+  quote: '| `reparent-flip` | the build''s own journal replay of a child moved back between two parents | nothing directly: [flip detection](./reconciler.md#flip-detection) parks the goal |'

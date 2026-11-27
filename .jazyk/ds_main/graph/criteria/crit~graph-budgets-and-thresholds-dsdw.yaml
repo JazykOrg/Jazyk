@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-dsdw
+requirement: req:graph-budgets-and-thresholds-sjdj
+statement: Given a recorded command exceeds the configured command-timeout override, the harness terminates the command and records exit 124.
+given: Given a recorded command exceeds the configured command-timeout override,
+then: the harness terminates the command and records exit 124.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'So is the command timeout: one shell command (a recorded build or test) runs 1800 seconds at most before the harness kills it and records exit `124`; `JAZYK_COMMAND_TIMEOUT` overrides it per run'

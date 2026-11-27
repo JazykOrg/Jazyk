@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-fresh-checkout-1zh8
+requirement: req:graph-a-fresh-checkout-p4sz
+statement: Given a fresh checkout loads an already populated committed store without local history, the local generation starts at zero and journal-backed history has no pre-checkout entries.
+given: Given a fresh checkout loads an already populated committed store without local history,
+then: the local generation starts at zero and journal-backed history has no pre-checkout entries.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: 'The journal starts empty and the generation at `0`. History from before the checkout is absent: `jazyk ripple` and `jazyk explain` see only local generations, a goal about work done elsewhere has no known cause, [flip detection](./reconciler.md#flip-detection) counts moves from the checkout on,'

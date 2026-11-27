@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-7h60
+requirement: req:graph-budgets-and-thresholds-m66f
+statement: Given alignment proposes many valid locations for one anchor, the tool-visible proposal contains at most three candidates.
+given: Given alignment proposes many valid locations for one anchor,
+then: the tool-visible proposal contains at most three candidates.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: the alignment thresholds (move 0.5, split 0.6) and the alignment candidate cap (`alignment-candidates`, three per anchor) are registry constants too, not settings.

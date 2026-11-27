@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-g5k4
+requirement: req:graph-a-build-s-progress-fv8m
+statement: Given a local build with parked goals ends, its active run file disappears, the parked goals remain in the ended-run record and the build is no longer listed as active.
+given: Given a local build with parked goals ends,
+then: its active run file disappears, the parked goals remain in the ended-run record and the build is no longer listed as active.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: The build rewrites its file whenever a session starts or ends and deletes it when it ends; its parked goals then join `run.yaml`. A file whose build has no live open `build` entry is stale and swept by the next reader. `jazyk status` and `GET /api/status` list every running build from these files.

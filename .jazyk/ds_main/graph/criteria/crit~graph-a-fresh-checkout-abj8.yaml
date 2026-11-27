@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-fresh-checkout-abj8
+requirement: req:graph-a-fresh-checkout-dg7s
+statement: Given a fresh checkout contains committed graph and source files with no local state directory, the first graph read loads the committed facts without rebuilding from an empty graph.
+given: Given a fresh checkout contains committed graph and source files with no local state directory,
+then: the first graph read loads the committed facts without rebuilding from an empty graph.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: A checkout carries the committed state and none of the local state. The first command loads it as is. Nothing starts from empty.

@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-dmgf
+requirement: req:graph-budgets-and-thresholds-c5t7
+statement: Given a build has derived ten distinct goals at its current stopping check, the session budget computed from the registry is 144 sessions.
+given: Given a build has derived ten distinct goals at its current stopping check,
+then: the session budget computed from the registry is 144 sessions.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: the build cap (8 × the distinct goals derived so far in the build + 64 sessions), the document quality thresholds (6000 characters per section, 40 sections per document),

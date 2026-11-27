@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-a3cp
+requirement: req:graph-a-build-s-progress-z836
+statement: Given two local builds run concurrently on the same set with different worker IDs, each has its own active run file named for its worker.
+given: Given two local builds run concurrently on the same set with different worker IDs,
+then: each has its own active run file named for its worker.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: '`local/runs/<run>.yaml` holds one running graph build''s own progress (a `jazyk compile`, a GUI build job), so two builds on one set never overwrite each other''s ([concurrent work](./control-plane.md#concurrent-work)). `<run>` is the build''s worker id, the one its open `build` entry names.'

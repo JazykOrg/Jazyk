@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-build-s-progress-3b3v
+requirement: req:graph-a-build-s-progress-khf4
+statement: Given a local commit opens a change and an ended build parks work, local/run.yaml records the opened change with its generation and mutation cause alongside the parked work.
+given: Given a local commit opens a change and an ended build parks work,
+then: local/run.yaml records the opened change with its generation and mutation cause alongside the parked work.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/what-needs-building/a-build-s-progress
+  quote: '`local/run.yaml` holds what this machine''s commits and ended builds leave: - the change records this machine''s commits opened, each with its cause (generation and mutation), so `jazyk explain` and `ripple` can name it; - the goals ended builds parked; - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet; - the requirements a `place_anchor` marked for re-evaluation; - the document set''s resolved roots.'

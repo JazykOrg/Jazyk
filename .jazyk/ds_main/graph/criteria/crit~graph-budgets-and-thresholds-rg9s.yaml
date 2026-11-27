@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-budgets-and-thresholds-rg9s
+requirement: req:graph-budgets-and-thresholds-a4bj
+statement: Given nine eligible unpinned pair judgments compete for one requirement with no existing open pairs, at most eight enter and the remainder waits under score ordering.
+given: Given nine eligible unpinned pair judgments compete for one requirement with no existing open pairs,
+then: at most eight enter and the remainder waits under score ordering.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/limits/budgets-and-thresholds
+  quote: 'The pair degree cap is a registry constant of the same kind: `pairs-per-requirement` is 8, the most open `rejudge-pair` goals one requirement takes part in at once, the rest waiting by score ([pairs](./reconciler.md#pairs)).'

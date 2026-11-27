@@ -1,0 +1,12 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:graph-a-fresh-checkout-trzf
+requirement: req:graph-a-fresh-checkout-dypt
+statement: Given a fresh checkout has a decreed fact but no prior-value journal entry, retracting it removes the decree and later reconciliation can reextract the quote-backed fact from its section.
+given: Given a fresh checkout has a decreed fact but no prior-value journal entry,
+then: retracting it removes the decree and later reconciliation can reextract the quote-backed fact from its section.
+kind: positive
+source:
+  doc: docs/compiler/graph.md
+  section: /graph-store/storage-layout/a-fresh-checkout
+  quote: '`retract_decree` on a decree made elsewhere finds no prior value. It deletes the decreed fact, and the next reconcile of its section extracts the quoted fact again.'

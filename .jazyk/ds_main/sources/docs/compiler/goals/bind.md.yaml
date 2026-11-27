@@ -122,19 +122,19 @@ sections:
 
       Computed by the harness and rendered under the goal block:
 
-      - The reason (`unbound`, `requirement-changed`, `artifact-gone`) and, for a changed
-        requirement, the test name the previous row recorded.
+      - The [reason for the ledger change](#created-when). If a previous row exists,
+        report its recorded test name.
       - `load ent:<owner>` when the owning entity is not in the loaded set.
       - The entity's recorded files (`entityFiles`): start the search there.
-      - The test conventions already recorded (runner, command style) and the suggested
-        test name, the requirement id plus the first 8 hex characters of the statement
-        hash ([traceability](../../consumers/gen.md#traceability)).
+      - For new tests, use the names suggested by `begin_binding` for the requirement
+        and its criteria. Keep existing tests' recorded names and exact selectors
+        ([traceability](../../consumers/gen.md#traceability)).
       - Whether the medium is decided. When it is not, this session decides it
         ([the medium](../../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)),
         because a test is written in the medium's toolchain.
       - The call that resolves the kind: `begin_binding` with this requirement, then
         `record_binding`.
-    hash: 0ee23c1c782cfe16
+    hash: 9b91ae139e9e2483
   /the-bind-goal/readiness:
     title: Readiness
     kind: heading
@@ -233,16 +233,22 @@ sections:
          falsifiability, the naming scheme) and the package:
 
       ```text
-      requirement, entity, reason        unbound | requirement-changed | artifact-gone (current: a re-bind by choice)
-      statement, quote, factHash         the statement, its verbatim source, and its hash
-      suggestedTestName                  req id plus statement hash prefix
-      medium, mediumWarning              already decided, never re-decided; its standing divergence, if any
+      requirement, entity, reason        a ledger change reason, or current for a re-bind by choice
+      statement, sources, quote, factHash the statement, ordered exact sources, their quotes, and the statement hash
+      criteria, existingTests            per-criterion suggestions and candidate tests to inspect
+      suggestedTestName                  a proposed name for a new requirement test
+      medium, mediumWarning              the recorded medium when present and its standing divergence
       build                              the recorded build, when one exists
       testConventions                    recorded rows to imitate (runner, command style, the files they name)
       entityFiles                        the entity's recorded files: start the search here
       openDiagnostics                    the open error diagnostics disputing the statement
       context                            the requirement's neighborhood (../context.md#rendering)
       ```
+
+      The package uses the [ledger change reasons above](#created-when). A binding that
+      first encounters an undecided medium records it. Divergence can clear that choice
+      before any entity is generated. After generation it reports the divergence and
+      keeps the recorded medium ([medium and divergence](../../consumers/bind.md#the-bind-goal)).
 
       2. The model searches the deliverable, binds to an existing test or writes the missing
          one, runs it, and records with `record_binding`. The statement's shape suggests the
@@ -259,7 +265,7 @@ sections:
       and `begin_binding`
       ([generation over MCP](../../frontends/mcp.md#generation-and-verification-over-mcp)).
       `jazyk preview <goal>` shows the assembled prompt before it is spent.
-    hash: dc29b595621d3861
+    hash: 2eb6fb5cc6885832
   /the-bind-goal/what-the-model-sees/code-block-1:
     title: text
     kind: code-block
@@ -267,17 +273,18 @@ sections:
     parent: /the-bind-goal/what-the-model-sees
     raw: |-
       ```text
-      requirement, entity, reason        unbound | requirement-changed | artifact-gone (current: a re-bind by choice)
-      statement, quote, factHash         the statement, its verbatim source, and its hash
-      suggestedTestName                  req id plus statement hash prefix
-      medium, mediumWarning              already decided, never re-decided; its standing divergence, if any
+      requirement, entity, reason        a ledger change reason, or current for a re-bind by choice
+      statement, sources, quote, factHash the statement, ordered exact sources, their quotes, and the statement hash
+      criteria, existingTests            per-criterion suggestions and candidate tests to inspect
+      suggestedTestName                  a proposed name for a new requirement test
+      medium, mediumWarning              the recorded medium when present and its standing divergence
       build                              the recorded build, when one exists
       testConventions                    recorded rows to imitate (runner, command style, the files they name)
       entityFiles                        the entity's recorded files: start the search here
       openDiagnostics                    the open error diagnostics disputing the statement
       context                            the requirement's neighborhood (../context.md#rendering)
       ```
-    hash: c1bc0eb978418c30
+    hash: 72d243681dc4eb3b
 coverage:
   /the-bind-goal:
     state: covered
@@ -291,10 +298,6 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-gate-7g28, req:bind-gate-dpf0, req:bind-gate-2ddn.
     claimedBy: g302
-  /the-bind-goal/hints:
-    state: covered
-    note: Binding goal behavior covered by verbatim sources for req:bind-hints-b3ra, req:bind-hints-60tz.
-    claimedBy: g302
   /the-bind-goal/readiness:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-readiness-ycaw, req:bind-readiness-fntg.
@@ -303,7 +306,3 @@ coverage:
     state: covered
     note: Binding goal behavior covered by verbatim sources for req:bind-tools-yc9k, req:bind-tools-kahc, req:bind-tools-nv2s.
     claimedBy: g307
-  /the-bind-goal/what-the-model-sees:
-    state: covered
-    note: The exact source quotes preserve the existing prompt contract and point to its current payload.
-    claimedBy: g859

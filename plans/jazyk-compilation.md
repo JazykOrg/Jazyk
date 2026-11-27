@@ -2413,3 +2413,7 @@ Reviewed 1 exact heuristic flow findings. Native conversation assembly, managed 
 ### Binding package documentation after generation 1182
 
 Aligned the bind hints and opening package with the six ledger-change reasons already implemented. A voluntary rebind reports `current`. The package shows current medium and divergence. A divergent binding can clear the medium before any entity is generated, matching the recording contract. Current names and exact selectors remain authoritative for existing tests. The short tool-catalog description is tracked separately with the Feedback agent. Graph alignment and the Binding criteria follow this authored change.
+
+### Generation 1184
+
+Synchronized the corrected binding guide through Jazyk. Only the Bind source record changed. The three revised passages await same-section anchor placement.

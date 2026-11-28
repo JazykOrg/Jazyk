@@ -3809,3 +3809,7 @@ Recorded 70 reconciler-session-splits judgments against 73 exact requirements. V
 ### Generation 1542
 
 Recorded 9 reconciler-session-splits judgments against 13 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 24.05 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1544
+
+Clarified scope-root readiness in the Reconciler’s Cones section. A scope-root cone covers all parentless branches and their descendants, while GC gating determines which work blocks regrouping. This matches the existing blocker selection and downstream mandatory-diagram exception. The native dual write preserved and re-anchored `reconciler-cones-5cm6`. The dual write left the acceptance criterion on its old quote. A native criterion upsert re-anchored `reconciler-cones-50s1` to the corrected paragraph with its ID and test condition preserved. Removed the obsolete condition from the cone traversal comment. The code behavior and criterion wording stayed unchanged. 6 incident pair decisions expired.

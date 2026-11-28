@@ -664,13 +664,13 @@ document contains such a section.
 
 The cone of a leaf entity is its requirements, its views, the derived facts built on it,
 and the sections that anchor them. The cone of a top-level «system» entity is most of
-the graph, which is correct: abstracting the top of the tree must wait for everything
-under it. The target `scope:<scope>` names the scope root
-([the scope root](./concepts/levels.md#the-scope-root)); its cone is the downward walk
-from every parentless entity of the scope, which is the whole scope, so the top level
-is regrouped only when everything in the scope has settled ([fan-out](#fan-out)). The
-same computation answers `jazyk explain <target>`: the goals a change to the target
-would open ([`jazyk explain`](../frontends/cli.md#jazyk-explain)).
+the graph. The target `scope:<scope>` names the scope root
+([the scope root](./concepts/levels.md#the-scope-root)). Its cone is the downward walk
+from every parentless entity of the scope and covers the whole scope. Regrouping at
+the top level waits for the compile work that blocks this cone under [GC gating](#gc-gating).
+See [fan-out](#fan-out). The same computation answers `jazyk explain <target>`
+with the goals a change to the target would open
+([`jazyk explain`](../frontends/cli.md#jazyk-explain)).
 
 ## Batching
 

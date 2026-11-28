@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:ratify-3e24~req:reconcile-section-whole-file-b5mw
+verdict: consistent
+statements:
+  req:ratify-3e24: f6d74b6a11cda773
+  req:reconcile-section-whole-file-b5mw: 93a467724eb974c7

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-change-records-zhwe~req:reconciler-dirty-set-pnt5
+verdict: consistent
+statements:
+  req:reconciler-change-records-zhwe: 998d7651875a7833
+  req:reconciler-dirty-set-pnt5: 99c38be28c181199

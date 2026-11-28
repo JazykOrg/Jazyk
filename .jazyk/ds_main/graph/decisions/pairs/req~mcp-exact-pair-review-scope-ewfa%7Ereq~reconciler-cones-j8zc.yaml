@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-exact-pair-review-scope-ewfa~req:reconciler-cones-j8zc
+verdict: consistent
+statements:
+  req:mcp-exact-pair-review-scope-ewfa: f48ffd346de93b07
+  req:reconciler-cones-j8zc: a53e762e2a6261e6

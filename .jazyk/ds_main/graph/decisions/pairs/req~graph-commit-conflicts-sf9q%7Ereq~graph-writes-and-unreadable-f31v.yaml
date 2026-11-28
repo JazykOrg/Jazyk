@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-commit-conflicts-sf9q~req:graph-writes-and-unreadable-f31v
+verdict: consistent
+statements:
+  req:graph-commit-conflicts-sf9q: c7bee320241c257b
+  req:graph-writes-and-unreadable-f31v: 674d7dcd72b735b4

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-committed-and-local-state-4424~req:graph-derived-data-hgz1
+verdict: consistent
+statements:
+  req:graph-committed-and-local-state-4424: 0c8d1e3aa105f30e
+  req:graph-derived-data-hgz1: edd4cc434f6a1bea

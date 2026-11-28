@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-concurrency-dw2k~req:graph-concurrency-ppsv
+verdict: consistent
+statements:
+  req:graph-concurrency-dw2k: ec7c12d9e6775370
+  req:graph-concurrency-ppsv: 5368b27c705bff0c

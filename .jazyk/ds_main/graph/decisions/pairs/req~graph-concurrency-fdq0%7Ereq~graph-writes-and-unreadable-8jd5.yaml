@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-concurrency-fdq0~req:graph-writes-and-unreadable-8jd5
+verdict: consistent
+statements:
+  req:graph-concurrency-fdq0: 31bca702ff0845ca
+  req:graph-writes-and-unreadable-8jd5: e6fb84e4c72e894b

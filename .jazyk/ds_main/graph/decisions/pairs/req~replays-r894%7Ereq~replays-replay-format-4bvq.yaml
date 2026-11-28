@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:replays-r894~req:replays-replay-format-4bvq
+verdict: consistent
+statements:
+  req:replays-r894: 913a2c96057d6c03
+  req:replays-replay-format-4bvq: 5d0ec80b6c3d704f

@@ -317,7 +317,21 @@ impl McpServer {
                     if name == "update_tasks" {
                         self.accept_task_revision(&reply, previous_config.as_deref());
                     }
-                    self.worker_reply(&name, reply)
+                    let mut reply = self.worker_reply(&name, reply);
+                    if name == "begin_binding"
+                        && params["arguments"]["deferInstructions"] == true
+                        && reply["isError"] != true
+                    {
+                        if let Some(mut package) = reply["content"][0]["text"]
+                            .as_str()
+                            .and_then(|text| serde_json::from_str::<Value>(text).ok())
+                        {
+                            package.as_object_mut().unwrap().remove("instructions");
+                            package["instructionSkill"] = crate::agent_workflows::bind_reference();
+                            reply = text_result(package, false);
+                        }
+                    }
+                    reply
                 });
                 if let Ok(v) = &reply {
                     let is_err = v["isError"] == true;

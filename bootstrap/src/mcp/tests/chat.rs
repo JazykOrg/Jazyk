@@ -571,6 +571,28 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
     );
     let binding = call("begin_binding", json!({"requirement":"req:greet"}));
     assert_ne!(binding["isError"], true, "{binding}");
+    let deferred = || {
+        decode(call(
+            "begin_binding",
+            json!({
+                "requirement": "req:greet", "deferInstructions": true
+            }),
+        ))
+    };
+    let first = deferred();
+    assert_eq!(first, deferred());
+    let reference = &first["instructionSkill"];
+    let fresh = chat_server(&dir);
+    let body = decode(fresh.handle("tools/call", &reference["fetch"]).unwrap());
+    assert_eq!(reference["contentHash"], body["contentHash"]);
+    assert!(body["body"]
+        .as_str()
+        .unwrap()
+        .ends_with(crate::bind::contract()));
+    let mut expected = decode(binding);
+    expected.as_object_mut().unwrap().remove("instructions");
+    expected["instructionSkill"] = reference.clone();
+    assert_eq!(first, expected);
     let reader = McpServer::with_bridge(
         project,
         out,

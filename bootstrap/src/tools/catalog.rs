@@ -484,7 +484,7 @@ pub fn catalog() -> Vec<ToolDef> {
         ToolDef {
             name: "begin_binding",
             description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/the-bind-package-for-one-requirement-instructions-1cb7e.md")),
-            parameters: obj(json!({"requirement": {"type": "string"}}), &["requirement"]),
+            parameters: obj(json!({"requirement": {"type": "string"}, "deferInstructions": {"type": "boolean"}}), &["requirement"]),
         },
         ToolDef {
             name: "record_binding",

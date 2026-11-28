@@ -3749,3 +3749,7 @@ Reviewed all eleven affected entities. Added seven exact secondary references wh
 ### Generation 1525
 
 Checkpointed the Entity abstraction in generation 1524. The documented children Instance Conformance, Entity Review, Entity Abstraction took 47 lead roles, changing the parent count from 97 to 50. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. Derived child ratifications remain open. Staging used 787,905,910 journal bytes. One exact native graph repair removed 48 detached reference mentions and restored the previously authored Entity file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.
+
+### Generation 1526
+
+Recorded 57 entity-benchmark-splits judgments against 74 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.77 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

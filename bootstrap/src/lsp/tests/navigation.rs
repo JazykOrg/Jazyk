@@ -570,6 +570,7 @@ fn source_traceability_uses_unsaved_anchors_and_criterion_tests() {
             verdict: "none".into(),
             last_run: None,
             exit_code: None,
+            evidence_origin: None,
             evidence: None,
         },
     );

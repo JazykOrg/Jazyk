@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-project-integration-context-5q6a~req:mcp-project-integration-context-brzg
+verdict: consistent
+statements:
+  req:mcp-project-integration-context-5q6a: b4543efa9c5e9849
+  req:mcp-project-integration-context-brzg: 45444df4f2cbfaeb

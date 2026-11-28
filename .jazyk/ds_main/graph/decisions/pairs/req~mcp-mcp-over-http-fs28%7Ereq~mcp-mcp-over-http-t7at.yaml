@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-mcp-over-http-fs28~req:mcp-mcp-over-http-t7at
+verdict: consistent
+statements:
+  req:mcp-mcp-over-http-fs28: 6c312229f980cb2a
+  req:mcp-mcp-over-http-t7at: 2329f0b98ef43cf9

@@ -15,6 +15,29 @@ pub fn mark(
     exit_code: Option<i32>,
     gs: &GenSettings,
 ) -> Result<Value, String> {
+    mark_with_origin(
+        store,
+        rid,
+        verdict,
+        fact_hash_seen,
+        evidence,
+        exit_code,
+        gs,
+        crate::gen::EvidenceOrigin::EngineObserved,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn mark_with_origin(
+    store: &Store,
+    rid: &str,
+    verdict: &str,
+    fact_hash_seen: Option<&str>,
+    evidence: Option<&str>,
+    exit_code: Option<i32>,
+    gs: &GenSettings,
+    origin: crate::gen::EvidenceOrigin,
+) -> Result<Value, String> {
     if verdict != "pass" && verdict != "fail" {
         return Err(format!(
             "verdict must be `pass` or `fail`, got `{}`",
@@ -31,6 +54,7 @@ pub fn mark(
     let files = crate::gen::hash_implementing(&store.out, gs, &row.files);
     rebaseline_files(row, files);
     row.verdict = verdict.to_string();
+    row.evidence_origin = Some(origin.clone());
     row.exit_code = exit_code;
     row.last_run = Some(now_iso());
     row.evidence = evidence.map(|e| crate::llm::truncate(e, 400));
@@ -43,6 +67,7 @@ pub fn mark(
     for t in row.tests.values_mut() {
         if t.test.name == headline_name {
             t.verdict = verdict.to_string();
+            t.evidence_origin = Some(origin.clone());
             t.exit_code = exit_code;
             t.last_run = row.last_run.clone();
             t.evidence = row.evidence.clone();
@@ -67,11 +92,13 @@ pub fn mark(
 pub(crate) fn rebaseline_files(row: &mut crate::gen::ReqRow, files: String) {
     if row.hashes.files != files {
         row.verdict = "none".into();
+        row.evidence_origin = None;
         row.exit_code = None;
         row.last_run = None;
         row.evidence = None;
         for test in row.tests.values_mut() {
             test.verdict = "none".into();
+            test.evidence_origin = None;
             test.exit_code = None;
             test.last_run = None;
             test.evidence = None;
@@ -91,6 +118,29 @@ pub fn mark_llm(
     criteria: Option<&Value>,
     gs: &GenSettings,
 ) -> Result<Value, String> {
+    mark_llm_with_origin(
+        store,
+        rid,
+        verdict,
+        fact_hash,
+        evidence,
+        criteria,
+        gs,
+        crate::gen::EvidenceOrigin::CallerReported,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn mark_llm_with_origin(
+    store: &Store,
+    rid: &str,
+    verdict: &str,
+    fact_hash: Option<&str>,
+    evidence: Option<&str>,
+    criteria: Option<&Value>,
+    gs: &GenSettings,
+    origin: crate::gen::EvidenceOrigin,
+) -> Result<Value, String> {
     let rid = store.resolve_id(rid).to_owned();
     let _lock = Ledger::lock(&store.out);
     let mut ledger = Ledger::load(&store.out);
@@ -106,7 +156,7 @@ pub fn mark_llm(
         .map(|(id, _)| id.clone())
         .collect();
     if criteria.is_none() && row.test.kind == "llm" && llm.len() <= 1 {
-        return mark(store, &rid, verdict, fact_hash, evidence, None, gs);
+        return mark_with_origin(store, &rid, verdict, fact_hash, evidence, None, gs, origin);
     }
     if llm.is_empty() {
         return Err(include_str!(concat!(
@@ -189,6 +239,7 @@ pub fn mark_llm(
     for (cid, (value, observed)) in judgments {
         let test = row.tests.get_mut(&cid).unwrap();
         test.verdict = value;
+        test.evidence_origin = Some(origin.clone());
         test.last_run = now.clone();
         test.exit_code = None;
         test.evidence = observed;
@@ -196,6 +247,7 @@ pub fn mark_llm(
     }
     if row.test.kind == "llm" {
         row.verdict = verdict.into();
+        row.evidence_origin = Some(origin);
         row.last_run = now;
         row.exit_code = None;
         row.evidence = evidence.map(|e| crate::llm::truncate(e, 400));

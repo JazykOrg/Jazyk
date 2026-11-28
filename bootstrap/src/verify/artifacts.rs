@@ -371,6 +371,7 @@ async fn run_cached(
                             verdict: "none".into(),
                             code: None,
                             evidence: error,
+                            origin: None,
                         };
                         trace.event(TraceEvent::VerifyRowError {
                             requirement: bound.requirement.clone(),
@@ -384,8 +385,9 @@ async fn run_cached(
                         continue;
                     }
                 };
+                let runner_failed = run.runner_failed();
                 Observed {
-                    verdict: if run.runner_failed() {
+                    verdict: if runner_failed {
                         "none"
                     } else if run.pass {
                         "pass"
@@ -395,6 +397,7 @@ async fn run_cached(
                     .into(),
                     code: Some(run.code),
                     evidence: run.evidence,
+                    origin: (!runner_failed).then_some(crate::gen::EvidenceOrigin::EngineObserved),
                 }
             } else {
                 let package = task(store, &bound.requirement, gs)?;
@@ -437,6 +440,7 @@ async fn run_cached(
                     verdict: if pass { "pass" } else { "fail" }.into(),
                     code: None,
                     evidence: crate::llm::truncate(reply.trim(), 400),
+                    origin: Some(crate::gen::EvidenceOrigin::EngineObserved),
                 }
             };
             cache.validate_inputs()?;
@@ -534,6 +538,8 @@ struct Observed {
     verdict: String,
     code: Option<i32>,
     evidence: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    origin: Option<crate::gen::EvidenceOrigin>,
 }
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Progress {
@@ -659,13 +665,14 @@ fn imported_task_observation(
     } else if reference(&row.test) != reference(&bound.test) {
         return None;
     }
-    let (verdict, code, evidence, hash) = if let Some(id) = &bound.criterion {
+    let (verdict, code, evidence, hash, origin) = if let Some(id) = &bound.criterion {
         let test = row.tests.get(id)?;
         (
             &test.verdict,
             test.exit_code,
             test.evidence.as_ref()?,
             &test.test_hash,
+            &test.evidence_origin,
         )
     } else {
         (
@@ -673,6 +680,7 @@ fn imported_task_observation(
             row.exit_code,
             row.evidence.as_ref()?,
             &row.hashes.test,
+            &row.evidence_origin,
         )
     };
     if !evidence.starts_with(&format!("run {run_id}:"))
@@ -684,6 +692,7 @@ fn imported_task_observation(
         verdict: verdict.clone(),
         code,
         evidence: evidence.clone(),
+        origin: origin.clone(),
     })
 }
 
@@ -704,6 +713,7 @@ fn record(store: &Store, gs: &GenSettings, bound: &Bound, result: &Observed) -> 
             .get_mut(cid)
             .ok_or("Criterion binding disappeared")?;
         test.verdict = result.verdict.clone();
+        test.evidence_origin = result.origin.clone();
         test.exit_code = result.code;
         test.evidence = Some(result.evidence.clone());
         test.last_run = now.clone();
@@ -715,12 +725,14 @@ fn record(store: &Store, gs: &GenSettings, bound: &Bound, result: &Observed) -> 
         .find(|test| reference(&test.test) == reference(&row.test))
     {
         row.verdict = test.verdict.clone();
+        row.evidence_origin = test.evidence_origin.clone();
         row.exit_code = test.exit_code;
         row.evidence = test.evidence.clone();
         row.last_run = test.last_run.clone();
         row.hashes.test = test.test_hash.clone();
     } else if reference(&row.test) == reference(&bound.test) {
         row.verdict = result.verdict.clone();
+        row.evidence_origin = result.origin.clone();
         row.exit_code = result.code;
         row.evidence = Some(result.evidence.clone());
         row.last_run = now;
@@ -916,9 +928,11 @@ mod tests {
         let row = ledger.requirements.get_mut("req:shop-1").unwrap();
         for test in row.tests.values_mut() {
             test.verdict = "none".into();
+            test.evidence_origin = None;
             test.evidence = Some("old evidence".into());
         }
         row.verdict = "none".into();
+        row.evidence_origin = None;
         let sibling = serde_json::to_value(&row.tests["crit:second"]).unwrap();
         let selected = path(&gs, &row.tests["crit:first"].test.artifact);
         ledger.save(&store.out).unwrap();
@@ -936,6 +950,11 @@ mod tests {
         assert_eq!(judge.0.get(), 1);
         let ledger = Ledger::load(&store.out);
         let row = &ledger.requirements["req:shop-1"];
+        assert_eq!(
+            row.evidence_origin,
+            Some(crate::gen::EvidenceOrigin::EngineObserved)
+        );
+        assert_eq!(row.tests["crit:first"].evidence_origin, row.evidence_origin);
         assert_eq!(row.tests["crit:first"].verdict, "pass");
         assert_eq!(
             serde_json::to_value(&row.tests["crit:second"]).unwrap(),
@@ -943,6 +962,36 @@ mod tests {
         );
         assert_ne!(status_of(&store, "req:shop-1", row, &gs).0, "verified");
     }
+    #[test]
+    fn reusing_an_observation_preserves_its_explicit_origin() {
+        let _scope = crate::vfs::Scope::enter(&crate::file_tree::Snapshot::new());
+        let (store, gs) = super::super::tests::fixture(std::path::Path::new("/project/.jazyk"));
+        for origin in [None, Some(crate::gen::EvidenceOrigin::CallerReported)] {
+            let mut ledger = Ledger::load(&store.out);
+            let row = ledger.requirements.get_mut("req:shop-1").unwrap();
+            row.verdict = "pass".into();
+            row.test.run = "task:suite".into();
+            row.evidence = Some("run pretend: passed".into());
+            row.evidence_origin = origin.clone();
+            let bound = Bound {
+                set_id: None,
+                execution_dir: ".".into(),
+                requirement: "req:shop-1".into(),
+                criterion: None,
+                test: row.test.clone(),
+                artifact: row.test.artifact.clone(),
+            };
+            ledger.save(&store.out).unwrap();
+            let observation = imported_task_observation(&store, &gs, &bound, "pretend").unwrap();
+            assert_eq!(observation.origin, origin);
+            record(&store, &gs, &bound, &observation).unwrap();
+            assert_eq!(
+                Ledger::load(&store.out).requirements["req:shop-1"].evidence_origin,
+                origin
+            );
+        }
+    }
+
     #[test]
     fn unbound_selection_fails_before_build_or_model() {
         let _scope = crate::vfs::Scope::enter(&crate::file_tree::Snapshot::new());
@@ -1031,11 +1080,13 @@ mod tests {
                 crate::vfs::write(&dest, bytes).unwrap();
                 test.test_hash = hash_file(&dest);
                 test.verdict = "none".into();
+                test.evidence_origin = None;
             }
             row.test = row.tests["crit:first"].test.clone();
             row.hashes.test = row.tests["crit:first"].test_hash.clone();
             row.hashes.files = crate::gen::hash_implementing(&store.out, &gs, &row.files);
             row.verdict = "none".into();
+            row.evidence_origin = None;
             ledger.save(&store.out).unwrap();
             store.save_for_test();
             projects.push(project);
@@ -1207,6 +1258,7 @@ mod tests {
             .into();
             test.criterion_hash = hash_hex(&store.graph.criteria[cid].statement);
             test.verdict = "none".into();
+            test.evidence_origin = None;
             test.evidence = None;
             crate::vfs::write(
                 gs.deliverable.join(&test.test.artifact),
@@ -1218,6 +1270,7 @@ mod tests {
         row.test = row.tests["crit:first"].test.clone();
         row.hashes.test = row.tests["crit:first"].test_hash.clone();
         row.verdict = "none".into();
+        row.evidence_origin = None;
         let old = row.hashes.files.clone();
         let paths = row
             .tests
@@ -1305,9 +1358,11 @@ mod tests {
             let row = ledger.requirements.get_mut("req:shop-1").unwrap();
             for test in row.tests.values_mut() {
                 test.verdict = "none".into();
+                test.evidence_origin = None;
                 test.evidence = None;
             }
             row.verdict = "none".into();
+            row.evidence_origin = None;
             let paths = row
                 .tests
                 .values()

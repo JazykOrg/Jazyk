@@ -515,6 +515,7 @@ pub(crate) fn record_binding(
                     verdict: v.to_string(),
                     last_run: Some(crate::verify::now_iso()),
                     exit_code: None,
+                    evidence_origin: None,
                     evidence: entry["evidence"]
                         .as_str()
                         .map(|e| crate::llm::truncate(e, 400).to_string()),
@@ -702,11 +703,24 @@ pub(crate) fn record_binding(
         verdict: verdict.into(),
         last_run: Some(crate::verify::now_iso()),
         exit_code: None,
+        evidence_origin: None,
         evidence: evidence.map(|e| crate::llm::truncate(e, 400).to_string()),
     };
     let input_digest = test_run
         .map(|id| receipt::apply(gs, &mut row, id, headline_supplied))
         .transpose()?;
+    let origin = match test_run.zip(input_digest.as_ref()) {
+        Some((id, digest)) => crate::gen::EvidenceOrigin::RuntimeSealed {
+            run_id: id.into(),
+            input_digest: digest.clone(),
+        },
+        None => crate::gen::EvidenceOrigin::CallerReported,
+    };
+    row.evidence_origin = Some(origin.clone());
+    for criterion in row.tests.values_mut() {
+        criterion.evidence_origin = Some(origin.clone());
+    }
+    let provenance = row.evidence_provenance();
     ledger.requirements.insert(rid.clone(), row);
     // The row lands over an open error diagnostic or not; either way the ledger says
     // which (docs/consumers/gen.md#rows-recorded-over-an-open-contradiction).
@@ -732,6 +746,7 @@ pub(crate) fn record_binding(
         crate::verify::status_of(store, &rid, ledger.requirements.get(&rid).unwrap(), gs);
     let mut reply = json!({
         "recorded": rid,
+        "evidenceProvenance": provenance,
         "verdict": verdict,
         "status": status,
         "reason": reason,

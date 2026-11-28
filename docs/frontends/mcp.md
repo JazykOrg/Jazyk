@@ -813,6 +813,23 @@ worker's responsibility. Bindings without `testRunId` keep the existing
 external evidence contract. The caller is responsible for running the
 declared test and reporting a verdict for the current files.
 
+Binding replies and `verification_tasks(filter: "all")` expose
+`evidenceProvenance` for the headline and each criterion. Each entry
+reports its `kind`:
+
+- `runtime-sealed` identifies a validated binding receipt with `runId`
+  and `inputDigest`.
+- `caller-reported` identifies a verdict supplied by a tool caller.
+- `engine-observed` identifies a verdict produced by Jazyk's verification
+  or task report import under its existing execution contract.
+- `untracked` indicates no persisted origin for the verdict, including
+  older rows.
+
+Jazyk records the origin when it replaces a verdict and clears the origin
+when it discards that verdict. It carries the origin with a verdict kept
+across an unchanged binding. Evidence text and selectors do not determine
+origin. Verdict freshness and `verified` retain their existing rules.
+
 Verification: `run_tests` executes recorded programmatic tests (the build first, then
 the commands) and records verdicts as a side effect. `llm` rows go through
 `begin_verification` for the criteria and `record_verdict` for the judgment.

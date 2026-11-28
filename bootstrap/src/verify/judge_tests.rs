@@ -87,6 +87,7 @@ fn task_reports_update_each_criterion_without_refreshing_its_statement() {
     let row = ledger.requirements.get_mut("req:shop-1").unwrap();
     row.test.run = "task:check".into();
     let name = row.test.name.clone();
+    row.evidence_origin = Some(crate::gen::EvidenceOrigin::CallerReported);
     for (id, selector) in [
         ("c:pass", name.as_str()),
         ("c:skip", "skipped"),
@@ -111,6 +112,7 @@ fn task_reports_update_each_criterion_without_refreshing_its_statement() {
                 verdict: "pass".into(),
                 last_run: None,
                 exit_code: None,
+                evidence_origin: Some(crate::gen::EvidenceOrigin::CallerReported),
                 evidence: None,
             },
         );
@@ -124,6 +126,13 @@ fn task_reports_update_each_criterion_without_refreshing_its_statement() {
     crate::task_runtime::import_evidence(&store, &gs, &task, &result, "first");
     let ledger = Ledger::load(out);
     let row = &ledger.requirements["req:shop-1"];
+    assert_eq!(
+        row.evidence_origin,
+        Some(crate::gen::EvidenceOrigin::EngineObserved)
+    );
+    assert_eq!(row.tests["c:pass"].evidence_origin, row.evidence_origin);
+    assert!(row.tests["c:skip"].evidence_origin.is_none());
+    assert!(row.tests["c:missing"].evidence_origin.is_none());
     assert_eq!(row.verdict, "pass");
     assert_eq!(row.tests["c:skip"].verdict, "none");
     assert_eq!(row.tests["c:missing"].verdict, "none");
@@ -210,6 +219,14 @@ fn llm_criteria_are_packaged_and_recorded_independently_and_atomically() {
         "failing"
     );
     let split_row = Ledger::load(out).requirements["req:shop-1"].clone();
+    assert_eq!(
+        split_row.evidence_origin,
+        Some(crate::gen::EvidenceOrigin::CallerReported)
+    );
+    assert!(split_row
+        .tests
+        .values()
+        .all(|test| test.evidence_origin == split_row.evidence_origin));
     assert_eq!(split_row.tests["crit:first"].verdict, "pass");
     assert_eq!(split_row.tests["crit:second"].verdict, "fail");
     let green = criterion_judgments(&store, ["pass", "pass"]);
@@ -383,6 +400,14 @@ fn built_in_verifier_judges_every_llm_criterion_and_handles_inconclusive_output(
     let row = Ledger::load(out).requirements["req:shop-1"].clone();
     assert_eq!(row.tests["crit:first"].verdict, "pass");
     assert_eq!(row.tests["crit:second"].verdict, "fail");
+    assert_eq!(
+        row.evidence_origin,
+        Some(crate::gen::EvidenceOrigin::EngineObserved)
+    );
+    assert!(row
+        .tests
+        .values()
+        .all(|test| test.evidence_origin == row.evidence_origin));
     // A lost command reply reuses its completed result and counters. No
     // criterion judgment is admitted a second time under the same execution.
     let no_calls = Answers(RefCell::new(Default::default()));
@@ -396,7 +421,10 @@ fn built_in_verifier_judges_every_llm_criterion_and_handles_inconclusive_output(
     assert!(Ledger::load(out).requirements["req:shop-1"]
         .tests
         .values()
-        .all(|t| t.verdict == "none"));
+        .all(|t| t.verdict == "none" && t.evidence_origin.is_none()));
+    assert!(Ledger::load(out).requirements["req:shop-1"]
+        .evidence_origin
+        .is_none());
 }
 
 #[test]

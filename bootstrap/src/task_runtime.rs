@@ -2085,6 +2085,7 @@ pub fn import_evidence(
         {
             let (verdict, observed) = case_verdict(result, &test.test.name);
             test.verdict = verdict.into();
+            test.evidence_origin = crate::gen::EvidenceOrigin::EngineObserved.for_verdict(verdict);
             test.last_run = Some(crate::verify::now_iso());
             test.exit_code = result["exit_code"].as_i64().map(|n| n as i32);
             test.evidence = Some(format!("run {run_id}: {observed}"));
@@ -2096,6 +2097,7 @@ pub fn import_evidence(
         if row.test.kind == "programmatic" && row.test.run == reference {
             let (verdict, observed) = case_verdict(result, &row.test.name);
             row.verdict = verdict.into();
+            row.evidence_origin = crate::gen::EvidenceOrigin::EngineObserved.for_verdict(verdict);
             row.evidence = Some(format!("run {run_id}: {observed}"));
             row.last_run = Some(crate::verify::now_iso());
             row.exit_code = result["exit_code"].as_i64().map(|n| n as i32);

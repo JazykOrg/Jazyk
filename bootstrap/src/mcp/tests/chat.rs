@@ -1610,6 +1610,17 @@ reports = ["report.xml"]
     for (side, row) in [("right", 1), ("left", 0)] {
         let recorded = call("record_binding", evidence(side, row, "current"));
         assert_eq!(recorded["status"], "verified", "{recorded}");
+        let provenance = &recorded["evidenceProvenance"];
+        assert_eq!(provenance["headline"]["kind"], "runtime-sealed");
+        assert_eq!(provenance["headline"]["runId"], "current");
+        assert_eq!(
+            provenance["headline"]["inputDigest"],
+            recorded["inputDigest"]
+        );
+        assert_eq!(
+            provenance["criteria"][format!("crit:{side}")],
+            provenance["headline"]
+        );
         assert_eq!(recorded["testRunId"], "current");
         assert_eq!(recorded["inputDigest"].as_str().unwrap().len(), 64);
     }
@@ -1624,6 +1635,47 @@ reports = ["report.xml"]
         .as_ref()
         .unwrap()
         .starts_with("run current:"));
+    let all = || {
+        call(
+            "verification_tasks",
+            json!({"filter":"all","entity":"ent:service"}),
+        )
+    };
+    let observed = all();
+    assert!(observed["tasks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|row| row["status"] == "verified"
+            && row["evidenceProvenance"]["headline"]["kind"] == "runtime-sealed"));
+    // A caller can supply the same selector and convincing-looking evidence text.
+    // The overwrite is still an external observation, and its sibling is intact.
+    let mut reported = evidence("left", 0, "current");
+    let args = reported.as_object_mut().unwrap();
+    args.remove("testRunId");
+    args.remove("bindingFence");
+    reported["evidence"] = json!("run current: passed");
+    reported["tests"][0]["evidence"] = json!("run current: passed");
+    let recorded = call("record_binding", reported);
+    assert_eq!(recorded["status"], "verified", "{recorded}");
+    assert_eq!(
+        recorded["evidenceProvenance"]["headline"]["kind"],
+        "caller-reported"
+    );
+    let observed = all();
+    let rows = observed["tasks"].as_array().unwrap();
+    for (id, criterion, expected) in [
+        ("req:left", "crit:left", "caller-reported"),
+        ("req:right", "crit:right", "runtime-sealed"),
+    ] {
+        let row = rows.iter().find(|row| row["requirement"] == id).unwrap();
+        assert_eq!(row["status"], "verified");
+        assert_eq!(row["evidenceProvenance"]["headline"]["kind"], expected);
+        assert_eq!(
+            row["evidenceProvenance"]["criteria"][criterion]["kind"],
+            expected
+        );
+    }
     crate::vfs::remove_dir_all(&dir).ok();
 }
 

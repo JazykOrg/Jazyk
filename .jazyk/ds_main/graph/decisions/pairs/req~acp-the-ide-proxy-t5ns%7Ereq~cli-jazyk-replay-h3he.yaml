@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-ide-proxy-t5ns~req:cli-jazyk-replay-h3he
+verdict: consistent
+statements:
+  req:acp-the-ide-proxy-t5ns: 0421d720fae7cb0e
+  req:cli-jazyk-replay-h3he: 63cb36d4cfde776a

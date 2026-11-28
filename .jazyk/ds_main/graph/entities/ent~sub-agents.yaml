@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:sub-agents
 name: Sub-agents
+not_about:
+- req:subagents-52ay
 definition: A Jazyk sub-agent runs its own conversation beside its parent and delivers its final reply back to the parent.
 parent: ent:embedded-agent-runtime
 mentions:

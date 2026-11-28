@@ -7,6 +7,7 @@ entities:
 - ent:session
 - ent:gui
 - ent:compiler
+- ent:sub-agents
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/sessions

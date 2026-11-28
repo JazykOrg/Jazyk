@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-pv1m
 statement: Graph mode defaults to retrieval. With --write, graph, view and runtime operations are served without the compile lifecycle and each graph write commits a changeset and its change records.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 - ent:change-records
 sources:
 - doc: docs/frontends/mcp.md

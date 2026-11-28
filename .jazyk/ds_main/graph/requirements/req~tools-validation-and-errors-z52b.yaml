@@ -3,7 +3,7 @@
 id: req:tools-validation-and-errors-z52b
 statement: Repeated, budget, handle and proposal errors preserve state and give scoped repair guidance.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

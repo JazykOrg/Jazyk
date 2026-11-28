@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-dtcz
 statement: A mutating MCP reply previews newly opened goals and re-renders the condensed status block.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

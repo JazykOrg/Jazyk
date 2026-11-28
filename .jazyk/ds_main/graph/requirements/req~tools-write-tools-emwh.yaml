@@ -3,7 +3,7 @@
 id: req:tools-write-tools-emwh
 statement: Requirement edges are directional and limited to named entities, with optional type and multiplicity. Transition subject must be one of those entities.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

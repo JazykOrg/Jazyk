@@ -3,7 +3,7 @@
 id: req:tools-generation-tools-d7jm
 statement: Generation reads graph and ledger without authoring graph facts. Opted-in profiles serve deliverable-contained file operations, rejecting paths that escape after symlink resolution and reporting root-prefix normalization.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

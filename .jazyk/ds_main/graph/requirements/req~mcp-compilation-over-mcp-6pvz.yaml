@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-6pvz
 statement: Ordinary reconcile-section openings include change and pendingReevaluation, the flagged IDs among the goal’s own staleAnchors. A flagged quote may already locate and an empty array means none are flagged for that goal.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

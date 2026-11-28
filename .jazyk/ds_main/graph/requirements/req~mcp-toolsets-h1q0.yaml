@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-h1q0
 statement: Reads maintain context per open batch and mutation replies carry its condensed status. Tool result text is pretty-printed JSON.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

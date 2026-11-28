@@ -3,7 +3,7 @@
 id: req:mcp-transcripts-zfc8
 statement: Each MCP serving writes a JSON-lines transcript under the set trace directory. The transcript opens before client identification and uses the launch timestamp and process ID.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/transcripts

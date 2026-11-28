@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-qv9j
 statement: When an inline limit omits a skill, `load_skill` delivers its content before delivery is recorded.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

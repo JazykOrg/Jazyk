@@ -3,7 +3,7 @@
 id: req:tools-conversational-repairs-zsye
 statement: Chat criterion edits validate existing criterion fields, retain evidence links, and require a change. With an open compiler batch they stage, otherwise they commit directly.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

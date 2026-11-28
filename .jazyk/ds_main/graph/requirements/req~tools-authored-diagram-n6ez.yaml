@@ -3,7 +3,7 @@
 id: req:tools-authored-diagram-n6ez
 statement: Human view edit or suppression may record explicit decree, source quotation uses upsert_view, and model suppressions cite area evidence and reasoning.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

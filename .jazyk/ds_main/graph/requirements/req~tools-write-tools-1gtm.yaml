@@ -3,7 +3,7 @@
 id: req:tools-write-tools-1gtm
 statement: Place anchors only for current proposals. Exact source updates and dependent mention moves preserve identity, while explicit reevaluation or an unlocated quote reopens stale anchor ingestion.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

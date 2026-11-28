@@ -3,7 +3,7 @@
 id: req:tools-chat-tools-mx09
 statement: edit_fact updates one authored field. A quote edit uses approved replacement prose and exact source selection. Graph-only judgment needs derived provenance or an explicit human decision and opens ratification.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

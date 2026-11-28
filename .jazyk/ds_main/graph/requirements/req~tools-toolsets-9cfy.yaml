@@ -3,7 +3,7 @@
 id: req:tools-toolsets-9cfy
 statement: Compiler goal kinds receive only their specified criteria, pair, entity, retrace, conformance or ledger operations. Human ratification and answer use user-facing paths.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

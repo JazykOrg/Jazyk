@@ -3,7 +3,7 @@
 id: req:mcp-watching-edits-ghgn
 statement: Native serving watches selected project document and source files and the project configuration. Fingerprints use size and modification time and ignore irrelevant events and compiler output.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop/watching-edits

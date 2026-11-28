@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-z8h0
 statement: Verification runs recorded programmatic test commands after the build and records verdicts. LLM rows gather criteria through begin_verification and record the judgment through record_verdict.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

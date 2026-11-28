@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-t7at
 statement: The per-session MCP HTTP endpoint refuses GET and DELETE with 405 and uses neither server-initiated streams nor a session ID header.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

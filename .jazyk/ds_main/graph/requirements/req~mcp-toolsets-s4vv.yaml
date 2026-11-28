@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-s4vv
 statement: Matcher repair authorizes only the matcher change. File path, document and entity ownership restrictions remain, and read-only, graph, verify and runtime modes do not gain matcher writes.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

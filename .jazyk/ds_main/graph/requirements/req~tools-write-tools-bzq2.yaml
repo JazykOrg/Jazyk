@@ -3,7 +3,7 @@
 id: req:tools-write-tools-bzq2
 statement: Criterion upsert keys normalized observation within owning requirement and validates kind, quote or derived provenance, and genuine observation distinct from requirement restatement.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

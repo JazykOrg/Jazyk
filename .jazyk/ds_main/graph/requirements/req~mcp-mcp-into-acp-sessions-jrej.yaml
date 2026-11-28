@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-jrej
 statement: An ephemeral MCP serving belongs to one worker, does not register separately, and retains staging at EOF. Explicit done commits behind completion gates.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

@@ -3,7 +3,7 @@
 id: req:tools-verification-tools-erpw
 statement: Verification package carries current requirement, quote, fact hash, implementation files and test evidence needs. Shared tasks use per-case evidence; mixed criteria expose both programmatic and LLM guidance.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

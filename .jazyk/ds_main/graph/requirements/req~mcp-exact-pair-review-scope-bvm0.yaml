@@ -3,7 +3,7 @@
 id: req:mcp-exact-pair-review-scope-bvm0
 statement: An otherwise valid exact selection that fails fit reports scope-does-not-fit for every selected ID. The client chooses a smaller explicit scope.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 - ent:compile-goal
 sources:
 - doc: docs/frontends/mcp.md

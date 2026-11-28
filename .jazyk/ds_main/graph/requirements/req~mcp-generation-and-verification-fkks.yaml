@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-fkks
 statement: Binding packages contain the requirement statement and quote. A ledger without a medium yields a medium note and requires recording the selected medium before writes.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:binding
 sources:
 - doc: docs/frontends/mcp.md

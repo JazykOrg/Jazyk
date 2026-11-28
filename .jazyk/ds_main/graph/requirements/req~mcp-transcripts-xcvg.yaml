@@ -3,7 +3,7 @@
 id: req:mcp-transcripts-xcvg
 statement: MCP transcripts record calls and outcomes with condensed payloads and label them by open batch or serving, using the compiler trace event format.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/transcripts

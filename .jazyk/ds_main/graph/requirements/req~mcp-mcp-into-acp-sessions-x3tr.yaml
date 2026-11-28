@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-x3tr
 statement: Edit-sink delegates prose and settings writes to a listening parent process, with ordinary disk writes when no listener is available.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

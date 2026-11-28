@@ -3,7 +3,7 @@
 id: req:tools-read-tools-xf6n
 statement: unload removes loaded items and their handles and frees budget. graph_status renders full status while mutation replies carry condensed status.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

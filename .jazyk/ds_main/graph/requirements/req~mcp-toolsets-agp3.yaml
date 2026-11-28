@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-agp3
 statement: A matcher repair applies to subsequent file, ledger and board calls. Checkpoints track the new hash and recover owned repairs while rejecting unrelated configuration changes.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

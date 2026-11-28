@@ -3,7 +3,7 @@
 id: req:mcp-reaching-each-agent-74ex
 statement: After launching an IDE, Jazyk’s setup summary describes how to reach each configured agent.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup/reaching-each-agent

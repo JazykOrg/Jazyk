@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-gg8v
 statement: The compilation session closes using the done tool named by its prompt.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

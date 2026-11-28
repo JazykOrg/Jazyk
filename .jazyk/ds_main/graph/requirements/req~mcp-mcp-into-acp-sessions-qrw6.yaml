@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-qrw6
 statement: MCP initialization explains served workflows and the precedence of active tool instructions.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

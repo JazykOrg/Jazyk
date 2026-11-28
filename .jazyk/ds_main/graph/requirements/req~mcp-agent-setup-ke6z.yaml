@@ -3,7 +3,7 @@
 id: req:mcp-agent-setup-ke6z
 statement: The registration uses jazyk on PATH when it resolves to this binary and an absolute path otherwise, warning that relocation invalidates the entry.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup

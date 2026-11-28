@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-4y97
 statement: Jazyk supplies each ACP worker with one MCP server configured for its batch’s toolsets. Worker flags use the run or batch context, and all-tools is available standalone.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 - ent:jazyk
 sources:
 - doc: docs/frontends/mcp.md

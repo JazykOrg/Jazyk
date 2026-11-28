@@ -3,7 +3,7 @@
 id: req:mcp-workflow-skills-x7a5
 statement: Except in the dedicated task runtime, the MCP workflow skill catalog and skill reads expose shared built-in workflow instructions without opening work or changing state.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/workflow-skills

@@ -3,7 +3,7 @@
 id: req:tools-conversational-graph-edits-rzk2
 statement: Graph-only authored entity or requirement edits choose derived evidence or explicit human decree, both with ratification. A quoted fact and accepted note can instead take the dual-write path.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

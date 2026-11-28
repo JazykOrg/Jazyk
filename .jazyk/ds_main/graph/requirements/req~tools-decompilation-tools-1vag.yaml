@@ -3,7 +3,7 @@
 id: req:tools-decompilation-tools-1vag
 statement: Decompilation runs outside graph goal writes, using released scope inventory and draft context with test evidence and lint constraints.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 - ent:decompilation
 sources:

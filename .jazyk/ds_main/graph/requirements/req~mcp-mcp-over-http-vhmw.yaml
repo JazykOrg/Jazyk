@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-vhmw
 statement: Failure to bind the worker HTTP listener prevents session start and records a retryable or failed session. Successful setup records the HTTP address in trace. Client connection failures appear in agent updates.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

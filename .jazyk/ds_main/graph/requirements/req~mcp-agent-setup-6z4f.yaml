@@ -3,7 +3,7 @@
 id: req:mcp-agent-setup-6z4f
 statement: Agent setup row `cline` detects Cline through the `saoudrizwan.claude-dev` extension and uses guided step at the MCP Servers icon, Configure, Configure MCP Servers, paste the JSON.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup

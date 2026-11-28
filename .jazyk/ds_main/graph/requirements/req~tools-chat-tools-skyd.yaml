@@ -3,7 +3,7 @@
 id: req:tools-chat-tools-skyd
 statement: Chat revision replaces one selected prose sentence and source quote atomically and updates the requirement statement when supplied. Select by section across multiple sources, and by exact quote when several share that section. Preserve other sources, absorb updated document hashes, and show the current section when the selected quote is stale.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

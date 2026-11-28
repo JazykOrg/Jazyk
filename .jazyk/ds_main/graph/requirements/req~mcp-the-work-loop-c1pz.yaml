@@ -3,7 +3,7 @@
 id: req:mcp-the-work-loop-c1pz
 statement: The MCP tool catalog exposes its lifecycle before a claim and the applicable batch toolset afterward. Native, ACP and browser runners refresh it before model steps, and external clients can refresh it after batch changes.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop

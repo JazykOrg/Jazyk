@@ -3,7 +3,7 @@
 id: req:tools-write-tools-58tg
 statement: Entity edits preserve ID, support alias repairs and parent removal, and apply per-name attribute upserts. Containment gate checks parent validity; the deterministic check judges composition consistency.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

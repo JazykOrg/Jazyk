@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-xpk7
 statement: Each worker HTTP serving uses an OS-generated bearer token. Missing or incorrect credentials receive 401 before tool dispatch, with a refusal note in the transcript.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

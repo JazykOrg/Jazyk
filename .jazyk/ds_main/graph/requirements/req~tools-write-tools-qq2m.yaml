@@ -3,7 +3,7 @@
 id: req:tools-write-tools-qq2m
 statement: upsert_entity keeps natural key name, scope and supplied parent, requires quote or derived provenance, validates containment and attributes, and rejects near-duplicate or invalid names unless explicitly justified.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

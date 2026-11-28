@@ -3,7 +3,7 @@
 id: req:mcp-the-work-loop-60bs
 statement: A cancelled await_changes or closed input ends the wait without a response to a cancelled call. An ordinary wake reports edits, staleness, board and diagnostic counts, pending ledger work and gating modes.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop

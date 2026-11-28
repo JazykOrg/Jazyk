@@ -3,7 +3,7 @@
 id: req:tools-conversational-graph-edits-ngkj
 statement: Authorized writable chat can commit individual graph edits without opening a compiler batch or requiring a release. Reviews stay read-only and graph edits search before creation.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

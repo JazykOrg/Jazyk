@@ -3,7 +3,7 @@
 id: req:mcp-agent-setup-t1t2
 statement: Agent setup row `droid` detects Factory Droid through `droid` on `PATH` and uses project file at `.factory/mcp.json`.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup

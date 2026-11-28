@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-7r8c
 statement: The default `goals` reply reports board counts, full details of the first six scheduled batches, and id, locality and kind counts for additional batches.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

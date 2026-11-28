@@ -3,7 +3,7 @@
 id: req:mcp-recoverable-changesets-3m3q
 statement: An overlapping staged mutation succeeds with a warning identifying other open work and explaining subsequent field conflicts.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/recoverable-changesets

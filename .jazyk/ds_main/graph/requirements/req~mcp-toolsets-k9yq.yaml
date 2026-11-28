@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-k9yq
 statement: A matcher repair by an owned worker requires its current attempt token. A replacement worker uses a different token, and the config lock and baseHash protect replacement.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

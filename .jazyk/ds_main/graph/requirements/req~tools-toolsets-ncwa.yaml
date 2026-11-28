@@ -3,7 +3,7 @@
 id: req:tools-toolsets-ncwa
 statement: A session receives the union of its goal-kind tools plus shared read, goal, feedback and spend operations.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

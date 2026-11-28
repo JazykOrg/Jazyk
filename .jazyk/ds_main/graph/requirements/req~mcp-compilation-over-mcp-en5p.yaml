@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-en5p
 statement: A scheduled batch ID combines board generation and index and does not reserve that packing. Concurrent opens or closes can change the goals it names in the same generation. Commits advance the generation used for newly scheduled IDs.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

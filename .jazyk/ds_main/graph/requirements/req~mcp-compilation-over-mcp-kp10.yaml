@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-kp10
 statement: Full `goals` replies provide identity, change evidence, cause, state, hints, readiness, release gating, open workers and any parked reason for each goal.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

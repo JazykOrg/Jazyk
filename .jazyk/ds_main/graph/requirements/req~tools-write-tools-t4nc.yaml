@@ -3,7 +3,7 @@
 id: req:tools-write-tools-t4nc
 statement: Diagnostic reports use classified rules and natural keys. Bounded prompt options are validated and surface as blocked answer work. Staged findings are readable and resolvable within the session, and prompt updates can see them on servings that expose that tool.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 - ent:diagnostic
 sources:

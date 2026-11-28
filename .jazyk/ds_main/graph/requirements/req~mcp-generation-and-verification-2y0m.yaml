@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-2y0m
 statement: A successful record clears ledger ownership, while a refusal preserves it for repair. Re-editing a recorded entity starts with begin_generation and a pinned worker retains its ownership scope.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

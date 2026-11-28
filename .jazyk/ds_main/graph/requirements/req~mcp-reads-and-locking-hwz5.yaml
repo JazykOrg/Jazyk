@@ -3,7 +3,7 @@
 id: req:mcp-reads-and-locking-hwz5
 statement: Graph readers retry the load if the generation changes. Graph snapshot reads use no graph write lock.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/reads-and-locking

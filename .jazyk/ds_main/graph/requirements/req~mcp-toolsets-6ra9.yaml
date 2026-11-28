@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-6ra9
 statement: Conversational dual writes update prose and graph together. Browser MCP chat omits binding, generation and verification lifecycles that require file and shell tools.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 - ent:binding
 sources:
 - doc: docs/frontends/mcp.md

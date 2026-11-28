@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-twfp
 statement: An owned generation batch delivers the complete generation contract in its opening prompt. Later begin calls retain current entity, facts, manifest and task data.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

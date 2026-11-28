@@ -3,7 +3,7 @@
 id: req:mcp-reaching-each-agent-6s2e
 statement: 'The setup summary directs `zed` to the Agent panel settings, MCP servers: jazyk.'
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup/reaching-each-agent

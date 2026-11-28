@@ -1,0 +1,25 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:mcp-read-tools
+name: MCP read tools
+definition: MCP read tools retrieve scoped graph and input evidence without staging graph mutations.
+parent: ent:mcp-server
+provenance:
+  derived:
+    from:
+    - ent:mcp-server
+    - req:tools-asset-links-5bsn
+    - req:tools-asset-links-pg2h
+    - req:tools-asset-links-yhg7
+    - req:tools-input-classification-9k6d
+    - req:tools-input-classification-sg33
+    - req:tools-read-tools-9k50
+    - req:tools-read-tools-dbf1
+    - req:tools-read-tools-dv94
+    - req:tools-read-tools-p4jj
+    - req:tools-read-tools-pv9r
+    - req:tools-read-tools-qtad
+    - req:tools-read-tools-sjja
+    - req:tools-read-tools-we63
+    - req:tools-read-tools-xf6n
+    reasoning: MCP read tools retrieve scoped graph and input evidence without staging graph mutations. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles.

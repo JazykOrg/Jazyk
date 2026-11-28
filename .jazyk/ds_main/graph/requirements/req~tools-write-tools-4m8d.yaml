@@ -3,7 +3,7 @@
 id: req:tools-write-tools-4m8d
 statement: Staging validates mutations, previews newly derived goals, and refreshes context status. A refused write leaves no partial operations.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

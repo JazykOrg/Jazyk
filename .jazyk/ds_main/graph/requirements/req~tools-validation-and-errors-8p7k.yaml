@@ -3,7 +3,7 @@
 id: req:tools-validation-and-errors-8p7k
 statement: File write bytes and replacement guards remain literal. Empty payload can delete a matched slice; empty guards cannot permit overwrite. Replacement uses explicit or last-returned expected hash.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/validation-and-errors

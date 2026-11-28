@@ -3,7 +3,7 @@
 id: req:mcp-agent-setup-q98f
 statement: Agent setup uses a global file only when no project file applies. The user is asked before writing and sees its location. A global MCP entry can serve each project.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup

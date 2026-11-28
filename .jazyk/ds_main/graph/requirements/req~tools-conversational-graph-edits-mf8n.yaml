@@ -3,7 +3,7 @@
 id: req:tools-conversational-graph-edits-mf8n
 statement: Conversational graph edits preserve provenance, reference, quote, containment, byte hash, budgets and concurrency gates. Derived data and pending work recompute; the edit launches no additional workflow.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

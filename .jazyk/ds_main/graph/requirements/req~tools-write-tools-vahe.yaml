@@ -3,7 +3,7 @@
 id: req:tools-write-tools-vahe
 statement: Requirement creation mints IDs, requires one quote or derivation, and resolves its natural key using normalized wording and provenance scope across committed and staged facts.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

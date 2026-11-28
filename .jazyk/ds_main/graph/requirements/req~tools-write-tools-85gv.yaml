@@ -3,7 +3,7 @@
 id: req:tools-write-tools-85gv
 statement: Requirement revisions keep identity and replace supplied fields as units. New provenance requires section and exact quote; graph-only updates preserve sources. Abstraction swaps only the targeted entity.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-9q56
 statement: Goal claims include justification and optional evidence. The serving checks claims during staging and at commit, returns the named gate for a refusal, and accepts a reasoned failure.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

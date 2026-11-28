@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-e8d2
 statement: MCP write calls stage changes in the selected batch and apply the same locality and mutation gates as compiler sessions.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

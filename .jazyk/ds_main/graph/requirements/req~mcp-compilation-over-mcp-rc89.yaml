@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-rc89
 statement: A successful done reply identifies the next ready batch and explains any new human ratification goals. Opened goals and the suggested next batch can share a board snapshot, and a subsequent claim checks the current board.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

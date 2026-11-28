@@ -3,7 +3,7 @@
 id: req:tools-read-tools-we63
 statement: Entity/view search is deterministic, ranking name normalization and aliases before overlap. Supports multiple ordered queries, up to eight results each, and empty-hit inventories with kind-appropriate next steps including staged nodes.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

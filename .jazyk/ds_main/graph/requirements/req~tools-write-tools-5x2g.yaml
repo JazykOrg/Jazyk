@@ -3,7 +3,7 @@
 id: req:tools-write-tools-5x2g
 statement: Coverage is scoped to the owner section; non-normative requires evidence and cannot contradict extraction. Covered prose accepts quoted requirement or criterion. Code blocks are owned by their parent while source diagrams retain their reference and goal.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:tools-grouping-tools-ehak
 statement: Grouping tools support abstraction by staging graph-level changesets with member-derived provenance.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 - ent:grouping
 sources:

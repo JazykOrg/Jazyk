@@ -3,7 +3,7 @@
 id: req:tools-validation-and-errors-7sdd
 statement: Validation failures name violated rules and actionable repairs. Empty optional filler counts as omitted.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

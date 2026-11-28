@@ -3,7 +3,7 @@
 id: req:tools-validation-and-errors-s225
 statement: Ledger recording keeps row-conflict guards. Graph done reports rebase overwrites, while lock contention, scoped completion and wrong-toolset refusals identify retry or ownership paths.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-cvr7
 statement: '`generation_tasks` annotates stale rows, with generation goals returning after `run_tests` re-baselines them. An empty list makes no deliverable existence assertion.'
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

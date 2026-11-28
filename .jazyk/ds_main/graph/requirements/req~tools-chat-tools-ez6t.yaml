@@ -3,7 +3,7 @@
 id: req:tools-chat-tools-ez6t
 statement: Chat carries conversational editing and release approval tools beyond compiler batch writes.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:acp-agent
 sources:
 - doc: docs/compiler/tools.md

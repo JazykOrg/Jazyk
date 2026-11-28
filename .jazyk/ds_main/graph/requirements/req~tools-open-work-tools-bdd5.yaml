@@ -3,7 +3,7 @@
 id: req:tools-open-work-tools-bdd5
 statement: Unstage retracts complete atomic calls and rejects broken staging dependencies; repeat goal claims after validation. Same-owner resume needs its private token. Adoption rotates token and epoch.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

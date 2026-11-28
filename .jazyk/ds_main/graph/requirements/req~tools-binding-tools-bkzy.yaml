@@ -3,7 +3,7 @@
 id: req:tools-binding-tools-bkzy
 statement: Binding builds requirement-ledger records without graph mutation. binding_tasks groups pending requirements by entity and deterministic reason.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:requirement
 - ent:binding
 sources:

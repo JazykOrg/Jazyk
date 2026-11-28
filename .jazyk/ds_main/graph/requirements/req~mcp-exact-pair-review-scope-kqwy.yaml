@@ -3,7 +3,7 @@
 id: req:mcp-exact-pair-review-scope-kqwy
 statement: An invalid exact preview opens no work. Per-entry mismatches carry machine-readable reasons. A partial preview returns replayable validScope and deduplicated endpoint evidence only if the eligible entries together fit one scheduler batch and initial context including loaded context, skills and endpoint evidence. Otherwise it returns empty validScope and eligibleScope IDs and fingerprints, with scope-does-not-fit at the original indices alongside original mismatches in request order. Endpoint evidence is omitted for non-fitting and all-invalid previews. A client explicitly chooses a smaller eligible subset. Opening revalidates readiness, fingerprints and fit, and per-entry opening mismatches retain individually valid entries. Stale entries need a fresh preview.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 - ent:compile-goal
 - ent:scheduler
 sources:

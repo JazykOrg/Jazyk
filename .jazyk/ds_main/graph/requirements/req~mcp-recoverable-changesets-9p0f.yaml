@@ -3,7 +3,7 @@
 id: req:mcp-recoverable-changesets-9p0f
 statement: Initialize accepts optional conversation identity fields for attribution in durable work records without granting permissions.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/recoverable-changesets

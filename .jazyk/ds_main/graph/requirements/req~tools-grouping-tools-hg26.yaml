@@ -3,7 +3,7 @@
 id: req:tools-grouping-tools-hg26
 statement: Group creates one derived parent for at least two resolved siblings sharing scope and parent. It validates vocabulary, explanatory fields and near-duplicate names, and returns the new ID plus moved members.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

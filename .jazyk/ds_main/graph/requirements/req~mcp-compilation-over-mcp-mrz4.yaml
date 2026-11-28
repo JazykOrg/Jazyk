@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-mrz4
 statement: Abandoning an MCP batch explicitly discards its staged work and retains a receipt. A process death preserves staged work for resume or adoption.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

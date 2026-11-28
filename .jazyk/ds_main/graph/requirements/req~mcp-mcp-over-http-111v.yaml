@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-111v
 statement: MCP HTTP closure first closes the ACP session, then stops the listener, retains staged work and finishes the transcript.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

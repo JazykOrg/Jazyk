@@ -3,7 +3,7 @@
 id: req:tools-grouping-tools-c65n
 statement: Dissolve a committed derived grouping only if it has no mentions. Reparent its children to its parent, or make them parentless at the scope root, and leave a redirect. Refuse stated entities. For a grouping created in the current changeset, withdraw its create, dependent moves and requirement repoints and report what dropped. Use update_entity parent for single moves.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 - ent:grouping
 - ent:entity

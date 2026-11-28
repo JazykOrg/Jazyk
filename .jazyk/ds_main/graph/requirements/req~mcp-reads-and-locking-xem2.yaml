@@ -3,7 +3,7 @@
 id: req:mcp-reads-and-locking-xem2
 statement: Receipt handling can acquire a distinct open-work metadata lock. Changeset writers use the graph write lock to serialize with other commits.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/reads-and-locking

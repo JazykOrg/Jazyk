@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-c0m8
 statement: '`begin_generation` rejects an entity while its goal is not ready. Generation requires graph and criterion readiness before updating source and current requirement bindings together.'
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

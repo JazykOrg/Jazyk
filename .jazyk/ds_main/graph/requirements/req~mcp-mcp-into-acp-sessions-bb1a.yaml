@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-bb1a
 statement: A build token authorizes the worker batch under the running internal command, and packaged mode acknowledges begin without replaying instructions.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

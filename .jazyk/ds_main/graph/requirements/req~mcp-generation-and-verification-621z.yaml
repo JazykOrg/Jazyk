@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-621z
 statement: Deliverable edits invalidate the verification rows whose tracked file hashes changed. Ripple shows the resulting journal entries.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

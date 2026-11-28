@@ -3,7 +3,7 @@
 id: req:tools-toolsets-kqw8
 statement: The tool schema file defines tool input and output shapes.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/toolsets

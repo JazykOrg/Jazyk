@@ -3,7 +3,7 @@
 id: req:tools-toolsets-da3z
 statement: GC slices define edge, dedupe, curation, split and abstraction mutations. Abstraction groups or dissolves without direct deletes or merges.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

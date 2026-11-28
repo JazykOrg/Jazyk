@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-91g2
 statement: With `beginNext`, `done` opens the next batch with its instructions and package. Convergence stops automatically opening optional work.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

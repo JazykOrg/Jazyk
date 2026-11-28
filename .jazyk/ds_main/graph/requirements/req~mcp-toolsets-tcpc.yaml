@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-tcpc
 statement: The decompile toolset accepts prose drafts from inspected deliverables and the compiler validates and writes them outside the goal board.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

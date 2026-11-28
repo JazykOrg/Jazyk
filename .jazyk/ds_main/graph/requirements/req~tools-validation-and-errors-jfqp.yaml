@@ -3,7 +3,7 @@
 id: req:tools-validation-and-errors-jfqp
 statement: Explicit empty diagram lists express replacement. Delta and replacement forms are mutually exclusive except empty filler, and clear_excluded clears before add.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

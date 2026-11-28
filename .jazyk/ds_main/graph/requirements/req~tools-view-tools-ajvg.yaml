@@ -3,7 +3,7 @@
 id: req:tools-view-tools-ajvg
 statement: Each diagram workflow advertises its authorized mutation slice. Common reads and skill load never grant write authority. The gated human API exposes direct edits without inference.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

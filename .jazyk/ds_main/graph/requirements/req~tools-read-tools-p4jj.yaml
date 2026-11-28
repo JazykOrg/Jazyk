@@ -3,7 +3,7 @@
 id: req:tools-read-tools-p4jj
 statement: get_view describes authored members, query, presentation and rendering path, projects lifted relationships, and derives drill-down children from containment and level views.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

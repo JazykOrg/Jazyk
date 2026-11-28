@@ -3,7 +3,7 @@
 id: req:mcp-toolsets-db3b
 statement: Chat supplies read, compile, binding, generation and verification work, dual-write and decree tools, diagnostics, answers and project operations.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/toolsets

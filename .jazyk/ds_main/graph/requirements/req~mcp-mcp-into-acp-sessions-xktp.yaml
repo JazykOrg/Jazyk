@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-xktp
 statement: Serve-files exposes generation file and command tools for opted-in profiles. Verify workers receive read and list operations only.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

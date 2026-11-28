@@ -3,7 +3,7 @@
 id: req:tools-generation-tools-nzgr
 statement: record_generation records a manifest against fact hash, validates file ownership and tests, anchors stripped source markers and prunes rows for removed requirements. Shared support files and task IDs retain their own scope.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

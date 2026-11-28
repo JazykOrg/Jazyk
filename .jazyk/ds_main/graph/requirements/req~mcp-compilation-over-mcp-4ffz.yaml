@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-4ffz
 statement: The goals response names workers holding open goals, labels the caller as you, and reports the work still claimable by the scheduler.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

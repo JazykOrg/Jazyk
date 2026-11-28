@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-wr8a
 statement: Owned HTTP worker task history uses five-row cursor pages. The editor’s task view and retained runtime evidence are unaffected.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

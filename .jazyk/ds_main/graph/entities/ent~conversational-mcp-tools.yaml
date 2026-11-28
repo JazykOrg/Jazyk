@@ -1,0 +1,30 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:conversational-mcp-tools
+name: Conversational MCP tools
+definition: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.
+parent: ent:mcp-server
+provenance:
+  derived:
+    from:
+    - ent:mcp-server
+    - req:tools-chat-tools-747n
+    - req:tools-chat-tools-7qby
+    - req:tools-chat-tools-byk2
+    - req:tools-chat-tools-decm
+    - req:tools-chat-tools-ez6t
+    - req:tools-chat-tools-mmp3
+    - req:tools-chat-tools-mx09
+    - req:tools-chat-tools-skyd
+    - req:tools-conversational-document-byyb
+    - req:tools-conversational-document-g2gw
+    - req:tools-conversational-document-sdt6
+    - req:tools-conversational-graph-edits-a35h
+    - req:tools-conversational-graph-edits-mf8n
+    - req:tools-conversational-graph-edits-ngkj
+    - req:tools-conversational-graph-edits-rzk2
+    - req:tools-conversational-graph-edits-tp7j
+    - req:tools-conversational-graph-edits-yd73
+    - req:tools-conversational-repairs-2b28
+    - req:tools-conversational-repairs-zsye
+    reasoning: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles.

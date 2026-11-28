@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-rtmc
 statement: When ready mandatory work ends, the MCP serving performs deterministic checks, rendering, docsgen and verdict calculation.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-dh1y
 statement: The last successful begin sets the serving’s ownership target within its set. Concurrent workers may open the same target, with conflicting records refused after the first recording.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

@@ -3,7 +3,7 @@
 id: req:tools-write-tools-0fet
 statement: Criterion updates preserve ID and ownership. A derived criterion can adopt exact existing evidence and resolve ratification; existing quoted criteria use upsert_criterion for a new source. Delete unsupported criteria with reason.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

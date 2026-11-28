@@ -3,7 +3,7 @@
 id: req:mcp-watching-edits-rk48
 statement: Agents can edit with their own tools or available project edit tools, with writable chat offering guarded write_document. The next build detects edits through on-disk content hashes.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop/watching-edits

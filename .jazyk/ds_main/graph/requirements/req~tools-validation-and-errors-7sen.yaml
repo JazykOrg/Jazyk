@@ -3,7 +3,7 @@
 id: req:tools-validation-and-errors-7sen
 statement: A blank transition is omitted. If both quote and derivation arrive, keep valid quote and note the dropped derivation. Exclusive-field errors name the supplied shape and repair.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

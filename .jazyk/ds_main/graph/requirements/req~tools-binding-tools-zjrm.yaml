@@ -3,7 +3,7 @@
 id: req:tools-binding-tools-zjrm
 statement: record_binding stores implementation paths or missing implementation, one current test for each criterion or a requirement-level test, verifies artifact and selector, and derives row status and aggregate verdict.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

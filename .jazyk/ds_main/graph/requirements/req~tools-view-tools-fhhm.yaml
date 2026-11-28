@@ -3,7 +3,7 @@
 id: req:tools-view-tools-fhhm
 statement: Deleting a view removes its authored definition and rendering without deleting semantic facts or recreating it automatically.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

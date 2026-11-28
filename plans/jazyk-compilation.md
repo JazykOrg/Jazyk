@@ -3973,3 +3973,7 @@ Recorded 31 gui-generation-reference-moves judgments against 43 exact requiremen
 ### Generation 1591
 
 Covered all ten public root subjects with two authored structural views. The component view lists systems and execution capabilities. The class view lists policy and model concepts. Both use explicit member selection and cite their exact members as derived evidence. Jazyk accepted the mandatory area coverage and published the two view definitions with zero other graph changes.
+
+### Generation 1593
+
+Recorded nine source-backed MCP Server responsibilities. The checkpoint moved 260 lead requirements, bringing MCP Server from 304 to 44 while preserving all existing statements, exact quotes, attached criteria, secondary roles and ledger bytes. Native repair removed 268 detached mentions. The new entities changed global name weights enough for two lookalike scores to round from 0.51 to 0.50. Native derivation reopened those decisions while the four endpoint entities stayed byte-identical. The derived child definitions await ratification.

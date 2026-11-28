@@ -3,7 +3,7 @@
 id: req:mcp-recoverable-changesets-6rzh
 statement: Disjoint staged fields merge, overlapping fields use the latest accepted writer under integrity gates, and done reports structured overwrites and sends notices to affected work.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/recoverable-changesets

@@ -3,7 +3,7 @@
 id: req:tools-authored-diagram-q067
 statement: Authored diagram writes accept presentation fields with reasoning and live source evidence. Coverage review gets scoped edit/suppression capabilities, while view reads do not confer mutation access.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

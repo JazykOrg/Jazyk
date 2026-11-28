@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-91x5
 statement: Streamable HTTP handles JSON-RPC POST requests on one endpoint. Requests return JSON with 200, notifications return an empty 202, and batch requests return response arrays.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

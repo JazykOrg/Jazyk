@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-1p3b
 statement: The final reply reports verdict counts, generation-ready rows and the generation. It explains blocked goals and reports a refused status write as `unsaved`.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

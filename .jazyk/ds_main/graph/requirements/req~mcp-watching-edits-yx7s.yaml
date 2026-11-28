@@ -3,7 +3,7 @@
 id: req:mcp-watching-edits-yx7s
 statement: Recent edits returns a cursor, graphStale and watching, checks current fingerprints before responding, and can narrow results to a set. It performs no compilation, release or graph write.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop/watching-edits

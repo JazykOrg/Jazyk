@@ -3,7 +3,7 @@
 id: req:tools-open-work-tools-gq21
 statement: Overlap permits staging with warnings and remains subject to graph integrity. done states overwritten fields and notices rather than requiring an override or opening a separate review goal.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

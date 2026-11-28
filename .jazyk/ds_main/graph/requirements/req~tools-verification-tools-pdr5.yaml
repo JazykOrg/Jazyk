@@ -3,7 +3,7 @@
 id: req:tools-verification-tools-pdr5
 statement: Shared tasks run once and import case evidence; hosted legacy commands remain pending. Suite failures are bounded to 20 whole identities and 32 KiB, count omissions and infer no owners. Unbound rows are explicit skips.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

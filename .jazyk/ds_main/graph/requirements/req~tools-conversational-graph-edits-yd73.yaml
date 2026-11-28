@@ -3,7 +3,7 @@
 id: req:tools-conversational-graph-edits-yd73
 statement: Chat graph edits parse local source deterministically and persist alignment and journal data only with a successful graph transaction.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:parser
 sources:
 - doc: docs/compiler/tools.md

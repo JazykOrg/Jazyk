@@ -3,7 +3,7 @@
 id: req:tools-chat-tools-decm
 statement: release_work records approval for the requested compile or generate stage without changing manual workflow modes or granting unrelated approvals.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:acp-agent
 sources:
 - doc: docs/compiler/tools.md

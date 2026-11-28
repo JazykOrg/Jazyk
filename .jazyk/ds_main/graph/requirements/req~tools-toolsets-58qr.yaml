@@ -3,7 +3,7 @@
 id: req:tools-toolsets-58qr
 statement: MCP serving modes expose appropriate workflow and read capabilities. Compile requires goal scope, generate/verify record ledger, graph can opt into raw writes, and chat collects independently authorized tools through skills.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 sources:
 - doc: docs/compiler/tools.md
   section: /tools/toolsets

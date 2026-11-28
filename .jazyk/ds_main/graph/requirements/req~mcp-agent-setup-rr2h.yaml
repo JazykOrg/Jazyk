@@ -3,7 +3,7 @@
 id: req:mcp-agent-setup-rr2h
 statement: Agent setup row `claude` detects Claude Code (CLI, VS Code extension, JetBrains plugin) through `claude` on `PATH`, the `anthropic.claude-code` extension, a JetBrains plugin named `claude` and uses project file at `.mcp.json`, and `jazyk` in `enabledMcpjsonServers` of `.claude/settings.local.json`.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup

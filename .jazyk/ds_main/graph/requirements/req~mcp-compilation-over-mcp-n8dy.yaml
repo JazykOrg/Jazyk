@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-n8dy
 statement: Full and compact goals replies report committedGeneration from the loaded store and previewGeneration from the same snapshot after in-memory document synchronization. The legacy generation field equals previewGeneration. Pending documents can advance previewGeneration alone.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

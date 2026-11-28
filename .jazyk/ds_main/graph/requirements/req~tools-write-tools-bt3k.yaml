@@ -3,7 +3,7 @@
 id: req:tools-write-tools-bt3k
 statement: Entity merge rewires references, unions supported fields, leaves a redirect, and rejects containment cycles.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

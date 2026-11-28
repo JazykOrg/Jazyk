@@ -3,7 +3,7 @@
 id: req:mcp-mcp-over-http-fs28
 statement: Standalone MCP and the IDE proxy use stdio. The embedded agent uses stdio, while HTTP is available to injected worker sessions whose clients request it.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-over-http

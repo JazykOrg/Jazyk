@@ -3,7 +3,7 @@
 id: req:tools-generation-tools-h86k
 statement: Generation paths for named sets are project-relative and respect file-role exclusions. Asset references use resolved package paths. A direct scoped tool session can use an explicit deliverable root.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

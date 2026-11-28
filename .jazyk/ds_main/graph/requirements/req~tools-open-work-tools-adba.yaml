@@ -3,7 +3,7 @@
 id: req:tools-open-work-tools-adba
 statement: Open-work tools discover/filter persisted batches, read staging, adopt expired work by epoch, or explicitly discard own or expired work.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

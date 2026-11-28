@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-sdc0
 statement: The `place-anchors` package includes alignment proposals. A section waits while alignment is pending, and a batch serves the union of its kinds’ tools.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

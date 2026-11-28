@@ -3,7 +3,7 @@
 id: req:mcp-mcp-into-acp-sessions-199r
 statement: The only flag restricts begin_goals to the named batch or goal and uses the registered still-open goals when the build recorded them.
 entities:
-- ent:mcp-server
+- ent:mcp-transport
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

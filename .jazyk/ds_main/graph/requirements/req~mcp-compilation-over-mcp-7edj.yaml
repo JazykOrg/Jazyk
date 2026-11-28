@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-7edj
 statement: Opening a compile batch reloads the store, syncs sections in memory, creates a changeset, and returns the batch, goals, prompt and loaded-set status.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

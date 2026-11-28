@@ -3,7 +3,7 @@
 id: req:mcp-agent-setup-e697
 statement: A known coding agent without a Jazyk integration row is shown as unsupported when its program is on PATH.
 entities:
-- ent:mcp-server
+- ent:mcp-agent-setup
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/agent-setup

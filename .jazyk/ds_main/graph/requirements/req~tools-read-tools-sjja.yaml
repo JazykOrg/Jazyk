@@ -3,7 +3,7 @@
 id: req:tools-read-tools-sjja
 statement: diagnostics filters lifecycle/rule/subject with 50-item paging and truncation metadata. Reports severity, triage and prompts. Harness-owned bookkeeping defaults to counts by rule and is listed explicitly on a rule filter.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

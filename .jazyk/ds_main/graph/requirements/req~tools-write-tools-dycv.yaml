@@ -3,7 +3,7 @@
 id: req:tools-write-tools-dycv
 statement: Same-key and same-source semantic restatements reuse IDs. Same-source subsumption uses tight content-word limits and respects changed negations and obligation modality; stale sources permit wider recovery.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:mcp-watching-edits-7m2m
 statement: When native events are absent, edit detection compares fingerprints between calls and await_changes polls every two seconds.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop/watching-edits

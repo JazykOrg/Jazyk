@@ -3,7 +3,7 @@
 id: req:tools-read-tools-qtad
 statement: Graph-facing servings provide graph read tools. Context loaders manage the loaded set, while individual lookups introduce stubs.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

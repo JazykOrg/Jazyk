@@ -3,7 +3,7 @@
 id: req:mcp-exact-pair-review-scope-4jck
 statement: An evidence fingerprint is independent of generation, batch numbering and unrelated packing. It covers both endpoint facts, full quotes, redirects, referenced entities and open judged findings.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 - ent:compile-goal
 sources:
 - doc: docs/frontends/mcp.md

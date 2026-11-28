@@ -3,7 +3,7 @@
 id: req:mcp-the-work-loop-9h2k
 statement: The finish tool commits validated graph changes or records binding, generation or verification evidence and names the next ready work.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop

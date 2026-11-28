@@ -3,7 +3,7 @@
 id: req:mcp-the-work-loop-nkhz
 statement: Task list queries can select an entity. Unknown IDs fail, and board-backed replies include readyCount and explain remaining prerequisites when no row is ready.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop

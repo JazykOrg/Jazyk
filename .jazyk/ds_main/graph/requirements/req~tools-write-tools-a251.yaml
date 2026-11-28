@@ -3,7 +3,7 @@
 id: req:tools-write-tools-a251
 statement: Entity deletion blocks while a requirement or contained child references it. Permitted dangling view, transition or provenance references receive findings and retrace.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

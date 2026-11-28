@@ -3,7 +3,7 @@
 id: req:mcp-reads-and-locking-97te
 statement: MCP graph reads load persisted graph state from the configured out directory. With no graph, compile serves the unprocessed board and other toolsets give setup guidance.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/reads-and-locking

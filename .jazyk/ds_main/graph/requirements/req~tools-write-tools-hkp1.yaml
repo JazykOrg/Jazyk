@@ -3,7 +3,7 @@
 id: req:tools-write-tools-hkp1
 statement: Deleting a requirement permits dangling view or derivation references, which derive retrace. The sweep removes unsupported mentions.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

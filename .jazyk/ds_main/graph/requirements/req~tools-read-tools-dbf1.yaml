@@ -3,7 +3,7 @@
 id: req:tools-read-tools-dbf1
 statement: load expands a node/view/section neighborhood with default depth one, handles bounded frontiers, honors context high water, discounts existing stubs, and refuses uncommitted new node IDs.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:tools-view-tools-fyj8
 statement: View tools edit explicit authored diagram definitions. Upsert keys kind and normalized title, sourcing quoted authored clauses, derived reasoning, or explicit human provenance.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

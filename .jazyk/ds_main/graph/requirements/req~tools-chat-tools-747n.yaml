@@ -3,7 +3,7 @@
 id: req:tools-chat-tools-747n
 statement: Creation inserts quoted prose at the chosen place or section end and references existing entities. Retraction removes one selected sentence and source atomically, requiring a section for multiple sources and an exact quote for a same-section tie. The requirement survives while other sources remain. Deleting its last quote records dependent retrace work.
 entities:
-- ent:mcp-server
+- ent:conversational-mcp-tools
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

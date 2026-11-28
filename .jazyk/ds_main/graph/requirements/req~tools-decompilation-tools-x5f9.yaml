@@ -3,7 +3,7 @@
 id: req:tools-decompilation-tools-x5f9
 statement: submit_draft validates and writes a draft into the docs tree, records hash for ratification and consumes the associated release.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

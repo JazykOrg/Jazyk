@@ -3,7 +3,7 @@
 id: req:tools-write-tools-30az
 statement: Updating a diagnostic prompt preserves human answer and triage. Model resolution refuses harness-owned bookkeeping.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 - ent:diagnostic
 sources:

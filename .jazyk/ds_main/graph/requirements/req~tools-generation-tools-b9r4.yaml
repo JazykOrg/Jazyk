@@ -3,7 +3,7 @@
 id: req:tools-generation-tools-b9r4
 statement: record_medium distinguishes written vs built output, requires artifact for built, and allows changes only before the first generated entity.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:tools-write-tools-dr1p
 statement: Exact independent mention retraction preserves prose and authored facts. A requirement-derived mention follows its requirement. Graph transactions can couple mention retraction and classification atomically.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

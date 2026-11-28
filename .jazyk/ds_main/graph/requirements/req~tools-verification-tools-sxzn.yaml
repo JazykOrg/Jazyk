@@ -3,7 +3,7 @@
 id: req:tools-verification-tools-sxzn
 statement: run_tests builds once and executes selected recorded programmatic rows. It records evidence, skips LLM judgments and separates test repair guidance from prose diagnostics.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

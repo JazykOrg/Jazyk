@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-cg2d
 statement: Binding and generation discovery flag a missing source selection as setup work and direct requested generation through document-set configuration and criteria reconciliation.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 - ent:binding
 sources:
 - doc: docs/frontends/mcp.md

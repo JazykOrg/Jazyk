@@ -3,7 +3,7 @@
 id: req:mcp-generation-and-verification-9g4v
 statement: Writable native and hosted chat serve project file operations under path and ownership guards. Execution uses saved tasks. Browser and read-only chat expose smaller toolsets.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/generation-and-verification-over-mcp

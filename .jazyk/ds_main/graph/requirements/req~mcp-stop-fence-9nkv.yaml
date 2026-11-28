@@ -3,7 +3,7 @@
 id: req:mcp-stop-fence-9nkv
 statement: Ordinary session end retains staging without implicit graph commit. A later build uses fresh session fences.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/stop-fence

@@ -3,7 +3,7 @@
 id: req:tools-read-tools-9k50
 statement: expand loads a frontier under the context budget, returns a size and unload suggestion on overflow, and recognizes already-closed handles.
 entities:
-- ent:mcp-server
+- ent:mcp-read-tools
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

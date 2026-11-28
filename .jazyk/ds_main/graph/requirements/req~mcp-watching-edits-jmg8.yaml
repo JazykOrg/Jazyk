@@ -3,7 +3,7 @@
 id: req:mcp-watching-edits-jmg8
 statement: Recent edits returns the latest state per edited path since a cursor, with selected set roles, affected document goals and generation owners.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop/watching-edits

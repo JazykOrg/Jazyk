@@ -3,7 +3,7 @@
 id: req:tools-generation-tools-yv47
 statement: Generation declares criterion tests without inventing verdicts. Current bound selectors and assertions persist and changed runner invalidates evidence; useful shared runs refresh evidence. Disclose worker choices; a stale factHash leaves the entity pending.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

@@ -3,7 +3,7 @@
 id: req:tools-view-tools-p7er
 statement: View update replaces supplied fields or applies membership deltas. Empty collections clear prior state, except empty members counts as omitted with a nonempty membership delta. Nonempty replacement and nonempty membership deltas are mutually exclusive. Clear_excluded clears prior exclusions before exclude entries are applied, and omitted fields remain unchanged.
 entities:
-- ent:mcp-server
+- ent:mcp-write-tools
 - ent:diagram
 sources:
 - doc: docs/compiler/tools.md

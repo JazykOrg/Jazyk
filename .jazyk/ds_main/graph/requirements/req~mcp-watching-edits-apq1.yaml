@@ -3,7 +3,7 @@
 id: req:mcp-watching-edits-apq1
 statement: Each file fingerprint change records ordered path and removal information regardless of the tool that changed it. Changes wake await_changes, with edited sources listed among changedDocs.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop/watching-edits

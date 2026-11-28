@@ -3,7 +3,7 @@
 id: req:mcp-the-work-loop-8wd5
 statement: Binding and generation keep supported project file and matcher tools; verify retains file reads and listing. The access checks apply to both catalog and calls.
 entities:
-- ent:mcp-server
+- ent:mcp-work-loop
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop

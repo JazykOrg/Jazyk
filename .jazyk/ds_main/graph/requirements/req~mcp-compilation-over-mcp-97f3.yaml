@@ -3,7 +3,7 @@
 id: req:mcp-compilation-over-mcp-97f3
 statement: If the initial response would exceed 45k characters, the prompt uses `load_skill` pointers. A full `begin_goals` reply repeats context.
 entities:
-- ent:mcp-server
+- ent:compilation-over-mcp
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp

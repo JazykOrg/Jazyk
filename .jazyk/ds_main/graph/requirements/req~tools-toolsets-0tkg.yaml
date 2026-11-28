@@ -3,7 +3,7 @@
 id: req:tools-toolsets-0tkg
 statement: Place-anchors work uses provenance placement and orphaning. Reconcile-section stages scoped extraction facts, criteria and coverage; diagnostic judgment lives in its own goals.
 entities:
-- ent:mcp-server
+- ent:mcp-toolsets
 - ent:compile-goal
 sources:
 - doc: docs/compiler/tools.md

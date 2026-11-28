@@ -3,7 +3,7 @@
 id: req:tools-generation-tools-8s6z
 statement: generation_tasks lists pending entity changes and readiness, and begin refuses required graph, criteria or release prerequisites with the board reason.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:compiler
 sources:
 - doc: docs/compiler/tools.md

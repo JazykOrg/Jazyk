@@ -3,7 +3,7 @@
 id: req:tools-verification-tools-d34q
 statement: Verification operates on the ledger and lists affected rows deterministically. Reasons distinguish ungenerated/broken artifacts or stale evidence from actionable failing verdicts. Deleted graph requirements drop from the worklist.
 entities:
-- ent:mcp-server
+- ent:generation-and-verification-over
 - ent:requirement
 sources:
 - doc: docs/compiler/tools.md

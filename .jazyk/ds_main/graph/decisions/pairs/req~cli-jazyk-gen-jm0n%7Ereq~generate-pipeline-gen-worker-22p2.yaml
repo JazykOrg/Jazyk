@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-gen-jm0n~req:generate-pipeline-gen-worker-22p2
+verdict: consistent
+statements:
+  req:cli-jazyk-gen-jm0n: 1defe5cd61e710dc
+  req:generate-pipeline-gen-worker-22p2: 2cee243895b44553

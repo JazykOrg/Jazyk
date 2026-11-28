@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-phases-fb95~req:alignment-what-applies-and-what-vxab
+verdict: consistent
+statements:
+  req:alignment-phases-fb95: 237e528ede0f4f6e
+  req:alignment-what-applies-and-what-vxab: 77766a052d52b6c6

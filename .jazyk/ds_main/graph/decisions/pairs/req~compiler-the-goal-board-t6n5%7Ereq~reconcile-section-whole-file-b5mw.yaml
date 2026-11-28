@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compiler-the-goal-board-t6n5~req:reconcile-section-whole-file-b5mw
+verdict: consistent
+statements:
+  req:compiler-the-goal-board-t6n5: a538beea489aeb96
+  req:reconcile-section-whole-file-b5mw: 93a467724eb974c7

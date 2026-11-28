@@ -1,0 +1,34 @@
+id: req:compiler-division-of-labor-pckn
+entity: ent:derived-graph-data
+files:
+- bootstrap/src/derive.rs
+- bootstrap/src/derive/state_machines.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: commits_refresh_derived_graph_and_rendered_views
+  artifact: bootstrap/src/store/tests/mutations.rs
+  name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+  run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+  cwd: bootstrap
+tests:
+  crit:compiler-division-of-labor-ajjd:
+    test:
+      kind: programmatic
+      label: commits_refresh_derived_graph_and_rendered_views
+      artifact: bootstrap/src/store/tests/mutations.rs
+      name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+      run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+      cwd: bootstrap
+    criterion_hash: cd300b0d9a007ac5
+    test_hash: 6e8532445e421b02
+    verdict: pass
+    last_run: 2026-11-28T18:46:44Z
+    evidence: Only authored operations are applied; the test inspects the resulting directional edges and state machine.
+hashes:
+  requirement: bf12f92917f27d7a
+  test: 6e8532445e421b02
+  files: 9e40c05fd23e1a00
+verdict: pass
+lastRun: 2026-11-28T18:46:44Z
+evidence: Only authored operations are applied; the test inspects the resulting directional edges and state machine.

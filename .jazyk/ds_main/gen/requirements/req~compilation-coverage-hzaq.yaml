@@ -1,0 +1,33 @@
+id: req:compilation-coverage-hzaq
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+  run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-5xfx:
+    test:
+      kind: programmatic
+      label: fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+      run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
+      cwd: bootstrap
+    criterion_hash: 1d8f1491685c8381
+    test_hash: 62c8cc60c0e26873
+    verdict: pass
+    last_run: 2026-11-28T18:47:13Z
+    evidence: After committing covered, reloading the on-disk store returns that exact coverage state for the parent section.
+hashes:
+  requirement: 955355c8ef28f20a
+  test: 62c8cc60c0e26873
+  files: 976fdc4daf0ee12e
+verdict: pass
+lastRun: 2026-11-28T18:47:13Z
+evidence: After committing covered, reloading the on-disk store returns that exact coverage state for the parent section.

@@ -1,0 +1,35 @@
+id: req:compilation-a-build-r1ph
+entity: ent:derived-graph-data
+files:
+- bootstrap/src/derive.rs
+- bootstrap/src/derive/state_machines.rs
+- bootstrap/src/derive/views.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: commits_refresh_derived_graph_and_rendered_views
+  artifact: bootstrap/src/store/tests/mutations.rs
+  name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+  run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-a-build-0v3j:
+    test:
+      kind: programmatic
+      label: commits_refresh_derived_graph_and_rendered_views
+      artifact: bootstrap/src/store/tests/mutations.rs
+      name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+      run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+      cwd: bootstrap
+    criterion_hash: ee5a82eb3a8236ae
+    test_hash: 6e8532445e421b02
+    verdict: pass
+    last_run: 2026-11-28T18:46:23Z
+    evidence: A commit updates both edge directions, two transitions, and adds the matching Charge entity to the query view.
+hashes:
+  requirement: c3d40cc915963768
+  test: 6e8532445e421b02
+  files: 99119503a3a1a0dc
+verdict: pass
+lastRun: 2026-11-28T18:46:23Z
+evidence: A commit updates both edge directions, two transitions, and adds the matching Charge entity to the query view.

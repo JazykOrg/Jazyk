@@ -1,1 +1,5 @@
-{}
+medium:
+  form: Jazyk compiler and supporting tooling
+  produced: built
+  toolchain: Rust and Cargo for the compiler, Go, Node and Python for supporting tooling
+  artifact: bootstrap/target/release/jazyk

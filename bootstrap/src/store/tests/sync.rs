@@ -875,6 +875,7 @@ fn fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate() {
 
         // The coverage generation answers even a child record still on disk.
         let s = Store::load(&s.out);
+        assert_eq!(s.docs[doc].coverage[section].state, "covered", "{case}");
         assert!(
             s.status.changes.iter().any(|c| c.id == block_record_id),
             "{case}"

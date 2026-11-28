@@ -1,0 +1,33 @@
+id: req:compilation-coverage-ywtj
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+  run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-nebd:
+    test:
+      kind: programmatic
+      label: fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate
+      run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
+      cwd: bootstrap
+    criterion_hash: 46f72af3b2f169e9
+    test_hash: 62c8cc60c0e26873
+    verdict: pass
+    last_run: 2026-11-28T18:47:21Z
+    evidence: The parent goal owns fenced text; the child derives no separate goal and parent coverage clears the dirty record after reload.
+hashes:
+  requirement: 0567c0811119b865
+  test: 62c8cc60c0e26873
+  files: 976fdc4daf0ee12e
+verdict: pass
+lastRun: 2026-11-28T18:47:21Z
+evidence: The parent goal owns fenced text; the child derives no separate goal and parent coverage clears the dirty record after reload.

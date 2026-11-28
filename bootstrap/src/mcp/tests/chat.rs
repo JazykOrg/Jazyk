@@ -1364,3 +1364,112 @@ fn chat_classify_input_stays_staged_in_open_batch() {
     assert!(Store::load(&project.out).decisions.inputs.is_empty());
     crate::vfs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn exact_binding_cohort_checks_release_roster_and_each_record_fence() {
+    let dir = bare_dir("exact-binding-cohort");
+    let config = dir.join(".jazyk/jazyk.toml");
+    let original = crate::vfs::read_to_string(&config).unwrap();
+    crate::vfs::write(
+        &config,
+        original.replace("source = []", "source = [\"*.rs\"]"),
+    )
+    .unwrap();
+    crate::vfs::write(
+        dir.join("checks.rs"),
+        "#[test]\nfn left() {}\n#[test]\nfn right() {}\n",
+    )
+    .unwrap();
+    crate::vfs::write(dir.join("implementation.rs"), "fn service() {}\n").unwrap();
+    let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+    let project = workspace.resolve(Some("ds_main")).unwrap();
+    let out = project.out.clone();
+    let mut store = Store::load(&out);
+    store.graph.entities.insert(
+        "ent:service".into(),
+        crate::model::Entity {
+            name: "Service".into(),
+            ..Default::default()
+        },
+    );
+    for side in ["left", "right"] {
+        let rid = format!("req:{side}");
+        store.graph.requirements.insert(
+            rid.clone(),
+            crate::model::Requirement {
+                statement: format!("The service returns the {side} value."),
+                entities: vec!["ent:service".into()],
+                ..Default::default()
+            },
+        );
+        store.graph.criteria.insert(
+            format!("crit:{side}"),
+            crate::model::Criterion {
+                requirement: rid,
+                statement: format!("The observed value is {side}."),
+                ..Default::default()
+            },
+        );
+    }
+    store.save_for_test();
+    let server = McpServer::with_bridge(
+        project,
+        out.clone(),
+        vec!["chat".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let call = |name, args| {
+        let reply = server
+            .handle("tools/call", &json!({"name": name, "arguments": args}))
+            .unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let cohort = json!({"entity": "ent:service", "requirements": ["req:right", "req:left"]});
+    assert_eq!(
+        call("begin_binding", cohort.clone())["error"]["rule"],
+        "awaiting-release"
+    );
+    call("release_work", json!({"stage": "generate"}));
+    assert_eq!(Store::load(&out).status.generation, 0);
+    let bad_roster = call(
+        "begin_binding",
+        json!({"entity":"ent:service","requirements":["req:right", "req:missing"]}),
+    );
+    assert_eq!(bad_roster["error"]["rule"], "binding-scope-mismatch");
+    assert_eq!(bad_roster["mismatches"][0]["index"], 1);
+    let opened = call("begin_binding", cohort);
+    assert_eq!(opened["rows"][0]["requirement"], "req:right", "{opened}");
+    assert_eq!(opened["rows"][1]["requirement"], "req:left");
+    assert!(opened["rows"][0]["instructions"].is_null());
+    assert_eq!(opened["instructionSkill"]["name"], "bind");
+    let evidence = |side: &str, row: usize| {
+        json!({
+            "requirement": format!("req:{side}"),
+            "bindingFence": opened["rows"][row]["bindingFence"],
+            "files": ["implementation.rs"],
+            "tests": [{
+                "criterion": format!("crit:{side}"), "kind": "programmatic",
+                "label": side, "artifact": "checks.rs", "name": side,
+                "run": format!("cargo test {side}"), "verdict": "pass",
+            }],
+            "verdict": "pass"
+        })
+    };
+    let right = evidence("right", 0);
+    let accepted = call("record_binding", right.clone());
+    assert_eq!(accepted["recorded"], "req:right", "{accepted}");
+    let refusal = call("record_binding", right);
+    assert_eq!(refusal["error"]["rule"], "stale-binding-fence", "{refusal}");
+    let accepted = call("record_binding", evidence("left", 1));
+    assert_eq!(accepted["recorded"], "req:left", "{accepted}");
+    let progress = call(
+        "binding_tasks",
+        json!({"entity":"ent:service", "includeProgress":true}),
+    );
+    assert_eq!(progress["bind"]["count"], 0, "{progress}");
+    crate::vfs::remove_dir_all(&dir).ok();
+}

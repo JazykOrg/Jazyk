@@ -479,7 +479,7 @@ pub fn catalog() -> Vec<ToolDef> {
         ToolDef {
             name: "binding_tasks",
             description: "Requirements owing a binding, with a reason (unbound, requirement-changed, artifact-gone). A binding ties one requirement to the deliverable: the implementing files (possibly none), the test that judges it, and the verdict. Deterministic; no model involved. Next: begin_binding on one requirement.",
-            parameters: obj(json!({"entity":{"type":"string"}}), &[]),
+            parameters: obj(json!({"entity":{"type":"string"}, "includeProgress":{"type":"boolean","description":"In MCP, count Bind, Generate, and Verify from one board for this entity."}}), &[]),
         },
         ToolDef {
             name: "begin_binding",

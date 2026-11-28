@@ -758,6 +758,10 @@ impl McpServer {
                 }
                 drop(open);
 
+                if name == "binding_tasks" && args["includeProgress"] == true {
+                    return Ok(super::ledger::reply(self.binding_progress(&args)));
+                }
+
                 // The ledger task tools answer from the board: the open bind,
                 // generate, and verify goals, which the ledger lifecycles claim and
                 // recording resolves. Mirrors

@@ -760,6 +760,13 @@ reason). Generation waits for graph and criterion readiness, then completes sour
 and current requirement bindings together
 ([readiness](../compiler/goals/generate.md#readiness)).
 
+For one owner's combined queue, call `binding_tasks` with a canonical
+`entity` and `includeProgress: true`. The response counts Bind, Generate and
+Verify rows from the same board. It reports ready, release-gated and other
+blocked counts with the board's reasons, and gives both the committed and input
+preview generations. A zero count means no row is owed at that stage. A
+Generate row blocked on unfinished bindings is provisional.
+
 Verification: `run_tests` executes recorded programmatic tests (the build first, then
 the commands) and records verdicts as a side effect. `llm` rows go through
 `begin_verification` for the criteria and `record_verdict` for the judgment.

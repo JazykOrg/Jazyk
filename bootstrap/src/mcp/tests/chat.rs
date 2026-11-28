@@ -569,6 +569,22 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
         crate::vfs::read_to_string(dir.join(".jazyk/jazyk.toml")).unwrap(),
         config
     );
+    let scoped = json!({"entity": "ent:greeter"});
+    let combined = decode(call(
+        "binding_tasks",
+        json!({
+            "entity": "ent:greeter", "includeProgress": true
+        }),
+    ));
+    for (kind, tool) in [
+        ("bind", "binding_tasks"),
+        ("generate", "generation_tasks"),
+        ("verify", "verification_tasks"),
+    ] {
+        let separate = decode(call(tool, scoped.clone()));
+        assert_eq!(combined[kind]["count"], separate["count"], "{combined}");
+        assert_eq!(combined[kind]["readyCount"], separate["readyCount"]);
+    }
     let binding = call("begin_binding", json!({"requirement":"req:greet"}));
     assert_ne!(binding["isError"], true, "{binding}");
     let deferred = || {

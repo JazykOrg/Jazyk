@@ -6,6 +6,7 @@ entities:
 - ent:frontends
 - ent:cli
 - ent:jazyk
+- ent:gui
 sources:
 - doc: docs/compiler/hosted-runtime.md
   section: /hosted-runtime/execution-profile

@@ -5,6 +5,7 @@ statement: Generation derives layout and run commands from prose and decides the
 entities:
 - ent:cli-generation-and-verification
 - ent:session
+- ent:generation
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-gen

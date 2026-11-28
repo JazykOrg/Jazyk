@@ -2,4 +2,4 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/lookalike.json
 id: ent:cli-generation-and-verification~ent:generation
 verdict: separate
-score: 0.41
+score: 0.4

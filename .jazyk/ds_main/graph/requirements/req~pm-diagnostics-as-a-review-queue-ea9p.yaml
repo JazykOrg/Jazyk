@@ -4,6 +4,7 @@ id: req:pm-diagnostics-as-a-review-queue-ea9p
 statement: The review queue shows open contradictions, ambiguities, invented choices, and coverage gaps, ordered by severity with persistent triage state.
 entities:
 - ent:project-management
+- ent:invented-choices
 sources:
 - doc: docs/consumers/pm.md
   section: /project-management/diagnostics-as-a-review-queue

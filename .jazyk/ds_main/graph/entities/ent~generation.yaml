@@ -12,8 +12,12 @@ not_about:
 - req:cli-jazyk-status-39s2
 - req:cli-jazyk-status-k81y
 - req:compilation-checks-e2z0
+- req:compilation-edit-paths-3bn7
 - req:compilation-edit-paths-z1qm
+- req:compiler-outputs-p6fx
 - req:compiler-the-store-rqnm
+- req:decision-only-checkpoint-prepare-c17j
+- req:decision-only-checkpoint-prepare-e1v2
 parent: ent:consumers
 mentions:
 - doc: docs/main.md

@@ -5,6 +5,7 @@ statement: CLI discovers nearest .jazyk/jazyk.toml. GUI uses chosen folder and o
 entities:
 - ent:project-settings
 - ent:cli
+- ent:gui
 sources:
 - doc: docs/compiler/document-sets.md
   section: /document-sets/discovery-and-opening

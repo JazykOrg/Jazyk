@@ -4,6 +4,7 @@ id: req:lsp-commands-0d33
 statement: GUI-backed LSP compile starts a visible, queued, cancellable GUI job. Stdio compile uses resolved LLM configuration, refuses a concurrent build and cancels on exit at a commit-safe boundary.
 entities:
 - ent:language-server
+- ent:gui
 sources:
 - doc: docs/frontends/lsp.md
   section: /lsp/commands

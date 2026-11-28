@@ -5,6 +5,7 @@ statement: get_view and GUI API expose reachable containment levels as children,
 entities:
 - ent:diagram
 - ent:containment-level
+- ent:gui
 sources:
 - doc: docs/compiler/diagrams.md
   section: /diagrams/drill-down

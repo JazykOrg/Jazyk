@@ -4,6 +4,7 @@ id: req:generate-the-finish-contract-8rs8
 statement: Record all written files, tests, build evidence and invented choices. Convert trace markers into anchored ledger sites and prune dead rows.
 entities:
 - ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/tools/the-finish-contract

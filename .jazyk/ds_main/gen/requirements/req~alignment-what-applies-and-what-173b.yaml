@@ -22,12 +22,18 @@ tests:
     criterion_hash: 77f7e949a71e1616
     test_hash: 418ef95c536589aa
     verdict: pass
-    last_run: 2026-11-28T21:20:32Z
-    evidence: A heading rename journals the moved quote, derives a dirty section and drops the prior coverage without a placement proposal.
+    last_run: 2026-11-28T21:59:25Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.22s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3388…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: 62d4e0a4a831e5c3
   test: 418ef95c536589aa
-  files: 84e101d4a9ed966c
+  files: 11398fb585be9f18
 verdict: pass
-lastRun: 2026-11-28T21:20:32Z
-evidence: A heading rename journals the moved quote, derives a dirty section and drops the prior coverage without a placement proposal.
+lastRun: 2026-11-28T21:59:25Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.22s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3388…'
+evidenceOrigin:
+  kind: engine-observed

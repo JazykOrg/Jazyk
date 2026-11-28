@@ -3865,3 +3865,7 @@ Recorded 58 cli-acp-pack-1 judgments against 80 exact requirements. Verified the
 ### Generation 1559
 
 Recorded 58 post-cli-acp-split judgments against 83 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 22.14 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1560
+
+Recorded 66 post-cli-acp-split judgments against 70 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 21.25 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

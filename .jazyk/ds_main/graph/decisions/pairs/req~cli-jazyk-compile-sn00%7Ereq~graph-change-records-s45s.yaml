@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-sn00~req:graph-change-records-s45s
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-sn00: 36187c25a7fb64f8
+  req:graph-change-records-s45s: 40788dbae89413e1

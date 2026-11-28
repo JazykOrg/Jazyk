@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-mcp-graph-gmrn~req:cli-project-task-commands-2d99
+verdict: consistent
+statements:
+  req:cli-jazyk-mcp-graph-gmrn: 4582edf7d16cf3bd
+  req:cli-project-task-commands-2d99: 5bbcd3f431c354d9

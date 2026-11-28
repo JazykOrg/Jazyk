@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-obsolete-requirement-jy72~req:rejudge-pair-created-when-f4md
+verdict: consistent
+statements:
+  req:graph-obsolete-requirement-jy72: cc31d9f6742edacf
+  req:rejudge-pair-created-when-f4md: 823b976da6cf79e5

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-what-needs-building-jeh6~req:jazyk-folder-open-changeset-8etn
+verdict: consistent
+statements:
+  req:graph-what-needs-building-jeh6: 4b7645a2e4eacb96
+  req:jazyk-folder-open-changeset-8etn: 6f5a34dd79bd0c2c

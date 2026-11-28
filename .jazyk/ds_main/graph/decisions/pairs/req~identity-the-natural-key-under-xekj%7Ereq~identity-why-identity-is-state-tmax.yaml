@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:identity-the-natural-key-under-xekj~req:identity-why-identity-is-state-tmax
+verdict: consistent
+statements:
+  req:identity-the-natural-key-under-xekj: c4f72ed33edac52d
+  req:identity-why-identity-is-state-tmax: 6e43f78fefe918a4

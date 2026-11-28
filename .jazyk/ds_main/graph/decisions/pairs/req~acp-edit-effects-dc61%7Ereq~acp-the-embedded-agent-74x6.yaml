@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-dc61~req:acp-the-embedded-agent-74x6
+verdict: consistent
+statements:
+  req:acp-edit-effects-dc61: d5cf05176b42a38a
+  req:acp-the-embedded-agent-74x6: 34e160ccfab1ad5d

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:binary-documents-document-api-jw2t~req:distribution-source-checkout-whr7
+verdict: consistent
+statements:
+  req:binary-documents-document-api-jw2t: 16449d46a15742f7
+  req:distribution-source-checkout-whr7: e7847d170473cee0

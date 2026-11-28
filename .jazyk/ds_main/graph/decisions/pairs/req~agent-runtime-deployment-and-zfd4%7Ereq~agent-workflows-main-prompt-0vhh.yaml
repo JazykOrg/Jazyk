@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-deployment-and-zfd4~req:agent-workflows-main-prompt-0vhh
+verdict: consistent
+statements:
+  req:agent-runtime-deployment-and-zfd4: 628be810618250a4
+  req:agent-workflows-main-prompt-0vhh: d71bfddb8f73386b

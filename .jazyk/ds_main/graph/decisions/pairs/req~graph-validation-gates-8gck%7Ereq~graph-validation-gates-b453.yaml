@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-validation-gates-8gck~req:graph-validation-gates-b453
+verdict: consistent
+statements:
+  req:graph-validation-gates-8gck: 059cf31ae5ceb2b7
+  req:graph-validation-gates-b453: a12c1486e7fd942a

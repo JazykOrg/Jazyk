@@ -3777,3 +3777,7 @@ Recorded 68 graph-store-splits-continued judgments against 71 exact requirements
 ### Generation 1533
 
 Recorded 69 graph-store-splits-continued judgments against 66 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 19.40 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1534
+
+Recorded 35 graph-store-splits-final judgments against 36 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 27.74 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

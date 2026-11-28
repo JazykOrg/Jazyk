@@ -3993,3 +3993,7 @@ Clarified the documented tool argument default and its exceptions. Empty optiona
 ### Generation 1600
 
 Clarified that the common graph tools belong to graph-facing MCP servings. A direct runtime-only catalog probe returned ten task runtime tools and omitted graph load and feedback. The dispatcher already has this boundary. Native revision preserved the toolset requirement and criterion IDs, their ordered roles and exact source anchor. Only 28 pair judgments touching the revised statement expired.
+
+### Generation 1601
+
+Recorded 68 mcp-audited-existing judgments against 67 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.80 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

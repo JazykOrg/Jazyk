@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-gswn~req:mcp-generation-and-verification-fkks
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-gswn: 9899aabefa9c7ee8
+  req:mcp-generation-and-verification-fkks: 3a5a8979f2648db8

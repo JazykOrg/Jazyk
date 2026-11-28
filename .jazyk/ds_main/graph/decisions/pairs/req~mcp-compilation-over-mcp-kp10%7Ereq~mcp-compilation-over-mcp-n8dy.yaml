@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-compilation-over-mcp-kp10~req:mcp-compilation-over-mcp-n8dy
+verdict: consistent
+statements:
+  req:mcp-compilation-over-mcp-kp10: d8185715f1fc63bf
+  req:mcp-compilation-over-mcp-n8dy: 56f9c035b8cf1fe7

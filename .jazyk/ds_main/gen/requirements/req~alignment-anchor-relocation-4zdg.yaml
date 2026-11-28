@@ -1,0 +1,37 @@
+id: req:alignment-anchor-relocation-4zdg
+entity: ent:anchor-relocation
+files: []
+test:
+  kind: programmatic
+  label: fuzzy_anchor_reports_its_closest_window_in_the_original_document
+  artifact: bootstrap/src/align.rs
+  name: align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document
+  run: cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-anchor-relocation-9m0k:
+    test:
+      kind: programmatic
+      label: fuzzy_anchor_reports_its_closest_window_in_the_original_document
+      artifact: bootstrap/src/align.rs
+      name: align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document
+      run: cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact
+      cwd: bootstrap
+    criterion_hash: 73c84d764a99bcdb
+    test_hash: bffc361a87753f97
+    verdict: pass
+    last_run: 2026-11-28T21:59:25Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.32s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 4a834cf10d2745ea
+  test: bffc361a87753f97
+  files: 30406ea523c53def
+verdict: pass
+lastRun: 2026-11-28T21:59:25Z
+exitCode: 0
+evidence: 'cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.32s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3…'
+evidenceOrigin:
+  kind: engine-observed

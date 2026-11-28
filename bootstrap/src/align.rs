@@ -1203,6 +1203,75 @@ mod tests {
     }
 
     #[test]
+    fn fuzzy_anchor_reports_its_closest_window_in_the_original_document() {
+        let before = docs(&[
+            (
+                "a.md",
+                "# Queue\n\n## Rule\n\nAmber bronze copper denim emerald.\n",
+            ),
+            ("b.md", "# Other\n\nAmber bronze copper denim flax.\n"),
+        ]);
+        let after = docs(&[
+            (
+                "a.md",
+                "# Queue\n\n## Rule\n\nAmber bronze copper denim gold.\n",
+            ),
+            ("b.md", "# Other\n\nAmber bronze copper denim flax.\n"),
+        ]);
+        let graph = graph_with(&[(
+            "req:1",
+            "a.md",
+            "/queue/rule",
+            "Amber bronze copper denim emerald.",
+        )]);
+        let plan = align(&stored(&before), &after, &graph, &Thresholds::default());
+        assert_eq!(plan.proposals.len(), 1);
+        let candidates = &plan.proposals[0].candidates;
+        assert_eq!(candidates.len(), 1);
+        assert_eq!(candidates[0].section, "a.md#/queue/rule");
+        assert_eq!(candidates[0].similarity, 0.8);
+        assert_eq!(
+            candidates[0].nearest.as_deref(),
+            Some("Amber bronze copper denim")
+        );
+        assert!(!candidates[0].quote_locates);
+    }
+
+    #[test]
+    fn anchor_candidates_keep_only_the_three_highest_qualifying_scores() {
+        let before = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here. Amber bronze copper denim emerald. Lima maple neon opal pine.\n")]);
+        let after = docs(&[("a.md", "# Queue\n\n## Rule\n\nThe original context stays here.\n\n## Exact\n\nAmber bronze copper denim emerald.\n\n## Four\n\nAmber bronze copper denim flax.\n\n## Three\n\nAmber bronze copper flax.\n\n## Two\n\nAmber bronze flax.\n\n## Below\n\nAmber and pine.\n")]);
+        let graph = graph_with(&[
+            (
+                "req:1",
+                "a.md",
+                "/queue/rule",
+                "Amber bronze copper denim emerald.",
+            ),
+            ("req:2", "a.md", "/queue/rule", "Lima maple neon opal pine."),
+        ]);
+        let plan = align(&stored(&before), &after, &graph, &Thresholds::default());
+        assert_eq!(plan.proposals.len(), 1);
+        assert_eq!(plan.proposals[0].anchor, "req:1");
+        assert_eq!(
+            plan.proposals[0]
+                .candidates
+                .iter()
+                .map(|c| (c.section.as_str(), c.similarity))
+                .collect::<Vec<_>>(),
+            [
+                ("a.md#/queue/exact", 1.0),
+                ("a.md#/queue/four", 0.8),
+                ("a.md#/queue/three", 0.6)
+            ]
+        );
+        assert_eq!(
+            plan.homeless,
+            [("req:2".into(), Full::new("a.md", "/queue/rule"))]
+        );
+    }
+
+    #[test]
     fn identical_twins_pair_one_to_one() {
         let before = docs(&[(
             "a.md",

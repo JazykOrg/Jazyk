@@ -1,0 +1,33 @@
+id: req:compilation-coverage-hd53
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/helpers.rs
+- bootstrap/src/md.rs
+test:
+  kind: programmatic
+  label: a_code_block_section_owes_no_coverage_of_its_own
+  artifact: bootstrap/src/goals/tests/reconcile_section.rs
+  name: goals::tests::reconcile_section::a_code_block_section_owes_no_coverage_of_its_own
+  run: cargo test --locked --lib goals::tests::reconcile_section::a_code_block_section_owes_no_coverage_of_its_own -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-5tfq:
+    test:
+      kind: programmatic
+      label: a_code_block_section_owes_no_coverage_of_its_own
+      artifact: bootstrap/src/goals/tests/reconcile_section.rs
+      name: goals::tests::reconcile_section::a_code_block_section_owes_no_coverage_of_its_own
+      run: cargo test --locked --lib goals::tests::reconcile_section::a_code_block_section_owes_no_coverage_of_its_own -- --exact
+      cwd: bootstrap
+    criterion_hash: e8844b7445ee7af2
+    test_hash: 2b7dbf79b3b13745
+    verdict: pass
+    last_run: 2026-11-28T20:32:44Z
+    evidence: A one-line preamble requires coverage and its bare heading does not.
+hashes:
+  requirement: 97b209be4c932567
+  test: 2b7dbf79b3b13745
+  files: 575216b13258dc8c
+verdict: pass
+lastRun: 2026-11-28T20:32:44Z
+evidence: A one-line preamble requires coverage and its bare heading does not.

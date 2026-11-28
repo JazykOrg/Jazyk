@@ -3,7 +3,7 @@
 id: req:model-provenance-trzv
 statement: Views may have derived provenance for model choices, decrees for human choices, or quote provenance from source diagrams. Views justify through members and do not open ratification goals.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:diagram
 sources:
 - doc: docs/compiler/model.md

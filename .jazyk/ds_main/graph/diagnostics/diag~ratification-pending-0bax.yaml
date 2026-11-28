@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-0bax
+rule: ratification-pending
+severity: info
+subjects:
+- ent:graph-provenance
+message: ent:graph-provenance is derived and no document states it.
+reasoning: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair. The exact Semantic Graph-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:semantic-graph, req:model-provenance-071y, req:model-provenance-0as4, req:model-provenance-2jrh, req:model-provenance-4sys, req:model-provenance-cxrd, req:model-provenance-fsr0, req:model-provenance-thmm, req:model-provenance-trzv, req:model-provenance-yjx3, req:model-provenance-z1jy, req:compilation-multi-location-mqfz, req:compilation-edit-paths-143n, req:compilation-edit-paths-23eq, req:compilation-edit-paths-brc2, req:compilation-edit-paths-kkgp, req:compilation-edit-paths-ndwx, req:compilation-edit-paths-nq2m)
+prompt:
+  question: 'Should docs/compiler/model.md state it? "Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair."'
+  options:
+  - label: Insert into docs/compiler/model.md /model/provenance
+    edit:
+      doc: docs/compiler/model.md
+      section: /model/provenance
+      old_text: ''
+      new_text: 'Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.'
+  - label: Retract
+    answer: retract
+  freeform: true

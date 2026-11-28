@@ -3,7 +3,7 @@
 id: req:compilation-coverage-hd53
 statement: For coverage, a heading section body excludes its heading line, while a preamble includes its complete text, even when it is one line.
 entities:
-- ent:semantic-graph
+- ent:section-coverage
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

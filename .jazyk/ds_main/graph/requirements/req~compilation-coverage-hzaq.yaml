@@ -3,7 +3,7 @@
 id: req:compilation-coverage-hzaq
 statement: The covered state means the model claims the graph reflects the section.
 entities:
-- ent:semantic-graph
+- ent:section-coverage
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

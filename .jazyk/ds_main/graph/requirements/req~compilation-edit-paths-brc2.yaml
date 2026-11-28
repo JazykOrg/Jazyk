@@ -3,7 +3,7 @@
 id: req:compilation-edit-paths-brc2
 statement: The compiler files diagnostics against a decree it cannot overwrite. GC-derived facts use the ratification path too.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:diagnostic
 - ent:compiler
 sources:

@@ -3,7 +3,7 @@
 id: req:compilation-edit-paths-nq2m
 statement: Without an accepted prose rewrite a fact edit takes the decree path.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:documentation
 sources:
 - doc: docs/compiler/compilation.md

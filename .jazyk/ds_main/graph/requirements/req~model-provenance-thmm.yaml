@@ -3,7 +3,7 @@
 id: req:model-provenance-thmm
 statement: 'Every graph fact has exactly one provenance: a verbatim source quote, a derivation from upstream facts, or a human decree.'
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:jazyk
 sources:
 - doc: docs/compiler/model.md

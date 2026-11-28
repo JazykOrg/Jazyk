@@ -3,7 +3,7 @@
 id: req:model-provenance-cxrd
 statement: A requirement has either nonempty verbatim sources or separate derived or decreed provenance.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:requirement
 sources:
 - doc: docs/compiler/model.md

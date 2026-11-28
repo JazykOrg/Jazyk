@@ -3,7 +3,7 @@
 id: req:compilation-coverage-ywtj
 statement: Every section with a body carries coverage, except fenced code blocks whose text is covered by their parent.
 entities:
-- ent:semantic-graph
+- ent:section-coverage
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

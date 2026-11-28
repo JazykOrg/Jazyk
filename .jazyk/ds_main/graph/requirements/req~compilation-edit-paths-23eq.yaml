@@ -3,7 +3,7 @@
 id: req:compilation-edit-paths-23eq
 statement: A decree opens a human-gated ratify goal and a proposed documentation sentence via a ratification-pending diagnostic.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

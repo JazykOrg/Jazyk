@@ -3,7 +3,7 @@
 id: req:model-provenance-yjx3
 statement: Quote provenance locates verbatim whitespace-insensitive text in a section. A missing quote becomes a stale anchor and can yield stale-provenance.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 sources:
 - doc: docs/compiler/model.md
   section: /model/provenance

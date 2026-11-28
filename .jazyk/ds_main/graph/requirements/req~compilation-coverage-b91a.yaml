@@ -3,7 +3,7 @@
 id: req:compilation-coverage-b91a
 statement: The non-normative state requires a note explaining why a section carries no requirements.
 entities:
-- ent:semantic-graph
+- ent:section-coverage
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

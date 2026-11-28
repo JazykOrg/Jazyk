@@ -3721,3 +3721,7 @@ Reviewed five exact entity scopes and kept Benchmark case format separate from t
 ### Generation 1515
 
 Recorded 1 benchmark-catalog-reference judgments against 2 exact requirements. The requirements specify distinct behavior for case inventory and per-case seeded goal derivation. The original sealed roster was preserved. Checkpoint took 19.41 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1517
+
+Checkpointed the Semantic Graph abstraction in generation 1516. The documented children Section Coverage, Graph Provenance took 26 lead roles, changing the parent count from 76 to 50. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. Derived child ratifications remain open. Staging used 458,744,144 journal bytes. One exact native graph repair removed 33 detached reference mentions and restored the previously authored Semantic Graph file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.

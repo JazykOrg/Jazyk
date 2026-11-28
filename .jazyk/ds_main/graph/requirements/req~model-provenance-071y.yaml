@@ -3,7 +3,7 @@
 id: req:model-provenance-071y
 statement: Justification closure reports unjustified-fact when the provenance walk from a fact or rendered element does not end in a verbatim quote in a live section or in derived or decreed provenance with live upstream nodes and an open ratification proposal.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:diagnostic
 - ent:build
 sources:

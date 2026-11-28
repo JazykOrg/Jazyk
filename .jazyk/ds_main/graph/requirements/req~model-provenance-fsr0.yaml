@@ -3,7 +3,7 @@
 id: req:model-provenance-fsr0
 statement: Each attribute carries its own quote, derived, or decree provenance.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:entity
 sources:
 - doc: docs/compiler/model.md

@@ -3,7 +3,7 @@
 id: req:compilation-edit-paths-143n
 statement: Ratification absorbs current section hashes and writes entity review decisions for the confirmed mentions. A reworded statement still derives pair review.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:reconciler
 sources:
 - doc: docs/compiler/compilation.md

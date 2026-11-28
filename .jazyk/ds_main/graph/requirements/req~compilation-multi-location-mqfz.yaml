@@ -3,7 +3,7 @@
 id: req:compilation-multi-location-mqfz
 statement: Justification closure evaluates each stale source separately and stale-provenance reports each missing anchor.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

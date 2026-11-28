@@ -3,7 +3,7 @@
 id: req:model-provenance-0as4
 statement: Entity mentions carry quote provenance. Independent derived or decree provenance persists until an explicit naming mention or ratification supplies a quote.
 entities:
-- ent:semantic-graph
+- ent:graph-provenance
 - ent:entity
 sources:
 - doc: docs/compiler/model.md

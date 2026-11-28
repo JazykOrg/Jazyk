@@ -3,7 +3,7 @@
 id: req:compilation-coverage-d6m0
 statement: The deterministic check flags non-normative text that uses stated obligation terms or definition-list bullets.
 entities:
-- ent:semantic-graph
+- ent:section-coverage
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

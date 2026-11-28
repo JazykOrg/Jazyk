@@ -3,7 +3,7 @@
 id: req:compilation-coverage-trtf
 statement: Source diagram sections carry their own coverage marks.
 entities:
-- ent:semantic-graph
+- ent:section-coverage
 - ent:build
 sources:
 - doc: docs/compiler/compilation.md

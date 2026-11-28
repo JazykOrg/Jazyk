@@ -1,0 +1,20 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:section-coverage
+name: Section Coverage
+definition: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation.
+parent: ent:semantic-graph
+provenance:
+  derived:
+    from:
+    - ent:semantic-graph
+    - req:compilation-coverage-b91a
+    - req:compilation-coverage-d6m0
+    - req:compilation-coverage-hd53
+    - req:compilation-coverage-hzaq
+    - req:compilation-coverage-r3he
+    - req:compilation-coverage-trtf
+    - req:compilation-coverage-vypw
+    - req:compilation-coverage-ywtj
+    - req:compilation-multi-location-czk2
+    reasoning: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation. The exact Semantic Graph-led statements cite its authored contract, and each move preserves existing secondary roles.

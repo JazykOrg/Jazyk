@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-compile-wj7y~req:sessions-trace-events-w9cj
+verdict: consistent
+statements:
+  req:cli-jazyk-compile-wj7y: d6db63b2c4fd483b
+  req:sessions-trace-events-w9cj: cbdc78a153cd051c

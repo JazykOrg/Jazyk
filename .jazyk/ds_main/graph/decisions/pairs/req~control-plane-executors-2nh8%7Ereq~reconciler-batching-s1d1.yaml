@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:control-plane-executors-2nh8~req:reconciler-batching-s1d1
+verdict: consistent
+statements:
+  req:control-plane-executors-2nh8: 2f2ff91f5a20e7e7
+  req:reconciler-batching-s1d1: 31c8fc3927652d69

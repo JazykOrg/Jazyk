@@ -3905,3 +3905,7 @@ Recorded 62 shared-agent-promotions judgments against 70 exact requirements. Reu
 ### Generation 1572
 
 Recorded 71 shared-agent-checkpoints judgments against 41 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.38 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1573
+
+Verified the authored identities, source quotes, current memberships and distinct roles of the reviewed entities. Recorded explicit word matches and preserved ordered roles on each source-backed append. The checkpoint took 20.34 s and changed only the verified review and reference records.

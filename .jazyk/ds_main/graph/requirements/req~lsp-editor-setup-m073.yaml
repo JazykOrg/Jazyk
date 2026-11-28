@@ -4,6 +4,7 @@ id: req:lsp-editor-setup-m073
 statement: Launcher configures LSP independently of ACP registration.
 entities:
 - ent:language-server
+- ent:acp-registration
 sources:
 - doc: docs/frontends/lsp.md
   section: /lsp/editor-setup

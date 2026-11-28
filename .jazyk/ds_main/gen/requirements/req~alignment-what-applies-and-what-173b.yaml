@@ -1,0 +1,33 @@
+id: req:alignment-what-applies-and-what-173b
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/align.rs
+- bootstrap/src/store/sync.rs
+test:
+  kind: programmatic
+  label: renamed_heading_carries_anchors_and_dirties_the_section
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section
+  run: cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-what-applies-and-what-csss:
+    test:
+      kind: programmatic
+      label: renamed_heading_carries_anchors_and_dirties_the_section
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section
+      run: cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact
+      cwd: bootstrap
+    criterion_hash: 77f7e949a71e1616
+    test_hash: 418ef95c536589aa
+    verdict: pass
+    last_run: 2026-11-28T21:20:32Z
+    evidence: A heading rename journals the moved quote, derives a dirty section and drops the prior coverage without a placement proposal.
+hashes:
+  requirement: 62d4e0a4a831e5c3
+  test: 418ef95c536589aa
+  files: 84e101d4a9ed966c
+verdict: pass
+lastRun: 2026-11-28T21:20:32Z
+evidence: A heading rename journals the moved quote, derives a dirty section and drops the prior coverage without a placement proposal.

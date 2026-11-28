@@ -1,0 +1,33 @@
+id: req:alignment-the-place-anchors-goal-k7vg
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/store/apply.rs
+- bootstrap/src/store/sync.rs
+test:
+  kind: programmatic
+  label: place_and_orphan_anchor_apply_and_clear_the_block
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block
+  run: cargo test --locked --lib store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-the-place-anchors-goal-q1qk:
+    test:
+      kind: programmatic
+      label: place_and_orphan_anchor_apply_and_clear_the_block
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block
+      run: cargo test --locked --lib store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block -- --exact
+      cwd: bootstrap
+    criterion_hash: ac2cb6b0140d3776
+    test_hash: 418ef95c536589aa
+    verdict: pass
+    last_run: 2026-11-28T21:20:30Z
+    evidence: Placement with reevaluate moves the quote; the next sync reports the same anchor as stale.
+hashes:
+  requirement: 4439ef8b9a4cd497
+  test: 418ef95c536589aa
+  files: dad6fc7da56c5bfc
+verdict: pass
+lastRun: 2026-11-28T21:20:30Z
+evidence: Placement with reevaluate moves the quote; the next sync reports the same anchor as stale.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-validation-1922~req:compiler-the-acp-bridge-p53p
+verdict: consistent
+statements:
+  req:agent-workflows-validation-1922: 519c69098e5732d2
+  req:compiler-the-acp-bridge-p53p: c7809f274537e8c6

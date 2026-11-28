@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:diagnostic-locations-rc9b~req:model-edge-summary-xsp3
+verdict: consistent
+statements:
+  req:diagnostic-locations-rc9b: 517f9a372ef3d502
+  req:model-edge-summary-xsp3: 081027d55a3c4aeb

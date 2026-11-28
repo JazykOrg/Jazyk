@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-skill-gated-y05w~req:agent-workflows-transport-parity-ckjt
+verdict: consistent
+statements:
+  req:agent-workflows-skill-gated-y05w: 412d503734869fc3
+  req:agent-workflows-transport-parity-ckjt: 7de5fe5c4ef5cde9

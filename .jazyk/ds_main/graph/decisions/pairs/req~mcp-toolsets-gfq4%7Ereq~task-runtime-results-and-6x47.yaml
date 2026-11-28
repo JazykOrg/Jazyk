@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-toolsets-gfq4~req:task-runtime-results-and-6x47
+verdict: consistent
+statements:
+  req:mcp-toolsets-gfq4: 2d5771995e523403
+  req:task-runtime-results-and-6x47: 6dc8dcf6c335edd5

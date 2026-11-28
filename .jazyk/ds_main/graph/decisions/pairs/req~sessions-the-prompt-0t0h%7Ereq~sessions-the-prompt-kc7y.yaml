@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:sessions-the-prompt-0t0h~req:sessions-the-prompt-kc7y
+verdict: consistent
+statements:
+  req:sessions-the-prompt-0t0h: 49b6c1ebd2a5d61f
+  req:sessions-the-prompt-kc7y: 2ad811768fa78468

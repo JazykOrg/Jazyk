@@ -3737,3 +3737,7 @@ Recorded 63 semantic-benchmark-splits judgments against 72 exact requirements. V
 ### Generation 1521
 
 Recorded 4 semantic-benchmark-splits judgments against 4 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 19.05 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1522
+
+Recorded 57 semantic-benchmark-splits judgments against 75 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 19.16 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

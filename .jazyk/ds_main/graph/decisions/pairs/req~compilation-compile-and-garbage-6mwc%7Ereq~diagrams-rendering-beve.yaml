@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-compile-and-garbage-6mwc~req:diagrams-rendering-beve
+verdict: consistent
+statements:
+  req:compilation-compile-and-garbage-6mwc: 7c434d634195c8f2
+  req:diagrams-rendering-beve: 55f9eec2093beb2b

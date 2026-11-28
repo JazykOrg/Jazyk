@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:decision-only-checkpoint-run-the-qacy~req:decision-only-checkpoint-what-wsvj
+verdict: consistent
+statements:
+  req:decision-only-checkpoint-run-the-qacy: 34b1f6af977c97bd
+  req:decision-only-checkpoint-what-wsvj: 8172ef9698bf1051

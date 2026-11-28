@@ -1,0 +1,34 @@
+id: req:compilation-coverage-vypw
+entity: ent:section-coverage
+files:
+- bootstrap/src/cli/inspect.rs
+- bootstrap/src/goals/reconcile_section.rs
+- bootstrap/src/reconcile/checks.rs
+test:
+  kind: programmatic
+  label: unprocessed_section_counts_toward_coverage_without_a_warning
+  artifact: bootstrap/src/cli/inspect_tests.rs
+  name: cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning
+  run: cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-hqx1:
+    test:
+      kind: programmatic
+      label: unprocessed_section_counts_toward_coverage_without_a_warning
+      artifact: bootstrap/src/cli/inspect_tests.rs
+      name: cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning
+      run: cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact
+      cwd: bootstrap
+    criterion_hash: b7ab3bbb18400417
+    test_hash: 80e51dc8cd981902
+    verdict: pass
+    last_run: 2026-11-28T20:43:57Z
+    evidence: A section without a mark has a reconciliation goal, counts in coverage totals, and has no section warning.
+hashes:
+  requirement: 07e409d52910157b
+  test: 80e51dc8cd981902
+  files: 7a5824c825ceef38
+verdict: pass
+lastRun: 2026-11-28T20:43:57Z
+evidence: A section without a mark has a reconciliation goal, counts in coverage totals, and has no section warning.

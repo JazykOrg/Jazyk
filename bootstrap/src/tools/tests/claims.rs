@@ -1052,6 +1052,21 @@ fn placeholder_note_counts_as_absent() {
         )
         .unwrap_err();
     assert_eq!(err.rule, "note-required");
+    let note = "The introductory section only orients readers to the cart section.";
+    t.dispatch(
+        "set_coverage",
+        &json!({"section":"/shop","state":"non-normative","note":note}),
+    )
+    .unwrap();
+    t.dispatch(
+        "mark_goal_done",
+        &json!({"goal":"g:reconcile-section:shop.md#/shop","justification":note}),
+    )
+    .unwrap();
+    assert!(t.staged.iter().any(|op| matches!(op,
+        Op::SetCoverage { section, state, note: Some(saved), .. }
+            if section == "/shop" && state == "non-normative" && saved == note
+    )));
 }
 
 #[test]

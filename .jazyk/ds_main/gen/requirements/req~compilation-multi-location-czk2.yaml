@@ -1,0 +1,33 @@
+id: req:compilation-multi-location-czk2
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: a_second_source_supports_its_own_section_coverage
+  artifact: bootstrap/src/store/tests/sync.rs
+  name: store::tests::sync::a_second_source_supports_its_own_section_coverage
+  run: cargo test --locked --lib store::tests::sync::a_second_source_supports_its_own_section_coverage -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-multi-location-hh05:
+    test:
+      kind: programmatic
+      label: a_second_source_supports_its_own_section_coverage
+      artifact: bootstrap/src/store/tests/sync.rs
+      name: store::tests::sync::a_second_source_supports_its_own_section_coverage
+      run: cargo test --locked --lib store::tests::sync::a_second_source_supports_its_own_section_coverage -- --exact
+      cwd: bootstrap
+    criterion_hash: 42ef41049f8aef6c
+    test_hash: 418ef95c536589aa
+    verdict: pass
+    last_run: 2026-11-28T20:43:59Z
+    evidence: The restatement initially fails coverage. Adding its exact source permits coverage and reload retains only the existing requirement.
+hashes:
+  requirement: 877a8104602bbe23
+  test: 418ef95c536589aa
+  files: 976fdc4daf0ee12e
+verdict: pass
+lastRun: 2026-11-28T20:43:59Z
+evidence: The restatement initially fails coverage. Adding its exact source permits coverage and reload retains only the existing requirement.

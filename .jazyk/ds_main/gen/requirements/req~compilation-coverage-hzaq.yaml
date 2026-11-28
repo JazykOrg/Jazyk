@@ -20,14 +20,16 @@ tests:
       run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
       cwd: bootstrap
     criterion_hash: 1d8f1491685c8381
-    test_hash: 62c8cc60c0e26873
+    test_hash: 418ef95c536589aa
     verdict: pass
-    last_run: 2026-11-28T18:47:13Z
-    evidence: After committing covered, reloading the on-disk store returns that exact coverage state for the parent section.
+    last_run: 2026-11-28T20:45:12Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.77s |      Running unittests src/lib.rs (/private/tmp/jazyk-coverage-slice.CBDWQb/debug/deps/jazyk-8fc15fd…'
 hashes:
   requirement: 955355c8ef28f20a
-  test: 62c8cc60c0e26873
+  test: 418ef95c536589aa
   files: 976fdc4daf0ee12e
 verdict: pass
-lastRun: 2026-11-28T18:47:13Z
-evidence: After committing covered, reloading the on-disk store returns that exact coverage state for the parent section.
+lastRun: 2026-11-28T20:45:12Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.77s |      Running unittests src/lib.rs (/private/tmp/jazyk-coverage-slice.CBDWQb/debug/deps/jazyk-8fc15fd…'

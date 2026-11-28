@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-main-prompt-0vhh~req:agent-workflows-main-prompt-d6sq
+verdict: consistent
+statements:
+  req:agent-workflows-main-prompt-0vhh: d71bfddb8f73386b
+  req:agent-workflows-main-prompt-d6sq: 33fb7589d77cd83b

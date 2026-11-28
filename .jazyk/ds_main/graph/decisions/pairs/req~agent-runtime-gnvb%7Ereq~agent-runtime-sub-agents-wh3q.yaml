@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-gnvb~req:agent-runtime-sub-agents-wh3q
+verdict: consistent
+statements:
+  req:agent-runtime-gnvb: b5f124163134f90c
+  req:agent-runtime-sub-agents-wh3q: 8ba69fe6f568664b

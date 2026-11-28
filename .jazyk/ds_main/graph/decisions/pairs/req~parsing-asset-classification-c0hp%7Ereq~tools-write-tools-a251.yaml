@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-asset-classification-c0hp~req:tools-write-tools-a251
+verdict: consistent
+statements:
+  req:parsing-asset-classification-c0hp: 0bf53234ebd1a13e
+  req:tools-write-tools-a251: a20b297b9a62f279

@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:dirty-set
 name: Dirty set
+not_about:
+- req:cli-jazyk-compile-drqg
 definition: The Reconciler builds the dirty set from current documents and stored facts, and uses change records to identify what requires another reconciliation.
 parent: ent:reconciler
 provenance:

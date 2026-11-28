@@ -5,6 +5,7 @@ statement: The harness owns parsing and alignment, including section diffs and a
 entities:
 - ent:compiler
 - ent:parser
+- ent:anchor-relocation
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/division-of-labor

@@ -3829,3 +3829,7 @@ Recorded 56 reconciler-session-splits-reviewed judgments against 71 exact requir
 ### Generation 1548
 
 Recorded 77 reconciler-session-splits-final judgments against 61 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.19 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1549
+
+Reviewed 12 entity concepts and kept the lookalike pairs separate. Added 22 exact secondary roles across 19 requirements. Distinguished CLI selection of dirty document sets from the Reconciler’s internal dirty set. Preserved every lead, statement, source, and criterion. Derived child ratifications remain open. The checkpoint took 22.65 s and changed only the verified review and reference records.

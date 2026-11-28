@@ -4,6 +4,8 @@ id: req:cli-jazyk-preview-xypr
 statement: CLI preview deterministically renders the exact session prompt, including policy, skills, project and goal blocks, loaded context and worker protocol.
 entities:
 - ent:cli
+- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-preview

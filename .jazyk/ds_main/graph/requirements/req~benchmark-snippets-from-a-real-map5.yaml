@@ -4,6 +4,7 @@ id: req:benchmark-snippets-from-a-real-map5
 statement: The force flag runs a blocked snippet goal and records the skipped readiness constraints.
 entities:
 - ent:benchmark
+- ent:readiness
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/snippets-from-a-real-project

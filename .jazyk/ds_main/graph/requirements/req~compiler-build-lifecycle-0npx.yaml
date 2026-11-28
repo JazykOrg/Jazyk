@@ -5,6 +5,7 @@ statement: The build parses and aligns every document and computes the dirty set
 entities:
 - ent:build
 - ent:parser
+- ent:dirty-set
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/build-lifecycle

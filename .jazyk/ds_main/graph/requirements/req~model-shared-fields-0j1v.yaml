@@ -4,6 +4,7 @@ id: req:model-shared-fields-0j1v
 statement: Confidence is optional numeric metadata on entities, requirements, and criteria. Goal derivation follows facts and saved decisions.
 entities:
 - ent:semantic-graph
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/model.md
   section: /model/shared-fields

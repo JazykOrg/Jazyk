@@ -4,6 +4,7 @@ id: req:gui-api-ekk4
 statement: '`POST /api/board` previews a selected build with selected readiness and batches, omitted-goal count and resolved document/section echoes. It starts no work.'
 entities:
 - ent:gui
+- ent:readiness
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

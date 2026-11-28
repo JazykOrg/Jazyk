@@ -6,6 +6,7 @@ entities:
 - ent:control-plane
 - ent:build
 - ent:jazyk
+- ent:readiness
 sources:
 - doc: docs/compiler/control-plane.md
   section: /control-plane/modes-and-releases

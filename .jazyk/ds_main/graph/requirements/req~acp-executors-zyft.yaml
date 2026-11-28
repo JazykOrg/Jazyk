@@ -5,6 +5,7 @@ statement: Resolve profiles before batching. All goal kinds in one batch share a
 entities:
 - ent:acp-agent
 - ent:session
+- ent:batching
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/executors

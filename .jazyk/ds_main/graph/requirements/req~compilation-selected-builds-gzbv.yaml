@@ -5,6 +5,7 @@ statement: Readiness considers only selected goals. Outside work retains its sta
 entities:
 - ent:build-selection
 - ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/selected-builds

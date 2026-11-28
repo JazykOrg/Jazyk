@@ -5,6 +5,7 @@ statement: Find the exact derived goal by kind and target and retain its change 
 entities:
 - ent:benchmark-sandbox-execution
 - ent:benchmark
+- ent:readiness
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution/derived-goals

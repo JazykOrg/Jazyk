@@ -5,6 +5,7 @@ statement: Edited/moved/split/merged/removed sections produce relocation proposa
 entities:
 - ent:parser
 - ent:compiler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/parsing.md
   section: /parsing/section-diffing

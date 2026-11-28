@@ -1,0 +1,26 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:component/public-scope-systems-and
+area:
+  target: scope:public
+  extent: selection
+purpose: Which systems and execution capabilities have independent positions at the public scope root?
+relationships:
+  mode: selected
+kind: component
+title: Public scope systems and capabilities
+members:
+- ent:jazyk
+- ent:browser-backend
+- ent:embedded-agent-runtime
+- ent:binding
+- ent:public-site
+provenance:
+  derived:
+    from:
+    - ent:jazyk
+    - ent:browser-backend
+    - ent:embedded-agent-runtime
+    - ent:binding
+    - ent:public-site
+    reasoning: The five members are the modeled public-root product and execution subjects, based on the Jazyk architecture, public site and browser interface specifications, and the Binding and Embedded agent runtime contracts. The view shows scope positions only and makes no new ownership or dependency claims.

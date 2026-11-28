@@ -1,0 +1,26 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:class/public-scope-policy-and-model
+area:
+  target: scope:public
+  extent: selection
+purpose: Which policy and semantic model concepts have independent positions at the public scope root?
+relationships:
+  mode: selected
+kind: class
+title: Public scope policy and model concepts
+members:
+- ent:agent-context
+- ent:conversational-policy
+- ent:section
+- ent:relationship
+- ent:state-machine
+provenance:
+  derived:
+    from:
+    - ent:agent-context
+    - ent:conversational-policy
+    - ent:section
+    - ent:relationship
+    - ent:state-machine
+    reasoning: The five public-root members separate agent context and conversational policy from Section, Relationship and State machine. Their source contracts describe independently named concepts. The view enumerates the level without implying any new associations between them.

@@ -3969,3 +3969,7 @@ Verified the source quotes, complete requirement membership and separately scope
 ### Generation 1590
 
 Recorded 31 gui-generation-reference-moves judgments against 43 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.50 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1591
+
+Covered all ten public root subjects with two authored structural views. The component view lists systems and execution capabilities. The class view lists policy and model concepts. Both use explicit member selection and cite their exact members as derived evidence. Jazyk accepted the mandatory area coverage and published the two view definitions with zero other graph changes.

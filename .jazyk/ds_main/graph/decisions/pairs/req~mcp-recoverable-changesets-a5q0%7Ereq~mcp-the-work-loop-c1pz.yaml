@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-recoverable-changesets-a5q0~req:mcp-the-work-loop-c1pz
+verdict: consistent
+statements:
+  req:mcp-recoverable-changesets-a5q0: bbbab42aacc32816
+  req:mcp-the-work-loop-c1pz: 84f8aa4cd3d3bb68

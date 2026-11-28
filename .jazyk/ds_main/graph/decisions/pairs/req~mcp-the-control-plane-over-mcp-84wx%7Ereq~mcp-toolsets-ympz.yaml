@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-the-control-plane-over-mcp-84wx~req:mcp-toolsets-ympz
+verdict: consistent
+statements:
+  req:mcp-the-control-plane-over-mcp-84wx: 8107854db080451b
+  req:mcp-toolsets-ympz: abdecc6c41e40763

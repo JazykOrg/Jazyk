@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-stop-fence-9nkv~req:mcp-the-work-loop-smb3
+verdict: consistent
+statements:
+  req:mcp-stop-fence-9nkv: a8daa894ae47e5f6
+  req:mcp-the-work-loop-smb3: 571ff9cc8ab95f21

@@ -3,7 +3,7 @@
 id: req:gui-selected-builds-vvsg
 statement: A steered request returns the existing job ID and steered true. Stop cancels that job and all its selections.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/selected-builds

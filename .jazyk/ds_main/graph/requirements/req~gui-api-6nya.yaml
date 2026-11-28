@@ -3,7 +3,7 @@
 id: req:gui-api-6nya
 statement: '`PUT /api/docs/content` requires a matching hash to replace an existing document and uses exclusive creation when the hash is omitted. Conflicting writes return 409.'
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

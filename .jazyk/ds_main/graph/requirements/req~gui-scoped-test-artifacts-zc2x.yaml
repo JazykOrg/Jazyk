@@ -3,7 +3,7 @@
 id: req:gui-scoped-test-artifacts-zc2x
 statement: A verify request without a set ID validates all affected sets before running them sequentially in one durable job. It rejects malformed paths and simultaneous nonempty targets.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/scoped-test-artifacts

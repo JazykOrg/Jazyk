@@ -3,7 +3,7 @@
 id: req:gui-file-management-yhq2
 statement: File moves leave absolute URLs, code, prose, external documents and binary links untouched. The response lists changed files and deletion leaves references in place.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/file-management

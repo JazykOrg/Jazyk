@@ -3,7 +3,7 @@
 id: req:gui-events-jwn7
 statement: Each journal opened goal emits goal.opened with cause and originating batch, and each resolved goal emits goal.resolved with generation and justification. Failures and parking travel with board changes.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

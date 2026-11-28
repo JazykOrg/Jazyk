@@ -3,7 +3,7 @@
 id: req:gui-serving-jjda
 statement: With no explicit port, the GUI tries 4680 through 4711 in order, moving on only when a port is in use and reporting an error when the range is exhausted.
 entities:
-- ent:gui
+- ent:local-gui-serving
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

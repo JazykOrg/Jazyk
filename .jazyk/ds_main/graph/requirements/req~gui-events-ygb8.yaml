@@ -3,7 +3,7 @@
 id: req:gui-events-ygb8
 statement: Control change events are set-scoped and include release and worker activity, worker snapshots and a following board derivation.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

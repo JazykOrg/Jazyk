@@ -3,7 +3,7 @@
 id: req:gui-workflow-jobs-ggem
 statement: Portable binary project file reads return base64 and content type. Native and hosted reads use raw bytes; text reads retain their ordinary shape.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/workflow-jobs

@@ -3,7 +3,7 @@
 id: req:gui-api-psk8
 statement: Project text reads return path, text and hash for UTF-8 files. Text replacement checks the base hash and preserves permissions, keeping secrets and settings out of the generic editor.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

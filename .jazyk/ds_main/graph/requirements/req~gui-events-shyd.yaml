@@ -3,7 +3,7 @@
 id: req:gui-events-shyd
 statement: Pending-change events represent verification and unclaimed-file counts. Bind and generate counts travel with board changes.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

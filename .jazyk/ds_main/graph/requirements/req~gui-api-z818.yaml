@@ -3,7 +3,7 @@
 id: req:gui-api-z818
 statement: '`GET /api/diagram-suppressions` lists current and expired decisions with reason, baseline, provenance and document set.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

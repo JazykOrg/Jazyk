@@ -3,7 +3,7 @@
 id: req:gui-api-qxpq
 statement: Document writes are limited to validated project inputs and exclude generated output and paths escaping the project. The next build journals sections changed by a save as edit work.
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

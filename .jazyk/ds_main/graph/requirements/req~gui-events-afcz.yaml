@@ -3,7 +3,7 @@
 id: req:gui-events-afcz
 statement: Board derivation coalesces causes per set over roughly 300 ms and allows one derivation per set at a time.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

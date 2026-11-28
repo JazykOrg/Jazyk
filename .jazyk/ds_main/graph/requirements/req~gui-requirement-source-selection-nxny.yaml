@@ -3,7 +3,7 @@
 id: req:gui-requirement-source-selection-nxny
 statement: Requirement reads expose all sources. A quoted fact edit can select one source by document, section and quote. With multiple sources and no selection, the endpoint returns candidates without committing.
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/requirement-source-selection

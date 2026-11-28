@@ -3,7 +3,7 @@
 id: req:gui-api-gvc7
 statement: '`GET /api/ripple` derives a causality graph from the journal by generation or a touched node, optionally walking back to causes. It reports cost and parked and failed goals with reasons.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

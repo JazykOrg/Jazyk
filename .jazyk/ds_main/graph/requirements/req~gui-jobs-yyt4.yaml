@@ -3,7 +3,7 @@
 id: req:gui-jobs-yyt4
 statement: Stop removes queued follow-up jobs for the same set and suppresses automatic retry until the next explicit build. Saved document edits and workflow settings remain, and cancellation does not spend a failed-session attempt.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

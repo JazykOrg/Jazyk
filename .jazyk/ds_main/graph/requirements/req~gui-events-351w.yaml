@@ -3,7 +3,7 @@
 id: req:gui-events-351w
 statement: Chat SSE events report session updates, pending permission and session list changes.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

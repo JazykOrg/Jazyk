@@ -3,7 +3,7 @@
 id: req:gui-jobs-yk0h
 statement: The local server queues supported build, compile, generation, verification, audit, decompilation and benchmark jobs through `POST /api/jobs` and returns a job ID.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

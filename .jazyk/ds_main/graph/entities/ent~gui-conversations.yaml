@@ -1,0 +1,27 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-conversations
+name: GUI conversations
+definition: GUI conversations report chat and agent state, admit input and expose committed effects.
+parent: ent:gui
+provenance:
+  derived:
+    from:
+    - ent:gui
+    - req:gui-agents-83cg
+    - req:gui-agents-c42z
+    - req:gui-agents-cr2t
+    - req:gui-agents-rcag
+    - req:gui-agents-wpcn
+    - req:gui-agents-xg4w
+    - req:gui-chat-input-admission-4bqk
+    - req:gui-chat-input-admission-a9t8
+    - req:gui-chat-input-admission-ctpy
+    - req:gui-chat-input-admission-eyrv
+    - req:gui-chat-input-admission-x2th
+    - req:gui-chat-input-admission-zfc6
+    - req:gui-turn-effects-11kd
+    - req:gui-turn-effects-fgd1
+    - req:gui-turn-effects-jk0s
+    - req:gui-turn-effects-km3c
+    reasoning: GUI conversations report chat and agent state, admit input and expose committed effects. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles.

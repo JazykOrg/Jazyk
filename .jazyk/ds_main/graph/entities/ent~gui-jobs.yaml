@@ -1,0 +1,47 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-jobs
+name: GUI jobs
+definition: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification.
+parent: ent:gui
+provenance:
+  derived:
+    from:
+    - ent:gui
+    - req:gui-api-13sp
+    - req:gui-api-7yrt
+    - req:gui-api-9ebf
+    - req:gui-api-da6e
+    - req:gui-api-ekk4
+    - req:gui-api-nm12
+    - req:gui-jobs-0sn1
+    - req:gui-jobs-1p9v
+    - req:gui-jobs-drmz
+    - req:gui-jobs-f3vb
+    - req:gui-jobs-f6xd
+    - req:gui-jobs-n3ng
+    - req:gui-jobs-p4fs
+    - req:gui-jobs-pvw3
+    - req:gui-jobs-pw59
+    - req:gui-jobs-qh5w
+    - req:gui-jobs-tjd5
+    - req:gui-jobs-vevk
+    - req:gui-jobs-vmbc
+    - req:gui-jobs-y2wx
+    - req:gui-jobs-y4kf
+    - req:gui-jobs-y5cz
+    - req:gui-jobs-yk0h
+    - req:gui-jobs-yyt4
+    - req:gui-jobs-z7tn
+    - req:gui-scoped-test-artifacts-qpsm
+    - req:gui-scoped-test-artifacts-zc2x
+    - req:gui-selected-builds-2gds
+    - req:gui-selected-builds-a4nr
+    - req:gui-selected-builds-ej07
+    - req:gui-selected-builds-h995
+    - req:gui-selected-builds-vvsg
+    - req:gui-selected-builds-ynqt
+    - req:gui-workflow-jobs-1m78
+    - req:gui-workflow-jobs-ggem
+    - req:gui-workflow-jobs-t1rk
+    reasoning: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles.

@@ -3,7 +3,7 @@
 id: req:gui-serving-xx3m
 statement: An explicit port binds only that port, or asks the operating system for an ephemeral port for --port 0. The connect URL uses the actual port.
 entities:
-- ent:gui
+- ent:local-gui-serving
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

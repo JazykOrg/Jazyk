@@ -3,7 +3,7 @@
 id: req:gui-api-hzpd
 statement: Output directory listing recurses through a validated output subdirectory and reports each visible file’s relative path and size.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

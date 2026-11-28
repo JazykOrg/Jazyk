@@ -3,7 +3,7 @@
 id: req:gui-product-file-markings-5fd7
 statement: Project file listings include a product boolean. Task products patterns identify retained outputs.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/product-file-markings

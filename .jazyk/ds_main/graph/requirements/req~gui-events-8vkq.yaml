@@ -3,7 +3,7 @@
 id: req:gui-events-8vkq
 statement: Board changes follow commits, document saves, control changes and triage. The event reports counts and the editor fetches cards separately.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

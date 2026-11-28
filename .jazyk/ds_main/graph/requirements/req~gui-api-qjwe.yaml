@@ -3,7 +3,7 @@
 id: req:gui-api-qjwe
 statement: Deliverable baselines are read from their confined snapshot directory and return 404 when generation has not rewritten the file.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

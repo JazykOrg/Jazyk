@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-vgb8
+rule: ratification-pending
+severity: info
+subjects:
+- ent:gui-document-and-fact-editing
+message: ent:gui-document-and-fact-editing is derived and no document states it.
+reasoning: GUI document and fact editing checks source identity and applies permitted prose and graph updates. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:gui, req:gui-api-2am8, req:gui-api-4meq, req:gui-api-5edh, req:gui-api-6nya, req:gui-api-adg6, req:gui-api-c9bs, req:gui-api-n1fg, req:gui-api-qxpq, req:gui-api-wghm, req:gui-requirement-source-selection-88d6, req:gui-requirement-source-selection-nxny)
+prompt:
+  question: 'Should docs/frontends/gui.md state it? "GUI document and fact editing: GUI document and fact editing checks source identity and applies permitted prose and graph updates."'
+  options:
+  - label: Insert into docs/frontends/gui.md /local-editor-api/api
+    edit:
+      doc: docs/frontends/gui.md
+      section: /local-editor-api/api
+      old_text: ''
+      new_text: 'GUI document and fact editing: GUI document and fact editing checks source identity and applies permitted prose and graph updates.'
+  - label: Retract
+    answer: retract
+  freeform: true

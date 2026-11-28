@@ -3,7 +3,7 @@
 id: req:gui-jobs-0sn1
 statement: Memory retains active jobs and the 50 most recent finished ones. Older finished jobs are served from transcripts or return 404 if their transcript was removed.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

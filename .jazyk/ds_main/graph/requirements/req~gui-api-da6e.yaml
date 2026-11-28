@@ -3,7 +3,7 @@
 id: req:gui-api-da6e
 statement: '`GET /api/verify/matrix` returns derived ledger status and rollups, criteria test metadata and verdicts, implementation files and traceability sites. Optional CSV or Markdown formats download the same rows.'
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

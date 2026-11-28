@@ -3,7 +3,7 @@
 id: req:gui-symlink-file-entries-sfw6
 statement: Project listings describe symlinks and dangling links. Reads resolve target bytes, while deleting a link removes the link itself and preserves the target.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/symlink-file-entries

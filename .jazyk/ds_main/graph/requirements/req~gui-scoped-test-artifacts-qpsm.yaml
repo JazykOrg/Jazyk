@@ -3,7 +3,7 @@
 id: req:gui-scoped-test-artifacts-qpsm
 statement: The testPaths capability advertises exact artifact selection. Verify jobs accept nonempty relative test paths and can target an explicit set.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/scoped-test-artifacts

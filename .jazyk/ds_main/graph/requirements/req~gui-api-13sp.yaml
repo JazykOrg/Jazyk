@@ -3,7 +3,7 @@
 id: req:gui-api-13sp
 statement: '`GET /api/gen/pending` exposes open generation and binding work. A per-entity generation package read returns 404 on unknown entities.'
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

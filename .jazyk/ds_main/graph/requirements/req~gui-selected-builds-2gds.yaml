@@ -3,7 +3,7 @@
 id: req:gui-selected-builds-2gds
 statement: Compile and workflow jobs can advertise selection support and accept a nonempty list of document paths or one-based line intervals with an explicit setId.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/selected-builds

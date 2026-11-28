@@ -3,7 +3,7 @@
 id: req:gui-chat-input-admission-ctpy
 statement: If a terminal transcript event does not persist, the admitted input restores as interrupted. Incremental writes report errors without flushing every text delta.
 entities:
-- ent:gui
+- ent:gui-conversations
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/chat-input-admission

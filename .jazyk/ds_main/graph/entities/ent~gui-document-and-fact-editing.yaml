@@ -1,0 +1,22 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-document-and-fact-editing
+name: GUI document and fact editing
+definition: GUI document and fact editing checks source identity and applies permitted prose and graph updates.
+parent: ent:gui
+provenance:
+  derived:
+    from:
+    - ent:gui
+    - req:gui-api-2am8
+    - req:gui-api-4meq
+    - req:gui-api-5edh
+    - req:gui-api-6nya
+    - req:gui-api-adg6
+    - req:gui-api-c9bs
+    - req:gui-api-n1fg
+    - req:gui-api-qxpq
+    - req:gui-api-wghm
+    - req:gui-requirement-source-selection-88d6
+    - req:gui-requirement-source-selection-nxny
+    reasoning: GUI document and fact editing checks source identity and applies permitted prose and graph updates. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles.

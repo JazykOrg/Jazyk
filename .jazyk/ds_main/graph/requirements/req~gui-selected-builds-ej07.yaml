@@ -3,7 +3,7 @@
 id: req:gui-selected-builds-ej07
 statement: When a selection cannot steer an existing job it queues separately. A running job uses the documents from its start.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/selected-builds

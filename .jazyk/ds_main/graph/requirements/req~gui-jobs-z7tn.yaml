@@ -3,7 +3,7 @@
 id: req:gui-jobs-z7tn
 statement: An attached agent preference turns a build into a compile release for that agent.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

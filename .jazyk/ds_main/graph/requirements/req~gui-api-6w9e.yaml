@@ -3,7 +3,7 @@
 id: req:gui-api-6w9e
 statement: Project file reads enforce project path protections, redact API key values, and report invalid or missing paths and nontext handling with the specified status codes.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

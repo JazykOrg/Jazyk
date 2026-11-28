@@ -3,7 +3,7 @@
 id: req:gui-serving-wn24
 statement: The unauthenticated `GET /api/ping` endpoint returns the application name, binary version, editor protocol version and project root. Port discovery identifies the occupying project when it can.
 entities:
-- ent:gui
+- ent:local-gui-serving
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

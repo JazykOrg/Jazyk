@@ -3,7 +3,7 @@
 id: req:gui-api-kb73
 statement: Raw deliverable reads return confined product bytes with the extension’s content type. Download links can authenticate with the token query parameter.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

@@ -3,7 +3,7 @@
 id: req:gui-events-g325
 statement: The GUI SSE stream uses monotonic sequence IDs and a replay ring. Gaps beyond the ring or IDs issued by an earlier server process result in resync.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

@@ -3,7 +3,7 @@
 id: req:gui-jobs-pvw3
 statement: Every job persists a JSON-lines transcript with metadata, numbered events and outcome. Job history survives process restarts and startup removes transcripts older than 30 days.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

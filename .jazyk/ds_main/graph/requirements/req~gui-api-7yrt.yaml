@@ -3,7 +3,7 @@
 id: req:gui-api-7yrt
 statement: '`GET /api/verify/pending` groups pending verification by reason.'
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

@@ -3,7 +3,7 @@
 id: req:gui-serving-2cnh
 statement: The GUI API uses the admitted editor origin for CORS, explicitly allows private-network preflight and serves cross-origin resources to the isolated editor.
 entities:
-- ent:gui
+- ent:local-gui-serving
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

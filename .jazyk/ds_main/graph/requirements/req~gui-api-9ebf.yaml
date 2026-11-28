@@ -3,7 +3,7 @@
 id: req:gui-api-9ebf
 statement: Transcript listing returns up to 200 past runs by descending start time, including metadata, event counts and any recorded outcome.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

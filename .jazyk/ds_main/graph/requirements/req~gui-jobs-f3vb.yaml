@@ -3,7 +3,7 @@
 id: req:gui-jobs-f3vb
 statement: Stop cancels the active session and releases live attachments. Recoverable changesets retain durable staged work, while accepted commits stay atomic and late replies cannot commit the cancelled session.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

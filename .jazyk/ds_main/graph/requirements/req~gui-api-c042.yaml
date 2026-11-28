@@ -3,7 +3,7 @@
 id: req:gui-api-c042
 statement: '`GET /api/views` lists authored views with kind, title, member and edge counts and limit status.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

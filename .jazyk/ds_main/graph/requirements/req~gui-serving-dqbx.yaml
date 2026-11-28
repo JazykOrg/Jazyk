@@ -3,7 +3,7 @@
 id: req:gui-serving-dqbx
 statement: The GUI HTTP server binds only to `127.0.0.1`.
 entities:
-- ent:gui
+- ent:local-gui-serving
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

@@ -3,7 +3,7 @@
 id: req:gui-file-management-6h1m
 statement: A project move updates Markdown links, image destinations and reference definitions in writable project documents. Moved documents retain outgoing targets, including fragments and queries.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/file-management

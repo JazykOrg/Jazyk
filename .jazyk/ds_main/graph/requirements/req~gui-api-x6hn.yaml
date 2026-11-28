@@ -3,7 +3,7 @@
 id: req:gui-api-x6hn
 statement: Output file reads are read-only and confined to visible relative output paths. Responses use extension content types; invalid paths return 400 and missing files return 404.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

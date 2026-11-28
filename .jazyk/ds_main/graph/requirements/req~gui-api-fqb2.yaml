@@ -3,7 +3,7 @@
 id: req:gui-api-fqb2
 statement: '`GET /api/coverage` reports each document’s section tree and coverage.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

@@ -3,7 +3,7 @@
 id: req:gui-jobs-qh5w
 statement: Job reads list jobs and expose one job’s state, result and full numbered event history. The cancel endpoint requests cancellation.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

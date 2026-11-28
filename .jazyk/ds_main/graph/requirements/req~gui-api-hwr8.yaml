@@ -3,7 +3,7 @@
 id: req:gui-api-hwr8
 statement: Project file creation is exclusive, validates the target and file package, creates needed folders, uses normal permissions, and limits files to 32 MiB.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

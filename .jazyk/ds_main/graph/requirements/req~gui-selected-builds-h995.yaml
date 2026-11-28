@@ -3,7 +3,7 @@
 id: req:gui-selected-builds-h995
 statement: A new selected request merges into a queued job with the same kind, set and steps. An unselected request widens it to the whole set.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/selected-builds

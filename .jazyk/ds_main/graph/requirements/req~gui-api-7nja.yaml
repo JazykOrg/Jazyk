@@ -3,7 +3,7 @@
 id: req:gui-api-7nja
 statement: Deliverable file reads report text or binary size and resolved ledger sites and test names, deduplicate headline tests and report requirement verification status. Reads are confined to the deliverable.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

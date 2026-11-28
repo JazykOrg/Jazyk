@@ -3,7 +3,7 @@
 id: req:gui-jobs-tjd5
 statement: An incomplete automatic compile retries per set with backoff from 30 seconds, doubling to five minutes. Completion and document changes reset it.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

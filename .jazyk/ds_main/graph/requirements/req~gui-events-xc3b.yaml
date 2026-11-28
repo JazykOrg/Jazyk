@@ -3,7 +3,7 @@
 id: req:gui-events-xc3b
 statement: Store lock events reflect locks acquired or released by local or external work. Generation events attach new journal entries as the counter advances.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

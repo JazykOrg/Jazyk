@@ -3,7 +3,7 @@
 id: req:gui-events-wpt3
 statement: Document change events report matched document edits and whether the graph is stale.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

@@ -3,7 +3,7 @@
 id: req:gui-events-ynkk
 statement: Watch state changes carry compile and generation modes.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

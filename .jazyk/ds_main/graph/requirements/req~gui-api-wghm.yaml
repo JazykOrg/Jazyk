@@ -3,7 +3,7 @@
 id: req:gui-api-wghm
 statement: Fact edits of quoted data without a proposal request a source rewrite. Echoing the proposal applies graph and prose atomically, rejecting concurrent disk or unsaved editor changes with 409.
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

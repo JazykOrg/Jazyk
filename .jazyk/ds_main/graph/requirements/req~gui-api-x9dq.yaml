@@ -3,7 +3,7 @@
 id: req:gui-api-x9dq
 statement: Raw project file preview returns bytes with content type on a server, or a base64 JSON envelope in a browser tab. It uses the project file read restrictions.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

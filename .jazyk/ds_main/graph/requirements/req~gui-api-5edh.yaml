@@ -3,7 +3,7 @@
 id: req:gui-api-5edh
 statement: '`DELETE /api/docs/content` removes the document and leaves graph reconciliation and garbage collection to the next build.'
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

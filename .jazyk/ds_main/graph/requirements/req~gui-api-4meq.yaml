@@ -3,7 +3,7 @@
 id: req:gui-api-4meq
 statement: '`GET /api/docs/content` returns raw text, hash and compiler-independent broken-link diagnostics with zero-based UTF-16 positions for every occurrence.'
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

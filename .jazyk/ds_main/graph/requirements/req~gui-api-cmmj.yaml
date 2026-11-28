@@ -3,7 +3,7 @@
 id: req:gui-api-cmmj
 statement: The project file listing reports project-relative paths and sizes, project output and deliverable locations, and the docs glob. Skipped dependency/build files appear only if saved task product rules select them.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

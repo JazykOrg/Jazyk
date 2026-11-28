@@ -3,7 +3,7 @@
 id: req:gui-api-c9bs
 statement: A graph-only fact edit is a decree and queues ratification. The reply identifies the generation and pending diagnostic.
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 - ent:diagnostic
 sources:
 - doc: docs/frontends/gui.md

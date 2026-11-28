@@ -3,7 +3,7 @@
 id: req:gui-symlink-file-entries-3phw
 statement: Project file creation can exclusively create a native or virtual symlink to a direct eligible project file. The request cannot mix symlinkTarget and file content.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/symlink-file-entries

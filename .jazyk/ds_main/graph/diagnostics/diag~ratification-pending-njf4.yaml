@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-njf4
+rule: ratification-pending
+severity: info
+subjects:
+- ent:local-gui-serving
+message: ent:local-gui-serving is derived and no document states it.
+reasoning: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:gui, req:gui-serving-15gr, req:gui-serving-2cnh, req:gui-serving-4td3, req:gui-serving-6nr2, req:gui-serving-aj8f, req:gui-serving-dqbx, req:gui-serving-jjda, req:gui-serving-m2ns, req:gui-serving-tj6b, req:gui-serving-wn24, req:gui-serving-xx3m)
+prompt:
+  question: 'Should docs/frontends/gui.md state it? "Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules."'
+  options:
+  - label: Insert into docs/frontends/gui.md /local-editor-api/serving
+    edit:
+      doc: docs/frontends/gui.md
+      section: /local-editor-api/serving
+      old_text: ''
+      new_text: 'Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.'
+  - label: Retract
+    answer: retract
+  freeform: true

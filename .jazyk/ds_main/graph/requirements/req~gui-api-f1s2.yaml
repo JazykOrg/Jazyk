@@ -3,7 +3,7 @@
 id: req:gui-api-f1s2
 statement: '`GET /api/find` matches every query word case-insensitively and returns each hit kind, title, relevant detail and navigation target.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

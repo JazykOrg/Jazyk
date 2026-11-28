@@ -3,7 +3,7 @@
 id: req:gui-api-2am8
 statement: '`POST /api/docs/rename` moves between valid document paths with an unused target. The next reconciler pass updates references.'
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 - ent:reconciler
 sources:
 - doc: docs/frontends/gui.md

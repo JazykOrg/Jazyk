@@ -3,7 +3,7 @@
 id: req:gui-api-maxk
 statement: '`GET /api/entities/{id}` returns the entity, containment, attributes, requirements, relationships, view membership, machine when present and verification statuses.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

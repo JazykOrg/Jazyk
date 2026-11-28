@@ -3,7 +3,7 @@
 id: req:gui-api-f8c0
 statement: '`GET /api/context` renders a target and its expansion handles through the loaded-set model.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

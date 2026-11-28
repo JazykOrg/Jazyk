@@ -3,7 +3,7 @@
 id: req:gui-jobs-vevk
 statement: A duplicate queued compile submission returns the queued job ID. A selection can widen a queued or active compile.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

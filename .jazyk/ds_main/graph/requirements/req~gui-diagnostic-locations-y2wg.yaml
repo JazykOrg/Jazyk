@@ -3,7 +3,7 @@
 id: req:gui-diagnostic-locations-y2wg
 statement: The shared diagnostic resolver serves native and browser transports. Global problem counts include all open unsuppressed visible findings, including ones lacking locations.
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/diagnostic-locations

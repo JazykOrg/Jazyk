@@ -1,0 +1,22 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:gui-event-stream
+name: GUI event stream
+definition: The GUI event stream delivers job and project changes and identifies when a client should resynchronize.
+parent: ent:gui
+provenance:
+  derived:
+    from:
+    - ent:gui
+    - req:gui-events-351w
+    - req:gui-events-8vkq
+    - req:gui-events-afcz
+    - req:gui-events-g325
+    - req:gui-events-jwn7
+    - req:gui-events-shyd
+    - req:gui-events-wpt3
+    - req:gui-events-xc3b
+    - req:gui-events-xgn7
+    - req:gui-events-ygb8
+    - req:gui-events-ynkk
+    reasoning: The GUI event stream delivers job and project changes and identifies when a client should resynchronize. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles.

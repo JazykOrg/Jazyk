@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-efnr
+rule: ratification-pending
+severity: info
+subjects:
+- ent:gui-project-files
+message: ent:gui-project-files is derived and no document states it.
+reasoning: GUI project file operations list, read and edit eligible project files and distinguish retained deliverable outputs. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:gui, req:gui-api-6w9e, req:gui-api-7nja, req:gui-api-cmmj, req:gui-api-d3hw, req:gui-api-hwr8, req:gui-api-hzpd, req:gui-api-kb73, req:gui-api-psk8, req:gui-api-qjwe, req:gui-api-x6hn, req:gui-api-x9dq, req:gui-api-xxn0, req:gui-file-management-6h1m, req:gui-file-management-yhq2, req:gui-file-management-zw36, req:gui-product-file-markings-5fd7, req:gui-product-file-markings-bqz2, req:gui-product-file-markings-qcgd, req:gui-symlink-file-entries-3phw, req:gui-symlink-file-entries-sfw6)
+prompt:
+  question: 'Should docs/frontends/gui.md state it? "GUI project files: GUI project file operations list, read and edit eligible project files and distinguish retained deliverable outputs."'
+  options:
+  - label: Insert into docs/frontends/gui.md /local-editor-api/api
+    edit:
+      doc: docs/frontends/gui.md
+      section: /local-editor-api/api
+      old_text: ''
+      new_text: 'GUI project files: GUI project file operations list, read and edit eligible project files and distinguish retained deliverable outputs.'
+  - label: Retract
+    answer: retract
+  freeform: true

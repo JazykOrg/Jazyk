@@ -3,7 +3,7 @@
 id: req:gui-diagnostic-locations-139f
 statement: Graph responses expose diagnosticLocations keyed by ID with project-relative path, document or file kind, optional section and quote, and whether the location is related.
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/diagnostic-locations

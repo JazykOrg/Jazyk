@@ -3,7 +3,7 @@
 id: req:gui-file-management-zw36
 statement: Project file management advertises fileActions and offers single-file rename and delete. These operations apply project write guards, reject directories, protected paths and collisions, and leave graph updates to the next authorized build.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/file-management

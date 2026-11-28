@@ -3,7 +3,7 @@
 id: req:gui-serving-15gr
 statement: The server checks the origin of write requests and LSP upgrades with or without token authentication. Unadmitted browser requests receive 403.
 entities:
-- ent:gui
+- ent:local-gui-serving
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/serving

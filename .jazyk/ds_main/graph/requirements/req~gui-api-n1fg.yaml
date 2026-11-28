@@ -3,7 +3,7 @@
 id: req:gui-api-n1fg
 statement: '`GET /api/docs/baseline` reconstructs the last reconciled text from the stored section tree and returns 404 before first reconciliation.'
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

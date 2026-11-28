@@ -3,7 +3,7 @@
 id: req:gui-selected-builds-a4nr
 statement: A running job accepts added selected items in its first action when every newly selected document is unchanged since start. The board includes them after the active batch and the trace records selection.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/selected-builds

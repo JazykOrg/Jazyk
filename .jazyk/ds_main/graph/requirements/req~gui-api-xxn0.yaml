@@ -3,7 +3,7 @@
 id: req:gui-api-xxn0
 statement: Product overview reports recorded medium and build, the first three distinct test commands, and content appropriate to written, built, program or none.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

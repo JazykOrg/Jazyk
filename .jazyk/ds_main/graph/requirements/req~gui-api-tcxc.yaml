@@ -3,7 +3,7 @@
 id: req:gui-api-tcxc
 statement: '`GET /api/tree` returns each scope root and entity, its direct children in document order, child count and optional level-view ID.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 - ent:containment-level
 sources:
 - doc: docs/frontends/gui.md

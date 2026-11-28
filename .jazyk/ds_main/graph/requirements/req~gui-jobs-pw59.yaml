@@ -3,7 +3,7 @@
 id: req:gui-jobs-pw59
 statement: Stopping reports cancelRequested until cleanup completes, then cancelled. The provider request is cancelled where supported and otherwise its eventual reply is ignored.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

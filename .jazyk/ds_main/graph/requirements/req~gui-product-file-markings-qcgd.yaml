@@ -3,7 +3,7 @@
 id: req:gui-product-file-markings-qcgd
 statement: Files under the selected deliverable count as products, excluding source documents, configuration, hidden files and compiler state. The default deliverable honors exclusions.
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/product-file-markings

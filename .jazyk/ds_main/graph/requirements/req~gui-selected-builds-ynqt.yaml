@@ -3,7 +3,7 @@
 id: req:gui-selected-builds-ynqt
 statement: Selected jobs reject malformed selections, unknown paths and missing set IDs with 400. The job records the current selection, and clients only send it when advertised.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/selected-builds

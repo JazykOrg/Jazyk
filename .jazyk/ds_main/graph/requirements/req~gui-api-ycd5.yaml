@@ -3,7 +3,7 @@
 id: req:gui-api-ycd5
 statement: '`GET /api/journal` pages newest entries first for a generation range and includes resolved goals with justifications and opened goals with causes.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

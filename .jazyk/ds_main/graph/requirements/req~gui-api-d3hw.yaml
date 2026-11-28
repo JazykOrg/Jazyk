@@ -3,7 +3,7 @@
 id: req:gui-api-d3hw
 statement: '`GET /api/deliverable` lists selected product files with graph and test bindings and includes recorded medium and build information. Hidden compiler data and dependency/build directories are excluded.'
 entities:
-- ent:gui
+- ent:gui-project-files
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

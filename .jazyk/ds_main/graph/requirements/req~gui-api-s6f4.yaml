@@ -3,7 +3,7 @@
 id: req:gui-api-s6f4
 statement: View detail expansion adds descendant members up to the requested depth with their depth and parent, re-lifts relationships, and reports applied depth and whether deeper detail exists.
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

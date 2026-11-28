@@ -3,7 +3,7 @@
 id: req:gui-api-yz30
 statement: '`GET /api/views/{id}/page` renders JSON diagram identity, level, drawn entities, flow steps and nearby views using the shared diagram-page model.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 - ent:diagram
 sources:
 - doc: docs/frontends/gui.md

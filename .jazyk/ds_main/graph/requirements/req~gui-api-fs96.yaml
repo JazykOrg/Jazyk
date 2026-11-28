@@ -3,7 +3,7 @@
 id: req:gui-api-fs96
 statement: '`GET /api/entities/{id}/card` renders the shared entity card as JSON with identity, provenance, containment, views, relationships, flows, requirement count and pending proposal.'
 entities:
-- ent:gui
+- ent:gui-graph-inspection
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/api

@@ -3,7 +3,7 @@
 id: req:gui-events-xgn7
 statement: Job SSE events expose queued, started, trace and finished states. The trace event wraps a single structured trace entry.
 entities:
-- ent:gui
+- ent:gui-event-stream
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/events

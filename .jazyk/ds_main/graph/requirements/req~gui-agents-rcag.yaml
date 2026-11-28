@@ -3,7 +3,7 @@
 id: req:gui-agents-rcag
 statement: Build-session rows follow session start, section and terminal trace entries, one per concurrent session. A running job without a session has one row.
 entities:
-- ent:gui
+- ent:gui-conversations
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/agents

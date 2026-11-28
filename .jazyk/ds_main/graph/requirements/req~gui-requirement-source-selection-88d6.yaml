@@ -3,7 +3,7 @@
 id: req:gui-requirement-source-selection-88d6
 statement: An accepted source edit revalidates and changes only that prose anchor, preserving other attached locations. A graph-only decree is an explicit separate operation.
 entities:
-- ent:gui
+- ent:gui-document-and-fact-editing
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/requirement-source-selection

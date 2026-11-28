@@ -3,7 +3,7 @@
 id: req:gui-jobs-y4kf
 statement: The GUI streams job progress using the same trace event types as CLI compilation, including batch, session, goal, GC and tool events.
 entities:
-- ent:gui
+- ent:gui-jobs
 sources:
 - doc: docs/frontends/gui.md
   section: /local-editor-api/jobs

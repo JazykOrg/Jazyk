@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-s9kp
 statement: Section-dirty carries the section reference, prior hash and line diff. Section-removed records previous anchors for sweeping.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

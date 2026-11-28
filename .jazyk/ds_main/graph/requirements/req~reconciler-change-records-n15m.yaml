@@ -3,7 +3,7 @@
 id: req:reconciler-change-records-n15m
 statement: A finding whose underlying condition clears needs no session.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records

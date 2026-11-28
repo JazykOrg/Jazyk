@@ -3,7 +3,7 @@
 id: req:reconciler-goal-derivation-yra3
 statement: Goals identify a kind and class, and mandatory goals block convergence.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation

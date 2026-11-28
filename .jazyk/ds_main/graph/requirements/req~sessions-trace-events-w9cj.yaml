@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-w9cj
 statement: Tool trace events record each tool call, result, or error in condensed form.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

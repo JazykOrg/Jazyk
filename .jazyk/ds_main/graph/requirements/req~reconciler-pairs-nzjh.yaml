@@ -3,7 +3,7 @@
 id: req:reconciler-pairs-nzjh
 statement: The unique highest co-reference entity is the hub. It contributes no entity score and hub-only candidates require three common content tokens.
 entities:
-- ent:reconciler
+- ent:requirement-pairs
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs

@@ -3,7 +3,7 @@
 id: req:reconciler-goal-derivation-ea7k
 statement: The goal ID combines kind and target. Targets can be graph IDs, sections, documents, ordered requirement pairs, and scope roots.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation

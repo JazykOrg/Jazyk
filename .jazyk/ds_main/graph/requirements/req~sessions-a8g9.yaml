@@ -3,7 +3,7 @@
 id: req:sessions-a8g9
 statement: The embedded GDK agent requires native tool calling and checkpoints its state beside the open MCP batch on durable hosts. Suspension resumes that session while a new batch starts fresh.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions

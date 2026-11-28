@@ -3,7 +3,7 @@
 id: req:reconciler-change-records-mzyg
 statement: Reconciliation resolves a goal by removing the finding condition or by recording the decision required by its gate.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records

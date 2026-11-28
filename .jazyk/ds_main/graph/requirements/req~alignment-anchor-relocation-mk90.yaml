@@ -3,7 +3,7 @@
 id: req:alignment-anchor-relocation-mk90
 statement: Anchors cover source quotes and independent entity mentions. Requirement-derived mentions move with their sources. Relocation first searches matched sections, then the original document, then all docs for whitespace-insensitive quote hits.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 - ent:requirement
 - ent:entity

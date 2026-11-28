@@ -3,7 +3,7 @@
 id: req:sessions-live-input-and-progress-a4sn
 statement: Provider streams emit separate answer and thought deltas while complete responses determine history and tool arguments. An attempt with visible output retains partial output without automatic retry. Timing events use monotonic durations.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/live-input-and-progress

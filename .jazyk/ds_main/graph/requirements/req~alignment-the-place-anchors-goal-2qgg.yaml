@@ -3,7 +3,7 @@
 id: req:alignment-the-place-anchors-goal-2qgg
 statement: Each document with unresolved placement proposals yields one place-anchors goal showing old wording, location and candidate excerpts.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:compile-goal
 sources:
 - doc: docs/compiler/alignment.md

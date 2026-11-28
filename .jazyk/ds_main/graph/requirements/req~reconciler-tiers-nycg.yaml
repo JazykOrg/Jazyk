@@ -3,7 +3,7 @@
 id: req:reconciler-tiers-nycg
 statement: Diagram coverage waits for upstream extraction and judgment to settle and for any open or parked mandatory abstract-entity goal in its area. Tier-four criteria, binding, generation, verification, ratification and answer work wait while a tier-zero, one or two goal is open or parked.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/tiers

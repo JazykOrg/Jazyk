@@ -1,0 +1,27 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:dirty-set
+name: Dirty set
+definition: The Reconciler builds the dirty set from current documents and stored facts, and uses change records to identify what requires another reconciliation.
+parent: ent:reconciler
+provenance:
+  derived:
+    from:
+    - ent:reconciler
+    - req:reconciler-change-records-26jw
+    - req:reconciler-change-records-6sc6
+    - req:reconciler-change-records-mcq7
+    - req:reconciler-change-records-mwj9
+    - req:reconciler-change-records-mzyg
+    - req:reconciler-change-records-n15m
+    - req:reconciler-change-records-nmmb
+    - req:reconciler-change-records-zhwe
+    - req:reconciler-dirty-set-83ce
+    - req:reconciler-dirty-set-9bfg
+    - req:reconciler-dirty-set-e5ds
+    - req:reconciler-dirty-set-n60j
+    - req:reconciler-dirty-set-nkz4
+    - req:reconciler-dirty-set-pnt5
+    - req:reconciler-dirty-set-s9kp
+    - req:reconciler-dirty-set-yq7s
+    reasoning: The Reconciler builds the dirty set from current documents and stored facts, and uses change records to identify what requires another reconciliation. These exact source-backed responsibilities preserve existing secondary roles.

@@ -3,7 +3,7 @@
 id: req:reconciler-pairs-pw1m
 statement: Pair scoring stems words by suffix then terminal e. Goal-hint and lookalike tokenization use suffix stripping only.
 entities:
-- ent:reconciler
+- ent:requirement-pairs
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs

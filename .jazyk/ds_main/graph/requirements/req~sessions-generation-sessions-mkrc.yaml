@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-mkrc
 statement: Compaction checkpoints its new size. Another compaction over the limit requires growth of one fifth the context budget.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

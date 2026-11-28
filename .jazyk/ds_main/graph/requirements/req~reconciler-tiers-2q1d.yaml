@@ -3,7 +3,7 @@
 id: req:reconciler-tiers-2q1d
 statement: Binding waits for criterion evidence and no outstanding derivation for its owner. Generation waits for criteria and may precede binding, with explicit binding available.
 entities:
-- ent:reconciler
+- ent:readiness
 - ent:binding
 sources:
 - doc: docs/compiler/reconciler.md

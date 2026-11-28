@@ -3,7 +3,7 @@
 id: req:sessions-budgets-ms94
 statement: Ending without done or refusing completion leaves recoverable staging. Rejection reports repair without discarding coverage or partially committing.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

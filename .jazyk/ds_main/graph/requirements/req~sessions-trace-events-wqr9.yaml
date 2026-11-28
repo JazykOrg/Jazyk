@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-wqr9
 statement: Session tools and model outputs emit structured live trace events for terminals and GUI. Generation and verification emit worker events, and the journal records committed changesets.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

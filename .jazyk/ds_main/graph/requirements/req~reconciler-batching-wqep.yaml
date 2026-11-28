@@ -3,7 +3,7 @@
 id: req:reconciler-batching-wqep
 statement: The shared goal key labels the batch. Document and ledger locality are hard boundaries, while other compatible groups may pack into the remaining context budget.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/batching

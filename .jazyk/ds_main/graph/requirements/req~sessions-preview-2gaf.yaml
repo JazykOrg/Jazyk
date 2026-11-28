@@ -3,7 +3,7 @@
 id: req:sessions-preview-2gaf
 statement: Session transcripts retain per-round prompt rendering. Preview for ratify and answer presents human obligations in place of a worker prompt.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/preview

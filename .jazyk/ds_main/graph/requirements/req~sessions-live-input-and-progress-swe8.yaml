@@ -3,7 +3,7 @@
 id: req:sessions-live-input-and-progress-swe8
 statement: A stop preserves accepted responses, completed tool receipts and call identities. Pending calls get interrupted results without execution and the next turn does not replay the stopped work.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/live-input-and-progress

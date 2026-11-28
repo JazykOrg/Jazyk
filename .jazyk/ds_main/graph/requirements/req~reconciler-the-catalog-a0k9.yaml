@@ -3,7 +3,7 @@
 id: req:reconciler-the-catalog-a0k9
 statement: Ratification and answering are tier-four goals blocked on human decisions.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

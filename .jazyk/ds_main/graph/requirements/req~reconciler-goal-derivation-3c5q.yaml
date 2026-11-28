@@ -3,7 +3,7 @@
 id: req:reconciler-goal-derivation-3c5q
 statement: Goals can be open, blocked with dependency evidence, or parked with a reason in active build progress. Hints name relevant context, skills and tools.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation

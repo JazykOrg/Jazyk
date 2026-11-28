@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-yq7s
 statement: Committed alignment journals the applied moves and synced sources. A human save can journal dirtied sections as an edit.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

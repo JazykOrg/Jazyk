@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-vmc1
 statement: Ledger workers get one checkpointed continuation reminder after an unfinished normal turn. Existing budgets, cancellation and transport stops still apply, and token truncation has its own outcome.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

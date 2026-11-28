@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-83ce
 statement: Version incompatibility follows the store version policy. An archived store reconciles against an empty graph.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

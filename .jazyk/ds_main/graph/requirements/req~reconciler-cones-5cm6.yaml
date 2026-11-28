@@ -3,7 +3,7 @@
 id: req:reconciler-cones-5cm6
 statement: A scope root covers all parentless entities and their descendants, so restructuring waits for the whole scope. Explain uses the same reachability to report affected goals.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/cones

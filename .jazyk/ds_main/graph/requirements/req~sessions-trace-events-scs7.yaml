@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-scs7
 statement: A trace labels events by batch, worker target or build. Labels identify sessions despite interleaving and steps identify positions within a label.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

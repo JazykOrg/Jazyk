@@ -3,7 +3,7 @@
 id: req:reconciler-selection-ree9
 statement: A selected build derives readiness, link levels, alignment and GC cones from its selection. Unselected goals retain state and do not form batches or consume retry limits.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/selection

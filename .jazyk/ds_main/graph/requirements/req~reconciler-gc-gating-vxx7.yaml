@@ -3,7 +3,7 @@
 id: req:reconciler-gc-gating-vxx7
 statement: A split-view for a level waits for that level’s pending abstraction. Entity abstraction does not wait on view splitting.
 entities:
-- ent:reconciler
+- ent:readiness
 - ent:containment-level
 sources:
 - doc: docs/compiler/reconciler.md

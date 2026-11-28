@@ -3,7 +3,7 @@
 id: req:reconciler-batching-s1d1
 statement: A session gets one batch of goals in one class, tier and kind with the same executor.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/batching

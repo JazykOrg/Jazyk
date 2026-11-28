@@ -3,7 +3,7 @@
 id: req:reconciler-the-registry-y5m1
 statement: Goal kinds provide batch gates and their compile-time prompt contract.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-registry

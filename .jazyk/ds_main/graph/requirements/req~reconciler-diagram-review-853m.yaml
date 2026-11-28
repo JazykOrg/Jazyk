@@ -3,7 +3,7 @@
 id: req:reconciler-diagram-review-853m
 statement: A failed review is distinct from suppression. Explicit source and human diagram obligations are ineligible for heuristic suppression.
 entities:
-- ent:reconciler
+- ent:readiness
 - ent:diagram
 sources:
 - doc: docs/compiler/reconciler.md

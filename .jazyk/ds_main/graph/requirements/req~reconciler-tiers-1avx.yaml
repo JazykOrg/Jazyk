@@ -3,7 +3,7 @@
 id: req:reconciler-tiers-1avx
 statement: Alignment is immediately ready. Extraction waits for alignment, the document link level and remaining document proposals. Judgment waits for extraction and alignment.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/tiers

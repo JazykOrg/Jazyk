@@ -3,7 +3,7 @@
 id: req:reconciler-the-catalog-yd70
 statement: GC offers optional edge declaration, lookalike deduplication and view curation. Requirement clusters and limit violations may become mandatory.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

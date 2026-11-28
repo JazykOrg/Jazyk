@@ -3,7 +3,7 @@
 id: req:sessions-commit-w0a0
 statement: An unresolved stale anchor on a claimed reconciliation blocks commit while preserving staged mutations.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/commit

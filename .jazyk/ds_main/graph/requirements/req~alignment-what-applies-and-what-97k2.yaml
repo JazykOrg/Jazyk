@@ -3,7 +3,7 @@
 id: req:alignment-what-applies-and-what-97k2
 statement: An unchanged local quote remains attached even when nearby text changes. Other fuzzy or deleted-source relocations to candidates need proposals; section change still owns dirtiness.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 - ent:section
 sources:

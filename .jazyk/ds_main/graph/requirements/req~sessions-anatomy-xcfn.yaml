@@ -3,7 +3,7 @@
 id: req:sessions-anatomy-xcfn
 statement: The session receives the assembled contract, skills, project block, goals and initially loaded context together with the goal-kind tool union and budgets.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/anatomy

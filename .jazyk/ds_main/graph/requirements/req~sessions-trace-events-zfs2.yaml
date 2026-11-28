@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-zfs2
 statement: Each session attempt has one terminal event with its concrete outcome or reason. An absent terminal event means the process stopped before closure.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

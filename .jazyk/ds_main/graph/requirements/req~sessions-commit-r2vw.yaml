@@ -3,7 +3,7 @@
 id: req:sessions-commit-r2vw
 statement: A nonempty checkpoint commits valid staging and accepted outcomes and leaves unclaimed goals open without coverage marks. Other resolution and integrity gates still apply.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/commit

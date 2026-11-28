@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-5e7w
+rule: ratification-pending
+severity: info
+subjects:
+- ent:requirement-pairs
+message: ent:requirement-pairs is derived and no document states it.
+reasoning: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current. These exact source-backed responsibilities preserve existing secondary roles. (from ent:reconciler, req:reconciler-pairs-0866, req:reconciler-pairs-2fte, req:reconciler-pairs-2jx1, req:reconciler-pairs-4k7g, req:reconciler-pairs-d3te, req:reconciler-pairs-ffsz, req:reconciler-pairs-fm0w, req:reconciler-pairs-g7j2, req:reconciler-pairs-nzjh, req:reconciler-pairs-pfb8, req:reconciler-pairs-pw1m, req:reconciler-pairs-qq2v, req:reconciler-pairs-qqdp, req:reconciler-pairs-r1fj, req:reconciler-pairs-wq2b, req:reconciler-requirement-a308, req:reconciler-requirement-rt83)
+prompt:
+  question: 'Should docs/compiler/reconciler.md state it? "Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current."'
+  options:
+  - label: Insert into docs/compiler/reconciler.md /reconciler/goal-derivation/pairs
+    edit:
+      doc: docs/compiler/reconciler.md
+      section: /reconciler/goal-derivation/pairs
+      old_text: ''
+      new_text: 'Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.'
+  - label: Retract
+    answer: retract
+  freeform: true

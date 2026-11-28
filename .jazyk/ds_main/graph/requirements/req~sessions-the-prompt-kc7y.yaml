@@ -3,7 +3,7 @@
 id: req:sessions-the-prompt-kc7y
 statement: Worker prompts instruct begin_goals when sent before a claim. Standalone MCP responses say the batch is open, and in-process prompts use an already-open protocol without the claim tool.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/the-prompt

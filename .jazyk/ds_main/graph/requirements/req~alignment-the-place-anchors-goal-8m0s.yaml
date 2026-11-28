@@ -3,7 +3,7 @@
 id: req:alignment-the-place-anchors-goal-8m0s
 statement: Place-anchors is tier zero and blocks affected document ingest while pending/parked. Zero proposals need no placement sessions, and GC keeps anchors named in pending proposals.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:compile-goal
 sources:
 - doc: docs/compiler/alignment.md

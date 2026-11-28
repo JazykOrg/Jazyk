@@ -3,7 +3,7 @@
 id: req:reconciler-the-registry-4hxf
 statement: Registry metadata supplies goal name, class and display unit.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-registry

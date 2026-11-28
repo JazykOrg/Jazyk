@@ -3,7 +3,7 @@
 id: req:sessions-skills-yk5c
 statement: Named skill loading renders a payload at most once, with eight rendered skills per session. Active and inactive skills retain their cap slots and context cost.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/skills

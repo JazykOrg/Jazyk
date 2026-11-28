@@ -3,7 +3,7 @@
 id: req:reconciler-bubbling-wgxk
 statement: Goals incompatible with the current session wait for another batch, and discarded staging opens no goals.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/bubbling

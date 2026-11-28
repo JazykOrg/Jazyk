@@ -3,7 +3,7 @@
 id: req:reconciler-batching-6cgg
 statement: Batch IDs encode the board generation and index and skip open work IDs. The batch combines tool and skill needs and preview renders its prompt.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/batching

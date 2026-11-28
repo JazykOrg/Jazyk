@@ -3,7 +3,7 @@
 id: req:sessions-commit-j0gx
 statement: Completion without a checkpoint requires resolved or failed goals and covered extracted sections. Repairs exceeding the session rounds leave work recoverable.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/commit

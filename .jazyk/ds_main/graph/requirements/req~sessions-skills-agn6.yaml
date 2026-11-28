@@ -3,7 +3,7 @@
 id: req:sessions-skills-agn6
 statement: Declare-edges loads the focused edges skill while other extraction work loads extraction.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/skills

@@ -3,7 +3,7 @@
 id: req:reconciler-change-records-mcq7
 statement: Decisions lapse when evidence changes and the sweep deletes them when their subject disappears.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records

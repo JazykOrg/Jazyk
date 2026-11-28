@@ -3,7 +3,7 @@
 id: req:sessions-execution-dj03
 statement: The runner checks stored per-goal outcomes and leaves agent model control to the executor. Read calls answer directly and write calls stage.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/execution

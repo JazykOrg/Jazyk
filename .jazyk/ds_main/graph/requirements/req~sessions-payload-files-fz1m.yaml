@@ -3,7 +3,7 @@
 id: req:sessions-payload-files-fz1m
 statement: Whole-file and named-fragment payloads share the parser. Markers delimit fragment text and are removed before rendering.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/payload-files

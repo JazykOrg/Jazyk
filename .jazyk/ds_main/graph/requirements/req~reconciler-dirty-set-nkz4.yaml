@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-nkz4
 statement: Anchor-stale records reference, affected nodes and reasons. Alignment-pending records proposed placements per document and is recalculated after placements.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

@@ -3,7 +3,7 @@
 id: req:alignment-anchor-relocation-9ddy
 statement: Anchor candidates with scores at least 0.3 are ranked, capped at three, and carry relocation data or homeless status.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 sources:
 - doc: docs/compiler/alignment.md

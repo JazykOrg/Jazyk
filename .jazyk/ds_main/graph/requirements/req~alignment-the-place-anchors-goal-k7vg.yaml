@@ -3,7 +3,7 @@
 id: req:alignment-the-place-anchors-goal-k7vg
 statement: place_anchor relocates provenance. Explicit reevaluate or a quote that fails to locate marks it for revisit, and reconciliation handles semantic revision later.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:compile-goal
 sources:
 - doc: docs/compiler/alignment.md

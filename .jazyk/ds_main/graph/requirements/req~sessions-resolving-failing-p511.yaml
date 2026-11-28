@@ -3,7 +3,7 @@
 id: req:sessions-resolving-failing-p511
 statement: A successful claim records goal outcome and justification in the journal and traces acceptance. Pair-settlement entries share the same validation.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/resolving-failing-parking

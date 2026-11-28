@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-k7sy
 statement: The section event identifies newly touched sections, document and tool, and suppresses consecutive duplicates.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

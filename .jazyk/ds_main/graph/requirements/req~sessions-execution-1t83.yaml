@@ -3,7 +3,7 @@
 id: req:sessions-execution-1t83
 statement: The ACP runner opens the resolved agent executor with one injected MCP serving scoped to the batch toolset.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/execution

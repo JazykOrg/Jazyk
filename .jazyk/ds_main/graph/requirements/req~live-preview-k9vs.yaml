@@ -3,7 +3,7 @@
 id: req:live-preview-k9vs
 statement: Tool trace activity uses structured arguments and accepted results. A rejected call does not claim success and raw tool data remain inspectable.
 entities:
-- ent:session
+- ent:session-trace
 - ent:semantic-graph
 sources:
 - doc: docs/compiler/live-preview.md

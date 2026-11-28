@@ -3,7 +3,7 @@
 id: req:sessions-staged-mutations-43b7
 statement: Writes stage, validate against committed and previously staged state, and reply with repair details or work preview and condensed context.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/staged-mutations

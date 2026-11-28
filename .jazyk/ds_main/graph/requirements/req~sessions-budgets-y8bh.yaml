@@ -3,7 +3,7 @@
 id: req:sessions-budgets-y8bh
 statement: Twenty consecutive tool errors stop the worker. The serving refuses a third unchanged repeated read.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

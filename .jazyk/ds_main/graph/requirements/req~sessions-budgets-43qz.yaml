@@ -3,7 +3,7 @@
 id: req:sessions-budgets-43qz
 statement: Above the 90 percent context high-water mark, load and expand require unloading context while reads remain available.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

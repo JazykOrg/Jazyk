@@ -3,7 +3,7 @@
 id: req:reconciler-batching-6dgv
 statement: Round budgets limit reconciliation to three sections per batch and parked goals take precedence.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/batching

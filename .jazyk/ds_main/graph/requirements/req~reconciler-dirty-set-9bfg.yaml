@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-9bfg
 statement: Unprocessed section coverage directly opens reconciliation without a separate finding.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

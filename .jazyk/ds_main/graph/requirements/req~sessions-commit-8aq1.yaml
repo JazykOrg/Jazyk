@@ -3,7 +3,7 @@
 id: req:sessions-commit-8aq1
 statement: A passing changeset commits atomically with derived data, decisions and journaled goal changes and spend. Commit increments generation, redraws affected views, and re-derives the board.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/commit

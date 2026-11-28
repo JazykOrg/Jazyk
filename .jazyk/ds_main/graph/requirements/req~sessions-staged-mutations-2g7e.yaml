@@ -3,7 +3,7 @@
 id: req:sessions-staged-mutations-2g7e
 statement: Read and status replies use the session’s committed snapshot and flag touched nodes with pending staged mutations.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/staged-mutations

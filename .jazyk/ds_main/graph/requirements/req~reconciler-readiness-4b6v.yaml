@@ -3,7 +3,7 @@
 id: req:reconciler-readiness-4b6v
 statement: Compile tiers order alignment, extraction, judgment and ledger work. GC readiness follows the target cone.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness

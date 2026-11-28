@@ -3,7 +3,7 @@
 id: req:sessions-anatomy-szf3
 statement: A session persists unfinished work outside the committed graph or commits a changeset with individual goal outcomes. An open goal parks after four attempts.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/anatomy

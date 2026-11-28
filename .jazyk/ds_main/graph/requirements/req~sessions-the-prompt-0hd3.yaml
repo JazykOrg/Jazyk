@@ -3,7 +3,7 @@
 id: req:sessions-the-prompt-0hd3
 statement: Initially loaded context is included with the status and skill index using the same rendering as the load tool.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/the-prompt

@@ -3,7 +3,7 @@
 id: req:reconciler-the-registry-rj3p
 statement: The harness derives work from state changes. Model tool calls do not enqueue goals.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-registry

@@ -3,7 +3,7 @@
 id: req:sessions-skills-ma61
 statement: With no fixed goals, standalone MCP retains loaded context and skills within a ledger unit, clears stale context after graph generations, rebuilds sources and checkpoints the working set.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/skills

@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-j838
 statement: The board event precedes batch formation and reports scoped counts. Batch start identifies resolved executor, class, tier and goal targets.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

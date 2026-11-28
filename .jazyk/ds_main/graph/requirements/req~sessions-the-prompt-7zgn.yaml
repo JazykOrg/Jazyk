@@ -3,7 +3,7 @@
 id: req:sessions-the-prompt-7zgn
 statement: Each goal block states mandatory status, kind contract, human-readable change, gate and hints. Render each kind contract once. Render all hints for every review-entity goal, while other goal kinds omit hints already rendered verbatim earlier in the batch.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/the-prompt

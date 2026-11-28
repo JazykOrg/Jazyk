@@ -3,7 +3,7 @@
 id: req:reconciler-bubbling-3d89
 statement: Previewed goals can join their current session under shared locality, tool, executor and budget limits. The commit records their opening and resolution.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/bubbling

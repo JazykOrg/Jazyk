@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-29pd
 statement: Goal trace events carry cause for opening, justification for resolution, reason for failure, session for park and cycle count for reopen. Claims emit at staging and opening emits at commit.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

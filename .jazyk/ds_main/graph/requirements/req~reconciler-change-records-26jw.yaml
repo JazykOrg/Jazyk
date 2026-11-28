@@ -3,7 +3,7 @@
 id: req:reconciler-change-records-26jw
 statement: Judgment stores the hashes it evaluated, which are compared to current graph values.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records

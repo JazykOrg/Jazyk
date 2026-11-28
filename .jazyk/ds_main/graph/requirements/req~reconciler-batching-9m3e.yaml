@@ -3,7 +3,7 @@
 id: req:reconciler-batching-9m3e
 statement: The registry packs goal context under skill and context budgets. Targets load full and supporting items can enter as stubs at the high water mark.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/batching

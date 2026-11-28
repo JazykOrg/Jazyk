@@ -3,7 +3,7 @@
 id: req:sessions-payload-files-k5mf
 statement: A table test verifies every fragment placeholder resolves and each goal kind has a gate line.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/payload-files

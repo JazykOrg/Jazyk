@@ -3,7 +3,7 @@
 id: req:reconciler-gc-gating-26g3
 statement: GC is ready when no open or parked compile work blocks its target cone. Blocked compile goals do not hold the cone, and mandatory GC runs before optional GC within a burst. Mandatory abstract-entity excludes its own downstream diagram reviews and criteria, binding, generation, or verification that waits on one of those mandatory reviews. Independent diagram reviews and other open or parked compile work in the cone still block it. Optional abstraction follows the ordinary cone rule.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/gc-gating

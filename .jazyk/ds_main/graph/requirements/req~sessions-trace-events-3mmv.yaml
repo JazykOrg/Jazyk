@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-3mmv
 statement: The transcript retains prompts and replies within host caps. Live and listing views elide long text, and readers can request stored payload. The host may disclose omission of oversized events.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

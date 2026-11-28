@@ -3,7 +3,7 @@
 id: req:reconciler-batching-rxrq
 statement: Document locality batches adjacent sections of one document. Node locality groups goals whose targets share graph neighbors.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/batching

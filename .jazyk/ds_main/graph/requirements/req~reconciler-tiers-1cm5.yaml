@@ -3,7 +3,7 @@
 id: req:reconciler-tiers-1cm5
 statement: Open and parked goals block later tiers. Blocked goals appear in the convergence verdict without blocking later tiers.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/tiers

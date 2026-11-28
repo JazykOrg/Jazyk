@@ -3,7 +3,7 @@
 id: req:reconciler-pairs-4k7g
 statement: Pair matching and hints exclude each shared entity's tokens appearing in at least four and at least half its requirements. The six highest scoring neighbors are selected.
 entities:
-- ent:reconciler
+- ent:requirement-pairs
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs

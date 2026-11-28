@@ -3,7 +3,7 @@
 id: req:reconciler-diagram-review-ajtz
 statement: Tier-three diagram review follows semantic and structural judgment and precedes affected criteria and ledger work. Mandatory obligations gate only their area.
 entities:
-- ent:reconciler
+- ent:readiness
 - ent:diagram
 sources:
 - doc: docs/compiler/reconciler.md

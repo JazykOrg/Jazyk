@@ -3,7 +3,7 @@
 id: req:sessions-toolsets-t0px
 statement: Ledger worker profiles can serve file read and write tools to bind and generate. Verify only receives read-only file tools.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/toolsets

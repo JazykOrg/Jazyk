@@ -3,7 +3,7 @@
 id: req:reconciler-the-catalog-6402
 statement: Compile goals reconcile prose while GC goals restructure the graph. A goal kind derives only on its required inputs.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

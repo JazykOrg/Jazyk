@@ -1,0 +1,37 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:session-prompt
+name: Session Prompt
+definition: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns.
+parent: ent:session
+provenance:
+  derived:
+    from:
+    - ent:session
+    - req:sessions-46mn
+    - req:sessions-anatomy-k5y1
+    - req:sessions-anatomy-xcfn
+    - req:sessions-budgets-43qz
+    - req:sessions-budgets-94m8
+    - req:sessions-budgets-nsft
+    - req:sessions-generation-sessions-0rkc
+    - req:sessions-generation-sessions-fpj0
+    - req:sessions-generation-sessions-mkrc
+    - req:sessions-payload-files-7vxx
+    - req:sessions-payload-files-fz1m
+    - req:sessions-payload-files-k5mf
+    - req:sessions-payload-files-k6t3
+    - req:sessions-skills-4gyz
+    - req:sessions-skills-agn6
+    - req:sessions-skills-akw7
+    - req:sessions-skills-ma61
+    - req:sessions-skills-ss8q
+    - req:sessions-skills-w81k
+    - req:sessions-skills-yk5c
+    - req:sessions-the-prompt-0hd3
+    - req:sessions-the-prompt-0t0h
+    - req:sessions-the-prompt-5kb3
+    - req:sessions-the-prompt-7zgn
+    - req:sessions-the-prompt-kc7y
+    - req:sessions-the-prompt-kjd0
+    reasoning: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns. These exact source-backed responsibilities preserve existing secondary roles.

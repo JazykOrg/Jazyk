@@ -3,7 +3,7 @@
 id: req:sessions-skills-ss8q
 statement: Fixed goal, binding and generation batches load reference nodes without activating their skills. Without fixed goals, sections and views activate corresponding extraction or diagram skills.
 entities:
-- ent:session
+- ent:session-prompt
 - ent:binding
 sources:
 - doc: docs/compiler/sessions.md

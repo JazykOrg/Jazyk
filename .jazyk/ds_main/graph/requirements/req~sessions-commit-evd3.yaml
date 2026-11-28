@@ -3,7 +3,7 @@
 id: req:sessions-commit-evd3
 statement: The commit gate revalidates goal outcomes over final staging, checks coverage and anchor or proposal completeness by kind, and checks store integrity.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/commit

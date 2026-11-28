@@ -3,7 +3,7 @@
 id: req:sessions-toolsets-472p
 statement: A batch resolves to one executor profile. ACP workers and standalone MCP compile sessions use the same serving, prompt and toolset.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/toolsets

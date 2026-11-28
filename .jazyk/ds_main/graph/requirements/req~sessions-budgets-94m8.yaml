@@ -3,7 +3,7 @@
 id: req:sessions-budgets-94m8
 statement: Loaded graph context is 96000 characters including rendered skills.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

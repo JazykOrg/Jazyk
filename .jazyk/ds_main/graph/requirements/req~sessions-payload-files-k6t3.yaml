@@ -3,7 +3,7 @@
 id: req:sessions-payload-files-k6t3
 statement: The binary embeds model-facing text from prompt or skill payloads. Code assembles the payloads, and tool descriptions are served beside schemas in the registry.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/payload-files

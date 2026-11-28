@@ -3,7 +3,7 @@
 id: req:sessions-budgets-63y5
 statement: Staging is capped at 1024 mutations plus a requirement-count supplement for abstraction or three per listed requirement for derive-criteria.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

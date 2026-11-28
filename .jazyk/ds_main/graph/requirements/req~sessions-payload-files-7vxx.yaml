@@ -3,7 +3,7 @@
 id: req:sessions-payload-files-7vxx
 statement: Unescaped placeholders render once, preserving literal JSON and inserted template syntax. Mustache payloads support comments and file-relative includes.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/payload-files

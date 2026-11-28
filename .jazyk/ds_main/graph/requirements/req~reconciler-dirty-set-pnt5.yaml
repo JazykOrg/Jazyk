@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-pnt5
 statement: An anchor becomes stale if its quote is missing from the disk section. Dirty sections map to graph nodes through mentions and requirement sources.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

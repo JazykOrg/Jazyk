@@ -3,7 +3,7 @@
 id: req:sessions-budgets-c0de
 statement: Graph batch sizing estimates 24 rounds with eight per section. Embedded ACP and in-process sessions share a 512-request limit, which includes compaction and counts restored requests once. Native environments can set a positive override.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

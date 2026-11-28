@@ -3,7 +3,7 @@
 id: req:alignment-what-applies-and-what-vxab
 statement: Exact move rewrites doc and section provenance, preserves quote and coverage, and journals one align event. Unchanged identity retains coverage across formatting-only variation.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 sources:
 - doc: docs/compiler/alignment.md

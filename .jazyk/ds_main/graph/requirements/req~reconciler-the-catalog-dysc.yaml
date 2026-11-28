@@ -3,7 +3,7 @@
 id: req:reconciler-the-catalog-dysc
 statement: Tier four derives missing or stale criteria and ledger work for binding, implementation and verification.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

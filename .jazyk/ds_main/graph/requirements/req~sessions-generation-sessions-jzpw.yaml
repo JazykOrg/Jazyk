@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-jzpw
 statement: 'Ledger sessions get their kind’s record and test tools. Serve-files profiles expose only the authorized file capabilities: verify reads, bind writes tests and criteria.'
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

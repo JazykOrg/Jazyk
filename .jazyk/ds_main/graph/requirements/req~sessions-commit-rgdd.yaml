@@ -3,7 +3,7 @@
 id: req:sessions-commit-rgdd
 statement: Done can validate and stage inline final goal claims with the same gates as marking done. A refusal rolls back the current call’s claims and staged effects while keeping previous work.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/commit

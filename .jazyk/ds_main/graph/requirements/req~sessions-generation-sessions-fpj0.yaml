@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-fpj0
 statement: Compaction retains authoritative package exchanges for unfinished targets and the latest complete tool exchange. Successful recording closes a package; another successful begin replaces it.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

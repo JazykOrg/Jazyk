@@ -3,7 +3,7 @@
 id: req:reconciler-cones-nq8j
 statement: The upward walk follows referents and the downward walk follows referrers. Walks do not switch direction at intermediate nodes.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/cones

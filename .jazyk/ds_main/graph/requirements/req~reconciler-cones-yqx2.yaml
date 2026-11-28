@@ -3,7 +3,7 @@
 id: req:reconciler-cones-yqx2
 statement: Goal cones follow stored references through ancestry, mentions, requirement incidence, view membership and derivation provenance.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/cones

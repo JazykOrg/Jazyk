@@ -3,7 +3,7 @@
 id: req:sessions-skills-akw7
 statement: Unloading the last node of a kind deactivates its skill. Reloading reactivates the same payload; open goal-kind skills stay active.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/skills

@@ -1,0 +1,33 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:session-execution
+name: Session Execution
+definition: Session execution runs the resolved agent against its scoped toolset and preserves ordered input and accepted tool results across stops or recovery.
+parent: ent:session
+provenance:
+  derived:
+    from:
+    - ent:session
+    - req:sessions-a8g9
+    - req:sessions-budgets-7jab
+    - req:sessions-budgets-9ssy
+    - req:sessions-budgets-c0de
+    - req:sessions-budgets-y8bh
+    - req:sessions-execution-1t83
+    - req:sessions-execution-dj03
+    - req:sessions-execution-g16h
+    - req:sessions-execution-jn0w
+    - req:sessions-execution-tbbr
+    - req:sessions-generation-sessions-6h55
+    - req:sessions-generation-sessions-8p7m
+    - req:sessions-generation-sessions-jzpw
+    - req:sessions-generation-sessions-vmc1
+    - req:sessions-generation-sessions-vt27
+    - req:sessions-live-input-and-progress-a4sn
+    - req:sessions-live-input-and-progress-swe8
+    - req:sessions-live-input-and-progress-vhz8
+    - req:sessions-live-input-and-progress-yt2p
+    - req:sessions-toolsets-472p
+    - req:sessions-toolsets-91fg
+    - req:sessions-toolsets-t0px
+    reasoning: Session execution runs the resolved agent against its scoped toolset and preserves ordered input and accepted tool results across stops or recovery. These exact source-backed responsibilities preserve existing secondary roles.

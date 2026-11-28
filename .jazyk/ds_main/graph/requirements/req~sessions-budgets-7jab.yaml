@@ -3,7 +3,7 @@
 id: req:sessions-budgets-7jab
 statement: Model context is 131072 tokens. Reserve up to a default 65536 tokens of output and compact at 80 percent of the remaining input budget.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

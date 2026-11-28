@@ -3,7 +3,7 @@
 id: req:sessions-live-input-and-progress-vhz8
 statement: Steering retains separate input identities and delivery events, merges adjacent human text only for role alternation, and preserves native tool roles and call identities.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/live-input-and-progress

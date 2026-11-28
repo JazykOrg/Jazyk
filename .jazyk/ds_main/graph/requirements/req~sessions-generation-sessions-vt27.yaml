@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-vt27
 statement: Injected MCP file tools follow client capability shapes. Ledger completion records a row or manifest, clears its gate, then calls done.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

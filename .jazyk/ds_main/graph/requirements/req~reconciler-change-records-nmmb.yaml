@@ -3,7 +3,7 @@
 id: req:reconciler-change-records-nmmb
 statement: Findings with the same goal kind and target fold details into one goal.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/change-records

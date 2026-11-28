@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-0rkc
 statement: Compaction keeps call-result groups and recent human input verbatim and summarizes older history, reasoning, and later prose under 6000 characters.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

@@ -3,7 +3,7 @@
 id: req:sessions-execution-g16h
 statement: The runner issues a completion reminder on an unfinished normal turn, translates updates into trace events and waits for teardown so staged work is retained.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/execution

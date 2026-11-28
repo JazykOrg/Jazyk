@@ -1,0 +1,23 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:batching
+name: Batching
+definition: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
+parent: ent:reconciler
+provenance:
+  derived:
+    from:
+    - ent:reconciler
+    - req:reconciler-batching-6cgg
+    - req:reconciler-batching-6dgv
+    - req:reconciler-batching-9m3e
+    - req:reconciler-batching-q1re
+    - req:reconciler-batching-rxrq
+    - req:reconciler-batching-s1d1
+    - req:reconciler-batching-wqep
+    - req:reconciler-batching-x33a
+    - req:reconciler-bubbling-3d89
+    - req:reconciler-bubbling-p2tc
+    - req:reconciler-bubbling-srd5
+    - req:reconciler-bubbling-wgxk
+    reasoning: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle. These exact source-backed responsibilities preserve existing secondary roles.

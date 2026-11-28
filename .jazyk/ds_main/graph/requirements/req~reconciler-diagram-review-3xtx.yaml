@@ -3,7 +3,7 @@
 id: req:reconciler-diagram-review-3xtx
 statement: A diagram suppression records baseline identities and semantic hashes and expires after threshold growth or churn, changed boundary or rule, or human unsuppression.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/diagram-review

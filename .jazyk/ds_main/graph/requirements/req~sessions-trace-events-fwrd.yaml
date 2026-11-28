@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-fwrd
 statement: Model text distinguishes final reply and reasoning. Chunks retain whitespace, stream the first delta, coalesce in-process output to 2000 bytes or 250 ms, and flush before tool or completion events.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-85kz
+rule: ratification-pending
+severity: info
+subjects:
+- ent:batching
+message: ent:batching is derived and no document states it.
+reasoning: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle. These exact source-backed responsibilities preserve existing secondary roles. (from ent:reconciler, req:reconciler-batching-6cgg, req:reconciler-batching-6dgv, req:reconciler-batching-9m3e, req:reconciler-batching-q1re, req:reconciler-batching-rxrq, req:reconciler-batching-s1d1, req:reconciler-batching-wqep, req:reconciler-batching-x33a, req:reconciler-bubbling-3d89, req:reconciler-bubbling-p2tc, req:reconciler-bubbling-srd5, req:reconciler-bubbling-wgxk)
+prompt:
+  question: 'Should docs/compiler/reconciler.md state it? "Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle."'
+  options:
+  - label: Insert into docs/compiler/reconciler.md /reconciler/batching
+    edit:
+      doc: docs/compiler/reconciler.md
+      section: /reconciler/batching
+      old_text: ''
+      new_text: 'Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.'
+  - label: Retract
+    answer: retract
+  freeform: true

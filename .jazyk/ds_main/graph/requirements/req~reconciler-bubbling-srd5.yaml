@@ -3,7 +3,7 @@
 id: req:reconciler-bubbling-srd5
 statement: Committed previews produce journal causes and a per-goal trace event. Watch shows opened or resolved events.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/bubbling

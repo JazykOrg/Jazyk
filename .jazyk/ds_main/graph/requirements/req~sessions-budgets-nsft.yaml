@@ -3,7 +3,7 @@
 id: req:sessions-budgets-nsft
 statement: The session caps rendered skills at eight. Active and inactive skills count, and explicit and automatic loading both enforce it.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/budgets

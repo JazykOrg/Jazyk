@@ -3,7 +3,7 @@
 id: req:sessions-resolving-failing-7y00
 statement: Goal completion claims include concise justification and kind-specific evidence. The serving checks the claim at staging and again during commit.
 entities:
-- ent:session
+- ent:session-changeset
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/resolving-failing-parking

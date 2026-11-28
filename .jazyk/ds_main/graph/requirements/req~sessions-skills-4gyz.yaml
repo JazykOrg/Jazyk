@@ -3,7 +3,7 @@
 id: req:sessions-skills-4gyz
 statement: A batch renders the union of its goal-kind skills on the first round and keeps them active while their goals are open.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/skills

@@ -3,7 +3,7 @@
 id: req:reconciler-tiers-84wr
 statement: Verification waits for generation. Ratification and answers require human action, and mode gates block on release.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/tiers

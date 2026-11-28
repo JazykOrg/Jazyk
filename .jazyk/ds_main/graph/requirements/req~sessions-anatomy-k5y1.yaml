@@ -3,7 +3,7 @@
 id: req:sessions-anatomy-k5y1
 statement: A new session starts with fresh context. Preview shows the rendered prompt and tools provide the rest of the model evidence.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/anatomy

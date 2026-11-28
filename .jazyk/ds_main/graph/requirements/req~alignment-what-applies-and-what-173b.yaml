@@ -3,7 +3,7 @@
 id: req:alignment-what-applies-and-what-173b
 statement: Same-place rename journals anchor movement automatically and reopens section reconciliation. Heading-only quotes that no longer locate become stale and coverage is not carried.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 - ent:section
 sources:

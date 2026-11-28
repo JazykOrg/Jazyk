@@ -3,7 +3,7 @@
 id: req:reconciler-goal-derivation-a2ma
 statement: Commands and GUI board derive on in-memory alignment. A build or committing serving persists alignment and source changes.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation

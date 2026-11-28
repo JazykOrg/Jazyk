@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-e5ds
 statement: Parsing computes per-section content hashes before alignment to the last reflected section tree.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

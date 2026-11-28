@@ -3,7 +3,7 @@
 id: req:sessions-46mn
 statement: Kind-specific contracts, gates, hints and skills enter one shared session prompt. The model only acts on assigned goals.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions

@@ -3,7 +3,7 @@
 id: req:alignment-the-place-anchors-goal-bpm3
 statement: Orphaning keeps a stale old anchor. Placement handles provenance while reconciliation handles fact creation, revision and deletion, and review goals handle judgment.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:compile-goal
 sources:
 - doc: docs/compiler/alignment.md

@@ -3,7 +3,7 @@
 id: req:sessions-trace-events-91py
 statement: Embedded inference traces encode request prefixes, tools, raw response, completion tokens and retry timing. External model traffic stays in the external agent’s logs.
 entities:
-- ent:session
+- ent:session-trace
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/trace-events

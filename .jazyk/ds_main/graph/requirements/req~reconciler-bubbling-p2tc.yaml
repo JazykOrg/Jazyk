@@ -3,7 +3,7 @@
 id: req:reconciler-bubbling-p2tc
 statement: Validated staged mutations preview which goals would open or become ready. Repeated previews count under opensRepeated.
 entities:
-- ent:reconciler
+- ent:batching
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/bubbling

@@ -3,7 +3,7 @@
 id: req:reconciler-the-registry-72ws
 statement: Goal kinds derive deterministically from the store and generation settings, and compute readiness with a readable blocked reason.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-registry

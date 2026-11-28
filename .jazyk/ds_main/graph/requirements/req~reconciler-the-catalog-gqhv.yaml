@@ -3,7 +3,7 @@
 id: req:reconciler-the-catalog-gqhv
 statement: Tier zero aligns anchors and tier one reconciles section dirtiness, missing anchors and unprocessed coverage.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-catalog

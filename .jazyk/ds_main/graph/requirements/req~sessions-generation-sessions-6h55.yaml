@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-6h55
 statement: Malformed tool JSON does not execute or get rewritten. The worker receives the parser error with location, argument size and bounded excerpt, distinguished from the provider finish reason.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

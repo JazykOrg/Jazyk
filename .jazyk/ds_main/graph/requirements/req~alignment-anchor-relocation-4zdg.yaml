@@ -3,7 +3,7 @@
 id: req:alignment-anchor-relocation-4zdg
 statement: Anchor fuzzy matching scores the longest common token subsequence and reports the closest excerpt, only in matched sections or the original document. Cross-document candidates require a quote hit.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 sources:
 - doc: docs/compiler/alignment.md

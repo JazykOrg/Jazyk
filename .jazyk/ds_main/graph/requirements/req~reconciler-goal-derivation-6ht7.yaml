@@ -3,7 +3,7 @@
 id: req:reconciler-goal-derivation-6ht7
 statement: Reconciliation derives a board of goals from current documents, graph, sources, decisions and ledger, plus active build parking and reopen counts.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation

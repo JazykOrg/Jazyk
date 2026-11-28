@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-48pm
+rule: ratification-pending
+severity: info
+subjects:
+- ent:goal-derivation
+message: ent:goal-derivation is derived and no document states it.
+reasoning: The Reconciler derives compiler goals from current evidence through its registry of goal kinds. These exact source-backed responsibilities preserve existing secondary roles. (from ent:reconciler, req:reconciler-goal-derivation-3c5q, req:reconciler-goal-derivation-6ht7, req:reconciler-goal-derivation-79py, req:reconciler-goal-derivation-9wtf, req:reconciler-goal-derivation-a2ma, req:reconciler-goal-derivation-ea7k, req:reconciler-goal-derivation-yra3, req:reconciler-the-catalog-6402, req:reconciler-the-catalog-8n6m, req:reconciler-the-catalog-a0k9, req:reconciler-the-catalog-dysc, req:reconciler-the-catalog-gqhv, req:reconciler-the-catalog-gra7, req:reconciler-the-catalog-tt3a, req:reconciler-the-catalog-yd70, req:reconciler-the-registry-4hxf, req:reconciler-the-registry-72ws, req:reconciler-the-registry-8ta0, req:reconciler-the-registry-ar5d, req:reconciler-the-registry-rj3p, req:reconciler-the-registry-y5m1)
+prompt:
+  question: 'Should docs/compiler/reconciler.md state it? "Goal derivation: The Reconciler derives compiler goals from current evidence through its registry of goal kinds."'
+  options:
+  - label: Insert into docs/compiler/reconciler.md /reconciler/goal-derivation/the-catalog
+    edit:
+      doc: docs/compiler/reconciler.md
+      section: /reconciler/goal-derivation/the-catalog
+      old_text: ''
+      new_text: 'Goal derivation: The Reconciler derives compiler goals from current evidence through its registry of goal kinds.'
+  - label: Retract
+    answer: retract
+  freeform: true

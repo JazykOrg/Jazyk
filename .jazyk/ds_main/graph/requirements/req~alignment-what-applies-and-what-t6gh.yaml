@@ -3,7 +3,7 @@
 id: req:alignment-what-applies-and-what-t6gh
 statement: A homeless anchor stays stale in a surviving section. The sweep removes a vanished source location when no pending placement protects that location. Another quoted source or independent provenance preserves the requirement, and replacement prose is reconciled against surviving facts.
 entities:
-- ent:reconciler
+- ent:anchor-relocation
 - ent:graph-store
 - ent:requirement
 - ent:sweep

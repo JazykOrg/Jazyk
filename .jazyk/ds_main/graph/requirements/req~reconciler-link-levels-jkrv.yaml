@@ -3,7 +3,7 @@
 id: req:reconciler-link-levels-jkrv
 statement: Root documents are level zero. An earlier level must have no open or parked extraction before the next level becomes ready. Unreachable documents run last.
 entities:
-- ent:reconciler
+- ent:readiness
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/readiness/link-levels

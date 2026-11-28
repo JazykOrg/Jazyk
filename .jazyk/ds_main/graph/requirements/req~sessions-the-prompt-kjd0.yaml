@@ -3,7 +3,7 @@
 id: req:sessions-the-prompt-kjd0
 statement: The session prompt is assembled deterministically from disk state.
 entities:
-- ent:session
+- ent:session-prompt
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/the-prompt

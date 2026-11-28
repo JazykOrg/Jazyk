@@ -3,7 +3,7 @@
 id: req:sessions-live-input-and-progress-yt2p
 statement: Embedded steering inserts ordered human inputs at safe boundaries, maintaining existing budgets and gates. Delivery is recorded after input enters history.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/live-input-and-progress

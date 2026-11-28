@@ -3,7 +3,7 @@
 id: req:sessions-generation-sessions-8p7m
 statement: Graph workers receive up to three continuation reminders for unresolved goals and then leave recoverable staging. Reminder counts survive recovery and do not reset budgets.
 entities:
-- ent:session
+- ent:session-execution
 sources:
 - doc: docs/compiler/sessions.md
   section: /sessions/generation-sessions

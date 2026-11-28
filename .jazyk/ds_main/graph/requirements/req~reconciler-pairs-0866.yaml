@@ -3,7 +3,7 @@
 id: req:reconciler-pairs-0866
 statement: Pair lexical scoring adds shared content stems and shared entities after removing stopwords and shared entity name tokens. Short nonnumeric tokens are ignored.
 entities:
-- ent:reconciler
+- ent:requirement-pairs
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs

@@ -3,7 +3,7 @@
 id: req:reconciler-the-registry-8ta0
 statement: A static Rust trait registry supplies one implementation per goal kind.
 entities:
-- ent:reconciler
+- ent:goal-derivation
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/the-registry

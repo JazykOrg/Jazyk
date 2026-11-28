@@ -3,7 +3,7 @@
 id: req:reconciler-pairs-fm0w
 statement: The pair degree cap applies to both endpoints. Pinned pairs go first and bypass the wait, while failed pairs hold no slot.
 entities:
-- ent:reconciler
+- ent:requirement-pairs
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/goal-derivation/pairs

@@ -3,7 +3,7 @@
 id: req:reconciler-dirty-set-n60j
 statement: Edits, splits, merges and removals dirty surviving sections. Alignment proposes placements and reports stale anchors when no candidate exists.
 entities:
-- ent:reconciler
+- ent:dirty-set
 sources:
 - doc: docs/compiler/reconciler.md
   section: /reconciler/dirty-set

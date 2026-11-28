@@ -3,7 +3,7 @@
 id: req:sessions-resolving-failing-tfmy
 statement: A session can fail a current goal with a validated concrete reason and a target diagnostic. Mandatory failures block convergence and optional failures remain visible. A qualifying evidence change or explicit human retry clears the failure.
 entities:
-- ent:session
+- ent:session-changeset
 - ent:diagnostic
 sources:
 - doc: docs/compiler/sessions.md

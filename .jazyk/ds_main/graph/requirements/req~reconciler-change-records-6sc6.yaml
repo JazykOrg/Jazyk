@@ -3,7 +3,7 @@
 id: req:reconciler-change-records-6sc6
 statement: Ledger discrepancies derive bind for stale bindings, generate for changed entity facts or unimplemented rows, and verify for stale execution evidence.
 entities:
-- ent:reconciler
+- ent:dirty-set
 - ent:graph-store
 sources:
 - doc: docs/compiler/reconciler.md

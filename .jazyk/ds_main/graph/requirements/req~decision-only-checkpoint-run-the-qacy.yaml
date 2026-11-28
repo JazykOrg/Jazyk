@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-run-the-qacy
 statement: The checkpoint benchmark runs locally on macOS or Linux with Python 3.11 or newer and PyYAML 6. It accepts baseline and candidate binaries, snapshot and outcomes, an optional existing scratch parent, repetition count and phase tracing.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/run-the-comparison

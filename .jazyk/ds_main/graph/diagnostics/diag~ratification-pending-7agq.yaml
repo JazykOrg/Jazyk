@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-7agq
+rule: ratification-pending
+severity: info
+subjects:
+- ent:replays
+message: ent:replays is derived and no document states it.
+reasoning: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-replays-1bdq, req:replays-r894, req:replays-replay-format-45cz, req:replays-replay-format-4bvq, req:replays-replay-format-amex, req:replays-replay-format-wzz5, req:replays-running-replays-1873, req:replays-running-replays-4wdy, req:replays-where-replays-come-from-bs8s, req:replays-where-replays-come-from-er4c, req:replays-where-replays-come-from-qps3)
+prompt:
+  question: 'Should docs/benchmark/replays.md state it? "Replays: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request."'
+  options:
+  - label: Insert into docs/benchmark/replays.md /replays/replay-format
+    edit:
+      doc: docs/benchmark/replays.md
+      section: /replays/replay-format
+      old_text: ''
+      new_text: 'Replays: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request.'
+  - label: Retract
+    answer: retract
+  freeform: true

@@ -3,7 +3,7 @@
 id: req:benchmark-runs-c2hk
 statement: Runnable fixtures keep their project settings and input documents on disk.
 entities:
-- ent:benchmark
+- ent:benchmark-sandbox-execution
 - ent:documentation
 sources:
 - doc: docs/benchmark/benchmark.md

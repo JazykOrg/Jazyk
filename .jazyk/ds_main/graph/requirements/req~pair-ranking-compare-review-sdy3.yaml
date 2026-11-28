@@ -3,7 +3,7 @@
 id: req:pair-ranking-compare-review-sdy3
 statement: At each cutoff the evaluator reports selected count, label coverage, known-positive recall overall and by stratum, duplicate diagnostics separately, and estimated and observed review time. Recall or observed time is null when supporting evidence is absent.
 entities:
-- ent:benchmark
+- ent:offline-pair-ranking-evaluation
 sources:
 - doc: docs/benchmark/pair-ranking.md
   section: /offline-pair-ranking-evaluation/compare-review-budgets

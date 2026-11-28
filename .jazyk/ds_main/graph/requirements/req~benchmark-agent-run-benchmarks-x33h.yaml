@@ -3,7 +3,7 @@
 id: req:benchmark-agent-run-benchmarks-x33h
 statement: Verification cases supply the statement, quote, and implementation paths. The agent submits its verdict through finish_case.
 entities:
-- ent:benchmark
+- ent:agent-run-benchmarks
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/agent-run-benchmarks

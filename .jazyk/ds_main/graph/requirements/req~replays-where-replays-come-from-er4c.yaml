@@ -3,7 +3,7 @@
 id: req:replays-where-replays-come-from-er4c
 statement: Replay extraction reads trace toolCall and toolResult arguments and replies for the named batch or ledger goal. It writes a fixture and ordered calls with expected successes or refusal rules to stdout.
 entities:
-- ent:benchmark
+- ent:replays
 sources:
 - doc: docs/benchmark/replays.md
   section: /replays/where-replays-come-from

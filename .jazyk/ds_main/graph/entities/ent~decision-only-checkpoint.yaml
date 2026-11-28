@@ -1,0 +1,25 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:decision-only-checkpoint
+name: Decision-only checkpoint benchmark
+definition: The decision-only checkpoint benchmark compares local binaries on copied snapshots with the same audited verdicts and measures their checkpoint work without inference.
+parent: ent:benchmark
+provenance:
+  derived:
+    from:
+    - ent:benchmark
+    - req:decision-only-checkpoint-7vgt
+    - req:decision-only-checkpoint-prepare-1beg
+    - req:decision-only-checkpoint-prepare-c17j
+    - req:decision-only-checkpoint-prepare-e1v2
+    - req:decision-only-checkpoint-prepare-gkg3
+    - req:decision-only-checkpoint-run-the-8ff1
+    - req:decision-only-checkpoint-run-the-p3bp
+    - req:decision-only-checkpoint-run-the-qacy
+    - req:decision-only-checkpoint-what-4pse
+    - req:decision-only-checkpoint-what-6kcy
+    - req:decision-only-checkpoint-what-j973
+    - req:decision-only-checkpoint-what-ntf7
+    - req:decision-only-checkpoint-what-vjma
+    - req:decision-only-checkpoint-what-wsvj
+    reasoning: The decision-only checkpoint benchmark compares local binaries on copied snapshots with the same audited verdicts and measures their checkpoint work without inference. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles.

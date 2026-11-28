@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-prepare-gkg3
 statement: The benchmark accepts exactly 80 distinct ready consistent pair goals with two live statements, no open pair finding, and actual one- or two-sentence gate-reviewed justifications.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/prepare-the-inputs

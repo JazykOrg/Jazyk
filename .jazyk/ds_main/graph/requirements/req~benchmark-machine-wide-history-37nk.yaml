@@ -3,7 +3,7 @@
 id: req:benchmark-machine-wide-history-37nk
 statement: Known benchmark results from known-results.yaml are embedded in the binary during compilation.
 entities:
-- ent:benchmark
+- ent:benchmark-result-retention
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/machine-wide-history

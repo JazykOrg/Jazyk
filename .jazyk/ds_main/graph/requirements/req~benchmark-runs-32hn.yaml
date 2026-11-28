@@ -3,7 +3,7 @@
 id: req:benchmark-runs-32hn
 statement: The benchmark uses agent-run serving to grade an external agent.
 entities:
-- ent:benchmark
+- ent:agent-run-benchmarks
 - ent:acp-agent
 sources:
 - doc: docs/benchmark/benchmark.md

@@ -3,7 +3,7 @@
 id: req:benchmark-report-vxtg
 statement: A run without completions is unmeasured, exits nonzero, and saves no results or verdict.
 entities:
-- ent:benchmark
+- ent:benchmark-report-metrics
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/report

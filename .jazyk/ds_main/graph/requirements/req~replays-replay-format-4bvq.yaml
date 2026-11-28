@@ -3,7 +3,7 @@
 id: req:replays-replay-format-4bvq
 statement: Optional goals name other kind/target pairs derived within the same fixture and batch, allowing outcome recording for each.
 entities:
-- ent:benchmark
+- ent:replays
 sources:
 - doc: docs/benchmark/replays.md
   section: /replays/replay-format

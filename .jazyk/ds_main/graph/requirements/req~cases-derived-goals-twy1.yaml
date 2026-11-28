@@ -3,7 +3,7 @@
 id: req:cases-derived-goals-twy1
 statement: The harness assembles reconciliation, entity review, generation and verification goals by kind and target. Other goal kinds derive their goal and change payload from the seeded fixture.
 entities:
-- ent:benchmark
+- ent:benchmark-sandbox-execution
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution/derived-goals

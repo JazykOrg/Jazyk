@@ -3,7 +3,7 @@
 id: req:benchmark-agent-run-benchmarks-859p
 statement: finish_case applies goal and done gates, commits sandbox changes and returns the deterministic score and first failed check.
 entities:
-- ent:benchmark
+- ent:agent-run-benchmarks
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/agent-run-benchmarks

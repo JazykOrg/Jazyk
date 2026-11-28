@@ -3,7 +3,7 @@
 id: req:benchmark-results-file-03th
 statement: Results are keyed by model. Filtered runs can update a result. Unmeasured runs preserve it.
 entities:
-- ent:benchmark
+- ent:benchmark-result-retention
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/results-file

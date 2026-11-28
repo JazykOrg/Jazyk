@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-run-the-8ff1
 statement: Each benchmark trial independently copies and fingerprints the snapshot, isolates the project and home, runs serially, cleans temporary state, and alternates binary order per repetition.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/run-the-comparison

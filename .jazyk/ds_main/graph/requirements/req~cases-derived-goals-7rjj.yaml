@@ -3,7 +3,7 @@
 id: req:cases-derived-goals-7rjj
 statement: Seed derived-goal fixtures using one regular changeset in parent-first order, writing the corresponding origin changes. Reject invalid fixtures before execution. Place binding deliverable files next to the seeded store.
 entities:
-- ent:benchmark
+- ent:benchmark-sandbox-execution
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution/derived-goals

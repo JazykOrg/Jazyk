@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-what-j973
 statement: A fresh serving verifies exact ready goal changes, durable verdict keys and hashes, and exact journal evidence. All samples must match semantically, and the report identifies binary, snapshot and outcome digests.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/what-each-trial-measures

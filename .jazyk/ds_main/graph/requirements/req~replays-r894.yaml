@@ -3,7 +3,7 @@
 id: req:replays-r894
 statement: A replay grades the harness using scripted tool calls in the same fixture and goal shape as a model case. Run without inference and assert each response to reproduce the exact gate, hint, reply or contract finding.
 entities:
-- ent:benchmark
+- ent:replays
 sources:
 - doc: docs/benchmark/replays.md
   section: /replays

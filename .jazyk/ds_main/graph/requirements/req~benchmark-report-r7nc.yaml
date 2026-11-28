@@ -3,7 +3,7 @@
 id: req:benchmark-report-r7nc
 statement: Compilation verdicts are not-capable, extraction, or review. A tier is awarded only if each case scores one. The structure tier reports a score.
 entities:
-- ent:benchmark
+- ent:benchmark-report-metrics
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/report

@@ -3,7 +3,7 @@
 id: req:replays-where-replays-come-from-bs8s
 statement: Seed extracted graph from the batch snapshot when available or explicitly identify current graph fallback. Include targets, called nodes, incoming requirements, their entities and ancestors so goals derive. Trim fixture and adjust expectations to intended behavior.
 entities:
-- ent:benchmark
+- ent:replays
 sources:
 - doc: docs/benchmark/replays.md
   section: /replays/where-replays-come-from

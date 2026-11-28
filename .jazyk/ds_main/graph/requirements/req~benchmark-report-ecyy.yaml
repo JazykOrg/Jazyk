@@ -3,7 +3,7 @@
 id: req:benchmark-report-ecyy
 statement: Each tier reports the mean of its case scores.
 entities:
-- ent:benchmark
+- ent:benchmark-report-metrics
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/report

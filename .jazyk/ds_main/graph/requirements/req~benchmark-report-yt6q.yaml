@@ -3,7 +3,7 @@
 id: req:benchmark-report-yt6q
 statement: 'Each run grades one runtime and keys the report by codec: native for endpoint runs, agent for agent runs.'
 entities:
-- ent:benchmark
+- ent:benchmark-report-metrics
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/report

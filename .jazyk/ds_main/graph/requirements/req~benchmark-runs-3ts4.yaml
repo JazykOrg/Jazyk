@@ -3,7 +3,7 @@
 id: req:benchmark-runs-3ts4
 statement: Generate and bind benchmark cases receive the contracts and opening tool replies used by build workers.
 entities:
-- ent:benchmark
+- ent:benchmark-sandbox-execution
 - ent:generation
 sources:
 - doc: docs/benchmark/benchmark.md

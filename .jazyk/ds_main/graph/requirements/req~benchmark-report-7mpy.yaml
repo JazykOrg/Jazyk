@@ -3,7 +3,7 @@
 id: req:benchmark-report-7mpy
 statement: Throughput divides completion tokens by wall time across rounds.
 entities:
-- ent:benchmark
+- ent:benchmark-report-metrics
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/report

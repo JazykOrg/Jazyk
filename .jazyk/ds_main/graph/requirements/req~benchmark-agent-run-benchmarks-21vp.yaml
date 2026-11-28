@@ -3,7 +3,7 @@
 id: req:benchmark-agent-run-benchmarks-21vp
 statement: The benchmark MCP toolset serves each case as a claimable goal in a throwaway sandbox, with the compile session write tools.
 entities:
-- ent:benchmark
+- ent:agent-run-benchmarks
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/agent-run-benchmarks

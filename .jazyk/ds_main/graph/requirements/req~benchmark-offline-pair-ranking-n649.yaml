@@ -3,7 +3,7 @@
 id: req:benchmark-offline-pair-ranking-n649
 statement: The offline evaluator compares ranking orderings and review budgets for frozen requirement pairs against supplied gate-reviewed labels.
 entities:
-- ent:benchmark
+- ent:offline-pair-ranking-evaluation
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/offline-pair-ranking

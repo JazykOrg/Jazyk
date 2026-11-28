@@ -3,7 +3,7 @@
 id: req:cases-execution-7rck
 statement: A benchmark case can pass only after an accepted, completed session, and checks run after its staged graph mutations commit. An abort or explicit goal failure fails the case, reports its reason, and counts skipped checks as failures, even when a session with an explicitly failed goal finishes with done.
 entities:
-- ent:benchmark
+- ent:benchmark-sandbox-execution
 - ent:session
 sources:
 - doc: docs/benchmark/cases.md

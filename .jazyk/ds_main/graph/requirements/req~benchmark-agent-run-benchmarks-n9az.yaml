@@ -3,7 +3,7 @@
 id: req:benchmark-agent-run-benchmarks-n9az
 statement: Generation cases name the absolute sandbox deliverable path, use agent file tools, record_generation, and run_tests.
 entities:
-- ent:benchmark
+- ent:agent-run-benchmarks
 - ent:generation
 sources:
 - doc: docs/benchmark/benchmark.md

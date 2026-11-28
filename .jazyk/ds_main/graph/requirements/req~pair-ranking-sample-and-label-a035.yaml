@@ -3,7 +3,7 @@
 id: req:pair-ranking-sample-and-label-a035
 statement: Reviewers record the frozen pair label only after checking that accepted gate evidence refers to that pair and those statements, with a caller-supplied gate reference. The evaluator validates the snapshot digest, pair ID and presence of that reference, and semantic correctness requires separate review.
 entities:
-- ent:benchmark
+- ent:offline-pair-ranking-evaluation
 sources:
 - doc: docs/benchmark/pair-ranking.md
   section: /offline-pair-ranking-evaluation/sample-and-label

@@ -3,7 +3,7 @@
 id: req:replays-running-replays-4wdy
 statement: Bundled replays run in cargo test and guard recorded harness scenarios. Replays run no model; a next-action single model call belongs to the future snippet workflow.
 entities:
-- ent:benchmark
+- ent:replays
 sources:
 - doc: docs/benchmark/replays.md
   section: /replays/running-replays

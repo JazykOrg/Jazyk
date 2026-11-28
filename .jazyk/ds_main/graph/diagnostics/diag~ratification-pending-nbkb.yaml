@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-nbkb
+rule: ratification-pending
+severity: info
+subjects:
+- ent:benchmark-sandbox-execution
+message: ent:benchmark-sandbox-execution is derived and no document states it.
+reasoning: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-runs-3ts4, req:benchmark-runs-4vy6, req:benchmark-runs-84et, req:benchmark-runs-8vrx, req:benchmark-runs-a6g8, req:benchmark-runs-c2hk, req:benchmark-runs-f7ms, req:benchmark-runs-gz6w, req:cases-derived-goals-7rjj, req:cases-derived-goals-m98p, req:cases-derived-goals-twy1, req:cases-execution-56fx, req:cases-execution-7rck, req:cases-execution-z0g8)
+prompt:
+  question: 'Should docs/benchmark/benchmark.md state it? "Benchmark sandbox execution: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates."'
+  options:
+  - label: Insert into docs/benchmark/benchmark.md /benchmark/runs
+    edit:
+      doc: docs/benchmark/benchmark.md
+      section: /benchmark/runs
+      old_text: ''
+      new_text: 'Benchmark sandbox execution: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates.'
+  - label: Retract
+    answer: retract
+  freeform: true

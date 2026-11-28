@@ -3,7 +3,7 @@
 id: req:benchmark-agent-run-benchmarks-egkb
 statement: Case write tools stage sandbox changes and gate them by goal kind.
 entities:
-- ent:benchmark
+- ent:agent-run-benchmarks
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/agent-run-benchmarks

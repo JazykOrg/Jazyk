@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-what-6kcy
 statement: The report records begin, settle and done round trips and wire byte counts, individual and median timings, and separate journal and decision file sizes. Setup, readback, cleanup and unrelated notifications are excluded from the timed calls.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/what-each-trial-measures

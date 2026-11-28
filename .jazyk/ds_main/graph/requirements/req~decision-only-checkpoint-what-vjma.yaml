@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-what-vjma
 statement: The zero-outcome control times the empty-checkpoint refusal then abandons the batch, proving that generation, decisions, journal files and ready goals are unchanged.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/what-each-trial-measures

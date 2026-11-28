@@ -3,7 +3,7 @@
 id: req:decision-only-checkpoint-what-wsvj
 statement: An optional disjoint peer scope stages one outcome during the primary done request and is abandoned without committing. The timing records whether done was still outstanding without inferring lock timings, and the zero-outcome control has no peer.
 entities:
-- ent:benchmark
+- ent:decision-only-checkpoint
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark/what-each-trial-measures

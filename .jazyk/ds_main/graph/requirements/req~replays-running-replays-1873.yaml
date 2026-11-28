@@ -3,7 +3,7 @@
 id: req:replays-running-replays-1873
 statement: Replay command accepts files/directories and defaults to bundled replays. Report each actual step/check and final status, distinguishing expected refusal from successful reply. Any mismatch or empty named replay file exits nonzero.
 entities:
-- ent:benchmark
+- ent:replays
 sources:
 - doc: docs/benchmark/replays.md
   section: /replays/running-replays

@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-a5fs
+rule: ratification-pending
+severity: info
+subjects:
+- ent:offline-pair-ranking-evaluation
+message: ent:offline-pair-ranking-evaluation is derived and no document states it.
+reasoning: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-offline-pair-ranking-n649, req:pair-ranking-28qx, req:pair-ranking-compare-review-5zvg, req:pair-ranking-compare-review-9m4g, req:pair-ranking-compare-review-c4ex, req:pair-ranking-compare-review-r7j2, req:pair-ranking-compare-review-sdy3, req:pair-ranking-freeze-the-input-8d23, req:pair-ranking-freeze-the-input-d11w, req:pair-ranking-freeze-the-input-qfav, req:pair-ranking-sample-and-label-a035, req:pair-ranking-sample-and-label-g22h, req:pair-ranking-sample-and-label-g5jt)
+prompt:
+  question: 'Should docs/benchmark/pair-ranking.md state it? "Offline pair ranking evaluation: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels."'
+  options:
+  - label: Insert into docs/benchmark/pair-ranking.md /offline-pair-ranking-evaluation/compare-review-budgets
+    edit:
+      doc: docs/benchmark/pair-ranking.md
+      section: /offline-pair-ranking-evaluation/compare-review-budgets
+      old_text: ''
+      new_text: 'Offline pair ranking evaluation: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels.'
+  - label: Retract
+    answer: retract
+  freeform: true

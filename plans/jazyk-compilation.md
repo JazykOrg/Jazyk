@@ -3901,3 +3901,7 @@ Recorded 76 shared-agent-audited judgments against 60 exact requirements. Verifi
 ### Generation 1571
 
 Recorded 62 shared-agent-promotions judgments against 70 exact requirements. Reused the 61 accepted verdicts and repaired one justification to meet the two-sentence gate before publication. The original sealed roster was preserved. Checkpoint took 21.80 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1572
+
+Recorded 71 shared-agent-checkpoints judgments against 41 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.38 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

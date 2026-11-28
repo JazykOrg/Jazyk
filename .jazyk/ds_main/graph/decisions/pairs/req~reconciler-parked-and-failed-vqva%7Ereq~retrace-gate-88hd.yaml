@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconciler-parked-and-failed-vqva~req:retrace-gate-88hd
+verdict: consistent
+statements:
+  req:reconciler-parked-and-failed-vqva: 4278ca9dee318e11
+  req:retrace-gate-88hd: fac7f8df64a04e74

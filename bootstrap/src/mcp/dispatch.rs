@@ -927,8 +927,7 @@ impl McpServer {
                 if name == "begin_generation" {
                     let c = crate::control::Control::load(&self.project, &self.out);
                     if self.bridge.build_token.is_none()
-                        && c.generate == "manual"
-                        && c.released.generate != Store::load(&self.out).status.generation
+                        && !c.allows_generation(Store::load(&self.out).status.generation)
                     {
                         return Ok(text_result(
                             json!({"error": {"rule": "awaiting-release", "message":
@@ -979,8 +978,7 @@ impl McpServer {
                 if name == "begin_binding" {
                     let c = crate::control::Control::load(&self.project, &self.out);
                     if self.bridge.build_token.is_none()
-                        && c.generate == "manual"
-                        && c.released.generate != Store::load(&self.out).status.generation
+                        && !c.allows_generation(Store::load(&self.out).status.generation)
                     {
                         return Ok(text_result(
                             json!({"error": {"rule": "awaiting-release", "message":

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-ide-proxy-trmq~req:graph-a-build-s-progress-z836
+verdict: consistent
+statements:
+  req:acp-the-ide-proxy-trmq: d0653ba8cb292163
+  req:graph-a-build-s-progress-z836: 1cdf5f06fcccdec2

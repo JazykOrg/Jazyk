@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-anchor-relocation-4zdg~req:alignment-fingerprints-x727
+verdict: consistent
+statements:
+  req:alignment-anchor-relocation-4zdg: e15cd35362746d65
+  req:alignment-fingerprints-x727: a33f86192f6ced1d

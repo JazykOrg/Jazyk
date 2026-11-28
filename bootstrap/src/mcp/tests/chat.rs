@@ -596,7 +596,9 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
         ))
     };
     let first = deferred();
-    assert_eq!(first, deferred());
+    let mut repeated = deferred();
+    assert!(repeated.as_object_mut().unwrap().remove("repeat").is_some());
+    assert_eq!(first, repeated);
     let reference = &first["instructionSkill"];
     let fresh = chat_server(&dir);
     let body = decode(fresh.handle("tools/call", &reference["fetch"]).unwrap());

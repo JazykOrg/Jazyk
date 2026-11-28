@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-fields-a6sn~req:statements-declarative-prose-32zv
+verdict: consistent
+statements:
+  req:entity-fields-a6sn: e71a674c733d5fe6
+  req:statements-declarative-prose-32zv: 1c90815ccc4b2f4c

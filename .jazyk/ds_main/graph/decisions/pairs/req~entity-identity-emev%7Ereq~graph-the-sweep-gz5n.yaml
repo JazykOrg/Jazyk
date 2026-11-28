@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:entity-identity-emev~req:graph-the-sweep-gz5n
+verdict: consistent
+statements:
+  req:entity-identity-emev: f320170a29cc9a3b
+  req:graph-the-sweep-gz5n: 2da564f33c45dff8

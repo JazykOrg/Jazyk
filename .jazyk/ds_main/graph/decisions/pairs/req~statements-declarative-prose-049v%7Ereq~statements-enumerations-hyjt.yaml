@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:statements-declarative-prose-049v~req:statements-enumerations-hyjt
+verdict: consistent
+statements:
+  req:statements-declarative-prose-049v: c26ae93c513d9b5d
+  req:statements-enumerations-hyjt: ef2e399dec9347fe

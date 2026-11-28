@@ -776,6 +776,12 @@ in request order, one bind skill reference, and common deliverable, source and
 test conventions under `shared`. This opening is for existing evidence and
 does not acquire a file-writing lease.
 
+A stable committed owner mismatch can refuse the whole request before
+release, input preview or readiness derivation. In that case `checked`
+names the checks this response performed and `readinessDeferred` lists
+the other requested rows by index and ID. Resubmit a structurally valid
+roster for full admission.
+
 Record each row with ordinary `record_binding` arguments and the row's
 `bindingFence`. Each write uses the normal evidence validation. A fence covers
 the store and generation, current source inputs and source settings, exact

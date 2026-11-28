@@ -756,6 +756,52 @@ impl Store {
             .then_some(metadata)
     }
 
+    // A definite structural refusal can read only the requested canonical
+    // shards. Aliases, missing or unreadable shards, and a moving store go
+    // through ordinary admission, which also checks release and readiness.
+    pub(crate) fn committed_binding_mismatches(
+        out: &Path,
+        entity: &str,
+        requirements: &[&str],
+    ) -> Option<Vec<usize>> {
+        Self::stable_metadata(out, || {
+            if disk_version(out).ok()? != Some(STORE_VERSION) || !entity.starts_with("ent:") {
+                return None;
+            }
+            let canonical = |id: &str, kind: &str| {
+                let name = format!("{}.yaml", node_stem(id).0);
+                let graph = out.join("graph");
+                if yaml_read::<RedirectFile>(&graph.join("redirects").join(&name))
+                    .ok()?
+                    .is_some()
+                {
+                    return None;
+                }
+                let node =
+                    yaml_read::<serde_norway::Value>(&graph.join(kind).join(&name)).ok()??;
+                (node.get("id")?.as_str()? == id).then_some(node)
+            };
+
+            let owner = canonical(entity, "entities")?;
+            serde_norway::from_value::<Entity>(owner).ok()?;
+            let mut mismatches = Vec::new();
+            for (index, id) in requirements.iter().enumerate() {
+                if !id.starts_with("req:") {
+                    return None;
+                }
+                let node = canonical(id, "requirements")?;
+                let requirement = serde_norway::from_value::<Requirement>(node).ok()?;
+                let lead = requirement.entities.first()?;
+                if lead != entity {
+                    let lead_node = canonical(lead, "entities")?;
+                    serde_norway::from_value::<Entity>(lead_node).ok()?;
+                    mismatches.push(index);
+                }
+            }
+            Some(mismatches)
+        })
+    }
+
     pub(crate) fn committed_redirects(out: &Path) -> BTreeMap<String, String> {
         Self::stable_metadata(out, || {
             let mut errors = Vec::new();

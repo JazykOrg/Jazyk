@@ -1626,3 +1626,56 @@ reports = ["report.xml"]
         .starts_with("run current:"));
     crate::vfs::remove_dir_all(&dir).ok();
 }
+
+#[test]
+fn definite_cohort_owner_mismatch_exposes_deferred_checks() {
+    let (dir, project) = binding_cohort_fixture("binding-scope-structural", "");
+    let out = project.out.clone();
+    let mut store = Store::load(&out);
+    store.graph.entities.insert(
+        "ent:peer".into(),
+        crate::model::Entity {
+            name: "Peer".into(),
+            ..Default::default()
+        },
+    );
+    store
+        .graph
+        .requirements
+        .get_mut("req:right")
+        .unwrap()
+        .entities = vec!["ent:peer".into()];
+    store.save_for_test();
+    let server = McpServer::with_bridge(
+        project,
+        out.clone(),
+        vec!["chat".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let begin = |requirements| {
+        let reply = server.handle("tools/call", &json!({
+            "name":"begin_binding","arguments":{"entity":"ent:service","requirements":requirements}
+        })).unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let mixed = begin(vec!["req:left", "req:right"]);
+    assert_eq!(mixed["error"]["rule"], "binding-scope-mismatch", "{mixed}");
+    assert_eq!(mixed["mismatches"][0]["index"], 1);
+    assert_eq!(mixed["checked"]["readiness"], false);
+    assert_eq!(mixed["checked"]["release"], false);
+    assert_eq!(
+        mixed["readinessDeferred"],
+        json!([{"index":0,"requirement":"req:left"}])
+    );
+    assert_eq!(begin(vec!["req:left"])["error"]["rule"], "awaiting-release");
+    assert_eq!(
+        begin(vec!["req:missing", "req:right"])["error"]["rule"],
+        "awaiting-release"
+    );
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+    crate::vfs::remove_dir_all(&dir).ok();
+}

@@ -53,6 +53,13 @@ fn snapshot<T>(
     Ok(result)
 }
 
+fn binding_scope_mismatch() -> Value {
+    error(
+        "binding-scope-mismatch",
+        "Every requested requirement must be ready under the exact lead owner.",
+    )
+}
+
 fn owner(store: &Store, args: &Value) -> Result<String, Value> {
     let id = args["entity"]
         .as_str()
@@ -189,6 +196,24 @@ impl McpServer {
                 "Configure the current deliverable and source selection before opening a cohort.",
             ));
         }
+        if let Some(indices) = args["entity"]
+            .as_str()
+            .and_then(|entity| Store::committed_binding_mismatches(&self.out, entity, &ids))
+            .filter(|indices| !indices.is_empty())
+        {
+            let mut refusal = binding_scope_mismatch();
+            refusal["checked"] = json!({"ownership": true, "release": false, "inputPreview": false, "readiness": false});
+            refusal["mismatches"] = json!(indices.iter().map(|&index| json!({
+                "index": index, "requirement": ids[index], "reason": "wrong-owner-or-unknown-id",
+            })).collect::<Vec<_>>());
+            refusal["readinessDeferred"] = json!(ids
+                .iter()
+                .enumerate()
+                .filter(|(index, _)| !indices.contains(index))
+                .map(|(index, id)| json!({"index": index, "requirement": id}))
+                .collect::<Vec<_>>());
+            return Err(refusal);
+        }
         snapshot(&project, &self.out, |store, board, control, revisions| {
             let entity = owner(store, args)?;
             if args["entity"].as_str() != Some(entity.as_str()) {
@@ -235,10 +260,7 @@ impl McpServer {
                 })
                 .collect();
             if !mismatches.is_empty() {
-                let mut refusal = error(
-                    "binding-scope-mismatch",
-                    "Every requested requirement must be ready under the exact lead owner.",
-                );
+                let mut refusal = binding_scope_mismatch();
                 refusal["mismatches"] = json!(mismatches);
                 return Err(refusal);
             }

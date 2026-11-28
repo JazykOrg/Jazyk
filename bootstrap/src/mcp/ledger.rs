@@ -22,14 +22,16 @@ pub(super) fn reply(result: ToolResult) -> Value {
 fn snapshot<T>(
     project: &Project,
     out: &std::path::Path,
-    read: impl FnOnce(&Store, &Board, &Control, &crate::reconcile::ParsedDocs) -> Result<T, Value>,
+    read: impl FnOnce(&Store, &Board, &Control, &Result<String, Value>) -> Result<T, Value>,
 ) -> Result<T, Value> {
     let mut store = Store::load_read_only(out);
     if !store.load_errors.is_empty() {
         return Err(error("store-read", store.load_errors.join("; ")));
     }
     let generation = store.status.generation;
-    let (parsed, _) = crate::reconcile::parse_all(project);
+    let inputs = crate::input::scan(project);
+    let revisions = input_digest(&inputs);
+    let (parsed, _) = crate::reconcile::parse_scanned(project, inputs);
     let ledger_lock = Ledger::lock(out);
     if !ledger_lock.acquired() {
         return Err(error(
@@ -41,7 +43,7 @@ fn snapshot<T>(
     store.sync_docs_in_memory(&parsed);
     let mut board = Board::derive(&store, project, &control);
     board.committed_generation = generation;
-    let result = read(&store, &board, &control, &parsed)?;
+    let result = read(&store, &board, &control, &revisions)?;
     if !Store::matches_committed_generation(out, generation) {
         return Err(error(
             "store-moved",
@@ -109,9 +111,20 @@ impl McpServer {
 
 const MAX_COHORT: usize = 20;
 
-fn input_digest(parsed: &crate::reconcile::ParsedDocs) -> String {
-    let revisions: BTreeMap<_, _> = parsed.iter().map(|(doc, (hash, _))| (doc, hash)).collect();
-    crate::model::hash_hex(&json!(revisions).to_string())
+fn input_digest(inputs: &BTreeMap<String, crate::input::Input>) -> Result<String, Value> {
+    let mut revisions = BTreeMap::new();
+    for (doc, input) in inputs {
+        let (hash, _) = input.as_ref().map_err(|message| {
+            error(
+                "input-read",
+                format!("Cannot verify input `{doc}`: {message}"),
+            )
+        })?;
+        revisions.insert(doc, hash);
+    }
+    Ok(crate::task_runtime::digest(
+        json!(revisions).to_string().as_bytes(),
+    ))
 }
 
 fn binding_fence(
@@ -132,14 +145,15 @@ fn binding_fence(
                 .map(|criterion| (id, criterion))
         })
         .collect();
-    crate::model::hash_hex(
-        &json!({
+    crate::task_runtime::digest(
+        json!({
             "store": store.out, "generation": store.status.generation,
             "inputs": inputs, "settings": gs, "id": rid,
             "requirement": store.graph.requirements.get(rid),
             "criteria": criteria, "row": ledger.requirements.get(rid),
         })
-        .to_string(),
+        .to_string()
+        .as_bytes(),
     )
 }
 
@@ -175,7 +189,7 @@ impl McpServer {
                 "Configure the current deliverable and source selection before opening a cohort.",
             ));
         }
-        snapshot(&project, &self.out, |store, board, control, parsed| {
+        snapshot(&project, &self.out, |store, board, control, revisions| {
             let entity = owner(store, args)?;
             if args["entity"].as_str() != Some(entity.as_str()) {
                 return Err(error(
@@ -232,7 +246,7 @@ impl McpServer {
             if let Some(message) = &ledger.unreadable {
                 return Err(error("ledger-read", message.clone()));
             }
-            let inputs = input_digest(parsed);
+            let inputs = revisions.as_ref().map_err(Clone::clone)?;
             let mut shared = serde_json::Map::new();
             let mut rows = Vec::with_capacity(ids.len());
             for rid in ids {
@@ -255,7 +269,7 @@ impl McpServer {
                         shared.entry(key.to_owned()).or_insert(value);
                     }
                 }
-                row["bindingFence"] = json!(binding_fence(store, &ledger, &settings, &inputs, rid));
+                row["bindingFence"] = json!(binding_fence(store, &ledger, &settings, inputs, rid));
                 rows.push(row);
             }
             Ok(json!({
@@ -311,9 +325,9 @@ impl McpServer {
             if let Some(message) = &ledger.unreadable {
                 return Err(error("ledger-read", message.clone()));
             }
-            let (parsed, _) = crate::reconcile::parse_all(&project);
+            let inputs = input_digest(&crate::input::scan(&project))?;
             if !store.graph.requirements.contains_key(rid)
-                || binding_fence(&store, &ledger, &settings, &input_digest(&parsed), rid) != fence
+                || binding_fence(&store, &ledger, &settings, &inputs, rid) != fence
             {
                 return Err(error(
                     "stale-binding-fence",
@@ -338,6 +352,15 @@ impl McpServer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fence_inputs_refuse_an_unreadable_source() {
+        let inputs = BTreeMap::from([("docs/main.md".into(), Err("permission denied".into()))]);
+        assert_eq!(
+            input_digest(&inputs).unwrap_err()["error"]["rule"],
+            "input-read"
+        );
+    }
 
     #[test]
     fn a_cohort_fence_is_independent_of_peer_rows_and_seals_current_evidence() {

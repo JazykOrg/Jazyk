@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-invented-choices-j70f~req:gen-the-unattached-remainder-8d9q
+verdict: consistent
+statements:
+  req:gen-invented-choices-j70f: 389e384efcfa443e
+  req:gen-the-unattached-remainder-8d9q: 512577d7cd87a1f4

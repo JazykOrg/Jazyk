@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-m6sj~req:generate-file-and-command-tools-9jgx
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-m6sj: 7f728385875a29f9
+  req:generate-file-and-command-tools-9jgx: 13f97eab8cf5ff77

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-rows-recorded-over-an-open-1hh3~req:gen-rows-recorded-over-an-open-86fr
+verdict: consistent
+statements:
+  req:gen-rows-recorded-over-an-open-1hh3: 5bc633596801f056
+  req:gen-rows-recorded-over-an-open-86fr: 7c32a683a0c6fe2a

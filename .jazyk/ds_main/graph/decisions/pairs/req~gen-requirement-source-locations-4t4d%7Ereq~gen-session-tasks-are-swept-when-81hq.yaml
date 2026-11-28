@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-requirement-source-locations-4t4d~req:gen-session-tasks-are-swept-when-81hq
+verdict: consistent
+statements:
+  req:gen-requirement-source-locations-4t4d: f25ce14091c0f65b
+  req:gen-session-tasks-are-swept-when-81hq: bd9628765db953ac

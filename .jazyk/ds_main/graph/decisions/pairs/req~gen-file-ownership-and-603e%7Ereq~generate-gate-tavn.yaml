@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-603e~req:generate-gate-tavn
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-603e: 34ddd167a33cc457
+  req:generate-gate-tavn: ca452b0862de5dcb

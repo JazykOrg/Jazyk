@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-file-ownership-and-gmbr~req:gen-tests-tie-criteria-to-the-hd4p
+verdict: consistent
+statements:
+  req:gen-file-ownership-and-gmbr: 74775b26308b6b95
+  req:gen-tests-tie-criteria-to-the-hd4p: 46e92bdc973fa6b8

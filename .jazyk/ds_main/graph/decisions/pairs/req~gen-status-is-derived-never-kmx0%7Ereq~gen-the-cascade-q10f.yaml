@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-kmx0~req:gen-the-cascade-q10f
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-kmx0: dd3e271e0186f903
+  req:gen-the-cascade-q10f: 33d1ffa2dcf2f49f

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tests-tie-criteria-to-the-r18y~req:generate-the-finish-contract-1gfg
+verdict: consistent
+statements:
+  req:gen-tests-tie-criteria-to-the-r18y: 2d06899d253fe772
+  req:generate-the-finish-contract-1gfg: efb9e7738d875e81

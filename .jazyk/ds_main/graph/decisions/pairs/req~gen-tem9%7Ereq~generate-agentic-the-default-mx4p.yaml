@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-tem9~req:generate-agentic-the-default-mx4p
+verdict: consistent
+statements:
+  req:gen-tem9: 8825ced824bf71c3
+  req:generate-agentic-the-default-mx4p: 2bca577bef5bd62c

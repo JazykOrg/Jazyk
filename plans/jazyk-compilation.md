@@ -3849,3 +3849,7 @@ Recorded 58 post-cli-final-build judgments against 72 exact requirements. Verifi
 ### Generation 1554
 
 Recorded 18 post-cli-promotions judgments against 21 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.20 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1555
+
+Recorded 6 post-preview-promotions judgments against 7 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.30 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

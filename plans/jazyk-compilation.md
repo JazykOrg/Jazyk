@@ -3945,3 +3945,7 @@ Recorded 70 generation-remaining judgments against 68 exact requirements. Verifi
 ### Generation 1584
 
 Checkpointed the GUI abstraction in generation 1583. The documented children Local GUI serving, GUI jobs, GUI event stream, GUI project files, GUI conversations, GUI graph inspection, GUI document and fact editing took 131 lead roles, changing the parent count from 211 to 80. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. Derived child ratifications remain open. Staging used 2,165,891,969 journal bytes. One exact native graph repair removed 131 detached reference mentions and restored the previously authored GUI file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.
+
+### Generation 1585
+
+Recorded 60 gui-compatibility judgments against 73 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.53 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

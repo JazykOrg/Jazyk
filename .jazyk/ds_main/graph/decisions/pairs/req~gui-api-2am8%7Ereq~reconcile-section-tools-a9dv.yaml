@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-2am8~req:reconcile-section-tools-a9dv
+verdict: consistent
+statements:
+  req:gui-api-2am8: d287852175b78c53
+  req:reconcile-section-tools-a9dv: 5183d2dc3d615fda

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-machine-wide-history-yh75~req:gui-turn-effects-41a4
+verdict: consistent
+statements:
+  req:benchmark-machine-wide-history-yh75: 6b4e418473b1a346
+  req:gui-turn-effects-41a4: d6241a89e51d81fc

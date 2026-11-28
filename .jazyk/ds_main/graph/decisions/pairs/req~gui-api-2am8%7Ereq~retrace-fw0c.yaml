@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-2am8~req:retrace-fw0c
+verdict: consistent
+statements:
+  req:gui-api-2am8: d287852175b78c53
+  req:retrace-fw0c: 787937cf4eb011f7

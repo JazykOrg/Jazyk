@@ -3985,3 +3985,7 @@ Recorded 54 mcp-compatibility-start judgments against 74 exact requirements. Ver
 ### Generation 1595
 
 Recorded 5 mcp-compatibility-start judgments against 7 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.54 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1598
+
+Clarified the documented tool argument default and its exceptions. Empty optional filler is omitted. Literal input, top-level null, and deliberately empty diagram collections retain their documented meaning. Checked the existing dispatcher and kept its behavior. Native edits preserved both requirement and criterion IDs, exact provenance and ordered roles. The compiler review fingerprint refreshed, and only thirteen pair verdicts touching the two revised statements expired.

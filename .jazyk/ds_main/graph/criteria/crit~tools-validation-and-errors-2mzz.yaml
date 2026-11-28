@@ -2,13 +2,13 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:tools-validation-and-errors-2mzz
 requirement: req:tools-validation-and-errors-w30c
-statement: Empty filler arguments are stripped before comparison and validation, while top-level null stays available for an allowed explicit removal.
+statement: Filler is removed before repeat comparison and validation. Top-level null and documented literal or replacement inputs retain their tool-specific meaning.
 kind: positive
 source:
   doc: docs/compiler/tools.md
   section: /tools/validation-and-errors
   quote: |-
-    The arguments are normalized once, where every call enters, before any gate or the
-      repeated-call guard reads them: empty values go at any depth, so two calls that
-      differ only in filler are the same call. A top-level `null` stays, since some tools
-      read it as "remove".
+    Every call normalizes its arguments once, before validation or the repeated-call
+      guard. Empty filler is removed at any depth, so calls that differ only in filler
+      compare equally. The exceptions below preserve literal data and deliberate edits.
+      A top-level `null` stays, since some tools read it as "remove".

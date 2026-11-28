@@ -902,17 +902,16 @@ quote not found in docs/cli.md#/cli/commands; copy the sentence verbatim from th
 ```
 
 Errors are part of the tool design. They are written for a model that will read them and
-try again. Resolution is lenient toward intent, and that includes shape: an optional
-argument that is empty (an empty string, an empty list, or an object whose fields are
-all empty) counts as absent. An all-empty item inside a list argument is dropped the
-same way. A model that fills every schema field with empty values makes the same call
-as one that omits them. Some endpoints hand the model every schema field as required,
-and a model then fills the ones it means to omit.
+try again. An empty optional string, list, or all-empty object counts as absent
+unless the tool preserves it as literal input or an explicit replacement below.
+An all-empty item inside a list is dropped as filler. Calls that differ only in
+filler are equivalent. Some endpoints require every schema field, so a model
+supplies empty values for fields it means to omit.
 
-- The arguments are normalized once, where every call enters, before any gate or the
-  repeated-call guard reads them: empty values go at any depth, so two calls that
-  differ only in filler are the same call. A top-level `null` stays, since some tools
-  read it as "remove".
+- Every call normalizes its arguments once, before validation or the repeated-call
+  guard. Empty filler is removed at any depth, so calls that differ only in filler
+  compare equally. The exceptions below preserve literal data and deliberate edits.
+  A top-level `null` stays, since some tools read it as "remove".
 - `write_text_file` preserves supplied `content`, `old_text` and `expectedHash`
   before validation. File bytes and edit guards are literal data. Empty `content`
   can delete a matched region. Empty `old_text` or `expectedHash` is refused, never

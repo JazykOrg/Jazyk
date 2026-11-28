@@ -1,0 +1,4 @@
+# Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/review.json
+id: ent:instance-conformance
+facts: 2c582d89c81e7199

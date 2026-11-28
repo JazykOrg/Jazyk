@@ -5,6 +5,7 @@ statement: The sweep deletes facts left without provenance, retains tombstone re
 entities:
 - ent:semantic-graph
 - ent:reconciler
+- ent:sweep
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/edit-paths

@@ -4,6 +4,7 @@ id: req:compilation-compile-and-garbage-fyej
 statement: Compile goals are mandatory and reconcile dirty inputs, changed statements, references, instance conformance, and stale ledger rows.
 entities:
 - ent:compile-goal
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/compile-and-garbage-collection

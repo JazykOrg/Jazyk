@@ -6,6 +6,7 @@ entities:
 - ent:jazyk
 - ent:reconciler
 - ent:semantic-graph
+- ent:change-records
 sources:
 - doc: docs/main.md
   section: /jazyk/how-it-works

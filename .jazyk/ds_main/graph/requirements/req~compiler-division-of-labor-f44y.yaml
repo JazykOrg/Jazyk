@@ -5,6 +5,7 @@ statement: The harness owns stable identity, natural keys, redirects, graph stor
 entities:
 - ent:compiler
 - ent:semantic-graph
+- ent:validation-gates
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/division-of-labor

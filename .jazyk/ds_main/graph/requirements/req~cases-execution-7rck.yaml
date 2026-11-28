@@ -6,6 +6,7 @@ entities:
 - ent:benchmark-sandbox-execution
 - ent:session
 - ent:benchmark
+- ent:graph-mutations
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution

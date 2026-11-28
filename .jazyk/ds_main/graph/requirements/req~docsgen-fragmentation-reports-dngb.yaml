@@ -4,6 +4,7 @@ id: req:docsgen-fragmentation-reports-dngb
 statement: The fragmentation report ranks entities by documents and sections mentioned, descending. It reports each entity’s counts and touched documents.
 entities:
 - ent:documentation-generation
+- ent:entity
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/fragmentation-reports

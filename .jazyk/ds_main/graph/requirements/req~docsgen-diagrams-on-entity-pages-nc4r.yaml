@@ -4,6 +4,7 @@ id: req:docsgen-diagrams-on-entity-pages-nc4r
 statement: Entity pages embed relevant authored diagrams and show view identity, purpose, members and sources in captions.
 entities:
 - ent:documentation-generation
+- ent:entity
 sources:
 - doc: docs/consumers/docsgen.md
   section: /documentation-generation/diagrams-on-entity-pages

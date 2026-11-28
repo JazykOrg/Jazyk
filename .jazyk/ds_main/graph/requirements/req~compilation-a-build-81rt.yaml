@@ -5,6 +5,7 @@ statement: Commits run the deterministic sweep and rerender views whose PlantUML
 entities:
 - ent:build
 - ent:renderer
+- ent:sweep
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/a-build

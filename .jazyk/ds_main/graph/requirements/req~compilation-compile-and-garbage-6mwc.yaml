@@ -4,6 +4,7 @@ id: req:compilation-compile-and-garbage-6mwc
 statement: The deterministic commit sweep deletes orphaned facts, leaves redirects, and settles stranded diagnostics.
 entities:
 - ent:semantic-graph
+- ent:sweep
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/compile-and-garbage-collection

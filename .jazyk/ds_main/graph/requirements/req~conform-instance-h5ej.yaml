@@ -4,6 +4,7 @@ id: req:conform-instance-h5ej
 statement: Conformance is mandatory tier-two work on one instance entity and loads the conformance skill.
 entities:
 - ent:instance-conformance
+- ent:entity
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal

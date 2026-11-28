@@ -6,6 +6,7 @@ entities:
 - ent:reconciler
 - ent:graph-store
 - ent:requirement
+- ent:sweep
 sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed

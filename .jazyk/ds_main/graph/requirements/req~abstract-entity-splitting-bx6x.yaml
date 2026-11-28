@@ -4,6 +4,7 @@ id: req:abstract-entity-splitting-bx6x
 statement: Choose a sub-entity only when the documents name that concept. Re-point its obligations, retain unrelated references and facts, and move attributes with their concept. Keep external actor statements and whole-entity behavior on the whole.
 entities:
 - ent:entity-abstraction
+- ent:entity
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/what-the-model-sees/splitting

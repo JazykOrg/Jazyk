@@ -5,6 +5,7 @@ statement: Checks settle and journal open judged diagnostics whose subjects all 
 entities:
 - ent:deterministic-checks
 - ent:diagnostic
+- ent:sweep
 sources:
 - doc: docs/compiler/compilation.md
   section: /compilation/checks

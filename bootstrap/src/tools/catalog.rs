@@ -501,6 +501,7 @@ pub fn catalog() -> Vec<ToolDef> {
                 json!({
                     "requirement": {"type": "string"},
                     "bindingFence": {"type": "string", "description": "Exact MCP cohort row fence from begin_binding, when recording from a cohort."},
+                    "testRunId": {"type": "string", "description": "Finalized local saved-task run. Supply with a cohort bindingFence to check exact programmatic case verdicts."},
                     "files": {"type": "array", "items": {"type": "string"}},
                     "test": {"type": "object", "properties": {
                         "kind": {"type": "string", "enum": ["programmatic", "llm"]},

@@ -293,6 +293,20 @@ impl McpServer {
         let rid = args["requirement"]
             .as_str()
             .ok_or_else(|| error("bad-argument", "requirement must be an ID string"))?;
+        let test_run = args
+            .get("testRunId")
+            .map(|value| {
+                value
+                    .as_str()
+                    .filter(|id| crate::task_runtime::valid_id(id))
+                    .ok_or_else(|| {
+                        error(
+                            "bad-test-receipt",
+                            "testRunId must identify a local saved-task run.",
+                        )
+                    })
+            })
+            .transpose()?;
         let store = Store::load_read_only(&self.out);
         if !store.load_errors.is_empty() {
             return Err(error("store-read", store.load_errors.join("; ")));
@@ -341,9 +355,15 @@ impl McpServer {
                 self.context_budget,
             );
             session.gen = settings;
-            session
-                .dispatch("record_binding", args)
-                .map_err(|err| err.to_value())
+            if let Some(id) = test_run {
+                session
+                    .record_binding_evidence(&crate::tools::normalize_args(args), Some(id))
+                    .map_err(|error| error.to_value())
+            } else {
+                session
+                    .dispatch("record_binding", args)
+                    .map_err(|err| err.to_value())
+            }
         })
         .map_err(|message| error("store-moved", message))?
     }

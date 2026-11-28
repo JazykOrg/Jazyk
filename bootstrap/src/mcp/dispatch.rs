@@ -689,6 +689,12 @@ impl McpServer {
                 let cohort_open = name == "begin_binding"
                     && (args.get("requirements").is_some() || args.get("entity").is_some());
                 let cohort_record = name == "record_binding" && args.get("bindingFence").is_some();
+                if name == "record_binding" && args.get("testRunId").is_some() && !cohort_record {
+                    return Ok(super::ledger::reply(Err(json!({"error": {
+                        "rule": "bad-test-receipt",
+                        "message": "testRunId requires fenced MCP cohort recording."
+                    }}))));
+                }
                 let mut open = self.open.lock().unwrap();
                 if name == "edit_graph" && self.conversational_graph_writer() {
                     let mut reply = self.edit_graph_chat(&args);

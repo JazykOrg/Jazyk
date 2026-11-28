@@ -64,6 +64,61 @@ fn run_dir(root: &Path, id: &str) -> Result<std::path::PathBuf, String> {
     }
     Ok(super::runtime_dir(root).join("runs").join(id))
 }
+// Retained local runtime records are host-owned. Reading a receipt never starts
+// a task or imports its reports into the ledger.
+pub(super) fn binding_run(root: &Path, id: &str) -> Result<super::BindingRun, String> {
+    let dir = run_dir(root, id)?;
+    if !dir.is_dir()
+        || fs::symlink_metadata(&dir)
+            .map_err(|e| e.to_string())?
+            .is_symlink()
+    {
+        return Err("Missing local run directory.".into());
+    }
+    let state = read(&dir.join("state.json"))?;
+    let request = read(&dir.join("request.json"))?;
+    let result = read(&dir.join("validated.json"))?;
+    if state["id"] != id
+        || request["operation_key"] != id
+        || state["location"] != "local"
+        || state["finalized"] != true
+        || state["terminated"] != true
+        || state["task"] != request["task"]
+        || state["input_digest"] != request["input_digest"]
+        || state["state"] != result["status"]
+        || !matches!(result["status"].as_str(), Some("succeeded" | "failed"))
+        || result["complete"] != true
+        || result["exit_code"]
+            .as_i64()
+            .and_then(|code| i32::try_from(code).ok())
+            .is_none()
+        || !result["error"].is_null()
+    {
+        return Err("The retained task run is incomplete or inconsistent.".into());
+    }
+    let task: Task = serde_json::from_value(request["task"].clone()).map_err(|e| e.to_string())?;
+    task.validate()?;
+    let inputs: BTreeMap<String, String> =
+        serde_json::from_value(request["files"].clone()).map_err(|e| e.to_string())?;
+    let fingerprint = input_hash(&inputs);
+    if request["input_digest"] != fingerprint {
+        return Err("The retained task inputs do not match the run.".into());
+    }
+    let result = validate_result(&task, &inputs, result)?;
+    if result["report_errors"]
+        .as_array()
+        .is_none_or(|errors| !errors.is_empty())
+    {
+        return Err("The retained task reports contain parse errors.".into());
+    }
+    Ok(super::BindingRun {
+        task,
+        inputs,
+        fingerprint,
+        result,
+    })
+}
+
 fn cancelled(dir: &Path) -> bool {
     dir.join("cancel").exists()
         || read(&dir.join("request.json"))

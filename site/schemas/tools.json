@@ -3428,6 +3428,10 @@
           "type": "string",
           "description": "Exact MCP cohort row fence from begin_binding."
         },
+        "testRunId": {
+          "type": "string",
+          "description": "Finalized local saved-task run used with a bindingFence to check each programmatic case."
+        },
         "files": {
           "type": "array",
           "items": {

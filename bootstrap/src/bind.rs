@@ -13,6 +13,8 @@ use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::path::Path;
 
+mod receipt;
+
 // The bind contract, served as begin_binding instructions and as the internal
 // session's package preamble. Mirrors docs/consumers/bind.md#the-bind-goal.
 pub fn instructions() -> String {
@@ -449,6 +451,24 @@ pub fn record(
     evidence: Option<&str>,
     gs: &GenSettings,
 ) -> Result<Value, String> {
+    record_binding(
+        store, rid, files_in, test, tests, verdict, evidence, gs, None,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn record_binding(
+    store: &Store,
+    rid: &str,
+    files_in: &[String],
+    test: &Value,
+    tests: &Value,
+    verdict: &str,
+    evidence: Option<&str>,
+    gs: &GenSettings,
+    test_run: Option<&str>,
+) -> Result<Value, String> {
+    let headline_supplied = test.is_object();
     let rid = store.resolve_id(rid).to_string();
     let Some(r) = store.graph.requirements.get(&rid) else {
         return Err(format!("unknown requirement `{}`", rid));
@@ -668,7 +688,7 @@ pub fn record(
         .unwrap_or_default();
     let _lock = Ledger::lock(&store.out);
     let mut ledger = Ledger::load(&store.out);
-    let row = ReqRow {
+    let mut row = ReqRow {
         entity,
         files: files.clone(),
         sites: Vec::new(),
@@ -684,6 +704,9 @@ pub fn record(
         exit_code: None,
         evidence: evidence.map(|e| crate::llm::truncate(e, 400).to_string()),
     };
+    let input_digest = test_run
+        .map(|id| receipt::apply(gs, &mut row, id, headline_supplied))
+        .transpose()?;
     ledger.requirements.insert(rid.clone(), row);
     // The row lands over an open error diagnostic or not; either way the ledger says
     // which (docs/consumers/gen.md#rows-recorded-over-an-open-contradiction).
@@ -723,6 +746,10 @@ pub fn record(
             },
         },
     });
+    if let Some(digest) = input_digest {
+        reply["inputDigest"] = json!(digest);
+        reply["testRunId"] = json!(test_run);
+    }
     if !path_notes.is_empty() {
         reply["pathNote"] = json!(path_notes);
     }

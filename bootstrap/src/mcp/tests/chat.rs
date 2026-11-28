@@ -1367,14 +1367,16 @@ fn chat_classify_input_stays_staged_in_open_batch() {
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 
-#[test]
-fn exact_binding_cohort_checks_release_roster_and_each_record_fence() {
-    let dir = bare_dir("exact-binding-cohort");
+fn binding_cohort_fixture(tag: &str, task: &str) -> (std::path::PathBuf, crate::project::Project) {
+    let dir = bare_dir(tag);
     let config = dir.join(".jazyk/jazyk.toml");
     let original = crate::vfs::read_to_string(&config).unwrap();
     crate::vfs::write(
         &config,
-        original.replace("source = []", "source = [\"*.rs\"]"),
+        format!(
+            "{}\n{task}",
+            original.replace("source = []", "source = [\"*.rs\"]")
+        ),
     )
     .unwrap();
     crate::vfs::write(
@@ -1414,6 +1416,13 @@ fn exact_binding_cohort_checks_release_roster_and_each_record_fence() {
         );
     }
     store.save_for_test();
+    (dir, project)
+}
+
+#[test]
+fn exact_binding_cohort_checks_release_roster_and_each_record_fence() {
+    let (dir, project) = binding_cohort_fixture("exact-binding-cohort", "");
+    let out = project.out.clone();
     let server = McpServer::with_bridge(
         project,
         out.clone(),
@@ -1473,5 +1482,147 @@ fn exact_binding_cohort_checks_release_roster_and_each_record_fence() {
         json!({"entity":"ent:service", "includeProgress":true}),
     );
     assert_eq!(progress["bind"]["count"], 0, "{progress}");
+    crate::vfs::remove_dir_all(&dir).ok();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_retained_suite_fences_test_and_source_bytes_across_independent_bindings() {
+    use crate::task_runtime;
+    use base64::{engine::general_purpose::STANDARD, Engine};
+
+    let (dir, project) = binding_cohort_fixture(
+        "binding-run-evidence",
+        r#"
+[[tasks]]
+id = "suite"
+name = "Suite"
+description = "Run the two checks"
+command = "suite"
+reports = ["report.xml"]
+"#,
+    );
+    let out = project.out.clone();
+    crate::control::release(&project, &out, Some("generate"));
+    let suite = |id: &str, report: &str| {
+        // Exercise the engine reader through the same finalized record format
+        // the native runtime writes, with no container runtime dependency.
+        let dir_run = task_runtime::runtime_dir(&dir).join("runs").join(id);
+        crate::vfs::create_dir_all(&dir_run).unwrap();
+        let (_, tasks) = task_runtime::load(&dir).unwrap();
+        let task = &tasks[0];
+        let inputs = task_runtime::snapshot(&dir).unwrap();
+        let digest = task_runtime::input_hash(&inputs);
+        for (name, value) in [
+            (
+                "request.json",
+                json!({"operation_key": id, "task": task, "files": inputs, "input_digest": digest}),
+            ),
+            (
+                "state.json",
+                json!({"id": id, "location": "local", "task": task, "input_digest": digest,
+                "state": "succeeded", "terminated": true, "finalized": true}),
+            ),
+            (
+                "validated.json",
+                json!({"status": "succeeded", "complete": true, "exit_code": 0,
+                "log": "", "files": {}, "reports": {"report.xml": STANDARD.encode(report)}, "cache": {},
+                "deleted": [], "products": []}),
+            ),
+        ] {
+            crate::vfs::write(dir_run.join(name), serde_json::to_vec(&value).unwrap()).unwrap();
+        }
+    };
+    let report = r#"<testsuite><testcase classname="Checks" name="left"/><testcase classname="Checks" name="right"/></testsuite>"#;
+    suite("original", report);
+    let server = McpServer::with_bridge(
+        project,
+        out.clone(),
+        vec!["chat".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let call = |name, args| {
+        let reply = server
+            .handle("tools/call", &json!({"name": name, "arguments": args}))
+            .unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let opened = call(
+        "begin_binding",
+        json!({"entity":"ent:service","requirements":["req:left","req:right"]}),
+    );
+    assert_eq!(opened["rows"].as_array().unwrap().len(), 2);
+    let evidence = |side: &str, row: usize, id: &str| {
+        json!({
+            "requirement": format!("req:{side}"), "bindingFence": opened["rows"][row]["bindingFence"],
+            "files": ["implementation.rs"], "testRunId": id,
+            "tests": [{"criterion": format!("crit:{side}"), "kind":"programmatic",
+                "artifact":"checks.rs", "name":format!("Checks::{side}"), "run":"task:suite", "verdict":"pass"}],
+            "verdict": "pass"
+        })
+    };
+    let test = dir.join("checks.rs");
+    let original_tests = crate::vfs::read(&test).unwrap();
+    crate::vfs::write(
+        &test,
+        "#[test]\nfn left() { panic!(); }\n#[test]\nfn right() {}\n",
+    )
+    .unwrap();
+    let stale = call("record_binding", evidence("left", 0, "original"));
+    assert_eq!(stale["error"]["rule"], "stale-test-evidence", "{stale}");
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+    crate::vfs::write(&test, original_tests).unwrap();
+
+    crate::vfs::write(
+        dir.join("implementation.rs"),
+        "fn service() { panic!(); }\n",
+    )
+    .unwrap();
+    let stale = call("record_binding", evidence("left", 0, "original"));
+    assert_eq!(stale["error"]["rule"], "stale-test-evidence", "{stale}");
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+    crate::vfs::write(
+        dir.join("implementation.rs"),
+        "fn service() { assert_eq!(1, 1); }\n",
+    )
+    .unwrap();
+    suite("current", report);
+    let without_fence = {
+        let mut args = evidence("left", 0, "current");
+        args.as_object_mut().unwrap().remove("bindingFence");
+        args
+    };
+    assert_eq!(
+        call("record_binding", without_fence)["error"]["rule"],
+        "bad-test-receipt"
+    );
+
+    let mut wrong = evidence("left", 0, "current");
+    wrong["tests"][0]["verdict"] = json!("fail");
+    let denied = call("record_binding", wrong);
+    assert_eq!(denied["error"]["rule"], "bad-test-receipt", "{denied}");
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+
+    for (side, row) in [("right", 1), ("left", 0)] {
+        let recorded = call("record_binding", evidence(side, row, "current"));
+        assert_eq!(recorded["status"], "verified", "{recorded}");
+        assert_eq!(recorded["testRunId"], "current");
+        assert_eq!(recorded["inputDigest"].as_str().unwrap().len(), 64);
+    }
+    let ledger = crate::gen::Ledger::load(&out);
+    assert_eq!(ledger.requirements.len(), 2);
+    assert_eq!(
+        ledger.requirements["req:left"].tests["crit:left"].exit_code,
+        Some(0)
+    );
+    assert!(ledger.requirements["req:right"]
+        .evidence
+        .as_ref()
+        .unwrap()
+        .starts_with("run current:"));
     crate::vfs::remove_dir_all(&dir).ok();
 }

@@ -1052,6 +1052,22 @@ fn dispatch(root: &Path, request: &Value) -> Result<Value, String> {
         Err("Connect a local engine or Cloud to execute tasks.".into())
     }
 }
+pub(crate) struct BindingRun {
+    pub(crate) task: Task,
+    pub(crate) inputs: BTreeMap<String, String>,
+    pub(crate) fingerprint: String,
+    pub(crate) result: Value,
+}
+
+pub(crate) fn retained_binding_run(root: &Path, id: &str) -> Result<BindingRun, String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        return local::binding_run(root, id);
+    }
+    let _ = (root, id);
+    Err("Binding run receipts require the native local runtime.".into())
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 pub fn remote_watch(root: &Path, id: &str) -> Result<(), String> {
     remote::watch(root, id)

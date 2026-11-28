@@ -785,6 +785,28 @@ same cohort does not consume this row's fence. Check scoped progress after a
 lost record reply before attempting another write. A fence is a concurrency
 check, not a release or authority to execute tests.
 
+For runtime-checked evidence, send `testRunId` with the cohort row's
+`bindingFence` to `record_binding`. Use a finalized local Jazyk saved-task
+run. The headline and all criteria must be programmatic cases of that one
+task. The task definition, working directory, frozen project inputs and
+selected artifacts must still match. Jazyk checks the complete report for
+one matching case per selector and requires the supplied verdict to agree.
+A suite receipt can support independent rows. Run it before opening a
+cohort if execution also refreshes existing ledger rows.
+
+An input change refuses the receipt-backed write as `stale-test-evidence`.
+Rerun the suite. A current row fence remains usable after a receipt refusal.
+Malformed, incomplete, missing or ambiguous receipts are refused. An
+accepted reply includes `testRunId` and `inputDigest`. The ledger records
+observed input hashes and run evidence.
+
+The receipt trusts Jazyk's local runtime records, the configured task, and
+the test's asserted behavior. It proves the retained run result for those
+inputs. Selection of the correct test for a criterion remains the binding
+worker's responsibility. Bindings without `testRunId` keep the existing
+external evidence contract. The caller is responsible for running the
+declared test and reporting a verdict for the current files.
+
 Verification: `run_tests` executes recorded programmatic tests (the build first, then
 the commands) and records verdicts as a side effect. `llm` rows go through
 `begin_verification` for the criteria and `record_verdict` for the judgment.

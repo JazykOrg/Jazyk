@@ -3965,3 +3965,7 @@ Verified the source quotes, complete requirement membership and separately scope
 ### Generation 1589
 
 Verified the source quotes, complete requirement membership and separately scoped responsibilities. Preserved existing roles on direct source-backed references and recorded reasons for each distinct entity pair. The checkpoint took 18.47 s and changed only the verified review and reference records.
+
+### Generation 1590
+
+Recorded 31 gui-generation-reference-moves judgments against 43 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.50 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

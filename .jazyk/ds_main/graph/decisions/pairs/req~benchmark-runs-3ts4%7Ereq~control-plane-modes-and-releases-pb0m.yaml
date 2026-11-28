@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-runs-3ts4~req:control-plane-modes-and-releases-pb0m
+verdict: consistent
+statements:
+  req:benchmark-runs-3ts4: 87eae1185fec7ad5
+  req:control-plane-modes-and-releases-pb0m: 0c52167d1523b393

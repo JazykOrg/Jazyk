@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-03v5
 statement: Assign quoted output paths to Source using scoped matchers and reload the generation package after reclassification. Supplied original assets remain inputs.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

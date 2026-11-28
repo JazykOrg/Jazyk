@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-qt3m
 statement: A passing headline stays unverified until every criterion passes. Failures without implementation derive unimplemented unless generation already ran. Failures with implementation become findings. Runner failure without verdict remains unverified.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

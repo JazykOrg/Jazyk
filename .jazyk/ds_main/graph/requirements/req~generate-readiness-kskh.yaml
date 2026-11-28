@@ -3,7 +3,7 @@
 id: req:generate-readiness-kskh
 statement: Order generation topologically by derived dependencies and wait on generate release in manual mode.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/readiness

@@ -3,7 +3,7 @@
 id: req:gen-grouping-by-component-p6nz
 statement: The system generates its own requirements separately. A parentless entity without children also generates separately.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component

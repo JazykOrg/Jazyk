@@ -3,7 +3,7 @@
 id: req:gen-the-unattached-remainder-7ezs
 statement: Record the unattached measure on the entity ledger, show the ratio in invented-choice diagnostics and status, and return it from record_generation as evidence with no threshold action.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices/the-unattached-remainder

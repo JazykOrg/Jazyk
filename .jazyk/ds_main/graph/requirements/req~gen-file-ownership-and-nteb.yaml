@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-nteb
 statement: A worker may choose its own test name. The manifest must name an existing test and its command must select it.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

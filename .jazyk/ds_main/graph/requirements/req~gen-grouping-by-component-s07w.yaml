@@ -3,7 +3,7 @@
 id: req:gen-grouping-by-component-s07w
 statement: A system is a containment root with children. Each direct child of that system is a component group root and the group includes every descendant.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component

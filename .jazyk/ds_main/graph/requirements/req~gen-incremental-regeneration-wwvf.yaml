@@ -3,7 +3,7 @@
 id: req:gen-incremental-regeneration-wwvf
 statement: Generation completes when the monotonic recordSequence advances, or by the saved timestamp rule for older sessions. Missing completion reports the stop reason. Equal-second records count separately.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/incremental-regeneration

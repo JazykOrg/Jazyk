@@ -3,7 +3,7 @@
 id: req:gen-the-build-a5t3
 statement: Saved-task builds use task working directories relative to the project. Promised products resolve relative to the deliverable and are checked after collection.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

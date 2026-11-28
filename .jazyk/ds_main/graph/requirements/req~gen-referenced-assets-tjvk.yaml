@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-tjvk
 statement: A scope-valid asset link places original bytes at a Source path without editing the original. The entity manifest records that destination, and record generation uses the current referenced asset hashes.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

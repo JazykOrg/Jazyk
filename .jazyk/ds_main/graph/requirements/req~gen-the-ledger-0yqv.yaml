@@ -3,7 +3,7 @@
 id: req:gen-the-ledger-0yqv
 statement: Ledger saves atomically replace changed files and remove rows deleted from the ledger.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger

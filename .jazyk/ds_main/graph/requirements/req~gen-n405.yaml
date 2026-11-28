@@ -3,7 +3,7 @@
 id: req:gen-n405
 statement: An entity whose facts differ from the ledger derives a generation goal. The goal waits for compile work in its cone and resolves through record_generation.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation

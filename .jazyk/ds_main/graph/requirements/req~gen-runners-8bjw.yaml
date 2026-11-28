@@ -3,7 +3,7 @@
 id: req:gen-runners-8bjw
 statement: Legacy command verification checks for the declared test name, then runs from the deliverable-relative working directory under the timeout. Missing cases derive bind work. Executed rows record the command exit code and output.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners

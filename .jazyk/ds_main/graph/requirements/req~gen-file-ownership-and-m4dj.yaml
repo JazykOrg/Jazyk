@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-m4dj
 statement: Generation steps can return multiple FILE blocks containing a main part and additional files.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

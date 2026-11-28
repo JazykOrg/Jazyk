@@ -3,7 +3,7 @@
 id: req:generate-created-when-4z96
 statement: Use the first applicable ledger reason. A settled adopted entity may need only a referenced-input baseline; an entity without requirements owes no generation. Force runs regardless of ledger freshness.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/created-when

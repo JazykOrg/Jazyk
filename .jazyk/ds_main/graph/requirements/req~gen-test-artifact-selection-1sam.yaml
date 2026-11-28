@@ -3,7 +3,7 @@
 id: req:gen-test-artifact-selection-1sam
 statement: Validate all selected set prerequisites before tests. A durable input fingerprint captures facts, bindings, tasks' shared receipts and current files across suspension. Recheck inputs before and after each observation and final reporting; changed or unknown input evidence requires a new explicit run.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command/test-artifact-selection

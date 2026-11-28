@@ -3,7 +3,7 @@
 id: req:gen-the-build-m0kk
 statement: The ledger records the latest build run outcome and output tail. The failed run and any entity file references travel in goal packages.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

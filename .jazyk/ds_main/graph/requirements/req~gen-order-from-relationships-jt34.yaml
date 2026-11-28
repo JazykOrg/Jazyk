@@ -3,7 +3,7 @@
 id: req:gen-order-from-relationships-jt34
 statement: 'Directional relationship contributions establish generation dependencies: parts precede wholes, referenced entities precede referrers, dependencies and interfaces precede consumers or implementations, and parent types precede specializations or instances.'
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/order-from-relationships

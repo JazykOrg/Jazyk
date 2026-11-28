@@ -3,7 +3,7 @@
 id: req:gen-the-medium-is-decided-once-55k8
 statement: Written media use generated files directly. Built media record a produced artifact and build its inputs. A named written artifact remains implementation in the manifest and code-change checks.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-medium-is-decided-once-before-anything-is-generated

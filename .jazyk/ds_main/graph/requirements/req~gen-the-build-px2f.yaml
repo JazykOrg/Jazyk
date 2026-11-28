@@ -3,7 +3,7 @@
 id: req:gen-the-build-px2f
 statement: An incomplete generation group stops the action and reports unfinished targets and the stop reason. Completed files and ledger records remain, and the final build does not run.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-exd6
 statement: The generation package includes referencedAssets path, status, readable SHA-256 and originating facts and documents. Use file tools or saved tasks to copy exact bytes into the product within its Source bounds.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

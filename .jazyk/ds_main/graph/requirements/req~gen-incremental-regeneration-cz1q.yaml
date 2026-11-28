@@ -3,7 +3,7 @@
 id: req:gen-incremental-regeneration-cz1q
 statement: An admitted group keeps its session identity across referenced asset changes. The generation gate checks current bytes separately. Resume preserves retained requests and completed current members while requiring new evidence for previously untracked inputs.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/incremental-regeneration

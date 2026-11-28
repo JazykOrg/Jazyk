@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-gswn
 statement: Use one toolchain per deliverable. The first generation or binding session that needs the medium establishes it, and later sessions reuse it. Generation packages carry the ledger’s run commands so workers follow the established test runner and build conventions.
 entities:
-- ent:generation
+- ent:deliverable-build
 - ent:binding
 sources:
 - doc: docs/consumers/gen.md

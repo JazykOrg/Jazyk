@@ -3,7 +3,7 @@
 id: req:gen-rows-recorded-over-an-open-f4bf
 statement: Binding and generation record disputed requirements and their open diagnostic IDs in the contradicted ledger map. A later clean record clears the entry.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/rows-recorded-over-an-open-contradiction

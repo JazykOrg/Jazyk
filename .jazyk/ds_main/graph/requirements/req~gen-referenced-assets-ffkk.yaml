@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-ffkk
 statement: Missing, unreadable or blocked assets appear explicitly in the package and prevent recording success.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

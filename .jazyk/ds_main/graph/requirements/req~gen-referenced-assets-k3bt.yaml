@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-k3bt
 statement: Packages include transitively referenced assets from inventory links and retain the originating fact quote, intermediate paths and input byte fingerprints. Cycles terminate and each dependency receives path and Source boundary checks.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

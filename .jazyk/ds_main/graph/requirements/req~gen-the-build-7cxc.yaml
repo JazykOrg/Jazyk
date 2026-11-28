@@ -3,7 +3,7 @@
 id: req:gen-the-build-7cxc
 statement: Successful generation runs the final build, and verification runs the build before judging rows. A failing command or missing artifact fails the build.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

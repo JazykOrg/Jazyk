@@ -3,7 +3,7 @@
 id: req:gen-the-ledger-jhtb
 statement: The ledger includes shared support paths, the medium decision, a build for produced media, recorded diagnostics by disputed requirement, and tasks created by ledger sessions.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger

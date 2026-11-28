@@ -3,7 +3,7 @@
 id: req:gen-the-medium-is-decided-once-zbc1
 statement: A binding or generation package exposes a missing medium. The MCP agent uses the evidence to record the decision before writing deliverable files and can replace it until generation records exist.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-medium-is-decided-once-before-anything-is-generated

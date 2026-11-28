@@ -3,7 +3,7 @@
 id: req:gen-the-ledger-h2nm
 statement: Generation and verification state live under gen in the set output directory. Shared keys use ledger.yaml and entities and requirements use separate ID-keyed row files.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger

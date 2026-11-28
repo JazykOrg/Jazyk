@@ -3,7 +3,7 @@
 id: req:gen-deletion-prunes-the-ledger-6dzt
 statement: A removed requirement's row stays missing until pruned. It has no verify goal or repair, and run_tests skips it. Audit also prunes it.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/deletion-prunes-the-ledger

@@ -3,7 +3,7 @@
 id: req:generate-the-medium-decision-nphq
 statement: Decide the deliverable form, written or built production, toolchain and artifact once before generation. The ledger preserves the decision. Binding can make the same first decision.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/the-medium-decision

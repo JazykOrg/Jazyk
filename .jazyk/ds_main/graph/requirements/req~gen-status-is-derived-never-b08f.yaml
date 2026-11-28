@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-b08f
 statement: The owner can repair a failing generated candidate by comparing requirement, code and test and recording current evidence. Use diagnostics and author judgment for contradictions.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

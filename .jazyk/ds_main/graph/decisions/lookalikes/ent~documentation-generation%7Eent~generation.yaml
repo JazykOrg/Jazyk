@@ -1,5 +1,0 @@
-# Jazyk decision: two similar entities judged to be different things. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/lookalike.json
-id: ent:documentation-generation~ent:generation
-verdict: separate
-score: 0.54

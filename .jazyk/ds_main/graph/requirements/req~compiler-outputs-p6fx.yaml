@@ -3,7 +3,7 @@
 id: req:compiler-outputs-p6fx
 statement: Committed generation metadata includes the ledger and LLM test criteria. Code lives outside set output.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/compiler/compiler.md
   section: /compiler/outputs

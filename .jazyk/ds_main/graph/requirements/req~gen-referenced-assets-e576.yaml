@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-e576
 statement: The generation fact hash incorporates each input's resolved project path, availability and exact byte SHA-256. Byte or target changes reopen generation. Entities without asset inputs retain their previous fingerprint.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

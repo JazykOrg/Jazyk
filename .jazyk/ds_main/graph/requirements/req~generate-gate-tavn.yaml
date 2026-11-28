@@ -3,7 +3,7 @@
 id: req:generate-gate-tavn
 statement: Generation manifests reject escaping paths and out-of-group ownership, normalize a repeated deliverable prefix, and require implementation and build evidence. Remove obsolete owned Source files while retaining files outside Source.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/gate

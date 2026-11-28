@@ -3,7 +3,7 @@
 id: req:generate-file-and-command-tools-53ws
 statement: Search eligible UTF-8 files by literal or regular expression. Limit files, text, matches and context, return file-position cursor, and preserve incomplete scan status until exhausted.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/tools/file-and-command-tools

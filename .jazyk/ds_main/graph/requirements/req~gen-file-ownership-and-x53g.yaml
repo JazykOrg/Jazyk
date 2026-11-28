@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-x53g
 statement: A redundant deliverable-name prefix is removed when no real directory of that name exists, with a note. Existing matching directories retain the path.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

@@ -3,7 +3,7 @@
 id: req:gen-runners-pdjv
 statement: Changing the implementation hash clears all prior criterion verdicts. A fresh report or judgment restores only the criteria it actually verifies. Audit follows the same rebaseline behavior.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners

@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-x4jt
 statement: Changed test bytes and implementing code require reruns. Build artifacts and products stay out of implementation hashes.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

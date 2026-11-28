@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-t7w3
 statement: Dependency manifests use a resolved version or compatible version range and avoid open-ended or latest ranges.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

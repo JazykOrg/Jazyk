@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-bgfe
 statement: Requirement verification status is derived in precedence order from the row, live graph, selected Source and current files.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

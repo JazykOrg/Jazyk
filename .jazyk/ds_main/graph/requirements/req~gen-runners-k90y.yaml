@@ -3,7 +3,7 @@
 id: req:gen-runners-k90y
 statement: The built-in model and external MCP worker use the same LLM verification contract with packaged criteria, loaded requirement and implementing evidence. Both record equivalent ledger rows.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners

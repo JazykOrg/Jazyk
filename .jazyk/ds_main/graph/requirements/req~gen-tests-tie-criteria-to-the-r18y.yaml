@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-r18y
 statement: Generation requires current test declarations and execution of required programmatic tests through run_tests. Valid judgment tests stay unjudged until Review.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

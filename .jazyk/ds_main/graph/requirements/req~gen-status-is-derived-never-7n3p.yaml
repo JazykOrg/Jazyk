@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-7n3p
 statement: Current ledger discrepancies derive bind, generate, or verify goals by reason. Failing rows remain diagnostics unless explicitly rerun.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

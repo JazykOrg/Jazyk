@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-ehgq
 statement: A programmatic artifact path identifies test source containing the selected case. Report paths use the saved task report globs. Repair missing selectors or source and record the requirement explicitly.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

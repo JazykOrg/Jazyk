@@ -3,7 +3,7 @@
 id: req:gen-a-test-that-could-not-run-70wq
 statement: Audit can recreate missing LLM rows from validated criteria files, and reports discovered programmatic cases as found for binding to record. Reuse the discovered tests.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners/a-test-that-could-not-run-says-nothing

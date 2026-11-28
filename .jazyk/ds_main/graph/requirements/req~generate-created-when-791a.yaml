@@ -3,7 +3,7 @@
 id: req:generate-created-when-791a
 statement: Recompute generation obligations from ledger staleness and entity fact hash, including entity fields, referencing statements, edges and referenced input digests.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/created-when

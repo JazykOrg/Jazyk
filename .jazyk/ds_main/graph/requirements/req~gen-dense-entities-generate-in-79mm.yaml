@@ -3,7 +3,7 @@
 id: req:gen-dense-entities-generate-in-79mm
 statement: Dense entity generation partitions requirements into successive work parts. The first part supplies foundational state and types; later parts preserve earlier generated work. File-reply mode concatenates additive parts before writing one complete file.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/dense-entities-generate-in-parts

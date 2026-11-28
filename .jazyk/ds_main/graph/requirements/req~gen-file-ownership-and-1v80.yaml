@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-1v80
 statement: Package naming follows the deliverable or owning entity.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

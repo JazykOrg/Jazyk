@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-kmx0
 statement: Status surfaces list reasons and an applicable repair for each actionable row.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

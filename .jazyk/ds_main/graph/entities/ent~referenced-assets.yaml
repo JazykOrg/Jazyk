@@ -1,0 +1,24 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:referenced-assets
+name: Referenced assets
+definition: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.
+parent: ent:generation
+provenance:
+  derived:
+    from:
+    - ent:generation
+    - req:gen-referenced-assets-03v5
+    - req:gen-referenced-assets-9dge
+    - req:gen-referenced-assets-9ssf
+    - req:gen-referenced-assets-9xds
+    - req:gen-referenced-assets-e576
+    - req:gen-referenced-assets-exd6
+    - req:gen-referenced-assets-ffkk
+    - req:gen-referenced-assets-jqjy
+    - req:gen-referenced-assets-k3bt
+    - req:gen-referenced-assets-kmjk
+    - req:gen-referenced-assets-tjvk
+    - req:gen-referenced-assets-tnym
+    - req:gen-referenced-assets-zqkw
+    reasoning: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles.

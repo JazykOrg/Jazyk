@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-e1e6
 statement: A programmatic run command must execute its recorded test. The stepwise pipeline checks for a literal artifact path, filename, or test selector. A missing signal gets one corrective manifest retry. If still invalid, generation fails with the requirement ID, artifact and declared selector.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

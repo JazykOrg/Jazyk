@@ -3,7 +3,7 @@
 id: req:generate-readiness-r6cq
 statement: Batch by entity or a ready related component when budget permits. Dense generation uses parts of 20 requirements and resolves through the executor profile.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/readiness

@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-4bfs
 statement: Pipeline manifests protect owned files from support overwrite. Shared entries use explicit preserve-first promotion.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

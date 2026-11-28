@@ -3,7 +3,7 @@
 id: req:gen-the-medium-is-decided-once-a5r4
 statement: The system warns when known tool families in the medium and recorded test commands are disjoint. Before any entity is generated it clears the incompatible medium so the next session decides again.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-medium-is-decided-once-before-anything-is-generated

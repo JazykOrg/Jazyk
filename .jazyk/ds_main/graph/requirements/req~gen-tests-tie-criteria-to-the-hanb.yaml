@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-hanb
 statement: Related criteria share saved test suites with distinct JUnit selectors. Reuse or extend an existing runnable suite; no failing baseline execution is required before implementing.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

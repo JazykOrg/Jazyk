@@ -3,7 +3,7 @@
 id: req:gen-incremental-regeneration-34am
 statement: Generation skips entities with current fact hashes and existing recorded files. A verified adopted entity without a generation entry is skipped unless referenced inputs require establishing its fingerprint. CLI output explains each skip.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/incremental-regeneration

@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-wdxz
 statement: Binding waits for the derive-criteria goal when a requirement has no criterion.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

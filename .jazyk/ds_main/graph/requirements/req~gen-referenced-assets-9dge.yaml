@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-9dge
 statement: Opaque selected inputs compile through blob coverage anchored in their referring requirements. Copies reuse asset fingerprints and the existing ledger, with current matching deliverable bytes satisfying the verified obligation.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

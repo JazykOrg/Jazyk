@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-2r0k
 statement: A deliverable has one entry point recorded as shared support. Sessions extend it while preserving existing composition.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

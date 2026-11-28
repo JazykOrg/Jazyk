@@ -1,0 +1,59 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:test-runners
+name: Test runners
+definition: Generation uses test runners to execute recorded tests and retain criterion evidence for the deliverable.
+parent: ent:generation
+provenance:
+  derived:
+    from:
+    - ent:generation
+    - req:gen-a-test-that-could-not-run-5cvx
+    - req:gen-a-test-that-could-not-run-70wq
+    - req:gen-a-test-that-could-not-run-7gk7
+    - req:gen-a-test-that-could-not-run-7xdn
+    - req:gen-a-test-that-could-not-run-8gj6
+    - req:gen-a-test-that-could-not-run-8xqf
+    - req:gen-a-test-that-could-not-run-e0ma
+    - req:gen-a-test-that-could-not-run-xshb
+    - req:gen-a-test-that-could-not-run-xznx
+    - req:gen-command-m37b
+    - req:gen-criteria-files-for-llm-tests-ak4j
+    - req:gen-criteria-files-for-llm-tests-fc8a
+    - req:gen-criteria-files-for-llm-tests-ssme
+    - req:gen-file-ownership-and-18tq
+    - req:gen-file-ownership-and-46x8
+    - req:gen-file-ownership-and-e1e6
+    - req:gen-file-ownership-and-gmbr
+    - req:gen-file-ownership-and-hf2r
+    - req:gen-file-ownership-and-nteb
+    - req:gen-runners-3c73
+    - req:gen-runners-8bjw
+    - req:gen-runners-k90y
+    - req:gen-runners-n2vg
+    - req:gen-runners-paht
+    - req:gen-runners-pdjv
+    - req:gen-test-artifact-selection-0a2n
+    - req:gen-test-artifact-selection-1sam
+    - req:gen-test-artifact-selection-8865
+    - req:gen-test-artifact-selection-gf3j
+    - req:gen-test-artifact-selection-vq99
+    - req:gen-tests-tie-criteria-to-the-19kp
+    - req:gen-tests-tie-criteria-to-the-1yw7
+    - req:gen-tests-tie-criteria-to-the-8bqk
+    - req:gen-tests-tie-criteria-to-the-bqyw
+    - req:gen-tests-tie-criteria-to-the-ehgq
+    - req:gen-tests-tie-criteria-to-the-hanb
+    - req:gen-tests-tie-criteria-to-the-hd4p
+    - req:gen-tests-tie-criteria-to-the-n060
+    - req:gen-tests-tie-criteria-to-the-n6kb
+    - req:gen-tests-tie-criteria-to-the-pwbf
+    - req:gen-tests-tie-criteria-to-the-r18y
+    - req:gen-tests-tie-criteria-to-the-wdxz
+    - req:gen-tests-tie-criteria-to-the-wmzx
+    - req:gen-tests-tie-criteria-to-the-xav3
+    - req:gen-tests-tie-criteria-to-the-zbgx
+    - req:generate-gate-bs7t
+    - req:generate-gate-mfvc
+    - req:generate-the-finish-contract-1gfg
+    reasoning: Generation uses test runners to execute recorded tests and retain criterion evidence for the deliverable. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles.

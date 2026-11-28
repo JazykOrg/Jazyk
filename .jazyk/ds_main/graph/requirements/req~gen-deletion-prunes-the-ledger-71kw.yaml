@@ -3,7 +3,7 @@
 id: req:gen-deletion-prunes-the-ledger-71kw
 statement: Recording generation prunes every ledger row whose requirement is absent, regardless of which entity the call records.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/deletion-prunes-the-ledger

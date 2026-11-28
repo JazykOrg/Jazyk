@@ -3,7 +3,7 @@
 id: req:gen-the-cascade-q10f
 statement: Generation can proceed despite missing or stale bindings without forcing a separate bind pass. Reuse valid tests; record reasons and fresh evidence when repairing unsupported implementation assumptions.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/the-cascade

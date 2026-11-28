@@ -3,7 +3,7 @@
 id: req:gen-grouping-by-component-1c3b
 statement: Generation derives component groups from containment at batch time.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component

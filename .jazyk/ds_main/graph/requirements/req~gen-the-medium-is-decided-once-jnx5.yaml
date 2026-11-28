@@ -3,7 +3,7 @@
 id: req:gen-the-medium-is-decided-once-jnx5
 statement: Goal packages carry the settled medium. Built media generation writes source inputs. Force regeneration retains the medium decision.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-medium-is-decided-once-before-anything-is-generated

@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-9k1w
 statement: A corrective retry merges requested fixes over the preceding response and retains unaffected work.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

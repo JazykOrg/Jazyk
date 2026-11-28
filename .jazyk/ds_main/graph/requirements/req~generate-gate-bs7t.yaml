@@ -3,7 +3,7 @@
 id: req:generate-gate-bs7t
 statement: Before mutation, validate test rows, requirement IDs, executable artifact and command, and real test names. Resolve qualified Rust and JUnit names by final segment and refuse a trailing separator.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/gate

@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-603e
 statement: An implementation file's writing entity owns it in the ledger, and its component group shares that ownership.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

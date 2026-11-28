@@ -3,7 +3,7 @@
 id: req:gen-runners-n2vg
 statement: Saved tasks run once and provide JUnit verdicts per test after the build. Missing, skipped, ambiguous or absent reports leave cases unverified. Native runners support mixed saved tasks and legacy commands; hosted runs return legacy cases as pending.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners

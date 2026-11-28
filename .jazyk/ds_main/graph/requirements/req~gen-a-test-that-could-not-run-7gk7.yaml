@@ -3,7 +3,7 @@
 id: req:gen-a-test-that-could-not-run-7gk7
 statement: Audit cannot recreate generation sites or rebaseline statement hashes. An obsolete requirement binding stays stale until rebinding.
 entities:
-- ent:generation
+- ent:test-runners
 - ent:statement
 sources:
 - doc: docs/consumers/gen.md

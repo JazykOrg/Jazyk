@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-gp0d
+rule: ratification-pending
+severity: info
+subjects:
+- ent:referenced-assets
+message: ent:referenced-assets is derived and no document states it.
+reasoning: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:generation, req:gen-referenced-assets-03v5, req:gen-referenced-assets-9dge, req:gen-referenced-assets-9ssf, req:gen-referenced-assets-9xds, req:gen-referenced-assets-e576, req:gen-referenced-assets-exd6, req:gen-referenced-assets-ffkk, req:gen-referenced-assets-jqjy, req:gen-referenced-assets-k3bt, req:gen-referenced-assets-kmjk, req:gen-referenced-assets-tjvk, req:gen-referenced-assets-tnym, req:gen-referenced-assets-zqkw)
+prompt:
+  question: 'Should docs/consumers/gen.md state it? "Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes."'
+  options:
+  - label: Insert into docs/consumers/gen.md /generation/referenced-assets
+    edit:
+      doc: docs/consumers/gen.md
+      section: /generation/referenced-assets
+      old_text: ''
+      new_text: 'Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.'
+  - label: Retract
+    answer: retract
+  freeform: true

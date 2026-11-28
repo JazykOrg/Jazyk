@@ -3,7 +3,7 @@
 id: req:gen-a-test-that-could-not-run-e0ma
 statement: When all executed rows fail with identical evidence after removing their command lines, report a single runner failure and leave all rows unverified.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners/a-test-that-could-not-run-says-nothing

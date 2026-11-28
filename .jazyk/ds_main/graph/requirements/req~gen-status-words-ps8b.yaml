@@ -3,7 +3,7 @@
 id: req:gen-status-words-ps8b
 statement: Detailed frontend status retains the raw status, reason, and repair.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-words

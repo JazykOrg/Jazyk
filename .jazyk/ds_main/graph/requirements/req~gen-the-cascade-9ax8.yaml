@@ -3,7 +3,7 @@
 id: req:gen-the-cascade-9ax8
 statement: The board derives ledger work with causal evidence and ripple retrieves that history.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/the-cascade

@@ -3,7 +3,7 @@
 id: req:gen-the-medium-is-decided-once-m9b8
 statement: Medium selection considers the graph requirements, existing deliverable files and recorded run commands. Existing files and commands constrain the toolchain.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-medium-is-decided-once-before-anything-is-generated

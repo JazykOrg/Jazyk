@@ -3,7 +3,7 @@
 id: req:gen-incremental-regeneration-2z78
 statement: Entity merges follow redirects and combine absorbed files. Rename or reparent preserves entity ID and file ownership. A deleted requirement is journaled and its row pruned on the next record.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/incremental-regeneration

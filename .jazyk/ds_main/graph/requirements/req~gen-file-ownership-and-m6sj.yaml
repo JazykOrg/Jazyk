@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-m6sj
 statement: Promote a shared composition point by loading the current owner's generation package and re-recording its unchanged manifest with the entrypoint in supportFiles. Preserve that evidence, then reload the consuming entity and extend the shared file; ordinary source hashes track implementation changes.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

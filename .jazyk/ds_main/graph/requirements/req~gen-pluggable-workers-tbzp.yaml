@@ -3,7 +3,7 @@
 id: req:gen-pluggable-workers-tbzp
 statement: Generation recording reports the unattached remainder as informational evidence alongside the accepted result.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/pluggable-workers

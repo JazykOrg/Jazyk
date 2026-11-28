@@ -3,7 +3,7 @@
 id: req:gen-the-cascade-wh65
 statement: Deliverable edits make rows with changed implementing file hashes stale-code. A rerun records current verification evidence.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/the-cascade

@@ -3,7 +3,7 @@
 id: req:gen-command-6cf5
 statement: The built-in gen command works through ready generation goals in topological group order and develops source and tests together.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command

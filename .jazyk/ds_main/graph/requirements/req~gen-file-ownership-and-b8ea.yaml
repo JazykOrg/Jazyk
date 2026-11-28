@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-b8ea
 statement: The manifest classifies written files as entity-owned or shared support. Explicit support paths and the build entry point are shared.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

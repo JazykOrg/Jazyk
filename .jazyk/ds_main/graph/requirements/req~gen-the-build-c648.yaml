@@ -3,7 +3,7 @@
 id: req:gen-the-build-c648
 statement: The first session that needs a build records it for all later sessions in the same deliverable.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

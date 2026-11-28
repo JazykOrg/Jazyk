@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-btg2
 statement: A changed requirement statement invalidates the binding and refuses execution until re-bound. Generation follows if the new binding has no implementation.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

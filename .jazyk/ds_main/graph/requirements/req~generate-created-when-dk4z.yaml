@@ -3,7 +3,7 @@
 id: req:generate-created-when-dk4z
 statement: Missing deliverable files and displaced Source files trigger regeneration; preserve excluded files and distinguish implementing files from tests and build outputs.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/created-when

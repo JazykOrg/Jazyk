@@ -3,7 +3,7 @@
 id: req:gen-grouping-by-component-45hd
 statement: Each entity keeps its own manifest and fact hashes. A group shares ownership of its implementation files.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component

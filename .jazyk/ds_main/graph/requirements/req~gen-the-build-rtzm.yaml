@@ -3,7 +3,7 @@
 id: req:gen-the-build-rtzm
 statement: The shared build entry point is owned by the deliverable. It is distributed in goal packages and each relevant session updates it to assemble its part.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

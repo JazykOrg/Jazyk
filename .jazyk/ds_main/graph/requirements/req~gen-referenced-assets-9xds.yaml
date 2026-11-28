@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-9xds
 statement: Input paths resolve from the document or from the project root on a leading slash. Query and fragment parts select the same file, and percent decoding preserves case.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

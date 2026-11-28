@@ -3,7 +3,7 @@
 id: req:generate-gate-1rvx
 statement: A landed ledger record can resolve without explicit completion using its monotonic sequence or legacy timestamp. Missing records retry four times before parking.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/gate

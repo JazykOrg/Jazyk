@@ -3,7 +3,7 @@
 id: req:gen-test-artifact-selection-gf3j
 statement: Fail before execution when a recorded command crosses the selected artifact scope. Users can select a containing folder or define a scoped task.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command/test-artifact-selection

@@ -3,7 +3,7 @@
 id: req:gen-criteria-files-for-llm-tests-ak4j
 statement: Built-in LLM criteria files use gen/criteria under the set output; external workers can use deliverable paths. Artifact resolution checks the output first, then deliverable. Identical records preserve current verdicts.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/criteria-files-for-llm-tests

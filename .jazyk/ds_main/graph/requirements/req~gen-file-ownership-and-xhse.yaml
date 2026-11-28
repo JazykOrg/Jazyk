@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-xhse
 statement: The worker gets one shape-correcting retry. Text or a fence preceding a valid FILE directive is ignored.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

@@ -3,7 +3,7 @@
 id: req:gen-invented-choices-bswq
 statement: An invented observable behavior raises a warning.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices

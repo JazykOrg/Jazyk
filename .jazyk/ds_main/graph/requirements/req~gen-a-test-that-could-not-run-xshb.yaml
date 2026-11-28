@@ -3,7 +3,7 @@
 id: req:gen-a-test-that-could-not-run-xshb
 statement: A test command that cannot run clears previous verdict evidence, retains the new output, and leaves the row unverified with runner-failed.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners/a-test-that-could-not-run-says-nothing

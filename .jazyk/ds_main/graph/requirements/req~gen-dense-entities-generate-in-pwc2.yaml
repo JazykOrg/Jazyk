@@ -3,7 +3,7 @@
 id: req:gen-dense-entities-generate-in-pwc2
 statement: Use guarded replacements to extend existing files without disturbing unrelated content. A full rewrite writes a complete file. Append is reserved for append-oriented output or new output larger than one call.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/dense-entities-generate-in-parts

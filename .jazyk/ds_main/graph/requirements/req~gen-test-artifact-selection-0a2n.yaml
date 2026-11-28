@@ -3,7 +3,7 @@
 id: req:gen-test-artifact-selection-0a2n
 statement: Artifact scope executes selected criteria including already passing cases, preserves other criteria evidence, and deduplicates shared saved tasks and identical legacy commands in their working directories.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command/test-artifact-selection

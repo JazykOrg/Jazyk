@@ -3,7 +3,7 @@
 id: req:gen-command-ge7w
 statement: Named entities scope generation, force ignores unchanged facts, and the manual generation command stores its release.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command

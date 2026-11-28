@@ -3,7 +3,7 @@
 id: req:generate-file-and-command-tools-v79k
 statement: Read exact UTF-8 bytes with line pagination and full-file SHA-256; bound replies to 64 KiB. Long lines expose a UTF-8 safe prefix and truncation marker. Reject protected paths even when reached through a symbolic link.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/tools/file-and-command-tools

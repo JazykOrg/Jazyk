@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-m75s
 statement: Write and record operations prevent overwriting another group's exclusive implementation files, and report the owner. Cross-group references are allowed. Row artifacts and criteria files are separate from entity ownership.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

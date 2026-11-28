@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-bqyw
 statement: Tests key by criterion. A requirement row groups its tests and verifies when all current criteria pass. Failing tests identify their criterion and requirement.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

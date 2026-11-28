@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-tnym
 statement: A file classified as an asset contributes its original bytes to referenced generation fingerprints regardless of extension.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

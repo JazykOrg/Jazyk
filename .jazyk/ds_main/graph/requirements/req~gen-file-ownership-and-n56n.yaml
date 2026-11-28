@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-n56n
 statement: Generation packages provide file paths with the statements they realize so workers can compose previously generated parts.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

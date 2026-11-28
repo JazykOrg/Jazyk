@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-hd4p
 statement: Built-product tests inspect the produced artifact. Use LLM judgment to assess deliverables no command can inspect.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

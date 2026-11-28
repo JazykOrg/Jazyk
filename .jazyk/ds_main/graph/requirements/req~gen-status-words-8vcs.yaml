@@ -3,7 +3,7 @@
 id: req:gen-status-words-8vcs
 statement: Question takes precedence when an open unanswered unsuppressed prompt names the requirement; a failed answer remains unanswered.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-words

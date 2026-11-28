@@ -3,7 +3,7 @@
 id: req:gen-runners-paht
 statement: Each LLM criterion receives its own judgment. Mixed rows preserve independent programmatic results, and headline evidence never transfers to a different criterion.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners

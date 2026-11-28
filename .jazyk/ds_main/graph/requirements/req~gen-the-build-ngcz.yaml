@@ -3,7 +3,7 @@
 id: req:gen-the-build-ngcz
 statement: Written deliverables do not record or execute a build.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

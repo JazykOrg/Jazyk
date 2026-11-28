@@ -3,7 +3,7 @@
 id: req:gen-test-artifact-selection-8865
 statement: Verification testPaths select an explicit nonempty list of project-relative artifacts. They cannot be combined with requirement or entity targets. Current bindings, live artifacts and supported runners are required before execution.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/command/test-artifact-selection

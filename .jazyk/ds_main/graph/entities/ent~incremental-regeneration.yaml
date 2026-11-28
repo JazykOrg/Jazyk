@@ -1,0 +1,39 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:incremental-regeneration
+name: Incremental regeneration
+definition: Incremental regeneration uses component grouping and current fact evidence to regenerate only needed parts in dependency order.
+parent: ent:generation
+provenance:
+  derived:
+    from:
+    - ent:generation
+    - req:gen-command-6cf5
+    - req:gen-command-ge7w
+    - req:gen-dense-entities-generate-in-4qtq
+    - req:gen-dense-entities-generate-in-79mm
+    - req:gen-dense-entities-generate-in-pwc2
+    - req:gen-grouping-by-component-1c3b
+    - req:gen-grouping-by-component-45hd
+    - req:gen-grouping-by-component-9x0d
+    - req:gen-grouping-by-component-aacf
+    - req:gen-grouping-by-component-p6nz
+    - req:gen-grouping-by-component-s07w
+    - req:gen-incremental-regeneration-2z78
+    - req:gen-incremental-regeneration-34am
+    - req:gen-incremental-regeneration-cz1q
+    - req:gen-incremental-regeneration-gc94
+    - req:gen-incremental-regeneration-ncbf
+    - req:gen-incremental-regeneration-wwvf
+    - req:gen-n405
+    - req:gen-order-from-relationships-jt34
+    - req:gen-order-from-relationships-tp5m
+    - req:generate-created-when-4z96
+    - req:generate-created-when-791a
+    - req:generate-created-when-aepa
+    - req:generate-created-when-dk4z
+    - req:generate-gate-1rvx
+    - req:generate-gate-tcym
+    - req:generate-readiness-kskh
+    - req:generate-readiness-r6cq
+    reasoning: Incremental regeneration uses component grouping and current fact evidence to regenerate only needed parts in dependency order. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles.

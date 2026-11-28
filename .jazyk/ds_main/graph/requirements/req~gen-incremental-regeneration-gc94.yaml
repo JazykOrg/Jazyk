@@ -3,7 +3,7 @@
 id: req:gen-incremental-regeneration-gc94
 statement: Force bypasses unchanged generation skips. Recording removes old owned files omitted from the new manifest after snapshotting, while preserving shared files, support, other test artifacts, and files outside current Source.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/incremental-regeneration

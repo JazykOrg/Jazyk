@@ -3,7 +3,7 @@
 id: req:gen-invented-choices-6rzt
 statement: An invented internal detail raises info, with triage suppression preserved across repeated generation.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices

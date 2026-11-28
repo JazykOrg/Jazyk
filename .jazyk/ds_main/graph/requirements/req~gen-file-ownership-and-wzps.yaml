@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-wzps
 statement: Manifest, binding and file-tools paths are relative and confined to the allowed root before file side effects.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 - ent:binding
 sources:
 - doc: docs/consumers/gen.md

@@ -3,7 +3,7 @@
 id: req:gen-runners-3c73
 statement: Verification runs a recorded build once before testing. A failed build or absent promised output stops verification and reports the build's evidence.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/runners

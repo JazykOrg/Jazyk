@@ -3,7 +3,7 @@
 id: req:generate-created-when-aepa
 statement: Unimplemented or partial work needs generation; failure on current generated facts reports a finding instead. Stale or missing bindings can be handled during generation without requiring a failing test before source.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/created-when

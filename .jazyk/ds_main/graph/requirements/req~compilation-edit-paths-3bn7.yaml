@@ -3,7 +3,7 @@
 id: req:compilation-edit-paths-3bn7
 statement: Generation handles ambiguous implementation needs by recording a graded invented-choice diagnostic and measuring unattached work.
 entities:
-- ent:generation
+- ent:invented-choices
 - ent:diagnostic
 sources:
 - doc: docs/compiler/compilation.md

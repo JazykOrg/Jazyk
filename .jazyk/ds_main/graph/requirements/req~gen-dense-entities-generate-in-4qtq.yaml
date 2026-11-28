@@ -3,7 +3,7 @@
 id: req:gen-dense-entities-generate-in-4qtq
 statement: Generation uses 20 requirements per part. The requirements-per-entity limit opens abstract-entity when its soft 50 or hard 80 threshold is exceeded.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/dense-entities-generate-in-parts

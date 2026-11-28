@@ -3,7 +3,7 @@
 id: req:gen-incremental-regeneration-ncbf
 statement: Generation snapshots prior contents once per run before rewriting or deleting a deliverable file. Frontends use the baseline to show diffs; newly created files have no prior version.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/incremental-regeneration

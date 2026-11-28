@@ -3,7 +3,7 @@
 id: req:generate-the-finish-contract-1gfg
 statement: Run the build once and then the recorded programmatic tests, saving verdicts. Complete with a justified done; missing generation evidence fails the goal.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/tools/the-finish-contract

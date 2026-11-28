@@ -3,7 +3,7 @@
 id: req:gen-avpv
 statement: Generated-file listings use document-relative paths with slash separators across native platforms.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation

@@ -3,7 +3,7 @@
 id: req:gen-grouping-by-component-9x0d
 statement: Flat graphs generate one entity at a time. Containment in the graph determines grouping.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component

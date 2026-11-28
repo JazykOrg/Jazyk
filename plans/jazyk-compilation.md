@@ -3913,3 +3913,7 @@ Verified the authored identities, source quotes, current memberships and distinc
 ### Generation 1574
 
 Verified the authored identities, source quotes, current memberships and distinct roles of the reviewed entities. Recorded explicit word matches and preserved ordered roles on each source-backed append. The checkpoint took 20.25 s and changed only the verified review and reference records.
+
+### Generation 1576
+
+Recorded seven source-backed Generation responsibilities. The native checkpoint moved 181 lead roles, reducing Generation from 231 to 50. It preserved requirements, sources, ordered secondary roles, criteria and implementation ledger bytes. Native repair removed 188 detached source mentions and restored the authored Generation file. Jazyk also reopened three distinct entity judgments after recomputing global name frequencies. The ACP profile and adapter pair moved from 0.57 to 0.58, as did Documentation and Documentation generation. Documentation generation and Generation moved from 0.54 to 0.51, with Generation also losing a projected compiler-document reference. All five canonical entity records still match the preceding signed checkpoint. The new responsibilities await ratification.

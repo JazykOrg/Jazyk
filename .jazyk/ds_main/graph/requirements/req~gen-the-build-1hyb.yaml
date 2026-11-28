@@ -3,7 +3,7 @@
 id: req:gen-the-build-1hyb
 statement: A built deliverable records one build command, a deliverable-relative working directory, and the artifact paths promised by the command.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

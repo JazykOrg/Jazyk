@@ -3,7 +3,7 @@
 id: req:gen-invented-choices-j70f
 statement: An invented choice has a prompt to edit the relevant source or keep the choice implicit. Pending answers count as blocked. Accepting an edit produces quoted facts at the next reconciliation. New generation resolves omitted choices and preserves answers and triage for repeated ones.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices

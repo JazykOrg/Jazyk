@@ -3,7 +3,7 @@
 id: req:gen-the-unattached-remainder-wse3
 statement: Without traceability markers the measure reports markerless and the raw line ratio is uninformative.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices/the-unattached-remainder

@@ -3,7 +3,7 @@
 id: req:gen-grouping-by-component-aacf
 statement: Generation batches ready goals by component group, splits over-budget groups by dependency order and includes previously generated parts as context.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-entity-is-the-unit-of-generation/grouping-by-component

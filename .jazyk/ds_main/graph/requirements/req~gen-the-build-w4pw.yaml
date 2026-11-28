@@ -3,7 +3,7 @@
 id: req:gen-the-build-w4pw
 statement: A built-medium package includes up to 4,000 characters of readable text per saved part plus a truncation marker where needed, excluding recorded headline and criterion test artifacts. When the stepwise pipeline can identify and read the build entry, it looks for the file stems of the current product and saved parts, excluding the entry and recorded test artifacts. A missing stem requests one corrective manifest reply.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-build

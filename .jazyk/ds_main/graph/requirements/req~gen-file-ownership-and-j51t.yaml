@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-j51t
 statement: Shared support files compose the artifact or make commands runnable. The ledger tracks them separately, and they carry no entity ownership or entity fact hash.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

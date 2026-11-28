@@ -3,7 +3,7 @@
 id: req:gen-coverage-as-a-graph-query-vgvv
 statement: The unclaimed report lists deliverable files no binding names and feeds each entity's unattached file count.
 entities:
-- ent:generation
+- ent:generation-ledger
 - ent:binding
 sources:
 - doc: docs/consumers/gen.md

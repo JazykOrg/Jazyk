@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-kmjk
 statement: Local links and images anchored in requirement, criterion, entity or attribute quotes identify inputs. Reference definitions may occur elsewhere in the same document. Code, HTML and directory links are excluded.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

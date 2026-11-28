@@ -3,7 +3,7 @@
 id: req:gen-the-unattached-remainder-0hjm
 statement: Generation measures unclaimed implementation for each entity at record time across owned files outside shared support.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices/the-unattached-remainder

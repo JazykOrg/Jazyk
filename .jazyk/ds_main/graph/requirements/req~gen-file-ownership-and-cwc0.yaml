@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-cwc0
 statement: Eligible scaffolding and ignore files follow the normal source, ownership and path boundaries, while the shared file role policy excludes other hidden paths.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

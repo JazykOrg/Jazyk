@@ -3,7 +3,7 @@
 id: req:gen-the-medium-is-decided-once-hmfh
 statement: Built media require a build command at manifest submission. A missing build gives the agent one corrective retry.
 entities:
-- ent:generation
+- ent:deliverable-build
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-medium-is-decided-once-before-anything-is-generated

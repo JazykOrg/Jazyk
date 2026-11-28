@@ -3,7 +3,7 @@
 id: req:generate-invented-choices-c951
 statement: Record unstated implementation choices with scope, affected requirements and reasoning. Grade product, behavior and detail inventions error, warning and info respectively. Offer human ratification or retain the unstated choice. Re-recording settles omitted choices and keeps unattached mass.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/invented-choices

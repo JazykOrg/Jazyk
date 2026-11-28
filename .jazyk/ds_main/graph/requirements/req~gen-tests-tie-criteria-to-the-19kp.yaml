@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-19kp
 statement: Executing the headline test records its verdict on the matching criterion test.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

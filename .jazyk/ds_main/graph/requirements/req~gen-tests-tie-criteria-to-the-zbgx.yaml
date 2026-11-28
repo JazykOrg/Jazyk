@@ -3,7 +3,7 @@
 id: req:gen-tests-tie-criteria-to-the-zbgx
 statement: Criterion kind selects observable positive, negative, boundary, or measured verification. State-change tests use the requirement's transition endpoints, trigger and guard.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/tests-tie-criteria-to-the-deliverable

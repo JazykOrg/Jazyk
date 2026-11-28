@@ -3,7 +3,7 @@
 id: req:gen-referenced-assets-9ssf
 statement: Classify references to documents as document links. Source paths, recorded generated outputs and build products are output references and do not enter input fingerprints.
 entities:
-- ent:generation
+- ent:referenced-assets
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/referenced-assets

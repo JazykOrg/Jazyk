@@ -3,7 +3,7 @@
 id: req:gen-invented-choices-41ph
 statement: An invented feature, deliverable form or entity scope raises a product-level error.
 entities:
-- ent:generation
+- ent:invented-choices
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/invented-choices

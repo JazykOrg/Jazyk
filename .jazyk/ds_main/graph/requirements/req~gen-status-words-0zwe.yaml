@@ -3,7 +3,7 @@
 id: req:gen-status-words-0zwe
 statement: Frontends derive one reader-facing status word per requirement in precedence order.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-words

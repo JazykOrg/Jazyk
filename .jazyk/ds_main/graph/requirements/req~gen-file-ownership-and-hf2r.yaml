@@ -3,7 +3,7 @@
 id: req:gen-file-ownership-and-hf2r
 statement: A recorded test command must run in the deliverable directory. Files needed to make the command runnable are shared support files.
 entities:
-- ent:generation
+- ent:test-runners
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/file-ownership-and-conventions

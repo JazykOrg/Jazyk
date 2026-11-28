@@ -3,7 +3,7 @@
 id: req:gen-order-from-relationships-tp5m
 statement: Generation follows topological order. Intergroup order uses lifted relationships; cycles break by weakest contribution then ID. Generated files are available to later sessions through the manifest.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/order-from-relationships

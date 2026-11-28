@@ -3,7 +3,7 @@
 id: req:gen-rows-recorded-over-an-open-86fr
 statement: Bind and generation packages list each requirement's open unsuppressed error diagnostic ID, rule and message in openDiagnostics.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/rows-recorded-over-an-open-contradiction

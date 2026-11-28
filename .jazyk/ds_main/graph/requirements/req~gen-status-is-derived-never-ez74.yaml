@@ -3,7 +3,7 @@
 id: req:gen-status-is-derived-never-ez74
 statement: Bind and generation record requirement, test and implementation hashes. Test and audit can refresh test and code hashes only. Staleness uses deterministic comparisons; models choose tests and LLM verdicts.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/the-ledger/status-is-derived-never-stored

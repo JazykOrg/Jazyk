@@ -3,7 +3,7 @@
 id: req:generate-file-and-command-tools-9jgx
 statement: File reads do not require a graph; writes still enforce Source and ownership. Finite task runs expose logs and evidence. Verification has read and execution tools without text-file writes.
 entities:
-- ent:generation
+- ent:file-ownership-and-conventions
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/tools/file-and-command-tools

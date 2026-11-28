@@ -3,7 +3,7 @@
 id: req:generate-gate-tcym
 statement: A current generation must identify live implementation, including files carried by another entity when appropriate. Hash drift leaves the entity pending.
 entities:
-- ent:generation
+- ent:incremental-regeneration
 sources:
 - doc: docs/compiler/goals/generate.md
   section: /the-generate-goal/gate

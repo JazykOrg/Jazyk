@@ -3,7 +3,7 @@
 id: req:gen-coverage-as-a-graph-query-btv4
 statement: Detailed status and the whole-build ripple report count entities that no requirement with an edge or transition names.
 entities:
-- ent:generation
+- ent:generation-ledger
 sources:
 - doc: docs/consumers/gen.md
   section: /generation/coverage-as-a-graph-query

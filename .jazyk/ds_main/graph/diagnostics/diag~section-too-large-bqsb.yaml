@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:section-too-large-bqsb
+rule: section-too-large
+severity: warning
+subjects:
+- docs/consumers/gen.md#/generation/the-ledger/status-is-derived-never-stored
+message: docs/consumers/gen.md#/generation/the-ledger/status-is-derived-never-stored is 6563 chars (cap 6000); split the section

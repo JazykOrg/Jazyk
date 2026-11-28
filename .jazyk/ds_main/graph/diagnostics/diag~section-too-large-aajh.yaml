@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:section-too-large-aajh
+rule: section-too-large
+severity: warning
+subjects:
+- docs/consumers/gen.md#/generation/tests-tie-criteria-to-the-deliverable
+message: docs/consumers/gen.md#/generation/tests-tie-criteria-to-the-deliverable is 6241 chars (cap 6000); split the section

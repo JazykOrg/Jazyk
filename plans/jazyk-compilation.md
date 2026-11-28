@@ -4037,3 +4037,7 @@ Recorded 15 mcp-audited-tail judgments against 21 exact requirements. Verified t
 ### Generation 1611
 
 Verified the current memberships, exact quotes, and separately scoped MCP roles. Retained the distinct semantic roles and the newer tool-reference clarifications, and added one direct MCP Server reference without changing the existing roles. The checkpoint took 17.36 s and changed only the verified review and reference records.
+
+### Generation 1613
+
+Published the last three mandatory MCP judgments in generation 1612. Jazyk then ran its deterministic close checks in generation 1613 and returned a converged graph verdict. Verified the three exact new judgment shards and all 37 diagnostic shards against their corresponding native journals. The checks report two large documents, 34 large sections and one informational state-machine note. No check raised an error. Human ratification and the separate generation release still gate the remaining work.

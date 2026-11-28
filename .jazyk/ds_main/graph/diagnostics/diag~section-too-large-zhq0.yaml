@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:section-too-large-zhq0
+rule: section-too-large
+severity: warning
+subjects:
+- docs/benchmark/benchmark.md#/benchmark/graded-skills
+message: docs/benchmark/benchmark.md#/benchmark/graded-skills is 6441 chars (cap 6000); split the section

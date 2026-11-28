@@ -1,0 +1,8 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:section-too-large-85jn
+rule: section-too-large
+severity: warning
+subjects:
+- docs/compiler/reconciler.md#/reconciler/goal-derivation/pairs
+message: docs/compiler/reconciler.md#/reconciler/goal-derivation/pairs is 9797 chars (cap 6000); split the section

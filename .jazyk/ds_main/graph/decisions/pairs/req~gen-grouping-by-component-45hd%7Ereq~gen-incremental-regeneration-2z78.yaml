@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-grouping-by-component-45hd~req:gen-incremental-regeneration-2z78
+verdict: consistent
+statements:
+  req:gen-grouping-by-component-45hd: 16fcf073166cb2c3
+  req:gen-incremental-regeneration-2z78: 10612aa2fb8968a6

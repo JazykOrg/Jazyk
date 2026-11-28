@@ -3933,3 +3933,7 @@ Recorded 69 generation-review-full judgments against 69 exact requirements. Veri
 ### Generation 1580
 
 Recorded 76 generation-review-full judgments against 60 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 17.07 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1581
+
+Recorded 81 generation-remaining judgments against 48 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.85 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

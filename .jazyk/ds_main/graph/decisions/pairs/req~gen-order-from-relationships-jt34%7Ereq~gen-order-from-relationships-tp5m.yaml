@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-order-from-relationships-jt34~req:gen-order-from-relationships-tp5m
+verdict: consistent
+statements:
+  req:gen-order-from-relationships-jt34: c9ea3a586937a11f
+  req:gen-order-from-relationships-tp5m: 8ad54142e632211d

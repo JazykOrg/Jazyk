@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-the-build-w4pw~req:gen-the-medium-is-decided-once-jnx5
+verdict: consistent
+statements:
+  req:gen-the-build-w4pw: 69753dfe00c73bbb
+  req:gen-the-medium-is-decided-once-jnx5: 2a6004038829062d

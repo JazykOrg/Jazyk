@@ -2365,6 +2365,26 @@ impl Store {
                             to,
                             reevaluate,
                         });
+                    } else if let Some(c) = self.graph.criteria.get_mut(&rid) {
+                        if c.source.as_ref() != Some(&from) {
+                            skipped.push(format!("place_anchor {rid}: source not found"));
+                            continue;
+                        }
+                        if to.quote.trim().is_empty() || !locates {
+                            skipped.push(format!(
+                                "place_anchor {rid}: quote not found in {}#{}",
+                                to.doc, to.section
+                            ));
+                            continue;
+                        }
+                        c.source = Some(to.clone());
+                        c.updated = Some(build.clone());
+                        applied.push(Op::PlaceAnchor {
+                            id: rid,
+                            from,
+                            to,
+                            reevaluate,
+                        });
                     } else if let Some(e) = self.graph.entities.get_mut(&rid) {
                         match e.mentions.iter().position(|m| *m == from) {
                             Some(i) => {

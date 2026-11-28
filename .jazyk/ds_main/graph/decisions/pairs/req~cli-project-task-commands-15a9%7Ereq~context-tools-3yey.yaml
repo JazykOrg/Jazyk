@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-project-task-commands-15a9~req:context-tools-3yey
+verdict: consistent
+statements:
+  req:cli-project-task-commands-15a9: 14a1110e3e452cf4
+  req:context-tools-3yey: 5bf6d1b712ce94d6

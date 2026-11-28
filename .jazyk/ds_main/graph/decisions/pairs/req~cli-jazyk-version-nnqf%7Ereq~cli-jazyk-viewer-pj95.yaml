@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:cli-jazyk-version-nnqf~req:cli-jazyk-viewer-pj95
+verdict: consistent
+statements:
+  req:cli-jazyk-version-nnqf: 8aa7112b7cfa966e
+  req:cli-jazyk-viewer-pj95: 632b96d81c8531b5

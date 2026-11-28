@@ -3837,3 +3837,7 @@ Reviewed 12 entity concepts and kept the lookalike pairs separate. Added 22 exac
 ### Generation 1551
 
 Qualified the final artifact build in the `jazyk gen` reference and its acceptance criterion. The existing worker skips the build when generation is incomplete or stopped. Native edits preserved the requirement and criterion IDs, exact source anchors, and ordered entity roles. Jazyk expired ten pair judgments and cleared the previous Build word-match exclusion for the revised statement. The CLI and Session review records refreshed their fact fingerprints.
+
+### Generation 1552
+
+Recorded 14 post-cli-final-build judgments against 20 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.13 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

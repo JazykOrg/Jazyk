@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-section-diffing-bwxj~req:reconciler-dirty-set-nkz4
+verdict: consistent
+statements:
+  req:parsing-section-diffing-bwxj: a57d603620d72831
+  req:reconciler-dirty-set-nkz4: 85cde004cfdfe90a

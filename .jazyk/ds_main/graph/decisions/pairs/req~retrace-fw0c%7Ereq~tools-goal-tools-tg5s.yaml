@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:retrace-fw0c~req:tools-goal-tools-tg5s
+verdict: consistent
+statements:
+  req:retrace-fw0c: 787937cf4eb011f7
+  req:tools-goal-tools-tg5s: 63005c116ad9e061

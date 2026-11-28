@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-format-handlers-a0zj~req:tools-conversational-document-byyb
+verdict: consistent
+statements:
+  req:parsing-format-handlers-a0zj: 7704267db8597dd8
+  req:tools-conversational-document-byyb: ba69659964c28274

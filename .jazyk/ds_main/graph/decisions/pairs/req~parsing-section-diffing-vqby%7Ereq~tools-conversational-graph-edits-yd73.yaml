@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-section-diffing-vqby~req:tools-conversational-graph-edits-yd73
+verdict: consistent
+statements:
+  req:parsing-section-diffing-vqby: 5afe29090c94231c
+  req:tools-conversational-graph-edits-yd73: f7c9c5afc2f17b32

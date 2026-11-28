@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-decompilation-tools-1vag~req:tools-read-tools-qtad
+verdict: consistent
+statements:
+  req:tools-decompilation-tools-1vag: 884747aba7c8077f
+  req:tools-read-tools-qtad: c00c31af58c9c95e

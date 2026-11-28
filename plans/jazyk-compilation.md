@@ -3977,3 +3977,7 @@ Covered all ten public root subjects with two authored structural views. The com
 ### Generation 1593
 
 Recorded nine source-backed MCP Server responsibilities. The checkpoint moved 260 lead requirements, bringing MCP Server from 304 to 44 while preserving all existing statements, exact quotes, attached criteria, secondary roles and ledger bytes. Native repair removed 268 detached mentions. The new entities changed global name weights enough for two lookalike scores to round from 0.51 to 0.50. Native derivation reopened those decisions while the four endpoint entities stayed byte-identical. The derived child definitions await ratification.
+
+### Generation 1594
+
+Recorded 54 mcp-compatibility-start judgments against 74 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.73 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

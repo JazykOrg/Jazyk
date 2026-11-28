@@ -896,6 +896,70 @@ fn fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate() {
 }
 
 #[test]
+fn a_second_source_supports_its_own_section_coverage() {
+    let mut store = Store {
+        out: tmp(),
+        ..Default::default()
+    };
+    let doc = "queue.md";
+    let quote = "The queue preserves item order.";
+    seed_doc(
+        &mut store,
+        doc,
+        &format!("# Queue\n\n{quote}\n\n## Restatement\n\n{quote}\n"),
+    );
+    let id = "req:preserve-item-order";
+    let primary = mention(doc, "/queue", quote);
+    let secondary = mention(doc, "/queue/restatement", quote);
+    let initial = store.apply(
+        vec![
+            create("ent:queue", "Queue"),
+            Op::CreateRequirement {
+                id: id.into(),
+                requirement: Requirement {
+                    statement: quote.into(),
+                    entities: vec!["ent:queue".into()],
+                    sources: vec![primary.clone()],
+                    ..Default::default()
+                },
+            },
+        ],
+        &session(),
+    );
+    assert_eq!(initial.applied, 2, "{:?}", initial.skipped);
+    let cover = Op::SetCoverage {
+        doc: doc.into(),
+        section: secondary.section.clone(),
+        state: "covered".into(),
+        note: None,
+    };
+    let refusal = crate::goals::dishonest_covered(&store, std::slice::from_ref(&cover))
+        .expect("the first occurrence cannot cover the restatement");
+    assert_eq!(refusal.rule, "uncovered-claim");
+    let additions = vec![
+        Op::AddRequirementSource {
+            id: id.into(),
+            source: secondary.clone(),
+        },
+        cover,
+    ];
+    assert!(crate::goals::dishonest_covered(&store, &additions).is_none());
+    let applied = store.apply(additions, &session());
+    assert_eq!(applied.applied, 2, "{:?}", applied.skipped);
+    let saved = Store::load(&store.out);
+    assert_eq!(saved.graph.requirements.len(), 1);
+    assert_eq!(
+        saved.graph.requirements[id].sources,
+        [primary, secondary.clone()]
+    );
+    assert_eq!(
+        saved.docs[doc].coverage[&secondary.section].state,
+        "covered"
+    );
+    crate::vfs::remove_dir_all(store.out).unwrap();
+}
+
+#[test]
 fn diagram_dirt_keeps_its_own_coverage_gate() {
     use crate::goals::{GoalKind, ReconcileSection};
 

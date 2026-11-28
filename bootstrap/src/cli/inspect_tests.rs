@@ -173,6 +173,33 @@ fn scoped_status_previews_pending_docs_with_committed_coverage() {
     crate::vfs::remove_dir_all(proj.root).ok();
 }
 
+#[test]
+fn unprocessed_section_counts_toward_coverage_without_a_warning() {
+    let (project, out) = temp_project("status-unprocessed");
+    let (parsed, _) = crate::reconcile::parse_all(&project);
+    let mut store = Store::load(&out);
+    store.sync_docs(&parsed);
+
+    let (committed, _, board) = board_from_disk(&project, &out);
+    let section = "docs/a.md#/a";
+    let goal = board
+        .goal(&format!("g:reconcile-section:{section}"))
+        .expect("the unprocessed section owes reconciliation");
+    assert_eq!(goal.change["unprocessed"], true);
+    assert!(!committed.docs["docs/a.md"].coverage.contains_key("/a"));
+    let status = status_report(&project, &out);
+    assert_eq!(
+        status["coverage"],
+        serde_json::json!({"percent":0,"covered":0,"total":1})
+    );
+    assert!(crate::reconcile::checks(&committed, &project).iter().all(
+        |(_, subjects, severity, _, _)| {
+            severity != "warning" || !subjects.iter().any(|subject| subject == section)
+        }
+    ));
+    crate::vfs::remove_dir_all(project.root).unwrap();
+}
+
 // A three-generation journal (an edit, a session resolving its goal and opening
 // another, a session resolving that one) renders as one indented cascade, and a
 // bare `jazyk ripple` roots at the same place: the last build.

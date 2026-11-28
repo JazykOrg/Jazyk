@@ -4084,3 +4084,11 @@ The same three requirement openings carried 64,636 wire bytes on `03421084`. Def
 One exact two-row cohort opened in 8.47 seconds on the archive and 12.26 seconds on the compilation slice. Scope refusal took 8.80 and 9.86 seconds respectively. In both runs the first record made its own receipt stale and the second record still succeeded. The compilation slice saved verified preamble and source-diagram bindings from the two existing passing native cases. Section Coverage now has five of nine verified requirements.
 
 Rechecked the live checkpoint at generation 1613 with zero active or expired work. Switched all four compilation MCP children together to `c013c367` and checked that each advertises 109 tools. Approval for the two-row binding run stayed in the isolated slice. Retained `03421084` as the rollback artifact.
+
+### Section Coverage completion
+
+Added a native check for unprocessed sections in status, a coverage check across two source locations, and a positive navigation note case in the existing placeholder test. The native library suite passed 1,444 tests with four ignored. The four-row cohort opened in 8.09 seconds and 17,885 wire bytes, with one skill fetch. All four recordings verified. Local SHA-256 comparisons confirmed the tested evidence paths before and after each write.
+
+Adding a test to the store sync fixture changed the file hash shared by two earlier bindings. Jazyk correctly derived two `test-changed` verification goals. A single explicit `run_tests` call refreshed both rows in 3.77 seconds and reported two passed. The combined scope then showed zero Bind, Generate and Verify goals. All nine Section Coverage requirements have current evidence.
+
+A separate disposable run reproduced a gap in external evidence recording. A passing test was changed and failed its rerun. Recording the earlier pass with its original row fence still returned verified against the changed file. Sent the reproduction to the Feedback agent for a run receipt that covers the executed command, selected case, and tested artifact and source digests. Removed the disposable graph after keeping the script and result.

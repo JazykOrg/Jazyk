@@ -1,0 +1,32 @@
+id: req:compilation-coverage-r3he
+entity: ent:section-coverage
+files:
+- bootstrap/src/goals/reconcile_section.rs
+test:
+  kind: programmatic
+  label: unprocessed_section_counts_toward_coverage_without_a_warning
+  artifact: bootstrap/src/cli/inspect_tests.rs
+  name: cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning
+  run: cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-x658:
+    test:
+      kind: programmatic
+      label: unprocessed_section_counts_toward_coverage_without_a_warning
+      artifact: bootstrap/src/cli/inspect_tests.rs
+      name: cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning
+      run: cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact
+      cwd: bootstrap
+    criterion_hash: 9f8386e4b9a5f249
+    test_hash: 80e51dc8cd981902
+    verdict: pass
+    last_run: 2026-11-28T20:43:54Z
+    evidence: A parsed section with no recorded coverage derives a reconciliation goal marked unprocessed.
+hashes:
+  requirement: 161f942338a5d285
+  test: 80e51dc8cd981902
+  files: e69713a913ec0b06
+verdict: pass
+lastRun: 2026-11-28T20:43:54Z
+evidence: A parsed section with no recorded coverage derives a reconciliation goal marked unprocessed.

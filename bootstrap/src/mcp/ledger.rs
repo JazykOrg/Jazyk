@@ -362,17 +362,18 @@ mod tests {
         let settings = crate::gen::GenSettings::resolve(&Project::default());
         let mut ledger = Ledger::default();
         let original = binding_fence(&store, &ledger, &settings, "docs", rid);
-        ledger
-            .requirements
-            .insert("req:peer".into(), crate::gen::ReqRow::default());
+        let row: crate::gen::ReqRow = serde_json::from_value(json!({
+            "entity": "ent:tool",
+            "test": {"kind": "programmatic", "label": "result", "artifact": "result.rs", "name": "result", "run": "cargo test result"},
+            "hashes": {"requirement": "fact", "test": "test", "files": "files"},
+        })).unwrap();
+        ledger.requirements.insert("req:peer".into(), row.clone());
         assert_eq!(
             binding_fence(&store, &ledger, &settings, "docs", rid),
             original
         );
 
-        ledger
-            .requirements
-            .insert(rid.into(), crate::gen::ReqRow::default());
+        ledger.requirements.insert(rid.into(), row);
         assert_ne!(
             binding_fence(&store, &ledger, &settings, "docs", rid),
             original

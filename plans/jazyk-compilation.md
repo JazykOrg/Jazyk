@@ -3765,3 +3765,7 @@ Checkpointed the Graph store abstraction in generation 1528. The documented chil
 ### Generation 1530
 
 Recorded 52 graph-store-splits judgments against 75 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 36.61 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1531
+
+Recorded 57 graph-store-splits-continued judgments against 80 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 21.94 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

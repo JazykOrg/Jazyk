@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-change-records-sgve~req:jazyk-folder-graph-decisions-7khj
+verdict: consistent
+statements:
+  req:graph-change-records-sgve: 408757ef3c0dc0d3
+  req:jazyk-folder-graph-decisions-7khj: f73af0355e5751e5

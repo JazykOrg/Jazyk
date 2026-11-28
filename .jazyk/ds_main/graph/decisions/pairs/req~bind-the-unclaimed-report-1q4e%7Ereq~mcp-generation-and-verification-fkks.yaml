@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-unclaimed-report-1q4e~req:mcp-generation-and-verification-fkks
+verdict: consistent
+statements:
+  req:bind-the-unclaimed-report-1q4e: c5511964e3c88b1e
+  req:mcp-generation-and-verification-fkks: 3a5a8979f2648db8

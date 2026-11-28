@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-tools-nv2s~req:mcp-the-work-loop-smb3
+verdict: consistent
+statements:
+  req:bind-tools-nv2s: 56ea61551caf4f34
+  req:mcp-the-work-loop-smb3: 571ff9cc8ab95f21

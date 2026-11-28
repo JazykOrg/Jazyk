@@ -3989,3 +3989,7 @@ Recorded 5 mcp-compatibility-start judgments against 7 exact requirements. Verif
 ### Generation 1598
 
 Clarified the documented tool argument default and its exceptions. Empty optional filler is omitted. Literal input, top-level null, and deliberately empty diagram collections retain their documented meaning. Checked the existing dispatcher and kept its behavior. Native edits preserved both requirement and criterion IDs, exact provenance and ordered roles. The compiler review fingerprint refreshed, and only thirteen pair verdicts touching the two revised statements expired.
+
+### Generation 1600
+
+Clarified that the common graph tools belong to graph-facing MCP servings. A direct runtime-only catalog probe returned ten task runtime tools and omitted graph load and feedback. The dispatcher already has this boundary. Native revision preserved the toolset requirement and criterion IDs, their ordered roles and exact source anchor. Only 28 pair judgments touching the revised statement expired.

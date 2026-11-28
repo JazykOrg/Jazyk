@@ -1028,8 +1028,8 @@ GC goals:
   (`decision`, for structure the documents cannot yet support). No deletes, no
   merges, no `delete_view`; a dissolve leaves a redirect, it is not a delete.
 
-Servings (`jazyk mcp <toolsets>`, see [MCP](../frontends/mcp.md#toolsets)); every
-serving carries the read tools, `report_feedback`, `report_spend`, `await_changes`
+Graph-facing servings (`jazyk mcp <toolsets>`, see [MCP](../frontends/mcp.md#toolsets))
+carry the read tools, `report_feedback`, `report_spend`, `await_changes`
 ([the work loop](../frontends/mcp.md#the-work-loop)), and `recent_edits`
 ([watching edits](../frontends/mcp.md#watching-edits)):
 
@@ -1051,7 +1051,7 @@ serving carries the read tools, `report_feedback`, `report_spend`, `await_change
   tools, and the [task runtime tools](#task-runtime-tools), each graph write
   committing as its own changeset, so the next build derives the goals the write
   opened.
-- `jazyk mcp runtime`: the [task runtime tools](#task-runtime-tools).
+- `jazyk mcp runtime` by itself serves the [task runtime tools](#task-runtime-tools).
 - `jazyk mcp all`: `compile`, `generate`, `verify`, `decompile`, and `chat` in one
   serving ([MCP](../frontends/mcp.md#toolsets)).
 - `jazyk mcp chat`: the compilation, binding, generation, and verification lifecycles,

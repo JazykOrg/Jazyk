@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:tools-feedback-tool-0pnk~req:tools-toolsets-58qr
-verdict: consistent
-statements:
-  req:tools-feedback-tool-0pnk: 07536c2631c95211
-  req:tools-toolsets-58qr: 1f6a0883c3af827f

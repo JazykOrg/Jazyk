@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-mirroring-into-ides-gp4x~req:cli-jazyk-decompile-dsg8
+verdict: consistent
+statements:
+  req:acp-mirroring-into-ides-gp4x: ee259b27604ecb1c
+  req:cli-jazyk-decompile-dsg8: c8d789d9aa87429f

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-executors-qnpq~req:compiler-the-control-plane-aaks
+verdict: consistent
+statements:
+  req:acp-executors-qnpq: a3da7d4b156e6cdf
+  req:compiler-the-control-plane-aaks: 3f037abeae6f1da1

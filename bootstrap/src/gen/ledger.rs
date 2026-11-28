@@ -508,6 +508,16 @@ pub struct LedgerLock {
     file: Option<std::fs::File>,
 }
 
+impl LedgerLock {
+    pub(crate) fn acquired(&self) -> bool {
+        #[cfg(not(target_arch = "wasm32"))]
+        if !crate::vfs::is_scoped() {
+            return self.file.is_some();
+        }
+        true
+    }
+}
+
 thread_local! {
     static LEDGER_LOCKS: std::cell::RefCell<BTreeMap<PathBuf, usize>> = const { std::cell::RefCell::new(BTreeMap::new()) };
 }

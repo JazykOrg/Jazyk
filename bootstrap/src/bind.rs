@@ -268,11 +268,22 @@ pub fn pending(store: &Store, gs: &GenSettings) -> Vec<Value> {
 // The package for one bind task: everything a worker needs to search, test, and
 // record. Mirrors docs/compiler/tools.md#binding-tools.
 pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String> {
+    let ledger = Ledger::load(&store.out);
+    let mut package = task_with_ledger(store, rid, gs, &ledger)?;
+    package["instructions"] = json!(instructions());
+    Ok(package)
+}
+
+pub(crate) fn task_with_ledger(
+    store: &Store,
+    rid: &str,
+    gs: &GenSettings,
+    ledger: &Ledger,
+) -> Result<Value, String> {
     let rid = store.resolve_id(rid).to_string();
     let Some(r) = store.graph.requirements.get(&rid) else {
         return Err(format!("unknown requirement `{}`", rid));
     };
-    let ledger = Ledger::load(&store.out);
     let entity = r
         .entities
         .first()
@@ -298,7 +309,7 @@ pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String>
     // so the session knows it is re-binding by choice, not by the board's word.
     let reason = match ledger.requirements.get(&rid) {
         None => "unbound",
-        Some(row) => bind_reason(store, gs, &rid, r, row, &ledger).unwrap_or("current"),
+        Some(row) => bind_reason(store, gs, &rid, r, row, ledger).unwrap_or("current"),
     };
     // The deliverable files that already name this requirement: by id (a marker
     // comment), by test-name slug (an earlier hash), or by statement hash (an earlier
@@ -343,10 +354,10 @@ pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String>
         "deliverable": gs.deliverable.to_string_lossy(),
         "suggestedTestName": crate::gen::test_name(&rid, &r.statement),
         "medium": ledger.medium.as_ref().map(|m| m.line()),
-        "mediumNote": crate::gen::medium_note(&ledger),
+        "mediumNote": crate::gen::medium_note(ledger),
         // The medium's standing divergence from the recorded commands, if any
         // (docs/consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated).
-        "mediumWarning": crate::gen::medium_divergence(&ledger),
+        "mediumWarning": crate::gen::medium_divergence(ledger),
         "build": ledger.build.as_ref().map(|b| json!({"run": b.run, "cwd": b.cwd})),
         "testConventions": conventions,
         "testConventionsNote": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/bind/the-toolchain-and-command-style-already-recorded-d233e.md")),
@@ -355,7 +366,6 @@ pub fn task(store: &Store, rid: &str, gs: &GenSettings) -> Result<Value, String>
         "openDiagnostics": crate::gen::open_errors_on(store, &rid),
         "entityFiles": entity_files,
         "context": pack,
-        "instructions": instructions(),
     }))
 }
 

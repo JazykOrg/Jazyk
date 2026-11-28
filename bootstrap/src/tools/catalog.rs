@@ -484,7 +484,15 @@ pub fn catalog() -> Vec<ToolDef> {
         ToolDef {
             name: "begin_binding",
             description: include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-catalog/the-bind-package-for-one-requirement-instructions-1cb7e.md")),
-            parameters: obj(json!({"requirement": {"type": "string"}, "deferInstructions": {"type": "boolean"}}), &["requirement"]),
+            parameters: obj(
+                json!({
+                    "requirement": {"type": "string"},
+                    "deferInstructions": {"type": "boolean"},
+                    "entity": {"type": "string", "description": "Canonical lead owner for an exact MCP cohort; use with requirements."},
+                    "requirements": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"type": "string"}},
+                }),
+                &[],
+            ),
         },
         ToolDef {
             name: "record_binding",
@@ -492,6 +500,7 @@ pub fn catalog() -> Vec<ToolDef> {
             parameters: obj(
                 json!({
                     "requirement": {"type": "string"},
+                    "bindingFence": {"type": "string", "description": "Exact MCP cohort row fence from begin_binding, when recording from a cohort."},
                     "files": {"type": "array", "items": {"type": "string"}},
                     "test": {"type": "object", "properties": {
                         "kind": {"type": "string", "enum": ["programmatic", "llm"]},

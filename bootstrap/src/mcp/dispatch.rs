@@ -686,6 +686,9 @@ impl McpServer {
                 // Graph writes and goal tools stage into the open batch's changeset,
                 // narrowed to the union of the batch's goal kinds' toolsets. Mirrors
                 // docs/frontends/mcp.md#compilation-over-mcp.
+                let cohort_open = name == "begin_binding"
+                    && (args.get("requirements").is_some() || args.get("entity").is_some());
+                let cohort_record = name == "record_binding" && args.get("bindingFence").is_some();
                 let mut open = self.open.lock().unwrap();
                 if name == "edit_graph" && self.conversational_graph_writer() {
                     let mut reply = self.edit_graph_chat(&args);
@@ -694,6 +697,20 @@ impl McpServer {
                     }
                     let is_err = !reply["error"].is_null();
                     return Ok(text_result(reply, is_err));
+                }
+                if cohort_open || cohort_record {
+                    if open.is_some() || self.bridge.ephemeral || self.bridge.only.is_some() {
+                        return Ok(super::ledger::reply(Err(json!({"error": {
+                            "rule": "wrong-toolset", "message": "Exact binding cohorts use a standalone serving without an open batch."
+                        }}))));
+                    }
+                    drop(open);
+                    let result = if cohort_open {
+                        self.begin_binding_cohort(&args)
+                    } else {
+                        self.record_cohort_binding(&args)
+                    };
+                    return Ok(super::ledger::reply(result));
                 }
                 if let Some(o) = open.as_mut() {
                     let kinds = o.session.scope.kinds();

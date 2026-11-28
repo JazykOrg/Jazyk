@@ -767,6 +767,24 @@ blocked counts with the board's reasons, and gives both the committed and input
 preview generations. A zero count means no row is owed at that stage. A
 Generate row blocked on unfinished bindings is provisional.
 
+To review an exact binding cohort on a standalone native serving, call
+`begin_binding` with `entity` and `requirements` (1–20 distinct canonical
+requirement IDs). All rows must be ready Bind goals led by that owner on the
+current committed graph. Send this selector alone. If any row fails admission,
+the call returns the mismatches and opens no cohort. Success returns the rows
+in request order, one bind skill reference, and common deliverable, source and
+test conventions under `shared`. This opening is for existing evidence and
+does not acquire a file-writing lease.
+
+Record each row with ordinary `record_binding` arguments and the row's
+`bindingFence`. Each write uses the normal evidence validation. A fence covers
+the store and generation, current source inputs and source settings, exact
+requirement and criteria evidence, and the prior binding row. If any changes,
+reopen the affected row before recording. A different row recorded from the
+same cohort does not consume this row's fence. Check scoped progress after a
+lost record reply before attempting another write. A fence is a concurrency
+check, not a release or authority to execute tests.
+
 Verification: `run_tests` executes recorded programmatic tests (the build first, then
 the commands) and records verdicts as a side effect. `llm` rows go through
 `begin_verification` for the criteria and `record_verdict` for the judgment.

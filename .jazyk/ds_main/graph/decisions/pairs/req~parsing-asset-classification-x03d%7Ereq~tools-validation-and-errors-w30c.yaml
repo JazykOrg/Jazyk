@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:parsing-asset-classification-x03d~req:tools-validation-and-errors-w30c
+verdict: consistent
+statements:
+  req:parsing-asset-classification-x03d: 2c08a10b649f7029
+  req:tools-validation-and-errors-w30c: 91a234f2344d12ba

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:tools-open-work-tools-adba~req:tools-open-work-tools-bdd5
+verdict: consistent
+statements:
+  req:tools-open-work-tools-adba: 02160328bbaca5a0
+  req:tools-open-work-tools-bdd5: f5bec946212333a2

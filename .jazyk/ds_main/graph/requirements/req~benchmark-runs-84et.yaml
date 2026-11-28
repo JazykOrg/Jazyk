@@ -4,6 +4,7 @@ id: req:benchmark-runs-84et
 statement: Benchmark task discovery, edits, and container snapshots use the sandbox project without falling back to the active project.
 entities:
 - ent:benchmark-sandbox-execution
+- ent:benchmark
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/runs

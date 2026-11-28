@@ -5,6 +5,7 @@ statement: A benchmark case can pass only after an accepted, completed session, 
 entities:
 - ent:benchmark-sandbox-execution
 - ent:session
+- ent:benchmark
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution

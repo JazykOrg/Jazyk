@@ -4,6 +4,7 @@ id: req:benchmark-results-file-7ctg
 statement: A measured embedded benchmark saves set-local results.yaml in the log directory.
 entities:
 - ent:benchmark-result-retention
+- ent:benchmark
 sources:
 - doc: docs/benchmark/benchmark.md
   section: /benchmark/results-file

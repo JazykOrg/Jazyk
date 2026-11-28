@@ -4,6 +4,7 @@ id: req:decision-only-checkpoint-7vgt
 statement: The checkpoint benchmark compares two prebuilt Jazyk binaries on copies of one quiescent snapshot using audited consistent verdicts over local compile stdio without model or task execution.
 entities:
 - ent:decision-only-checkpoint
+- ent:benchmark
 sources:
 - doc: docs/benchmark/decision-only-checkpoint.md
   section: /decision-only-checkpoint-benchmark

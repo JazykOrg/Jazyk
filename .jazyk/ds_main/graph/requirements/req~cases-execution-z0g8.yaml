@@ -4,6 +4,7 @@ id: req:cases-execution-z0g8
 statement: The regular benchmark uses one goal session with build prompt, budget, toolset and completion gates. Verification runs the LLM judge over a planted ledger row.
 entities:
 - ent:benchmark-sandbox-execution
+- ent:benchmark
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution

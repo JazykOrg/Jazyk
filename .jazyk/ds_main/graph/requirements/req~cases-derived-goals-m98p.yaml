@@ -4,6 +4,7 @@ id: req:cases-derived-goals-m98p
 statement: Find the exact derived goal by kind and target and retain its change and hints. A missing derived goal fails the fixture. Benchmark execution bypasses scheduling readiness and grades the sandbox afterward.
 entities:
 - ent:benchmark-sandbox-execution
+- ent:benchmark
 sources:
 - doc: docs/benchmark/cases.md
   section: /cases/execution/derived-goals

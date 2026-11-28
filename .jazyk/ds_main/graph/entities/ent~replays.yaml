@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:replays
 name: Replays
+not_about:
+- req:tools-conversational-graph-edits-tp7j
 definition: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request.
 parent: ent:benchmark
 provenance:

@@ -3741,3 +3741,7 @@ Recorded 4 semantic-benchmark-splits judgments against 4 exact requirements. Ver
 ### Generation 1522
 
 Recorded 57 semantic-benchmark-splits judgments against 75 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 19.16 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1523
+
+Reviewed all eleven affected entities. Added seven exact secondary references while preserving each lead, statement, criterion and source. Recorded transaction replay as a different use of the word replay. Source-backed child ratifications remain open. The checkpoint took 21.99 s and changed only the verified review and reference records.

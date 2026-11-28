@@ -1,0 +1,33 @@
+id: req:model-node-kinds-qjt1
+entity: ent:derived-graph-data
+files:
+- bootstrap/src/derive.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: commits_refresh_derived_graph_and_rendered_views
+  artifact: bootstrap/src/store/tests/mutations.rs
+  name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+  run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+  cwd: bootstrap
+tests:
+  crit:model-node-kinds-7j66:
+    test:
+      kind: programmatic
+      label: commits_refresh_derived_graph_and_rendered_views
+      artifact: bootstrap/src/store/tests/mutations.rs
+      name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+      run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+      cwd: bootstrap
+    criterion_hash: dd775beaac411582
+    test_hash: 6e8532445e421b02
+    verdict: pass
+    last_run: 2026-11-28T18:46:51Z
+    evidence: Creating a requirement records the authored requirement and its dependency projection in the same commit.
+hashes:
+  requirement: f2cdc34809961f1f
+  test: 6e8532445e421b02
+  files: ef9a4e15f4825341
+verdict: pass
+lastRun: 2026-11-28T18:46:51Z
+evidence: Creating a requirement records the authored requirement and its dependency projection in the same commit.

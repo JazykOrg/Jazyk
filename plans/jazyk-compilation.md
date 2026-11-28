@@ -4041,3 +4041,36 @@ Verified the current memberships, exact quotes, and separately scoped MCP roles.
 ### Generation 1613
 
 Published the last three mandatory MCP judgments in generation 1612. Jazyk then ran its deterministic close checks in generation 1613 and returned a converged graph verdict. Verified the three exact new judgment shards and all 37 diagnostic shards against their corresponding native journals. The checks report two large documents, 34 large sections and one informational state-machine note. No check raised an error. Human ratification and the separate generation release still gate the remaining work.
+
+### Vertical-slice pilot
+
+The pilot started from signed checkpoint `695be70e3` in an isolated worktree. It used the graph's existing requirements and criteria. The [Compiler level view](../.jazyk/ds_main/graph/views/view~composite+compiler-level.yaml) established the Graph Store, Reconciler, Parser and Renderer boundaries.
+
+```mermaid
+flowchart LR
+    Facts[Authored facts] --> Commit[Graph Store commit]
+    Commit --> Projections[Relationships, state machines, query membership]
+    Projections --> Render[Renderer and authored view]
+    Markdown[Markdown parser] --> Sections[Section ownership]
+    Sections --> Gate[Reconcile coverage gate]
+    Gate --> Marks[Persisted coverage and board readiness]
+```
+
+- **Derived Graph Data, requirements first.** Six requirements share one commit path. The unit tests covered projection rules in isolation. The added commit test covers creation, revision, and deletion, including changes to typed edges, transitions, query membership and rendered PlantUML. Reload confirms fixed view membership. The test uses query expansion after deleting an instantiation to distinguish recomputed matches from curated membership.
+- **Section Coverage, code and tests first.** Starting from the check and coverage fixture found directly reusable evidence for suspicious normative language, parent ownership of fenced text, and durable coverage. An added reload assertion checks the saved state. Parsing, diagram ownership, justified dispositions, progress and multi-source coverage involve additional boundaries, so each needs its own evidence review.
+
+The timing run used serial MCP calls on the same Git checkpoint with the `03421084` executable. The archived checkout has a fresh local generation counter. Timings include response serialization and varied with host load.
+
+| Discovery call | Rows | Wire bytes | Elapsed |
+| --- | ---: | ---: | ---: |
+| Set-wide binding list | 3,603 | 1,122,338 | 22.41 s |
+| Derived Graph Data binding list | 6 | 2,202 | 15.44 s |
+| Section Coverage binding list | 9 | 3,123 | 12.67 s |
+| Six Derived Graph Data binding openings | 6 | 119,901 | 42.09 s total |
+| Nine Section Coverage binding openings | 9 | 178,596 | 67.83 s total |
+
+All 15 openings repeated the same 14,022-byte serialized instructions. The filtered lists cut transfer size considerably, with several seconds of setup remaining per request. Start from an owner and a shared implementation or test boundary. Inspect the relevant architecture and reuse existing criteria and runnable evidence. Add focused tests where they are missing, run the suite once, and record each criterion separately. Move on when the scope verifies or the remaining blockers have an explicit disposition.
+
+The final Rust library suite passed 1,442 tests with four ignored. Three exact test cases supplied evidence for nine requirements. Jazyk recorded each requirement and its criterion as verified. All six Derived Graph Data requirements have current evidence. Three of nine Section Coverage requirements have current evidence. The nine recording openings took 43.40 seconds in total and the nine evidence writes took 21.67 seconds. The two scopes differ in breadth, so the timings do not establish which discovery order is faster.
+
+Sent the Feedback agent the measurements, a proposal for exact owner-scoped binding with shared instructions and independently fenced row receipts, and a separate generation-zero release issue. In the fresh checkout, the default manual workflow exposed all 3,603 bindings as ready before an explicit release. The pilot then recorded an explicit generate release in its isolated checkout.

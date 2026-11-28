@@ -1,0 +1,35 @@
+id: req:compilation-edit-paths-490x
+entity: ent:derived-graph-data
+files:
+- bootstrap/src/derive.rs
+- bootstrap/src/derive/state_machines.rs
+- bootstrap/src/derive/views.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: commits_refresh_derived_graph_and_rendered_views
+  artifact: bootstrap/src/store/tests/mutations.rs
+  name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+  run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-edit-paths-gphv:
+    test:
+      kind: programmatic
+      label: commits_refresh_derived_graph_and_rendered_views
+      artifact: bootstrap/src/store/tests/mutations.rs
+      name: store::tests::mutations::commits_refresh_derived_graph_and_rendered_views
+      run: cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact
+      cwd: bootstrap
+    criterion_hash: 0551f324dbc4e3a8
+    test_hash: 6e8532445e421b02
+    verdict: pass
+    last_run: 2026-11-28T18:46:30Z
+    evidence: Deleting the revised instantiation and transition removes both contributions and makes Payment reappear in the query view.
+hashes:
+  requirement: d578d2dfd333a1a3
+  test: 6e8532445e421b02
+  files: 99119503a3a1a0dc
+verdict: pass
+lastRun: 2026-11-28T18:46:30Z
+evidence: Deleting the revised instantiation and transition removes both contributions and makes Payment reappear in the query view.

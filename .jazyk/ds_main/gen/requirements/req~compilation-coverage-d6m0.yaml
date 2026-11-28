@@ -1,0 +1,32 @@
+id: req:compilation-coverage-d6m0
+entity: ent:section-coverage
+files:
+- bootstrap/src/reconcile/checks.rs
+test:
+  kind: programmatic
+  label: coverage_checks_only_flag_suspicious_sections
+  artifact: bootstrap/src/reconcile/checks/tests.rs
+  name: reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections
+  run: cargo test --locked --lib reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-coverage-gx7a:
+    test:
+      kind: programmatic
+      label: coverage_checks_only_flag_suspicious_sections
+      artifact: bootstrap/src/reconcile/checks/tests.rs
+      name: reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections
+      run: cargo test --locked --lib reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections -- --exact
+      cwd: bootstrap
+    criterion_hash: b3a2809cd9ee9591
+    test_hash: 638bb1b77b31f42b
+    verdict: pass
+    last_run: 2026-11-28T18:47:06Z
+    evidence: Deterministic checks report exactly the non-normative Notes body that contains shall.
+hashes:
+  requirement: 1f97bd3801c7fba9
+  test: 638bb1b77b31f42b
+  files: ddba5b3d953f6f46
+verdict: pass
+lastRun: 2026-11-28T18:47:06Z
+evidence: Deterministic checks report exactly the non-normative Notes body that contains shall.

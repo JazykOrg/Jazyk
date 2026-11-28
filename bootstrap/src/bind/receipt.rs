@@ -80,12 +80,12 @@ pub(super) fn apply(
         let (hash, evidence) = observe(&test.test, &test.verdict)?;
         test.test_hash = hash;
         test.exit_code = execution_code;
-        test.evidence = Some(crate::llm::truncate(&evidence, 400).into());
+        test.evidence = Some(crate::llm::truncate(&evidence, 400));
     }
     if headline_supplied || row.tests.is_empty() {
         let (hash, evidence) = observe(&row.test, &row.verdict)?;
         row.hashes.test = hash;
-        row.evidence = Some(crate::llm::truncate(&evidence, 400).into());
+        row.evidence = Some(crate::llm::truncate(&evidence, 400));
     } else {
         row.hashes.test = row.tests.values().next().unwrap().test_hash.clone();
         row.evidence = Some(format!("run {id}: {} criterion case(s)", row.tests.len()));

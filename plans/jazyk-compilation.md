@@ -3981,3 +3981,7 @@ Recorded nine source-backed MCP Server responsibilities. The checkpoint moved 26
 ### Generation 1594
 
 Recorded 54 mcp-compatibility-start judgments against 74 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.73 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1595
+
+Recorded 5 mcp-compatibility-start judgments against 7 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.54 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

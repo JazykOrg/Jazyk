@@ -3953,3 +3953,7 @@ Recorded 60 gui-compatibility judgments against 73 exact requirements. Verified 
 ### Generation 1586
 
 Recorded 59 gui-compatibility judgments against 73 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.68 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1587
+
+Recorded 76 gui-compatibility judgments against 63 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.92 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gui-api-7yrt~req:gui-jobs-yk0h
+verdict: consistent
+statements:
+  req:gui-api-7yrt: 2c0326bb8e4c54ab
+  req:gui-jobs-yk0h: 3c015a0816470f8a

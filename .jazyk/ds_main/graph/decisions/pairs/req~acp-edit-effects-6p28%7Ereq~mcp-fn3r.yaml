@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-6p28~req:mcp-fn3r
+verdict: consistent
+statements:
+  req:acp-edit-effects-6p28: 323c106ddc45e524
+  req:mcp-fn3r: bdb34af435eb7d6d

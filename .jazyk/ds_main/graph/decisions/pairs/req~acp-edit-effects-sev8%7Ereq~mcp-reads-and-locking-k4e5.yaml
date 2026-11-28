@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-edit-effects-sev8~req:mcp-reads-and-locking-k4e5
+verdict: consistent
+statements:
+  req:acp-edit-effects-sev8: c6136931daa5ef5b
+  req:mcp-reads-and-locking-k4e5: 91057d98c4b963e1

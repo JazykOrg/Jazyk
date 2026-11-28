@@ -3817,3 +3817,7 @@ Clarified scope-root readiness in the Reconciler’s Cones section. A scope-root
 ### Generation 1545
 
 Recorded 59 reconciler-session-splits-reviewed judgments against 74 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 57.39 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1546
+
+Recorded 5 reconciler-session-splits-reviewed judgments against 7 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 19.11 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-qx7e
 statement: A transition requires an existing subject among the requirement’s entities and nonempty state names.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

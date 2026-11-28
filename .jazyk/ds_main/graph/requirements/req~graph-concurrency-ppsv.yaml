@@ -3,7 +3,7 @@
 id: req:graph-concurrency-ppsv
 statement: A store-level write rejects a later committed generation with store-moved, while a changeset rebases or reports a conflict.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/concurrency

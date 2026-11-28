@@ -3,7 +3,7 @@
 id: req:graph-concurrency-fdq0
 statement: A committing marker precedes file writes and is removed after build.yaml. The next commit takes over a leftover marker.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/concurrency

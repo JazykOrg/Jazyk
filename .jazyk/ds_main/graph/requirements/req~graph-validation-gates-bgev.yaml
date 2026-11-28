@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-bgev
 statement: Quotes are contiguous verbatim text in a named section, with whitespace and Markdown escape tolerance. A heading alone cannot serve as a quote.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

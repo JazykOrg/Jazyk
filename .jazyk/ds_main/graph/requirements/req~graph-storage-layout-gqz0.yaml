@@ -3,7 +3,7 @@
 id: req:graph-storage-layout-gqz0
 statement: Store load reads committed files and local build status. Unchanged graph facts write identical versioned bytes.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout

@@ -3,7 +3,7 @@
 id: req:jazyk-folder-layout-g2hb
 statement: Escaped disk IDs encode colon as tilde, slash as plus and other bytes as percent escapes. A pair joins canonical ordered encoded IDs with tilde.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/jazyk-folder.md
   section: /the-jazyk-folder/layout

@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-vsbm
 statement: A same-scope name variant is rejected in favor of reuse unless its explanation or declared containment distinguishes it.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

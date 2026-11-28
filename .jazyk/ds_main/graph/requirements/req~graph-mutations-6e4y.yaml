@@ -3,7 +3,7 @@
 id: req:graph-mutations-6e4y
 statement: Prose rewrites stage atomically with graph mutations and skip when old text no longer matches. Successful edits absorb new hashes and preserve line endings.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:documentation
 sources:
 - doc: docs/compiler/graph.md

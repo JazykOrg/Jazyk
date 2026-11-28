@@ -3,7 +3,7 @@
 id: req:graph-committed-and-local-state-w33r
 statement: Committed set state contains the version, graph including open and resolved diagnostics, decisions, sources and ledger.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/committed-and-local-state

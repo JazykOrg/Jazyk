@@ -3,7 +3,7 @@
 id: req:graph-a-build-s-progress-wa8c
 statement: Build progress is local rather than graph state and uses an ended-run record and independent active-run files.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

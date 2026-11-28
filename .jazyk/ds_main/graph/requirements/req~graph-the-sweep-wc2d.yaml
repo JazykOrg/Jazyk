@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-wc2d
 statement: Sweep deletions and dissolutions journal a GC generation, and diagnostic settlement journals a separate generation. Idle sweeps write nothing and the commit reply lists actions.
 entities:
-- ent:graph-store
+- ent:sweep
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/garbage-collection/the-sweep

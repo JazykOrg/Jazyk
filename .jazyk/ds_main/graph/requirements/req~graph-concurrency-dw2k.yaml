@@ -3,7 +3,7 @@
 id: req:graph-concurrency-dw2k
 statement: Native commits serialize via an advisory OS lock released on exit. Lock acquisition times out with retryable store-busy and long holds are reported.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/concurrency

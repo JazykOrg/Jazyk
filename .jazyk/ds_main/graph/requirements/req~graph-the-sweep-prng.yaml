@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-prng
 statement: The sweep removes only sources from a vanished section and preserves locations with pending alignment proposals. It deletes a quoted requirement and its criteria when no source remains. It deletes an independently quoted criterion when the section containing its own quote disappears.
 entities:
-- ent:graph-store
+- ent:sweep
 - ent:requirement
 - ent:semantic-graph
 sources:

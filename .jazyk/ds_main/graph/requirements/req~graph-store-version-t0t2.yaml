@@ -3,7 +3,7 @@
 id: req:graph-store-version-t0t2
 statement: An obsolete store is read-only outside a build and reports store-version until archived.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/store-version

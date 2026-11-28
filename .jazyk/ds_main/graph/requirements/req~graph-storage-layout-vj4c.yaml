@@ -3,7 +3,7 @@
 id: req:graph-storage-layout-vj4c
 statement: The compiler ignores legacy jazyk-out directories unless the graph is moved into its current output layout.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout

@@ -3,7 +3,7 @@
 id: req:identity-operations-preserve-cdfa
 statement: Diagnostic identity preserves triage decisions across rebuilds.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/concepts/identity.md
   section: /identity/operations-preserve-identity

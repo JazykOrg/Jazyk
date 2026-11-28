@@ -3,7 +3,7 @@
 id: req:graph-writes-and-unreadable-f31v
 statement: If an existing file does not parse during store load, Jazyk reports the file and parse error and lets reads use the parsed records. Every writer refuses with store-unreadable naming the file until it is repaired or removed. Malformed journal entries follow journal recovery and do not make the store read-only.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/writes-and-unreadable-files

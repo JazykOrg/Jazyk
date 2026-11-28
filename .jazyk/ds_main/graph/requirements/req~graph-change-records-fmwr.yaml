@@ -3,7 +3,7 @@
 id: req:graph-change-records-fmwr
 statement: A multi-entity requirement missing edges and a structure decision derives edge declaration.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

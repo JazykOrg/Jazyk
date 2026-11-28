@@ -3,7 +3,7 @@
 id: req:graph-change-records-46c3
 statement: An explicitly failed goal commits a goal-failed diagnostic naming its kind, target and reason. While the failure applies, the board retains the diagnostic and shows the matching goal as blocked on goal-failed. Human answer or resolution can clear it, and qualifying evidence changes can reopen the work.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 - ent:diagnostic
 sources:

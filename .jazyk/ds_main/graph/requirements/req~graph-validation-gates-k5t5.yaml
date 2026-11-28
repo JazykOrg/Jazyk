@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-k5t5
 statement: Done checks each goal’s gate. Alignment decides every proposal, and reconciliation verifies exact quotes, stale anchors and target-specific coverage.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

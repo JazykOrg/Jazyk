@@ -3,7 +3,7 @@
 id: req:graph-changesets-4j6v
 statement: A commit records change causes, clears resolved records, journals opened and resolved goals, and increments local generation.
 entities:
-- ent:graph-store
+- ent:change-records
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/changesets

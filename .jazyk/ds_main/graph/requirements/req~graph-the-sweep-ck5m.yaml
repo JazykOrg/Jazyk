@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-ck5m
 statement: Revising a requirement marks its derived criteria revised. Pending alignment anchors are exempt until placement.
 entities:
-- ent:graph-store
+- ent:sweep
 - ent:requirement
 sources:
 - doc: docs/compiler/graph.md

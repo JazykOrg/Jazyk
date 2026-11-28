@@ -3,7 +3,7 @@
 id: req:graph-node-files-2b6s
 statement: Entity files omit mentions equivalent to requirement sources. Load adds them in root-link, document path, then section order.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 - ent:entity
 sources:
 - doc: docs/compiler/graph.md

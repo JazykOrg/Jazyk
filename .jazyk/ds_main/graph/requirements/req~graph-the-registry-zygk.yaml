@@ -3,7 +3,7 @@
 id: req:graph-the-registry-zygk
 statement: The `participants-per-sequence-view` limit has soft threshold 8, hard threshold 12, and derives `split-view`.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/the-registry

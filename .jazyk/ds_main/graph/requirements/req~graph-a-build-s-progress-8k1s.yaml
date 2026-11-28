@@ -3,7 +3,7 @@
 id: req:graph-a-build-s-progress-8k1s
 statement: Local records remain until their work resolves. Findings are recomputed, and the generation cannot trail a retained record.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

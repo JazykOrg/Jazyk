@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-gncq
 statement: Requirement deletions recompute relationships, machines and queries. Missing view members and lost derivation sources open retrace while preserving the authored or derived node for judgment.
 entities:
-- ent:graph-store
+- ent:sweep
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/garbage-collection/the-sweep

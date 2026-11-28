@@ -3,7 +3,7 @@
 id: req:jazyk-folder-graph-decisions-7khj
 statement: Persistent decisions assert the judged evidence hash and lapse on relevant subject changes. Removed subjects sweep orphaned decisions. Separate files record lookalike, pair, review, conformance, structural and curation judgments.
 entities:
-- ent:graph-store
+- ent:change-records
 sources:
 - doc: docs/compiler/jazyk-folder.md
   section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-decisions-kind-id-yaml

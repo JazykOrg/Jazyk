@@ -3,7 +3,7 @@
 id: req:graph-input-processing-decisions-qhmd
 statement: Input mode survives byte changes. The stored hash guards classification, while the current hash reopens reconciliation when bytes change.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/input-processing-decisions

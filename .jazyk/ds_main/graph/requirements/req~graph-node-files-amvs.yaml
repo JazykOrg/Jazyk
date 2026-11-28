@@ -3,7 +3,7 @@
 id: req:graph-node-files-amvs
 statement: Each graph node has an independent YAML file grouped by kind.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/node-files

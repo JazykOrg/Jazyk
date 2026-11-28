@@ -3,7 +3,7 @@
 id: req:graph-the-registry-1geh
 statement: Goal limits count listed members while rendering limits apply to drawn members and edges. Over-limit rendering marks any structural collapse explicitly.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/the-registry

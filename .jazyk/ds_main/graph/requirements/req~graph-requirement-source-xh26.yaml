@@ -3,7 +3,7 @@
 id: req:graph-requirement-source-xh26
 statement: Each requirement source participates individually in alignment, stale-anchor checks, change derivation, and sweep. Statement hashes exclude sources and review fact hashes include them.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/requirement-source-mutations

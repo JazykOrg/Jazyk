@@ -3,7 +3,7 @@
 id: req:graph-mutations-c16c
 statement: Entity upsert matches by name and scope and includes parent when it is supplied. Without a supplied parent, a unique match by name and scope resolves regardless of its parent. If several entities match, the store rejects the call, lists the candidates and asks the caller to supply a parent.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:entity
 sources:
 - doc: docs/compiler/graph.md

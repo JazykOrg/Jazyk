@@ -3,7 +3,7 @@
 id: req:graph-mutations-ss64
 statement: Sessions stage graph mutations using graph and view write tools.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/mutations

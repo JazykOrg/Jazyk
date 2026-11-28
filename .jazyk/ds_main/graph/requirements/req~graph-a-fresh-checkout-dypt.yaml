@@ -3,7 +3,7 @@
 id: req:graph-a-fresh-checkout-dypt
 statement: Retracting a decree made before the checkout deletes it when the former value is unavailable, so later reconciliation can recover the quoted fact.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/a-fresh-checkout

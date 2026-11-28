@@ -3,7 +3,7 @@
 id: req:graph-change-records-cjw1
 statement: A threshold-crossed finding is identified by kind, subject and limit. Refreshing or clearing one limit crossing preserves the subject’s other limit crossings.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

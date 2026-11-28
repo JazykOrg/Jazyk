@@ -3,7 +3,7 @@
 id: req:graph-node-files-cy4z
 statement: Filename encoding is reversible and distinct even on case-insensitive filesystems.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/node-files

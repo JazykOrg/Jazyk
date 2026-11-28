@@ -3,7 +3,7 @@
 id: req:graph-mutations-cye1
 statement: Fact edits can dual-write quoted prose or use derived provenance or explicit human decree. Prior values and sources are journaled and unresolved provenance opens ratification.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/mutations

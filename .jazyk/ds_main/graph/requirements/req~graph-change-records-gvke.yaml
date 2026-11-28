@@ -3,7 +3,7 @@
 id: req:graph-change-records-gvke
 statement: Changed or unreviewed entity facts derive entity review. A changed instance or type hash derives conformance.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

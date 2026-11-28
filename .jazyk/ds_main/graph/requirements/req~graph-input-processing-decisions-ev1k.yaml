@@ -3,7 +3,7 @@
 id: req:graph-input-processing-decisions-ev1k
 statement: Committed input decisions store asset or document mode keyed by project-relative path with classification hash and reason.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/input-processing-decisions

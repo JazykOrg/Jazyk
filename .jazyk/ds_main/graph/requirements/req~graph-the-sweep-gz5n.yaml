@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-gz5n
 statement: A derived unmentioned grouping with fewer than two children dissolves, reparents children, and tombstones to its parent. Groups stated by prose are exempt.
 entities:
-- ent:graph-store
+- ent:sweep
 - ent:grouping
 - ent:semantic-graph
 sources:

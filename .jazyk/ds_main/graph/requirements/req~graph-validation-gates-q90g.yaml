@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-q90g
 statement: A requirement quote can span consecutive sentences within one section.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

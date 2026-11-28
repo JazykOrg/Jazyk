@@ -1,0 +1,23 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:build-progress-records
+name: Build progress records
+definition: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.
+parent: ent:graph-store
+provenance:
+  derived:
+    from:
+    - ent:graph-store
+    - req:graph-a-build-s-progress-330v
+    - req:graph-a-build-s-progress-8k1s
+    - req:graph-a-build-s-progress-91bx
+    - req:graph-a-build-s-progress-fv8m
+    - req:graph-a-build-s-progress-khf4
+    - req:graph-a-build-s-progress-wa8c
+    - req:graph-a-build-s-progress-z836
+    - req:graph-storage-layout-8097
+    - req:graph-storage-layout-gn4d
+    - req:graph-storage-layout-xwzk
+    - req:graph-a-fresh-checkout-p3yv
+    - req:jazyk-folder-what-is-committed-hp7r
+    reasoning: Build progress records retain generation, run status, costs and active work across overlapping builds and resume. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles.

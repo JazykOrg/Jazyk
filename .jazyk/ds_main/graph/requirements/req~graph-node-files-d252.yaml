@@ -3,7 +3,7 @@
 id: req:graph-node-files-d252
 statement: Redirect files store the surviving ID one hop away, and a merge or dissolve repoints predecessors to the survivor.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/node-files

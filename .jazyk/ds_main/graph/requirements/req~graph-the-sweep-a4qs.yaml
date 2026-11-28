@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-a4qs
 statement: The sweep resolves legacy uncovered-section and incomplete-build markers. Unfinished work remains a derived goal outcome rather than a diagnostic.
 entities:
-- ent:graph-store
+- ent:sweep
 - ent:diagnostic
 sources:
 - doc: docs/compiler/graph.md

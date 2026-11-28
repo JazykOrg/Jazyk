@@ -3,7 +3,7 @@
 id: req:graph-node-files-qzdn
 statement: File IDs beyond 180 bytes are shortened to a safe 160-byte prefix plus a suffix containing the FNV-1a hash. Load obtains the full ID from file content.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/node-files

@@ -3,7 +3,7 @@
 id: req:jazyk-folder-what-is-committed-hp7r
 statement: Compile goals derive from committed state and current inputs. A live build tracks run-local progress in memory, local files or host records while Git retains committed history.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/jazyk-folder.md

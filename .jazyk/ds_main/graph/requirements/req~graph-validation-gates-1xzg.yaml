@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-1xzg
 statement: Referenced IDs resolve to live or earlier staged nodes, with unambiguous prefix, case, spacing, name and alias accommodations. Missing or ambiguous IDs report candidates.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

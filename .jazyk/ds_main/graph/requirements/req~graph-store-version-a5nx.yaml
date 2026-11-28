@@ -3,7 +3,7 @@
 id: req:graph-store-version-a5nx
 statement: A failed archive blocks the build and names the directory.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/store-version

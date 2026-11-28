@@ -3,7 +3,7 @@
 id: req:identity-operations-preserve-0yvb
 statement: Changing containment and moving requirement subjects under abstraction edits existing facts without recreating nodes.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:requirement
 sources:
 - doc: docs/compiler/concepts/identity.md

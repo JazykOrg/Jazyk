@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-mz6t
 statement: The sweep prunes mentions without a live locating quote and attributes whose quoted sections are gone.
 entities:
-- ent:graph-store
+- ent:sweep
 - ent:entity
 sources:
 - doc: docs/compiler/graph.md

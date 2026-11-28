@@ -3,7 +3,7 @@
 id: req:jazyk-folder-sources-doc-path-ey13
 statement: A committed source YAML captures sections and coverage as last reflected, for dirtiness and alignment. Omit editor positions and whole-file hash.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 - ent:parser
 sources:
 - doc: docs/compiler/jazyk-folder.md

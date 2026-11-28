@@ -3,7 +3,7 @@
 id: req:graph-store-version-dsjp
 statement: Future-version commands stop before graph reads with store-newer and exit two. Status reports newer stores and exits one.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 - ent:cli
 sources:
 - doc: docs/compiler/graph.md

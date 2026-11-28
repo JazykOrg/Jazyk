@@ -3,7 +3,7 @@
 id: req:graph-change-records-qyw0
 statement: A dirty or uncovered section derives reconciliation. Removed sections feed the sweep, stale anchors derive reconciliation, and unresolved alignment derives anchor placement.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

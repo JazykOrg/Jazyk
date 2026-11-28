@@ -3,7 +3,7 @@
 id: req:graph-per-node-bumps-mc2c
 statement: A bumped hard threshold equals the new soft threshold plus the registry difference. Work opens upon exceeding the bumped threshold.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/per-node-bumps

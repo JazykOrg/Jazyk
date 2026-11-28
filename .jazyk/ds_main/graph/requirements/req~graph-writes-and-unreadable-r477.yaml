@@ -3,7 +3,7 @@
 id: req:graph-writes-and-unreadable-r477
 statement: Store writes atomically replace destination files from flushed sibling temporary files. Directory sync precedes and follows the build status commit point.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/writes-and-unreadable-files

@@ -3,7 +3,7 @@
 id: req:graph-requirement-source-z1bk
 statement: Requirement upsert unions sources under the natural key. Source attachment validates the quote, removal addresses an exact source and deletes the requirement only when no source remains, and merging leaves a redirect.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/requirement-source-mutations

@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-dnhe
 statement: Invalid mutations are refused at staging with their rule and repair guidance.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

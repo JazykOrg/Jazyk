@@ -3,7 +3,7 @@
 id: req:graph-commit-conflicts-yedv
 statement: The commit mutex protects field replay against the current graph. Disjoint fields survive and later writes win overlapping fields.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/changesets/commit-conflicts

@@ -3,7 +3,7 @@
 id: req:graph-per-node-bumps-eq36
 statement: A limit bump records a decreed soft threshold on the node and journals it.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/per-node-bumps

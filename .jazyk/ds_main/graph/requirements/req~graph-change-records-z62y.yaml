@@ -3,7 +3,7 @@
 id: req:graph-change-records-z62y
 statement: The newest local journal commit touching the subject supplies the cause when available. The same goal can derive without a known cause after a clone or merge.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

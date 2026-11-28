@@ -3,7 +3,7 @@
 id: req:identity-operations-preserve-t740
 statement: Renaming preserves node ID. A merge preserves the survivor and directs absorbed IDs to it.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/concepts/identity.md
   section: /identity/operations-preserve-identity

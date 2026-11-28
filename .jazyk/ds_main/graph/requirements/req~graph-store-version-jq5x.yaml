@@ -3,7 +3,7 @@
 id: req:graph-store-version-jq5x
 statement: A store older than six or unversioned is archived whole to the set and version archive path at build start and rebuilt from empty.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/store-version

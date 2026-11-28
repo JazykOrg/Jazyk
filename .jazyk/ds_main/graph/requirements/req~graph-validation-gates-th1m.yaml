@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-th1m
 statement: A cardinality may be an asterisk, a nonnegative count, or a range with a numeric or open upper bound.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

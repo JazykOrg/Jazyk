@@ -3,7 +3,7 @@
 id: req:graph-store-version-k67n
 statement: A future-version store is empty and read-only to an older binary. All writers refuse before files land or sessions run.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/store-version

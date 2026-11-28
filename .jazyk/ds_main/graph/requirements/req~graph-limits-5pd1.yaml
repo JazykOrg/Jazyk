@@ -3,7 +3,7 @@
 id: req:graph-limits-5pd1
 statement: A soft limit opens optional work and a hard limit makes it mandatory for convergence. Limit goals run as GC after the target cone settles.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits

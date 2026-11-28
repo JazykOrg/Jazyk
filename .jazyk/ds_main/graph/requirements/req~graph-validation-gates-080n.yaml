@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-080n
 statement: Fact edits accept only editable fields. A limit bump names a registry limit applicable to the node and uses a positive value.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-2cs3
 statement: Entity parents must resolve and form no cycles. The containment check handles composition consistency separately.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

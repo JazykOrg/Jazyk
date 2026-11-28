@@ -3,7 +3,7 @@
 id: req:graph-writes-and-unreadable-bx7s
 statement: The store caches value fingerprints and file identity. A matching fingerprint and identity skips serialization, while another writer’s replacement triggers comparison.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/writes-and-unreadable-files

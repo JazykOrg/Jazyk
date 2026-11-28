@@ -3,7 +3,7 @@
 id: req:graph-a-build-s-progress-fv8m
 statement: The run file updates on session start and end and is deleted at build end after parked goals are retained. Stale runs are swept, and status lists active builds.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

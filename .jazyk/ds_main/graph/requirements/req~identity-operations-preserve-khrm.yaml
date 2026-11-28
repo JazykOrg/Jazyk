@@ -3,7 +3,7 @@
 id: req:identity-operations-preserve-khrm
 statement: Ratification and dual writes change provenance and quote on the existing ID, preserving downstream identity.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:requirement
 sources:
 - doc: docs/compiler/concepts/identity.md

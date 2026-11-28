@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-dn4h
 statement: Derived provenance requires live source nodes and reasoning. Compiler sessions cannot stage decrees.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

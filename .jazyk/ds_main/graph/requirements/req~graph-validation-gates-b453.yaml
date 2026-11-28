@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-b453
 statement: Reconcile writes source quotes from the current document. A linked document’s prose cannot anchor a requirement in the current batch.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

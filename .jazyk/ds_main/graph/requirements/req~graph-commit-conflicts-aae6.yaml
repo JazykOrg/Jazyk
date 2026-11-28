@@ -3,7 +3,7 @@
 id: req:graph-commit-conflicts-aae6
 statement: The candidate graph revalidates goal claims. A prior resolution alone does not refuse a new commit.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

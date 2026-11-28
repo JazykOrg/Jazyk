@@ -3,7 +3,7 @@
 id: req:graph-a-build-s-progress-330v
 statement: An active run file records command, PID and times, session count and tokens, in-flight batch details and parked work with reasons.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

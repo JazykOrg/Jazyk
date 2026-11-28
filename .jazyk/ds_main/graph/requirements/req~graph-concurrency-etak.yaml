@@ -3,7 +3,7 @@
 id: req:graph-concurrency-etak
 statement: Sessions, builds, agents and human paths can overlap. Commit locking orders writes and later changesets rebase over intervening human edits.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/concurrency

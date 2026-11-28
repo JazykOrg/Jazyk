@@ -3,7 +3,7 @@
 id: req:graph-store-version-tebc
 statement: An unreadable store.yaml is not archived and reports store-unreadable.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/store-version

@@ -3,7 +3,7 @@
 id: req:graph-storage-layout-gn4d
 statement: Local build state stores generation, verdict, run costs, aggregate costs, spend, diagnostics and last reconciled document hashes.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

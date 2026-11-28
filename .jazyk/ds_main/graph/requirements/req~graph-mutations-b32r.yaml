@@ -3,7 +3,7 @@
 id: req:graph-mutations-b32r
 statement: Requirement normalization ignores case, spacing and ordinary punctuation while preserving operators, signs and decimals. Derived obligations also key by source set and decrees by statement.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:requirement
 sources:
 - doc: docs/compiler/graph.md

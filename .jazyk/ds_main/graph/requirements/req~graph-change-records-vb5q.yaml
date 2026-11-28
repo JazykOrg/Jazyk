@@ -3,7 +3,7 @@
 id: req:graph-change-records-vb5q
 statement: A change record names the affected goal kind, subject, and evidence used as the goal change.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

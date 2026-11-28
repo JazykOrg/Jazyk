@@ -3,7 +3,7 @@
 id: req:graph-change-records-s76q
 statement: On rebase record a review verdict only when both endpoint statements still match the review snapshot.
 entities:
-- ent:graph-store
+- ent:change-records
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/what-needs-building/change-records

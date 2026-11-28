@@ -3,7 +3,7 @@
 id: req:graph-concurrency-s11x
 statement: Native reads check commit activity and generation stability before accepting a snapshot. After ten seconds without a stable read, the store is read-only and returns store-busy.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/concurrency

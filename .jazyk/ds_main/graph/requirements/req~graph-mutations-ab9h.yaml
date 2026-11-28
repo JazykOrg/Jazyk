@@ -3,7 +3,7 @@
 id: req:graph-mutations-ab9h
 statement: Requirement writes create, update, delete, merge and attach or remove source locations.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:requirement
 sources:
 - doc: docs/compiler/graph.md

@@ -3,7 +3,7 @@
 id: req:graph-the-registry-9tx4
 statement: The `states-per-state-machine` limit has soft threshold 12, hard threshold 20, and derives `abstract-entity`.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits/the-registry

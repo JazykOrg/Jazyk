@@ -3,7 +3,7 @@
 id: req:graph-the-generation-zvd7
 statement: Committed node files, IDs and record identities carry no checkout generation counters.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/the-generation

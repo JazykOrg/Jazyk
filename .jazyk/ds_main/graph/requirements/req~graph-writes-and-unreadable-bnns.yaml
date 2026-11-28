@@ -3,7 +3,7 @@
 id: req:graph-writes-and-unreadable-bnns
 statement: Commit writes changed files, deletions, then journal, then build status.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/writes-and-unreadable-files

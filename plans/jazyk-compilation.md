@@ -3757,3 +3757,7 @@ Recorded 57 entity-benchmark-splits judgments against 74 exact requirements. Ver
 ### Generation 1527
 
 Recorded 56 entity-benchmark-splits judgments against 62 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.85 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1529
+
+Checkpointed the Graph store abstraction in generation 1528. The documented children Graph store format, Build progress records, Graph commit protocol, Graph mutations, Validation gates, Change records, Structural limits, Sweep took 169 lead roles, changing the parent count from 247 to 78. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. Derived child ratifications remain open. Staging used 2,721,747,520 journal bytes. The naming gate rejected The sweep before it staged. Resumed the same owner with Sweep and preserved all 142 already accepted role moves. One exact native graph repair removed 192 detached reference mentions and restored the previously authored Graph store file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.

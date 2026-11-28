@@ -3,7 +3,7 @@
 id: req:graph-writes-and-unreadable-8jd5
 statement: Native replacement preserves permissions. Build status is written last and stores the commit generation a reader verifies. Write failures report path and error.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/writes-and-unreadable-files

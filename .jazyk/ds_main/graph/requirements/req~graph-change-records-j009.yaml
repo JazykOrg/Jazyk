@@ -3,7 +3,7 @@
 id: req:graph-change-records-j009
 statement: A requirement pair without a judgment matching both statements derives pair review under the per-requirement cap.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:reconciler
 sources:
 - doc: docs/compiler/graph.md

@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-8gck
 statement: An entity with requirement references or children cannot be deleted.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

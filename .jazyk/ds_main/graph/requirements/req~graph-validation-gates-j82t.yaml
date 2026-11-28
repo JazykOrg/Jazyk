@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-j82t
 statement: Goal completion claims are validated against the corresponding goal kind gate and refused with the gate named if it does not hold.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

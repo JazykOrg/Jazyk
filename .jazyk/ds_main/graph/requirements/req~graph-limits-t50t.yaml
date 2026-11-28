@@ -3,7 +3,7 @@
 id: req:graph-limits-t50t
 statement: Structural limits are constants compiled into Jazyk.
 entities:
-- ent:graph-store
+- ent:structural-limits
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/limits

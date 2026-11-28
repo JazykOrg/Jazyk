@@ -3,7 +3,7 @@
 id: req:graph-storage-layout-xwzk
 statement: Build spend is added to the current disk value under the store lock.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

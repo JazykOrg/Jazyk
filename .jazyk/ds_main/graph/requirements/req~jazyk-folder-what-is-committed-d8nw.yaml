@@ -3,7 +3,7 @@
 id: req:jazyk-folder-what-is-committed-d8nw
 statement: The tracked set contains current semantic nodes, hash-invalidated decisions, matched source trees and deliverable binding/verification ledger rows.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/jazyk-folder.md
   section: /the-jazyk-folder/what-is-committed

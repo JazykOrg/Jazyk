@@ -3,7 +3,7 @@
 id: req:identity-the-natural-key-under-a8w5
 statement: An upsert with parent matches only that parent, name and scope. A parentless twin is refused with existing ID and repair unless explicit distinctness justifies creation. Reparent existing nodes by ID.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/concepts/identity.md
   section: /identity/the-natural-key-under-containment

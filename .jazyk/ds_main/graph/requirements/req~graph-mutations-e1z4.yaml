@@ -3,7 +3,7 @@
 id: req:graph-mutations-e1z4
 statement: View operations create by kind and title, edit membership and presentation, and delete with reasons without recreation.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:diagram
 sources:
 - doc: docs/compiler/graph.md

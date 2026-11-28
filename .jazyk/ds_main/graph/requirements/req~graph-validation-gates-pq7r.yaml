@@ -3,7 +3,7 @@
 id: req:graph-validation-gates-pq7r
 statement: An entity name that looks like syntax needs a note to explain the concept.
 entities:
-- ent:graph-store
+- ent:validation-gates
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/validation-gates

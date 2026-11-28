@@ -3,7 +3,7 @@
 id: req:identity-identity-of-derived-0h4d
 statement: Goals derive without stored work rows. Kind and target identify a goal and its change record relates it across generations until the triggering change clears.
 entities:
-- ent:graph-store
+- ent:change-records
 - ent:compile-goal
 sources:
 - doc: docs/compiler/concepts/identity.md

@@ -3,7 +3,7 @@
 id: req:graph-storage-layout-5xya
 statement: Store YAML has stable key order and starts with kind and schema comments.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout

@@ -3,7 +3,7 @@
 id: req:graph-mutations-h4rz
 statement: Dual writes can stage prose edits. Chat and inspector can stage fact edits, decree retractions and limit bumps. Goal completion calls journal outcomes and manage change records.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/mutations

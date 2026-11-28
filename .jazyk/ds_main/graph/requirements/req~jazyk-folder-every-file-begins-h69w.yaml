@@ -3,7 +3,7 @@
 id: req:jazyk-folder-every-file-begins-h69w
 statement: Jazyk YAML headers state file kind and attach its published schema URL. Fixed header lines omit per-record metadata and the loader ignores them as comments.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/jazyk-folder.md
   section: /the-jazyk-folder/every-file-begins-with-what-it-is

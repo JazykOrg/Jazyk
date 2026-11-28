@@ -3,7 +3,7 @@
 id: req:jazyk-folder-requirement-source-4mcg
 statement: Store 7 records a nonempty requirement source list. Only version 6 upgrades in place, preserving IDs and bindings; earlier versions archive and rebuild.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 - ent:requirement
 sources:
 - doc: docs/compiler/jazyk-folder.md

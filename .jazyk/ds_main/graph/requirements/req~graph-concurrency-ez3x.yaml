@@ -3,7 +3,7 @@
 id: req:graph-concurrency-ez3x
 statement: In-memory stores serialize on their single thread using an owned marker. Nested acquires retain that owner and stale markers can be adopted.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/concurrency

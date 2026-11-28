@@ -3,7 +3,7 @@
 id: req:graph-node-files-ntwr
 statement: Node YAML holds kind and schema headers, the full ID, fixed-order fields and sorted maps, ending with a newline.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/storage-layout/node-files

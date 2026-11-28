@@ -3,7 +3,7 @@
 id: req:identity-the-natural-key-under-4008
 statement: 'Upserts resolve authored facts by natural keys: entity name/scope/optional parent, normalized requirement wording with entity scope or derived source set, and view kind/title.'
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:requirement
 sources:
 - doc: docs/compiler/concepts/identity.md

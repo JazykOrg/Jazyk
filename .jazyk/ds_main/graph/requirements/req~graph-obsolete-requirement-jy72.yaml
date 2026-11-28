@@ -3,7 +3,7 @@
 id: req:graph-obsolete-requirement-jy72
 statement: The loader ignores the obsolete `facets` field in requirement files. The next save omits that field without changing the store version. Store version 7 upgrades only version 6, and earlier stores retain the archive policy.
 entities:
-- ent:graph-store
+- ent:graph-store-format
 - ent:requirement
 sources:
 - doc: docs/compiler/graph.md

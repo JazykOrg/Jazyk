@@ -3,7 +3,7 @@
 id: req:graph-the-sweep-yf0w
 statement: The deterministic sweep runs under the commit lock after the commit entry and once more after alignment.
 entities:
-- ent:graph-store
+- ent:sweep
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/garbage-collection/the-sweep

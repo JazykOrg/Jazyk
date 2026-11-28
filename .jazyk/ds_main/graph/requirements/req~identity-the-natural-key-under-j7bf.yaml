@@ -3,7 +3,7 @@
 id: req:identity-the-natural-key-under-j7bf
 statement: Same-named children of different containers remain distinct. Review or dedupe merges confirmed duplicates with redirects.
 entities:
-- ent:graph-store
+- ent:graph-mutations
 - ent:compiler
 sources:
 - doc: docs/compiler/concepts/identity.md

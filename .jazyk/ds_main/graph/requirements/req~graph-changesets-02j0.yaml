@@ -3,7 +3,7 @@
 id: req:graph-changesets-02j0
 statement: Commits serialize on the lock. Staged creates matching a newly committed natural key fold into an update, unioning mentions.
 entities:
-- ent:graph-store
+- ent:graph-commit-protocol
 sources:
 - doc: docs/compiler/graph.md
   section: /graph-store/changesets

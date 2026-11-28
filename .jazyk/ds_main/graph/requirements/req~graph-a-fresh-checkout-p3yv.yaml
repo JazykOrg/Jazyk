@@ -3,7 +3,7 @@
 id: req:graph-a-fresh-checkout-p3yv
 statement: A fresh checkout uses configured modes without releases. Verdict and costs are empty until the next local build.
 entities:
-- ent:graph-store
+- ent:build-progress-records
 - ent:build
 sources:
 - doc: docs/compiler/graph.md

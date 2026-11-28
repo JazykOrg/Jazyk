@@ -4074,3 +4074,13 @@ All 15 openings repeated the same 14,022-byte serialized instructions. The filte
 The final Rust library suite passed 1,442 tests with four ignored. Three exact test cases supplied evidence for nine requirements. Jazyk recorded each requirement and its criterion as verified. All six Derived Graph Data requirements have current evidence. Three of nine Section Coverage requirements have current evidence. The nine recording openings took 43.40 seconds in total and the nine evidence writes took 21.67 seconds. The two scopes differ in breadth, so the timings do not establish which discovery order is faster.
 
 Sent the Feedback agent the measurements, a proposal for exact owner-scoped binding with shared instructions and independently fenced row receipts, and a separate generation-zero release issue. In the fresh checkout, the default manual workflow exposed all 3,603 bindings as ready before an explicit release. The pilot then recorded an explicit generate release in its isolated checkout.
+
+### Binding release dogfood
+
+Tested `c013c367` (`0.2.2+1390.g4316e42`) on an archive of signed `1dfec0752`. Verified the executable hash and code signature. A fresh archive refused manual binding with `awaiting-release` and listed zero ready Section Coverage bindings. Explicit generation-zero release admitted the same six bindings. The combined progress call returned matching stage counts (six bind, one generate, zero verify) in 7.76 seconds and 748 wire bytes.
+
+The same three requirement openings carried 64,636 wire bytes on `03421084`. Deferred openings on `c013c367` carried 32,258 bytes including one skill fetch. The three openings shared the skill digest. A deferred opening matched its inline sibling after replacing the instruction field with the skill reference. The read-only comparison preserved all 30,644 canonical graph, source and ledger files. Separate scratch coverage replay preserved the quote, navigation-note and coverage gates.
+
+One exact two-row cohort opened in 8.47 seconds on the archive and 12.26 seconds on the compilation slice. Scope refusal took 8.80 and 9.86 seconds respectively. In both runs the first record made its own receipt stale and the second record still succeeded. The compilation slice saved verified preamble and source-diagram bindings from the two existing passing native cases. Section Coverage now has five of nine verified requirements.
+
+Rechecked the live checkpoint at generation 1613 with zero active or expired work. Switched all four compilation MCP children together to `c013c367` and checked that each advertises 109 tools. Approval for the two-row binding run stayed in the isolated slice. Retained `03421084` as the rollback artifact.

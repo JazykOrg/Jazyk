@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:generate-what-the-model-sees-drsf~req:generate-ys95
+verdict: consistent
+statements:
+  req:generate-what-the-model-sees-drsf: 666cddae594e14ab
+  req:generate-ys95: 51a16778321779c4

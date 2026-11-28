@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:generate-file-and-command-tools-9jgx~req:generate-file-and-command-tools-xcnw
+verdict: consistent
+statements:
+  req:generate-file-and-command-tools-9jgx: 13f97eab8cf5ff77
+  req:generate-file-and-command-tools-xcnw: 0ae6f46cf476316d

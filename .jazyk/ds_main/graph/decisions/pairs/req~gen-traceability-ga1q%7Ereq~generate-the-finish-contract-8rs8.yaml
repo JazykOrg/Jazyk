@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-traceability-ga1q~req:generate-the-finish-contract-8rs8
+verdict: consistent
+statements:
+  req:gen-traceability-ga1q: 0da3c9385cea2e32
+  req:generate-the-finish-contract-8rs8: 3ea62acc85b738c3

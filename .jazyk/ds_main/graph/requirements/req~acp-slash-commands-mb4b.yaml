@@ -3,7 +3,7 @@
 id: req:acp-slash-commands-mb4b
 statement: ACP build stream hides begin_goals and done rows, while its closing line preserves the worker summary.
 entities:
-- ent:acp-agent
+- ent:acp-chat-commands-and-updates
 - ent:session
 - ent:build
 sources:

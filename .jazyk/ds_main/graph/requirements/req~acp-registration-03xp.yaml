@@ -3,7 +3,7 @@
 id: req:acp-registration-03xp
 statement: For Zed, JetBrains, VS Code and Cursor use jazyk when PATH resolves the same binary and otherwise use its absolute path. Splice the existing config while preserving unrelated bytes, no-op unchanged reruns and fix stale entries in place.
 entities:
-- ent:acp-agent
+- ent:acp-registration
 - ent:cli
 sources:
 - doc: docs/frontends/acp.md

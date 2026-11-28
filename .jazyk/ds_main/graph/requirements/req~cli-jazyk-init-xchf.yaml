@@ -3,7 +3,7 @@
 id: req:cli-jazyk-init-xchf
 statement: Initialization chooses an embedded or built-in external agent and records it in the project ACP configuration. The --agent override bypasses the prompt and noninteractive input keeps the default.
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-init

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-k81y
 statement: Scoped status shows store format, generation and verdict, then a line per running build with its command, started sessions, active batches and parked work.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

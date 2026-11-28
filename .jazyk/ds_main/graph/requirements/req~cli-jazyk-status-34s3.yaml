@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-34s3
 statement: Cost by document maps sections and nodes to their source document or surviving provenance. A pair splits its share between sides and a target without a document uses a no-document group.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

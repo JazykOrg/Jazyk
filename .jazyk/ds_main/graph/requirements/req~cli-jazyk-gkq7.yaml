@@ -3,7 +3,7 @@
 id: req:cli-jazyk-gkq7
 statement: Off-terminal bare jazyk prints the catalog without prompting or starting a program. Explicit IDE commands use their remembered agent or Jazyk.
 entities:
-- ent:cli
+- ent:cli-launcher
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk

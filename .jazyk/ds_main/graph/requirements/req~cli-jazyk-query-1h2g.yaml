@@ -3,7 +3,7 @@
 id: req:cli-jazyk-query-1h2g
 statement: CLI query uses the graph search implementation and prints one human-readable result or JSON object per line. It exits zero for matches and one for no matches.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-query

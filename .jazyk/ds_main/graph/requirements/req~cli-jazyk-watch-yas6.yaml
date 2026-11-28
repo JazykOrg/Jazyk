@@ -3,7 +3,7 @@
 id: req:cli-jazyk-watch-yas6
 statement: Jazyk watch recompiles on matched document changes, debouncing native notifications with a polling fallback. The fingerprint excludes temp files and compiler output writes.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-watch

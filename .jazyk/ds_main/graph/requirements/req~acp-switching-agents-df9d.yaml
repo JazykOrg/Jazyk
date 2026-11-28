@@ -3,7 +3,7 @@
 id: req:acp-switching-agents-df9d
 statement: Cross-provider switches open a new downstream session and supply up to 65,536 characters of completed history as context on the next human turn. Discovery and switching make no inference request, replaced-route updates are ignored, and approvals retain the client path.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

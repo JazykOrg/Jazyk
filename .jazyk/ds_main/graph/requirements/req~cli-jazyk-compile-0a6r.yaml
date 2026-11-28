@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-0a6r
 statement: CLI compile runs ACP sessions under its configured agent profile, up to the profile’s concurrency limit. The agent process lasts for the run.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

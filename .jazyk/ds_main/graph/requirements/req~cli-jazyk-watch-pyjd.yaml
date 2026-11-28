@@ -3,7 +3,7 @@
 id: req:cli-jazyk-watch-pyjd
 statement: Watch uses the normal incremental compiler and queues only dirty work. Its terminal trace reports board, goal lifecycle, GC bursts and verdict, with full compile trace in verbose mode.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 - ent:compiler
 sources:
 - doc: docs/frontends/cli.md

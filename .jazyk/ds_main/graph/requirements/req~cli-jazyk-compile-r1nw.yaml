@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-r1nw
 statement: Each GC burst line identifies its goal kind, target and triggering count and limit.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

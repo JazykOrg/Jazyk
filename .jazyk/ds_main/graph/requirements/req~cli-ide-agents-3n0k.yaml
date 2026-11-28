@@ -3,7 +3,7 @@
 id: req:cli-ide-agents-3n0k
 statement: The launcher asks for one agent per IDE and remembers it. Jazyk Web uses its own in-app agent chooser.
 entities:
-- ent:cli
+- ent:cli-launcher
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/ide-agents

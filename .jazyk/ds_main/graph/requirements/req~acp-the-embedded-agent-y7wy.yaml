@@ -3,7 +3,7 @@
 id: req:acp-the-embedded-agent-y7wy
 statement: Session creation connects advertised MCP servers via the Rust SDK. Only non-worker sessions discover and order server instructions, local instructions and available skills before the first prompt.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:mcp-server
 - ent:session
 sources:

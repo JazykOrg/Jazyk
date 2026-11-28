@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-7e0s
 statement: Scoped status reports coverage, open diagnostics by severity, and a separate pending-ratification count.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

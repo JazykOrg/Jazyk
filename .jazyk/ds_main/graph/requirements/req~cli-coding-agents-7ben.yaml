@@ -3,7 +3,7 @@
 id: req:cli-coding-agents-7ben
 statement: Paseo home selection prefers the explicit flag, saved project preference, PASEO_HOME and then default home. The selected home persists for future launches.
 entities:
-- ent:cli
+- ent:cli-launcher
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/coding-agents

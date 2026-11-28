@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-n5d0
 statement: Compile selection accepts repeated document or folder paths or inclusive, one-based document line intervals. Selection uses the same set resolution as positional paths.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 - ent:build-selection
 sources:
 - doc: docs/frontends/cli.md

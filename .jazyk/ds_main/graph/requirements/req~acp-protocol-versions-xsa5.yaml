@@ -3,7 +3,7 @@
 id: req:acp-protocol-versions-xsa5
 statement: Initialize negotiates ACP version per connection and role. The proxy uses version-1 delegation with a disk fallback where the IDE cannot write.
 entities:
-- ent:acp-agent
+- ent:acp-ide-proxy
 - ent:mcp-server
 sources:
 - doc: docs/frontends/acp.md

@@ -3,7 +3,7 @@
 id: req:acp-worker-sessions-fj5m
 statement: ACP graph workers receive the assembled batch prompt and a packaged begin_goals acknowledgment. Bind and generation receive equivalent packages in their begin reply. jazyk preview prints the worker prompt.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 - ent:generation
 sources:

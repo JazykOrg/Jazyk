@@ -3,7 +3,7 @@
 id: req:acp-browser-setup-handoff-hzj2
 statement: Endpoint setup supplies a browser URL and posts form fields through navigation to a one-use local callback nonce independent of project APIs. The add command can omit a name.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 - ent:gui
 sources:

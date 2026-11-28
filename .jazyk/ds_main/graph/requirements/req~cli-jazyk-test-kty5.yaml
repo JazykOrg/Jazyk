@@ -3,7 +3,7 @@
 id: req:cli-jazyk-test-kty5
 statement: Legacy programmatic verification uses the recorded command exit status, with zero a pass. Saved-task programmatic verification uses the uniquely matched JUnit case from complete collection, leaving skipped, missing, ambiguous or uncollected cases unverified. LLM verification judges criteria against the requirement statement.
 entities:
-- ent:cli
+- ent:cli-generation-and-verification
 - ent:requirement
 sources:
 - doc: docs/frontends/cli.md

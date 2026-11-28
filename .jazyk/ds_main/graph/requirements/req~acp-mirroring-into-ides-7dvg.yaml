@@ -3,7 +3,7 @@
 id: req:acp-mirroring-into-ides-7dvg
 statement: The proxy emits namespaced session-list-change refresh notifications for capable clients and the GUI, which unsupported IDEs can ignore.
 entities:
-- ent:acp-agent
+- ent:acp-ide-proxy
 - ent:gui
 sources:
 - doc: docs/frontends/acp.md

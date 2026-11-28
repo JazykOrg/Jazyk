@@ -3,7 +3,7 @@
 id: req:cli-jazyk-setup-0b50
 statement: The trust setup action records the project’s MCP servers and skills as trusted, and removal revokes it. Listing reports integration and trust statuses.
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-setup

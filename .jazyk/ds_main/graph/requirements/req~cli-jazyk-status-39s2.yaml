@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-39s2
 statement: Unscoped status lists every set’s name, state, generation, verdict and board counts. It warns on empty selections, explains how to add a missing set, and JSON returns the sets summary.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

@@ -3,7 +3,7 @@
 id: req:acp-the-embedded-agent-s4rf
 statement: jazyk agent serves the configured embedded GDK runtime over ACP stdio, uses client-supplied MCP servers, and loads project and user agent context for non-worker sessions.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:mcp-server
 - ent:agent-context
 sources:

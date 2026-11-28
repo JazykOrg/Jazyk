@@ -3,7 +3,7 @@
 id: req:acp-doc-edit-delegation-6z9x
 statement: Chat documentation and settings edits use the IDE file buffer through edit-sink when available. With no sink or filesystem capability use direct disk. IDE refusal or timeout fails the edit and leaves the dual write uncommitted.
 entities:
-- ent:acp-agent
+- ent:acp-ide-proxy
 - ent:mcp-server
 sources:
 - doc: docs/frontends/acp.md

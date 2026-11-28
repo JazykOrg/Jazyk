@@ -3,7 +3,7 @@
 id: req:acp-chat-configuration-commands-kja9
 statement: Setup helpers keep independent process groups and a one-hour browser connection. Credentials changes publish configuration updates across all open proxy sessions.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-init-g6rq
 statement: Initialization writes the managed AGENTS section and imports it in existing CLAUDE or GEMINI documents.
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-init

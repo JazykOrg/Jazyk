@@ -3,7 +3,7 @@
 id: req:cli-coding-agents-9crz
 statement: Paseo setup reloads the existing daemon and verifies the enabled provider without creating a daemon, opening Desktop or launching a prompt.
 entities:
-- ent:cli
+- ent:cli-launcher
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/coding-agents

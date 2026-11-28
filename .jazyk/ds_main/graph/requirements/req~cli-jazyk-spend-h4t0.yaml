@@ -3,7 +3,7 @@
 id: req:cli-jazyk-spend-h4t0
 statement: Spend writes tokens and optional cachedTokens with tokensSource agent. Status costs counts it separately from measured spend.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-spend

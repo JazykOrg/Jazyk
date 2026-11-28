@@ -3,7 +3,7 @@
 id: req:acp-native-chat-sign-in-cwg8
 statement: Native embedded chat initializes without endpoint or Cloud grant. An unconfigured prompt provides browser setup commands without probing or sending a model request.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

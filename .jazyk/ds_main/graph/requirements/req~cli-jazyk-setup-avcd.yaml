@@ -3,7 +3,7 @@
 id: req:cli-jazyk-setup-avcd
 statement: '`--list` and noninteractive setup print integration state and paths without writing, including AGENTS and trust status.'
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-setup

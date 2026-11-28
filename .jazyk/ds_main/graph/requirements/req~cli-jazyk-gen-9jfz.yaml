@@ -3,7 +3,7 @@
 id: req:cli-jazyk-gen-9jfz
 statement: Generation derives layout and run commands from prose and decides the medium before the first session. A buildable medium runs its final build after generation completes and reports output or failure. Incomplete or stopped generation skips that build.
 entities:
-- ent:cli
+- ent:cli-generation-and-verification
 - ent:session
 sources:
 - doc: docs/frontends/cli.md

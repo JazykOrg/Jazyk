@@ -3,7 +3,7 @@
 id: req:cli-jazyk-release-hsjv
 statement: Release exits zero on success and two for an invalid stage.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-release

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-init-r94n
 statement: The init MCP and ACP flags accept known comma-separated names or all or none and bypass their checklists. Noninteractive input bypasses checklists.
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-init

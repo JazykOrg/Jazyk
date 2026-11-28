@@ -3,7 +3,7 @@
 id: req:acp-permissions-zem3
 statement: ACP worker permissions allow Jazyk tools and scoped reads while rejecting effects outside project or deliverable, without human interaction.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 - ent:jazyk
 sources:

@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-5sva
+rule: ratification-pending
+severity: info
+subjects:
+- ent:acp-agent-profiles
+message: ent:acp-agent-profiles is derived and no document states it.
+reasoning: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence. These exact source-backed responsibilities preserve existing secondary roles. (from ent:acp-agent, req:acp-agents-cwxd, req:acp-agents-vk8x, req:acp-claude-code-b1h0, req:acp-claude-code-c90c, req:acp-configuration-9zzm, req:acp-agents-44v8, req:acp-claude-code-mz2r)
+prompt:
+  question: 'Should docs/frontends/acp.md state it? "ACP agent profiles: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence."'
+  options:
+  - label: Insert into docs/frontends/acp.md /acp/agents/claude-code
+    edit:
+      doc: docs/frontends/acp.md
+      section: /acp/agents/claude-code
+      old_text: ''
+      new_text: 'ACP agent profiles: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence.'
+  - label: Retract
+    answer: retract
+  freeform: true

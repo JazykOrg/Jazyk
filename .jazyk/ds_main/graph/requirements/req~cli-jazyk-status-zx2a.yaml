@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-zx2a
 statement: Measured session spend includes billed input and output tokens. It splits across resolved goals or across the batch if none were resolved.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

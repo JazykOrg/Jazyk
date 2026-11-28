@@ -3,7 +3,7 @@
 id: req:cli-jazyk-ripple-se1p
 statement: Ripple derives a causality DAG from journal entries, showing generations, opened goals, resolving sessions and their causes and justifications. With no root it reports the last build.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 - ent:build
 - ent:journal
 sources:

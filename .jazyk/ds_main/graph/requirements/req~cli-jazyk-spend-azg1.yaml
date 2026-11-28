@@ -3,7 +3,7 @@
 id: req:cli-jazyk-spend-azg1
 statement: Jazyk spend records externally reported token usage on an MCP session journal entry after the run when usage was not already reported.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-spend

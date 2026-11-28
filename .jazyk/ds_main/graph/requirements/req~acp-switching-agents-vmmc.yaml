@@ -3,7 +3,7 @@
 id: req:acp-switching-agents-vmmc
 statement: A chat agent or model selection affects only the current conversation. Switching waits for current turns to finish or be cancelled and keeps the previous route on failure.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

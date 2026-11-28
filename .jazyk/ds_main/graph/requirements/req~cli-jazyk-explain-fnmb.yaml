@@ -3,7 +3,7 @@
 id: req:cli-jazyk-explain-fnmb
 statement: Explaining a waiting pair reports its score, saturated sides and supporting records. Preview reports that wait without a prompt.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-explain

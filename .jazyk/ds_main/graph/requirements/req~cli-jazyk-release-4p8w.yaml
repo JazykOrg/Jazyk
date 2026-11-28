@@ -3,7 +3,7 @@
 id: req:cli-jazyk-release-4p8w
 statement: Release reports newly approved gated work, stage-ready counts and a next command, or that auto mode had no gated work.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-release

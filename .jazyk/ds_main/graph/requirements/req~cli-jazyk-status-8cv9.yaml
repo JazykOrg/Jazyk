@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-8cv9
 statement: Scoped status JSON returns project and output paths, version, generation, verdict, readiness and gating counts, coverage and the count of entities without interaction evidence, diagnostics, medium, shape, cost, attachment reports and next actions.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

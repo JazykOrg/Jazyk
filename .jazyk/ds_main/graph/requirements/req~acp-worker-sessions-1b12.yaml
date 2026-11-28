@@ -3,7 +3,7 @@
 id: req:acp-worker-sessions-1b12
 statement: The runner translates ACP updates into tool, reasoning, text, usage and goal trace events independent of the agent profile.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

@@ -3,7 +3,7 @@
 id: req:acp-agents-44v8
 statement: The default downstream ACP profile is embedded and launches jazyk agent with file serving enabled. Built-in Claude launches its 0.99.0 adapter with CLAUDECODE cleared and CLAUDE_CODE_THINKING_DISPLAY set to summarized, Codex launches its 2.4.0 adapter, and OpenCode launches opencode acp.
 entities:
-- ent:acp-agent
+- ent:acp-agent-profiles
 - ent:jazyk
 sources:
 - doc: docs/frontends/acp.md

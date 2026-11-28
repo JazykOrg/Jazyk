@@ -3,7 +3,7 @@
 id: req:cli-jazyk-context-5fs0
 statement: CLI context renders the same full target, edge neighbors, loaded-set status and handles as load at the same context budget.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-context

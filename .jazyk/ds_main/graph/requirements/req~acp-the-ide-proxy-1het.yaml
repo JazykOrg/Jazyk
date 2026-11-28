@@ -3,7 +3,7 @@
 id: req:acp-the-ide-proxy-1het
 statement: Outside a project the proxy passes through plus applicable setup and help commands. Init adopts the project for proxy commands immediately and injects Jazyk tools when a subsequent session is created.
 entities:
-- ent:acp-agent
+- ent:acp-ide-proxy
 - ent:session
 - ent:mcp-server
 - ent:jazyk

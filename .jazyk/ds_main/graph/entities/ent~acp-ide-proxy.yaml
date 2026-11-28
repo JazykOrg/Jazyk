@@ -1,0 +1,26 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-ide-proxy
+name: ACP IDE proxy
+definition: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits.
+parent: ent:acp-agent
+provenance:
+  derived:
+    from:
+    - ent:acp-agent
+    - req:acp-claude-transcript-forwarding-caey
+    - req:acp-claude-transcript-forwarding-jjwy
+    - req:acp-claude-transcript-forwarding-t1j4
+    - req:acp-doc-edit-delegation-6z9x
+    - req:acp-doc-edit-delegation-rsd6
+    - req:acp-lsp-and-the-proxy-br4f
+    - req:acp-mirroring-into-ides-gp4x
+    - req:acp-the-ide-proxy-1het
+    - req:acp-the-ide-proxy-j2av
+    - req:acp-the-ide-proxy-p16z
+    - req:acp-the-ide-proxy-t5ns
+    - req:acp-the-ide-proxy-trmq
+    - req:acp-protocol-versions-xsa5
+    - req:acp-claude-transcript-forwarding-w245
+    - req:acp-mirroring-into-ides-7dvg
+    reasoning: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits. These exact source-backed responsibilities preserve existing secondary roles.

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-monitor-mz3z
 statement: Jazyk monitor observes compiler state changes and reports ready goals, claiming guidance and blocking reasons without starting work. Text uses notice blocks; JSON emits one flushed object per notice.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-monitor

@@ -3,7 +3,7 @@
 id: req:acp-registration-rp15
 statement: ACP Paseo install registers the current Jazyk executable in the selected Paseo home, reloads the existing daemon, and verifies provider enablement. jazyk paseo also allows an explicit home.
 entities:
-- ent:acp-agent
+- ent:acp-registration
 - ent:cli
 - ent:jazyk
 sources:

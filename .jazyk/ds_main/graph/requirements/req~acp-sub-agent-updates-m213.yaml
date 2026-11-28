@@ -3,7 +3,7 @@
 id: req:acp-sub-agent-updates-m213
 statement: A sub-agent turn ends with a usage_update containing stop and status/text result, using the defined stop values.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

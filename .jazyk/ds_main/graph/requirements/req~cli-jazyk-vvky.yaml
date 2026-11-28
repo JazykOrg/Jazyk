@@ -3,7 +3,7 @@
 id: req:cli-jazyk-vvky
 statement: The launcher has separate Web, IDEs and Coding agents sections. Web contains Jazyk Web, IDEs lists installed editors, and Coding agents lists installed agent CLIs and ACP clients.
 entities:
-- ent:cli
+- ent:cli-launcher
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk

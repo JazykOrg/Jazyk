@@ -3,7 +3,7 @@
 id: req:acp-switching-agents-dbdz
 statement: The ACP proxy retains one conversation ID. Its standard model picker lists setup, Cloud, available ACP agents and configured endpoint models, reporting agent model IDs as <agent>/<model>.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

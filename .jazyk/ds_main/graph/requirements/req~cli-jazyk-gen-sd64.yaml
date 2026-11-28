@@ -3,7 +3,7 @@
 id: req:cli-jazyk-gen-sd64
 statement: Unscoped gen covers entities with requirements, leaf-first and grouped by components. It skips unchanged facts unless forced and generates dense entities in parts.
 entities:
-- ent:cli
+- ent:cli-generation-and-verification
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-gen

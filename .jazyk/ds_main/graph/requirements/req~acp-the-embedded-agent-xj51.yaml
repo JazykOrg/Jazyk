@@ -3,7 +3,7 @@
 id: req:acp-the-embedded-agent-xj51
 statement: Embedded ACP initialization keeps Jazyk worker MCP serving on stdio. Session creation accepts HTTP MCP server entries.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:mcp-server
 - ent:jazyk
 sources:

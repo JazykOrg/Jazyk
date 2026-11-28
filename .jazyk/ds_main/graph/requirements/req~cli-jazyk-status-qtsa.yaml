@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-qtsa
 statement: Status derives containment depth counts and direct-child fan-out bands from the graph, including the scope root. It buckets fan-out at the soft and hard limits, and nodes over hard correspond to level-shape findings and mandatory abstraction work.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 - ent:entity
 sources:
 - doc: docs/frontends/cli.md

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-context-9g3n
 statement: CLI context accepts node and section targets and can expand named handles before printing.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-context

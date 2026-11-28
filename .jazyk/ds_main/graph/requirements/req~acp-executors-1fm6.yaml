@@ -3,7 +3,7 @@
 id: req:acp-executors-1fm6
 statement: Executor selection takes CLI agent flag, JAZYK_ACP_AGENT, goal-kind override, goal-class override, ACP profile and embedded default in that order.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

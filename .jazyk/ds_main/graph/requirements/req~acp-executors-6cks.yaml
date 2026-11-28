@@ -3,7 +3,7 @@
 id: req:acp-executors-6cks
 statement: When GC becomes ready, it joins an existing session only on the same executor. Other profiles schedule a separate session.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

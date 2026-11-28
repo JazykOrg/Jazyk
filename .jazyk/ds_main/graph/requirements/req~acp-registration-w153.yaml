@@ -3,7 +3,7 @@
 id: req:acp-registration-w153
 statement: Jazyk writes global ACP agent configuration entries for Zed, JetBrains, VS Code and Cursor at their documented keys and paths.
 entities:
-- ent:acp-agent
+- ent:acp-registration
 - ent:cli
 - ent:jazyk
 sources:

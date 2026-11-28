@@ -3,7 +3,7 @@
 id: req:acp-slash-commands-2nyz
 statement: Jazyk advertises ACP slash commands, intercepts matched prompt text before model dispatch, invokes command behavior and streams progress. Other user prompts reach the agent.
 entities:
-- ent:acp-agent
+- ent:acp-chat-commands-and-updates
 - ent:session
 - ent:cli
 - ent:jazyk

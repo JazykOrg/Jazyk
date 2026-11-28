@@ -3,7 +3,7 @@
 id: req:acp-edit-effects-390z
 statement: ACP effects use edit kind, diff content for reconstructed full files or available hunks, graph change markdown, zero-based file locations and the complete _meta.jazyk.effects record.
 entities:
-- ent:acp-agent
+- ent:acp-chat-commands-and-updates
 - ent:session
 - ent:jazyk
 sources:

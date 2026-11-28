@@ -3,7 +3,7 @@
 id: req:cli-jazyk-monitor-2334
 statement: Single-shot monitor waits silently for claimable work, then prints one notice and exits successfully.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-monitor

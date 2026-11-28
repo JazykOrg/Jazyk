@@ -3,7 +3,7 @@
 id: req:acp-the-embedded-agent-2ey4
 statement: Client-injected MCP tools have unique names per session. Collisions refuse session creation before execution; colliding, failed or untrusted discovered servers are skipped with warning.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:mcp-server
 - ent:session
 sources:

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-ripple-kg0d
 statement: Ripple renders journal entries as lines and goals as indented rows with recorded causes and justifications. It reports recomputations alongside the tree, lists parked or failed goals after it, and exits one for unknown roots or empty journals.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 - ent:build
 - ent:journal
 sources:

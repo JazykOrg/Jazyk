@@ -3,7 +3,7 @@
 id: req:acp-session-store-yrd4
 statement: Load restores stable proxy conversation ID, chat choice and available transcript. The proxy creates a distinct downstream session and carries completed history on the next human prompt. A missing transcript starts fresh with a note.
 entities:
-- ent:acp-agent
+- ent:acp-conversation-replay-and
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

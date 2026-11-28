@@ -3,7 +3,7 @@
 id: req:acp-slash-commands-kssh
 statement: ACP build tool rows use namespaced IDs, action-oriented titles, raw arguments and completed result or rule failure updates.
 entities:
-- ent:acp-agent
+- ent:acp-chat-commands-and-updates
 - ent:session
 - ent:build
 sources:

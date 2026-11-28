@@ -3,7 +3,7 @@
 id: req:cli-jazyk-setup-fw4s
 statement: The agents-md setup action refreshes Jazyk’s AGENTS section and imports in CLAUDE and GEMINI docs. Removing it deletes the managed blocks, and the agents setting prevents recreation.
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-setup

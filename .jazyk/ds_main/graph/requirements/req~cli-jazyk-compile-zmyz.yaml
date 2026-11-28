@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-zmyz
 statement: Quiet compile prints only board summary, GC burst notices and verdict. Record mode writes per-batch graph snapshots for replay extracts.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

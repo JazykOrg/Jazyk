@@ -1,0 +1,18 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-agent-profiles
+name: ACP agent profiles
+definition: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence.
+parent: ent:acp-agent
+provenance:
+  derived:
+    from:
+    - ent:acp-agent
+    - req:acp-agents-cwxd
+    - req:acp-agents-vk8x
+    - req:acp-claude-code-b1h0
+    - req:acp-claude-code-c90c
+    - req:acp-configuration-9zzm
+    - req:acp-agents-44v8
+    - req:acp-claude-code-mz2r
+    reasoning: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence. These exact source-backed responsibilities preserve existing secondary roles.

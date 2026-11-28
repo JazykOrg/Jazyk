@@ -3,7 +3,7 @@
 id: req:acp-sub-agent-updates-a6nr
 statement: Sub-agent updates travel through the root session with id, parentId, depth, title, task and write metadata, including updates from user-started turns between root prompts.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

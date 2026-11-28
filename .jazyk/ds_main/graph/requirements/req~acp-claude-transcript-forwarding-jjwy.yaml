@@ -3,7 +3,7 @@
 id: req:acp-claude-transcript-forwarding-jjwy
 statement: For each downstream Claude session/new the IDE proxy defaults forwardSubagentText to true when absent and preserves explicit values and other Claude options. Negotiated adapter capabilities can independently emit tagged live updates.
 entities:
-- ent:acp-agent
+- ent:acp-ide-proxy
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/the-embedded-agent/claude-transcript-forwarding

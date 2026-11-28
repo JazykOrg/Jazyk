@@ -3,7 +3,7 @@
 id: req:cli-jazyk-setup-4cg1
 statement: '`--remove` removes named setup rows without a checklist. The all selector excludes AGENTS and trust, which require explicit names.'
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-setup

@@ -3,7 +3,7 @@
 id: req:acp-agents-vk8x
 statement: A named ACP profile launches from the first matching nonempty command table, project before global, or the same-named built-in when no such table exists. A command-less table only supplies max_sessions, and a name without any matching launch is refused. Jazyk init and jazyk acp report the settings file shadowing a built-in launch.
 entities:
-- ent:acp-agent
+- ent:acp-agent-profiles
 - ent:jazyk
 sources:
 - doc: docs/frontends/acp.md

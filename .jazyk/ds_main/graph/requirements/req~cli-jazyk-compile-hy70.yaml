@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-hy70
 statement: The sessions flag caps started sessions and reports incomplete when work remains. A value of zero derives the board, parks ready work and makes no model call. Invalid values produce usage errors.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

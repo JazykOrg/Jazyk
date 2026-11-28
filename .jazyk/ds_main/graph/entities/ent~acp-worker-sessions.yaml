@@ -1,0 +1,26 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-worker-sessions
+name: ACP worker sessions
+definition: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.
+parent: ent:acp-agent
+provenance:
+  derived:
+    from:
+    - ent:acp-agent
+    - req:acp-executors-1fm6
+    - req:acp-executors-77r5
+    - req:acp-executors-qnpq
+    - req:acp-executors-zyft
+    - req:acp-worker-sessions-1b12
+    - req:acp-worker-sessions-8bc0
+    - req:acp-worker-sessions-9gn2
+    - req:acp-worker-sessions-bn6z
+    - req:acp-worker-sessions-fj5m
+    - req:acp-worker-sessions-gkyd
+    - req:acp-worker-sessions-p028
+    - req:acp-permissions-zem3
+    - req:acp-sessions-151e
+    - req:acp-executors-6cks
+    - req:acp-executors-jptj
+    reasoning: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery. These exact source-backed responsibilities preserve existing secondary roles.

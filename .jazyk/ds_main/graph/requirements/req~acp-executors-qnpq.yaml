@@ -3,7 +3,7 @@
 id: req:acp-executors-qnpq
 statement: Per-goal executor overrides apply to goal work only. Chat, answer and follow sessions use the ACP agent profile.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

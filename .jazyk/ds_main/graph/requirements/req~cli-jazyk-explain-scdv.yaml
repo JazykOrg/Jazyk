@@ -3,7 +3,7 @@
 id: req:cli-jazyk-explain-scdv
 statement: Explain without a target lists the full board ordered ready, waiting, blocked, parked and failed. Unknown references exit one.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-explain

@@ -3,7 +3,7 @@
 id: req:acp-slash-commands-fsd5
 statement: ACP graph commands require a set. A single set is automatic and compile can process dirty sets; other ambiguous multisets get a scoped CLI command to select one. Graph commands never target the shared Jazyk directory.
 entities:
-- ent:acp-agent
+- ent:acp-chat-commands-and-updates
 - ent:document-set
 - ent:cli
 sources:

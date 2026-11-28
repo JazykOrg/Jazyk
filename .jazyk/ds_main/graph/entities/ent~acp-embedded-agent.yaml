@@ -1,0 +1,26 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:acp-embedded-agent
+name: ACP embedded agent
+definition: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.
+parent: ent:acp-agent
+provenance:
+  derived:
+    from:
+    - ent:acp-agent
+    - req:acp-choosing-a-model-3pvb
+    - req:acp-choosing-a-model-c9fj
+    - req:acp-sub-agent-updates-a6nr
+    - req:acp-sub-agent-updates-hs6m
+    - req:acp-sub-agent-updates-m213
+    - req:acp-sub-agent-updates-mzy1
+    - req:acp-sub-agent-updates-pp6s
+    - req:acp-the-embedded-agent-2ey4
+    - req:acp-the-embedded-agent-74x6
+    - req:acp-the-embedded-agent-nfqc
+    - req:acp-the-embedded-agent-rj74
+    - req:acp-the-embedded-agent-s4rf
+    - req:acp-the-embedded-agent-s5dz
+    - req:acp-the-embedded-agent-xj51
+    - req:acp-the-embedded-agent-y7wy
+    reasoning: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates. These exact source-backed responsibilities preserve existing secondary roles.

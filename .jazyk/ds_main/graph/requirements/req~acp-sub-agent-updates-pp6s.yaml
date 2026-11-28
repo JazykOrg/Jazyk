@@ -3,7 +3,7 @@
 id: req:acp-sub-agent-updates-pp6s
 statement: A sub-agent turn starts with its prompt in a user_message_chunk marked with the started turn metadata.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

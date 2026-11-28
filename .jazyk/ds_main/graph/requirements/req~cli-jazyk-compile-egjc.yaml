@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-egjc
 statement: CLI compile reports converged when mandatory work and checks pass, or incomplete with pending and failed counts. Both include blocked and optional counts.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

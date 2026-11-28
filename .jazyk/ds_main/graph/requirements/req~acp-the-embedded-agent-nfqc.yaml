@@ -3,7 +3,7 @@
 id: req:acp-the-embedded-agent-nfqc
 statement: Session close releases embedded ACP and MCP clients while respecting MCP work finish and discard rules.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:mcp-server
 - ent:session
 sources:

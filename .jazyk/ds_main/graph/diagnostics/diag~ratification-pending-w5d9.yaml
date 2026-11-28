@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-w5d9
+rule: ratification-pending
+severity: info
+subjects:
+- ent:acp-worker-sessions
+message: ent:acp-worker-sessions is derived and no document states it.
+reasoning: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery. These exact source-backed responsibilities preserve existing secondary roles. (from ent:acp-agent, req:acp-executors-1fm6, req:acp-executors-77r5, req:acp-executors-qnpq, req:acp-executors-zyft, req:acp-worker-sessions-1b12, req:acp-worker-sessions-8bc0, req:acp-worker-sessions-9gn2, req:acp-worker-sessions-bn6z, req:acp-worker-sessions-fj5m, req:acp-worker-sessions-gkyd, req:acp-worker-sessions-p028, req:acp-permissions-zem3, req:acp-sessions-151e, req:acp-executors-6cks, req:acp-executors-jptj)
+prompt:
+  question: 'Should docs/frontends/acp.md state it? "ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery."'
+  options:
+  - label: Insert into docs/frontends/acp.md /acp/worker-sessions
+    edit:
+      doc: docs/frontends/acp.md
+      section: /acp/worker-sessions
+      old_text: ''
+      new_text: 'ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.'
+  - label: Retract
+    answer: retract
+  freeform: true

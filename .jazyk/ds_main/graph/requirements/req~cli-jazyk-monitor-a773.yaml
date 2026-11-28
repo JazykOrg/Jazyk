@@ -3,7 +3,7 @@
 id: req:cli-jazyk-monitor-a773
 statement: Streaming monitor remains active until stopped and delivers notices for an external agent to act on over MCP.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-monitor

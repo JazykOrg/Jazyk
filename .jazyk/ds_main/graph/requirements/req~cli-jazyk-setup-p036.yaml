@@ -3,7 +3,7 @@
 id: req:cli-jazyk-setup-p036
 statement: Removing a setup entry preserves unrelated data, removes empty managed files and project folders, and removes Claude Code approval with its entry. IDE agent registration is global; its client extension remains.
 entities:
-- ent:cli
+- ent:cli-project-setup
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-setup

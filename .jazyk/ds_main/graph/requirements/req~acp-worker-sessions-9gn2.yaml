@@ -3,7 +3,7 @@
 id: req:acp-worker-sessions-9gn2
 statement: ACP idle timeout defaults to 1800 seconds and also bounds initialize, session creation and close. Cancellation first resolves pending permissions, fences late calls, and preserves staged work for recovery after a lost attachment expires.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

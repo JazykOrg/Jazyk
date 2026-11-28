@@ -3,7 +3,7 @@
 id: req:acp-worker-sessions-bn6z
 statement: The runner reminds an unfinished ACP worker once in the same session when its prompt ends normally and the watchdog did not fire. A second prose ending fails the session.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

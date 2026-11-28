@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-j2gx
 statement: Jazyk status takes no positional arguments and reads without writing. Its last text line names the project log directory.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

@@ -3,7 +3,7 @@
 id: req:acp-worker-sessions-p028
 statement: The ACP runner chooses transport once using initialize capabilities when JAZYK_ACP_MCP is unset or auto, with stdio fallback. Explicit stdio or HTTP pins the run. An HTTP worker gets a loopback server on an ephemeral port with a per-session bearer token, stopped when the session closes.
 entities:
-- ent:acp-agent
+- ent:acp-worker-sessions
 - ent:mcp-server
 - ent:session
 - ent:jazyk

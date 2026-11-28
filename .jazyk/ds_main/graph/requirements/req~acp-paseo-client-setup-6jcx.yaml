@@ -3,7 +3,7 @@
 id: req:acp-paseo-client-setup-6jcx
 statement: The Paseo launcher choice registers an ACP provider and reloads the configured existing daemon, without launching Paseo Desktop or another daemon. Select Jazyk from the existing client.
 entities:
-- ent:acp-agent
+- ent:acp-registration
 - ent:cli
 - ent:jazyk
 sources:

@@ -3,7 +3,7 @@
 id: req:cli-jazyk-release-vvbq
 statement: CLI release approves current compile or generation work, both when no stage is supplied, without executing it. The attached worker can wake on approval.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-release

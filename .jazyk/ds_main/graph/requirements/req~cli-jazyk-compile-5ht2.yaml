@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-5ht2
 statement: CLI compile exits zero for convergence including blocked or optional advice, one for incomplete and two for a usage error.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-compile

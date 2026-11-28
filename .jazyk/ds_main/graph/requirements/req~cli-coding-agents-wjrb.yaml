@@ -3,7 +3,7 @@
 id: req:cli-coding-agents-wjrb
 statement: Coding agent setup writes the tool-specific MCP configuration for Claude Code, Codex, Gemini CLI, OpenCode, Pi and Factory Droid, plus Claude Code approval.
 entities:
-- ent:cli
+- ent:cli-launcher
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/coding-agents

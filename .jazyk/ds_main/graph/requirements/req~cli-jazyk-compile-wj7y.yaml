@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-wj7y
 statement: Default CLI trace includes session lifecycle, condensed calls and results, reported reasoning, resolved or failed goals and endpoint retry or capability errors.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 - ent:session
 - ent:session-trace
 sources:

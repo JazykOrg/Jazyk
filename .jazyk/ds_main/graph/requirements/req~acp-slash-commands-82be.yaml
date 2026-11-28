@@ -3,7 +3,7 @@
 id: req:acp-slash-commands-82be
 statement: ACP build commands stream batch and session narration as message chunks and model reasoning as thought chunks.
 entities:
-- ent:acp-agent
+- ent:acp-chat-commands-and-updates
 - ent:session
 - ent:build
 sources:

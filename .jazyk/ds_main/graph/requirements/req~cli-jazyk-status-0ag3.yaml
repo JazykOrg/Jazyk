@@ -3,7 +3,7 @@
 id: req:cli-jazyk-status-0ag3
 statement: Scoped status reports the selected store, build and derived board. Outside a project it warns on stderr and reads the ad hoc store from the working directory.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-status

@@ -3,7 +3,7 @@
 id: req:acp-sub-agent-updates-mzy1
 statement: Root _session/steering addresses a sub-agent by agentId. Text injects into a running turn or starts an idle turn and returns its identity, subject to limits.
 entities:
-- ent:acp-agent
+- ent:acp-embedded-agent
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

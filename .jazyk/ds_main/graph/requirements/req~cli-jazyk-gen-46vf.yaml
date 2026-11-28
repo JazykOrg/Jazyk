@@ -3,7 +3,7 @@
 id: req:cli-jazyk-gen-46vf
 statement: CLI gen develops implementation and tests together using the agent’s chosen order and existing bindings, writes within selected deliverable sources and records a ledger manifest.
 entities:
-- ent:cli
+- ent:cli-generation-and-verification
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-gen

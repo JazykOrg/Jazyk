@@ -3,7 +3,7 @@
 id: req:acp-native-chat-sign-in-pt3c
 statement: The existing chat uses the newly saved provider on its next message, and expired grants trigger browser sign-in. Explicit chat configuration can use an endpoint without Cloud authorization; compiler endpoints do not configure chat.
 entities:
-- ent:acp-agent
+- ent:acp-chat-provider-setup
 - ent:session
 sources:
 - doc: docs/frontends/acp.md

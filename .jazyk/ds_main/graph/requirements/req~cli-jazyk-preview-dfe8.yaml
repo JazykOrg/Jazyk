@@ -3,7 +3,7 @@
 id: req:cli-jazyk-preview-dfe8
 statement: Human-blocked answer and ratify goals produce answer instructions instead of a prompt. Preview exits zero for rendered prompts and one for no prompt, printing the reason.
 entities:
-- ent:cli
+- ent:cli-graph-inspection
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-preview

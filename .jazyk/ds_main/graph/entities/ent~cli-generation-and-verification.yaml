@@ -1,0 +1,20 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:cli-generation-and-verification
+name: CLI generation and verification
+definition: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status.
+parent: ent:cli
+provenance:
+  derived:
+    from:
+    - ent:cli
+    - req:cli-jazyk-gen-46vf
+    - req:cli-jazyk-gen-9jfz
+    - req:cli-jazyk-gen-jm0n
+    - req:cli-jazyk-gen-nzxt
+    - req:cli-jazyk-gen-sd64
+    - req:cli-jazyk-test-5e9x
+    - req:cli-jazyk-test-h6a9
+    - req:cli-jazyk-test-kty5
+    - req:cli-jazyk-test-vvwt
+    reasoning: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status. These exact source-backed responsibilities preserve existing secondary roles.

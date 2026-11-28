@@ -3853,3 +3853,7 @@ Recorded 18 post-cli-promotions judgments against 21 exact requirements. Verifie
 ### Generation 1555
 
 Recorded 6 post-preview-promotions judgments against 7 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.30 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1557
+
+Published both caps in one ready native package. CLI retained 46 of 159 lead requirements. ACP agent retained 168 of 252 lead requirements. Moved 197 lead roles into 14 documented children while preserving statement, source, criteria, and ordered secondary roles. The open journal used 3,255,620,323 bytes. Native cleanup restored 205 detached reference mentions to their exact authored state. The derived definitions await ratification, and newly opened judgments remain to review.

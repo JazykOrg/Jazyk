@@ -3,7 +3,7 @@
 id: req:cli-jazyk-compile-xh40
 statement: The compile terminal output starts with the board summary, including counts by goal kind and the number of blocked goals.
 entities:
-- ent:cli
+- ent:cli-compilation-and-release
 - ent:build
 sources:
 - doc: docs/frontends/cli.md

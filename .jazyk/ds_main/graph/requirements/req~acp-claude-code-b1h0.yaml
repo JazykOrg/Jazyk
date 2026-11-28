@@ -3,7 +3,7 @@
 id: req:acp-claude-code-b1h0
 statement: Clear inherited CLAUDECODE when launching the Claude adapter from a nested session. Custom profiles use the env subtable to configure this value.
 entities:
-- ent:acp-agent
+- ent:acp-agent-profiles
 sources:
 - doc: docs/frontends/acp.md
   section: /acp/agents/claude-code

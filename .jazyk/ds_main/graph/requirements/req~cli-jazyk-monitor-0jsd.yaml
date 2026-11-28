@@ -3,7 +3,7 @@
 id: req:cli-jazyk-monitor-0jsd
 statement: Monitor text shows at most five ready and three blocked goals, prioritizes human blockers before release gating and counts remaining rows. JSON carries every goal.
 entities:
-- ent:cli
+- ent:cli-status-and-spend
 sources:
 - doc: docs/frontends/cli.md
   section: /cli/commands/jazyk-monitor

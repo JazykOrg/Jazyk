@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-workflows-validation-1922~req:benchmark-v2ff
+verdict: consistent
+statements:
+  req:agent-workflows-validation-1922: 519c69098e5732d2
+  req:benchmark-v2ff: 6bf25710bb7aa6c1

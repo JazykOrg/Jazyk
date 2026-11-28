@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-snippets-from-a-real-trrk~req:benchmark-v2ff
+verdict: consistent
+statements:
+  req:benchmark-snippets-from-a-real-trrk: c4460bec9261937b
+  req:benchmark-v2ff: 6bf25710bb7aa6c1

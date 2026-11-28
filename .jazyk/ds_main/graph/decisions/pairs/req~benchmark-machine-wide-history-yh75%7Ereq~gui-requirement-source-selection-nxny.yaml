@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:benchmark-machine-wide-history-yh75~req:gui-requirement-source-selection-nxny
+verdict: consistent
+statements:
+  req:benchmark-machine-wide-history-yh75: 6b4e418473b1a346
+  req:gui-requirement-source-selection-nxny: 05eebcaab2e6b7cc

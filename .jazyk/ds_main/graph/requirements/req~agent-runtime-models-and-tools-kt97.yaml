@@ -3,7 +3,7 @@
 id: req:agent-runtime-models-and-tools-kt97
 statement: Execute tool calls in reply order. A failed call skips subsequent writes with a notice, but later read-only calls and independent goal outcomes still run. Skips do not count as tool errors.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/models-and-tools

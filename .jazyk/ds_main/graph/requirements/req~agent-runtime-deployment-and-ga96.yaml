@@ -3,7 +3,7 @@
 id: req:agent-runtime-deployment-and-ga96
 statement: User Stop is terminal and wins over reclaim. Suspension preserves original limits, deadlines, billing and consumed inputs. Recover streamed prefix from events after the saved cursor without duplication.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/deployment-and-stop

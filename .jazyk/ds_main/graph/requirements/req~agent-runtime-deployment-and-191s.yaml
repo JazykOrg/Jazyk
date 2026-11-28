@@ -3,7 +3,7 @@
 id: req:agent-runtime-deployment-and-191s
 statement: First upgrade lets legacy runs without checkpoints finish; incompatible upgrades or rollbacks wait for affected runs. Graph migration and archival do not recover an execution.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/deployment-and-stop

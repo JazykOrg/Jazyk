@@ -3,7 +3,7 @@
 id: req:agent-runtime-execution-0385
 statement: Session and host boundaries are asynchronous while deterministic compiler work is synchronous. A native wrapper can block on the owner thread; browser yields for JS promises without blocking the same worker.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 - ent:compiler
 - ent:session
 sources:

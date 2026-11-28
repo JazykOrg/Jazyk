@@ -3,7 +3,7 @@
 id: req:subagents-8ebr
 statement: A Jazyk sub-agent runs its own conversation on its parent’s task alongside the parent, delivers its final reply to the parent and can have children within limits.
 entities:
-- ent:acp-agent
+- ent:sub-agents
 - ent:jazyk
 sources:
 - doc: docs/frontends/subagents.md

@@ -3,7 +3,7 @@
 id: req:agent-runtime-sub-agents-p44g
 statement: The runtime owns conversation sub-agent tools, tree, scope, limits and result delivery. The host schedules turns on native threads or browser and hosted async tasks.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/sub-agents

@@ -3,7 +3,7 @@
 id: req:agent-runtime-checkpoints-n8ne
 statement: Do not serialize locks, futures, credentials or thread scopes. Restore handles under a valid lease and recorded revision, resume active batch before new work, and use completed receipts to prevent repeated parent execution.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/checkpoints

@@ -3,7 +3,7 @@
 id: req:agent-runtime-deployment-and-zfd4
 statement: Replay retained chat events before closing with partial text once in its original position. Discard only stopped execution’s open batches, preserve earlier commits and others’ work, and discard own open state even after checkpoint error.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/deployment-and-stop

@@ -3,7 +3,7 @@
 id: req:agent-runtime-checkpoints-8tjd
 statement: Save exact model request before admission and reuse identity/body on restoration without adding a round. New prompt/catalog affects only new inference; dispatch still uses restored authorization. Transition-local requests and responses expire after insertion in history.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/checkpoints

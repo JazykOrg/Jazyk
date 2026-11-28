@@ -3,7 +3,7 @@
 id: req:agent-runtime-models-and-tools-qpdz
 statement: Native SSE streams text and reasoning before executing any tools. Run tools only once the response is complete. Persist the published prefix in the receipt to avoid duplication; compaction emits no user-facing deltas.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/models-and-tools

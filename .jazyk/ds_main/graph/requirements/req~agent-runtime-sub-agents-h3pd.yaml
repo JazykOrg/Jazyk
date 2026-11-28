@@ -3,7 +3,7 @@
 id: req:agent-runtime-sub-agents-h3pd
 statement: Sub-agent tool calls are handled by the runtime before MCP dispatch and use ordinary receipts. Spawn and messaging start turns immediately alongside the parent.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/sub-agents

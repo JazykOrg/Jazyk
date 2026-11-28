@@ -3,7 +3,7 @@
 id: req:agent-workflows-main-prompt-1cqe
 statement: Treat prose as intent and code as evidence. Keep repairs within requirements and update docs before an authorized behavior change. Do not invent intent.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/main-prompt

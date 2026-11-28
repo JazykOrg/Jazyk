@@ -3,7 +3,7 @@
 id: req:agent-workflows-validation-z86d
 statement: Validate exact-body skill discovery without a graph and over multiple sets, reader modes and active batches. Verify skill references resolve and workflow and capability limits remain enforced.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/validation

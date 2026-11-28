@@ -3,7 +3,7 @@
 id: req:agent-runtime-compaction-dc0a
 statement: Summarization is runtime control. Preserve actual task and accepted steering. Save summary and continuation before inference; prior tool outcomes and gates remain authoritative and must not replay from compaction.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/compaction

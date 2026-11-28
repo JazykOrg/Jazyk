@@ -3,7 +3,7 @@
 id: req:agent-runtime-compaction-xrth
 statement: Summaries preserve precise IDs, roots, hashes and evidence, distinguish facts and hypotheses, and require fresh reads for missing package detail. Do not reconstruct selectors.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/compaction

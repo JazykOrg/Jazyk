@@ -1,0 +1,10 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:sub-agents
+name: Sub-agents
+definition: A Jazyk sub-agent runs its own conversation beside its parent and delivers its final reply back to the parent.
+parent: ent:embedded-agent-runtime
+mentions:
+- doc: docs/frontends/subagents.md
+  section: /sub-agents
+  quote: Jazyk's own agents can start sub-agents. A sub-agent is another agent run with its own conversation. It works on a task its parent gives it, beside its parent, and its final reply is delivered back to the parent.

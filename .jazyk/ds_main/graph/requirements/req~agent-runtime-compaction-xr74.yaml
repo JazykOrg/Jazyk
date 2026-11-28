@@ -3,7 +3,7 @@
 id: req:agent-runtime-compaction-xr74
 statement: Invoke upstream GDK compaction only at valid boundaries. Replace history, summary, usage and accounting in one transition while retaining pending tool pairs and provider metadata.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/compaction

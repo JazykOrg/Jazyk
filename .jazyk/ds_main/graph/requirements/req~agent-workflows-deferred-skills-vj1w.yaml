@@ -3,7 +3,7 @@
 id: req:agent-workflows-deferred-skills-vj1w
 statement: Skill availability does not grant tool access or authorization. User, account and project skills retain read_skill and cannot override a built-in name or policy.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/deferred-skills

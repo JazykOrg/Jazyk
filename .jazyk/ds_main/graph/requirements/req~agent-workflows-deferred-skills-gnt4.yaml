@@ -3,7 +3,7 @@
 id: req:agent-workflows-deferred-skills-gnt4
 statement: Built-in workflow Markdown skills are embedded with frontmatter capability metadata. The main prompt provides routing and the adjacent JSON defines tool descriptions.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/deferred-skills

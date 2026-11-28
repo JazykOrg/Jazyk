@@ -1,0 +1,5 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:embedded-agent-runtime
+name: Embedded agent runtime
+definition: The embedded agent runtime shares Goose GDK inference, tool execution, and compaction across native CLI, bundled ACP, hosted, and browser sessions.

@@ -3,7 +3,7 @@
 id: req:agent-workflows-requests-and-maw0
 statement: Use edit-documentation for scoped version-checked doc edits without implicit compilation. Use change-code for requirements-bound repairs and verification. Authorized behavior changes start with prose, then reconcile, implement and verify.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 - ent:documentation
 sources:
 - doc: docs/frontends/agent-workflows.md

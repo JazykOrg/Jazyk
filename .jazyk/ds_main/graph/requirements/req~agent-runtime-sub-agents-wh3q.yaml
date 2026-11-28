@@ -3,7 +3,7 @@
 id: req:agent-runtime-sub-agents-wh3q
 statement: Sub-agent cancellation tokens descend from the run and span passes. Stop, error and round budget cancel it and append cancellation results after pairing the interrupted turn.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/sub-agents

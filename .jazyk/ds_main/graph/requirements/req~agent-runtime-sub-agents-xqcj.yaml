@@ -3,7 +3,7 @@
 id: req:agent-runtime-sub-agents-xqcj
 statement: One SubagentOperation runs for the whole parent turn and after inference. At the reply boundary it waits for and appends results until requested children report.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/sub-agents

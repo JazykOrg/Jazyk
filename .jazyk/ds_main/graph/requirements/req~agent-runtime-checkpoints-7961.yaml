@@ -3,7 +3,7 @@
 id: req:agent-runtime-checkpoints-7961
 statement: Operation set gdk-3 requires the complete owned generation contract; gdk-4 adds child turn frames. Current engines write gdk-4 and resume gdk-3. Unrecorded child turns report failure. Incompatible upgrade or rollback waits for existing jobs; capsules are preserved.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 - ent:generation
 sources:
 - doc: docs/compiler/agent-runtime.md

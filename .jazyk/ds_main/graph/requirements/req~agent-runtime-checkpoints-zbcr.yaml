@@ -3,7 +3,7 @@
 id: req:agent-runtime-checkpoints-zbcr
 statement: A checkpoint failure stops new work. Debug pruning preserves active recovery. Capsule state stays tenant-protected and contains no provider keys.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/checkpoints

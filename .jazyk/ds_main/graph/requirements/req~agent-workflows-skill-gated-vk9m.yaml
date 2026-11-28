@@ -3,7 +3,7 @@
 id: req:agent-workflows-skill-gated-vk9m
 statement: Skill frontmatter names its tools. Reading a skill lists them for the conversation and returns unlocked names with refresh guidance. The catalog shows each skill’s tools and signals list changes; the embedded agent refreshes before each request.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/skill-gated-tools

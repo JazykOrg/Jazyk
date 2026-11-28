@@ -3,7 +3,7 @@
 id: req:agent-runtime-sub-agents-615t
 statement: Hosted capsules retain per-child frames, opening records and completion results. Resume children still owed and report a missing record as failed. Interruption stops at durable boundaries without cancelling token or clearing obligations.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/sub-agents

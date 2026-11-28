@@ -3,7 +3,7 @@
 id: req:agent-runtime-checkpoints-gm1z
 statement: Use remote idempotency or query receipts; pause uncertain effects rather than blindly replay. Save task operation key before submit, then preserve run ID, deadline and results. Deploy recovery waits for the original run; Stop cancels it.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/checkpoints

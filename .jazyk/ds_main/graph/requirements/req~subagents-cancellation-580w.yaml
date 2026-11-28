@@ -3,7 +3,7 @@
 id: req:subagents-cancellation-580w
 statement: Deleting a conversation first stops running descendants, then removes the tree and transcripts. If the parent still awaits a deleted turn, it gets failure.
 entities:
-- ent:acp-agent
+- ent:sub-agents
 sources:
 - doc: docs/frontends/subagents.md
   section: /sub-agents/cancellation

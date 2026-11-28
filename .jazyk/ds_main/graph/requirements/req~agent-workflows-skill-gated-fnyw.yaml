@@ -3,7 +3,7 @@
 id: req:agent-workflows-skill-gated-fnyw
 statement: Unlock task tools together, run_tests with verification, and graph mutations with edit_graph and edit_fact.
 entities:
-- ent:acp-agent
+- ent:conversational-policy
 sources:
 - doc: docs/frontends/agent-workflows.md
   section: /agent-workflows/skill-gated-tools

@@ -3,7 +3,7 @@
 id: req:agent-runtime-checkpoints-kb7n
 statement: Checkpoint logical job, command, inputs, conversation, GDK and operation state, current batch, continuation, responses, tool intentions and receipts, staged MCP, loaded handles, goal outcomes, usage, budgets, revision and cursor.
 entities:
-- ent:acp-agent
+- ent:execution-checkpoint
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/checkpoints

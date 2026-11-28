@@ -3,7 +3,7 @@
 id: req:agent-runtime-execution-rta2
 statement: Run tools on the workspace owner thread within its virtual filesystem scope. Reject missing or mismatched hosted scope and isolate concurrent projects.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/execution

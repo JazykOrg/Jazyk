@@ -3,7 +3,7 @@
 id: req:agent-runtime-sub-agents-2c4q
 statement: Person-started turns are not requested by the parent, and results arrive as attributed steering or saved idle input.
 entities:
-- ent:acp-agent
+- ent:embedded-agent-runtime
 sources:
 - doc: docs/compiler/agent-runtime.md
   section: /embedded-agent-runtime/sub-agents

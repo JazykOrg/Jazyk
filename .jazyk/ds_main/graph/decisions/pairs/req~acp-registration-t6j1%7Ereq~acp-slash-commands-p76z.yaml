@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-registration-t6j1~req:acp-slash-commands-p76z
+verdict: consistent
+statements:
+  req:acp-registration-t6j1: 63c042995eb4fb6f
+  req:acp-slash-commands-p76z: 8c982fe460ab566c

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:agent-runtime-checkpoints-8tjd~req:agent-runtime-checkpoints-n8ne
+verdict: consistent
+statements:
+  req:agent-runtime-checkpoints-8tjd: 7f45ccddef838461
+  req:agent-runtime-checkpoints-n8ne: d4ea4d6e74ff3dad

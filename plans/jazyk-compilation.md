@@ -3889,3 +3889,7 @@ Recorded 58 post-cli-acp-split-last judgments against 71 exact requirements. Ver
 ### Generation 1568
 
 Corrected 98 lead roles attributed to ACP. The shared Embedded agent runtime serves CLI, bundled ACP, browser, and hosted work. Its execution checkpoints and sub-agent facility have their own exact source evidence. The conversational policy applies across the four agent surfaces named in the source and remains separate from engine-owned Workflow jobs. The runtime and policy are independent graph subjects. Native edits retained every source and criterion and every existing secondary role. Four explicitly ACP-facing statements keep ACP as a secondary role. The lead count fell from 168 to 70, below the mandatory threshold of 80. 94 detached projected mentions were removed from ACP with the native graph tool.
+
+### Generation 1569
+
+Recorded 56 shared-agent-pair-one judgments against 71 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 18.93 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

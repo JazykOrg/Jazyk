@@ -4033,3 +4033,7 @@ Recorded 51 mcp-audited-tail judgments against 78 exact requirements. Verified t
 ### Generation 1610
 
 Recorded 15 mcp-audited-tail judgments against 21 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.65 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1611
+
+Verified the current memberships, exact quotes, and separately scoped MCP roles. Retained the distinct semantic roles and the newer tool-reference clarifications, and added one direct MCP Server reference without changing the existing roles. The checkpoint took 17.36 s and changed only the verified review and reference records.

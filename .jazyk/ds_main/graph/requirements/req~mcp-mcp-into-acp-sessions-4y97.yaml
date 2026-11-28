@@ -5,6 +5,7 @@ statement: Jazyk supplies each ACP worker with one MCP server configured for its
 entities:
 - ent:mcp-transport
 - ent:jazyk
+- ent:mcp-server
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/mcp-into-acp-sessions

@@ -3,7 +3,7 @@
 id: req:review-entity-hints-t6pe
 statement: Show composition parts needing parent or edge attention. A parent under the stated whole already satisfies the composition. Show direction to reveal reversed edges.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/hints

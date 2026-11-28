@@ -3,7 +3,7 @@
 id: req:conform-instance-what-the-model-fd0f
 statement: Conformance prompt loads the active skill and full instance/type. Compare value types and mandatory links without inventing evidence or editing the type. File reasoned disagreements and close lapsed findings.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/what-the-model-sees

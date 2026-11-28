@@ -3,7 +3,7 @@
 id: req:conform-instance-hints-gds8
 statement: Conformance hints show type change, declared and inherited attributes, relationships and cardinalities, instance values and links, existing findings, sibling instances and tools.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/hints

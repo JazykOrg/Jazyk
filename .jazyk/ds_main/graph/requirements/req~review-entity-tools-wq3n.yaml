@@ -3,7 +3,7 @@
 id: req:review-entity-tools-wq3n
 statement: Merge requirements preserves every source and redirects its absorbed ID. Read authored views and diagram suppressions through the common tools.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/tools

@@ -3,7 +3,7 @@
 id: req:abstract-entity-gate-cjb1
 statement: Create contained sub-entities with derived provenance naming the target and moved facts, reasoning and a definition in the target scope. Each new child carries relevant detail; withdraw an empty provisional child by dissolving it.
 entities:
-- ent:entity
+- ent:entity-abstraction
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate

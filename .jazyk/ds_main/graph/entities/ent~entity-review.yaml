@@ -1,0 +1,35 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:entity-review
+name: Entity Review
+definition: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles.
+parent: ent:entity
+provenance:
+  derived:
+    from:
+    - ent:entity
+    - req:review-entity-created-when-8ehw
+    - req:review-entity-created-when-nch5
+    - req:review-entity-created-when-q54n
+    - req:review-entity-dpqe
+    - req:review-entity-gate-27ty
+    - req:review-entity-gate-5edh
+    - req:review-entity-gate-9rc4
+    - req:review-entity-gate-mns9
+    - req:review-entity-gate-tmx9
+    - req:review-entity-gate-xkrb
+    - req:review-entity-gate-yk8m
+    - req:review-entity-hints-2r2c
+    - req:review-entity-hints-5dy0
+    - req:review-entity-hints-t6pe
+    - req:review-entity-hints-x1r5
+    - req:review-entity-jvje
+    - req:review-entity-readiness-4y22
+    - req:review-entity-readiness-nzk4
+    - req:review-entity-tools-g9by
+    - req:review-entity-tools-htea
+    - req:review-entity-tools-kg0d
+    - req:review-entity-tools-wq3n
+    - req:review-entity-what-the-model-gtzg
+    - req:review-entity-what-the-model-tmc7
+    reasoning: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles. The exact Entity-led statements cite its authored contract, and each move preserves existing secondary roles.

@@ -3,7 +3,7 @@
 id: req:conform-instance-gate-72c0
 statement: Use conforms, missing or nonconformant. Match attribute names case-insensitively; nonconformance needs a repair or open diagnostic. Resolve obsolete findings or carry a nonconformant verdict. Missing examples may be partial.
 entities:
-- ent:entity
+- ent:instance-conformance
 - ent:diagnostic
 sources:
 - doc: docs/compiler/goals/conform-instance.md

@@ -3,7 +3,7 @@
 id: req:review-entity-gate-mns9
 statement: Definition current or refreshed must agree with staged definition changes. Every lookalike needs merge evidence or a reason to stay separate, including standing duplicate-entity evidence.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/gate

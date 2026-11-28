@@ -3,7 +3,7 @@
 id: req:review-entity-gate-27ty
 statement: Validate staged provenance, containment, scope and lint against normal gates. No-op review is valid when coherent. Leave uncertain candidates and report; unresolvable entity identity may fail convergence.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/gate

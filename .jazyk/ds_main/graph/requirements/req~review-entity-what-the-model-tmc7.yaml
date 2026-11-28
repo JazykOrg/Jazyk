@@ -3,7 +3,7 @@
 id: req:review-entity-what-the-model-tmc7
 statement: The active judgment skill describes pair and whole-entity evidence. Review starts with full entity context and relevant graph stubs; preview renders the opening without running it.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/what-the-model-sees

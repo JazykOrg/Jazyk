@@ -3,7 +3,7 @@
 id: req:conform-instance-created-when-1rwh
 statement: Recompute conformance against stored instance and type fact hashes. An absent or stale decision derives instance-changed, considering edges, attributes, type requirements, recomputed relationships and generalizations.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/created-when

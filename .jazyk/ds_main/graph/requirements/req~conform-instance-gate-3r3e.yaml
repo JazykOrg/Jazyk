@@ -3,7 +3,7 @@
 id: req:conform-instance-gate-3r3e
 statement: Submit one verdict per declared and inherited attribute and one per outgoing instance link other than instantiation. Incoming containment is the container’s verdict.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/gate

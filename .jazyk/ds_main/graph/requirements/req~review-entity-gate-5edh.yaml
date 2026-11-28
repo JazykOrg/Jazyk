@@ -3,7 +3,7 @@
 id: req:review-entity-gate-5edh
 statement: Judge every unreferenced statement as a real reference with staged entity addition or as a word match remembered in not_about while its statement remains unchanged.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/gate

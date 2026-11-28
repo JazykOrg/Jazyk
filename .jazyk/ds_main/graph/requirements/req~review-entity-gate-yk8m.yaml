@@ -3,7 +3,7 @@
 id: req:review-entity-gate-yk8m
 statement: Record clean or filed for every enabled lint rule, with a diagnostic backing filed. Provide a justification.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/gate

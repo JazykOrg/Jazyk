@@ -3,7 +3,7 @@
 id: req:review-entity-hints-5dy0
 statement: Review hints include changed requirements and fields, likely name variants, and related but distinct concepts. A shared word alone proves nothing.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/hints

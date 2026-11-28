@@ -3,7 +3,7 @@
 id: req:conform-instance-tools-sbps
 statement: File or resolve nonconformance findings with evidence and affected entity/type, using one finding per sibling pattern.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/tools

@@ -3,7 +3,7 @@
 id: req:abstract-entity-docs-proposals-r3mn
 statement: Write the derived definition in domain language. The harness uses primary source locations of the derived.from facts to choose an existing section, and the reasoning names the intended location for review.
 entities:
-- ent:entity
+- ent:entity-abstraction
 - ent:section
 sources:
 - doc: docs/compiler/goals/abstract-entity.md

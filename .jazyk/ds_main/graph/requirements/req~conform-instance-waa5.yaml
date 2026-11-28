@@ -3,7 +3,7 @@
 id: req:conform-instance-waa5
 statement: Compare an instance with its type after either changes. Inspect worked-example values, links and statements. Repair the instance only when its example supports it, otherwise report disagreement. Mechanical checks validate attribute names.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal

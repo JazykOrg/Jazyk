@@ -3,7 +3,7 @@
 id: req:conform-instance-tools-avrk
 statement: Conformance has no creation, deletion, view writes, or coverage operations. Record duplicate-entity or ambiguity for review when the concern is identity. Existing authored views and suppressions remain inspectable.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/tools

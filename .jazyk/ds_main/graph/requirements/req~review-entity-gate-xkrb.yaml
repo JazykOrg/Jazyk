@@ -3,7 +3,7 @@
 id: req:review-entity-gate-xkrb
 statement: Review evidence covers definition and every hinted lookalike, diagnostic, missing parent part, unreferenced match and lint rule. Empty lists are omitted.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/gate

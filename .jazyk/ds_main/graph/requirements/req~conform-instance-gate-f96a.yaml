@@ -3,7 +3,7 @@
 id: req:conform-instance-gate-f96a
 statement: A conformance repair only edits the instance or its requirements. Permit review-only annotations and edits separately owned by another goal in the same batch.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/gate

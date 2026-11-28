@@ -3,7 +3,7 @@
 id: req:review-entity-tools-kg0d
 statement: Review sessions expose common reads and goal controls. Update entity definitions, merge equivalent entities with redirect, and update omitted requirement references or edges.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/tools

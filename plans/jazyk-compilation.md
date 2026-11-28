@@ -3745,3 +3745,7 @@ Recorded 57 semantic-benchmark-splits judgments against 75 exact requirements. V
 ### Generation 1523
 
 Reviewed all eleven affected entities. Added seven exact secondary references while preserving each lead, statement, criterion and source. Recorded transaction replay as a different use of the word replay. Source-backed child ratifications remain open. The checkpoint took 21.99 s and changed only the verified review and reference records.
+
+### Generation 1525
+
+Checkpointed the Entity abstraction in generation 1524. The documented children Instance Conformance, Entity Review, Entity Abstraction took 47 lead roles, changing the parent count from 97 to 50. Kept exact source, statement, ordered secondary roles, criterion IDs, pair decisions, and ledger files. Derived child ratifications remain open. Staging used 787,905,910 journal bytes. One exact native graph repair removed 48 detached reference mentions and restored the previously authored Entity file byte-for-byte. Re-derived judgment work remains to be reviewed from the next current board.

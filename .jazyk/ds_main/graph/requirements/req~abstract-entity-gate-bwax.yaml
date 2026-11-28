@@ -3,7 +3,7 @@
 id: req:abstract-entity-gate-bwax
 statement: A requirement-count caps split meets the effective soft limit on the requirements the entity leads. A partial split can commit while over-limit work remains open.
 entities:
-- ent:entity
+- ent:entity-abstraction
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate

@@ -3,7 +3,7 @@
 id: req:review-entity-hints-x1r5
 statement: Suggest at most six unreferenced word-bounded entity or alias matches outside code spans, excluding already referenced compound names. Also show structural multi-entity statements lacking edges.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/hints

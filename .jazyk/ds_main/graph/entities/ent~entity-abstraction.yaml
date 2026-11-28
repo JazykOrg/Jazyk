@@ -1,0 +1,17 @@
+# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
+id: ent:entity-abstraction
+name: Entity Abstraction
+definition: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification.
+parent: ent:entity
+provenance:
+  derived:
+    from:
+    - ent:entity
+    - req:abstract-entity-docs-proposals-r3mn
+    - req:abstract-entity-docs-proposals-sq0a
+    - req:abstract-entity-docs-proposals-ycpp
+    - req:abstract-entity-gate-bwax
+    - req:abstract-entity-gate-cjb1
+    - req:abstract-entity-splitting-bx6x
+    reasoning: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification. The exact Entity-led statements cite its authored contract, and each move preserves existing secondary roles.

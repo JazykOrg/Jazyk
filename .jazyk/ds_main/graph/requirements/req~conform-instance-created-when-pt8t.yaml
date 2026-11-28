@@ -3,7 +3,7 @@
 id: req:conform-instance-created-when-pt8t
 statement: A deterministic build check reports undeclared instance attributes as nonconformant-instance, which a source-backed name repair resolves.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/created-when

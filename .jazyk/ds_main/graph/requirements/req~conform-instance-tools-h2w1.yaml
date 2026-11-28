@@ -3,7 +3,7 @@
 id: req:conform-instance-tools-h2w1
 statement: Conformance reads graph and source evidence. Use the goal lifecycle and skill tools; update instance attributes or its supporting requirement with the example's quote.
 entities:
-- ent:entity
+- ent:instance-conformance
 - ent:requirement
 sources:
 - doc: docs/compiler/goals/conform-instance.md

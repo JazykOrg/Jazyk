@@ -3,7 +3,7 @@
 id: req:review-entity-what-the-model-gtzg
 statement: Review full requirements and supported entity structure. Merge confirmed equivalent obligations with all sources, keep genuinely distinct obligations and report unresolved distinctions. Use error only for incompatible statements; fix missing references and edges and resolve lapsed findings.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/what-the-model-sees

@@ -3,7 +3,7 @@
 id: req:review-entity-readiness-nzk4
 statement: An entity merge rewrites references and redirects the absorbed ID so it no longer derives work.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/readiness

@@ -3,7 +3,7 @@
 id: req:review-entity-tools-g9by
 statement: Extraction owns creation and coverage. Review can merge but cannot delete entities directly or write views. Merge preview shows affected reviews, and rewriting references avoids retrace.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/tools

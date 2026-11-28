@@ -3,7 +3,7 @@
 id: req:review-entity-jvje
 statement: Review the entity and its complete cross-document fact set. Refresh supported fields, merge equivalent entities and requirements while preserving sources, add missing references and structural edges, and judge new or lapsed findings.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal

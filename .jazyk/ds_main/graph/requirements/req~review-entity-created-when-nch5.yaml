@@ -3,7 +3,7 @@
 id: req:review-entity-created-when-nch5
 statement: 'Derive entity-changed when a review is absent or its persisted fingerprint differs. The fingerprint includes entity name, aliases, definition, stereotype, parent, attributes, authored mentions and direct children; attached requirement IDs, normalized statements, exact source tuples, provenance and transitions; and endpoints and types of touching authored edges. Local publication instead marks affected reviews through change records: statement, source, provenance or transition changes affect attached entities; entity list edits affect additions and removals; parent-only moves affect both parents; edge-only edits affect new composition endpoints; entity edits, mentions and merges record affected targets. Publication refreshes fingerprints for entities without open entity change records.'
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/created-when

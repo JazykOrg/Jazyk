@@ -3,7 +3,7 @@
 id: req:review-entity-tools-htea
 statement: Delete only independently invalid obligation facts. Use source-preserving merges for equivalent obligations. Report and resolve review diagnostics and provide feedback.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/tools

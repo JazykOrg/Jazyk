@@ -3,7 +3,7 @@
 id: req:review-entity-created-when-8ehw
 statement: Build lookalike hints from the name index at derivation. High-confidence cross-document pairs also derive GC dedupe work, after entity review; a staged merge removes the pair.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/created-when

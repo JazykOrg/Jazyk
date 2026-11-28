@@ -3,7 +3,7 @@
 id: req:conform-instance-gate-mkp6
 statement: Done validates staged quotes, findings, prompts and justified goal outcomes atomically. A conforming instance requires no mutation. Unrelated instantiation types with no documented authority can fail the mandatory goal.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/gate

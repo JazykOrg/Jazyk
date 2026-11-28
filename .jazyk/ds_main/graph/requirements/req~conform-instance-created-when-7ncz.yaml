@@ -3,7 +3,7 @@
 id: req:conform-instance-created-when-7ncz
 statement: A type revision can reopen all instances, grouped in one neighborhood. Completion persists the committed instance and type hashes so the repair does not reopen itself.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/created-when

@@ -3,7 +3,7 @@
 id: req:conform-instance-readiness-wx77
 statement: Instance judgment waits for open or parked alignment and extraction, then compares settled examples and type facts.
 entities:
-- ent:entity
+- ent:instance-conformance
 sources:
 - doc: docs/compiler/goals/conform-instance.md
   section: /the-conform-instance-goal/readiness

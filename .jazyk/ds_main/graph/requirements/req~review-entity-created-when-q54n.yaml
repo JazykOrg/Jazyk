@@ -3,7 +3,7 @@
 id: req:review-entity-created-when-q54n
 statement: Write the final fact hash after review repairs. Human dual writes and accepted ratifications record touched review decisions, while statement revisions still invalidate pair hashes and retract changes entity fact hashes.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/created-when

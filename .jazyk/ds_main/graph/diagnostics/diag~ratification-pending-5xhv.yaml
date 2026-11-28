@@ -1,0 +1,21 @@
+# Jazyk diagnostic: a finding or question about your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/diagnostic.json
+id: diag:ratification-pending-5xhv
+rule: ratification-pending
+severity: info
+subjects:
+- ent:instance-conformance
+message: ent:instance-conformance is derived and no document states it.
+reasoning: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links. The exact Entity-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:entity, req:conform-instance-created-when-1rwh, req:conform-instance-created-when-7ncz, req:conform-instance-created-when-pt8t, req:conform-instance-gate-3r3e, req:conform-instance-gate-72c0, req:conform-instance-gate-f96a, req:conform-instance-gate-mkp6, req:conform-instance-h5ej, req:conform-instance-hints-gds8, req:conform-instance-readiness-r4zp, req:conform-instance-readiness-wx77, req:conform-instance-tools-avrk, req:conform-instance-tools-h2w1, req:conform-instance-tools-sbps, req:conform-instance-waa5, req:conform-instance-what-the-model-7jcx, req:conform-instance-what-the-model-fd0f)
+prompt:
+  question: 'Should docs/compiler/goals/conform-instance.md state it? "Instance Conformance: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links."'
+  options:
+  - label: Insert into docs/compiler/goals/conform-instance.md /the-conform-instance-goal/gate
+    edit:
+      doc: docs/compiler/goals/conform-instance.md
+      section: /the-conform-instance-goal/gate
+      old_text: ''
+      new_text: 'Instance Conformance: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links.'
+  - label: Retract
+    answer: retract
+  freeform: true

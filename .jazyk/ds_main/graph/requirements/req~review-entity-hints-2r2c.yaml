@@ -3,7 +3,7 @@
 id: req:review-entity-hints-2r2c
 statement: Surface actionable diagnostics with dead subject markers; omit harness-owned findings. Give structural view IDs, project lint rules, requirement limits, and tools per finding.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal/hints

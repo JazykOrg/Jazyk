@@ -3,7 +3,7 @@
 id: req:review-entity-dpqe
 statement: Entity review is mandatory tier-two work for one entity and uses the judgment skill.
 entities:
-- ent:entity
+- ent:entity-review
 sources:
 - doc: docs/compiler/goals/review-entity.md
   section: /the-review-entity-goal

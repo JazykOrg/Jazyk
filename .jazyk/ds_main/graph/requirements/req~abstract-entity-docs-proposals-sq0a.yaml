@@ -3,7 +3,7 @@
 id: req:abstract-entity-docs-proposals-sq0a
 statement: Ratification proposals wait for human review. Retraction returns requirements and mentions; matching authored prose can ratify the pending natural key.
 entities:
-- ent:entity
+- ent:entity-abstraction
 sources:
 - doc: docs/compiler/goals/abstract-entity.md
   section: /the-abstract-entity-goal/gate/docs-proposals

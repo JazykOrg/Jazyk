@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:abstract-entity-splitting-bx6x~req:entity-fields-a6sn
+verdict: consistent
+statements:
+  req:abstract-entity-splitting-bx6x: cd76f00065419bc6
+  req:entity-fields-a6sn: e71a674c733d5fe6

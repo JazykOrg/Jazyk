@@ -3785,3 +3785,7 @@ Recorded 35 graph-store-splits-final judgments against 36 exact requirements. Ve
 ### Generation 1535
 
 Reviewed all 13 affected entities. Attached 23 exact source-backed secondary entity roles while preserving every lead role, statement, source and criterion. Graph Store cleared the hard limit and retains optional soft-limit work. Derived child ratifications remain open. The checkpoint took 43.66 s and changed only the verified review and reference records.
+
+### Generation 1536
+
+Recorded 54 graph-store-reference-review judgments against 76 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 21.06 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

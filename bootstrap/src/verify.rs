@@ -34,6 +34,8 @@ pub use audit::audit;
 pub use judge::task;
 pub(crate) use judge::{judge_files, judge_input, JUDGE};
 use judge::{judge_llm_criteria, parse_verdict, record_llm_failure, JudgmentError};
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) use mark::mark_with_origin;
 pub(crate) use mark::rebaseline_files;
 pub use mark::{mark, mark_llm};
 pub(crate) use runners::run_test_ref;

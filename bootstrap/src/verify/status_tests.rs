@@ -389,4 +389,22 @@ fn legacy_evidence_text_and_task_selector_do_not_imply_provenance() {
         .unwrap();
     assert_eq!(row["status"], "verified");
     assert_eq!(row["evidenceProvenance"]["headline"]["kind"], "untracked");
+
+    super::mark::mark_with_origin(
+        &store,
+        "req:shop-1",
+        "pass",
+        None,
+        Some("run signed-looking-id: passed"),
+        None,
+        &gs,
+        crate::gen::EvidenceOrigin::CallerReported,
+    )
+    .unwrap();
+    let rows = pending(&store, &gs, Some("all"), None);
+    assert_eq!(rows[0]["status"], "verified");
+    assert_eq!(
+        rows[0]["evidenceProvenance"]["headline"]["kind"],
+        "caller-reported"
+    );
 }

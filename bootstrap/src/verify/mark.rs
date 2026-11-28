@@ -28,7 +28,7 @@ pub fn mark(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn mark_with_origin(
+pub(crate) fn mark_with_origin(
     store: &Store,
     rid: &str,
     verdict: &str,

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-choosing-a-model-f5cc~req:agent-runtime-models-and-tools-ce1g
+verdict: consistent
+statements:
+  req:acp-choosing-a-model-f5cc: a6c43de43e57e186
+  req:agent-runtime-models-and-tools-ce1g: ee20c9d5eb30fdc8

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-claude-code-y46m~req:acp-dual-write-tools-7may
+verdict: consistent
+statements:
+  req:acp-claude-code-y46m: ac686b698a054fd5
+  req:acp-dual-write-tools-7may: 9f06edd9fcb62616

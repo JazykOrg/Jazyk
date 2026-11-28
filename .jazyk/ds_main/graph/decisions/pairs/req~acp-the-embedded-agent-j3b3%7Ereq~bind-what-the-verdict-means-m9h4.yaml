@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:acp-the-embedded-agent-j3b3~req:bind-what-the-verdict-means-m9h4
+verdict: consistent
+statements:
+  req:acp-the-embedded-agent-j3b3: 140d13796c0b6d63
+  req:bind-what-the-verdict-means-m9h4: 1ad5a7e8f75cf3ff

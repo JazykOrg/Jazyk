@@ -3921,3 +3921,7 @@ Recorded seven source-backed Generation responsibilities. The native checkpoint 
 ### Generation 1577
 
 Recorded 69 generation-attributed-early judgments against 69 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.89 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1578
+
+Recorded 57 generation-review-full judgments against 71 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.60 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

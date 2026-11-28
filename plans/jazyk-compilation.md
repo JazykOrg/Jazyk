@@ -4017,3 +4017,7 @@ Recorded 64 mcp-remaining-audited judgments against 65 exact requirements. Verif
 ### Generation 1606
 
 Recorded 66 mcp-remaining-audited judgments against 60 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 15.78 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.
+
+### Generation 1607
+
+Recorded 79 mcp-remaining-audited judgments against 55 exact requirements. Verified the signed endpoint hashes, exact authored sources, and independent requirements before admitting the full scheduled scope. The original sealed roster was preserved. Checkpoint took 16.18 s and added only the expected verdict shards. No prior decisions, graph facts or source files changed.

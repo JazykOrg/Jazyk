@@ -3833,3 +3833,7 @@ Recorded 77 reconciler-session-splits-final judgments against 61 exact requireme
 ### Generation 1549
 
 Reviewed 12 entity concepts and kept the lookalike pairs separate. Added 22 exact secondary roles across 19 requirements. Distinguished CLI selection of dirty document sets from the Reconciler’s internal dirty set. Preserved every lead, statement, source, and criterion. Derived child ratifications remain open. The checkpoint took 22.65 s and changed only the verified review and reference records.
+
+### Generation 1551
+
+Qualified the final artifact build in the `jazyk gen` reference and its acceptance criterion. The existing worker skips the build when generation is incomplete or stopped. Native edits preserved the requirement and criterion IDs, exact source anchors, and ordered entity roles. Jazyk expired ten pair judgments and cleared the previous Build word-match exclusion for the revised statement. The CLI and Session review records refreshed their fact fingerprints.

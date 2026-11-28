@@ -571,16 +571,16 @@ sections:
       manifest in the [ledger](../consumers/gen.md#the-ledger). With no arguments it covers
       every entity that has at least one requirement, leaf entities first, grouped by
       component where containment gives one, skipping entities whose facts are unchanged
-      (`--force` regenerates everything). Dense entities generate in parts. The layout and
-      run commands are the generator's choices, derived from the documents; the
-      [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
-      is decided once per deliverable, before the first session. When that medium must be
-      built, the run ends by running [the build](../consumers/gen.md#the-build) and says what
-      it produced, or what it said when it failed. A choice the documents do not settle is
+      (`--force` regenerates everything). Dense entities generate in parts. The layout and run commands are the generator's choices, derived from the documents.
+      The [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)
+      is decided once per deliverable, before the first session. For a buildable medium,
+      the run invokes [the build](../consumers/gen.md#the-build) after generation completes.
+      It reports what it produced or why the build failed. Incomplete or stopped generation
+      skips the final artifact build. A choice the documents do not settle is
       recorded as an `invented-choice` diagnostic graded by the scope of the invention.
       `jazyk codegen` and `jazyk testgen` print a pointer to `jazyk gen` and exit `2`
       without running anything.
-    hash: 9c48611aaf87a4ea
+    hash: e5c746300025bb9e
   /cli/commands/jazyk-gui:
     title: jazyk gui
     kind: heading

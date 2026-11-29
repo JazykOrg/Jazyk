@@ -1433,6 +1433,10 @@ coverage:
     state: covered
     note: Quoted requirements req:tools-authored-diagram-q067, req:tools-authored-diagram-n6ez cover the section’s stated behavior.
     claimedBy: g314
+  /tools/binding-tools:
+    state: covered
+    note: Existing single-row package provenance covers the updated signature. Exact new evidence records digest-based deferred bind instructions.
+    claimedBy: g17
   /tools/chat-tools:
     state: covered
     note: Updated exact quotes on the existing requirements for selected-source revision and retargeted retraction.

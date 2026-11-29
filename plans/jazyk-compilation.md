@@ -4178,3 +4178,5 @@ Corrected the MCP work loop's single-row-only binding description using one Jazy
 Generation 15 finished the layout and committed alignment-file sections. The general layout source is unchanged. Added the empty-list behavior as a distinct store requirement and a negative criterion for stale local proposals. Five operations committed in 27.19 seconds. The generated .jazyk/.gitignore admits graph/alignment.yaml and still ignores local and derived files.
 
 Generation 16 reconciled Task Execution settings and report-only binding runs. Preserved the default settings requirement and criterion. Added scoped input selection and isolated Podman execution requirements. The fenced publication requirement now also quotes the task runtime contract, with one shared ID across the MCP and runtime documents. Eight operations committed in 27.88 seconds without overwrites.
+
+Generation 17 finished the released prose intake. Added the opt-in deferred bind skill requirement and criterion. The original package requirement and its secondary sources kept their existing statement. Four operations committed in 26.86 seconds. The next scheduler batch is requirement pair review.

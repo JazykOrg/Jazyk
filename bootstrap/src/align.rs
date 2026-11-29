@@ -281,6 +281,13 @@ struct Candidate {
     excerpt: String,
 }
 
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
+enum CandidateLocation {
+    MatchedSection,
+    OriginalDocument,
+    OtherDocument,
+}
+
 fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
     if text_contains(&p.normalized, quote) {
         return Some(Candidate {
@@ -672,13 +679,21 @@ pub fn align(
                     continue;
                 }
             }
-            let mut cands: Vec<Candidate> = Vec::new();
+            let mut cands = Vec::new();
             let mut seen: BTreeSet<Full> = BTreeSet::new();
-            let mut pool: Vec<&Print> = Vec::new();
+            let mut pool = Vec::new();
             if let Some((_, js, _)) = matched {
-                pool.extend(js.iter().map(|j| &new_pool[*j]));
+                pool.extend(
+                    js.iter()
+                        .map(|j| (CandidateLocation::MatchedSection, &new_pool[*j])),
+                );
             }
-            pool.extend(new_pool.iter().filter(|n| n.full.doc == o.full.doc));
+            pool.extend(
+                new_pool
+                    .iter()
+                    .filter(|n| n.full.doc == o.full.doc)
+                    .map(|n| (CandidateLocation::OriginalDocument, n)),
+            );
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
             // location): a fuzzy window in an unrelated document is noise, and scoring
             // every section of every document against every anchor is a cost with no
@@ -686,19 +701,21 @@ pub fn align(
             pool.extend(
                 all_new
                     .iter()
-                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote)),
+                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote))
+                    .map(|n| (CandidateLocation::OtherDocument, n)),
             );
-            for p in pool {
+            for (location, p) in pool {
                 if seen.insert(p.full.clone()) {
                     if let Some(c) = score_candidate(p, &quote) {
-                        cands.push(c);
+                        cands.push((location, c));
                     }
                 }
             }
-            cands.sort_by(|a, b| {
+            cands.sort_by(|(a_location, a), (b_location, b)| {
                 b.similarity
                     .partial_cmp(&a.similarity)
                     .unwrap()
+                    .then(a_location.cmp(b_location))
                     .then(a.full.cmp(&b.full))
             });
             cands.truncate(crate::limits::ALIGN_CANDIDATES);
@@ -713,7 +730,7 @@ pub fn align(
                 excerpt: excerpt_around(&o.raw, &quote),
                 candidates: cands
                     .into_iter()
-                    .map(|c| AnchorCandidate {
+                    .map(|(_, c)| AnchorCandidate {
                         section: c.full.render(),
                         similarity: pct(c.similarity),
                         quote_locates: c.quote_locates,

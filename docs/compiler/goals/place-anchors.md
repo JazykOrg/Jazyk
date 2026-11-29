@@ -19,15 +19,14 @@ diagnostics: it moves provenance and sets a flag, and the
 
 ## Created when
 
-Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
-The goal derives from an `alignment-pending` [change record](../graph.md#change-records)
-on the document, computed per derivation: [alignment](../alignment.md) of the document's
-[`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml) against the document on disk
-leaves at least one proposal it cannot apply alone: an anchor whose section was edited,
-split, merged, or deleted, with candidates ranked by similarity, or with no candidate at
-all (`homeless`). The proposals are computed again by every derivation, the same while
-the document and the graph stand; the finding's `detail` counts them, and the goal's
-`change` is the document's proposals.
+The board derives placement goals from pending alignment evidence
+([what needs building](../graph.md#what-needs-building)). Alignment compares the
+stored sections with the current document and records a proposal when an anchor
+still has candidates but needs a decision. Store evidence in
+[`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+refresh candidates from the current sections. The `alignment-pending` finding
+counts the proposals, and the goal's `change` carries the proposals for its
+document. An anchor with no candidate follows the ordinary stale-source rules.
 
 E.g.:
 
@@ -41,13 +40,11 @@ E.g.:
 `cause` is the build's `edit` journal entry that first saw the document change, when
 this machine's journal holds one ([goal derivation](../reconciler.md#goal-derivation)).
 The document edit behind it is one of the [edit paths](../compilation.md#edit-paths).
-One goal per document, whatever the proposal count: the proposals of one document are
-decided together because the section changes block that explains them is one
-computation. The commit that resolves the goal rewrites the document's tree in
-`sources/` to its new shape, each section under its new reference with its old text,
-so no proposal remains and the edits inside the sections still derive
-[`reconcile-section`](./reconcile-section.md). A document that gains proposals again on
-a later edit derives the goal again.
+One goal covers each document with outstanding proposals. Intake can write the
+current section tree under `sources/` before placement. The pending record
+preserves the exact historical source. Completing the goal clears its decided
+proposals and lets [reconciliation](./reconcile-section.md) proceed for affected
+sections. A later edit can open the goal again.
 
 ## Readiness
 
@@ -87,15 +84,14 @@ Every proposal computed for the document is decided, by a `place_anchor` or
   locate, and the `stale-provenance` [check](../compilation.md#checks) reports them
   until a human edits the document or a later session decides.
 
-At commit the document's tree in `sources/` takes its new shape, so no proposal
-remains. A placement whose stored quote does not locate in its new section is an
-`anchor-stale` finding on the target section, so that section's `reconcile-section` goal
-lists the anchor as stale ([created when](./reconcile-section.md#created-when)). A
-`reevaluate: true` placement records pending reevaluation. The target section
-derives `reconcile-section` even when the replacement quote locates. An
-orphaned anchor is stale on the nearest surviving ancestor of its old section, the
-document's root section at worst, so the fact is re-recorded or deleted by a session
-that reads the document.
+The placement commit clears the decided proposal. A placement whose stored quote
+does not locate in its new section is an `anchor-stale` finding on the target section.
+That section's `reconcile-section` goal lists the anchor as stale
+([created when](./reconcile-section.md#created-when)). A `reevaluate: true`
+placement records pending reevaluation. The target section derives
+`reconcile-section` even when the replacement quote locates. An orphaned anchor is
+stale on the nearest surviving ancestor of its old section, or the document's root
+section, so reconciliation can re-record or delete the fact.
 
 ## Hints
 

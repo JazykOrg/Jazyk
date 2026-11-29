@@ -2,18 +2,17 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:place-anchors-gate-f18x
 requirement: req:place-anchors-gate-h9vc
-statement: Complete placement while marking a retained quote for reevaluation. The resulting source tree records the placement, and ingestion opens for the reconsidered source.
+statement: Complete a placement with reevaluate set to true while its quote still locates. The decided proposal clears, and reconciliation opens for the retained quote.
 kind: positive
 source:
   doc: docs/compiler/goals/place-anchors.md
   section: /the-place-anchors-goal/gate
   quote: |-
-    At commit the document's tree in `sources/` takes its new shape, so no proposal
-    remains. A placement whose stored quote does not locate in its new section is an
-    `anchor-stale` finding on the target section, so that section's `reconcile-section` goal
-    lists the anchor as stale ([created when](./reconcile-section.md#created-when)). A
-    `reevaluate: true` placement records pending reevaluation. The target section
-    derives `reconcile-section` even when the replacement quote locates. An
-    orphaned anchor is stale on the nearest surviving ancestor of its old section, the
-    document's root section at worst, so the fact is re-recorded or deleted by a session
-    that reads the document.
+    The placement commit clears the decided proposal. A placement whose stored quote
+    does not locate in its new section is an `anchor-stale` finding on the target section.
+    That section's `reconcile-section` goal lists the anchor as stale
+    ([created when](./reconcile-section.md#created-when)). A `reevaluate: true`
+    placement records pending reevaluation. The target section derives
+    `reconcile-section` even when the replacement quote locates. An orphaned anchor is
+    stale on the nearest surviving ancestor of its old section, or the document's root
+    section, so reconciliation can re-record or delete the fact.

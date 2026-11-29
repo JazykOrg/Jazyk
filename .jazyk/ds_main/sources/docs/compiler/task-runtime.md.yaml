@@ -488,6 +488,14 @@ coverage:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.
     claimedBy: g321
+  /task-execution/runs/report-only-binding-runs:
+    state: covered
+    note: The exact sources cover receipt input selection, the report-only runner boundary, and the shared publication requirement.
+    claimedBy: g16
+  /task-execution/settings:
+    state: covered
+    note: The existing task defaults criterion and settings requirement retain their statements and current exact source.
+    claimedBy: g16
   /task-execution/tools-and-access:
     state: covered
     note: Quoted requirements capture the documented task runtime behavior this section defines.

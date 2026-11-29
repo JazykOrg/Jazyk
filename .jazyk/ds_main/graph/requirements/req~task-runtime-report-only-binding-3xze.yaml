@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:task-runtime-report-only-binding-3xze
+statement: Saved local tasks may opt in to scoped binding receipts with receipt_inputs, a nonempty list of exact project-relative regular files. Include every named test and implementation file and all workspace inputs the test needs. Reject missing files, symlinks, nested projects, protected paths and report paths. A scoped task requires reports and excludes cache and products. An omitted list retains full eligible-workspace capture.
+entities:
+- ent:task-execution
+- ent:binding
+sources:
+- doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs/report-only-binding-runs
+  quote: |-
+    A saved task can opt in with `receipt_inputs`, a nonempty list of exact,
+    project-relative regular files. Include every workspace file the test needs,
+    including its named test artifacts and implementation files. Every listed file
+    must exist. Symlinks, nested projects, protected paths, and report paths are
+    ineligible. A task with this list requires `reports` and accepts no `cache`
+    or `products`. An omitted list keeps the full eligible-workspace snapshot.

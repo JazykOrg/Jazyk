@@ -4114,3 +4114,15 @@ Resumed from signed `fc569aaa8` on `333836a9`. Added six native cases in a separ
 Opened all six bindings in one exact cohort in 7.73 seconds, fetched the bind skill once, and recorded each row in 2.09 to 2.16 seconds. One native `run_tests` call reran all six selectors in 4.37 seconds. Readback confirmed engine-observed provenance at both levels. Anchor Relocation has ten verified bindings and zero pending verification goals.
 
 Held two requirements for contract review. Equal-scoring exact quotes in the matched destination and a foreign document were ordered by document path, putting the foreign copy first in the reproduced case. Pending alignment retained repeatable proposals and the historical excerpt after reload, while the original section reference disappeared before placement. Both differ from the current graph criteria. Sent the reproductions to the Feedback agent separately from the resumed container-boundary testing.
+
+### Scoped receipts and anchor follow-up
+
+Verified signed source `9c4e14b73` and the checksum and code signature of `0aa6f2f6` (`0.2.2+1397.g9c4e14b`). On a copy of signed `f19694302` at generation 1613, the old and new pins returned identical Anchor Relocation verification rows and progress counts. The 109 MCP tools matched except for the new optional `receipt_inputs` field on `update_tasks`. The comparison preserved all 30,660 canonical paths. The Feedback agent separately ran scoped reports and binding receipt checks through the native Podman supervisor.
+
+Switched all four live compilation workers together at generation 1613 with zero active or expired work. Each reported 109 tools and no open work after reconnect. Kept `333836a9` as the rollback pin. The live graph still records ten verified Anchor Relocation bindings. The remaining two are gated.
+
+Signed the ranking repair separately as `125e65a45`. It prioritizes matched sections, then the original document, when scores tie. A higher score still wins regardless of location. The regression also verifies that the requirement-derived mention follows placement after reload. The Feedback agent has the source handoff for a later build.
+
+Two disposable probes isolated the pending alignment issue. A canonical checkout copy lost the pending relocation, and a second unrelated edit reproduced the loss in a checkout that still had its local journal. Garbage collection removed the requirement when its last source lost protection. Preserve and revalidate the historical alignment evidence before resolving this binding. The live generation 1613 checkpoint has no pending alignment work.
+
+Inspected Task Execution as the next binding slice on the new pin. MCP returned 43 gated bindings, one gated generation goal, and zero verification goals. Existing helper tests cover report freshness, cache precedence, cancellation, and output retention. Match each test to the full graph criterion before binding it. Start with the subset that has exact evidence and use one suite receipt where the cases share the same input files.

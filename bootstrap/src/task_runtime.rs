@@ -729,6 +729,24 @@ fn call_impl(
     if !TOOLS.contains(&name) {
         return Err("Unknown runtime operation.".into());
     }
+    if name == "run_task" {
+        let fields = args
+            .as_object()
+            .ok_or("run_task requires an arguments object.")?;
+        if let Some(field) = fields.keys().find(|field| {
+            !matches!(
+                field.as_str(),
+                "task_id"
+                    | "expected_revision"
+                    | "operation_key"
+                    | "size"
+                    | "timeout_seconds"
+                    | "wait"
+            )
+        }) {
+            return Err(format!("run_task does not accept the `{field}` argument."));
+        }
+    }
     if !matches!(name, "task_context" | "update_tasks" | "run_task") {
         let mut request = args.clone();
         if !request.is_object() {

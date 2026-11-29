@@ -643,10 +643,17 @@ impl McpServer {
                     }
                     _ => {}
                 }
-                let args = params["arguments"].clone();
+                let mut args = params["arguments"].clone();
                 let enabled = self.enabled_tools();
                 if !enabled.contains(&name.as_str()) {
                     return Err((-32602, format!("{UNKNOWN_TOOL} `{}`", name)));
+                }
+                if name == "run_task" {
+                    if let Some(fields) = args.as_object_mut() {
+                        // The workspace catalog adds setId for routing. Task
+                        // execution itself is project-wide.
+                        fields.remove("setId");
+                    }
                 }
                 let is_write = !crate::tools::READ_TOOLS.contains(&name.as_str())
                     && name != crate::tools::FEEDBACK_TOOL;

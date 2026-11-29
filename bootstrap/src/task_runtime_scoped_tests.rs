@@ -384,6 +384,11 @@ fn waiting_run_task_polls_in_code_and_interrupts_with_ordinary_status_replies() 
     }
     assert_eq!(waits.load(Ordering::SeqCst), 0);
 
+    let resumed = call(root, "wait_run", &json!({"run_id":"copy-run"})).unwrap();
+    assert_eq!(resumed["id"], "copy-run");
+    assert_eq!(resumed["terminated"], false);
+    assert_eq!(waits.load(Ordering::SeqCst), 1);
+
     // Replaying the same key waits for the same run, imports once, and returns terminal.
     let terminal = call(root, "run_task", &start).unwrap();
     assert_eq!(terminal["terminated"], true);
@@ -490,6 +495,7 @@ fn terminal_result_validation_keeps_products_private_until_complete_and_matching
 fn products_respect_documents_and_nested_projects_but_keep_existing_public_artifacts() {
     for path in [
         "docs/main.md",
+        "other-set.md",
         "logo.svg",
         "nested/result.pdf",
         "target/book.jar",
@@ -507,12 +513,13 @@ fn products_respect_documents_and_nested_projects_but_keep_existing_public_artif
         .unwrap();
         let mut task = definitions(CONFIG).unwrap().remove(0);
         task.products = vec![path.into()];
-        let config = edit(
-            &CONFIG.replace("docs=['docs/**']", "docs=['docs/**','logo.svg']"),
-            &[task.clone()],
-        )
-        .unwrap();
+        let source = format!(
+            "{}\n[[sets]]\nid='ds_other'\nname='Other'\ndocs=['other-set.md']\n",
+            CONFIG.replace("docs=['docs/**']", "docs=['docs/**','logo.svg']")
+        );
+        let config = edit(&source, &[task.clone()]).unwrap();
         crate::vfs::write(root.join(".jazyk/jazyk.toml"), config).unwrap();
+        crate::vfs::write(root.join("other-set.md"), "# Other set\n").unwrap();
         if matches!(
             path,
             "target/book.jar" | "dist/slides.pdf" | ".cache/book.pdf"
@@ -596,7 +603,6 @@ fn task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesy
             crate::vfs::create_dir_all(root.join(directory)).unwrap();
         }
         for (path, text) in [
-            (".jazyk/jazyk.toml", CONFIG),
             (".jazyk/.gitignore", "runtime/\n"),
             (".jazyk/runtime/private.json", "owner history"),
             (
@@ -609,8 +615,16 @@ fn task_input_snapshots_exclude_nested_projects_and_private_state_on_both_filesy
         ] {
             crate::vfs::write(root.join(path), text).unwrap();
         }
+        crate::vfs::write(
+            root.join(".jazyk/jazyk.toml"),
+            format!("{CONFIG}\n[llm]\napi_key='fixture-owning-credential'\n"),
+        )
+        .unwrap();
         let input = snapshot(root).unwrap();
-        assert!(input.contains_key(".jazyk/jazyk.toml"));
+        let owning_config = STANDARD.decode(&input[".jazyk/jazyk.toml"]).unwrap();
+        let owning_config = std::str::from_utf8(&owning_config).unwrap();
+        assert!(!owning_config.contains("fixture-owning-credential"));
+        assert!(owning_config.contains("ds_main"));
         assert!(input.contains_key(".jazyk/.gitignore"));
         assert!(input.contains_key("container/allowed.txt"));
         for prefix in [

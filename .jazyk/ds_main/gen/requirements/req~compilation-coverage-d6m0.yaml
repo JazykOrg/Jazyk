@@ -19,14 +19,20 @@ tests:
       run: cargo test --locked --lib reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections -- --exact
       cwd: bootstrap
     criterion_hash: b3a2809cd9ee9591
-    test_hash: 638bb1b77b31f42b
+    test_hash: 5e5c262a0e863a96
     verdict: pass
-    last_run: 2026-11-28T18:47:06Z
-    evidence: Deterministic checks report exactly the non-normative Notes body that contains shall.
+    last_run: 2026-11-29T16:17:25Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: 1f97bd3801c7fba9
-  test: 638bb1b77b31f42b
+  test: 5e5c262a0e863a96
   files: ddba5b3d953f6f46
 verdict: pass
-lastRun: 2026-11-28T18:47:06Z
-evidence: Deterministic checks report exactly the non-normative Notes body that contains shall.
+lastRun: 2026-11-29T16:17:25Z
+exitCode: 0
+evidence: 'cargo test --locked --lib reconcile::checks::tests::coverage_checks_only_flag_suspicious_sections -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+evidenceOrigin:
+  kind: engine-observed

@@ -21,18 +21,18 @@ tests:
     criterion_hash: 38b414b3174ce89d
     test_hash: d7f1f01037a08f13
     verdict: pass
-    last_run: 2026-11-29T12:25:45Z
+    last_run: 2026-11-29T16:17:25Z
     exit_code: 0
-    evidence: 'cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.24s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/deps/…'
+    evidence: 'cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/…'
     evidence_origin:
       kind: engine-observed
 hashes:
   requirement: 9570d26d3d0ca7b3
   test: d7f1f01037a08f13
-  files: ff1291c0023f742a
+  files: a57047ad976d608e
 verdict: pass
-lastRun: 2026-11-29T12:25:45Z
+lastRun: 2026-11-29T16:17:25Z
 exitCode: 0
-evidence: 'cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.24s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/deps/…'
+evidence: 'cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/…'
 evidenceOrigin:
   kind: engine-observed

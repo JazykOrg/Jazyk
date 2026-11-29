@@ -20,20 +20,20 @@ tests:
       run: cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact
       cwd: bootstrap
     criterion_hash: 77f7e949a71e1616
-    test_hash: 418ef95c536589aa
+    test_hash: 3d9b24c160c45796
     verdict: pass
-    last_run: 2026-11-28T21:59:25Z
+    last_run: 2026-11-29T16:17:24Z
     exit_code: 0
-    evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.22s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3388…'
+    evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no…'
     evidence_origin:
       kind: engine-observed
 hashes:
   requirement: 62d4e0a4a831e5c3
-  test: 418ef95c536589aa
-  files: 11398fb585be9f18
+  test: 3d9b24c160c45796
+  files: 5aa1d8c7cede5439
 verdict: pass
-lastRun: 2026-11-28T21:59:25Z
+lastRun: 2026-11-29T16:17:24Z
 exitCode: 0
-evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.22s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3388…'
+evidence: 'cargo test --locked --lib store::tests::sync::renamed_heading_carries_anchors_and_dirties_the_section -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no…'
 evidenceOrigin:
   kind: engine-observed

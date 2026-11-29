@@ -19,19 +19,19 @@ tests:
       run: cargo test --locked --lib task_runtime::tests::task_updates_share_the_config_lock_and_preserve_matcher_edits -- --exact
       cwd: bootstrap
     criterion_hash: 45d5c0c6fe9646e9
-    test_hash: b8583a90daa3fbec
+    test_hash: d55e47fd25d663fc
     verdict: pass
-    last_run: 2026-11-29T15:40:54Z
+    last_run: 2026-11-29T16:17:30Z
     exit_code: 0
     evidence: 'cargo test --locked --lib task_runtime::tests::task_updates_share_the_config_lock_and_preserve_matcher_edits -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyl…'
     evidence_origin:
       kind: engine-observed
 hashes:
   requirement: 5d43a59e5ef2705e
-  test: b8583a90daa3fbec
+  test: d55e47fd25d663fc
   files: d1c47539e9c01e3e
 verdict: pass
-lastRun: 2026-11-29T15:40:54Z
+lastRun: 2026-11-29T16:17:30Z
 exitCode: 0
 evidence: 'cargo test --locked --lib task_runtime::tests::task_updates_share_the_config_lock_and_preserve_matcher_edits -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyl…'
 evidenceOrigin:

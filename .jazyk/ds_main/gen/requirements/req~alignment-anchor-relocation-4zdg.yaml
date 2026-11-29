@@ -18,20 +18,20 @@ tests:
       run: cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact
       cwd: bootstrap
     criterion_hash: 73c84d764a99bcdb
-    test_hash: bffc361a87753f97
+    test_hash: bc258578a9ba2710
     verdict: pass
-    last_run: 2026-11-28T21:59:25Z
+    last_run: 2026-11-29T16:17:22Z
     exit_code: 0
-    evidence: 'cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.32s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3…'
+    evidence: 'cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' …'
     evidence_origin:
       kind: engine-observed
 hashes:
   requirement: 4a834cf10d2745ea
-  test: bffc361a87753f97
+  test: bc258578a9ba2710
   files: 30406ea523c53def
 verdict: pass
-lastRun: 2026-11-28T21:59:25Z
+lastRun: 2026-11-29T16:17:22Z
 exitCode: 0
-evidence: 'cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.32s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-provenance.2ao9RP/debug/deps/jazyk-8fc15fd987f3…'
+evidence: 'cargo test --locked --lib align::tests::fuzzy_anchor_reports_its_closest_window_in_the_original_document -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' …'
 evidenceOrigin:
   kind: engine-observed

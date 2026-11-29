@@ -23,7 +23,7 @@ tests:
     criterion_hash: e5cb623ca94f0915
     test_hash: d7f1f01037a08f13
     verdict: pass
-    last_run: 2026-11-29T16:17:23Z
+    last_run: 2026-11-29T17:27:14Z
     exit_code: 0
     evidence: 'cargo test --locked --lib store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/…'
     evidence_origin:
@@ -31,9 +31,9 @@ tests:
 hashes:
   requirement: 01f215bd88ed8b23
   test: d7f1f01037a08f13
-  files: e29059e780fca824
+  files: 24ceb6fb3deda144
 verdict: pass
-lastRun: 2026-11-29T16:17:23Z
+lastRun: 2026-11-29T17:27:14Z
 exitCode: 0
 evidence: 'cargo test --locked --lib store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/…'
 evidenceOrigin:

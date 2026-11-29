@@ -24,12 +24,18 @@ tests:
     criterion_hash: 0551f324dbc4e3a8
     test_hash: 6e8532445e421b02
     verdict: pass
-    last_run: 2026-11-28T18:46:30Z
-    evidence: Deleting the revised instantiation and transition removes both contributions and makes Payment reappear in the query view.
+    last_run: 2026-11-29T17:27:19Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: d578d2dfd333a1a3
   test: 6e8532445e421b02
-  files: 99119503a3a1a0dc
+  files: 68d1bab94bd0cf49
 verdict: pass
-lastRun: 2026-11-28T18:46:30Z
-evidence: Deleting the revised instantiation and transition removes both contributions and makes Payment reappear in the query view.
+lastRun: 2026-11-29T17:27:19Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+evidenceOrigin:
+  kind: engine-observed

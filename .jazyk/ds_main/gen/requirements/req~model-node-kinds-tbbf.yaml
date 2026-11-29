@@ -23,12 +23,18 @@ tests:
     criterion_hash: 8936838fa7c1f34d
     test_hash: 6e8532445e421b02
     verdict: pass
-    last_run: 2026-11-28T18:46:58Z
-    evidence: The projection retains dependency and association in opposite directions and two transitions on the Order machine.
+    last_run: 2026-11-29T17:27:21Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: a3126dcbf7bf5fe3
   test: 6e8532445e421b02
-  files: 9e40c05fd23e1a00
+  files: 8600848a584fcba5
 verdict: pass
-lastRun: 2026-11-28T18:46:58Z
-evidence: The projection retains dependency and association in opposite directions and two transitions on the Order machine.
+lastRun: 2026-11-29T17:27:21Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+evidenceOrigin:
+  kind: engine-observed

@@ -23,12 +23,18 @@ tests:
     criterion_hash: cd300b0d9a007ac5
     test_hash: 6e8532445e421b02
     verdict: pass
-    last_run: 2026-11-28T18:46:44Z
-    evidence: Only authored operations are applied; the test inspects the resulting directional edges and state machine.
+    last_run: 2026-11-29T17:27:20Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: bf12f92917f27d7a
   test: 6e8532445e421b02
-  files: 9e40c05fd23e1a00
+  files: 8600848a584fcba5
 verdict: pass
-lastRun: 2026-11-28T18:46:44Z
-evidence: Only authored operations are applied; the test inspects the resulting directional edges and state machine.
+lastRun: 2026-11-29T17:27:20Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+evidenceOrigin:
+  kind: engine-observed

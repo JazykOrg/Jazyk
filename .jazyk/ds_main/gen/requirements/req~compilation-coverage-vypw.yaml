@@ -23,12 +23,18 @@ tests:
     criterion_hash: b7ab3bbb18400417
     test_hash: 80e51dc8cd981902
     verdict: pass
-    last_run: 2026-11-28T20:43:57Z
-    evidence: A section without a mark has a reconciliation goal, counts in coverage totals, and has no section warning.
+    last_run: 2026-11-29T17:27:18Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: 07e409d52910157b
   test: 80e51dc8cd981902
-  files: 7a5824c825ceef38
+  files: 9851bf694a67f5dd
 verdict: pass
-lastRun: 2026-11-28T20:43:57Z
-evidence: A section without a mark has a reconciliation goal, counts in coverage totals, and has no section warning.
+lastRun: 2026-11-29T17:27:18Z
+exitCode: 0
+evidence: 'cargo test --locked --lib cli::inspect_tests::unprocessed_section_counts_toward_coverage_without_a_warning -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+evidenceOrigin:
+  kind: engine-observed

@@ -18,19 +18,19 @@ tests:
       run: cargo test --locked --lib task_runtime::default_timeout_tests::new_tasks_allow_cold_builds_and_keep_explicit_shorter_deadlines -- --exact
       cwd: bootstrap
     criterion_hash: d75170727e42e0cc
-    test_hash: d55e47fd25d663fc
+    test_hash: 21ac7da9641bcfb5
     verdict: pass
-    last_run: 2026-11-29T16:17:29Z
+    last_run: 2026-11-29T17:27:25Z
     exit_code: 0
     evidence: 'cargo test --locked --lib task_runtime::default_timeout_tests::new_tasks_allow_cold_builds_and_keep_explicit_shorter_deadlines -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/…'
     evidence_origin:
       kind: engine-observed
 hashes:
   requirement: dbf4c02440bd145c
-  test: d55e47fd25d663fc
+  test: 21ac7da9641bcfb5
   files: 30406ea523c53def
 verdict: pass
-lastRun: 2026-11-29T16:17:29Z
+lastRun: 2026-11-29T17:27:25Z
 exitCode: 0
 evidence: 'cargo test --locked --lib task_runtime::default_timeout_tests::new_tasks_allow_cold_builds_and_keep_explicit_shorter_deadlines -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/…'
 evidenceOrigin:

@@ -23,12 +23,18 @@ tests:
     criterion_hash: 1f5c32989f6eb174
     test_hash: 6e8532445e421b02
     verdict: pass
-    last_run: 2026-11-28T18:46:37Z
-    evidence: Revising a requirement edge changes the committed relationship and the existing view's on-disk PlantUML while its persisted fixed membership stays equal.
+    last_run: 2026-11-29T17:27:19Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: a84c1fbf9c604636
   test: 6e8532445e421b02
-  files: 7d77c51fd56461d0
+  files: 71100ae185ad5909
 verdict: pass
-lastRun: 2026-11-28T18:46:37Z
-evidence: Revising a requirement edge changes the committed relationship and the existing view's on-disk PlantUML while its persisted fixed membership stays equal.
+lastRun: 2026-11-29T17:27:19Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+evidenceOrigin:
+  kind: engine-observed

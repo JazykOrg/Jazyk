@@ -22,12 +22,18 @@ tests:
     criterion_hash: dd775beaac411582
     test_hash: 6e8532445e421b02
     verdict: pass
-    last_run: 2026-11-28T18:46:51Z
-    evidence: Creating a requirement records the authored requirement and its dependency projection in the same commit.
+    last_run: 2026-11-29T17:27:21Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: f2cdc34809961f1f
   test: 6e8532445e421b02
-  files: ef9a4e15f4825341
+  files: 9a34e88aa1dc7c81
 verdict: pass
-lastRun: 2026-11-28T18:46:51Z
-evidence: Creating a requirement records the authored requirement and its dependency projection in the same commit.
+lastRun: 2026-11-29T17:27:21Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::commits_refresh_derived_graph_and_rendered_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+evidenceOrigin:
+  kind: engine-observed

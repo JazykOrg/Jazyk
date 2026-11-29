@@ -112,10 +112,12 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
         }
     }
     let mut lines = Vec::new();
-    let mut any_fail = false;
+    let mut failure_origin = None;
     for (cid, t) in row.tests.iter_mut() {
         if t.test.kind == "programmatic" && t.test.run.starts_with("task:") {
-            any_fail |= t.verdict == "fail";
+            if t.verdict == "fail" {
+                failure_origin.get_or_insert_with(|| t.evidence_origin.clone());
+            }
             lines.push(json!({"requirement":rid,"criterion":cid,"verdict":t.verdict,"evidence":t.evidence,"source":"task report"}));
             continue;
         }
@@ -142,6 +144,7 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
                 artifact.display()
             );
             t.verdict = "none".into();
+            t.evidence_origin = None;
             t.exit_code = None;
             t.last_run = Some(now_iso());
             t.evidence = Some(crate::llm::truncate(&reason, 400).to_string());
@@ -158,6 +161,7 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
         match outcome {
             Ok(r) if r.runner_failed() => {
                 t.verdict = "none".into();
+                t.evidence_origin = None;
                 t.exit_code = Some(r.code);
                 t.last_run = Some(now_iso());
                 t.evidence = Some(crate::llm::truncate(&r.evidence, 400).to_string());
@@ -166,15 +170,19 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
             }
             Ok(r) => {
                 t.verdict = if r.pass { "pass".into() } else { "fail".into() };
+                t.evidence_origin = Some(crate::gen::EvidenceOrigin::EngineObserved);
                 t.exit_code = Some(r.code);
                 t.last_run = Some(now_iso());
                 t.evidence = Some(crate::llm::truncate(&r.evidence, 400).to_string());
                 t.test_hash = hash_file(&artifact_path(&store.out, gs, &t.test));
-                any_fail |= !r.pass;
+                if !r.pass {
+                    failure_origin.get_or_insert_with(|| t.evidence_origin.clone());
+                }
                 lines.push(json!({"requirement": rid, "criterion": cid, "verdict": t.verdict, "exitCode": r.code, "evidence": r.tail}));
             }
             Err(e) => {
                 t.verdict = "none".into();
+                t.evidence_origin = None;
                 t.exit_code = None;
                 t.last_run = Some(now_iso());
                 t.evidence = Some(crate::llm::truncate(&e, 400).to_string());
@@ -213,13 +221,15 @@ pub fn run_criterion_tests(store: &Store, rid: &str, gs: &GenSettings) -> Vec<Va
                 continue;
             }
             t.verdict = seen.verdict.clone();
+            t.evidence_origin = seen.evidence_origin.clone();
             t.exit_code = seen.exit_code;
             t.last_run = seen.last_run.clone();
             t.evidence = seen.evidence.clone();
             t.test_hash = seen.test_hash.clone();
         }
-        if any_fail && row.verdict == "pass" {
+        if let Some(origin) = failure_origin.filter(|_| row.verdict == "pass") {
             row.verdict = "fail".into();
+            row.evidence_origin = origin;
             row.evidence = Some("a criterion test failed".into());
         }
         Ok(())
@@ -313,6 +323,7 @@ pub fn record_runner_failure(
         // The previous verdict is not today's answer: this run moved lastRun and
         // learned nothing, so the row is unknown rather than stale-but-confident.
         row.verdict = "none".into();
+        row.evidence_origin = None;
         row.exit_code = Some(code);
         row.evidence = Some(crate::llm::truncate(evidence, 300));
         row.last_run = Some(now_iso());
@@ -329,6 +340,7 @@ pub fn record_runner_failure(
                 && (t.test.name == name || (t.test.run == run && t.test.cwd == cwd))
             {
                 t.verdict = "none".into();
+                t.evidence_origin = None;
                 t.exit_code = Some(code);
                 t.evidence = row.evidence.clone();
                 t.last_run = row.last_run.clone();

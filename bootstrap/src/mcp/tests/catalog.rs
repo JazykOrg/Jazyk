@@ -448,7 +448,7 @@ fn workflow_policy_and_skills_match_agents_mcp_acp_and_restricted_servings() {
                 .unwrap();
             let reply: Value =
                 serde_json::from_str(reply["content"][0]["text"].as_str().unwrap()).unwrap();
-            assert_eq!(reply["body"], skill.prepared);
+            assert_eq!(reply["body"], skill.content());
         }
         assert!(!refusal(server.handle(
             "tools/call",

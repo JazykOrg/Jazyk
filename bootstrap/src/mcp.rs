@@ -208,6 +208,7 @@ mod benchmark;
 mod catalog;
 mod chat;
 mod dispatch;
+mod ledger;
 mod lifecycle;
 mod open_work;
 mod review_scope;

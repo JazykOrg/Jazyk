@@ -56,6 +56,10 @@ patterns and selector before rerunning.
 run_task snapshots current eligible workspace files, including new file-tool
 writes before record_generation. source_revision alone is not proof of stale
 input. Use the input digest and retained evidence to diagnose snapshot issues.
+A saved local Podman task with receipt_inputs materializes only its listed
+workspace files and retains reports without importing them. Use its run ID when recording
+a fenced binding. Include all test inputs, named test artifacts, and named
+implementation files in the saved list.
 update_tasks replaces the whole list, so retain unrelated tasks and use the returned
 revision on the next call. Inspect the run's status, logs,
 retained changes, products, and per-case results. Repair owned files and start a

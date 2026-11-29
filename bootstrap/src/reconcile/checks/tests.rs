@@ -73,6 +73,7 @@ fn drift_check_flags_missing_literals_with_a_question() {
         verdict: "none".into(),
         last_run: None,
         exit_code: None,
+        evidence_origin: None,
         evidence: None,
     };
     let mut ledger = Ledger::default();

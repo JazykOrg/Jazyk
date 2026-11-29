@@ -364,7 +364,7 @@ impl Board {
                 }
             }
         }
-        if control.generate == "manual" && control.released.generate != store.status.generation {
+        if !control.allows_generation(store.status.generation) {
             for g in goals.iter().filter(|g| is_open(g)) {
                 if Self::release_stage(&g.kind) == Some("generate") {
                     gated.insert(g.id.clone());

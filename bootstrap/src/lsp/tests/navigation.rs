@@ -68,6 +68,7 @@ fn requirement_card_links_the_requirement_code_and_test() {
             verdict: "none".into(),
             last_run: None,
             exit_code: None,
+            evidence_origin: None,
             evidence: None,
         },
     );
@@ -561,6 +562,7 @@ fn source_traceability_uses_unsaved_anchors_and_criterion_tests() {
                     verdict: "none".into(),
                     last_run: None,
                     exit_code: None,
+                    evidence_origin: None,
                     evidence: None,
                 },
             )]),
@@ -568,6 +570,7 @@ fn source_traceability_uses_unsaved_anchors_and_criterion_tests() {
             verdict: "none".into(),
             last_run: None,
             exit_code: None,
+            evidence_origin: None,
             evidence: None,
         },
     );
@@ -638,6 +641,7 @@ fn source_traceability_qualifies_shared_sites_and_opens_each_sets_requirement() 
                 verdict: "none".into(),
                 last_run: None,
                 exit_code: None,
+                evidence_origin: None,
                 evidence: None,
             },
         );
@@ -737,6 +741,7 @@ fn multi_anchor_navigation_uses_sections_and_survives_requirement_merges() {
             verdict: "none".into(),
             last_run: None,
             exit_code: None,
+            evidence_origin: None,
             evidence: None,
         },
     );

@@ -1,6 +1,5 @@
-// Store version 5: the committed set holds the current graph and its decisions, never
-// work. Work is computed from what is there; what one machine knows beyond that (the
-// open change records it holds, parked goals, pending alignment) is its local build
+// The committed set holds the current graph, decisions, and pending anchor evidence.
+// What one machine knows beyond that (open change records, parked goals) is its local build
 // progress. Mirrors docs/compiler/graph.md#what-needs-building and
 // docs/compiler/jazyk-folder.md.
 use super::*;
@@ -25,6 +24,11 @@ pub(super) fn header_for(path: &Path) -> Option<String> {
     const PLAIN: &str = " Written by jazyk.";
     let (sentence, tail, schema): (&str, &str, Option<&str>) = match (grand, parent, name) {
         (_, _, "store.yaml") => ("Jazyk store: the version of this set's files.", PLAIN, Some("store")),
+        (_, "graph", "alignment.yaml") => (
+            "Jazyk alignment: pending source evidence that protects anchors during the sweep.",
+            EDIT,
+            None,
+        ),
         ("local", _, "build.yaml") | (_, "local", "build.yaml") => (
             "Jazyk build state: this machine's commit counter, last verdict, and costs.",
             LOCAL,
@@ -404,8 +408,8 @@ pub(super) fn save_decisions(out: &Path, d: &Decisions, lookalikes: &[LookalikeV
 // ---- build progress ----
 
 // What one machine knows beyond the committed state: the open change records it holds,
-// the goals a build parked, the pending alignment proposals, the anchors placed for
-// re-evaluation. Local, never committed; a clone or a merge computes its work again.
+// the goals a build parked and the anchors placed for re-evaluation. The local
+// alignment mirror also supports checkouts written before canonical alignment.
 // Mirrors docs/compiler/graph.md#a-builds-progress.
 #[derive(Serialize, Deserialize, Default)]
 pub(super) struct RunFile {
@@ -601,6 +605,16 @@ impl Store {
             r.detail = detail;
             r
         };
+
+        for block in &self.status.alignment {
+            let anchors: BTreeSet<_> = block.proposals.iter().map(|p| &p.anchor).collect();
+            found.push(rec(
+                CHANGE_ALIGNMENT_PENDING,
+                &block.doc,
+                "alignment",
+                serde_json::json!({"proposals": anchors}),
+            ));
+        }
 
         // Sections the graph does not reflect yet: no coverage mark.
         for (doc, d) in &self.docs {

@@ -100,6 +100,7 @@ fn shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_
                     verdict: "pass".into(),
                     last_run: None,
                     exit_code: None,
+                    evidence_origin: None,
                     evidence: None,
                 },
             );

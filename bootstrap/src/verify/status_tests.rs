@@ -280,6 +280,7 @@ fn test_reclassification_reopens_development_without_treating_tests_as_implement
             verdict: "none".into(),
             last_run: None,
             exit_code: None,
+            evidence_origin: None,
             evidence: None,
         },
     );
@@ -367,4 +368,43 @@ fn the_verify_gate_reads_the_landed_verdict() {
     );
     assert!(gate(&s, &gs, "req:none").unwrap_err().contains("bind work"));
     crate::vfs::remove_dir_all(&out).ok();
+}
+
+#[test]
+fn legacy_evidence_text_and_task_selector_do_not_imply_provenance() {
+    let _scope = crate::vfs::Scope::enter(&crate::file_tree::Snapshot::new());
+    let out = std::path::Path::new("/project/.jazyk");
+    let (store, gs) = fixture(out);
+    let mut ledger = Ledger::load(out);
+    let row = ledger.requirements.get_mut("req:shop-1").unwrap();
+    row.verdict = "pass".into();
+    row.test.run = "task:previous-suite".into();
+    row.evidence = Some("run signed-looking-id: passed".into());
+    assert!(row.evidence_origin.is_none());
+    ledger.save(out).unwrap();
+    let rows = pending(&store, &gs, Some("all"), None);
+    let row = rows
+        .iter()
+        .find(|r| r["requirement"] == "req:shop-1")
+        .unwrap();
+    assert_eq!(row["status"], "verified");
+    assert_eq!(row["evidenceProvenance"]["headline"]["kind"], "untracked");
+
+    super::mark::mark_with_origin(
+        &store,
+        "req:shop-1",
+        "pass",
+        None,
+        Some("run signed-looking-id: passed"),
+        None,
+        &gs,
+        crate::gen::EvidenceOrigin::CallerReported,
+    )
+    .unwrap();
+    let rows = pending(&store, &gs, Some("all"), None);
+    assert_eq!(rows[0]["status"], "verified");
+    assert_eq!(
+        rows[0]["evidenceProvenance"]["headline"]["kind"],
+        "caller-reported"
+    );
 }

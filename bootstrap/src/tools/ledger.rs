@@ -183,6 +183,20 @@ impl ToolSession {
     }
 
     pub(super) fn record_binding_tool(&mut self, args: &Value) -> Result<Value, ToolError> {
+        if args.get("testRunId").is_some() {
+            return Err(ToolError::new(
+                "bad-test-receipt",
+                "testRunId requires fenced MCP cohort recording".into(),
+            ));
+        }
+        self.record_binding_evidence(args, None)
+    }
+
+    pub(crate) fn record_binding_evidence(
+        &mut self,
+        args: &Value,
+        test_run: Option<&str>,
+    ) -> Result<Value, ToolError> {
         let rid = Self::str_arg(args, "requirement")?;
         let verdict = Self::str_arg(args, "verdict")?;
         let gs = self.gen_settings();
@@ -198,7 +212,20 @@ impl ToolSession {
                 .into(),
             ));
         }
-        crate::bind::record(
+        if test_run.is_none() {
+            return crate::bind::record(
+                &self.snapshot,
+                &rid,
+                &files,
+                &args["test"],
+                &args["tests"],
+                &verdict,
+                evidence.as_deref(),
+                &gs,
+            )
+            .map_err(|e| ToolError::new("bad-binding", e));
+        }
+        crate::bind::record_binding(
             &self.snapshot,
             &rid,
             &files,
@@ -207,8 +234,17 @@ impl ToolSession {
             &verdict,
             evidence.as_deref(),
             &gs,
+            test_run,
         )
-        .map_err(|e| ToolError::new("bad-binding", e))
+        .map_err(|e| {
+            if let Some(message) = e.strip_prefix("stale-test-evidence: ") {
+                ToolError::new("stale-test-evidence", message.into())
+            } else if let Some(message) = e.strip_prefix("bad-test-receipt: ") {
+                ToolError::new("bad-test-receipt", message.into())
+            } else {
+                ToolError::new("bad-binding", e)
+            }
+        })
     }
 
     pub(super) fn verification_tasks_tool(&mut self, args: &Value) -> Result<Value, ToolError> {

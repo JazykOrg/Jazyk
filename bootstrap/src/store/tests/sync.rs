@@ -233,7 +233,7 @@ fn sync_docs_numbers_one_generation_without_duplicate_record_ids() {
 }
 
 // A moved-and-edited section yields proposals, not stale anchors; the block persists
-// in status.yaml and the anchor survives the sweep until the session decides.
+// with the graph and the anchor survives the sweep until the session decides.
 #[test]
 fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     let mut s = Store {
@@ -414,6 +414,7 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     );
     assert_eq!(report.applied, 3, "{:?}", report.skipped);
     assert!(s.status.alignment.is_empty());
+    assert!(Store::load(&s.out).status.alignment.is_empty());
     assert!(!s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
     assert_eq!(
         s.graph.requirements["req:t-1"]
@@ -483,6 +484,159 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     });
     s.apply(vec![], &commit);
     assert!(s.status.reevaluate.is_empty());
+}
+
+#[test]
+fn pending_alignment_survives_a_canonical_transfer_and_a_second_edit() {
+    let mut original = Store {
+        out: own_dir("portable-alignment"),
+        ..Default::default()
+    };
+    let before = "# T\n\n## Rule\n\nThe queue rejects stale tickets. The queue keeps every accepted ticket in order. The implementation records queue events beside the ticket history.";
+    let after = before
+        .replace("## Rule", "## Handling")
+        .replace("stale tickets", "expired tickets");
+    let parse = |text: &str| {
+        BTreeMap::from([(
+            "docs/main.md".into(),
+            (hash_hex(text), crate::md::parse_sections(text)),
+        )])
+    };
+    original.sync_docs(&parse(before));
+    let quote = "The queue rejects stale tickets.";
+    original
+        .graph
+        .requirements
+        .insert("req:queue".into(), req_at("docs/main.md", "/t/rule", quote));
+    original.sync_docs(&parse(&after));
+    let evidence = original.status.alignment.clone();
+    assert_eq!(evidence.len(), 1);
+    assert_eq!(evidence[0].proposals.len(), 1);
+    let first = &evidence[0].proposals[0];
+    assert_eq!(first.from, "docs/main.md#/t/rule");
+    assert_eq!(first.quote, quote);
+    assert!(first.excerpt.contains(quote));
+    assert_eq!(first.candidates[0].section, "docs/main.md#/t/handling");
+    assert!(!original.docs["docs/main.md"]
+        .sections
+        .contains_key("/t/rule"));
+
+    // An existing local-only record upgrades on the first write.
+    let portable = crate::layout::alignment_file(&original.out);
+    std::fs::remove_file(&portable).unwrap();
+    let mut legacy = Store::load(&original.out);
+    assert_eq!(legacy.status.alignment, evidence);
+    legacy.write_status("save portable evidence").unwrap();
+    assert!(portable.exists());
+
+    let transfer = own_dir("portable-alignment-copy");
+    std::fs::copy(original.out.join("store.yaml"), transfer.join("store.yaml")).unwrap();
+    for folder in ["graph", "sources"] {
+        copy_dir(&original.out.join(folder), &transfer.join(folder));
+    }
+    let mut copied = Store::load(&transfer);
+    assert_eq!(copied.status.alignment, evidence);
+    assert!(copied
+        .status
+        .has_change(CHANGE_ALIGNMENT_PENDING, "docs/main.md"));
+    copied.sync_docs_in_memory(&parse(&after));
+    copied.gc();
+    assert_eq!(
+        copied.graph.requirements["req:queue"].sources[0].quote,
+        quote
+    );
+
+    let second = format!(
+        "{}\n\n## Unrelated\n\nThis describes a different feature.",
+        after.replace("expired tickets", "revised tickets")
+    );
+    for mut store in [Store::load(&original.out), Store::load(&transfer)] {
+        store.sync_docs(&parse(&second));
+        let replanned = &store.status.alignment[0].proposals[0];
+        assert_eq!(replanned.from, first.from);
+        assert_eq!(replanned.quote, first.quote);
+        assert_eq!(replanned.excerpt, first.excerpt);
+        assert_eq!(replanned.candidates[0].section, "docs/main.md#/t/handling");
+        assert!(replanned.candidates[0].excerpt.contains("revised tickets"));
+        store.gc();
+        assert_eq!(
+            store.graph.requirements["req:queue"].sources[0].section,
+            "/t/rule"
+        );
+        let reloaded = Store::load(&store.out);
+        assert_eq!(reloaded.status.alignment, store.status.alignment);
+
+        // A fresh search can still prove that the anchor has no home.
+        let local_path = crate::layout::run_file(&store.out);
+        let stale_local = std::fs::read(&local_path).unwrap();
+        store.sync_docs(&parse("# Zodiac\n\nPlanets travel."));
+        assert!(store.status.alignment.is_empty());
+        std::fs::write(&local_path, stale_local).unwrap();
+        assert!(Store::load(&store.out).status.alignment.is_empty());
+        store.gc();
+        assert!(!store.graph.requirements.contains_key("req:queue"));
+    }
+}
+
+#[test]
+fn pending_alignment_tracks_a_matched_destination_across_files() {
+    let mut store = Store {
+        out: own_dir("portable-alignment-cross-file"),
+        ..Default::default()
+    };
+    let quote = "The queue rejects stale tickets.";
+    let body = format!(
+        "{quote} The queue keeps every accepted ticket in order. The implementation records queue events beside the ticket history."
+    );
+    let docs = |original: &str, destination: &str| {
+        [("source.md", original), ("destination.md", destination)]
+            .into_iter()
+            .map(|(path, text)| {
+                (
+                    path.into(),
+                    (hash_hex(text), crate::md::parse_sections(text)),
+                )
+            })
+            .collect()
+    };
+    store.sync_docs(&docs(
+        &format!("# Reference\n\n## Rule\n\n{body}"),
+        "# Guide",
+    ));
+    store.graph.requirements.insert(
+        "req:queue".into(),
+        req_at("source.md", "/reference/rule", quote),
+    );
+    let edited = body.replace("stale tickets", "expired tickets");
+    store.sync_docs(&docs(
+        "# Reference",
+        &format!("# Guide\n\n## Handling\n\n{edited}"),
+    ));
+    let first = &store.status.alignment[0].proposals[0];
+    assert_eq!(
+        first.candidates[0].section,
+        "destination.md#/guide/handling"
+    );
+    assert!(!first.candidates[0].quote_locates);
+
+    let mut store = Store::load(&store.out);
+    store.sync_docs(&docs(
+        "# Reference",
+        &format!("# Guide\n\n## Ticket Handling\n\n{edited}"),
+    ));
+    let proposal = &store.status.alignment[0].proposals[0];
+    assert_eq!(proposal.from, "source.md#/reference/rule");
+    assert_eq!(proposal.quote, quote);
+    assert_eq!(
+        proposal.candidates[0].section,
+        "destination.md#/guide/ticket-handling"
+    );
+    assert!(!proposal.candidates[0].quote_locates);
+    store.gc();
+    assert_eq!(
+        store.graph.requirements["req:queue"].sources[0].quote,
+        quote
+    );
 }
 
 // Exact moves are journaled, and a heading level change is an exact move: nothing

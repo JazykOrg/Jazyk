@@ -569,8 +569,48 @@ fn chat_release_unblocks_binding_and_empty_generation_names_prerequisites() {
         crate::vfs::read_to_string(dir.join(".jazyk/jazyk.toml")).unwrap(),
         config
     );
+    let scoped = json!({"entity": "ent:greeter"});
+    let combined = decode(call(
+        "binding_tasks",
+        json!({
+            "entity": "ent:greeter", "includeProgress": true
+        }),
+    ));
+    for (kind, tool) in [
+        ("bind", "binding_tasks"),
+        ("generate", "generation_tasks"),
+        ("verify", "verification_tasks"),
+    ] {
+        let separate = decode(call(tool, scoped.clone()));
+        assert_eq!(combined[kind]["count"], separate["count"], "{combined}");
+        assert_eq!(combined[kind]["readyCount"], separate["readyCount"]);
+    }
     let binding = call("begin_binding", json!({"requirement":"req:greet"}));
     assert_ne!(binding["isError"], true, "{binding}");
+    let deferred = || {
+        decode(call(
+            "begin_binding",
+            json!({
+                "requirement": "req:greet", "deferInstructions": true
+            }),
+        ))
+    };
+    let first = deferred();
+    let mut repeated = deferred();
+    assert!(repeated.as_object_mut().unwrap().remove("repeat").is_some());
+    assert_eq!(first, repeated);
+    let reference = &first["instructionSkill"];
+    let fresh = chat_server(&dir);
+    let body = decode(fresh.handle("tools/call", &reference["fetch"]).unwrap());
+    assert_eq!(reference["contentHash"], body["contentHash"]);
+    assert!(body["body"]
+        .as_str()
+        .unwrap()
+        .ends_with(crate::bind::contract()));
+    let mut expected = decode(binding);
+    expected.as_object_mut().unwrap().remove("instructions");
+    expected["instructionSkill"] = reference.clone();
+    assert_eq!(first, expected);
     let reader = McpServer::with_bridge(
         project,
         out,
@@ -1325,4 +1365,369 @@ fn chat_classify_input_stays_staged_in_open_batch() {
     call("abandon_goals", json!({}));
     assert!(Store::load(&project.out).decisions.inputs.is_empty());
     crate::vfs::remove_dir_all(dir).unwrap();
+}
+
+fn binding_cohort_fixture(tag: &str, task: &str) -> (std::path::PathBuf, crate::project::Project) {
+    let dir = bare_dir(tag);
+    let config = dir.join(".jazyk/jazyk.toml");
+    let original = crate::vfs::read_to_string(&config).unwrap();
+    crate::vfs::write(
+        &config,
+        format!(
+            "{}\n{task}",
+            original.replace("source = []", "source = [\"*.rs\"]")
+        ),
+    )
+    .unwrap();
+    crate::vfs::write(
+        dir.join("checks.rs"),
+        "#[test]\nfn left() {}\n#[test]\nfn right() {}\n",
+    )
+    .unwrap();
+    crate::vfs::write(dir.join("implementation.rs"), "fn service() {}\n").unwrap();
+    let workspace = crate::document_sets::Workspace::load(&dir).unwrap();
+    let project = workspace.resolve(Some("ds_main")).unwrap();
+    let out = project.out.clone();
+    let mut store = Store::load(&out);
+    store.graph.entities.insert(
+        "ent:service".into(),
+        crate::model::Entity {
+            name: "Service".into(),
+            ..Default::default()
+        },
+    );
+    for side in ["left", "right"] {
+        let rid = format!("req:{side}");
+        store.graph.requirements.insert(
+            rid.clone(),
+            crate::model::Requirement {
+                statement: format!("The service returns the {side} value."),
+                entities: vec!["ent:service".into()],
+                ..Default::default()
+            },
+        );
+        store.graph.criteria.insert(
+            format!("crit:{side}"),
+            crate::model::Criterion {
+                requirement: rid,
+                statement: format!("The observed value is {side}."),
+                ..Default::default()
+            },
+        );
+    }
+    store.save_for_test();
+    (dir, project)
+}
+
+#[test]
+fn exact_binding_cohort_checks_release_roster_and_each_record_fence() {
+    let (dir, project) = binding_cohort_fixture("exact-binding-cohort", "");
+    let out = project.out.clone();
+    let server = McpServer::with_bridge(
+        project,
+        out.clone(),
+        vec!["chat".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let call = |name, args| {
+        let reply = server
+            .handle("tools/call", &json!({"name": name, "arguments": args}))
+            .unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let cohort = json!({"entity": "ent:service", "requirements": ["req:right", "req:left"]});
+    assert_eq!(
+        call("begin_binding", cohort.clone())["error"]["rule"],
+        "awaiting-release"
+    );
+    call("release_work", json!({"stage": "generate"}));
+    assert_eq!(Store::load(&out).status.generation, 0);
+    let bad_roster = call(
+        "begin_binding",
+        json!({"entity":"ent:service","requirements":["req:right", "req:missing"]}),
+    );
+    assert_eq!(bad_roster["error"]["rule"], "binding-scope-mismatch");
+    assert_eq!(bad_roster["mismatches"][0]["index"], 1);
+    let opened = call("begin_binding", cohort);
+    assert_eq!(opened["rows"][0]["requirement"], "req:right", "{opened}");
+    assert_eq!(opened["rows"][1]["requirement"], "req:left");
+    assert!(opened["rows"][0]["instructions"].is_null());
+    assert_eq!(opened["instructionSkill"]["name"], "bind");
+    let evidence = |side: &str, row: usize| {
+        json!({
+            "requirement": format!("req:{side}"),
+            "bindingFence": opened["rows"][row]["bindingFence"],
+            "files": ["implementation.rs"],
+            "tests": [{
+                "criterion": format!("crit:{side}"), "kind": "programmatic",
+                "label": side, "artifact": "checks.rs", "name": side,
+                "run": format!("cargo test {side}"), "verdict": "pass",
+            }],
+            "verdict": "pass"
+        })
+    };
+    let right = evidence("right", 0);
+    let accepted = call("record_binding", right.clone());
+    assert_eq!(accepted["recorded"], "req:right", "{accepted}");
+    let refusal = call("record_binding", right);
+    assert_eq!(refusal["error"]["rule"], "stale-binding-fence", "{refusal}");
+    let accepted = call("record_binding", evidence("left", 1));
+    assert_eq!(accepted["recorded"], "req:left", "{accepted}");
+    let progress = call(
+        "binding_tasks",
+        json!({"entity":"ent:service", "includeProgress":true}),
+    );
+    assert_eq!(progress["bind"]["count"], 0, "{progress}");
+    crate::vfs::remove_dir_all(&dir).ok();
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_retained_suite_fences_test_and_source_bytes_across_independent_bindings() {
+    use crate::task_runtime;
+    use base64::{engine::general_purpose::STANDARD, Engine};
+
+    let (dir, project) = binding_cohort_fixture(
+        "binding-run-evidence",
+        r#"
+[[tasks]]
+id = "suite"
+name = "Suite"
+description = "Run the two checks"
+command = "suite"
+reports = ["report.xml"]
+"#,
+    );
+    let out = project.out.clone();
+    crate::control::release(&project, &out, Some("generate"));
+    let suite = |id: &str, report: &str| {
+        // Exercise the engine reader through the same finalized record format
+        // the native runtime writes, with no container runtime dependency.
+        let dir_run = task_runtime::runtime_dir(&dir).join("runs").join(id);
+        crate::vfs::create_dir_all(&dir_run).unwrap();
+        let (_, tasks) = task_runtime::load(&dir).unwrap();
+        let task = &tasks[0];
+        let inputs = task_runtime::snapshot(&dir).unwrap();
+        let digest = task_runtime::input_hash(&inputs);
+        for (name, value) in [
+            (
+                "request.json",
+                json!({"operation_key": id, "task": task, "files": inputs, "input_digest": digest}),
+            ),
+            (
+                "state.json",
+                json!({"id": id, "location": "local", "task": task, "input_digest": digest,
+                "state": "succeeded", "terminated": true, "finalized": true}),
+            ),
+            (
+                "validated.json",
+                json!({"status": "succeeded", "complete": true, "exit_code": 0,
+                "log": "", "files": {}, "reports": {"report.xml": STANDARD.encode(report)}, "cache": {},
+                "deleted": [], "products": []}),
+            ),
+        ] {
+            crate::vfs::write(dir_run.join(name), serde_json::to_vec(&value).unwrap()).unwrap();
+        }
+    };
+    let report = r#"<testsuite><testcase classname="Checks" name="left"/><testcase classname="Checks" name="right"/></testsuite>"#;
+    suite("original", report);
+    let server = McpServer::with_bridge(
+        project,
+        out.clone(),
+        vec!["chat".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let call = |name, args| {
+        let reply = server
+            .handle("tools/call", &json!({"name": name, "arguments": args}))
+            .unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let opened = call(
+        "begin_binding",
+        json!({"entity":"ent:service","requirements":["req:left","req:right"]}),
+    );
+    assert_eq!(opened["rows"].as_array().unwrap().len(), 2);
+    let evidence = |side: &str, row: usize, id: &str| {
+        json!({
+            "requirement": format!("req:{side}"), "bindingFence": opened["rows"][row]["bindingFence"],
+            "files": ["implementation.rs"], "testRunId": id,
+            "tests": [{"criterion": format!("crit:{side}"), "kind":"programmatic",
+                "artifact":"checks.rs", "name":format!("Checks::{side}"), "run":"task:suite", "verdict":"pass"}],
+            "verdict": "pass"
+        })
+    };
+    let test = dir.join("checks.rs");
+    let original_tests = crate::vfs::read(&test).unwrap();
+    crate::vfs::write(
+        &test,
+        "#[test]\nfn left() { panic!(); }\n#[test]\nfn right() {}\n",
+    )
+    .unwrap();
+    let stale = call("record_binding", evidence("left", 0, "original"));
+    assert_eq!(stale["error"]["rule"], "stale-test-evidence", "{stale}");
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+    crate::vfs::write(&test, original_tests).unwrap();
+
+    crate::vfs::write(
+        dir.join("implementation.rs"),
+        "fn service() { panic!(); }\n",
+    )
+    .unwrap();
+    let stale = call("record_binding", evidence("left", 0, "original"));
+    assert_eq!(stale["error"]["rule"], "stale-test-evidence", "{stale}");
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+    crate::vfs::write(
+        dir.join("implementation.rs"),
+        "fn service() { assert_eq!(1, 1); }\n",
+    )
+    .unwrap();
+    suite("current", report);
+    let without_fence = {
+        let mut args = evidence("left", 0, "current");
+        args.as_object_mut().unwrap().remove("bindingFence");
+        args
+    };
+    assert_eq!(
+        call("record_binding", without_fence)["error"]["rule"],
+        "bad-test-receipt"
+    );
+
+    let mut wrong = evidence("left", 0, "current");
+    wrong["tests"][0]["verdict"] = json!("fail");
+    let denied = call("record_binding", wrong);
+    assert_eq!(denied["error"]["rule"], "bad-test-receipt", "{denied}");
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+
+    for (side, row) in [("right", 1), ("left", 0)] {
+        let recorded = call("record_binding", evidence(side, row, "current"));
+        assert_eq!(recorded["status"], "verified", "{recorded}");
+        let provenance = &recorded["evidenceProvenance"];
+        assert_eq!(provenance["headline"]["kind"], "runtime-sealed");
+        assert_eq!(provenance["headline"]["runId"], "current");
+        assert_eq!(
+            provenance["headline"]["inputDigest"],
+            recorded["inputDigest"]
+        );
+        assert_eq!(
+            provenance["criteria"][format!("crit:{side}")],
+            provenance["headline"]
+        );
+        assert_eq!(recorded["testRunId"], "current");
+        assert_eq!(recorded["inputDigest"].as_str().unwrap().len(), 64);
+    }
+    let ledger = crate::gen::Ledger::load(&out);
+    assert_eq!(ledger.requirements.len(), 2);
+    assert_eq!(
+        ledger.requirements["req:left"].tests["crit:left"].exit_code,
+        Some(0)
+    );
+    assert!(ledger.requirements["req:right"]
+        .evidence
+        .as_ref()
+        .unwrap()
+        .starts_with("run current:"));
+    let all = || {
+        call(
+            "verification_tasks",
+            json!({"filter":"all","entity":"ent:service"}),
+        )
+    };
+    let observed = all();
+    assert!(observed["tasks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|row| row["status"] == "verified"
+            && row["evidenceProvenance"]["headline"]["kind"] == "runtime-sealed"));
+    // A caller can supply the same selector and convincing-looking evidence text.
+    // The overwrite is still an external observation, and its sibling is intact.
+    let mut reported = evidence("left", 0, "current");
+    let args = reported.as_object_mut().unwrap();
+    args.remove("testRunId");
+    args.remove("bindingFence");
+    reported["evidence"] = json!("run current: passed");
+    reported["tests"][0]["evidence"] = json!("run current: passed");
+    let recorded = call("record_binding", reported);
+    assert_eq!(recorded["status"], "verified", "{recorded}");
+    assert_eq!(
+        recorded["evidenceProvenance"]["headline"]["kind"],
+        "caller-reported"
+    );
+    let observed = all();
+    let rows = observed["tasks"].as_array().unwrap();
+    for (id, criterion, expected) in [
+        ("req:left", "crit:left", "caller-reported"),
+        ("req:right", "crit:right", "runtime-sealed"),
+    ] {
+        let row = rows.iter().find(|row| row["requirement"] == id).unwrap();
+        assert_eq!(row["status"], "verified");
+        assert_eq!(row["evidenceProvenance"]["headline"]["kind"], expected);
+        assert_eq!(
+            row["evidenceProvenance"]["criteria"][criterion]["kind"],
+            expected
+        );
+    }
+    crate::vfs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn definite_cohort_owner_mismatch_exposes_deferred_checks() {
+    let (dir, project) = binding_cohort_fixture("binding-scope-structural", "");
+    let out = project.out.clone();
+    let mut store = Store::load(&out);
+    store.graph.entities.insert(
+        "ent:peer".into(),
+        crate::model::Entity {
+            name: "Peer".into(),
+            ..Default::default()
+        },
+    );
+    store
+        .graph
+        .requirements
+        .get_mut("req:right")
+        .unwrap()
+        .entities = vec!["ent:peer".into()];
+    store.save_for_test();
+    let server = McpServer::with_bridge(
+        project,
+        out.clone(),
+        vec!["chat".into()],
+        false,
+        BridgeFlags {
+            all_tools: true,
+            ..Default::default()
+        },
+    );
+    let begin = |requirements| {
+        let reply = server.handle("tools/call", &json!({
+            "name":"begin_binding","arguments":{"entity":"ent:service","requirements":requirements}
+        })).unwrap();
+        serde_json::from_str::<Value>(reply["content"][0]["text"].as_str().unwrap()).unwrap()
+    };
+    let mixed = begin(vec!["req:left", "req:right"]);
+    assert_eq!(mixed["error"]["rule"], "binding-scope-mismatch", "{mixed}");
+    assert_eq!(mixed["mismatches"][0]["index"], 1);
+    assert_eq!(mixed["checked"]["readiness"], false);
+    assert_eq!(mixed["checked"]["release"], false);
+    assert_eq!(
+        mixed["readinessDeferred"],
+        json!([{"index":0,"requirement":"req:left"}])
+    );
+    assert_eq!(begin(vec!["req:left"])["error"]["rule"], "awaiting-release");
+    assert_eq!(
+        begin(vec!["req:missing", "req:right"])["error"]["rule"],
+        "awaiting-release"
+    );
+    assert!(crate::gen::Ledger::load(&out).requirements.is_empty());
+    crate::vfs::remove_dir_all(&dir).ok();
 }

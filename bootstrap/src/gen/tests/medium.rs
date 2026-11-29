@@ -90,6 +90,7 @@ fn medium_divergence_names_disjoint_tool_families() {
         verdict: "none".into(),
         last_run: None,
         exit_code: None,
+        evidence_origin: None,
         evidence: None,
     };
     let mut ledger = Ledger {

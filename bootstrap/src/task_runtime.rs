@@ -131,6 +131,7 @@ pub const TOOLS: [&str; 9] = [
 ];
 pub const MAX_BYTES: usize = 48 * 1024 * 1024;
 pub const MAX_FILES: usize = 8192;
+const RECEIPT_RUNTIME: &str = "Report-only runs require native local Podman.";
 fn image() -> String {
     "python:3.12-slim".into()
 }
@@ -166,6 +167,8 @@ pub struct Task {
     pub cache: Vec<String>,
     #[serde(default)]
     pub reports: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub receipt_inputs: Option<Vec<String>>,
 }
 impl Task {
     pub fn validate(&self) -> Result<(), String> {
@@ -234,6 +237,29 @@ impl Task {
                     .literal_separator(true)
                     .build()
                     .map_err(|e| format!("Task {} {field} pattern {pattern:?}: {e}", self.id))?;
+            }
+        }
+        if let Some(paths) = &self.receipt_inputs {
+            if paths.is_empty() || paths.len() > MAX_FILES {
+                return Err("receipt_inputs needs between 1 and 8192 paths.".into());
+            }
+            if self.reports.is_empty() || !self.cache.is_empty() || !self.products.is_empty() {
+                return Err(
+                    "receipt_inputs requires reports and excludes cache and products.".into(),
+                );
+            }
+            let mut unique = BTreeSet::new();
+            for path in paths {
+                if !safe_path(path)
+                    || protected(path)
+                    || matches(&self.reports, path)
+                    || !unique.insert(path)
+                    || path
+                        .split('/')
+                        .any(|part| matches!(part, "node_modules" | "target" | ".cache"))
+                {
+                    return Err(format!("Invalid or repeated receipt input `{path}`."));
+                }
             }
         }
         Ok(())
@@ -338,6 +364,9 @@ pub fn edit(source: &str, tasks: &[Task]) -> Result<String, String> {
             .unwrap_or_default();
         for (key, value) in fresh.iter() {
             table.insert(key, value.clone());
+        }
+        if task.receipt_inputs.is_none() {
+            table.remove("receipt_inputs");
         }
         entries.push(table);
     }
@@ -456,6 +485,55 @@ pub fn snapshot(root: &Path) -> Result<BTreeMap<String, String>, String> {
     walk(root, root, &mut files, &mut 0, &products, false)?;
     Ok(files)
 }
+
+pub(crate) fn capture_inputs(root: &Path, task: &Task) -> Result<BTreeMap<String, String>, String> {
+    let Some(paths) = &task.receipt_inputs else {
+        return snapshot(root);
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        return selected_inputs(root, paths);
+    }
+    let _ = paths;
+    Err(RECEIPT_RUNTIME.into())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn selected_inputs(root: &Path, paths: &[String]) -> Result<BTreeMap<String, String>, String> {
+    use std::{fs, io::Read};
+
+    let mut files = BTreeMap::new();
+    let mut remaining = MAX_BYTES;
+    for relative in paths {
+        let path = root.join(relative);
+        let unavailable =
+            || format!("Receipt input `{relative}` is missing or is not a project file.");
+        if path
+            .ancestors()
+            .take_while(|p| *p != root)
+            .any(crate::vfs::is_symlink)
+            || path
+                .ancestors()
+                .skip(1)
+                .take_while(|p| *p != root)
+                .any(|dir| dir.join(".jazyk/jazyk.toml").exists())
+            || !fs::symlink_metadata(&path).is_ok_and(|metadata| metadata.is_file())
+        {
+            return Err(unavailable());
+        }
+        let file = fs::File::open(&path).map_err(|e| format!("Receipt input `{relative}`: {e}"))?;
+        let mut data = Vec::new();
+        file.take(remaining as u64 + 1)
+            .read_to_end(&mut data)
+            .map_err(|e| format!("Receipt input `{relative}`: {e}"))?;
+        remaining = remaining
+            .checked_sub(data.len())
+            .ok_or("Receipt input exceeds 48 MiB.")?;
+        files.insert(relative.clone(), STANDARD.encode(data));
+    }
+    Ok(files)
+}
+
 pub fn input_hash(files: &BTreeMap<String, String>) -> String {
     digest(&serde_json::to_vec(files).unwrap())
 }
@@ -704,6 +782,14 @@ fn call_impl(
             task.timeout_seconds = seconds;
         };
         task.validate()?;
+        if task.receipt_inputs.is_some()
+            && (cfg!(target_arch = "wasm32")
+                || crate::vfs::is_scoped()
+                || std::env::var_os("JAZYK_RUNTIME_URL").is_some()
+                || std::env::var("JAZYK_CONTAINER_ENGINE").as_deref() != Ok("podman"))
+        {
+            return Err(RECEIPT_RUNTIME.into());
+        }
         wait_seconds = task.timeout_seconds + 600;
         if args["expected_revision"].as_str() != Some(digest(source.as_bytes()).as_str()) {
             return Err("Task settings changed. Reload task_context before running.".into());
@@ -718,7 +804,7 @@ fn call_impl(
         if !crate::vfs::is_scoped() && std::env::var_os("JAZYK_RUNTIME_URL").is_some() {
             remote::validate_host(root)?;
         }
-        let files = snapshot(root)?;
+        let files = capture_inputs(root, &task)?;
         request["input_digest"] = json!(input_hash(&files));
         request["files"] = json!(files);
         request["task"] = json!(task);
@@ -1052,6 +1138,22 @@ fn dispatch(root: &Path, request: &Value) -> Result<Value, String> {
         Err("Connect a local engine or Cloud to execute tasks.".into())
     }
 }
+pub(crate) struct BindingRun {
+    pub(crate) task: Task,
+    pub(crate) inputs: BTreeMap<String, String>,
+    pub(crate) fingerprint: String,
+    pub(crate) result: Value,
+}
+
+pub(crate) fn retained_binding_run(root: &Path, id: &str) -> Result<BindingRun, String> {
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        return local::binding_run(root, id);
+    }
+    let _ = (root, id);
+    Err("Binding run receipts require the native local runtime.".into())
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 pub fn remote_watch(root: &Path, id: &str) -> Result<(), String> {
     remote::watch(root, id)
@@ -1390,6 +1492,81 @@ mod tests {
         tasks.push(tasks[0].clone());
         assert!(edit(CONFIG, &tasks).is_err());
     }
+
+    #[test]
+    fn receipt_settings_require_an_explicit_report_only_selection() {
+        let original = definitions(CONFIG).unwrap();
+        assert!(serde_json::to_value(&original[0]).unwrap()["receipt_inputs"].is_null());
+        let scoped = format!("{CONFIG}receipt_inputs=['src/cart.rs', 'tests/cart.rs']\n");
+        let tasks = definitions(&scoped).unwrap();
+        assert_eq!(
+            tasks[0].receipt_inputs.as_deref().unwrap(),
+            ["src/cart.rs", "tests/cart.rs"]
+        );
+        let restored = edit(&scoped, &original).unwrap();
+        assert!(!restored.contains("receipt_inputs"));
+        assert_eq!(definitions(&restored).unwrap(), original);
+
+        for suffix in [
+            "receipt_inputs=[]",
+            "receipt_inputs=['src/cart.rs','src/cart.rs']",
+            "receipt_inputs=['../other.rs']",
+            "receipt_inputs=['.jazyk/jazyk.toml']",
+            "receipt_inputs=['target/old.xml']",
+            "receipt_inputs=['tests/cart.rs']\ncache=['.cache/**']",
+            "receipt_inputs=['tests/cart.rs']\nproducts=['dist/**']",
+        ] {
+            assert!(
+                definitions(&format!("{CONFIG}{suffix}")).is_err(),
+                "{suffix}"
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn receipt_capture_only_seals_selected_regular_project_files() {
+        use std::{fs, os::unix::fs::symlink};
+
+        let directory = tempfile::tempdir().unwrap();
+        let root = directory.path();
+        fs::create_dir(root.join("src")).unwrap();
+        let mut task = definitions(CONFIG).unwrap().remove(0);
+        task.receipt_inputs = Some(vec!["test.sh".into(), "src/cart.rs".into()]);
+        task.validate().unwrap();
+        fs::write(root.join("src/cart.rs"), "original").unwrap();
+        assert!(capture_inputs(root, &task).unwrap_err().contains("test.sh"));
+        fs::write(root.join("test.sh"), "test").unwrap();
+        let original = capture_inputs(root, &task).unwrap();
+        assert_eq!(
+            original.keys().map(String::as_str).collect::<Vec<_>>(),
+            ["src/cart.rs", "test.sh"]
+        );
+        let digest = input_hash(&original);
+        for content in ["unrelated", "changed unrelated"] {
+            fs::write(root.join("unused.txt"), content).unwrap();
+            assert_eq!(input_hash(&capture_inputs(root, &task).unwrap()), digest);
+        }
+        fs::remove_file(root.join("unused.txt")).unwrap();
+        assert_eq!(input_hash(&capture_inputs(root, &task).unwrap()), digest);
+        fs::write(root.join("src/cart.rs"), "changed").unwrap();
+        assert_ne!(input_hash(&capture_inputs(root, &task).unwrap()), digest);
+        fs::remove_file(root.join("src/cart.rs")).unwrap();
+        assert!(capture_inputs(root, &task)
+            .unwrap_err()
+            .contains("src/cart.rs"));
+        symlink("../test.sh", root.join("src/cart.rs")).unwrap();
+        assert!(capture_inputs(root, &task).is_err());
+        fs::remove_file(root.join("src/cart.rs")).unwrap();
+        fs::write(root.join("src/cart.rs"), "original").unwrap();
+        fs::create_dir(root.join("src/.jazyk")).unwrap();
+        fs::write(root.join("src/.jazyk/jazyk.toml"), "version=1").unwrap();
+        assert!(capture_inputs(root, &task).is_err());
+        symlink("src", root.join("alias")).unwrap();
+        task.receipt_inputs = Some(vec!["alias/cart.rs".into()]);
+        assert!(capture_inputs(root, &task).is_err());
+    }
+
     #[test]
     fn protected_and_globs() {
         assert!(!input_allowed(".aws/credentials"));
@@ -2089,6 +2266,7 @@ pub fn import_evidence(
         {
             let (verdict, observed) = case_verdict(result, &test.test.name);
             test.verdict = verdict.into();
+            test.evidence_origin = crate::gen::EvidenceOrigin::EngineObserved.for_verdict(verdict);
             test.last_run = Some(crate::verify::now_iso());
             test.exit_code = result["exit_code"].as_i64().map(|n| n as i32);
             test.evidence = Some(format!("run {run_id}: {observed}"));
@@ -2100,6 +2278,7 @@ pub fn import_evidence(
         if row.test.kind == "programmatic" && row.test.run == reference {
             let (verdict, observed) = case_verdict(result, &row.test.name);
             row.verdict = verdict.into();
+            row.evidence_origin = crate::gen::EvidenceOrigin::EngineObserved.for_verdict(verdict);
             row.evidence = Some(format!("run {run_id}: {observed}"));
             row.last_run = Some(crate::verify::now_iso());
             row.exit_code = result["exit_code"].as_i64().map(|n| n as i32);
@@ -2384,7 +2563,8 @@ pub fn task_schema() -> Value {
         "env":{"type":"object","additionalProperties":{"type":"string"},"description":"Non-secret environment values"},
         "products":{"type":"array","items":{"type":"string"},"description":"Project-relative globs for generated files to retain"},
         "cache":{"type":"array","items":{"type":"string"},"description":"Disposable files restored before the command and saved only after success"},
-        "reports":{"type":"array","items":{"type":"string"},"description":"Fresh JUnit XML output globs for per-case evidence; do not repeat a pattern in products or cache"}
+        "reports":{"type":"array","items":{"type":"string"},"description":"Fresh JUnit XML output globs for per-case evidence; do not repeat a pattern in products or cache"},
+        "receipt_inputs":{"type":"array","minItems":1,"maxItems":8192,"uniqueItems":true,"items":{"type":"string"},"description":"Exact project-relative files for a report-only native local Podman run"}
     }})
 }
 

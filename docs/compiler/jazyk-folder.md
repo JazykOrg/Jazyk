@@ -50,6 +50,7 @@ machine, or in the host's database when hosted, and is gone when the build ends.
   local/                             local       project machine state
   <set-id>/                          one document set, e.g. my-set-ks8mf/
     store.yaml                       committed   store version
+    graph/alignment.yaml             committed   pending anchor placement evidence, when used
     graph/entities/<id>.yaml         committed   one entity
     graph/requirements/<id>.yaml     committed   one requirement
     graph/criteria/<id>.yaml         committed   one criterion
@@ -333,6 +334,12 @@ statements:
 id: ent:order
 facts: 554cea9f27e74ea7
 ```
+
+### `graph/alignment.yaml`
+
+Pending [anchor placement evidence](./alignment.md#what-applies-and-what-is-proposed)
+travels with the committed graph. The file retains an empty list after its last
+placement clears, so an old local snapshot cannot revive the proposals.
 
 ### `sources/<doc path>.yaml`
 

@@ -39,7 +39,7 @@ rewrite a task between criteria when its normal suite already covers them.
 ## Settings
 
 Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`,
-`cache`, and `reports`. Defaults are `python:3.12-slim`, project root, `small`, and
+`cache`, `reports`, and `receipt_inputs`. Defaults are `python:3.12-slim`, project root, `small`, and
 1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large
 (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most
 7200 seconds. Environment values are non-secret. Cloud provider credentials never
@@ -107,6 +107,31 @@ watchdog use that engine even if the environment changes. Inputs and outputs cop
 through the engine API. No host directory is mounted into the project container.
 Local images use the engine platform. Private images use the operator's existing
 engine registry authentication. Registry credentials never enter project files.
+
+### Report-only binding runs
+
+A saved task can opt in with `receipt_inputs`, a nonempty list of exact,
+project-relative regular files. Include every workspace file the test needs,
+including its named test artifacts and implementation files. Every listed file
+must exist. Symlinks, nested projects, protected paths, and report paths are
+ineligible. A task with this list requires `reports` and accepts no `cache`
+or `products`. An omitted list keeps the full eligible-workspace snapshot.
+
+Report-only runs require the native local Podman runtime. Podman mounts a fresh
+workspace over `/project`, disables copying from the image and automatic image
+volumes, and runs with networking disabled. Only the selected project files are
+materialized there. Dependencies outside the workspace must be in the image.
+Jazyk retains the run result and reports. Finalized scoped runs report
+`input_scope = "selected-files"`. Publication imports no outputs, cache,
+or automatic ledger verdicts. Use the retained run ID with a fenced
+[binding record](../frontends/mcp.md#generation-and-verification-over-mcp).
+Other runtime types refuse scoped runs before dispatch.
+
+Submission seals the exact selected paths and bytes. Binding publication
+recaptures the same declared files and requires the same digest and saved task.
+An edited or deleted input requires a fresh run. Adding or changing an
+unselected file leaves the digest valid. Every named test artifact and
+implementation file in the binding must have been captured by the run.
 
 ## Cancellation and limits
 

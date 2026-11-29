@@ -40,6 +40,9 @@ pub fn merge(base: &str, ours: &str, theirs: &str, path: &str) -> Result<Merged,
     } else {
         merge_value(Some(&b), Some(&o), Some(&t), "", &mut conflicts).unwrap_or(Value::Null)
     };
+    if path.ends_with("/graph/alignment.yaml") && !conflicts.is_empty() {
+        return Err("Both branches changed pending alignment evidence. Resolve the alignment file conflict.".into());
+    }
     let dirty_sections = if conflicts.is_empty() {
         Vec::new()
     } else if let Some(doc) = source_doc(path) {
@@ -318,6 +321,15 @@ mod tests {
     use super::*;
 
     const HEADER: &str = "# Jazyk entity: one concept your docs name. Written by jazyk: edit the docs, not this file.\n# yaml-language-server: $schema=https://jazyk.org/schemas/entity.json\n";
+
+    #[test]
+    fn divergent_pending_alignment_returns_a_merge_conflict() {
+        let path = ".jazyk/s/graph/alignment.yaml";
+        let ours = "[{doc: first.md, proposals: []}]";
+        let theirs = "[{doc: second.md, proposals: []}]";
+        assert!(merge("[]", ours, theirs, path).is_err());
+        assert!(merge("[]", ours, "[]", path).is_ok());
+    }
 
     #[test]
     fn fields_changed_on_one_side_each_take_that_side() {

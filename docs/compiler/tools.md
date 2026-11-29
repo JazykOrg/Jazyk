@@ -786,7 +786,7 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
   useful): requirements owing a binding, the targets of the open
   [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
   [when binding runs](../consumers/bind.md#when-binding-runs).
-- `begin_binding({requirement})`: the package for one requirement: the instructions
+- `begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions
   (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
   directions get a test, the two test kinds, falsifiability, the naming scheme), the
   statement, quote, and hash, the loaded set, the deliverable directory, the decided
@@ -800,6 +800,13 @@ tools; jazyk holds the ledger. These tools never mutate the graph.
   Opening records the current requirement for this serving and makes the worker
   visible. Other workers can open the same requirement. A conflicting later
   recording is refused.
+- MCP callers can set `deferInstructions: true` to receive `instructionSkill`
+  in place of inline instructions. Reuse the bind skill body only when its
+  `contentHash` matches. Fetch it with the returned `read_jazyk_skill` call
+  when the body is missing or its digest has changed. A new worker or a worker
+  resuming without that body fetches it before acting. Per-requirement evidence
+  and gates are the same in either response. Saved-task guidance is available
+  separately through the `execute-task` skill.
 - `record_binding({requirement, files, tests?, test?, verdict?, evidence?})`: record the
   row: the implementing files (an empty list is a finding), one test per
   [criterion](./model/criterion.md) under `tests`

@@ -1,0 +1,40 @@
+id: req:alignment-the-place-anchors-goal-2qgg
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/context.rs
+- bootstrap/src/goals/place_anchors.rs
+- bootstrap/src/store/sync.rs
+test:
+  kind: programmatic
+  label: one_document_opening_shows_both_previous_anchors_and_candidate_excerpts
+  artifact: bootstrap/src/store/tests/anchor_relocation.rs
+  name: store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts
+  run: cargo test --locked --lib store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-the-place-anchors-goal-hq1w:
+    test:
+      kind: programmatic
+      label: one_document_opening_shows_both_previous_anchors_and_candidate_excerpts
+      artifact: bootstrap/src/store/tests/anchor_relocation.rs
+      name: store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts
+      run: cargo test --locked --lib store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts -- --exact
+      cwd: bootstrap
+    criterion_hash: e5cb623ca94f0915
+    test_hash: d7f1f01037a08f13
+    verdict: pass
+    last_run: 2026-11-29T12:25:44Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.50s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/d…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 01f215bd88ed8b23
+  test: d7f1f01037a08f13
+  files: 072e87675197b463
+verdict: pass
+lastRun: 2026-11-29T12:25:44Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::anchor_relocation::one_document_opening_shows_both_previous_anchors_and_candidate_excerpts -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.50s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/d…'
+evidenceOrigin:
+  kind: engine-observed

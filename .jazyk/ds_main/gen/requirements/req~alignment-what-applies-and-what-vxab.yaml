@@ -1,0 +1,38 @@
+id: req:alignment-what-applies-and-what-vxab
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/store/sync.rs
+test:
+  kind: programmatic
+  label: an_exact_move_to_another_file_carries_coverage_and_the_source_quote
+  artifact: bootstrap/src/store/tests/anchor_relocation.rs
+  name: store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote
+  run: cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-what-applies-and-what-vgn2:
+    test:
+      kind: programmatic
+      label: an_exact_move_to_another_file_carries_coverage_and_the_source_quote
+      artifact: bootstrap/src/store/tests/anchor_relocation.rs
+      name: store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote
+      run: cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact
+      cwd: bootstrap
+    criterion_hash: 38b414b3174ce89d
+    test_hash: d7f1f01037a08f13
+    verdict: pass
+    last_run: 2026-11-29T12:25:45Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.24s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/deps/…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 9570d26d3d0ca7b3
+  test: d7f1f01037a08f13
+  files: ff1291c0023f742a
+verdict: pass
+lastRun: 2026-11-29T12:25:45Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::anchor_relocation::an_exact_move_to_another_file_carries_coverage_and_the_source_quote -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.24s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/deps/…'
+evidenceOrigin:
+  kind: engine-observed

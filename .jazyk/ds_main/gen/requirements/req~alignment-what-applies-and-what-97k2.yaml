@@ -1,0 +1,39 @@
+id: req:alignment-what-applies-and-what-97k2
+entity: ent:anchor-relocation
+files:
+- bootstrap/src/context.rs
+- bootstrap/src/store/sync.rs
+test:
+  kind: programmatic
+  label: a_locating_quote_stays_attached_through_nearby_edits
+  artifact: bootstrap/src/store/tests/anchor_relocation.rs
+  name: store::tests::anchor_relocation::a_locating_quote_stays_attached_through_nearby_edits
+  run: cargo test --locked --lib store::tests::anchor_relocation::a_locating_quote_stays_attached_through_nearby_edits -- --exact
+  cwd: bootstrap
+tests:
+  crit:alignment-what-applies-and-what-ay35:
+    test:
+      kind: programmatic
+      label: a_locating_quote_stays_attached_through_nearby_edits
+      artifact: bootstrap/src/store/tests/anchor_relocation.rs
+      name: store::tests::anchor_relocation::a_locating_quote_stays_attached_through_nearby_edits
+      run: cargo test --locked --lib store::tests::anchor_relocation::a_locating_quote_stays_attached_through_nearby_edits -- --exact
+      cwd: bootstrap
+    criterion_hash: 1f2ade9d2cee8fba
+    test_hash: d7f1f01037a08f13
+    verdict: pass
+    last_run: 2026-11-29T12:25:45Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::anchor_relocation::a_locating_quote_stays_attached_through_nearby_edits -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.25s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/deps/jazyk-8fc15fd98…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 6d58a20d43b58e3c
+  test: d7f1f01037a08f13
+  files: 46baab844910a2ce
+verdict: pass
+lastRun: 2026-11-29T12:25:45Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::anchor_relocation::a_locating_quote_stays_attached_through_nearby_edits -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.25s |      Running unittests src/lib.rs (/private/tmp/jazyk-anchor-resume.CkVeO2/debug/deps/jazyk-8fc15fd98…'
+evidenceOrigin:
+  kind: engine-observed

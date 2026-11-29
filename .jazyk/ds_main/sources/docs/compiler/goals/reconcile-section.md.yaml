@@ -503,6 +503,10 @@ coverage:
     state: covered
     note: Existing requirements quote the added lines and reflect the revised guard.
     claimedBy: g754
+  /the-reconcile-section-goal/gate:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g37
   /the-reconcile-section-goal/hints:
     state: covered
     note: Quoted requirements req:reconcile-section-hints-fkz3 cover the section’s stated behavior.

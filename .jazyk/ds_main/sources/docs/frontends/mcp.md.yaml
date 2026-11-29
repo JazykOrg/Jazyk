@@ -1144,6 +1144,10 @@ coverage:
     state: covered
     note: Quoted requirements cover the MCP toolset, transport, integration setup, and work-loop behavior stated by the section.
     claimedBy: g150
+  /mcp/compilation-over-mcp:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g34
   /mcp/exact-pair-review-scope:
     state: covered
     note: Existing requirements quote the added lines and reflect the revised guard.

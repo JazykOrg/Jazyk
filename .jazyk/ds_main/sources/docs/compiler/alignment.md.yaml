@@ -281,3 +281,7 @@ coverage:
     state: covered
     note: Current exact source and same-ID criterion record the revised anchor behavior.
     claimedBy: g12
+  /alignment/the-place-anchors-goal:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g35

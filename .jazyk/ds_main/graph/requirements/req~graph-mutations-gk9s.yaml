@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:graph-mutations-gk9s
-statement: Anchor placement updates location and optional quote. Reevaluate invalidates the affected section hash; orphaning leaves stale status. Exact moves are journaled without model work.
+statement: Anchor placement updates location and optional quote. Reevaluation marks the exact placed source in local/run.yaml until its owning section resolves, including when the quote still locates. A commit expands legacy requirement-only flags to the requirement’s existing sources. Orphaning leaves the selected anchor stale. Exact moves are journaled without model work.
 entities:
 - ent:graph-mutations
 sources:

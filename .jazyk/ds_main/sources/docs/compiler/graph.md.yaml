@@ -1421,6 +1421,10 @@ coverage:
     state: covered
     note: Quoted requirements cover registry and escalation behavior. Numeric thresholds match the implementation registry.
     claimedBy: g63
+  /graph-store/mutations:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g33
   /graph-store/obsolete-requirement-fields:
     state: covered
     note: Quoted requirements and attached sources cover source mutation, authored persistence, or legacy field compatibility.
@@ -1465,6 +1469,10 @@ coverage:
     state: covered
     note: Quoted requirements account for the section’s derivation and persistence rules.
     claimedBy: g55
+  /graph-store/what-needs-building/a-build-s-progress:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g33
   /graph-store/what-needs-building/change-records:
     state: covered
     note: The exact placed rows cover the clarified entity review fingerprint and adjoining unchanged conformance route.

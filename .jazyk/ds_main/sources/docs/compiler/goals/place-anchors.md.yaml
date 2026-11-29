@@ -296,6 +296,10 @@ coverage:
     state: covered
     note: Quoted requirements req:place-anchors-created-when-2dn9, req:place-anchors-created-when-hzp3 cover the section’s stated behavior.
     claimedBy: g348
+  /the-place-anchors-goal/gate:
+    state: covered
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g36
   /the-place-anchors-goal/hints:
     state: covered
     note: Quoted requirements req:place-anchors-hints-swnh cover the section’s stated behavior.

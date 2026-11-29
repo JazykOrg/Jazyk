@@ -1,0 +1,37 @@
+id: req:task-runtime-settings-bkqe
+entity: ent:task-execution
+files: []
+test:
+  kind: programmatic
+  label: task_update_refuses_traversal_product_without_saving_settings
+  artifact: bootstrap/src/task_runtime.rs
+  name: task_runtime::tests::task_update_refuses_traversal_product_without_saving_settings
+  run: cargo test --locked --lib task_runtime::tests::task_update_refuses_traversal_product_without_saving_settings -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-settings-7v67:
+    test:
+      kind: programmatic
+      label: task_update_refuses_traversal_product_without_saving_settings
+      artifact: bootstrap/src/task_runtime.rs
+      name: task_runtime::tests::task_update_refuses_traversal_product_without_saving_settings
+      run: cargo test --locked --lib task_runtime::tests::task_update_refuses_traversal_product_without_saving_settings -- --exact
+      cwd: bootstrap
+    criterion_hash: b43c1264a1ae4665
+    test_hash: b8583a90daa3fbec
+    verdict: pass
+    last_run: 2026-11-29T15:40:53Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib task_runtime::tests::task_update_refuses_traversal_product_without_saving_settings -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyl…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 918198ed600b9863
+  test: b8583a90daa3fbec
+  files: 30406ea523c53def
+verdict: pass
+lastRun: 2026-11-29T15:40:53Z
+exitCode: 0
+evidence: 'cargo test --locked --lib task_runtime::tests::task_update_refuses_traversal_product_without_saving_settings -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyl…'
+evidenceOrigin:
+  kind: engine-observed

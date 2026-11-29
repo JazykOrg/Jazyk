@@ -21,19 +21,18 @@ is a blob or its kind cannot be determined.
 
 ## Created when
 
-Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
-The goal derives from two [change record](../graph.md#change-records) kinds on the
-section, both computed per derivation, and from one coverage state:
+The board derives reconciliation goals from section change records and coverage
+([what needs building](../graph.md#what-needs-building)):
 
-- `section-dirty`: a section on disk whose hash differs from its entry in the document's
-  [`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml), or that the file lacks:
-  added, or changed in title or body. An exact move is not dirty; references are
-  rewritten mechanically ([section diffing](../parsing.md#section-diffing)). `detail`
-  carries the diff between the two texts: the previous hash, the counts of lines
-  `added` and `removed`, and the lines themselves (`addedLines`, `removedLines`, blank
-  lines left out, twenty of each at most). `sources/` keeps the section's old text
-  until the goal resolves, so the diff is computed again, the same, by every derivation
-  until then.
+- `section-dirty`: intake finds a new section or compares the current section
+  hash against the prior [source record](../jazyk-folder.md#sourcesdoc-pathyaml).
+  An exact move carries references without adding dirtiness
+  ([section diffing](../parsing.md#section-diffing)). When a previous section exists,
+  intake records its hash and a bounded diff in `detail`. The record includes the
+  counts of lines `added` and `removed`, with up to twenty nonblank lines in each
+  of `addedLines` and `removedLines`. The source tree can hold the current text
+  before section coverage is recorded. Use the outstanding change record for the
+  diff and the coverage state to track unfinished reconciliation.
 - `anchor-stale`: a requirement `source` or an entity mention whose quote no longer
   locates in the section on disk, or a requirement anchor pending reevaluation from
   `place_anchor` ([place-anchors](./place-anchors.md#gate)). A pending anchor can

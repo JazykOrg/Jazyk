@@ -1202,6 +1202,10 @@ coverage:
     state: covered
     note: Quoted requirements req:jazyk-folder-gen-zy3b cover the section’s stated behavior.
     claimedBy: g269
+  /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-alignment-yaml:
+    state: covered
+    note: The marker requirement captures durable placement evidence and the empty-list guard after settlement.
+    claimedBy: g15
   /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-decisions-kind-id-yaml:
     state: covered
     note: Quoted requirements req:jazyk-folder-graph-decisions-7khj cover the section’s stated behavior.
@@ -1238,6 +1242,10 @@ coverage:
     state: covered
     note: Quoted requirements req:graph-input-processing-decisions-ev1k cover the section’s stated behavior.
     claimedBy: g273
+  /the-jazyk-folder/layout:
+    state: covered
+    note: The existing layout source covers the committed pending alignment file alongside the other store paths.
+    claimedBy: g15
   /the-jazyk-folder/local-set-files-jazyk-set-id-local:
     state: covered
     note: Quoted requirements req:jazyk-folder-local-set-files-a02d, req:jazyk-folder-local-set-files-9f4r cover the section’s stated behavior.

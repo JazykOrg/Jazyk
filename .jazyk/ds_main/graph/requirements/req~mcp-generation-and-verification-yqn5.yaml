@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-yqn5
+statement: For a canonical owner, binding_tasks with includeProgress returns Bind, Generate and Verify counts and reasons from one board. Include committed and input preview generations, ready and release-gated counts, and other blocked counts. Zero means no row is owed at that stage. A Generate row that still needs unfinished bindings is provisional.
+entities:
+- ent:binding
+- ent:mcp-server
+- ent:generation
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    For one owner's combined queue, call `binding_tasks` with a canonical
+    `entity` and `includeProgress: true`. The response counts Bind, Generate and
+    Verify rows from the same board. It reports ready, release-gated and other
+    blocked counts with the board's reasons, and gives both the committed and input
+    preview generations. A zero count means no row is owed at that stage. A
+    Generate row blocked on unfinished bindings is provisional.

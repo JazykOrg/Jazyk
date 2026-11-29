@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-p9w1
+statement: A definite committed owner mismatch may refuse the exact binding cohort before deriving release, preview or readiness. Report completed checks in checked and list other requested rows by index and ID in readinessDeferred. A structurally valid resubmission receives full admission checks.
+entities:
+- ent:binding
+- ent:mcp-server
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    A stable committed owner mismatch can refuse the whole request before
+    release, input preview or readiness derivation. In that case `checked`
+    names the checks this response performed and `readinessDeferred` lists
+    the other requested rows by index and ID. Resubmit a structurally valid
+    roster for full admission.

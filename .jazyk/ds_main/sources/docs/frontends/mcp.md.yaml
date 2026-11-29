@@ -1151,6 +1151,10 @@ coverage:
     state: covered
     note: Existing requirements quote the added lines and reflect the revised guard.
     claimedBy: g830
+  /mcp/generation-and-verification-over-mcp:
+    state: covered
+    note: Exact source requirements cover owner progress, cohort admission and refusal, row fences, retained and scoped test receipts, legacy evidence, and per-verdict provenance.
+    claimedBy: g11
   /mcp/mcp-into-acp-sessions:
     state: covered
     note: The revised MCP quote covers all three changed lines and states the advertised HTTP capability condition.

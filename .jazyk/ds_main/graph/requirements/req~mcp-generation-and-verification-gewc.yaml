@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-gewc
+statement: For a fenced binding backed by a report-only local Podman receipt, submit the retained run ID. All named test artifacts and implementing files must be present in the exact sealed receipt_inputs. Changing any selected file requires a fresh run.
+entities:
+- ent:task-execution
+- ent:binding
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    A local Podman task can declare exact `receipt_inputs` for a
+    [report-only run](../compiler/task-runtime.md#report-only-binding-runs).
+    Submit the retained run ID with the row fence. The binding must name only
+    test artifacts and implementation files present in the sealed input. A change
+    to any selected file requires a fresh run.

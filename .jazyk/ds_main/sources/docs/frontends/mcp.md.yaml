@@ -405,6 +405,82 @@ sections:
       and current requirement bindings together
       ([readiness](../compiler/goals/generate.md#readiness)).
 
+      For one owner's combined queue, call `binding_tasks` with a canonical
+      `entity` and `includeProgress: true`. The response counts Bind, Generate and
+      Verify rows from the same board. It reports ready, release-gated and other
+      blocked counts with the board's reasons, and gives both the committed and input
+      preview generations. A zero count means no row is owed at that stage. A
+      Generate row blocked on unfinished bindings is provisional.
+
+      To review an exact binding cohort on a standalone native serving, call
+      `begin_binding` with `entity` and `requirements` (1–20 distinct canonical
+      requirement IDs). All rows must be ready Bind goals led by that owner on the
+      current committed graph. Send this selector alone. If any row fails admission,
+      the call returns the mismatches and opens no cohort. Success returns the rows
+      in request order, one bind skill reference, and common deliverable, source and
+      test conventions under `shared`. This opening is for existing evidence and
+      does not acquire a file-writing lease.
+
+      A stable committed owner mismatch can refuse the whole request before
+      release, input preview or readiness derivation. In that case `checked`
+      names the checks this response performed and `readinessDeferred` lists
+      the other requested rows by index and ID. Resubmit a structurally valid
+      roster for full admission.
+
+      Record each row with ordinary `record_binding` arguments and the row's
+      `bindingFence`. Each write uses the normal evidence validation. A fence covers
+      the store and generation, current source inputs and source settings, exact
+      requirement and criteria evidence, and the prior binding row. If any changes,
+      reopen the affected row before recording. A different row recorded from the
+      same cohort does not consume this row's fence. Check scoped progress after a
+      lost record reply before attempting another write. A fence is a concurrency
+      check, not a release or authority to execute tests.
+
+      For runtime-checked evidence, send `testRunId` with the cohort row's
+      `bindingFence` to `record_binding`. Use a finalized local Jazyk saved-task
+      run. The headline and all criteria must be programmatic cases of that one
+      task. The task definition, working directory, frozen project inputs and
+      selected artifacts must still match. Jazyk checks the complete report for
+      one matching case per selector and requires the supplied verdict to agree.
+      A suite receipt can support independent rows. Run it before opening a
+      cohort if execution also refreshes existing ledger rows.
+
+      An input change refuses the receipt-backed write as `stale-test-evidence`.
+      Rerun the suite. A current row fence remains usable after a receipt refusal.
+      Malformed, incomplete, missing or ambiguous receipts are refused. An
+      accepted reply includes `testRunId` and `inputDigest`. The ledger records
+      observed input hashes and run evidence.
+
+      The receipt trusts Jazyk's local runtime records, the configured task, and
+      the test's asserted behavior. It proves the retained run result for those
+      inputs. Selection of the correct test for a criterion remains the binding
+      worker's responsibility. Bindings without `testRunId` keep the existing
+      external evidence contract. The caller is responsible for running the
+      declared test and reporting a verdict for the current files.
+
+      A local Podman task can declare exact `receipt_inputs` for a
+      [report-only run](../compiler/task-runtime.md#report-only-binding-runs).
+      Submit the retained run ID with the row fence. The binding must name only
+      test artifacts and implementation files present in the sealed input. A change
+      to any selected file requires a fresh run.
+
+      Binding replies and `verification_tasks(filter: "all")` expose
+      `evidenceProvenance` for the headline and each criterion. Each entry
+      reports its `kind`:
+
+      - `runtime-sealed` identifies a validated binding receipt with `runId`
+        and `inputDigest`.
+      - `caller-reported` identifies a verdict supplied by a tool caller.
+      - `engine-observed` identifies a verdict produced by Jazyk's verification
+        or task report import under its existing execution contract.
+      - `untracked` indicates no persisted origin for the verdict, including
+        older rows.
+
+      Jazyk records the origin when it replaces a verdict and clears the origin
+      when it discards that verdict. It carries the origin with a verdict kept
+      across an unchanged binding. Evidence text and selectors do not determine
+      origin. Verdict freshness and `verified` retain their existing rules.
+
       Verification: `run_tests` executes recorded programmatic tests (the build first, then
       the commands) and records verdicts as a side effect. `llm` rows go through
       `begin_verification` for the criteria and `record_verdict` for the judgment.
@@ -454,7 +530,7 @@ sections:
       exactly the rows whose files hash moved, and the pending list shrinks monotonically
       once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the
       whole cascade afterward, one line per journal entry.
-    hash: a8e006246f89d27d
+    hash: 2e5df364d33f5931
   /mcp/generation-and-verification-over-mcp/code-block-1:
     title: ''
     kind: code-block
@@ -1075,10 +1151,6 @@ coverage:
     state: covered
     note: Existing requirements quote the added lines and reflect the revised guard.
     claimedBy: g830
-  /mcp/generation-and-verification-over-mcp:
-    state: covered
-    note: Quoted requirements account for this section’s MCP workflow, operation and evidence rules.
-    claimedBy: g101
   /mcp/mcp-into-acp-sessions:
     state: covered
     note: The revised MCP quote covers all three changed lines and states the advertised HTTP capability condition.

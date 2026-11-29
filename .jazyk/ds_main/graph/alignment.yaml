@@ -1,0 +1,199 @@
+# Jazyk alignment: pending source evidence that protects anchors during the sweep. Written by jazyk: edit the docs, not this file.
+- doc: docs/compiler/control-plane.md
+  changes:
+  - op: edited
+    from:
+    - docs/compiler/control-plane.md#/control-plane/modes-and-releases
+    to:
+    - docs/compiler/control-plane.md#/control-plane/modes-and-releases
+    similarity: 0.98
+  proposals:
+  - anchor: req:control-plane-modes-and-releases-pb0m
+    from: docs/compiler/control-plane.md#/control-plane/modes-and-releases
+    quote: 'A `generate` goal is blocked until `released.generate` equals the graph''s current generation. A commit moves the generation, so new graph facts gate new generation work until the next release. The generate release first syncs the documents on disk into the store, writing the pending `edit` entry a build would write, and approves the generation that results, so the approval covers the state the human sees. A release once approved generation 31 while four deleted documents waited to be journaled; the next serving wrote the entry, the store moved to 32, and every bind goal re-gated one command after its release. - A `bind` goal gates with generation: it writes test files into the deliverable, so the same `released.generate` opens it ([binding](../consumers/bind.md#when-binding-runs)).'
+    excerpt: |2-
+        `released.compile` maps the document to its hash before the write, the write maps
+        it to the hash after, since the commit absorbed the new text and nothing in it
+        waits to be read.
+      - A `generate` goal is blocked until `released.generate` equals the graph's current
+        generation. A commit moves the generation, so new graph facts gate new generation
+        work until the next release. The generate release first syncs the documents on disk
+        into the store, writing the pending `edit` entry a build would write, and approves
+    candidates:
+    - section: docs/compiler/control-plane.md#/control-plane/modes-and-releases
+      similarity: 1.0
+      quoteLocates: false
+      nearest: 'A `generate` goal is blocked until `released.generate` equals the graph''s current generation. At generation zero, the control file must also record an explicit generation release in `released.generate_zero_approved`. A missing marker or a legacy zero alone leaves manual work gated. A commit moves the generation, so new graph facts gate new generation work until the next release. The generate release first syncs the documents on disk into the store, writing the pending `edit` entry a build would write, and approves the generation that results, so the approval covers the state the human sees. A release once approved generation 31 while four deleted documents waited to be journaled; the next serving wrote the entry, the store moved to 32, and every bind goal re-gated one command after its release. A `bind` goal gates with generation: it writes test files into the deliverable, so the same `released.generate` opens it ([binding](../consumers/bind.md#when-binding-runs)).'
+      excerpt: |2-
+          `released.compile` maps the document to its hash before the write, the write maps
+          it to the hash after, since the commit absorbed the new text and nothing in it
+          waits to be read.
+        - A `generate` goal is blocked until `released.generate` equals the graph's current
+          generation. At generation zero, the control file must also record an explicit
+          generation release in `released.generate_zero_approved`. A missing marker or a
+          legacy zero alone leaves manual work gated. A commit moves the generation, so new graph facts gate new generation
+- doc: docs/compiler/jazyk-folder.md
+  changes:
+  - op: edited
+    from:
+    - docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout
+    to:
+    - docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout
+    similarity: 0.97
+  - op: edited
+    from:
+    - docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout/code-block-1
+    to:
+    - docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout/code-block-1
+    similarity: 0.96
+  - op: added
+    to:
+    - docs/compiler/jazyk-folder.md#/the-jazyk-folder/committed-set-files-jazyk-set-id/graph-alignment-yaml
+  proposals:
+  - anchor: req:jazyk-folder-layout-8h8j
+    from: docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout
+    quote: |-
+      ```
+      .jazyk/
+        jazyk.toml                         committed   project configuration
+        .gitignore                         committed   generated: what a repository commits
+        .gitattributes                     committed   generated: the merge driver for set files
+        README.md                          committed   generated: this layout in brief
+        local/                             local       project machine state
+        <set-id>/                          one document set, e.g. my-set-ks8mf/
+          store.yaml                       committed   store version
+          graph/entities/<id>.yaml         committed   one entity
+          graph/requirements/<id>.yaml     committed   one requirement
+          graph/criteria/<id>.yaml         committed   one criterion
+          graph/views/<id>.yaml            committed   one curated view
+          graph/diagnostics/<id>.yaml      committed   one finding or question
+          graph/redirects/<id>.yaml        committed   one merged id
+          graph/decisions/lookalikes/<pair>.yaml  committed   two similar entities kept apart
+          graph/decisions/pairs/<pair>.yaml       committed   two requirements judged together
+          graph/decisions/reviews/<id>.yaml       committed   one entity reviewed
+          graph/decisions/conformance/<id>.yaml   committed   one instance checked against its type
+          graph/decisions/structure/<id>.yaml     committed   one requirement judged not structural
+          graph/decisions/curation/<id>.yaml      committed   one view's query matches reviewed
+          sources/<doc path>.yaml          committed   one document as the graph last reflected it
+          gen/ledger.yaml                  committed   the deliverable-wide ledger keys
+          gen/entities/<slug>.yaml         committed   one entity's generation state
+          gen/requirements/<id>.yaml       committed   one requirement's binding and verdict
+          gen/criteria/<slug>.md           committed   one judged criterion's test setup
+          local/                           local       this machine's state
+          derived/                         local       rebuilt output
+      ```
+    excerpt: |-
+      ## Layout
+
+      ```
+      .jazyk/
+    candidates:
+    - section: docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout
+      similarity: 1.0
+      quoteLocates: false
+      nearest: '.jazyk/ jazyk.toml committed project configuration .gitignore committed generated: what a repository commits .gitattributes committed generated: the merge driver for set files README.md committed generated: this layout in brief local/ local project machine state <set-id>/ one document set, e.g. my-set-ks8mf/ store.yaml committed store version graph/alignment.yaml committed pending anchor placement evidence, when used graph/entities/<id>.yaml committed one entity graph/requirements/<id>.yaml committed one requirement graph/criteria/<id>.yaml committed one criterion graph/views/<id>.yaml committed one curated view graph/diagnostics/<id>.yaml committed one finding or question graph/redirects/<id>.yaml committed one merged id graph/decisions/lookalikes/<pair>.yaml committed two similar entities kept apart graph/decisions/pairs/<pair>.yaml committed two requirements judged together graph/decisions/reviews/<id>.yaml committed one entity reviewed graph/decisions/conformance/<id>.yaml committed one instance checked against its type graph/decisions/structure/<id>.yaml committed one requirement judged not structural graph/decisions/curation/<id>.yaml committed one view''s query matches reviewed sources/<doc path>.yaml committed one document as the graph last reflected it gen/ledger.yaml committed the deliverable-wide ledger keys gen/entities/<slug>.yaml committed one entity''s generation state gen/requirements/<id>.yaml committed one requirement''s binding and verdict gen/criteria/<slug>.md committed one judged criterion''s test setup local/ local this machine''s state derived/ local rebuilt output'
+      excerpt: |-
+        ## Layout
+
+        ```
+        .jazyk/
+    - section: docs/compiler/jazyk-folder.md#/the-jazyk-folder/layout/code-block-1
+      similarity: 1.0
+      quoteLocates: false
+      nearest: '.jazyk/ jazyk.toml committed project configuration .gitignore committed generated: what a repository commits .gitattributes committed generated: the merge driver for set files README.md committed generated: this layout in brief local/ local project machine state <set-id>/ one document set, e.g. my-set-ks8mf/ store.yaml committed store version graph/alignment.yaml committed pending anchor placement evidence, when used graph/entities/<id>.yaml committed one entity graph/requirements/<id>.yaml committed one requirement graph/criteria/<id>.yaml committed one criterion graph/views/<id>.yaml committed one curated view graph/diagnostics/<id>.yaml committed one finding or question graph/redirects/<id>.yaml committed one merged id graph/decisions/lookalikes/<pair>.yaml committed two similar entities kept apart graph/decisions/pairs/<pair>.yaml committed two requirements judged together graph/decisions/reviews/<id>.yaml committed one entity reviewed graph/decisions/conformance/<id>.yaml committed one instance checked against its type graph/decisions/structure/<id>.yaml committed one requirement judged not structural graph/decisions/curation/<id>.yaml committed one view''s query matches reviewed sources/<doc path>.yaml committed one document as the graph last reflected it gen/ledger.yaml committed the deliverable-wide ledger keys gen/entities/<slug>.yaml committed one entity''s generation state gen/requirements/<id>.yaml committed one requirement''s binding and verdict gen/criteria/<slug>.md committed one judged criterion''s test setup local/ local this machine''s state derived/ local rebuilt output'
+      excerpt: |-
+        ```
+        .jazyk/
+          jazyk.toml                         committed   project configuration
+          .gitignore                         committed   generated: what a repository commits
+- doc: docs/compiler/task-runtime.md
+  changes:
+  - op: edited
+    from:
+    - docs/compiler/task-runtime.md#/task-execution/settings
+    to:
+    - docs/compiler/task-runtime.md#/task-execution/settings
+    similarity: 0.99
+  - op: added
+    to:
+    - docs/compiler/task-runtime.md#/task-execution/runs/report-only-binding-runs
+  proposals:
+  - anchor: req:task-runtime-settings-geeh
+    from: docs/compiler/task-runtime.md#/task-execution/settings
+    quote: Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`, `cache`, and `reports`. Defaults are `python:3.12-slim`, project root, `small`, and 1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most 7200 seconds. Environment values are non-secret. Cloud provider credentials never enter task environments. Arbitrary publication credentials are not granted by TOML.
+    excerpt: |-
+      ## Settings
+
+      Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`,
+      `cache`, and `reports`. Defaults are `python:3.12-slim`, project root, `small`, and
+      1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large
+      (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most
+    candidates:
+    - section: docs/compiler/task-runtime.md#/task-execution/settings
+      similarity: 0.99
+      quoteLocates: false
+      nearest: Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`, `cache`, `reports`, and `receipt_inputs`. Defaults are `python:3.12-slim`, project root, `small`, and 1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most 7200 seconds. Environment values are non-secret. Cloud provider credentials never enter task environments. Arbitrary publication credentials are not granted by TOML.
+      excerpt: |-
+        ## Settings
+
+        Optional fields are `image`, `cwd`, `size`, `timeout_seconds`, `env`, `products`,
+        `cache`, `reports`, and `receipt_inputs`. Defaults are `python:3.12-slim`, project root, `small`, and
+        1800 seconds. Saved explicit timeouts retain their values. Sizes are small (1 vCPU, 2 GiB), medium (2 vCPU, 4 GiB), and large
+        (4 vCPU, 8 GiB). Hosts may impose lower limits. The execution timeout is at most
+- doc: docs/compiler/tools.md
+  changes:
+  - op: edited
+    from:
+    - docs/compiler/tools.md#/tools/binding-tools
+    to:
+    - docs/compiler/tools.md#/tools/binding-tools
+    similarity: 0.89
+  proposals:
+  - anchor: req:bind-what-the-model-sees-rfcg
+    from: docs/compiler/tools.md#/tools/binding-tools
+    quote: '`begin_binding({requirement})`: the package for one requirement: the instructions (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both directions get a test, the two test kinds, falsifiability, the naming scheme), the statement, quote, and hash, the loaded set, the deliverable directory, the decided [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated) and build when they exist, the test conventions already recorded in the ledger, and `existingTests`, the deliverable files that name the requirement by id, slug, or statement hash (a test left under an earlier id is found here, never by hand). An owned worker batch receives the execution contract in its opening prompt, so this reply carries only the full binding contract. A standalone serving carries both contracts. Opening records the current requirement for this serving and makes the worker visible. Other workers can open the same requirement. A conflicting later recording is refused.'
+    excerpt: |2-
+        useful): requirements owing a binding, the targets of the open
+        [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
+        [when binding runs](../consumers/bind.md#when-binding-runs).
+      - `begin_binding({requirement})`: the package for one requirement: the instructions
+        (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
+        directions get a test, the two test kinds, falsifiability, the naming scheme), the
+        statement, quote, and hash, the loaded set, the deliverable directory, the decided
+    candidates:
+    - section: docs/compiler/tools.md#/tools/binding-tools
+      similarity: 1.0
+      quoteLocates: false
+      nearest: '`begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both directions get a test, the two test kinds, falsifiability, the naming scheme), the statement, quote, and hash, the loaded set, the deliverable directory, the decided [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated) and build when they exist, the test conventions already recorded in the ledger, and `existingTests`, the deliverable files that name the requirement by id, slug, or statement hash (a test left under an earlier id is found here, never by hand). An owned worker batch receives the execution contract in its opening prompt, so this reply carries only the full binding contract. A standalone serving carries both contracts. Opening records the current requirement for this serving and makes the worker visible. Other workers can open the same requirement. A conflicting later recording is refused. MCP callers can set `deferInstructions: true` to receive `instructionSkill` in place of inline instructions. Reuse the bind skill body only when its `contentHash` matches. Fetch it with the returned `read_jazyk_skill` call when the body is missing or its digest has changed. A new worker or a worker resuming without that body fetches it before acting. Per-requirement evidence and gates are the same in either response. Saved-task guidance is available separately through the `execute-task` skill. `record_binding({requirement, files, tests?, test?, verdict?, evidence?})`: record the row: the implementing files (an empty list is a finding), one test per [criterion](./model/criterion.md) under `tests` (`[{criterion, kind, label, artifact, name, run, cwd?, verdict, evidence?}]`; a requirement with criteria is refused'
+      excerpt: |2-
+          useful): requirements owing a binding, the targets of the open
+          [`bind`](./goals/bind.md) goals, with a deterministic `reason` from
+          [when binding runs](../consumers/bind.md#when-binding-runs).
+        - `begin_binding({requirement, deferInstructions?})`: the package for one requirement: the instructions
+          (the [bind contract](../consumers/bind.md#the-bind-goal): search before write, both
+          directions get a test, the two test kinds, falsifiability, the naming scheme), the
+          statement, quote, and hash, the loaded set, the deliverable directory, the decided
+    - section: docs/compiler/tools.md#/tools/generation-tools
+      similarity: 0.44
+      quoteLocates: false
+      nearest: 'the full package for one entity: the instructions (the generation contract: both halves per entity, traceability markers, the two test kinds, the parts protocol), the entity''s loaded set, its requirements in generation groups (by component where containment exists), the change diff, the deliverable directory, the `factHash`, the manifest of already generated files with what each holds, and the deliverable''s [medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated) and build. Layout, file names, and run commands are the worker''s choices, recorded in the manifest; the medium is not, it is already decided, or the package carries `mediumNote` asking the worker to decide it first with `record_medium`. Opening records the current entity for this serving and makes the worker visible. Other workers can open the same entity. A conflicting later recording is refused. An owned generation batch receives the full generation and execution contracts in its opening prompt. Its replies omit those repeated instructions, including when the worker reopens a different entity. The current package data remains. A standalone serving carries both full contracts. `record_medium({form, produced, toolchain?, artifact?})`: record what the deliverable is made of when no session has ([the medium](../consumers/gen.md#the-medium-is-decided-once-before-anything-is-generated)): `produced` is `written` or `built`, `artifact` is required when built. Replaces an earlier decision until an entity is generated, refused (`medium-settled`) after. `record_generation({entity, factHash, manifest, choices?})`: record the entity generated. The worker writes the deliverable files itself; the `manifest` binds them to the graph: `{files: supportFiles?: tests: [{requirement, criterion?, kind, label, artifact, name, run, cwd}], build?, tasks?}`, `supportFiles` the deliverable-wide files ownership never applies to ([file ownership](../consumers/gen.md#file-ownership-and-conventions)), `tasks` the saved task ids the generation uses beyond its tests, which keeps a session-owned utility task from being [swept](../consumers/gen.md#session-tasks-are-swept-when-unused). A `files` path an entity outside the entity''s component group records is refused (`bad-manifest`) naming the owner, and so is a `files` list with no implementing file while a requirement of the entity has no row naming one. A path that restates the deliverable directory''s name is normalized under the root and named in the reply''s `note`. Marking strips every single-line marker comment from the manifest files and records each as an anchored site on its requirement''s row ([traceability](../consumers/gen.md#traceability)), then updates both ledger maps and [prunes rows](../consumers/gen.md#deletion-prunes-the-ledger) whose requirement left the graph; the `generate` goal''s gate reads the landed record. A criterion entry names both `requirement` and `criterion`. It creates or refreshes that criterion''s test declaration with no invented verdict. A current bound test keeps its artifact, selector, kind, and assertions. Its `run` and `cwd` may change to a shared suite task, clearing evidence until the same selector runs again. Missing or stale required tests keep the generation gate open; programmatic evidence still comes from `run_tests`. Recording one entity does not require an immediate test run. Finish the related source changes in the assigned batch, then run the shared suite at a useful execution milestone. `choices` lists what the worker had to invent, each `{choice, scope, reasoning, requirements?}`, recorded as [`invented-choice`](../consumers/gen.md#invented-choices) diagnostics graded by scope. A `factHash` that no longer matches the live graph is recorded but leaves the entity pending, so a graph that moved mid-goal is'
+      excerpt: |2-
+          last generated and `blockedBy` is the board's readiness reason for a row that is not
+          ready (its graph or criteria work is open, or a release). `begin_generation` refuses a
+          row that is not ready with the same reason (`not-ready`).
+        - `begin_generation({entity})`: the full package for one entity: the instructions (the
+          generation contract: both halves per entity, traceability markers, the two test
+          kinds, the parts protocol), the entity's loaded set, its requirements in generation
+          groups (by component where containment exists), the change diff, the deliverable
+    - section: docs/compiler/tools.md#/tools/write-tools
+      similarity: 0.42
+      quoteLocates: false
+      nearest: 'the candidates and asking for `parent` ([the natural key under containment](./concepts/identity.md#the-natural-key-under-containment)). Exactly one of `mention: {section, quote}` (the quote provenance) or `provenance: {derived: {from, reasoning}}` (an entity the documents do not state, as [`abstract-entity`](./goals/abstract-entity.md) creates) is required; a session never stages a decree. `stereotype` is free-form judgment. `parent` must resolve and keep the tree acyclic ([containment](./model/entity.md#containment)). `attributes` are `[{name, type?, value?, provenance?}]`, keyed by `name` within the entity; an attribute without its own provenance takes the call''s quote. A name variant of an existing entity is rejected toward reusing that entity and recording the wording as an alias; a `note` overrides and is kept on the new entity as `distinct_from`, so the pair is never asked about again. A name that looks like syntax rather than a concept is rejected unless `note` explains it ([what is an entity](./model/entity.md#what-is-an-entity)); a name starting with an article passes when a document writes it capitalized mid-sentence ("upstairs at The Lantern Room"), since the article is then part of a proper name. Omit `scope` unless the documents explicitly name a bounded context. `update_entity({id, name?, definition?, add_aliases?, remove_aliases?, stereotype?, parent?, remove_parent?, attributes?})`: a rename keeps the id. `add_aliases` records a wording; `remove_aliases` takes one back, so a session repairs an alias it judged unsupported instead of leaving an invented wording in the graph. `remove_parent: true` takes the entity out of the containment tree: the judgment skill keeps a generic rule-carrier (Department beside Operations, Sales, Finance) parentless, and a session that had set one could not undo it, since the contract forbids an empty string as a value. `attributes` upserts by name; attributes not named stand. `parent` obeys the same gates as on create. No gate compares `parent` with committed `composition` edges: composition consistency is the `containment-mismatch` [check](./compilation.md#checks). `retract_entity_mention({id, source: {doc, section, quote}, reason})` removes one exact entity mention from the graph without changing prose or other mentions. It preserves independent requirements, attributes, and provenance. A mention supplied by a live requirement cannot be retracted independently: delete or relocate that requirement instead. The normal orphan sweep still applies. The source must match a current mention and the reason must be nonempty. Use `edit_graph` to combine independent mention retractions with asset classification. A failed edit rolls the transaction back. `delete_entity({id, reason})`: rejected while any requirement references the entity or any entity names it as `parent`; the error lists them. Deleting an entity a view, a transition, or a `from` list references is allowed: the references left dangling are `view-member-gone` and `node-deleted` findings at the next derivation ([change records](./graph.md#change-records)), and [`retrace`](./goals/retrace.md) derives. The reply says so before commit. `merge_entities({keep, absorb, reason})`: the store rewires every reference (requirement `entities`, `edges`, `transition.subject`, entity `parent`, view `members`, `excluded`, `collapse`, diagnostic `subjects`, provenance `from`), unions aliases, mentions, and attributes, and leaves a redirect. A merge that would make the survivor its own ancestor is rejected. See [mutations](./graph.md#mutations). `upsert_requirement({statement, entities, section?, quote?, provenance?, edges?, transition?})`: the store mints the id; any id supplied is ignored. Exactly one of `section` plus `quote` (the source) or `provenance: {derived: {from, reasoning}}` is required. Idempotency comes from the natural key (the source section plus the punctuation-insensitive `statement`; a derived requirement keys on the statement within its `from` set), resolved the moment the call is staged, against the store and the session''s own staged statements alike ([identity](./model/requirement.md#identity)). A match returns the existing id with `updated: true` and refreshes its `statement` and `quote` in place, never minting a duplicate; the model sees the resolution, not a misleading fresh id. A statement re-extracted from the same source sentence whose content subsumes or is subsumed by the existing statement is the same fact reworded: it also updates in place, and the reply carries `matched` with the statement it landed on. Subsumption is tight: the longer statement adds at most two content words to the shorter and adds no negation (`not`, `never`, `no`, `unless`, `except`, `otherwise`, `cannot`), so "An Order is paid within 21 days of placement" and "When an Order is not paid within 21 days of placement, Orderly cancels it", two facts from one sentence, stay two requirements. The words compare with the obligation modals (`shall`, `must`, `will`) set aside and a plural or verb ending (`-s`, `-ies`) reduced, so "the system empties the Cart" is "the system shall empty the Cart" restated, not a second requirement. An added `cannot`, `can`, `may`, `should`, `might`, or `could` blocks the match like a negation: a permission or a recommendation is not the obligation. A stale anchor in the same section whose statement subsumes or is subsumed by the new statement resolves the same way, so re-recording a reworded statement lands on the anchor''s id; there the dead quote is the signal, so any subsumption counts. `edges` are `[{a, b, type?, cardinality?}]`, directional, both ends among `entities`, `cardinality` the multiplicity at `b` (how many `b` per `a`) ([edges](./model/requirement.md#edges)). `transition` is `{subject, from, to, trigger?, guard?}` with `subject` among `entities` ([transition](./model/requirement.md#transition)). Real revisions go through `update_requirement`. `update_requirement({id, statement?, entities?, edges?, transition?, section?, quote?})`: a revision keeps the id. A field given replaces the stored one whole. `section` plus `quote` re-anchor the provenance; the quote must locate verbatim in the section. This is the path for a stale anchor whose statement changed meaning: new `statement`, new `quote`, same id. Omitting both leaves the anchor untouched, which is what a call that only adds an entity reference or declares `edges` wants. Passing the `statement` as the `quote` is the common miscall, so every rejection on `section` or `quote` names the requirement''s existing anchor and says to drop the two fields when only `entities`, `edges`, `transition` were meant to change. Under an [`abstract-entity`](./goals/abstract-entity.md) goal a re-point is a swap: `entities` may replace the goal''s target with a sub-entity and never drops another entity the statement names (`entities-dropped`); the refusal carries the list to send, the stored entities with the target swapped for the sub-entity. `delete_requirement({id, reason})`: allowed while views or `from` lists reference the requirement; the references left dangling derive `retrace`. The sweep prunes the mentions the requirement carried ([garbage collection](./graph.md#garbage-collection)). `place_anchor({id, section, quote?, reevaluate})`: move one anchor (a requirement''s source, or every proposed mention of an entity) to `section`, in a [`place-anchors`](./goals/place-anchors.md) session only. A `quote` must locate verbatim in the section and replaces the stored one; omitted, the stored quote stays. An entity with several proposed mentions takes the section alone, each mention keeping its own quote. A placed requirement carries the mentions derived from its source with it. A stored quote that does not locate in the new section leaves the anchor stale, and the target section''s [`reconcile-section`](./goals/reconcile-section.md) goal lists it; a target section whose text differs from `sources/` reconciles anyway, moved statements included. `reevaluate: true` records pending reevaluation. The target `reconcile-section` goal re-reads the anchor even when the quote locates. The `id` must be one of the batch''s proposals (`unknown-anchor` otherwise). `orphan_anchor({id})`: leave one proposed anchor homeless; it stays a stale anchor on its old document while that section still exists, for the [`reconcile-section`](./goals/reconcile-section.md) goal there to re-record or delete. The [sweep](./graph.md#the-sweep) behind the commit removes a vanished source location once no pending placement protects it. It records `requirement-deleted` only when no other source or independent provenance remains. The sweep also prunes vanished mention anchors. Same `id` rule. `report_diagnostic({rule, severity, subjects, message, reasoning?, prompt?})`. `rule` is one of the judged rules: `contradiction`, `duplicate-entity`, `duplicate-requirement`, `missing-link`, `ambiguity`, `lint` for violations of the project''s own [lint rules](./project-settings.md#linting), `decision` for a choice the documents leave open, or `nonconformant-instance` for an instance whose values or links its type''s statements rule out. Free-form rule names are rejected, so findings stay comparable across builds ([rules catalog](./model/diagnostic.md#rules-catalog)). Keys on rule plus subjects (`invented-choice` adds the choice sentence to the key): re-reporting the same finding updates it. `reasoning` (why this severity) is optional. `prompt` attaches a question with suggested resolutions ([prompts](./model/diagnostic.md#prompts)); a `decision` requires one. Its gates: at most 4 options, each with a `label` and exactly one of `edit` or `answer`, an `edit`''s `old_text` must locate in its section when non-empty, and each of an `edit`''s `facts` (`{id, field, value}`, the fact changes the rewrite implies) names a requirement quoted from that section and passes the gates `update_requirement` runs on the field. A diagnostic with an unanswered prompt opens the blocked [`answer`](./goals/answer.md) goal. The reply carries the finding''s `id` (a re-report answers with the id it updates), and the session''s own staged findings are visible to `diagnostics` and `resolve_diagnostic`, and to `update_diagnostic` on servings that expose it. `update_diagnostic({id, prompt})`: replace the prompt on an open diagnostic (pass `null` to remove it). The finding itself is edited through `report_diagnostic`''s natural-key upsert; this tool only maintains the question. Never touches a human-set `answer` or `triage`. `resolve_diagnostic({id, reason})`. Refused on a harness-owned rule (`goal-failed`, `ratification-pending`, `criterion-missing`, `unstable-*`), naming the owner: a person or the build settles those (a `criterion-missing` clears when a [`derive-criteria`](./goals/derive-criteria.md) goal lands a criterion) ([lifecycle](./model/diagnostic.md#lifecycle-and-triage)). `set_coverage({section, state, note?})`: `state` is `covered` or `non-normative`. `non-normative` requires the `note`; a placeholder note (`<nil>`, `none`, `n/a`) counts as absent. `non-normative` is rejected for a section that already yielded a requirement, in the store or in this session''s own staged work: the mark and the statement contradict each other, and the statement is the evidence. The rejection names the statements and asks for `covered`. A repeated call for the same section within one session replaces the earlier mark: a changeset carries at most one coverage mark per section. For prose, a `covered` claim requires a requirement or criterion sourced from that section. The `done` gate enforces it ([coverage](./compilation.md#coverage)). A `code-block` reference (`docs/steps.md#/steps/code-block-1`) resolves to the containing section. Its parent''s one mark covers the block. A source diagram keeps its own section reference and goal ([section tree](./parsing.md#section-tree)). There is no write tool for relationships or state machines. They are [derived data](./graph.md#derived-data), recomputed on every commit from requirement `edges` and `transition`. Diagram analysis also reads criteria and containment. `upsert_criterion({requirement, statement, kind, measure?, given?, when?, then?, entities?, section?, quote?, provenance?})` `{id, created}`: the observable evidence one requirement is met ([criterion](./model/criterion.md)). Keys on `requirement` plus the punctuation-insensitive `statement`. Exactly one of `section` plus `quote` (a stated criterion: a test case, an example, a threshold bullet, or descriptive prose supporting the whole observation, quoted verbatim from its own section) or `provenance: {derived: {from: [the requirement id], reasoning}}` (a criterion the documents do not state, ratified toward prose). `kind` is `positive`, `negative`, `boundary`, or `quality` with `measure`. Refused:'
+      excerpt: |2-
+          → `{id, created}`. Keys on `name` plus `scope`, and `parent` joins the key when
+          given; a match updates instead of duplicating. Without `parent`, exactly one entity
+          with that name and scope may exist, whatever its parent; several matches is an error
+          naming the candidates and asking for `parent`
+          ([the natural key under containment](./concepts/identity.md#the-natural-key-under-containment)).
+          Exactly one of `mention: {section, quote}` (the quote provenance) or
+          `provenance: {derived: {from, reasoning}}` (an entity the documents do not state,

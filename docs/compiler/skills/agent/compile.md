@@ -58,6 +58,12 @@ Use when the user asks to compile, reconcile, or build the semantic graph.
 - Use `compile_document_sets` when available for an internal compile. Omit
   `setIds` for all dirty sets, or pass the requested IDs. This can start model
   sessions. Do not launch it as a side effect of answering or editing prose.
+- For an authorized wording repair to an identified quoted requirement, use
+  [`revise_requirement`](../../../frontends/acp.md#dual-write-tools) in writable
+  chat before opening a compile batch. For a requirement with multiple sources,
+  pass the source's `section` and its exact `quote` if the section has several.
+  Check that the other sources still support any proposed statement change. Use the normal reconcile path for prose edits
+  already on disk.
 - When acting as the compiler worker, or when the serving offers the goal loop,
   call `goals`, then `begin_goals` for the next ready or assigned batch. Follow
   the returned contract, skills, loaded context, and gate.

@@ -265,6 +265,72 @@ fn nested_task_cwd_preserves_project_relative_globs() {
 }
 
 #[test]
+fn run_task_rejects_extra_arguments_before_dispatch_and_keeps_mcp_routing() {
+    use crate::mcp::{BridgeFlags, McpServer};
+
+    let fixture = Fixture::new();
+    let _files = crate::vfs::Scope::enter(&fixture.files);
+    let _state = crate::scoped_state::Scope::enter();
+    let _execution = crate::hosted::test_execution_scope(fixture.execution());
+    let root = Path::new("/project");
+    let revision = call(root, "task_context", &json!({})).unwrap()["revision"].clone();
+    let valid = json!({
+        "task_id": "copy", "expected_revision": revision, "operation_key": "argument-check",
+        "wait": false, "size": "medium", "timeout_seconds": 30
+    });
+    for (field, value) in [
+        ("args", json!(["fixture-only"])),
+        ("inputs", json!([])),
+        ("env", json!({})),
+    ] {
+        let mut bad = valid.clone();
+        bad[field] = value;
+        let message = format!("run_task does not accept the `{field}` argument.");
+        assert_eq!(call(root, "run_task", &bad).unwrap_err(), message);
+        assert_eq!(
+            call(Path::new("/missing"), "run_task", &bad).unwrap_err(),
+            message
+        );
+        assert!(fixture.submitted.lock().unwrap().is_empty());
+    }
+
+    let project = crate::document_sets::Workspace::load(root)
+        .unwrap()
+        .files_project();
+    let out = project.out.clone();
+    let server = McpServer::with_bridge(
+        project,
+        out,
+        vec!["runtime".into()],
+        false,
+        BridgeFlags::default(),
+    );
+    let invoke = |mut args: Value| {
+        args["setId"] = json!("ds_main");
+        server
+            .handle("tools/call", &json!({"name":"run_task","arguments":args}))
+            .unwrap()
+    };
+    let mut bad = valid.clone();
+    bad["args"] = json!(["fixture-only"]);
+    let refused = invoke(bad);
+    assert_eq!(refused["isError"], true, "{refused}");
+    assert!(refused["content"][0]["text"]
+        .as_str()
+        .unwrap()
+        .contains("does not accept the `args` argument"));
+    assert!(fixture.submitted.lock().unwrap().is_empty());
+
+    let accepted = invoke(valid);
+    assert_ne!(accepted["isError"], true, "{accepted}");
+    let submissions = fixture.submitted.lock().unwrap();
+    let submitted = &submissions["argument-check"];
+    assert!(!submitted.as_object().unwrap().contains_key("setId"));
+    assert_eq!(submitted["task"]["size"], "medium");
+    assert_eq!(submitted["task"]["timeout_seconds"], 30);
+}
+
+#[test]
 fn terminal_tools_publish_exact_products_inside_the_current_build_lease_once() {
     let fixture = Fixture::new();
     let fs = crate::vfs::Scope::enter(&fixture.files);

@@ -158,9 +158,11 @@ anchor:
 
 - `place_anchor` moves the source to the section that states it. An explicit
   `reevaluate: true` or a quote that no longer locates records pending
-  reevaluation. The `reconcile-section` goal reads that anchor as stale and
-  re-records, revises, or deletes the fact under its
-  [gate](./goals/reconcile-section.md#gate).
+  reevaluation for the exact replacement source. The owning `reconcile-section`
+  goal reads that anchor as stale and re-records, revises, or deletes the fact
+  under its [gate](./goals/reconcile-section.md#gate). Unchanged sibling sources
+  stay available as context. Completing the owning goal clears that source's
+  reevaluation, while independently flagged sources still owe their own review.
 - `orphan_anchor`: the statement is no longer made anywhere. The anchor stays a stale
   anchor on its old document.
 

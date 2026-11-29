@@ -93,6 +93,10 @@ placement records pending reevaluation. The target section derives
 stale on the nearest surviving ancestor of its old section, or the document's root
 section, so reconciliation can re-record or delete the fact.
 
+The reevaluation flag belongs to the exact placed requirement source, including
+its quote. Other sources of the same requirement retain their own placement and
+reevaluation state.
+
 ## Hints
 
 Computed by the harness and rendered under the goal block:

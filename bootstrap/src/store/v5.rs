@@ -422,6 +422,8 @@ pub(super) struct RunFile {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(super) reevaluate: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(super) reevaluate_sources: Vec<SourceReevaluation>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(super) roots: Vec<String>,
 }
 
@@ -438,6 +440,7 @@ pub(super) fn save_run(out: &Path, status: &Status) {
         parked: status.parked.clone(),
         alignment: status.alignment.clone(),
         reevaluate: status.reevaluate.clone(),
+        reevaluate_sources: status.reevaluate_sources.clone(),
         roots: status.roots.clone(),
     };
     let path = layout::run_file(out);
@@ -892,7 +895,7 @@ impl Store {
 
     // The section an anchor sits in, or its nearest surviving ancestor, or the
     // document's first section when none survives.
-    fn surviving_section(&self, doc: &str, section: &str) -> String {
+    pub(crate) fn surviving_section(&self, doc: &str, section: &str) -> String {
         let Some(d) = self.docs.get(doc) else {
             return format!("{}#{}", doc, section);
         };

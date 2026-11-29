@@ -530,6 +530,33 @@ impl Store {
         out
     }
 
+    pub fn source_needs_reevaluation(&self, requirement: &str, source: &SourceRef) -> bool {
+        self.status.reevaluate.iter().any(|id| id == requirement)
+            || self
+                .status
+                .reevaluate_sources
+                .iter()
+                .any(|entry| entry.requirement == requirement && entry.source == *source)
+    }
+
+    // Legacy entries give no source identity. Carry each existing source forward
+    // so one section's completion cannot clear, or later recreate, the others.
+    pub(super) fn scope_legacy_reevaluation(&mut self) {
+        for id in std::mem::take(&mut self.status.reevaluate) {
+            if let Some(requirement) = self.graph.requirements.get(&id) {
+                for source in &requirement.sources {
+                    let entry = SourceReevaluation {
+                        requirement: id.clone(),
+                        source: source.clone(),
+                    };
+                    if !self.status.reevaluate_sources.contains(&entry) {
+                        self.status.reevaluate_sources.push(entry);
+                    }
+                }
+            }
+        }
+    }
+
     // Requirements of one document that owe the reconcile session a decision: the quote
     // no longer locates, or a place-anchors session flagged the anchor for re-evaluation.
     // Returns the ids and the existing sections they sit in (to be dirtied).
@@ -557,7 +584,7 @@ impl Store {
                     continue;
                 }
                 let unlocated = !self.quote_locates(&src.doc, &src.section, &src.quote);
-                if unlocated || self.status.reevaluate.iter().any(|x| x == rid) {
+                if unlocated || self.source_needs_reevaluation(rid, src) {
                     stale.push(rid.clone());
                     if rec
                         .map(|x| x.sections.contains_key(&src.section))
@@ -627,6 +654,11 @@ impl Store {
                     held_mentions
                         .extend(requirement.entities.iter().map(|e| (e, src.quote.clone())));
                 } else {
+                    for entry in &mut self.status.reevaluate_sources {
+                        if entry.requirement == *id && entry.source == *src {
+                            moved(&mut entry.source);
+                        }
+                    }
                     moved(src);
                 }
             }

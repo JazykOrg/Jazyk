@@ -241,21 +241,23 @@ fn doc_hint_lines(
 
 // Whether a stale anchor still owes work: its quote fails to locate or it is flagged
 // for re-evaluation. A deleted anchor owes nothing.
-fn anchor_stale(store: &Store, id: &str) -> bool {
-    if store.status.reevaluate.iter().any(|x| x == id) {
-        return true;
-    }
+fn anchor_stale(store: &Store, id: &str, doc: &str, owner: &str) -> bool {
+    let in_section = |src: &SourceRef| {
+        src.doc == doc
+            && (owning_section(store, doc, &src.section) == owner
+                || store.surviving_section(doc, &src.section) == format!("{doc}#{owner}"))
+    };
     if let Some(r) = store.graph.requirements.get(id) {
-        return r
-            .sources
-            .iter()
-            .any(|q| !store.quote_locates(&q.doc, &q.section, &q.quote));
+        return r.sources.iter().any(|src| {
+            in_section(src)
+                && (store.source_needs_reevaluation(id, src)
+                    || !store.quote_locates(&src.doc, &src.section, &src.quote))
+        });
     }
     if let Some(e) = store.graph.entities.get(id) {
-        return e
-            .mentions
-            .iter()
-            .any(|m| !store.quote_locates(&m.doc, &m.section, &m.quote));
+        return e.mentions.iter().any(|src| {
+            in_section(src) && !store.quote_locates(&src.doc, &src.section, &src.quote)
+        });
     }
     false
 }
@@ -630,14 +632,14 @@ impl GoalKind for ReconcileSection {
             {
                 continue;
             }
+            let sec = owning_section(store, &doc, &sec);
             let anchors: Vec<String> = str_list(&rec.detail["anchors"])
                 .into_iter()
-                .filter(|a| anchor_stale(store, a))
+                .filter(|a| anchor_stale(store, a, &doc, &sec))
                 .collect();
             if anchors.is_empty() {
                 continue;
             }
-            let sec = owning_section(store, &doc, &sec);
             let w = work.entry(format!("{}#{}", doc, sec)).or_default();
             w.stale.extend(anchors);
             w.causes.push(rec.cause());
@@ -656,7 +658,7 @@ impl GoalKind for ReconcileSection {
                     .filter(|source| source.doc == *doc)
                 {
                     if store.quote_locates(&src.doc, &src.section, &src.quote)
-                        && !store.status.reevaluate.contains(&rid)
+                        && !store.source_needs_reevaluation(&rid, src)
                     {
                         continue;
                     }
@@ -763,8 +765,13 @@ impl GoalKind for ReconcileSection {
                             truncate(
                                 r.sources
                                     .iter()
-                                    .find(|s| s.doc == doc
-                                        && owning_section(store, &s.doc, &s.section) == sec_ref)
+                                    .find(|s| {
+                                        s.doc == doc
+                                            && owning_section(store, &s.doc, &s.section) == sec_ref
+                                            && (store.source_needs_reevaluation(a, s)
+                                                || !store
+                                                    .quote_locates(&s.doc, &s.section, &s.quote))
+                                    })
                                     .map(|s| s.quote.as_str())
                                     .unwrap_or(""),
                                 60

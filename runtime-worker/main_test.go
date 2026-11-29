@@ -19,6 +19,9 @@ func TestProductsAndDisposableCache(t *testing.T) {
 	if result.Status != "succeeded" || len(result.Products) != 1 || len(result.Cache) != 1 || len(result.Files) != 1 {
 		t.Fatalf("wrong retention: %+v", result)
 	}
+	if result.Products[0] != "dist/book.pdf" || result.Files["dist/book.pdf"] != encoded("product\n") {
+		t.Fatalf("wrong retained product: %+v", result)
+	}
 	input.Task.Command += "; exit 1"
 	result = execute(input, t.TempDir(), nil, make(chan os.Signal))
 	if result.Status != "failed" || len(result.Cache) != 0 || len(result.Products) != 1 {

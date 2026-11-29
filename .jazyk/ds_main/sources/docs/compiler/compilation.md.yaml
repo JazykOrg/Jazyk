@@ -618,7 +618,7 @@ coverage:
   /compilation:
     state: covered
     note: Covered document-set ownership, build scope, staleness, and control-plane authorization.
-    claimedBy: g13
+    claimedBy: g9
   /compilation/a-build:
     state: covered
     note: Covered the lifecycle, priority tiers, concurrency, atomic commits, cancellation, and reporting.

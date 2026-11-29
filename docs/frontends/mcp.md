@@ -379,10 +379,11 @@ Omit `filter` to inspect the board and its `readyCount`.
    carries the build verdict when no goal is open.
 2. Begin: `begin_goals` opens the next ready batch, the named batch, or the
    scheduled batch containing all named goals. Exact pair review opens only the
-   requested pairs. `begin_binding`, `begin_generation`, and `begin_verification`
-   claim one row each. The reply is the batch's contract: the assembled prompt as
-   `instructions` and the loaded set as `package` for goals, the package for the
-   rest.
+   requested pairs. `begin_generation` and `begin_verification` open one row
+   each. `begin_binding` can open one row or an
+   [exact cohort for existing evidence](#generation-and-verification-over-mcp).
+   Goal openings return `instructions` and the loaded `package`. Ledger
+   openings return the selected row or cohort package.
 3. Do the work: a goal batch stages graph writes and marks each goal
    `mark_goal_done` with a one-line justification (or `mark_goal_failed` with a
    reason); binding searches the deliverable and writes the missing test; generation

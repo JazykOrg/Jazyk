@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-anchor-relocation-mk90~req:graph-validation-gates-dkw5
-verdict: consistent
-statements:
-  req:alignment-anchor-relocation-mk90: 2f343cdbd591d1ed
-  req:graph-validation-gates-dkw5: e761d0a4bf1c1ac5

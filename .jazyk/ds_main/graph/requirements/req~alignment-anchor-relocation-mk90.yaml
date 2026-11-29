@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:alignment-anchor-relocation-mk90
-statement: Anchors cover source quotes and independent entity mentions. Requirement-derived mentions move with their sources. Relocation first searches matched sections, then the original document, then all docs for whitespace-insensitive quote hits.
+statement: Anchors include requirement source quotes and independent entity mentions. A mention derived from a requirement source follows that source. Find whitespace-insensitive exact quote hits in matched sections, the original document and other documents. Among candidates with equal similarity, prefer matched sections, other sections in the original document, then sections in other documents. Break a remaining tie by section reference.
 entities:
 - ent:anchor-relocation
 - ent:graph-store

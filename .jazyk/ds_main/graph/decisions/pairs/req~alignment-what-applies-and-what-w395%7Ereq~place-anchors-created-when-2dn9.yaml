@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-what-applies-and-what-w395~req:place-anchors-created-when-2dn9
-verdict: consistent
-statements:
-  req:alignment-what-applies-and-what-w395: 64086e992253d29c
-  req:place-anchors-created-when-2dn9: 472f4090fc9f7064

@@ -263,6 +263,10 @@ coverage:
     state: covered
     note: Quoted requirements req:alignment-the-deterministic-pass-2yvv cover the section’s stated behavior.
     claimedBy: g234
+  /alignment/the-deterministic-pass/anchor-relocation:
+    state: covered
+    note: Current exact source and same-ID criterion record the revised anchor behavior.
+    claimedBy: g12
   /alignment/the-deterministic-pass/fingerprints:
     state: covered
     note: Quoted requirements req:alignment-fingerprints-x727 cover the section’s stated behavior.
@@ -271,6 +275,10 @@ coverage:
     state: covered
     note: Quoted requirements req:alignment-phases-fb95, req:alignment-phases-8pc7, req:alignment-phases-tyea, req:alignment-phases-c0ve cover the section’s stated behavior.
     claimedBy: g238
+  /alignment/the-deterministic-pass/what-applies-and-what-is-proposed:
+    state: covered
+    note: Current exact source and same-ID criterion record the revised anchor behavior.
+    claimedBy: g12
   /alignment/the-place-anchors-goal:
     state: covered
     note: Quoted requirements req:alignment-the-place-anchors-goal-2qgg, req:alignment-the-place-anchors-goal-k7vg, req:alignment-the-place-anchors-goal-bpm3, req:alignment-the-place-anchors-goal-8m0s cover the section’s stated behavior.

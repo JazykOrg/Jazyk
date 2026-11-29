@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-anchor-relocation-mk90~req:alignment-independent-x9qq
-verdict: consistent
-statements:
-  req:alignment-anchor-relocation-mk90: 2f343cdbd591d1ed
-  req:alignment-independent-x9qq: cf91e981c7a9883c

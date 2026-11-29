@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-what-applies-and-what-w395~req:graph-changesets-fx0j
-verdict: consistent
-statements:
-  req:alignment-what-applies-and-what-w395: 64086e992253d29c
-  req:graph-changesets-fx0j: 0136cd9f4d57e5a6

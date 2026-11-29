@@ -1424,6 +1424,26 @@ mod tests {
         let error = task.validate().unwrap_err();
         assert!(error.contains("cache") && error.contains("../outside"));
     }
+
+    #[test]
+    fn task_update_refuses_traversal_product_without_saving_settings() {
+        let root = Path::new("/project");
+        let config = format!("version=1\n{CONFIG}");
+        let files = BTreeMap::from([(".jazyk/jazyk.toml".into(), config.as_bytes().to_vec())]);
+        let _scope = crate::vfs::Scope::enter(&files);
+        let mut tasks = definitions(&config).unwrap();
+        tasks[0].products = vec!["../outside.txt".into()];
+        let error = call(
+            root,
+            "update_tasks",
+            &json!({"expected_revision":digest(config.as_bytes()),"tasks":tasks}),
+        )
+        .unwrap_err();
+        assert!(error.contains("test"), "{error}");
+        assert!(error.contains("products"), "{error}");
+        assert!(error.contains("../outside.txt"), "{error}");
+        assert_eq!(load(root).unwrap().0, config);
+    }
 }
 
 /// A bounded result view shared by local and hosted adapters. Raw bytes stay behind
@@ -2570,6 +2590,9 @@ mod default_timeout_tests {
     fn new_tasks_allow_cold_builds_and_keep_explicit_shorter_deadlines() {
         let mut value = serde_json::json!({"id":"build","name":"Build","description":"Build source","command":"cargo build --locked"});
         let task: Task = serde_json::from_value(value.clone()).unwrap();
+        assert_eq!(task.image, "python:3.12-slim");
+        assert_eq!(task.cwd, ".");
+        assert_eq!(task.size, "small");
         assert_eq!(task.timeout_seconds, 1800);
         value["timeout_seconds"] = serde_json::json!(90);
         let task: Task = serde_json::from_value(value).unwrap();

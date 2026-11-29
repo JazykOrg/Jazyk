@@ -744,17 +744,21 @@ mod tests {
         assert!(dir.starts_with(root.join(".jazyk/local/runtime/runs")));
         fs::create_dir_all(&dir).unwrap();
         fs::write(root.join(".jazyk/jazyk.toml"), "[[tasks]]\ninvalid = [").unwrap();
+        let frozen_task = json!({"id":"check","name":"Frozen check","command":"true"});
         write(
             &dir.join("state.json"),
-            &json!({"id":"existing","state":"executing","terminated":false,"provider":"docker"}),
+            &json!({"id":"existing","task":frozen_task,"state":"executing","terminated":false,"provider":"docker"}),
         )
         .unwrap();
         assert!(super::super::load(&root).is_err());
         let stopped =
             super::super::call(&root, "cancel_run", &json!({"run_id":"existing"})).unwrap();
         assert_eq!(stopped["state"], "cancelling");
+        assert_eq!(stopped["task"], frozen_task);
         assert!(dir.join("cancel").exists());
-        assert!(super::super::call(&root, "inspect_run", &json!({"run_id":"existing"})).is_ok());
+        let inspected =
+            super::super::call(&root, "inspect_run", &json!({"run_id":"existing"})).unwrap();
+        assert_eq!(inspected["task"], frozen_task);
         fs::remove_dir_all(root).unwrap();
     }
     // Task runs an earlier version kept in `.jazyk/runtime/` stay there while one is

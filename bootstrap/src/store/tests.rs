@@ -1,5 +1,6 @@
 use super::*;
 
+mod anchor_candidate_priority;
 mod entities;
 mod files;
 mod gc;

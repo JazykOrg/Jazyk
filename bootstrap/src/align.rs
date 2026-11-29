@@ -281,6 +281,13 @@ struct Candidate {
     excerpt: String,
 }
 
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
+enum CandidateLocation {
+    MatchedSection,
+    OriginalDocument,
+    OtherDocument,
+}
+
 fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
     if text_contains(&p.normalized, quote) {
         return Some(Candidate {
@@ -315,25 +322,26 @@ fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
 }
 
 fn rank_candidates<'a>(
-    pool: impl IntoIterator<Item = &'a Print>,
+    pool: impl IntoIterator<Item = (CandidateLocation, &'a Print)>,
     quote: &str,
 ) -> Vec<AnchorCandidate> {
     let mut seen = BTreeSet::new();
     let mut candidates: Vec<_> = pool
         .into_iter()
-        .filter(|p| seen.insert(p.full.clone()))
-        .filter_map(|p| score_candidate(p, quote))
+        .filter(|(_, p)| seen.insert(p.full.clone()))
+        .filter_map(|(location, p)| score_candidate(p, quote).map(|c| (location, c)))
         .collect();
-    candidates.sort_by(|a, b| {
+    candidates.sort_by(|(a_location, a), (b_location, b)| {
         b.similarity
             .partial_cmp(&a.similarity)
             .unwrap()
+            .then(a_location.cmp(b_location))
             .then(a.full.cmp(&b.full))
     });
     candidates.truncate(crate::limits::ALIGN_CANDIDATES);
     candidates
         .into_iter()
-        .map(|c| AnchorCandidate {
+        .map(|(_, c)| AnchorCandidate {
             section: c.full.render(),
             similarity: (c.similarity * 100.0).round() / 100.0,
             quote_locates: c.quote_locates,
@@ -701,11 +709,19 @@ pub fn align(
                     continue;
                 }
             }
-            let mut pool: Vec<&Print> = Vec::new();
+            let mut pool = Vec::new();
             if let Some((_, js, _)) = matched {
-                pool.extend(js.iter().map(|j| &new_pool[*j]));
+                pool.extend(
+                    js.iter()
+                        .map(|j| (CandidateLocation::MatchedSection, &new_pool[*j])),
+                );
             }
-            pool.extend(new_pool.iter().filter(|n| n.full.doc == o.full.doc));
+            pool.extend(
+                new_pool
+                    .iter()
+                    .filter(|n| n.full.doc == o.full.doc)
+                    .map(|n| (CandidateLocation::OriginalDocument, n)),
+            );
             // Elsewhere, only a quote hit counts (whitespace-insensitive, like every
             // location): a fuzzy window in an unrelated document is noise, and scoring
             // every section of every document against every anchor is a cost with no
@@ -713,7 +729,8 @@ pub fn align(
             pool.extend(
                 all_new
                     .iter()
-                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote)),
+                    .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote))
+                    .map(|n| (CandidateLocation::OtherDocument, n)),
             );
             let candidates = rank_candidates(pool, &quote);
             if candidates.is_empty() {
@@ -823,11 +840,15 @@ pub(crate) fn refresh_pending(
             let pool = matched
                 .iter()
                 .filter_map(|target| current.get(*target))
-                .chain(
-                    current
-                        .values()
-                        .filter(|s| s.full.doc == doc || text_contains(&s.normalized, &p.quote)),
-                );
+                .map(|s| (CandidateLocation::MatchedSection, s))
+                .chain(current.values().filter_map(|s| {
+                    if s.full.doc == doc {
+                        Some((CandidateLocation::OriginalDocument, s))
+                    } else {
+                        text_contains(&s.normalized, &p.quote)
+                            .then_some((CandidateLocation::OtherDocument, s))
+                    }
+                }));
             let candidates = rank_candidates(pool, &p.quote);
             if !candidates.is_empty() {
                 proposals.push(AnchorProposal {

@@ -133,6 +133,138 @@ impl Fixture {
 }
 
 #[test]
+fn saved_task_limit_refuses_a_unique_valid_extra_task() {
+    let template = definitions(CONFIG).unwrap().remove(0);
+    let mut tasks: Vec<_> = (0..100)
+        .map(|index| Task {
+            id: format!("check-{index}"),
+            ..template.clone()
+        })
+        .collect();
+    let saved = edit(CONFIG, &tasks).unwrap();
+    assert_eq!(definitions(&saved).unwrap(), tasks);
+    let extra = Task {
+        id: "extra-check".into(),
+        ..template
+    };
+    assert!(extra.validate().is_ok());
+    tasks.push(extra);
+    assert_eq!(
+        edit(&saved, &tasks).unwrap_err(),
+        "A project supports at most 100 tasks."
+    );
+}
+
+#[test]
+fn retained_log_pages_unicode_and_search_skips_lines() {
+    let state = json!({"terminated":true});
+    let result = json!({"log":"é🧭a\nfind β\nfind z"});
+    let page = present(
+        &state,
+        &result,
+        &json!({"operation":"read_run_log","offset":4,"limit":6}),
+    )
+    .unwrap();
+    assert_eq!(page["text"], "find β");
+    assert_eq!(page["next_offset"], 10);
+    let next = present(
+        &state,
+        &result,
+        &json!({"operation":"read_run_log","offset":page["next_offset"],"limit":20}),
+    )
+    .unwrap();
+    assert_eq!(next["text"], "\nfind z");
+    assert_eq!(next["next_offset"], 17);
+    let found = present(
+        &state,
+        &result,
+        &json!({"operation":"search_run_log","query":"find","offset":2,"limit":1}),
+    )
+    .unwrap();
+    assert_eq!(found["matches"], json!([{"line":3,"text":"find z"}]));
+}
+
+#[test]
+fn discovery_and_submission_use_the_saved_task_identity() {
+    let fixture = Fixture::new();
+    let _fs = crate::vfs::Scope::enter(&fixture.files);
+    let _execution = crate::hosted::test_execution_scope(fixture.execution());
+    let _recovery = crate::session_recovery::Scope::enter(None);
+    let root = Path::new("/project");
+    let before = call(root, "task_context", &json!({})).unwrap();
+    let mut task = definitions(CONFIG).unwrap().remove(0);
+    task.id = "stable-fixture-check".into();
+    task.name = "Check fixture".into();
+    task.description = "Run the saved fixture check".into();
+    task.command = "printf ready".into();
+    call(
+        root,
+        "update_tasks",
+        &json!({"expected_revision":before["revision"],"tasks":[task]}),
+    )
+    .unwrap();
+    let context = call(root, "task_context", &json!({"task_ids":[]})).unwrap();
+    assert_eq!(
+        context["index"],
+        json!([{"id":task.id,"name":task.name,"description":task.description}])
+    );
+    let run = fixture.submit(&task.id, "saved-task-run");
+    assert_eq!(run["id"], "saved-task-run");
+    let requests = fixture.submitted.lock().unwrap();
+    assert_eq!(requests["saved-task-run"]["task"], json!(task));
+}
+
+#[test]
+fn nested_task_cwd_preserves_project_relative_globs() {
+    let fixture = Fixture::new();
+    let _fs = crate::vfs::Scope::enter(&fixture.files);
+    let _execution = crate::hosted::test_execution_scope(fixture.execution());
+    let _recovery = crate::session_recovery::Scope::enter(None);
+    let root = Path::new("/project");
+    let context = call(root, "task_context", &json!({})).unwrap();
+    assert_eq!(context["projectRoot"], "/project");
+    assert_eq!(context["defaults"]["cwd"], ".");
+    let deliverable = Path::new("/project/deliverable");
+    let mut task = definitions(CONFIG).unwrap().remove(0);
+    task.cwd = deliverable
+        .strip_prefix(context["projectRoot"].as_str().unwrap())
+        .unwrap()
+        .to_string_lossy()
+        .into_owned();
+    task.command = "cp ../logo.svg logo.svg".into();
+    task.cache = vec!["deliverable/.cache/**".into()];
+    task.reports = vec!["deliverable/reports/*.xml".into()];
+    call(
+        root,
+        "update_tasks",
+        &json!({"expected_revision":context["revision"],"tasks":[task]}),
+    )
+    .unwrap();
+    fixture.submit(&task.id, "nested-cwd");
+    {
+        let requests = fixture.submitted.lock().unwrap();
+        let request = &requests["nested-cwd"];
+        assert_eq!(request["task"]["cwd"], "deliverable");
+        assert_eq!(request["task"]["products"], json!(["deliverable/logo.svg"]));
+        assert_eq!(request["task"]["cache"], json!(["deliverable/.cache/**"]));
+        assert_eq!(
+            request["task"]["reports"],
+            json!(["deliverable/reports/*.xml"])
+        );
+        assert!(request["files"].get("deliverable/index.html").is_some());
+    }
+    fixture.ready.store(true, Ordering::SeqCst);
+    call(root, "wait_run", &json!({"run_id":"nested-cwd"})).unwrap();
+    assert_eq!(
+        crate::vfs::read(deliverable.join("logo.svg")).unwrap(),
+        LOGO
+    );
+    assert!(!crate::vfs::exists(
+        &deliverable.join("deliverable/logo.svg")
+    ));
+}
+
+#[test]
 fn terminal_tools_publish_exact_products_inside_the_current_build_lease_once() {
     let fixture = Fixture::new();
     let fs = crate::vfs::Scope::enter(&fixture.files);

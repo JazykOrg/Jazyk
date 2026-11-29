@@ -629,7 +629,8 @@ several are open. The compile lifecycle uses the following tools.
   It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
   boundary. This excerpt is heuristic context for judging the anchor's placement.
   A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
-  `change.staleAnchors` that still have a reevaluation flag. A flagged quote can
+  `change.staleAnchors` with a reevaluation flag on a source owned by the goal's
+  section. A flagged quote can
   already locate. An empty `pendingReevaluation` array means no flagged anchors
   in that goal. Workspace serving set-qualifies `change.anchors`,
   `change.staleAnchors`, `alignmentProposals[].anchor`, and `pendingReevaluation`.

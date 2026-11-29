@@ -444,7 +444,8 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         report.swept
     );
     assert!(s.status.has_change(CHANGE_REQ_DELETED, "req:t-3"));
-    assert_eq!(s.status.reevaluate, vec!["req:t-2".to_string()]);
+    assert_eq!(s.status.reevaluate_sources.len(), 1);
+    assert!(s.source_needs_reevaluation("req:t-2", &s.graph.requirements["req:t-2"].sources[0]));
     // A substantive quote change is a revision owed a pair judgment: the commit
     // records it, and the sweep behind it clears the record at once because
     // req:t-2 has no candidate pair (docs/compiler/reconciler.md#pairs). The
@@ -475,7 +476,8 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     // A commit that leaves the flagged anchor alone leaves the flag; resolving
     // the section's reconcile goal clears it.
     s.apply(vec![], &session());
-    assert_eq!(s.status.reevaluate, vec!["req:t-2".to_string()]);
+    assert_eq!(s.status.reevaluate_sources.len(), 1);
+    assert!(s.source_needs_reevaluation("req:t-2", &s.graph.requirements["req:t-2"].sources[0]));
     let mut commit = session();
     commit.resolved.push(Resolved {
         goal: "g:reconcile-section:t.md#/t/basket".into(),
@@ -483,7 +485,144 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         evidence: serde_json::Value::Null,
     });
     s.apply(vec![], &commit);
-    assert!(s.status.reevaluate.is_empty());
+    assert!(s.status.reevaluate_sources.is_empty());
+}
+
+#[test]
+fn placement_reevaluation_completes_independently_at_each_source() {
+    use crate::goals::{GoalKind, ReconcileSection};
+    let mut store = Store {
+        out: own_dir("source-reevaluation"),
+        ..Default::default()
+    };
+    let id = "req:queue";
+    let sources = [
+        mention("root.md", "/root", "The queue preserves accepted tickets."),
+        mention("worker.md", "/worker/old", "Tickets stay in the queue."),
+        mention(
+            "report.md",
+            "/report/old",
+            "The report shows accepted tickets.",
+        ),
+    ];
+    let targets = [
+        mention(
+            "worker.md",
+            "/worker/current",
+            "Accepted tickets stay in the queue.",
+        ),
+        mention(
+            "report.md",
+            "/report/current",
+            "The report lists accepted tickets.",
+        ),
+    ];
+    seed_doc(
+        &mut store,
+        "root.md",
+        "# Root\n\nThe queue preserves accepted tickets.",
+    );
+    seed_doc(&mut store, "worker.md", "# Worker\n\n## Old\n\nTickets stay in the queue.\n\n## Current\n\nAccepted tickets stay in the queue.");
+    seed_doc(&mut store, "report.md", "# Report\n\n## Old\n\nThe report shows accepted tickets.\n\n## Current\n\nThe report lists accepted tickets.");
+    store.graph.requirements.insert(
+        id.into(),
+        Requirement {
+            statement: "Preserve accepted tickets.".into(),
+            sources: sources.to_vec(),
+            ..Default::default()
+        },
+    );
+    let coverage = sources
+        .iter()
+        .chain(&targets)
+        .map(|source| Op::SetCoverage {
+            doc: source.doc.clone(),
+            section: source.section.clone(),
+            state: "covered".into(),
+            note: None,
+        })
+        .collect();
+    store.apply(coverage, &session());
+    let pending = |store: &Store| {
+        ReconcileSection
+            .derive_goals(store, &crate::gen::GenSettings::from_out(&store.out))
+            .into_iter()
+            .map(|goal| goal.target)
+            .collect::<BTreeSet<_>>()
+    };
+    assert!(pending(&store).is_empty());
+
+    store.apply(
+        sources[1..]
+            .iter()
+            .zip(&targets)
+            .map(|(from, to)| Op::PlaceAnchor {
+                id: id.into(),
+                from: from.clone(),
+                to: to.clone(),
+                reevaluate: true,
+            })
+            .collect(),
+        &session(),
+    );
+    let mut store = Store::load(&store.out);
+    let worker = "worker.md#/worker/current".to_string();
+    let report = "report.md#/report/current".to_string();
+    assert_eq!(
+        pending(&store),
+        BTreeSet::from([worker.clone(), report.clone()])
+    );
+    assert!(!store.source_needs_reevaluation(id, &sources[0]));
+
+    let reaffirm = |source: &SourceRef| Op::AddRequirementSource {
+        id: id.into(),
+        source: source.clone(),
+    };
+    let worker_sections = vec![targets[0].section.clone()];
+    let worker_scope = &[("worker.md", worker_sections.as_slice())];
+    assert_eq!(
+        crate::goals::untouched_stale(&store, &[reaffirm(&sources[0])], &[], worker_scope),
+        vec![id]
+    );
+    assert!(
+        crate::goals::untouched_stale(&store, &[reaffirm(&targets[0])], &[], worker_scope)
+            .is_empty()
+    );
+    let finish = |store: &mut Store, target: &str, source: &SourceRef| {
+        let mut commit = session();
+        commit.resolved.push(Resolved {
+            goal: format!("g:reconcile-section:{target}"),
+            justification: "The current quote supports the same obligation.".into(),
+            evidence: serde_json::Value::Null,
+        });
+        let result = store.apply(vec![reaffirm(source)], &commit);
+        assert!(result.skipped.is_empty(), "{:?}", result.skipped);
+    };
+    finish(&mut store, &worker, &targets[0]);
+    assert_eq!(
+        pending(&Store::load(&store.out)),
+        BTreeSet::from([report.clone()])
+    );
+    finish(&mut store, &report, &targets[1]);
+    store = Store::load(&store.out);
+    assert!(pending(&store).is_empty());
+    assert_eq!(
+        store.graph.requirements[id].sources,
+        vec![sources[0].clone(), targets[0].clone(), targets[1].clone()]
+    );
+
+    // A pre-upgrade ID had no source identity. It retains all existing evidence,
+    // but completing a secondary section must not schedule that section again.
+    store.status.reevaluate.push(id.into());
+    store.save_for_test();
+    store = Store::load(&store.out);
+    assert!(pending(&store).contains(&worker));
+    finish(&mut store, &worker, &targets[0]);
+    store = Store::load(&store.out);
+    assert_eq!(
+        pending(&store),
+        BTreeSet::from(["root.md#/root".into(), report])
+    );
 }
 
 #[test]

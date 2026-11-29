@@ -92,7 +92,9 @@ remains. A placement whose stored quote does not locate in its new section is an
 `anchor-stale` finding on the target section, so that section's `reconcile-section` goal
 lists the anchor as stale ([created when](./reconcile-section.md#created-when)). A
 `reevaluate: true` placement records pending reevaluation. The target section
-derives `reconcile-section` even when the replacement quote locates. An
+derives `reconcile-section` even when the replacement quote locates. The flag
+belongs to the placed requirement source, including its quote. Other sources of
+the same requirement retain their own placement and reevaluation state. An
 orphaned anchor is stale on the nearest surviving ancestor of its old section, the
 document's root section at worst, so the fact is re-recorded or deleted by a session
 that reads the document.

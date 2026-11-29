@@ -1130,6 +1130,7 @@ impl Store {
                     }
                 };
             store.status.reevaluate = run.reevaluate;
+            store.status.reevaluate_sources = run.reevaluate_sources;
             store.status.roots = run.roots;
         }
         // The local half of the status. Mirrors docs/compiler/graph.md#the-generation.

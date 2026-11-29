@@ -112,7 +112,11 @@ sections:
       `reconcile-section` even when the replacement quote locates. An orphaned anchor is
       stale on the nearest surviving ancestor of its old section, or the document's root
       section, so reconciliation can re-record or delete the fact.
-    hash: f9509d46b448a4a3
+
+      The reevaluation flag belongs to the exact placed requirement source, including
+      its quote. Other sources of the same requirement retain their own placement and
+      reevaluation state.
+    hash: ec9ee49551eda553
   /the-place-anchors-goal/hints:
     title: Hints
     kind: heading
@@ -292,10 +296,6 @@ coverage:
     state: covered
     note: Quoted requirements req:place-anchors-created-when-2dn9, req:place-anchors-created-when-hzp3 cover the section’s stated behavior.
     claimedBy: g348
-  /the-place-anchors-goal/gate:
-    state: covered
-    note: The existing gate requirement quotes the complete corrected passage and distinguishes supplied replacement quotes from retained stale anchors.
-    claimedBy: g420
   /the-place-anchors-goal/hints:
     state: covered
     note: Quoted requirements req:place-anchors-hints-swnh cover the section’s stated behavior.

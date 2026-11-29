@@ -227,9 +227,11 @@ sections:
 
       - `place_anchor` moves the source to the section that states it. An explicit
         `reevaluate: true` or a quote that no longer locates records pending
-        reevaluation. The `reconcile-section` goal reads that anchor as stale and
-        re-records, revises, or deletes the fact under its
-        [gate](./goals/reconcile-section.md#gate).
+        reevaluation for the exact replacement source. The owning `reconcile-section`
+        goal reads that anchor as stale and re-records, revises, or deletes the fact
+        under its [gate](./goals/reconcile-section.md#gate). Unchanged sibling sources
+        stay available as context. Completing the owning goal clears that source's
+        reevaluation, while independently flagged sources still owe their own review.
       - `orphan_anchor`: the statement is no longer made anywhere. The anchor stays a stale
         anchor on its old document.
 
@@ -245,7 +247,7 @@ sections:
       no proposals derives no `place-anchors` goal, so a no-op rebuild still makes zero LLM
       calls. The store never reaps an anchor named by a pending proposal:
       [garbage collection](./graph.md#garbage-collection) waits for the decision.
-    hash: 9a86831cfabcc999
+    hash: 692f823d85e5f1ec
 coverage:
   /alignment:
     state: covered
@@ -279,7 +281,3 @@ coverage:
     state: covered
     note: Current exact source and same-ID criterion record the revised anchor behavior.
     claimedBy: g12
-  /alignment/the-place-anchors-goal:
-    state: covered
-    note: Quoted requirements req:alignment-the-place-anchors-goal-2qgg, req:alignment-the-place-anchors-goal-k7vg, req:alignment-the-place-anchors-goal-bpm3, req:alignment-the-place-anchors-goal-8m0s cover the section’s stated behavior.
-    claimedBy: g241

@@ -1,4 +1,0 @@
-# Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/review.json
-id: ent:graph-mutations
-facts: 2f4e4600f7c113d9

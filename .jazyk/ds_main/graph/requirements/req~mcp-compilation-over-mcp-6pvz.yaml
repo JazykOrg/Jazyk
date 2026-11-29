@@ -7,4 +7,8 @@ entities:
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
-  quote: A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own `change.staleAnchors` that still have a reevaluation flag. A flagged quote can already locate. An empty `pendingReevaluation` array means no flagged anchors in that goal.
+  quote: |-
+    A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
+      `change.staleAnchors` with a reevaluation flag on a source owned by the goal's
+      section. A flagged quote can already locate. An empty `pendingReevaluation`
+      array means no flagged anchors in that goal.

@@ -124,7 +124,30 @@ impl Store {
         if changed.is_empty() {
             return self.reevaluate_items(out);
         }
-        let plan = crate::align::align(&self.docs, parsed, &self.graph, &self.align);
+        let mut plan = crate::align::align(&self.docs, parsed, &self.graph, &self.align);
+        let held: BTreeSet<_> = self
+            .status
+            .alignment
+            .iter()
+            .flat_map(|block| &block.proposals)
+            .map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone()))
+            .collect();
+        let (refreshed, history) =
+            crate::align::refresh_pending(&self.status.alignment, parsed, &self.graph, &plan.ops);
+        plan.proposals
+            .retain(|p| !held.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())));
+        plan.proposals.extend(refreshed);
+        let changed_proposals: Vec<_> = plan
+            .proposals
+            .iter()
+            .filter(|p| {
+                !self
+                    .status
+                    .alignment
+                    .iter()
+                    .any(|block| block.proposals.contains(p))
+            })
+            .collect();
 
         // Exact moves apply now: references follow, coverage follows.
         let mut carried: BTreeMap<Full, Coverage> = BTreeMap::new();
@@ -136,13 +159,13 @@ impl Store {
             {
                 carried.insert(to.clone(), c.clone());
             }
-            self.rewrite_section_refs(from, to);
+            self.rewrite_section_refs(from, to, &held);
         }
         // A rename carries its anchors the same way and its coverage not at all: the
         // section is dirty as an edit and the session that reads the new heading marks
         // it again. Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
         for (from, to) in &plan.renames {
-            self.rewrite_section_refs(from, to);
+            self.rewrite_section_refs(from, to, &held);
         }
         let moved_from: BTreeSet<&Full> = plan
             .exact_moves
@@ -334,8 +357,7 @@ impl Store {
             }
         }
 
-        // Proposals persist per target document, replacing any earlier block for a
-        // document that changed again or that receives new proposals.
+        // Repartition the fresh and replanned proposals by current best destination.
         let mut blocks: BTreeMap<String, Vec<AnchorProposal>> = BTreeMap::new();
         for p in &plan.proposals {
             blocks
@@ -343,17 +365,32 @@ impl Store {
                 .or_default()
                 .push(p.clone());
         }
-        self.status
-            .alignment
-            .retain(|b| !changed.contains(&b.doc) && !blocks.contains_key(&b.doc));
+        let previous: BTreeMap<_, _> = std::mem::take(&mut self.status.alignment)
+            .into_iter()
+            .map(|block| (block.doc.clone(), block))
+            .collect();
         for (doc, proposals) in blocks {
+            let origin = |op: &SectionOp| proposals.iter().any(|p| op.from.contains(&p.from));
+            let mut changes: Vec<SectionOp> =
+                history.iter().filter(|op| origin(op)).cloned().collect();
+            if let Some(old) = previous.get(&doc).filter(|old| {
+                !changed.contains(&doc)
+                    && old.proposals == proposals
+                    && changes.iter().all(|op| old.changes.contains(op))
+            }) {
+                self.status.alignment.push(old.clone());
+                continue;
+            }
             let touches = |r: &str| split_section_ref(r).map(|(d, _)| d == doc).unwrap_or(false);
-            let changes: Vec<SectionOp> = plan
+            for op in plan
                 .ops
                 .iter()
-                .filter(|o| o.from.iter().chain(o.to.iter()).any(|r| touches(r)))
-                .cloned()
-                .collect();
+                .filter(|op| origin(op) || op.from.iter().chain(op.to.iter()).any(|r| touches(r)))
+            {
+                if !changes.contains(op) {
+                    changes.push(op.clone());
+                }
+            }
             self.status.alignment.push(DocAlignment {
                 doc,
                 changes,
@@ -403,7 +440,8 @@ impl Store {
 
         // Mechanical moves and renames, and the proposals left pending: one align entry
         // per build.
-        if !plan.exact_moves.is_empty() || !plan.renames.is_empty() || !plan.proposals.is_empty() {
+        if !plan.exact_moves.is_empty() || !plan.renames.is_empty() || !changed_proposals.is_empty()
+        {
             self.status.generation += 1;
             let build = format!("g{}", self.status.generation);
             let mut mutations: Vec<serde_json::Value> = plan
@@ -414,7 +452,7 @@ impl Store {
             mutations.extend(plan.renames.iter().map(
                 |(f, t)| serde_json::json!({"op": "rename", "from": f.render(), "to": t.render()}),
             ));
-            mutations.extend(plan.proposals.iter().map(|p| {
+            mutations.extend(changed_proposals.iter().map(|p| {
                 serde_json::json!({"op": "propose", "anchor": p.anchor, "from": p.from,
                     "candidates": p.candidates.iter().map(|c| c.section.clone()).collect::<Vec<_>>()})
             }));
@@ -567,28 +605,43 @@ impl Store {
 
     // Mechanically rewrite anchored references when a section moved, within a document
     // or across documents.
-    fn rewrite_section_refs(&mut self, from: &crate::align::Full, to: &crate::align::Full) {
+    fn rewrite_section_refs(
+        &mut self,
+        from: &crate::align::Full,
+        to: &crate::align::Full,
+        held: &BTreeSet<(String, String, String)>,
+    ) {
+        let at = from.render();
+        let here = |s: &SourceRef| s.doc == from.doc && s.section == from.section;
         let moved = |s: &mut SourceRef| {
-            if s.doc == from.doc && s.section == from.section {
-                s.doc = to.doc.clone();
-                s.section = to.section.clone();
-            }
+            s.doc = to.doc.clone();
+            s.section = to.section.clone();
         };
-        for src in self
-            .graph
-            .requirements
-            .values_mut()
-            .flat_map(|r| r.sources.iter_mut())
-        {
-            moved(src);
+        let pending = |id: &str, quote: &str| {
+            !held.is_empty() && held.contains(&(id.to_owned(), at.clone(), quote.to_owned()))
+        };
+        let mut held_mentions = BTreeSet::new();
+        for (id, requirement) in &mut self.graph.requirements {
+            for src in requirement.sources.iter_mut().filter(|s| here(s)) {
+                if pending(id, &src.quote) {
+                    held_mentions
+                        .extend(requirement.entities.iter().map(|e| (e, src.quote.clone())));
+                } else {
+                    moved(src);
+                }
+            }
         }
-        for e in self.graph.entities.values_mut() {
-            for m in e.mentions.iter_mut() {
-                moved(m);
+        for (id, e) in &mut self.graph.entities {
+            for m in e.mentions.iter_mut().filter(|s| here(s)) {
+                if !pending(id, &m.quote) && !held_mentions.contains(&(id, m.quote.clone())) {
+                    moved(m);
+                }
             }
             for a in e.attributes.iter_mut() {
                 if let Provenance::Quote(s) = &mut a.provenance {
-                    moved(s);
+                    if here(s) {
+                        moved(s);
+                    }
                 }
             }
         }

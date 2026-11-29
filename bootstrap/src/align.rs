@@ -314,6 +314,35 @@ fn score_candidate(p: &Print, quote: &str) -> Option<Candidate> {
     })
 }
 
+fn rank_candidates<'a>(
+    pool: impl IntoIterator<Item = &'a Print>,
+    quote: &str,
+) -> Vec<AnchorCandidate> {
+    let mut seen = BTreeSet::new();
+    let mut candidates: Vec<_> = pool
+        .into_iter()
+        .filter(|p| seen.insert(p.full.clone()))
+        .filter_map(|p| score_candidate(p, quote))
+        .collect();
+    candidates.sort_by(|a, b| {
+        b.similarity
+            .partial_cmp(&a.similarity)
+            .unwrap()
+            .then(a.full.cmp(&b.full))
+    });
+    candidates.truncate(crate::limits::ALIGN_CANDIDATES);
+    candidates
+        .into_iter()
+        .map(|c| AnchorCandidate {
+            section: c.full.render(),
+            similarity: (c.similarity * 100.0).round() / 100.0,
+            quote_locates: c.quote_locates,
+            nearest: c.nearest,
+            excerpt: c.excerpt,
+        })
+        .collect()
+}
+
 // Every anchor sourced from one old section: requirement ids by source, entity ids by
 // mention, each with the quote it carries. A mention that coincides with a requirement's
 // source was derived from it at commit and follows the requirement when it is placed;
@@ -672,8 +701,6 @@ pub fn align(
                     continue;
                 }
             }
-            let mut cands: Vec<Candidate> = Vec::new();
-            let mut seen: BTreeSet<Full> = BTreeSet::new();
             let mut pool: Vec<&Print> = Vec::new();
             if let Some((_, js, _)) = matched {
                 pool.extend(js.iter().map(|j| &new_pool[*j]));
@@ -688,21 +715,8 @@ pub fn align(
                     .iter()
                     .filter(|n| n.full.doc != o.full.doc && text_contains(&n.normalized, &quote)),
             );
-            for p in pool {
-                if seen.insert(p.full.clone()) {
-                    if let Some(c) = score_candidate(p, &quote) {
-                        cands.push(c);
-                    }
-                }
-            }
-            cands.sort_by(|a, b| {
-                b.similarity
-                    .partial_cmp(&a.similarity)
-                    .unwrap()
-                    .then(a.full.cmp(&b.full))
-            });
-            cands.truncate(crate::limits::ALIGN_CANDIDATES);
-            if cands.is_empty() {
+            let candidates = rank_candidates(pool, &quote);
+            if candidates.is_empty() {
                 plan.homeless.push((anchor, o.full.clone()));
                 continue;
             }
@@ -711,20 +725,124 @@ pub fn align(
                 from: o.full.render(),
                 quote: quote.clone(),
                 excerpt: excerpt_around(&o.raw, &quote),
-                candidates: cands
-                    .into_iter()
-                    .map(|c| AnchorCandidate {
-                        section: c.full.render(),
-                        similarity: pct(c.similarity),
-                        quote_locates: c.quote_locates,
-                        nearest: c.nearest,
-                        excerpt: c.excerpt,
-                    })
-                    .collect(),
+                candidates,
             });
         }
     }
     plan
+}
+
+// Replan from the original anchor and follow historical section matches through
+// this edit. Candidate scores and excerpts always use the current parse.
+pub(crate) fn refresh_pending(
+    pending: &[DocAlignment],
+    parsed: &crate::reconcile::ParsedDocs,
+    graph: &Graph,
+    edits: &[SectionOp],
+) -> (Vec<AnchorProposal>, Vec<SectionOp>) {
+    if pending.is_empty() {
+        return (Vec::new(), Vec::new());
+    }
+    let current: BTreeMap<_, _> = parsed
+        .iter()
+        .flat_map(|(doc, (_, sections))| {
+            sections.iter().map(move |(section, s)| {
+                let full = Full::new(doc, section);
+                (full.render(), print(full, s))
+            })
+        })
+        .collect();
+    let edit_targets: BTreeMap<_, _> = edits
+        .iter()
+        .flat_map(|op| op.from.iter().map(move |from| (from, &op.to)))
+        .collect();
+    let mut anchors = BTreeMap::new();
+    let mut proposals = Vec::new();
+    let mut history = Vec::new();
+    for block in pending {
+        for p in &block.proposals {
+            let Some((doc, section)) = split_section_ref(&p.from) else {
+                continue;
+            };
+            let from = Full::new(&doc, &section);
+            if !anchors
+                .entry(from.clone())
+                .or_insert_with(|| anchors_in(graph, &from))
+                .iter()
+                .any(|(id, quote)| id == &p.anchor && quote == &p.quote)
+                || current
+                    .get(&p.from)
+                    .is_some_and(|s| text_contains(&s.normalized, &p.quote))
+            {
+                continue;
+            }
+            let mut matches: Vec<SectionOp> = block
+                .changes
+                .iter()
+                .filter(|op| op.from.contains(&p.from) && !op.to.is_empty())
+                .cloned()
+                .collect();
+            if matches.is_empty() {
+                // Local records written before portable alignment may have left out
+                // the match if another document held the highest-ranked exact hit.
+                let to: Vec<_> = p
+                    .candidates
+                    .iter()
+                    .filter(|c| {
+                        !c.quote_locates
+                            && split_section_ref(&c.section)
+                                .is_some_and(|(target, _)| target != doc)
+                    })
+                    .map(|c| c.section.clone())
+                    .collect();
+                if !to.is_empty() {
+                    matches.push(SectionOp {
+                        op: "moved".into(),
+                        from: vec![p.from.clone()],
+                        to,
+                        similarity: None,
+                    });
+                }
+            }
+            for op in &mut matches {
+                op.to = op
+                    .to
+                    .iter()
+                    .flat_map(|prior| {
+                        edit_targets
+                            .get(prior)
+                            .map_or(std::slice::from_ref(prior), |targets| targets.as_slice())
+                    })
+                    .filter(|target| current.contains_key(*target))
+                    .cloned()
+                    .collect::<BTreeSet<_>>()
+                    .into_iter()
+                    .collect();
+            }
+            let matched: BTreeSet<_> = matches.iter().flat_map(|op| &op.to).collect();
+            let pool = matched
+                .iter()
+                .filter_map(|target| current.get(*target))
+                .chain(
+                    current
+                        .values()
+                        .filter(|s| s.full.doc == doc || text_contains(&s.normalized, &p.quote)),
+                );
+            let candidates = rank_candidates(pool, &p.quote);
+            if !candidates.is_empty() {
+                proposals.push(AnchorProposal {
+                    candidates,
+                    ..p.clone()
+                });
+                for op in matches {
+                    if !op.to.is_empty() && !history.contains(&op) {
+                        history.push(op);
+                    }
+                }
+            }
+        }
+    }
+    (proposals, history)
 }
 
 // The document a proposal belongs to: where its best candidate lives.

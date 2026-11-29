@@ -868,7 +868,7 @@ pub struct AnchorProposal {
     pub candidates: Vec<AnchorCandidate>,
 }
 
-// The pending proposals of one target document, persisted in status.yaml.
+// The pending proposals of one target document in the canonical alignment record.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct DocAlignment {
     pub doc: String,

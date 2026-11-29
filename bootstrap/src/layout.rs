@@ -20,6 +20,10 @@ pub fn graph_dir(out: &Path) -> PathBuf {
     out.join("graph")
 }
 
+pub fn alignment_file(out: &Path) -> PathBuf {
+    graph_dir(out).join("alignment.yaml")
+}
+
 /// One authored node kind's directory, e.g. `graph/entities`.
 pub fn node_dir(out: &Path, kind: &str) -> PathBuf {
     graph_dir(out).join(kind)

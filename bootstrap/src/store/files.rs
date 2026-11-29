@@ -1121,7 +1121,14 @@ impl Store {
             let run: super::v5::RunFile = shard(&crate::layout::run_file(out), &mut errors);
             store.status.changes = run.changes;
             store.status.parked = run.parked;
-            store.status.alignment = run.alignment;
+            store.status.alignment =
+                match yaml_read::<Vec<DocAlignment>>(&crate::layout::alignment_file(out)) {
+                    Ok(alignment) => alignment.unwrap_or(run.alignment),
+                    Err(error) => {
+                        errors.push(error);
+                        run.alignment
+                    }
+                };
             store.status.reevaluate = run.reevaluate;
             store.status.roots = run.roots;
         }
@@ -1281,6 +1288,15 @@ impl Store {
             return;
         }
         let _marker = CommitMarker::begin(&self.out);
+        let alignment = crate::layout::alignment_file(&self.out);
+        // Write the protection before advancing the canonical source trees. An
+        // empty file supersedes local proposals left by a different checkout.
+        if !self.status.alignment.is_empty() || alignment.vexists() {
+            if let Err(error) = write_yaml(&alignment, &self.status.alignment) {
+                report_write(&alignment, Err(error));
+                return;
+            }
+        }
         self.save_nodes();
         self.save_status_files();
     }
@@ -1450,6 +1466,9 @@ impl Store {
             || loaded.graph.redirects != self.graph.redirects
         {
             return Err("saved graph differs from the pending commit image".into());
+        }
+        if loaded.status.alignment != self.status.alignment {
+            return Err("saved alignment differs from the pending commit image".into());
         }
         let referenced = reference_sources(&self.graph);
         let saved_referenced = reference_sources(&loaded.graph);

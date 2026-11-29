@@ -2,6 +2,7 @@
 use super::*;
 use fs2::FileExt;
 thread_local! { static ENGINE: std::cell::RefCell<String> = std::cell::RefCell::new("docker".into()); }
+const SELECTED_INPUTS: &str = "selected-files";
 fn select_engine(value: &str) -> Result<(), String> {
     if !matches!(value, "docker" | "podman") {
         return Err("JAZYK_CONTAINER_ENGINE must be docker or podman.".into());
@@ -100,6 +101,13 @@ pub(super) fn binding_run(root: &Path, id: &str) -> Result<super::BindingRun, St
     task.validate()?;
     let inputs: BTreeMap<String, String> =
         serde_json::from_value(request["files"].clone()).map_err(|e| e.to_string())?;
+    if task.receipt_inputs.is_some()
+        && (state["provider"] != "podman"
+            || state["input_scope"] != SELECTED_INPUTS
+            || !matches_selection(&task, &inputs))
+    {
+        return Err("The retained run used no confirmed selected-file workspace.".into());
+    }
     let fingerprint = input_hash(&inputs);
     if request["input_digest"] != fingerprint {
         return Err("The retained task inputs do not match the run.".into());
@@ -116,6 +124,12 @@ pub(super) fn binding_run(root: &Path, id: &str) -> Result<super::BindingRun, St
         inputs,
         fingerprint,
         result,
+    })
+}
+
+fn matches_selection(task: &Task, files: &BTreeMap<String, String>) -> bool {
+    task.receipt_inputs.as_ref().is_some_and(|paths| {
+        paths.len() == files.len() && paths.iter().all(|p| files.contains_key(p))
     })
 }
 
@@ -200,6 +214,9 @@ pub fn request(root: &Path, args: &Value) -> Result<Value, String> {
         );
     }
     if operation == "run_task" {
+        if args["task"]["receipt_inputs"].is_array() && engine_name() != "podman" {
+            return Err(RECEIPT_RUNTIME.into());
+        }
         let id = args["operation_key"]
             .as_str()
             .ok_or("Missing operation key")?;
@@ -487,6 +504,7 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
     let task: Task = serde_json::from_value(request["task"].clone()).map_err(|e| e.to_string())?;
     let mut state = read(&dir.join("state.json"))?;
     select_engine(state["provider"].as_str().unwrap_or("docker"))?;
+    let selected = task.receipt_inputs.is_some();
     let token = digest(dir.to_string_lossy().as_bytes());
     let name = format!("jazyk-run-{}", &token[..20]);
     let volume = format!("{name}-helper");
@@ -498,6 +516,17 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
         if cancelled(dir) {
             return Err("Cancelled before provisioning.".into());
         }
+        let files: BTreeMap<String, String> =
+            serde_json::from_value(request["files"].clone()).map_err(|e| e.to_string())?;
+        if selected {
+            task.validate()?;
+            if engine_name() != "podman" {
+                return Err(RECEIPT_RUNTIME.into());
+            }
+            if !matches_selection(&task, &files) || request["input_digest"] != input_hash(&files) {
+                return Err("The frozen input differs from the declared receipt selection.".into());
+            }
+        }
         helper(dir)?;
         fs::create_dir_all(dir.join("io")).map_err(|e| e.to_string())?;
         let mut input = json!({"task":task,"files":request["files"],"cache":{}});
@@ -508,8 +537,10 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
             .unwrap()
             .join("cache")
             .join(format!("{}.json", task.hash()));
-        if let Ok(cache) = read(&cache_path) {
-            input["cache"] = cache;
+        if !selected {
+            if let Ok(cache) = read(&cache_path) {
+                input["cache"] = cache;
+            }
         }
         write(&dir.join("io/input.json"), &input)?;
         allocation_attempted = true;
@@ -526,7 +557,10 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
         ])?;
         docker(&["start", "-a", &init])?;
         let (cpus, ram) = task.resources();
-        docker(&[
+        let helper_mount = format!("type=volume,source={volume},target=/runtime,readonly");
+        let cpus = cpus.to_string();
+        let memory = format!("{ram}g");
+        let mut create = vec![
             "create",
             "--name",
             &name,
@@ -535,9 +569,9 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
             "--workdir",
             "/project",
             "--cpus",
-            &cpus.to_string(),
+            &cpus,
             "--memory",
-            &format!("{ram}g"),
+            &memory,
             "--log-driver",
             "json-file",
             "--log-opt",
@@ -549,33 +583,46 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
             "--cap-drop",
             "ALL",
             "--mount",
-            &format!("type=volume,source={volume},target=/runtime,readonly"),
+            &helper_mount,
             "-e",
             "JAZYK_INPUT=/tmp/input.json",
             "-e",
             "JAZYK_OUTPUT=/tmp/result.json",
             "-e",
             "SSL_CERT_FILE=/runtime/ca.crt",
-            "--entrypoint",
-            "/runtime/runner",
-            &task.image,
-        ])?;
+        ];
+        if selected {
+            create.extend([
+                "--tmpfs",
+                "/project:rw,exec,mode=0755,notmpcopyup",
+                "--image-volume",
+                "ignore",
+                "--network",
+                "none",
+                "-e",
+                "JAZYK_WORKSPACE=/project",
+            ]);
+        }
+        create.extend(["--entrypoint", "/runtime/runner", &task.image]);
+        docker(&create)?;
         if cancelled(dir) {
             return Err("Cancelled before command start.".into());
         }
-        let workspace = dir.join("io/project");
-        fs::create_dir_all(&workspace).map_err(|e| e.to_string())?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(&workspace, fs::Permissions::from_mode(0o777))
-                .map_err(|e| e.to_string())?;
+        if !selected {
+            let workspace = dir.join("io/project");
+            fs::create_dir_all(&workspace).map_err(|e| e.to_string())?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                fs::set_permissions(&workspace, fs::Permissions::from_mode(0o777))
+                    .map_err(|e| e.to_string())?;
+            }
+            docker(&[
+                "cp",
+                workspace.to_str().ok_or("Invalid workspace path")?,
+                &format!("{name}:/project"),
+            ])?;
         }
-        docker(&[
-            "cp",
-            workspace.to_str().ok_or("Invalid workspace path")?,
-            &format!("{name}:/project"),
-        ])?;
         docker(&[
             "cp",
             dir.join("io/input.json")
@@ -608,8 +655,6 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
                 .ok_or("Invalid result path")?,
         ])?;
         let _finalization = run_lock(dir)?;
-        let files: BTreeMap<String, String> =
-            serde_json::from_value(request["files"].clone()).map_err(|e| e.to_string())?;
         let mut result = super::validate_result(&task, &files, read(&dir.join("io/result.json"))?)?;
         if cancelled(dir) {
             result["status"] = json!("cancelled");
@@ -621,20 +666,26 @@ pub fn supervise(dir: &Path) -> Result<(), String> {
             .and_then(|p| p.parent())
             .and_then(|p| p.parent())
             .ok_or("Invalid run root")?;
-        state["import"] = super::apply_result(
-            root,
-            &task,
-            &files,
-            &result,
-            request["operation_key"].as_str().unwrap_or("unknown"),
-        )
-        .unwrap_or_else(|e| json!({"applied":false,"reason":e}));
+        state["import"] = if selected {
+            state["input_scope"] = json!(SELECTED_INPUTS);
+            json!({"applied":false,"reason":"Report-only run. Results remain in run history."})
+        } else {
+            super::apply_result(
+                root,
+                &task,
+                &files,
+                &result,
+                request["operation_key"].as_str().unwrap_or("unknown"),
+            )
+            .unwrap_or_else(|e| json!({"applied":false,"reason":e}))
+        };
         state["state"] = if cancelled(dir) {
             json!("cancelled")
         } else {
             result["status"].clone()
         };
-        if state["state"] == "succeeded"
+        if !selected
+            && state["state"] == "succeeded"
             && result["complete"] == true
             && result["cache_skipped"] != true
         {

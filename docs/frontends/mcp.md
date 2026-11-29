@@ -813,6 +813,12 @@ worker's responsibility. Bindings without `testRunId` keep the existing
 external evidence contract. The caller is responsible for running the
 declared test and reporting a verdict for the current files.
 
+A local Podman task can declare exact `receipt_inputs` for a
+[report-only run](../compiler/task-runtime.md#report-only-binding-runs).
+Submit the retained run ID with the row fence. The binding must name only
+test artifacts and implementation files present in the sealed input. A change
+to any selected file requires a fresh run.
+
 Binding replies and `verification_tasks(filter: "all")` expose
 `evidenceProvenance` for the headline and each criterion. Each entry
 reports its `kind`:

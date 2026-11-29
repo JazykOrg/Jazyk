@@ -102,7 +102,8 @@ pub(super) fn apply(
         .collect::<Result<BTreeMap<_, _>, _>>()?;
     row.hashes.files = crate::gen::hash_files_with(&row.files, |file| file_hashes[file].clone());
 
-    let live = task_runtime::snapshot(&root).map_err(|why| format!("{STALE}{why}"))?;
+    let live =
+        task_runtime::capture_inputs(&root, &run.task).map_err(|why| format!("{STALE}{why}"))?;
     if task_runtime::input_hash(&live) != run.fingerprint {
         return Err(format!(
             "{STALE}Workspace bytes changed since the run. Rerun the task."

@@ -305,6 +305,14 @@ properties:
           maxItems: 40
           items:
             type: string
+        receipt_inputs:
+          type: array
+          description: Exact project-relative files for a report-only local Podman run
+          minItems: 1
+          maxItems: 8192
+          uniqueItems: true
+          items:
+            type: string
       additionalProperties: false
   sets:
     type: array

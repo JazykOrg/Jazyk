@@ -1,0 +1,13 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/mcp-serving-and-client-workflows
+matched:
+- ent:compilation-over-mcp
+- ent:conversational-mcp-tools
+- ent:generation-and-verification-over
+- ent:mcp-agent-setup
+- ent:mcp-read-tools
+- ent:mcp-toolsets
+- ent:mcp-transport
+- ent:mcp-work-loop
+- ent:mcp-write-tools

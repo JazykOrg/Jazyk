@@ -4,6 +4,7 @@ id: ent:renderer
 name: Renderer
 not_about:
 - req:distribution-installation-nta5
+definition: The Renderer converts authored diagram views and graph relationships into deterministic PlantUML and native SVG outputs.
 parent: ent:compiler
 mentions:
 - doc: docs/main.md

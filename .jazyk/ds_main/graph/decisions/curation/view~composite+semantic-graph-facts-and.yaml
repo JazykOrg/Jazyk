@@ -1,0 +1,12 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/semantic-graph-facts-and
+matched:
+- ent:criterion
+- ent:derived-graph-data
+- ent:diagnostic
+- ent:entity
+- ent:graph-identifiers
+- ent:graph-provenance
+- ent:requirement
+- ent:section-coverage

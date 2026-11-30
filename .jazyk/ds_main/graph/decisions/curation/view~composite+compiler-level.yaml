@@ -1,0 +1,14 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/compiler-level
+matched:
+- ent:build
+- ent:compile-goal
+- ent:context-engine
+- ent:extraction
+- ent:garbage-collection-goal
+- ent:graph-store
+- ent:parser
+- ent:reconciler
+- ent:renderer
+- ent:scheduler

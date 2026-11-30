@@ -1,0 +1,12 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/acp-integration-roles
+matched:
+- ent:acp-agent-profiles
+- ent:acp-chat-commands-and-updates
+- ent:acp-chat-provider-setup
+- ent:acp-conversation-replay-and
+- ent:acp-embedded-agent
+- ent:acp-ide-proxy
+- ent:acp-registration
+- ent:acp-worker-sessions

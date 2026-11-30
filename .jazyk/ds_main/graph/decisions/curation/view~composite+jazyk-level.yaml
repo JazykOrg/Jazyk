@@ -1,0 +1,19 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/jazyk-level
+matched:
+- ent:acp-agent
+- ent:benchmark
+- ent:compiler
+- ent:consumers
+- ent:control-plane
+- ent:document-set
+- ent:documentation
+- ent:frontends
+- ent:hosted-runtime
+- ent:native-distribution
+- ent:project-settings
+- ent:repository-validation
+- ent:session
+- ent:task-execution
+- ent:workflow

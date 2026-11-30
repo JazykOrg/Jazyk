@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/diagrams.md#/diagrams/the-emitters
-message: docs/compiler/diagrams.md#/diagrams/the-emitters is 9489 chars (cap 6000); split the section
+message: docs/compiler/diagrams.md#/diagrams/the-emitters is 9507 chars (cap 6000); split the section

@@ -1,0 +1,10 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/cli-command-families
+matched:
+- ent:cli-compilation-and-release
+- ent:cli-generation-and-verification
+- ent:cli-graph-inspection
+- ent:cli-launcher
+- ent:cli-project-setup
+- ent:cli-status-and-spend

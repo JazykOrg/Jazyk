@@ -405,9 +405,9 @@ sections:
         ```
 
       - `composite`: one member entity as the boundary, its children among the members as
-        parts (`[Part]`, a bracket in a part's name rendered as a parenthesis) inside
-        `component "Name" { }`, connectors from the relationships among the parts and from
-        parts to members outside the boundary.
+        parts (`component "Part" as Part`, a bracket in a part's name rendered as a
+        parenthesis) inside `component "Name" { }`, connectors from the relationships
+        among the parts and from parts to members outside the boundary.
       - `deployment`: the member entities as `artifact`s. Every attribute with a `value` on a
         member is a placement: the artifact sits inside a `node` labeled `<value> <name>`
         (`region = EU` → `node "EU region"`), and members sharing a placement share the node.
@@ -458,7 +458,7 @@ sections:
       - `overview`: the use case view as an activity frame. Each step is a `:ref:` to the
         sequence view whose members are all among this view's members, in order of first
         member; a step with no such sequence view renders as its activity action.
-    hash: 6f3183c74c4621a9
+    hash: 2b8f8dfa4b9eae49
   /diagrams/the-emitters/diagram-1:
     title: plantuml
     kind: diagram
@@ -570,6 +570,10 @@ sections:
         `plantuml-little` with `invalid DOT input`. The package emitter therefore never
         aliases a package: packages go by their quoted name, and the classes inside keep
         their aliases.
+      - A composite with only a component boundary and bracket shorthand can be parsed
+        as a class diagram, which drops the parts when there are no connectors. Emit
+        explicit component declarations for all non-boundary members so the renderer
+        draws and links them even without connectors.
       - The crate rejects a diagram with no elements, so a view with no members renders as
         one `rectangle "<title>: no members"`.
       - In a component diagram the crate draws no `actor` (declared with an alias it drops the
@@ -584,7 +588,7 @@ sections:
       - A renderer panic (observed on non-ASCII characters in the edge labels of
         graphviz-routed kinds) is caught at the seam and reported as a render failure like
         any other: the `.puml` stays, the stale `.svg` is removed, the build continues.
-    hash: 45991e3ec4b407ff
+    hash: 0919dd7d23c242d7
   /diagrams/the-renderer/code-block-1:
     title: ''
     kind: code-block
@@ -638,8 +642,7 @@ coverage:
     claimedBy: g690
   /diagrams/the-emitters:
     state: covered
-    note: Quoted requirements cover authored views, rendering and emitter behavior. The reference graph and source diagrams illustrate and test the documented forms.
-    claimedBy: g39
+    claimedBy: g1708
   /diagrams/the-emitters/diagram-1:
     state: covered
     note: The block is an expected renderer output for the documented reference fixture. Its quoted requirements record the illustrated members and connections or states.
@@ -654,5 +657,4 @@ coverage:
     claimedBy: g41
   /diagrams/the-renderer:
     state: covered
-    note: The two exact staged requirements cover the revised seam and CI prose. The changed logical line "at the deadline is killed, and the kill is a `RenderError`." just ends the native renderer paragraph and states no new obligation. Existing ceyr still carries that complete verbatim timeout clause.
-    claimedBy: g694
+    claimedBy: g1708

@@ -1,0 +1,11 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/gui-serving-and-editor
+matched:
+- ent:gui-conversations
+- ent:gui-document-and-fact-editing
+- ent:gui-event-stream
+- ent:gui-graph-inspection
+- ent:gui-jobs
+- ent:gui-project-files
+- ent:local-gui-serving

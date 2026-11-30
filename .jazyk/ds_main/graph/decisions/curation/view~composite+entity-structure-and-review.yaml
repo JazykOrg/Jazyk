@@ -1,0 +1,9 @@
+# Jazyk decision: the nodes a curated view's query matched, reviewed. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/curation.json
+id: view:composite/entity-structure-and-review
+matched:
+- ent:containment-level
+- ent:entity-abstraction
+- ent:entity-review
+- ent:grouping
+- ent:instance-conformance

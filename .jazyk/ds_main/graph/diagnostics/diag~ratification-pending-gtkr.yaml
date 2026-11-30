@@ -7,6 +7,7 @@ subjects:
 - ent:cli-generation-and-verification
 message: ent:cli-generation-and-verification is derived and no document states it.
 reasoning: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status. These exact source-backed responsibilities preserve existing secondary roles. (from ent:cli, req:cli-jazyk-gen-46vf, req:cli-jazyk-gen-9jfz, req:cli-jazyk-gen-jm0n, req:cli-jazyk-gen-nzxt, req:cli-jazyk-gen-sd64, req:cli-jazyk-test-5e9x, req:cli-jazyk-test-h6a9, req:cli-jazyk-test-kty5, req:cli-jazyk-test-vvwt)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/cli.md state it? "CLI generation and verification: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/cli.md /cli/commands/jazyk-gen
+  status: applied

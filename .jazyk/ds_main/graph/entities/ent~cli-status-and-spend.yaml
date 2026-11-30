@@ -4,39 +4,7 @@ id: ent:cli-status-and-spend
 name: CLI status and spend
 definition: CLI status and spend commands report set readiness, run activity, and recorded usage and can add an external session’s unstamped usage.
 parent: ent:cli
-provenance:
-  derived:
-    from:
-    - ent:cli
-    - req:cli-jazyk-monitor-0jsd
-    - req:cli-jazyk-monitor-2334
-    - req:cli-jazyk-monitor-a773
-    - req:cli-jazyk-monitor-mz3z
-    - req:cli-jazyk-spend-0x7q
-    - req:cli-jazyk-spend-88c0
-    - req:cli-jazyk-spend-azg1
-    - req:cli-jazyk-spend-bx6e
-    - req:cli-jazyk-spend-h4t0
-    - req:cli-jazyk-status-0ag3
-    - req:cli-jazyk-status-0xdq
-    - req:cli-jazyk-status-248t
-    - req:cli-jazyk-status-34s3
-    - req:cli-jazyk-status-39s2
-    - req:cli-jazyk-status-4b8a
-    - req:cli-jazyk-status-5qgw
-    - req:cli-jazyk-status-6hm7
-    - req:cli-jazyk-status-7e0s
-    - req:cli-jazyk-status-7s1j
-    - req:cli-jazyk-status-8cv9
-    - req:cli-jazyk-status-edbz
-    - req:cli-jazyk-status-em63
-    - req:cli-jazyk-status-h5y2
-    - req:cli-jazyk-status-j2gx
-    - req:cli-jazyk-status-k5ba
-    - req:cli-jazyk-status-k81y
-    - req:cli-jazyk-status-ndxs
-    - req:cli-jazyk-status-nsam
-    - req:cli-jazyk-status-qtsa
-    - req:cli-jazyk-status-tcsm
-    - req:cli-jazyk-status-zx2a
-    reasoning: CLI status and spend commands report set readiness, run activity, and recorded usage and can add an external session’s unstamped usage. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-status
+  quote: 'CLI status and spend: CLI status and spend commands report set readiness, run activity, and recorded usage and can add an external session’s unstamped usage.'

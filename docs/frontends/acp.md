@@ -472,6 +472,8 @@ vanished without a word reads `acp host dropped the prompt` (a novel run once pa
 limit"). The host keeps those lines for exactly this: an agent's
 refusal is usually explained only there.
 
+ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.
+
 ## Chat sessions
 
 A chat session is an open conversation with the agent about the project. The injected

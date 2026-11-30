@@ -7,6 +7,7 @@ subjects:
 - ent:cli-compilation-and-release
 message: ent:cli-compilation-and-release is derived and no document states it.
 reasoning: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required. These exact source-backed responsibilities preserve existing secondary roles. (from ent:cli, req:cli-jazyk-check-x77n, req:cli-jazyk-compile-05b8, req:cli-jazyk-compile-0a6r, req:cli-jazyk-compile-5ht2, req:cli-jazyk-compile-60za, req:cli-jazyk-compile-drqg, req:cli-jazyk-compile-egjc, req:cli-jazyk-compile-hy70, req:cli-jazyk-compile-n5d0, req:cli-jazyk-compile-r1nw, req:cli-jazyk-compile-sn00, req:cli-jazyk-compile-wj7y, req:cli-jazyk-compile-xh40, req:cli-jazyk-compile-zmyz, req:cli-jazyk-release-4p8w, req:cli-jazyk-release-4qer, req:cli-jazyk-release-hsjv, req:cli-jazyk-release-vvbq, req:cli-jazyk-watch-jcbw, req:cli-jazyk-watch-pyjd, req:cli-jazyk-watch-yas6)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/cli.md state it? "CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/cli.md /cli/commands/jazyk-compile
+  status: applied

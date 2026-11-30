@@ -7,6 +7,7 @@ subjects:
 - ent:mcp-agent-setup
 message: ent:mcp-agent-setup is derived and no document states it.
 reasoning: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:mcp-server, req:mcp-agent-setup-202y, req:mcp-agent-setup-35hk, req:mcp-agent-setup-6mcv, req:mcp-agent-setup-6z4f, req:mcp-agent-setup-7z43, req:mcp-agent-setup-ax1c, req:mcp-agent-setup-e697, req:mcp-agent-setup-etqa, req:mcp-agent-setup-jfkx, req:mcp-agent-setup-jwsz, req:mcp-agent-setup-jy3s, req:mcp-agent-setup-k7tm, req:mcp-agent-setup-ke6z, req:mcp-agent-setup-khe0, req:mcp-agent-setup-p3a3, req:mcp-agent-setup-pf4x, req:mcp-agent-setup-q98f, req:mcp-agent-setup-rasq, req:mcp-agent-setup-rr2h, req:mcp-agent-setup-t1t2, req:mcp-agent-setup-wcpn, req:mcp-agent-setup-xcaw, req:mcp-reaching-each-agent-22w5, req:mcp-reaching-each-agent-391j, req:mcp-reaching-each-agent-4gea, req:mcp-reaching-each-agent-6cfk, req:mcp-reaching-each-agent-6s2e, req:mcp-reaching-each-agent-74ex, req:mcp-reaching-each-agent-fxpy, req:mcp-reaching-each-agent-m6d5, req:mcp-reaching-each-agent-mbpb, req:mcp-reaching-each-agent-qrz7, req:mcp-reaching-each-agent-tdk5, req:mcp-reaching-each-agent-tvha, req:mcp-reaching-each-agent-xe93, req:mcp-reaching-each-agent-y16b)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/mcp.md state it? "MCP agent setup: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/mcp.md /mcp/agent-setup
+  status: applied

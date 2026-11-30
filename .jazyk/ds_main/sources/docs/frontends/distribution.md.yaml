@@ -164,7 +164,9 @@ sections:
       GitHub's latest-release URLs, checksums and all releases. These URLs advance on
       stable releases. Site deployment remains independent. See [CLI](cli.md),
       [GUI](gui.md) and [WASM](wasm.md) for execution surfaces.
-    hash: 5519947edcf58a43
+
+      Native Distribution: Jazyk’s native installation and release channels package the native build as GitHub archives and the npm launcher distribution, with additional package-manager installations.
+    hash: 7a23c59774c511df
   /native-distribution/npm-launcher:
     title: npm launcher
     kind: heading

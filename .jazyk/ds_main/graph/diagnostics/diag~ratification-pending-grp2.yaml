@@ -7,6 +7,7 @@ subjects:
 - ent:cli-launcher
 message: ent:cli-launcher is derived and no document states it.
 reasoning: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target. These exact source-backed responsibilities preserve existing secondary roles. (from ent:cli, req:cli-coding-agents-7ben, req:cli-coding-agents-9crz, req:cli-coding-agents-fd4y, req:cli-coding-agents-je0d, req:cli-coding-agents-pfrv, req:cli-coding-agents-wjrb, req:cli-coding-agents-yy70, req:cli-ide-agents-3n0k, req:cli-ide-agents-c2df, req:cli-ide-agents-fsmr, req:cli-ide-agents-zq37, req:cli-jazyk-15rn, req:cli-jazyk-amp8, req:cli-jazyk-etfz, req:cli-jazyk-gkq7, req:cli-jazyk-mx3g, req:cli-jazyk-vvky)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/cli.md state it? "CLI launcher: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/cli.md /cli/commands/coding-agents
+  status: applied

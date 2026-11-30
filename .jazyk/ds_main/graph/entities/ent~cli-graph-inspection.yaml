@@ -4,28 +4,7 @@ id: ent:cli-graph-inspection
 name: CLI graph inspection
 definition: CLI graph inspection exposes planned session context, graph search, and committed causal history.
 parent: ent:cli
-provenance:
-  derived:
-    from:
-    - ent:cli
-    - req:cli-jazyk-context-5fs0
-    - req:cli-jazyk-context-9g3n
-    - req:cli-jazyk-explain-53te
-    - req:cli-jazyk-explain-fnmb
-    - req:cli-jazyk-explain-gncr
-    - req:cli-jazyk-explain-qyxs
-    - req:cli-jazyk-explain-scdv
-    - req:cli-jazyk-preview-bcqh
-    - req:cli-jazyk-preview-dfe8
-    - req:cli-jazyk-preview-pedt
-    - req:cli-jazyk-preview-xypr
-    - req:cli-jazyk-query-1h2g
-    - req:cli-jazyk-replay-h3he
-    - req:cli-jazyk-replay-vh2j
-    - req:cli-jazyk-ripple-g8m2
-    - req:cli-jazyk-ripple-gga8
-    - req:cli-jazyk-ripple-kg0d
-    - req:cli-jazyk-ripple-se1p
-    - req:cli-jazyk-ripple-zt61
-    - req:cli-jazyk-ripple-zvbd
-    reasoning: CLI graph inspection exposes planned session context, graph search, and committed causal history. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-ripple
+  quote: 'CLI graph inspection: CLI graph inspection exposes planned session context, graph search, and committed causal history.'

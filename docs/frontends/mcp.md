@@ -266,6 +266,8 @@ detected through an extension or plugin counts in the IDE that has it.
 A known coding agent with no setup row (`aider`, `amp`, `goose`, `kiro-cli`, `qwen`,
 `auggie`, `crush`) is listed dim as `unsupported` when its program is on `PATH`.
 
+MCP agent setup: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration.
+
 ### Reaching each agent
 
 The launcher's summary names where each agent is reached in the IDE it started:
@@ -708,6 +710,8 @@ several are open. The compile lifecycle uses the following tools.
   read "converged, 15 blocked" as a contradiction. A refused status write (the
   verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
   the refusal ([concurrency](../compiler/graph.md#concurrency)).
+
+Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.
 
 ## Generation and verification over MCP
 

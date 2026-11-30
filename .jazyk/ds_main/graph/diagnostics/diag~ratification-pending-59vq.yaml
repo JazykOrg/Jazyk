@@ -7,6 +7,7 @@ subjects:
 - ent:native-distribution
 message: ent:native-distribution is derived and no document states it.
 reasoning: These native distribution requirements cover installation, package managers, launcher behavior, and releasing the native archive and launcher. The definition introduces their shared subject at docs/frontends/distribution.md#/native-distribution. (from ent:jazyk, req:distribution-manual-releases-mhf8, req:distribution-additional-package-053r, req:distribution-installation-5amy, req:distribution-installation-qjem, req:distribution-additional-package-m8y5, req:distribution-additional-package-t81w, req:distribution-manual-releases-wm26, req:distribution-additional-package-fn6r, req:distribution-additional-package-7tg3, req:distribution-additional-package-e1sc, req:distribution-manual-releases-m305, req:distribution-manual-releases-wpqn, req:distribution-manual-releases-6437, req:distribution-versions-tcxe, req:distribution-manual-releases-sw63, req:distribution-manual-releases-w116, req:distribution-manual-releases-2s1e, req:distribution-additional-package-4z1n, req:distribution-manual-releases-n527, req:distribution-npm-launcher-3qtd, req:distribution-additional-package-hwp5, req:distribution-npm-launcher-sma5, req:distribution-additional-package-taa7, req:distribution-manual-releases-tpxn, req:distribution-dmnd, req:distribution-additional-package-0581, req:distribution-npm-launcher-2n0j, req:distribution-manual-releases-78t9, req:distribution-npm-launcher-pqnt, req:distribution-installation-nta5, req:distribution-installation-v2yg, req:distribution-manual-releases-2cqd, req:distribution-manual-releases-z03z, req:distribution-versions-spyx, req:distribution-manual-releases-5p7b)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/distribution.md state it? "Native Distribution: Jazyk’s native installation and release channels package the native build as GitHub archives and the npm launcher distribution, with additional package-manager installations."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/distribution.md /native-distribution/manual-releases
+  status: applied

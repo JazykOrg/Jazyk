@@ -96,6 +96,8 @@ Setup preserves other entries and comments. Repeated setup is idempotent.
 Missing programs and failed configuration writes exit nonzero and name the
 problem. The launched CLI's exit code is the launcher's exit code.
 
+CLI launcher: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.
+
 ### jazyk setup
 
 `jazyk setup [ide] [--list] [--remove NAMES]` checks, adds, and removes
@@ -275,6 +277,8 @@ makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-b
 Exit codes: `0` on `converged` (the blocked and optional counts do not change it),
 `1` on `incomplete` (an open or failed mandatory goal, parked work, or a failing
 check), `2` on a usage error (see [help](#help)).
+
+CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required.
 
 ### jazyk check
 
@@ -590,6 +594,8 @@ over the measured sessions, `0` when none reported any), `by_kind` and `by_docum
 `requirements`, `criteria`, `per_requirement`, `per_criterion`. A figure no session
 measured is `null` (and `-` in the text), never `0`. Exit `0`.
 
+CLI status and spend: CLI status and spend commands report set readiness, run activity, and recorded usage and can add an external session’s unstamped usage.
+
 ### jazyk version
 
 `jazyk version [--json]` prints this build's [version](./distribution.md#versions), its
@@ -779,6 +785,8 @@ none says so.
 Exit codes: `0`; `1` when the root is unknown (no journal entry touched the target, no
 such generation, no `edit` entry for the document) or the journal is empty.
 
+CLI graph inspection: CLI graph inspection exposes planned session context, graph search, and committed causal history.
+
 ### jazyk context
 
 `jazyk context <target> [--depth N] [--expand HANDLE...]` prints what the
@@ -829,6 +837,8 @@ skips the final artifact build. A choice the documents do not settle is
 recorded as an `invented-choice` diagnostic graded by the scope of the invention.
 `jazyk codegen` and `jazyk testgen` print a pointer to `jazyk gen` and exit `2`
 without running anything.
+
+CLI generation and verification: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status.
 
 ### jazyk test
 

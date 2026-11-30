@@ -4,19 +4,7 @@ id: ent:local-gui-serving
 name: Local GUI serving
 definition: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.
 parent: ent:gui
-provenance:
-  derived:
-    from:
-    - ent:gui
-    - req:gui-serving-15gr
-    - req:gui-serving-2cnh
-    - req:gui-serving-4td3
-    - req:gui-serving-6nr2
-    - req:gui-serving-aj8f
-    - req:gui-serving-dqbx
-    - req:gui-serving-jjda
-    - req:gui-serving-m2ns
-    - req:gui-serving-tj6b
-    - req:gui-serving-wn24
-    - req:gui-serving-xx3m
-    reasoning: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/frontends/gui.md
+  section: /local-editor-api/serving
+  quote: 'Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.'

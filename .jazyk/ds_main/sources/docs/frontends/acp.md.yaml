@@ -1234,7 +1234,9 @@ sections:
       158 goals behind that line while the agent had said "You've hit your usage
       limit"). The host keeps those lines for exactly this: an agent's
       refusal is usually explained only there.
-    hash: adce8cc3877fc97b
+
+      ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.
+    hash: bf74f7dc8ad01d3b
 coverage:
   /acp:
     state: covered

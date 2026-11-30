@@ -92,7 +92,9 @@ sections:
 
       A known coding agent with no setup row (`aider`, `amp`, `goose`, `kiro-cli`, `qwen`,
       `auggie`, `crush`) is listed dim as `unsupported` when its program is on `PATH`.
-    hash: d55be8ff3a7b8d8d
+
+      MCP agent setup: MCP agent setup configures how external clients connect to the appropriate Jazyk serving and keeps registration changes scoped to that integration.
+    hash: c41c8e3bcdbd868c
   /mcp/agent-setup/reaching-each-agent:
     title: Reaching each agent
     kind: heading
@@ -286,7 +288,9 @@ sections:
         read "converged, 15 blocked" as a contradiction. A refused status write (the
         verdict, or the failed and parked goals a `done` recorded) carries `unsaved` with
         the refusal ([concurrency](../compiler/graph.md#concurrency)).
-    hash: e1f765eb56b3b0cd
+
+      Compilation over MCP: Compilation over MCP exposes readiness, scoped work opening, staged graph reconciliation and exact review evidence to compile clients.
+    hash: 56014cc7221503b8
   /mcp/exact-pair-review-scope:
     title: Exact pair review scope
     kind: heading

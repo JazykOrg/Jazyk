@@ -1,4 +1,4 @@
 # Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/review.json
 id: ent:local-gui-serving
-facts: cf7e47dd760642b6
+facts: 9a5430aa64488583

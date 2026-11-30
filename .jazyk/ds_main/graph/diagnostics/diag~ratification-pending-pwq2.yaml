@@ -7,6 +7,7 @@ subjects:
 - ent:cli-graph-inspection
 message: ent:cli-graph-inspection is derived and no document states it.
 reasoning: CLI graph inspection exposes planned session context, graph search, and committed causal history. These exact source-backed responsibilities preserve existing secondary roles. (from ent:cli, req:cli-jazyk-context-5fs0, req:cli-jazyk-context-9g3n, req:cli-jazyk-explain-53te, req:cli-jazyk-explain-fnmb, req:cli-jazyk-explain-gncr, req:cli-jazyk-explain-qyxs, req:cli-jazyk-explain-scdv, req:cli-jazyk-preview-bcqh, req:cli-jazyk-preview-dfe8, req:cli-jazyk-preview-pedt, req:cli-jazyk-preview-xypr, req:cli-jazyk-query-1h2g, req:cli-jazyk-replay-h3he, req:cli-jazyk-replay-vh2j, req:cli-jazyk-ripple-g8m2, req:cli-jazyk-ripple-gga8, req:cli-jazyk-ripple-kg0d, req:cli-jazyk-ripple-se1p, req:cli-jazyk-ripple-zt61, req:cli-jazyk-ripple-zvbd)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/cli.md state it? "CLI graph inspection: CLI graph inspection exposes planned session context, graph search, and committed causal history."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/cli.md /cli/commands/jazyk-ripple
+  status: applied

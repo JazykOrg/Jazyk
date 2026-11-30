@@ -7,6 +7,7 @@ subjects:
 - ent:gui-event-stream
 message: ent:gui-event-stream is derived and no document states it.
 reasoning: The GUI event stream delivers job and project changes and identifies when a client should resynchronize. The exact GUI-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:gui, req:gui-events-351w, req:gui-events-8vkq, req:gui-events-afcz, req:gui-events-g325, req:gui-events-jwn7, req:gui-events-shyd, req:gui-events-wpt3, req:gui-events-xc3b, req:gui-events-xgn7, req:gui-events-ygb8, req:gui-events-ynkk)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/gui.md state it? "GUI event stream: The GUI event stream delivers job and project changes and identifies when a client should resynchronize."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/gui.md /local-editor-api/events
+  status: applied

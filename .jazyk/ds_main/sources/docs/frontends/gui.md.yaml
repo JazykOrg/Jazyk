@@ -481,7 +481,13 @@ sections:
       - `GET /api/trace/{stem}`: one whole transcript: the metadata, the outcome, and
         every event, elided the same way the live stream is ([jobs](#jobs)). Event `n`
         with nothing cut is `GET /api/trace/{stem}/{n}` ([jobs](#jobs)).
-    hash: af1a7b00396c9670
+
+      GUI project files: GUI project file operations list, read and edit eligible project files and distinguish retained deliverable outputs.
+
+      GUI graph inspection: GUI graph inspection exposes set-scoped graph, diagram, diagnostic and history views as read operations.
+
+      GUI document and fact editing: GUI document and fact editing checks source identity and applies permitted prose and graph updates.
+    hash: f0e2150a8bb41a5d
   /local-editor-api/api/code-block-1:
     title: json
     kind: code-block
@@ -578,7 +584,9 @@ sections:
 
 
       Native input admission flushes the original message before returning acceptance. A later transcript write failure marks the session failed, stops the active prompt, and emits a persistence error. The retained admission restores as interrupted when the terminal event could not be written. Incremental transcript writes report errors without flushing each text delta.
-    hash: ce38bfe90e85fddd
+
+      GUI conversations: GUI conversations report chat and agent state, admit input and expose committed effects.
+    hash: 49942b1137781c4f
   /local-editor-api/coding-agent-selection:
     title: Coding agent selection
     kind: heading
@@ -777,7 +785,9 @@ sections:
       [MCP](./mcp.md) agent committing through write tools, moves the lock and the counter,
       and the GUI renders it live without owning the job. The goal events come from the
       journal entries at commit, not from the job, so a build run anywhere moves the board.
-    hash: 695eb28aa5849458
+
+      GUI event stream: The GUI event stream delivers job and project changes and identifies when a client should resynchronize.
+    hash: c177f9eed4978438
   /local-editor-api/file-management:
     title: File management
     kind: heading
@@ -884,7 +894,9 @@ sections:
         the event stream, the same events the `compile` command renders as its live trace:
         `batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`, `gcBurst`, the `goal`
         events with cause and justification, and the tool rows.
-    hash: 61c4a96561d7e906
+
+      GUI jobs: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification.
+    hash: 84c0a2c463a3d4e0
   /local-editor-api/product-file-markings:
     title: Product file markings
     kind: heading
@@ -1064,7 +1076,9 @@ sections:
         connections (the event stream, the editor's WebSocket) never delay shutdown; they
         drop with the process. Shutdown cancels the running job and waits briefly for it,
         so no stale store lock is left behind.
-    hash: a1c4f463ba58b7fb
+
+      Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.
+    hash: 358eed8165006e9e
   /local-editor-api/serving/connecting-to-a-local-jazyk:
     title: Connecting to a local jazyk
     kind: heading

@@ -4,25 +4,7 @@ id: ent:cli-launcher
 name: CLI launcher
 definition: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.
 parent: ent:cli
-provenance:
-  derived:
-    from:
-    - ent:cli
-    - req:cli-coding-agents-7ben
-    - req:cli-coding-agents-9crz
-    - req:cli-coding-agents-fd4y
-    - req:cli-coding-agents-je0d
-    - req:cli-coding-agents-pfrv
-    - req:cli-coding-agents-wjrb
-    - req:cli-coding-agents-yy70
-    - req:cli-ide-agents-3n0k
-    - req:cli-ide-agents-c2df
-    - req:cli-ide-agents-fsmr
-    - req:cli-ide-agents-zq37
-    - req:cli-jazyk-15rn
-    - req:cli-jazyk-amp8
-    - req:cli-jazyk-etfz
-    - req:cli-jazyk-gkq7
-    - req:cli-jazyk-mx3g
-    - req:cli-jazyk-vvky
-    reasoning: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/coding-agents
+  quote: 'CLI launcher: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.'

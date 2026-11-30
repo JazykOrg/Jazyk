@@ -111,6 +111,8 @@ independently. The client checks compatibility before adopting a connection.
   drop with the process. Shutdown cancels the running job and waits briefly for it,
   so no stale store lock is left behind.
 
+Local GUI serving: Local GUI serving binds the editor API on loopback and enforces its host, origin and session-token rules.
+
 ### Connecting to a local jazyk
 
 The page at jazyk.dev is one app with every backend in it: the demo, the browser
@@ -541,6 +543,12 @@ Transcripts:
   every event, elided the same way the live stream is ([jobs](#jobs)). Event `n`
   with nothing cut is `GET /api/trace/{stem}/{n}` ([jobs](#jobs)).
 
+GUI project files: GUI project file operations list, read and edit eligible project files and distinguish retained deliverable outputs.
+
+GUI graph inspection: GUI graph inspection exposes set-scoped graph, diagram, diagnostic and history views as read operations.
+
+GUI document and fact editing: GUI document and fact editing checks source identity and applies permitted prose and graph updates.
+
 ## Jobs
 
 The local API server runs builds and workers itself. `POST /api/jobs` with
@@ -620,6 +628,8 @@ The agent chooses the order of source work and checks, as in the CLI and ACP.
   `batchStart`, `sessionStart`, `sessionDone`, `sessionFailed`, `gcBurst`, the `goal`
   events with cause and justification, and the tool rows.
 
+GUI jobs: GUI jobs queue and track editor work, including selected builds, workflows, and scoped verification.
+
 ## Events
 
 `GET /api/events` streams server-sent events. Every event carries a monotonic sequence
@@ -671,6 +681,8 @@ External activity surfaces the same way: a `jazyk compile` run from a terminal, 
 [MCP](./mcp.md) agent committing through write tools, moves the lock and the counter,
 and the GUI renders it live without owning the job. The goal events come from the
 journal entries at commit, not from the job, so a build run anywhere moves the board.
+
+GUI event stream: The GUI event stream delivers job and project changes and identifies when a client should resynchronize.
 
 ## Backends and capabilities
 
@@ -848,6 +860,8 @@ A restored conversation opens a new ACP session when its old process is gone. Th
 
 
 Native input admission flushes the original message before returning acceptance. A later transcript write failure marks the session failed, stops the active prompt, and emits a persistence error. The retained admission restores as interrupted when the terminal event could not be written. Incremental transcript writes report errors without flushing each text delta.
+
+GUI conversations: GUI conversations report chat and agent state, admit input and expose committed effects.
 
 ## Agents
 

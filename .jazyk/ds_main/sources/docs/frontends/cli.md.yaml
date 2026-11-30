@@ -65,7 +65,9 @@ sections:
       Setup preserves other entries and comments. Repeated setup is idempotent.
       Missing programs and failed configuration writes exit nonzero and name the
       problem. The launched CLI's exit code is the launcher's exit code.
-    hash: b0f36987333f7438
+
+      CLI launcher: The CLI launcher presents entry points for Jazyk Web, installed IDEs, and coding agents and opens the selected target.
+    hash: 373bfc72a307771e
   /cli/commands/ide-agents:
     title: IDE agents
     kind: heading
@@ -362,7 +364,9 @@ sections:
       Exit codes: `0` on `converged` (the blocked and optional counts do not change it),
       `1` on `incomplete` (an open or failed mandatory goal, parked work, or a failing
       check), `2` on a usage error (see [help](#help)).
-    hash: 7b97a3674a11b17b
+
+      CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets and approve work when a release is required.
+    hash: ecc3253bac8e2825
   /cli/commands/jazyk-compile/code-block-1:
     title: ''
     kind: code-block
@@ -580,7 +584,9 @@ sections:
       recorded as an `invented-choice` diagnostic graded by the scope of the invention.
       `jazyk codegen` and `jazyk testgen` print a pointer to `jazyk gen` and exit `2`
       without running anything.
-    hash: e5c746300025bb9e
+
+      CLI generation and verification: CLI generation and verification commands run the selected deliverable’s ledger work and report its implementation and verification status.
+    hash: ee6ff352ce67302d
   /cli/commands/jazyk-gui:
     title: jazyk gui
     kind: heading
@@ -931,7 +937,9 @@ sections:
 
       Exit codes: `0`; `1` when the root is unknown (no journal entry touched the target, no
       such generation, no `edit` entry for the document) or the journal is empty.
-    hash: 87a5ea3122a24a10
+
+      CLI graph inspection: CLI graph inspection exposes planned session context, graph search, and committed causal history.
+    hash: d518f77d9cd1b3ef
   /cli/commands/jazyk-ripple/code-block-1:
     title: ''
     kind: code-block
@@ -1237,7 +1245,9 @@ sections:
       (each a list of `{name, goals, tokens, cached, unmeasured}`, heaviest first),
       `requirements`, `criteria`, `per_requirement`, `per_criterion`. A figure no session
       measured is `null` (and `-` in the text), never `0`. Exit `0`.
-    hash: fe7cb34dc41e5350
+
+      CLI status and spend: CLI status and spend commands report set readiness, run activity, and recorded usage and can add an external session’s unstamped usage.
+    hash: 2f4c9273a86eea7b
   /cli/commands/jazyk-status/code-block-1:
     title: ''
     kind: code-block

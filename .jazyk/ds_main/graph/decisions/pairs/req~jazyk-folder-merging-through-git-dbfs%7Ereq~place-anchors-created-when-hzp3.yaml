@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:jazyk-folder-merging-through-git-dbfs~req:place-anchors-created-when-hzp3
+verdict: consistent
+statements:
+  req:jazyk-folder-merging-through-git-dbfs: 9aec25fb03f65bd7
+  req:place-anchors-created-when-hzp3: a0be5576e1f79174

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-deletion-prunes-the-ledger-6dzt~req:gen-the-ledger-h2nm
+verdict: consistent
+statements:
+  req:gen-deletion-prunes-the-ledger-6dzt: 38c1d49ea714f610
+  req:gen-the-ledger-h2nm: 42d919ab1fa16352

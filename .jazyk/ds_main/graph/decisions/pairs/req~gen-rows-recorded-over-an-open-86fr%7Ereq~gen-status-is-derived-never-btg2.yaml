@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-rows-recorded-over-an-open-86fr~req:gen-status-is-derived-never-btg2
+verdict: consistent
+statements:
+  req:gen-rows-recorded-over-an-open-86fr: 7c32a683a0c6fe2a
+  req:gen-status-is-derived-never-btg2: 75df751197312924

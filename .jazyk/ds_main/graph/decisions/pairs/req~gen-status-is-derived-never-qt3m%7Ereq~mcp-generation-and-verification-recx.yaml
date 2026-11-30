@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-qt3m~req:mcp-generation-and-verification-recx
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-qt3m: 99794a8211301043
+  req:mcp-generation-and-verification-recx: 39f57485ed519601

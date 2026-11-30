@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-coverage-as-a-graph-query-jd34~req:gen-rows-recorded-over-an-open-f4bf
+verdict: consistent
+statements:
+  req:gen-coverage-as-a-graph-query-jd34: eae5d857856a4f9c
+  req:gen-rows-recorded-over-an-open-f4bf: 83e5d903f118dc67

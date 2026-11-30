@@ -4206,3 +4206,7 @@ Generation 38 saved an exact 24-pair review of the changed alignment, graph-muta
 Strict Clippy, pinned WASM, and the optimized build passed for the integrated source. The optimized MCP smoke checked the full 109-tool catalog, capability-safe compile guidance and the same-ID criterion refresh recipe. The source did not change between the build's signed checkpoint and the judgment checkpoint.
 
 Jazyk reran the 35 already-bound requirements whose recorded code or tests changed. All passed in 59.72 seconds. A separate read verified all 35 ledger statuses and engine-observed provenance. The revised alignment requirement was excluded from this refresh because its changed contract needs a new binding. The runtime argument guard is covered by the native mocked test and the MCP replay. Its existing graph requirement still needs a binding. Generation 38 has no active or expired work and 162 ready pair and 17 ready entity review goals.
+
+### Continue compilation from generation 38
+
+Reviewed the 162 ready requirement pairs in four disjoint read-only lanes, using the exact statements and source quotes. Committed the 156 consistent verdicts through Jazyk MCP across generations 39 through 46, with no graph fact changes or overwrites. Held six pairs while checking five concrete prose discrepancies involving alignment, retrace, section coverage, and provisional generation readiness. The team also identified two related passages about tier-zero failures and persisted work during entity review.

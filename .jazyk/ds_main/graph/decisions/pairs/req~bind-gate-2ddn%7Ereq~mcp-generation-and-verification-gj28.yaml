@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-gate-2ddn~req:mcp-generation-and-verification-gj28
+verdict: consistent
+statements:
+  req:bind-gate-2ddn: 8328261ba7de7753
+  req:mcp-generation-and-verification-gj28: a7254e35f76c4c19

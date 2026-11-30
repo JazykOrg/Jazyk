@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:compilation-selected-builds-d8mv~req:reconcile-section-gate-n7y0
+verdict: consistent
+statements:
+  req:compilation-selected-builds-d8mv: 5ab402f3a4d71627
+  req:reconcile-section-gate-n7y0: 1aa6c791cf8af531

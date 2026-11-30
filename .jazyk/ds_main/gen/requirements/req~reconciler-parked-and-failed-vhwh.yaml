@@ -1,0 +1,38 @@
+id: req:reconciler-parked-and-failed-vhwh
+entity: ent:reconciler
+files:
+- bootstrap/src/board/derivation.rs
+test:
+  kind: programmatic
+  label: failed_abstract_entity_stands_within_the_band
+  artifact: bootstrap/src/board/tests/derivation.rs
+  name: board::tests::derivation::failed_abstract_entity_stands_within_the_band
+  run: cargo test --locked --lib board::tests::derivation::failed_abstract_entity_stands_within_the_band -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-parked-and-failed-6stp:
+    test:
+      kind: programmatic
+      label: failed_abstract_entity_stands_within_the_band
+      artifact: bootstrap/src/board/tests/derivation.rs
+      name: board::tests::derivation::failed_abstract_entity_stands_within_the_band
+      run: cargo test --locked --lib board::tests::derivation::failed_abstract_entity_stands_within_the_band -- --exact
+      cwd: bootstrap
+    criterion_hash: b3cdd9fb550a416d
+    test_hash: a8a6283ae03ad212
+    verdict: pass
+    last_run: 2026-11-30T18:11:51Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib board::tests::derivation::failed_abstract_entity_stands_within_the_band -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: c164a259999daaed
+  test: a8a6283ae03ad212
+  files: 1c408b7cc8e73816
+verdict: pass
+lastRun: 2026-11-30T18:11:51Z
+exitCode: 0
+evidence: 'cargo test --locked --lib board::tests::derivation::failed_abstract_entity_stands_within_the_band -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+evidenceOrigin:
+  kind: engine-observed

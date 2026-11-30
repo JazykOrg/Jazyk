@@ -1,0 +1,38 @@
+id: req:reconciler-parked-and-failed-x6m6
+entity: ent:reconciler
+files:
+- bootstrap/src/reconcile/build_loop.rs
+test:
+  kind: programmatic
+  label: an_unfinished_goal_gets_four_fresh_sessions_before_parking
+  artifact: bootstrap/src/reconcile/build_loop/tests.rs
+  name: reconcile::build_loop::tests::an_unfinished_goal_gets_four_fresh_sessions_before_parking
+  run: cargo test --locked --lib reconcile::build_loop::tests::an_unfinished_goal_gets_four_fresh_sessions_before_parking -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-parked-and-failed-a2v5:
+    test:
+      kind: programmatic
+      label: an_unfinished_goal_gets_four_fresh_sessions_before_parking
+      artifact: bootstrap/src/reconcile/build_loop/tests.rs
+      name: reconcile::build_loop::tests::an_unfinished_goal_gets_four_fresh_sessions_before_parking
+      run: cargo test --locked --lib reconcile::build_loop::tests::an_unfinished_goal_gets_four_fresh_sessions_before_parking -- --exact
+      cwd: bootstrap
+    criterion_hash: edc45a3b31b85956
+    test_hash: f24f674004385ab0
+    verdict: pass
+    last_run: 2026-11-30T18:11:51Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib reconcile::build_loop::tests::an_unfinished_goal_gets_four_fresh_sessions_before_parking -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLL…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 8840db6f541aa41d
+  test: f24f674004385ab0
+  files: 6d76b660bdd2ca89
+verdict: pass
+lastRun: 2026-11-30T18:11:51Z
+exitCode: 0
+evidence: 'cargo test --locked --lib reconcile::build_loop::tests::an_unfinished_goal_gets_four_fresh_sessions_before_parking -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLL…'
+evidenceOrigin:
+  kind: engine-observed

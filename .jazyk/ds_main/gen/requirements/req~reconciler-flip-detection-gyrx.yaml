@@ -1,0 +1,38 @@
+id: req:reconciler-flip-detection-gyrx
+entity: ent:reconciler
+files:
+- bootstrap/src/reconcile/flips.rs
+test:
+  kind: programmatic
+  label: reparent_flip_parks_the_second_move
+  artifact: bootstrap/src/reconcile/flips/tests.rs
+  name: reconcile::flips::tests::reparent_flip_parks_the_second_move
+  run: cargo test --locked --lib reconcile::flips::tests::reparent_flip_parks_the_second_move -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-flip-detection-k4am:
+    test:
+      kind: programmatic
+      label: reparent_flip_parks_the_second_move
+      artifact: bootstrap/src/reconcile/flips/tests.rs
+      name: reconcile::flips::tests::reparent_flip_parks_the_second_move
+      run: cargo test --locked --lib reconcile::flips::tests::reparent_flip_parks_the_second_move -- --exact
+      cwd: bootstrap
+    criterion_hash: 2cc6a4c3f1a5a521
+    test_hash: e6fa0166784cd4b9
+    verdict: pass
+    last_run: 2026-11-30T18:11:50Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib reconcile::flips::tests::reparent_flip_parks_the_second_move -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 185c85f3308f218d
+  test: e6fa0166784cd4b9
+  files: c5fe419817a837d6
+verdict: pass
+lastRun: 2026-11-30T18:11:50Z
+exitCode: 0
+evidence: 'cargo test --locked --lib reconcile::flips::tests::reparent_flip_parks_the_second_move -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

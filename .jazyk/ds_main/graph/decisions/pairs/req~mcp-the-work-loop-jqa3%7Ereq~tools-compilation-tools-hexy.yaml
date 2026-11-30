@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-the-work-loop-jqa3~req:tools-compilation-tools-hexy
+verdict: consistent
+statements:
+  req:mcp-the-work-loop-jqa3: 8e114d756187d883
+  req:tools-compilation-tools-hexy: e928cd71538debea

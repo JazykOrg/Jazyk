@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-anchor-relocation-mk90~req:graph-mutations-c16c
+verdict: consistent
+statements:
+  req:alignment-anchor-relocation-mk90: 847337574ee58a2e
+  req:graph-mutations-c16c: 6051137e6497c196

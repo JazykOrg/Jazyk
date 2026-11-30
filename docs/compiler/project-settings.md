@@ -153,6 +153,8 @@ These settings feed the [embedded agent](../frontends/acp.md#the-embedded-agent)
 An external [ACP agent](../frontends/acp.md#agents) brings its own model and ignores
 them.
 
+Project Settings: Project Settings defines Jazyk’s project configuration, including how the engine discovers the configuration and resolves its fields and defaults.
+
 ## ACP
 
 The downstream [ACP agent](../frontends/acp.md#agents) that runs

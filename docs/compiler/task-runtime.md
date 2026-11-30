@@ -64,6 +64,8 @@ including across `products`, `cache`, and `reports`. Put test report patterns in
 `reports`. Validation errors name the offending task, field, and pattern, including
 both fields when a pattern is repeated.
 
+Task Execution: Jazyk’s Task Execution runs project-defined commands against isolated snapshots and records the bounded results.
+
 ## Runs
 
 Submission freezes the task and project input. It returns a durable run ID. The

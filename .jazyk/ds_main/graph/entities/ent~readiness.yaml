@@ -4,26 +4,7 @@ id: ent:readiness
 name: Readiness
 definition: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates.
 parent: ent:reconciler
-provenance:
-  derived:
-    from:
-    - ent:reconciler
-    - req:reconciler-cones-5cm6
-    - req:reconciler-cones-j8zc
-    - req:reconciler-cones-nq8j
-    - req:reconciler-cones-yqx2
-    - req:reconciler-diagram-review-3xtx
-    - req:reconciler-diagram-review-853m
-    - req:reconciler-diagram-review-ajtz
-    - req:reconciler-gc-gating-26g3
-    - req:reconciler-gc-gating-vxx7
-    - req:reconciler-link-levels-jfez
-    - req:reconciler-link-levels-jkrv
-    - req:reconciler-readiness-4b6v
-    - req:reconciler-selection-ree9
-    - req:reconciler-tiers-1avx
-    - req:reconciler-tiers-1cm5
-    - req:reconciler-tiers-2q1d
-    - req:reconciler-tiers-84wr
-    - req:reconciler-tiers-nycg
-    reasoning: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/readiness/tiers
+  quote: 'Readiness: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates.'

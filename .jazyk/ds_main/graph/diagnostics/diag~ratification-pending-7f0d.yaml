@@ -7,6 +7,7 @@ subjects:
 - req:x-beya
 message: req:x-beya is derived and no document states it.
 reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/model.md#/model/node-kinds. (from ent:semantic-graph, ent:entity, ent:diagnostic, req:model-node-kinds-6rxe, req:model-node-kinds-xq9z, req:model-node-kinds-qjt1)
+lifecycle: resolved
 prompt:
   question: Should docs/compiler/model.md state it? "The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments."
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/model.md /model/node-kinds
+  status: applied

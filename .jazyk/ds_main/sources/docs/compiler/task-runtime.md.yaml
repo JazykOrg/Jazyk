@@ -408,7 +408,9 @@ sections:
       including across `products`, `cache`, and `reports`. Put test report patterns in
       `reports`. Validation errors name the offending task, field, and pattern, including
       both fields when a pattern is repeated.
-    hash: 25926fea0f584238
+
+      Task Execution: Jazyk’s Task Execution runs project-defined commands against isolated snapshots and records the bounded results.
+    hash: 9ccd15a321b52b56
   /task-execution/tools-and-access:
     title: Tools and access
     kind: heading

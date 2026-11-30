@@ -4,14 +4,7 @@ id: ent:derived-graph-data
 name: Derived Graph Data
 definition: Derived graph data recomputes relationships, state machines and query membership from the committed authored facts.
 parent: ent:semantic-graph
-provenance:
-  derived:
-    from:
-    - ent:semantic-graph
-    - req:compilation-a-build-r1ph
-    - req:compilation-edit-paths-490x
-    - req:compilation-incremental-builds-0txx
-    - req:compiler-division-of-labor-pckn
-    - req:model-node-kinds-qjt1
-    - req:model-node-kinds-tbbf
-    reasoning: This is the documented responsibility in docs/compiler/model.md and its sourced neighboring compiler contracts. Derived graph data recomputes relationships, state machines and query membership from the committed authored facts. Move only the exact listed Semantic Graph-led statements, preserving all other existing roles.
+mentions:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: 'Derived Graph Data: Derived graph data recomputes relationships, state machines and query membership from the committed authored facts.'

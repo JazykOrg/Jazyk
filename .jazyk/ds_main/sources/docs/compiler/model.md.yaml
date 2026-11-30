@@ -189,7 +189,11 @@ sections:
       The graph is medium-neutral. Nothing enumerates stereotypes, and the same kinds read a
       software system, a slide deck, an organization, or a novel. The model adapts to what it
       reads.
-    hash: 9ee1332cff0af0b2
+
+      The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments.
+
+      Derived Graph Data: Derived graph data recomputes relationships, state machines and query membership from the committed authored facts.
+    hash: da0091fe55a77bd5
   /model/provenance:
     title: Provenance
     kind: heading
@@ -244,7 +248,9 @@ sections:
       section, or in a `derived` or `decree` fact with live upstream nodes and an open
       ratification proposal. Anything else is `unjustified-fact`. See
       [checks](./compilation.md#checks).
-    hash: 78f99b0fb3afda93
+
+      Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.
+    hash: ee04397839fd14c6
   /model/provenance/code-block-1:
     title: yaml
     kind: code-block

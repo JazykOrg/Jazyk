@@ -4,22 +4,7 @@ id: ent:session-changeset
 name: Session Changeset
 definition: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
 parent: ent:session
-provenance:
-  derived:
-    from:
-    - ent:session
-    - req:sessions-anatomy-szf3
-    - req:sessions-budgets-63y5
-    - req:sessions-budgets-ms94
-    - req:sessions-commit-8aq1
-    - req:sessions-commit-evd3
-    - req:sessions-commit-j0gx
-    - req:sessions-commit-r2vw
-    - req:sessions-commit-rgdd
-    - req:sessions-commit-w0a0
-    - req:sessions-staged-mutations-2g7e
-    - req:sessions-staged-mutations-43b7
-    - req:sessions-resolving-failing-7y00
-    - req:sessions-resolving-failing-p511
-    - req:sessions-resolving-failing-tfmy
-    reasoning: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/compiler/sessions.md
+  section: /sessions/commit
+  quote: 'Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.'

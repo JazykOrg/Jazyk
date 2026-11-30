@@ -231,7 +231,9 @@ sections:
         and model settings are not editable. `auto` for `workflow.compile` or
         `workflow.generate` is refused (`needs-human`): only a human switches a mode to
         `auto` ([control plane](./control-plane.md#modes-and-releases)).
-    hash: 24e5f94cca66dea5
+
+      Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.
+    hash: 01ed06f9cb703a42
   /tools/compilation-tools:
     title: Compilation tools
     kind: heading
@@ -803,7 +805,9 @@ sections:
         three judgment findings. This is the read surface for
         document health; without it an agent can only learn diagnostic state by reading the
         out directory off disk.
-    hash: 98602d5d0276aef7
+
+      MCP read tools: MCP read tools retrieve scoped graph and input evidence without staging graph mutations.
+    hash: a40f62968a75ce70
   /tools/requirement-source-tools:
     title: Requirement source tools
     kind: heading

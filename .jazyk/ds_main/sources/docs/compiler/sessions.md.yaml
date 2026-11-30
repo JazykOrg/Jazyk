@@ -196,7 +196,9 @@ sections:
       All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts,
       and store integrity gates still apply. A checkpoint cannot declare incomplete work done.
       An empty checkpoint with no mutations or recorded outcomes is refused.
-    hash: f255fa05fdd4a67a
+
+      Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
+    hash: 5a6bd4be64cdcdf8
   /sessions/conversational-harness-context:
     title: Conversational harness context
     kind: heading
@@ -340,7 +342,9 @@ sections:
       the provider cut off its output. The provider's actual finish reason is reported
       separately. The rejected call does not execute. The model repairs its proposal in
       its next ordinary inference. The adapter does not rewrite the proposed arguments.
-    hash: d6704efcaf93a3a0
+
+      Session Execution: Session execution runs the resolved agent against its scoped toolset and preserves ordered input and accepted tool results across stops or recovery.
+    hash: 1511218065648fe9
   /sessions/live-input-and-progress:
     title: Live input and progress
     kind: heading
@@ -631,7 +635,9 @@ sections:
         keeps its chars and its cap slot. Loading a node of that kind again re-activates the
         skill without re-rendering it. A goal kind's skill never goes inactive while its goal
         is open.
-    hash: cb3fb88dd784912f
+
+      Session Prompt: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns.
+    hash: c39c800b903dd5da
   /sessions/snapshots:
     title: Snapshots
     kind: heading
@@ -1004,7 +1010,9 @@ sections:
       `--verbose` and nothing at the default level, where the tool rows already say what
       happened. Host event admission and retention limits still apply. A host may omit an
       oversized event with an explicit notice instead of presenting partial JSON as `full`.
-    hash: 0548747af65a3fa3
+
+      Session Trace: A session trace records its identified events, tool results, and model output for inspection and historical replay.
+    hash: ade7cf057246b8ab
 coverage:
   /sessions:
     state: covered

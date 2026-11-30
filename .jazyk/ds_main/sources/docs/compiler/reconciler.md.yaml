@@ -102,7 +102,9 @@ sections:
       their skills ([skills](./sessions.md#skills)). `jazyk preview` renders the next batch's
       prompt exactly as the model would receive it
       ([preview](./sessions.md#preview)).
-    hash: 073abc6fb67bc874
+
+      Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
+    hash: 4689661a7402641a
   /reconciler/bubbling:
     title: Bubbling
     kind: heading
@@ -225,7 +227,9 @@ sections:
       derive from it directly. A store whose version does not match the binary is upgraded,
       refused, or archived by [store version](./graph.md#store-version); an archived one starts
       from an empty graph, which is an ordinary dirty set with every section dirty.
-    hash: 203167ff724bd4e3
+
+      Dirty set: The Reconciler builds the dirty set from current documents and stored facts, and uses change records to identify what requires another reconciliation.
+    hash: c1bad596d8c66339
   /reconciler/escalation:
     title: Escalation
     kind: heading
@@ -721,7 +725,9 @@ sections:
       `review-entity` is the net for those; it sees the entity's whole statement set. A pair
       waiting under the cap is not one of those: it opens later, and the review waits for it
       like any open pair.
-    hash: ae9b0c012c05bed9
+
+      Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
+    hash: d44e68ffe1f04c13
   /reconciler/goal-derivation/the-catalog:
     title: The catalog
     kind: heading
@@ -765,7 +771,9 @@ sections:
       machines and query membership recompute at commit.
       Decompilation stays outside the board: draft work is released per scope
       ([decompilation](../consumers/decompile.md#triggering)).
-    hash: 5ebb1f656ad1cfed
+
+      Goal derivation: The Reconciler derives compiler goals from current evidence through its registry of goal kinds.
+    hash: dcf0268ba616b0e5
   /reconciler/goal-derivation/the-registry:
     title: The registry
     kind: heading
@@ -1038,7 +1046,9 @@ sections:
         pages describe.
       - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders
         as `blocked {on: release}`.
-    hash: b3c5a2362db6b27b
+
+      Readiness: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates.
+    hash: 9305dce1f73e9018
   /reconciler/requirement-consolidation:
     title: Requirement consolidation
     kind: heading

@@ -286,6 +286,8 @@ The lifecycle inside a session:
   skill without re-rendering it. A goal kind's skill never goes inactive while its goal
   is open.
 
+Session Prompt: The session prompt assembles goal instructions, skills and budgeted evidence and preserves context needed on later model turns.
+
 ## Toolsets
 
 The session's toolset is the union of what the batch's goal kinds need, computed by the
@@ -484,6 +486,8 @@ the provider cut off its output. The provider's actual finish reason is reported
 separately. The rejected call does not execute. The model repairs its proposal in
 its next ordinary inference. The adapter does not rewrite the proposed arguments.
 
+Session Execution: Session execution runs the resolved agent against its scoped toolset and preserves ordered input and accepted tool results across stops or recovery.
+
 ## Staged mutations
 
 Write tools never touch the store directly. They stage mutations into the session's
@@ -588,6 +592,8 @@ leaving unclaimed goals open. It does not require coverage marks for those open 
 All accepted resolutions, honest coverage claims, stale-anchor and proposal contracts,
 and store integrity gates still apply. A checkpoint cannot declare incomplete work done.
 An empty checkpoint with no mutations or recorded outcomes is refused.
+
+Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment.
 
 ## Budgets
 
@@ -792,6 +798,8 @@ reader that wants the retained payload asks for that one event
 `--verbose` and nothing at the default level, where the tool rows already say what
 happened. Host event admission and retention limits still apply. A host may omit an
 oversized event with an explicit notice instead of presenting partial JSON as `full`.
+
+Session Trace: A session trace records its identified events, tool results, and model output for inspection and historical replay.
 
 ## Preview
 

@@ -68,6 +68,8 @@ derive from it directly. A store whose version does not match the binary is upgr
 refused, or archived by [store version](./graph.md#store-version); an archived one starts
 from an empty graph, which is an ordinary dirty set with every section dirty.
 
+Dirty set: The Reconciler builds the dirty set from current documents and stored facts, and uses change records to identify what requires another reconciliation.
+
 ## Goal derivation
 
 Compilation is a goal board. A goal is one unit of work the harness holds evidence for:
@@ -384,6 +386,8 @@ concrete example values shares no tokens with its opposite and derives no pair.
 waiting under the cap is not one of those: it opens later, and the review waits for it
 like any open pair.
 
+Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
+
 ### Fan-out
 
 An [`abstract-entity`](./goals/abstract-entity.md) goal derives on a node whose direct
@@ -481,6 +485,8 @@ data needs no retrace: [relationships](./model/relationship.md#recompute), state
 machines and query membership recompute at commit.
 Decompilation stays outside the board: draft work is released per scope
 ([decompilation](../consumers/decompile.md#triggering)).
+
+Goal derivation: The Reconciler derives compiler goals from current evidence through its registry of goal kinds.
 
 ## Scheduling
 
@@ -582,6 +588,8 @@ and wait for their cone instead.
   pages describe.
 - A release gate ([modes and releases](./control-plane.md#modes-and-releases)) renders
   as `blocked {on: release}`.
+
+Readiness: The Reconciler computes goal readiness using tiers, document link levels, target cones, selection and diagram review gates.
 
 ### Link levels
 
@@ -742,6 +750,8 @@ batch's kinds' toolsets ([toolsets](./tools.md#toolsets)); the skills are the un
 their skills ([skills](./sessions.md#skills)). `jazyk preview` renders the next batch's
 prompt exactly as the model would receive it
 ([preview](./sessions.md#preview)).
+
+Batching: The Reconciler packs ready goals into batches by locality and budget and previews additional goals an open session can handle.
 
 ## Bubbling
 

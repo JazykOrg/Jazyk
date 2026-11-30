@@ -4,21 +4,7 @@ id: ent:session-trace
 name: Session Trace
 definition: A session trace records its identified events, tool results, and model output for inspection and historical replay.
 parent: ent:session
-provenance:
-  derived:
-    from:
-    - ent:session
-    - req:live-preview-k9vs
-    - req:sessions-preview-2gaf
-    - req:sessions-trace-events-29pd
-    - req:sessions-trace-events-3mmv
-    - req:sessions-trace-events-91py
-    - req:sessions-trace-events-fwrd
-    - req:sessions-trace-events-j838
-    - req:sessions-trace-events-k7sy
-    - req:sessions-trace-events-q9pt
-    - req:sessions-trace-events-scs7
-    - req:sessions-trace-events-w9cj
-    - req:sessions-trace-events-wqr9
-    - req:sessions-trace-events-zfs2
-    reasoning: A session trace records its identified events, tool results, and model output for inspection and historical replay. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/compiler/sessions.md
+  section: /sessions/trace-events
+  quote: 'Session Trace: A session trace records its identified events, tool results, and model output for inspection and historical replay.'

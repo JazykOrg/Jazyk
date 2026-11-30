@@ -4,25 +4,7 @@ id: ent:requirement-pairs
 name: Requirement pairs
 definition: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
 parent: ent:reconciler
-provenance:
-  derived:
-    from:
-    - ent:reconciler
-    - req:reconciler-pairs-0866
-    - req:reconciler-pairs-2fte
-    - req:reconciler-pairs-2jx1
-    - req:reconciler-pairs-4k7g
-    - req:reconciler-pairs-d3te
-    - req:reconciler-pairs-ffsz
-    - req:reconciler-pairs-fm0w
-    - req:reconciler-pairs-g7j2
-    - req:reconciler-pairs-nzjh
-    - req:reconciler-pairs-pfb8
-    - req:reconciler-pairs-pw1m
-    - req:reconciler-pairs-qq2v
-    - req:reconciler-pairs-qqdp
-    - req:reconciler-pairs-r1fj
-    - req:reconciler-pairs-wq2b
-    - req:reconciler-requirement-a308
-    - req:reconciler-requirement-rt83
-    reasoning: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/compiler/reconciler.md
+  section: /reconciler/goal-derivation/pairs
+  quote: 'Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.'

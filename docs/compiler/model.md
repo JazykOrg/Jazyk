@@ -67,6 +67,10 @@ The graph is medium-neutral. Nothing enumerates stereotypes, and the same kinds 
 software system, a slide deck, an organization, or a novel. The model adapts to what it
 reads.
 
+The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments.
+
+Derived Graph Data: Derived graph data recomputes relationships, state machines and query membership from the committed authored facts.
+
 ## Provenance
 
 Every fact carries exactly one provenance. Three kinds exist:
@@ -115,6 +119,8 @@ provenance upward from any fact or rendered element ends in a verbatim quote in 
 section, or in a `derived` or `decree` fact with live upstream nodes and an open
 ratification proposal. Anything else is `unjustified-fact`. See
 [checks](./compilation.md#checks).
+
+Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.
 
 ## Edge summary
 

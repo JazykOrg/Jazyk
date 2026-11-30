@@ -106,6 +106,8 @@ loaded set as a stub.
   document health; without it an agent can only learn diagnostic state by reading the
   out directory off disk.
 
+MCP read tools: MCP read tools retrieve scoped graph and input evidence without staging graph mutations.
+
 ## Write tools
 
 Write tools stage [mutations](./graph.md#mutations) into the open changeset. Every
@@ -565,6 +567,8 @@ Project tools (see [ACP](../frontends/acp.md#project-tools)):
   and model settings are not editable. `auto` for `workflow.compile` or
   `workflow.generate` is refused (`needs-human`): only a human switches a mode to
   `auto` ([control plane](./control-plane.md#modes-and-releases)).
+
+Conversational MCP tools: Conversational MCP tools apply authorized document and graph edits with preserved provenance and scoped repair.
 
 ## Agent tools
 

@@ -4,25 +4,7 @@ id: ent:graph-provenance
 name: Graph Provenance
 definition: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.
 parent: ent:semantic-graph
-provenance:
-  derived:
-    from:
-    - ent:semantic-graph
-    - req:model-provenance-071y
-    - req:model-provenance-0as4
-    - req:model-provenance-2jrh
-    - req:model-provenance-4sys
-    - req:model-provenance-cxrd
-    - req:model-provenance-fsr0
-    - req:model-provenance-thmm
-    - req:model-provenance-trzv
-    - req:model-provenance-yjx3
-    - req:model-provenance-z1jy
-    - req:compilation-multi-location-mqfz
-    - req:compilation-edit-paths-143n
-    - req:compilation-edit-paths-23eq
-    - req:compilation-edit-paths-brc2
-    - req:compilation-edit-paths-kkgp
-    - req:compilation-edit-paths-ndwx
-    - req:compilation-edit-paths-nq2m
-    reasoning: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair. The exact Semantic Graph-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/compiler/model.md
+  section: /model/provenance
+  quote: 'Graph Provenance: Graph provenance links facts to verbatim sources, upstream support or human decrees and records when those facts need ratification or repair.'

@@ -13,13 +13,7 @@ edges:
 - a: ent:semantic-graph
   b: ent:diagnostic
   type: composition
-provenance:
-  derived:
-    from:
-    - ent:semantic-graph
-    - ent:entity
-    - ent:diagnostic
-    - req:model-node-kinds-6rxe
-    - req:model-node-kinds-xq9z
-    - req:model-node-kinds-qjt1
-    reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/model.md#/model/node-kinds.
+sources:
+- doc: docs/compiler/model.md
+  section: /model/node-kinds
+  quote: The semantic graph contains authored Entity nodes and persistent Diagnostic nodes that record judgments.

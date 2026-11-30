@@ -7,6 +7,7 @@ subjects:
 - ent:session-changeset
 message: ent:session-changeset is derived and no document states it.
 reasoning: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment. These exact source-backed responsibilities preserve existing secondary roles. (from ent:session, req:sessions-anatomy-szf3, req:sessions-budgets-63y5, req:sessions-budgets-ms94, req:sessions-commit-8aq1, req:sessions-commit-evd3, req:sessions-commit-j0gx, req:sessions-commit-r2vw, req:sessions-commit-rgdd, req:sessions-commit-w0a0, req:sessions-staged-mutations-2g7e, req:sessions-staged-mutations-43b7, req:sessions-resolving-failing-7y00, req:sessions-resolving-failing-p511, req:sessions-resolving-failing-tfmy)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/sessions.md state it? "Session Changeset: A session changeset holds staged mutations and goal outcomes until validated publication or explicit abandonment."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/sessions.md /sessions/commit
+  status: applied

@@ -7,6 +7,7 @@ subjects:
 - ent:project-settings
 message: ent:project-settings is derived and no document states it.
 reasoning: The Project settings opening describes discovery and shared defaults. LLM is the selected existing section for the same precedence and override rule, and is the most direct of the tied authored sources. (from ent:jazyk, req:project-settings-acp-b02y, req:project-settings-acp-tjby, req:project-settings-environment-x1hf, req:project-settings-es1m, req:project-settings-generation-39j0, req:project-settings-generation-49gb, req:project-settings-generation-sj6k, req:project-settings-mcp-servers-tm0n, req:project-settings-model-api-rwjn, req:project-settings-redirect-1cjg, req:project-settings-workflow-5820, req:project-settings-workflow-78t1, req:project-settings-workflow-hfqn, req:project-settings-llm-0m9b, req:project-settings-llm-7z3y, req:project-settings-llm-gm70, req:document-sets-discovery-and-74va, req:document-sets-discovery-and-mxqj, req:document-sets-project-e280, req:document-sets-project-pm64)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/project-settings.md state it? "Project Settings: Project Settings defines Jazyk’s project configuration, including how the engine discovers the configuration and resolves its fields and defaults."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/project-settings.md /project-settings/llm
+  status: applied

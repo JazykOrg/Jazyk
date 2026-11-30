@@ -20,19 +20,19 @@ tests:
       run: cargo test --locked --lib store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block -- --exact
       cwd: bootstrap
     criterion_hash: ac2cb6b0140d3776
-    test_hash: 3d9b24c160c45796
+    test_hash: 35a79d025aee8c72
     verdict: pass
-    last_run: 2026-11-29T16:17:23Z
+    last_run: 2026-11-30T16:40:41Z
     exit_code: 0
     evidence: 'cargo test --locked --lib store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such …'
     evidence_origin:
       kind: engine-observed
 hashes:
-  requirement: 4439ef8b9a4cd497
-  test: 3d9b24c160c45796
-  files: 045052d463efc7d5
+  requirement: 72fcabdad6e28334
+  test: 35a79d025aee8c72
+  files: 0f51513dd506cb3f
 verdict: pass
-lastRun: 2026-11-29T16:17:23Z
+lastRun: 2026-11-30T16:40:41Z
 exitCode: 0
 evidence: 'cargo test --locked --lib store::tests::sync::place_and_orphan_anchor_apply_and_clear_the_block -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such …'
 evidenceOrigin:

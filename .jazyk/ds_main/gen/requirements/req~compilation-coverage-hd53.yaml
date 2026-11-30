@@ -22,12 +22,18 @@ tests:
     criterion_hash: e8844b7445ee7af2
     test_hash: 2b7dbf79b3b13745
     verdict: pass
-    last_run: 2026-11-28T20:32:44Z
-    evidence: A one-line preamble requires coverage and its bare heading does not.
+    last_run: 2026-11-30T16:40:45Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib goals::tests::reconcile_section::a_code_block_section_owes_no_coverage_of_its_own -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyli…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: 97b209be4c932567
   test: 2b7dbf79b3b13745
   files: 575216b13258dc8c
 verdict: pass
-lastRun: 2026-11-28T20:32:44Z
-evidence: A one-line preamble requires coverage and its bare heading does not.
+lastRun: 2026-11-30T16:40:45Z
+exitCode: 0
+evidence: 'cargo test --locked --lib goals::tests::reconcile_section::a_code_block_section_owes_no_coverage_of_its_own -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyli…'
+evidenceOrigin:
+  kind: engine-observed

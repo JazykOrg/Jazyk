@@ -4,4 +4,4 @@ id: req:acp-dual-write-tools-0p6e~req:mcp-the-control-plane-over-mcp-yb9c
 verdict: consistent
 statements:
   req:acp-dual-write-tools-0p6e: 1537d6b06df2e450
-  req:mcp-the-control-plane-over-mcp-yb9c: c9377e4de4b27287
+  req:mcp-the-control-plane-over-mcp-yb9c: 52f2ede2f7a2f69d

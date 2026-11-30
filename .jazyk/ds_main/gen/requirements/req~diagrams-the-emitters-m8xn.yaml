@@ -1,0 +1,38 @@
+id: req:diagrams-the-emitters-m8xn
+entity: ent:renderer
+files:
+- bootstrap/src/render/flow.rs
+test:
+  kind: programmatic
+  label: state_emitter_matches_the_showcase
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::state_emitter_matches_the_showcase
+  run: cargo test --locked --lib render::tests::emitters::state_emitter_matches_the_showcase -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-deqj:
+    test:
+      kind: programmatic
+      label: state_emitter_matches_the_showcase
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::state_emitter_matches_the_showcase
+      run: cargo test --locked --lib render::tests::emitters::state_emitter_matches_the_showcase -- --exact
+      cwd: bootstrap
+    criterion_hash: cdc02b6a6ac10f0b
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:57Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::state_emitter_matches_the_showcase -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: d3c2f1b119aa7d1e
+  test: d1b7dd0a84eac885
+  files: 6661eba4bda074a6
+verdict: pass
+lastRun: 2026-11-30T17:26:57Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::state_emitter_matches_the_showcase -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

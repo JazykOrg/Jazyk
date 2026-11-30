@@ -1,0 +1,38 @@
+id: req:diagrams-the-emitters-gznv
+entity: ent:renderer
+files:
+- bootstrap/src/render/flow.rs
+test:
+  kind: programmatic
+  label: overview_emitter_references_sequence_views
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::overview_emitter_references_sequence_views
+  run: cargo test --locked --lib render::tests::emitters::overview_emitter_references_sequence_views -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-kt3w:
+    test:
+      kind: programmatic
+      label: overview_emitter_references_sequence_views
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::overview_emitter_references_sequence_views
+      run: cargo test --locked --lib render::tests::emitters::overview_emitter_references_sequence_views -- --exact
+      cwd: bootstrap
+    criterion_hash: d84cb4fdf90b5b23
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:57Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::overview_emitter_references_sequence_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such fi…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: a906f058e69b54a4
+  test: d1b7dd0a84eac885
+  files: 6661eba4bda074a6
+verdict: pass
+lastRun: 2026-11-30T17:26:57Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::overview_emitter_references_sequence_views -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such fi…'
+evidenceOrigin:
+  kind: engine-observed

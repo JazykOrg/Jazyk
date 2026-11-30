@@ -1,0 +1,40 @@
+id: req:document-sets-dirty-state-and-cwxt
+entity: ent:document-set
+files:
+- bootstrap/src/bind.rs
+- bootstrap/src/gen/settings.rs
+- bootstrap/src/verify/status.rs
+test:
+  kind: programmatic
+  label: document_reclassification_reopens_binding_and_generation_without_touching_files
+  artifact: bootstrap/src/verify/status_tests.rs
+  name: verify::status_tests::document_reclassification_reopens_binding_and_generation_without_touching_files
+  run: cargo test --locked --lib verify::status_tests::document_reclassification_reopens_binding_and_generation_without_touching_files -- --exact
+  cwd: bootstrap
+tests:
+  crit:document-sets-dirty-state-and-p34j:
+    test:
+      kind: programmatic
+      label: document_reclassification_reopens_binding_and_generation_without_touching_files
+      artifact: bootstrap/src/verify/status_tests.rs
+      name: verify::status_tests::document_reclassification_reopens_binding_and_generation_without_touching_files
+      run: cargo test --locked --lib verify::status_tests::document_reclassification_reopens_binding_and_generation_without_touching_files -- --exact
+      cwd: bootstrap
+    criterion_hash: e235aa3bd7ea7ca5
+    test_hash: 63ae80fd22caf50c
+    verdict: pass
+    last_run: 2026-11-30T17:26:47Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib verify::status_tests::document_reclassification_reopens_binding_and_generation_without_touching_files -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 22a1c10ecd650c7a
+  test: 63ae80fd22caf50c
+  files: 022c80f5f55fe14d
+verdict: pass
+lastRun: 2026-11-30T17:26:47Z
+exitCode: 0
+evidence: 'cargo test --locked --lib verify::status_tests::document_reclassification_reopens_binding_and_generation_without_touching_files -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin…'
+evidenceOrigin:
+  kind: engine-observed

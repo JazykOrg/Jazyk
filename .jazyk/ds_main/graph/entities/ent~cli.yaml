@@ -14,7 +14,6 @@ not_about:
 - req:mcp-agent-setup-k7tm
 - req:mcp-agent-setup-rr2h
 - req:mcp-agent-setup-xcaw
-- req:mcp-the-control-plane-over-mcp-yb9c
 parent: ent:frontends
 mentions:
 - doc: docs/main.md

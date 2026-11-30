@@ -1,0 +1,37 @@
+id: req:project-settings-glob-k8z4
+entity: ent:document-set
+files: []
+test:
+  kind: programmatic
+  label: recorded_criteria_files_are_never_doc_input
+  artifact: bootstrap/src/project.rs
+  name: project::tests::recorded_criteria_files_are_never_doc_input
+  run: cargo test --locked --lib project::tests::recorded_criteria_files_are_never_doc_input -- --exact
+  cwd: bootstrap
+tests:
+  crit:project-settings-glob-camt:
+    test:
+      kind: programmatic
+      label: recorded_criteria_files_are_never_doc_input
+      artifact: bootstrap/src/project.rs
+      name: project::tests::recorded_criteria_files_are_never_doc_input
+      run: cargo test --locked --lib project::tests::recorded_criteria_files_are_never_doc_input -- --exact
+      cwd: bootstrap
+    criterion_hash: 060b0cd7fdc49321
+    test_hash: 326fd9e4200c3737
+    verdict: pass
+    last_run: 2026-11-30T17:26:49Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib project::tests::recorded_criteria_files_are_never_doc_input -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: e5e847d8375082a6
+  test: 326fd9e4200c3737
+  files: 30406ea523c53def
+verdict: pass
+lastRun: 2026-11-30T17:26:49Z
+exitCode: 0
+evidence: 'cargo test --locked --lib project::tests::recorded_criteria_files_are_never_doc_input -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

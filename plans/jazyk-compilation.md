@@ -4272,3 +4272,13 @@ Fixed the Answer journal contract in signed source `f48bd69c4`. The first reply 
 Reapproved generation after the final architecture checkpoint and added ten bindings for Compile Goal, composite rendering and human Answer journaling. All ten targeted tests passed. The final integrated source changed files carried by twelve previous bindings, so rerun the complete recorded programmatic set before publication.
 
 Reran all 67 recorded programmatic binding rows against the final integrated source. All passed and read back as engine-observed, with no failing, runner-failed, or stale row. The ledger has 3,551 requirements with no binding. Anchor Relocation has no outstanding Bind, Generate, or Verify work. The signed publication checkpoint includes the recompiled graph and portable binding evidence. The approved master push publishes the three public site schemas through the existing site workflow.
+
+### Master publication and later evidence
+
+Merged and pushed signed master `7100d710c`. The push carried the compiled graph, all curated view definitions, validated native fixes and the three public schema updates. GitHub did not start the automatic site workflow. Dispatched the approved deployment on the exact master revision, watched run `46473678421` succeed, and compared all three served schema files byte for byte with the deployment revision.
+
+Recorded and reran 29 further bindings in Document Set, MCP Server and Renderer. All 29 passed and were read back as engine-observed. The ledger now verifies 96 of 3,618 requirements. The remaining 3,522 lack ledger rows. The scope audit also identified an older MCP release sentence that wrongly requires the whole project to be idle. The running-build test and the control-plane contract establish the narrower serving-local guard.
+
+Corrected the MCP release contract to the serving-local open-batch guard. Recording an approval uses the project settings lock, and another build may keep running. Preserved the requirement and criterion identities. Rejudged eight affected pairs and six promoted neighbors through generation 1715, with no peer overwrite. The graph returned to zero mandatory work before the next generation approval.
+
+The extended release test confirmed an independent build may keep running while approval is recorded, a local open graph batch yields `work-running`, and a read-only serving refuses release. The full native suite passed again (1,475 library and seven CLI, four ignored). Reapproved generation at the current graph checkpoint, recorded the new release binding, and reran it and both bindings affected by the changed test file. All three passed. Current ledger: 97 engine-observed verified, 3,521 unbound, 3,618 total. This follow-up changes no public site files.

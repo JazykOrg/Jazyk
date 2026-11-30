@@ -1,7 +1,7 @@
 # Jazyk decision: two requirements judged against each other. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-the-control-plane-over-mcp-yb9c~req:tools-chat-tools-mmp3
+id: req:mcp-the-control-plane-over-mcp-yb9c~req:tools-goal-tools-yfmx
 verdict: consistent
 statements:
-  req:mcp-the-control-plane-over-mcp-yb9c: c9377e4de4b27287
-  req:tools-chat-tools-mmp3: 740a0297c1cc0749
+  req:mcp-the-control-plane-over-mcp-yb9c: 52f2ede2f7a2f69d
+  req:tools-goal-tools-yfmx: 3ab87ba87ea4bcf5

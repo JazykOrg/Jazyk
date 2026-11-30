@@ -1,0 +1,38 @@
+id: req:diagrams-the-emitters-a77a
+entity: ent:renderer
+files:
+- bootstrap/src/render/flow.rs
+test:
+  kind: programmatic
+  label: communication_emitter_numbers_messages
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::communication_emitter_numbers_messages
+  run: cargo test --locked --lib render::tests::emitters::communication_emitter_numbers_messages -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-0hd1:
+    test:
+      kind: programmatic
+      label: communication_emitter_numbers_messages
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::communication_emitter_numbers_messages
+      run: cargo test --locked --lib render::tests::emitters::communication_emitter_numbers_messages -- --exact
+      cwd: bootstrap
+    criterion_hash: cd6a59e788b911ce
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:56Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::communication_emitter_numbers_messages -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file),…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 6e4eedb6e5830cde
+  test: d1b7dd0a84eac885
+  files: 6661eba4bda074a6
+verdict: pass
+lastRun: 2026-11-30T17:26:56Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::communication_emitter_numbers_messages -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file),…'
+evidenceOrigin:
+  kind: engine-observed

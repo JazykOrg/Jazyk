@@ -1,0 +1,40 @@
+id: req:mcp-the-work-loop-rsaw
+entity: ent:mcp-server
+files:
+- bootstrap/src/acp/http.rs
+- bootstrap/src/mcp/dispatch.rs
+- bootstrap/src/mcp/transport.rs
+test:
+  kind: programmatic
+  label: stdio_announces_tool_list_changes_after_the_first_listing
+  artifact: bootstrap/src/mcp/tests/transport.rs
+  name: mcp::tests::transport::stdio_announces_tool_list_changes_after_the_first_listing
+  run: cargo test --locked --lib mcp::tests::transport::stdio_announces_tool_list_changes_after_the_first_listing -- --exact
+  cwd: bootstrap
+tests:
+  crit:mcp-the-work-loop-ddgp:
+    test:
+      kind: programmatic
+      label: stdio_announces_tool_list_changes_after_the_first_listing
+      artifact: bootstrap/src/mcp/tests/transport.rs
+      name: mcp::tests::transport::stdio_announces_tool_list_changes_after_the_first_listing
+      run: cargo test --locked --lib mcp::tests::transport::stdio_announces_tool_list_changes_after_the_first_listing -- --exact
+      cwd: bootstrap
+    criterion_hash: ce407b64f9904fae
+    test_hash: cd6f3216e8223e70
+    verdict: pass
+    last_run: 2026-11-30T17:26:51Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib mcp::tests::transport::stdio_announces_tool_list_changes_after_the_first_listing -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 5383a3bb09d17241
+  test: cd6f3216e8223e70
+  files: b551c312badbb1eb
+verdict: pass
+lastRun: 2026-11-30T17:26:51Z
+exitCode: 0
+evidence: 'cargo test --locked --lib mcp::tests::transport::stdio_announces_tool_list_changes_after_the_first_listing -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib…'
+evidenceOrigin:
+  kind: engine-observed

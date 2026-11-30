@@ -1,0 +1,39 @@
+id: req:project-settings-t5q2
+entity: ent:document-set
+files:
+- bootstrap/src/hosted/dispatch.rs
+- bootstrap/src/webapi/dispatch.rs
+test:
+  kind: programmatic
+  label: a_project_without_document_sets_answers_no_document_set_instead_of_failing
+  artifact: bootstrap/src/hosted/tests/workspace.rs
+  name: hosted::tests::workspace::a_project_without_document_sets_answers_no_document_set_instead_of_failing
+  run: cargo test --locked --lib hosted::tests::workspace::a_project_without_document_sets_answers_no_document_set_instead_of_failing -- --exact
+  cwd: bootstrap
+tests:
+  crit:project-settings-7236:
+    test:
+      kind: programmatic
+      label: a_project_without_document_sets_answers_no_document_set_instead_of_failing
+      artifact: bootstrap/src/hosted/tests/workspace.rs
+      name: hosted::tests::workspace::a_project_without_document_sets_answers_no_document_set_instead_of_failing
+      run: cargo test --locked --lib hosted::tests::workspace::a_project_without_document_sets_answers_no_document_set_instead_of_failing -- --exact
+      cwd: bootstrap
+    criterion_hash: bd7e2d76dedfd8e7
+    test_hash: e76f19c6736760fa
+    verdict: pass
+    last_run: 2026-11-30T17:26:50Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib hosted::tests::workspace::a_project_without_document_sets_answers_no_document_set_instead_of_failing -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 4928de5aaae765e1
+  test: e76f19c6736760fa
+  files: bf2adf4c884e6e05
+verdict: pass
+lastRun: 2026-11-30T17:26:50Z
+exitCode: 0
+evidence: 'cargo test --locked --lib hosted::tests::workspace::a_project_without_document_sets_answers_no_document_set_instead_of_failing -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/…'
+evidenceOrigin:
+  kind: engine-observed

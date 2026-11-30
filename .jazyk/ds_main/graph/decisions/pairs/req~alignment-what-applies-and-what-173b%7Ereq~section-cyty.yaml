@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:alignment-what-applies-and-what-173b~req:section-cyty
+verdict: consistent
+statements:
+  req:alignment-what-applies-and-what-173b: 8fd8b5462a369f66
+  req:section-cyty: e7ccc6c5a348acd1

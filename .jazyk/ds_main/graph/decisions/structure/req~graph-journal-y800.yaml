@@ -1,0 +1,4 @@
+# Jazyk decision: a requirement that states no structural link between its entities. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/structure.json
+id: req:graph-journal-y800
+statement: 9c2d798106be9702

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:reconcile-section-created-when-2z48~req:reconciler-fan-out-f2sg
+verdict: consistent
+statements:
+  req:reconcile-section-created-when-2z48: de904befaa362e0b
+  req:reconciler-fan-out-f2sg: 1b2887b81cdb2f7a

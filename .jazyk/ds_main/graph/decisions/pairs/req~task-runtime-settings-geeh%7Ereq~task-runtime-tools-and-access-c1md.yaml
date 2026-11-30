@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-settings-geeh~req:task-runtime-tools-and-access-c1md
+verdict: consistent
+statements:
+  req:task-runtime-settings-geeh: 161aa14fa343386d
+  req:task-runtime-tools-and-access-c1md: 3a0d24e39377e398

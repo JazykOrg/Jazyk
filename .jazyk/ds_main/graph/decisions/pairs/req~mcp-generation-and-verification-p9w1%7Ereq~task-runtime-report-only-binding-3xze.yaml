@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-p9w1~req:task-runtime-report-only-binding-3xze
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-p9w1: 05eb9c7e15d3aa6b
+  req:task-runtime-report-only-binding-3xze: f772c0ba2f3bb2cd

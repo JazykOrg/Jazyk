@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:place-anchors-created-when-2dn9~req:reconciler-parked-and-failed-8a1r
+verdict: consistent
+statements:
+  req:place-anchors-created-when-2dn9: 6404403524c5c411
+  req:reconciler-parked-and-failed-8a1r: cd2405000bb155f9

@@ -188,6 +188,175 @@ documents never name as a bounded context is refused, and a case variant of an
 existing scope folds into it; the run minted `Benchmark` beside `benchmark` and
 `Jazyk` beside `public`); the `pairs-per-entity` limit from the pair volume entry.
 
+## Field report: a doc-first project (2026-11-22)
+
+A Claude Code session compiled an external project of 18 documents, 116 sections,
+about 330 requirements, and 50 entities, written docs first. Reported, not yet
+reproduced here:
+
+- Judgment volume blocks generation. After extraction the board held 634 mandatory
+  goals: 535 `rejudge-pair`, 182 `declare-edges`, 49 `review-entity`, 49
+  `derive-criteria`, 31 `diagram-coverage`. Generate goals wait behind every one
+  ("compile goal(s) open in the cone"). Rows of one table on a shared entity pair
+  with each other (about 40 pairs from one networks table). Candidate levers: the
+  `pairs-per-entity` limit from [pair judgment volume](#pair-judgment-volume-2026-09-05),
+  a similarity floor on pair candidates instead of a shared entity alone, and sibling
+  rows of one table or list left to `review-entity` by default. `settle_pairs` already
+  settles a batch in one call; the report does not say whether the session used it.
+- Oversized tool replies. `begin_goals` on a pair batch returned 151k characters and
+  `goals` 155k, past the client's tool output limit, so the agent could not read its
+  own batch contract. Each `reconcile-section` batch also repeated about 8k characters
+  of the per-kind contract after the "(same agent contract ... unchanged)" marker.
+  Wanted: a size bound with paging on `begin_goals` and `goals`, and the per-kind
+  contract sent once per session.
+- Tool list flapping. The MCP server disconnected and reconnected several times,
+  dropping `write_document`, `release_work`, and `save_document_set` mid-session; the
+  agent fell back to plain file writes. Tools unlocked by `edit-documentation` did not
+  appear until the client's tool search ran.
+- `release_work compile` covered only the sections dirty at its call. Documents
+  written afterwards needed a second release, and nothing said so.
+- 17 `broken-link` warnings from a README written before its targets stayed open after
+  the targets existed. Link findings resolve when the deterministic checks re-run; a
+  build that never closes may never re-run them. Unconfirmed.
+- Long headings ("Phase 0 ... a go/no-go gate") mint long section and requirement IDs
+  (`phase-0-de-risk-spike-1-2-weeks-a-go-no-go-gate`). A slug length bound is a
+  candidate.
+- Working well: the `upsert_entity` mention-unnamed refusal was clear.
+
+## Field report: a stuck tier-0 goal (2026-11-25)
+
+The same project's orchestrator ran about 15 parallel agents editing docs first, then
+one compile from generation 72 to 96 on 0.2.2+203.g3f718b9, store version 7, about
+600 sections. Reported, not yet reproduced here:
+
+- A `place-anchors` goal outlived its alignment and blocked the board. At generation 72,
+  `g:place-anchors:views.md` aligned with 23 proposals and sat parked. At generation 94 a
+  README `reconcile-section` commit deleted 9 of those anchors' requirements ("source
+  section gone"), and the `views.md` snapshot moved, so the pending alignment vanished.
+  The goal stayed in `local/run.yaml` `parked:` with its frozen `change.proposals`. Then:
+  `load alignment:views.md` reported no pending proposals; `place_anchor` on a surviving
+  requirement refused `unknown-anchor`; `orphan_anchor` refused with a message listing the
+  rejected ID among the batch's proposals; `mark_goal_failed` was accepted, but `done`
+  (plain and `checkpoint`) still refused `undecided-proposal` for all 23. Only
+  `abandon_goals` released the batch. Being tier 0, the goal held about 620 mandatory
+  goals in every document; 40 of 602 sections were covered. Wanted: a commit never
+  deletes anchors a pending `place-anchors` goal holds, or derivation drops or
+  re-derives a goal whose alignment is gone; `done` accepts a goal marked failed; the
+  anchor tier gates its own document only. Workaround found later: `read_open_work`
+  showed the goal's expired open work (epoch 1, no mutations), and
+  `discard_open_work` on it let the board re-derive fresh goals. Every refusal named
+  the batch's proposals and none named that work or that tool, so the escape exists
+  but went undiscovered for a whole run; the refusals should point at it.
+- Placing the same anchor twice in one batch (to switch `reevaluate`) made `done` refuse
+  `commit-skipped` "source not found" until the first placement was unstaged.
+- A missing model. `~/.jazyk/config.toml` named a model the endpoint does not serve.
+  `jazyk compile` got HTTP 404, logged it as "session stopped: refusal", parked about
+  800 goals on the session limit, and advanced the generation. `compile_document_sets`
+  over MCP closed the server twice with no error returned, likely the same cause.
+  Wanted: a model preflight before the first session that fails fast and names the
+  served models, and the tool returning the error instead of exiting. `--agent claude`
+  ran cleanly.
+- Reply size again: `done` with `beginNext` returned 60k to 110k characters and
+  `open_work state=all` 54k of committed history. Wanted: replies under about 20k by
+  default, and active work as the default filter.
+- Status drift: `graph_status` read generation 72 while `jazyk status` read 70;
+  "awaiting release" reasons stayed until the next derivation after `release_work`.
+- `jazyk status` listed 31k unclaimed files, Android build output among them; the
+  default source glob should honour `.gitignore`.
+- `report_diagnostic` edit options refuse an empty `edit.new_text`, so a proposed
+  deletion cannot be expressed.
+- Doc churn outruns compilation. With many agents editing and compilation released
+  rarely, hundreds of sections waited. Asked for: cheap incremental per-document
+  reconciliation, independent document batches in parallel, and a short "N sections
+  pending in these documents" status agents can cite.
+- A compile wrote uncommitted `.jazyk/` changes into the shared main checkout while
+  another agent merged and pushed there. The release agent saw hundreds of modified
+  and deleted graph files plus about 200 new untracked diagnostic files
+  (`stale-provenance`, `unjustified-fact`, `section-too-large`), burying every status
+  check; a `git add -A` would have swept up a half-finished compile. Graph commits
+  landed on the checked-out main between the
+  release's merge and its push, which carried them unseen. The engine runs no `git
+  commit` outside tests, so those commits came from the compiling agent. Asked for:
+  guidance (in the `compile` skill and the generated project block) to compile in its
+  own worktree and land graph state as its own merge, with document edits in separate
+  commits from graph state; and fewer diagnostic files per run so status and diffs
+  stay readable.
+- Asked for: an integrity re-check after an external history rewrite of `.jazyk/`
+  files, a configurable PII lint at compile time (the graph mirrors doc text), and bulk
+  review of ratification proposals (394 pending `derive-criteria` proposals; group by
+  document or ratify a section at once).
+- Diagnostics mix kinds: about 74 `unjustified-fact` and `stale-provenance` findings
+  that reconciliation clears sit beside findings that need a human. The stale
+  `broken-link` findings recurred here.
+- Working well: agents kept to docs-first scope and said "not reconciled" instead of
+  faking it; skill-gated tools; a real contradiction found between two documents and
+  confirmed against the shipped APK; gated anchor tools with named rules; atomic
+  commits with overwrite notices; `jazyk explain <goal>` for diagnosing a block.
+
+## Field report: a docs and code change (2026-11-25)
+
+A coding agent on the same project wrote four documents first, committed them, then
+implemented the code. Reported:
+
+- Docs first settled questions the agent would have left vague (a button's wording,
+  when a client may close, why a part cannot resume after a restart). The cost was
+  another docs pass for each requirement added mid-task.
+- The agent skipped every workflow skill (no `read_jazyk_skill`, `compile`, `bind`, or
+  `verify`), for three reasons: the user was blocked, a docs edit does not authorize
+  compilation, and the cost of each workflow was unknown. The graph stayed behind the docs and code,
+  reported only as "pending reconciliation".
+- The project guidance is long and abstract for a plain docs-then-code task. It does
+  not say whether an authorized code change obliges compilation, whether `bind` works
+  without a compiled graph, or whether `verify` needs one.
+- Asked for: a model-free command listing sections changed since the last compile and
+  requirements lacking code or test evidence (`jazyk status` may already cover part
+  of this; check what it prints); a one-line cost note per workflow skill in
+  `list_jazyk_skills`; a short minimal path for a docs and code change at the top of
+  the generated project guidance.
+- A second agent (map layers and exact-address geocoding) reported the same: docs first
+  settled privacy wording, a cache key, and off behaviour, and surfaced three
+  contradicting sentences elsewhere; it skipped every skill and tool for the same
+  reasons, plus a task brief that never mentioned Jazyk. New asks: find the section
+  that owns a feature by name (its brief named the wrong document); say whether a
+  docs edit must be compiled in the same task or can wait for a separate pass; say
+  whether code and tests cite requirement IDs; flag sentences elsewhere that a new
+  section contradicts, cheaply and before a full compile. The MCP `search` tool may
+  cover the first; check whether it returns sections for a feature name.
+- A third agent, working in a git worktree, found the MCP server bound to the main
+  checkout (`project_context` showed another base commit and 206 local changes), so
+  the graph and guarded file tools could not reach its own tree; it used plain file
+  tools and left reconciliation pending. Asked for: a worktree-aware project root, or
+  `project_context` stating plainly which path the server serves; and a read-only
+  "requirements affected by this diff" so an agent can report sync precisely without
+  compiling. It found the docs-first and safety rules clear despite the length.
+- A fourth agent (profile routing and a full-resolution viewer) also used no skill or
+  tool, for the same reasons. New points: it could not tell whether a small behaviour
+  addition to an existing section is a behaviour change or a repair, or whether pending
+  reconciliation is a blocker or a note to report; the generated project block repeats
+  the MCP server instructions almost verbatim. Asked for: a way to link code to a doc
+  section without a full compile, and a short table of fix, doc tweak, and new
+  behaviour with the tools each needs.
+- A fifth agent (a docs-first change across three documents plus Kotlin and Go code)
+  read only the `change-code` skill. The skill lists about 28 tools but says nothing
+  for an agent editing with ordinary file tools in a git worktree: whether skipping
+  `begin_generation` and `record_generation` is acceptable or leaves the graph
+  inconsistent. Asked for one line there: after external edits, report pending
+  reconciliation; the next compile picks it up. It also noted the duplicated project
+  block and MCP instructions.
+- A sixth agent, in a fresh git worktree, saw `jazyk status` report generation 0, 58
+  open and 1321 blocked goals, and could not tell whether that was the worktree's own
+  state (local counters and `local/` do not travel with git) or the project's, nor
+  whether to reconcile there. Asked for: a status line saying the store is a fresh
+  worktree copy and where the live graph is; the two or three tools a plain docs and
+  code task needs, named so a client with deferred tools finds them in one search.
+- Across the six agents: almost none ran a workflow skill (one read `change-code`
+  only), and the asks converge on a short task-type recipe at the top of the
+  generated project block (deduplicated against the MCP server instructions, which
+  every subagent pays for twice), a cost note per workflow (is compile a paid session
+  that needs approval, or included in an authorized docs edit), an external-edit note
+  in `change-code`, worktree-aware status, and one model-free view mapping a docs diff
+  to affected requirements and evidence.
+
 ## Evidence audit (2026-09-25)
 
 Every model-executed kind's contract was read against its gate: each duty the hints make

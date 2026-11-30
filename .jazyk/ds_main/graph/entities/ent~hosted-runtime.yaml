@@ -4,34 +4,7 @@ id: ent:hosted-runtime
 name: Hosted Runtime
 definition: Jazyk's Hosted Runtime runs native engine requests in isolated workspaces and exposes snapshots, read-only projections, and in-process execution to the hosting service.
 parent: ent:jazyk
-provenance:
-  derived:
-    from:
-    - ent:jazyk
-    - req:hosted-runtime-source-and-80r8
-    - req:hosted-runtime-source-and-jwen
-    - req:hosted-runtime-symlink-snapshots-cyex
-    - req:hosted-runtime-symlink-snapshots-ts2f
-    - req:hosted-runtime-workspace-22ga
-    - req:hosted-runtime-workspace-4xhw
-    - req:hosted-runtime-workspace-m2m6
-    - req:hosted-runtime-workspace-zc4q
-    - req:hosted-runtime-host-records-0237
-    - req:hosted-runtime-host-records-ccrq
-    - req:hosted-runtime-host-records-mmgc
-    - req:hosted-runtime-host-records-pja2
-    - req:hosted-runtime-host-records-xasx
-    - req:hosted-runtime-models-and-events-3dmk
-    - req:hosted-runtime-models-and-events-fptp
-    - req:hosted-runtime-durable-execution-3xhe
-    - req:hosted-runtime-symlink-snapshots-s8hq
-    - req:hosted-runtime-conversation-6wxv
-    - req:hosted-runtime-conversation-jy69
-    - req:hosted-runtime-conversation-pqtw
-    - req:hosted-runtime-conversation-v8bj
-    - req:hosted-runtime-execution-profile-2gqm
-    - req:hosted-runtime-execution-profile-f686
-    - req:hosted-runtime-execution-profile-n358
-    - req:hosted-runtime-execution-profile-qg93
-    - req:hosted-runtime-execution-profile-xazs
-    reasoning: The Hosted Runtime chapter gives workspace, projection, workspace-local execution and persistence duties to the native engine. Its Execution profile section is the proposed definition location. The hosting service retains independent ownership of storage, accounts, scheduling and publication.
+mentions:
+- doc: docs/compiler/hosted-runtime.md
+  section: /hosted-runtime/execution-profile
+  quote: 'Hosted Runtime: Jazyk''s Hosted Runtime runs native engine requests in isolated workspaces and exposes snapshots, read-only projections, and in-process execution to the hosting service.'

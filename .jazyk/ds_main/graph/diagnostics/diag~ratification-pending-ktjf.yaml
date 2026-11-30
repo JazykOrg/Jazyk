@@ -7,6 +7,7 @@ subjects:
 - ent:structural-limits
 message: ent:structural-limits is derived and no document states it.
 reasoning: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:graph-store, req:graph-limits-5pd1, req:graph-limits-t50t, req:graph-per-node-bumps-eq36, req:graph-per-node-bumps-mc2c, req:graph-the-registry-1geh, req:graph-the-registry-8yzs, req:graph-the-registry-9tx4, req:graph-the-registry-ehca, req:graph-the-registry-j8js, req:graph-the-registry-jmdm, req:graph-the-registry-m1ez, req:graph-the-registry-mxv5, req:graph-the-registry-rgg1, req:graph-the-registry-sshm, req:graph-the-registry-zx84, req:graph-the-registry-zygk, req:graph-derived-data-r90d)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/graph.md state it? "Structural limits: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/graph.md /graph-store/limits/the-registry
+  status: applied

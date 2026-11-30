@@ -205,7 +205,9 @@ sections:
       whose statement set is too contradictory to say what the entity is. A failed goal
       becomes a `goal-failed` [diagnostic](../model/diagnostic.md) on the entity; no review
       derives on it while that is open, and it blocks convergence.
-    hash: 810734ec0733f25a
+
+      Entity Review: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles.
+    hash: 385a857029ba56c8
   /the-review-entity-goal/gate/code-block-1:
     title: yaml
     kind: code-block

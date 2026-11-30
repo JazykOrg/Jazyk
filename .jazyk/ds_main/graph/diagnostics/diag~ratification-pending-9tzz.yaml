@@ -7,6 +7,7 @@ subjects:
 - ent:ratification
 message: ent:ratification is derived and no document states it.
 reasoning: The Ratify and Retract sections define the human proposal choices and the deterministic handling of the graph. Compile Goal is their existing lifecycle owner. (from req:ratify-3e24, req:ratify-skkz, req:ratify-gate-vpxa, req:ratify-accept-5d5m, req:ratify-accept-92pz, req:ratify-retract-cyd6, req:ratify-retract-r1a8, req:ratify-retract-yt72, req:ratify-the-proposal-4j5x, req:ratify-write-the-sentence-by-pyqb)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/goals/ratify.md state it? "Ratification: Ratification applies to derived and decreed graph facts. It can accept exact quoted support or retract the proposal in a deterministic changeset."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/goals/ratify.md /the-ratify-goal/the-human-path/retract
+  status: applied

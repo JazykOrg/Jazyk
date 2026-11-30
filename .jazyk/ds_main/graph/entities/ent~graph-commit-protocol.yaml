@@ -4,32 +4,7 @@ id: ent:graph-commit-protocol
 name: Graph commit protocol
 definition: The graph commit protocol stages changesets and publishes them under the store writer lock. It preserves reader consistency and reports conflicts when staged work rebases.
 parent: ent:graph-store
-provenance:
-  derived:
-    from:
-    - ent:graph-store
-    - req:graph-changesets-01d6
-    - req:graph-changesets-02j0
-    - req:graph-changesets-d3be
-    - req:graph-changesets-hgad
-    - req:graph-commit-conflicts-aae6
-    - req:graph-commit-conflicts-b6qb
-    - req:graph-commit-conflicts-m97f
-    - req:graph-commit-conflicts-qswr
-    - req:graph-commit-conflicts-sf9q
-    - req:graph-commit-conflicts-yedv
-    - req:graph-concurrency-dw2k
-    - req:graph-concurrency-etak
-    - req:graph-concurrency-ez3x
-    - req:graph-concurrency-fdq0
-    - req:graph-concurrency-kqmn
-    - req:graph-concurrency-mgz4
-    - req:graph-concurrency-ppsv
-    - req:graph-concurrency-s11x
-    - req:graph-writes-and-unreadable-8jd5
-    - req:graph-writes-and-unreadable-bnns
-    - req:graph-writes-and-unreadable-bx7s
-    - req:graph-writes-and-unreadable-f31v
-    - req:graph-writes-and-unreadable-r477
-    - req:graph-writes-and-unreadable-re84
-    reasoning: The graph commit protocol stages changesets and publishes them under the store writer lock. It preserves reader consistency and reports conflicts when staged work rebases. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/concurrency
+  quote: 'Graph commit protocol: The graph commit protocol stages changesets and publishes them under the store writer lock. It preserves reader consistency and reports conflicts when staged work rebases.'

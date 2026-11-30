@@ -4,18 +4,7 @@ id: ent:sweep
 name: Sweep
 definition: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
 parent: ent:graph-store
-provenance:
-  derived:
-    from:
-    - ent:graph-store
-    - req:graph-the-sweep-5mzb
-    - req:graph-the-sweep-a4qs
-    - req:graph-the-sweep-ck5m
-    - req:graph-the-sweep-ectg
-    - req:graph-the-sweep-gncq
-    - req:graph-the-sweep-gz5n
-    - req:graph-the-sweep-mz6t
-    - req:graph-the-sweep-prng
-    - req:graph-the-sweep-wc2d
-    - req:graph-the-sweep-yf0w
-    reasoning: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/garbage-collection/the-sweep
+  quote: 'Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.'

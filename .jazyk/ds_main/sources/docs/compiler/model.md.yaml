@@ -110,7 +110,9 @@ sections:
 
       Ids are short and readable on purpose. Models copy readable ids into tool calls more
       reliably than opaque tokens.
-    hash: 07fedeec6698fb1b
+
+      Graph Identifiers: Graph identifiers define how authored and derived graph records are addressed and how identity survives ordinary edits.
+    hash: b6340017a0c469c7
   /model/identifiers/code-block-1:
     title: ''
     kind: code-block

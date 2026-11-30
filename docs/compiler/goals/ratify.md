@@ -173,6 +173,8 @@ whatever the documents still support. A retract the store refuses lands nothing:
 changeset is all or nothing, no answer is recorded on the proposal, and the refusal
 is the reply, so the proposal stays answerable once the reason is gone.
 
+Ratification: Ratification applies to derived and decreed graph facts. It can accept exact quoted support or retract the proposal in a deterministic changeset.
+
 ### Write the sentence by hand
 
 The owner may ignore the proposal and write the fact into the documents in their own

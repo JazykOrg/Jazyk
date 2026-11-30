@@ -185,6 +185,8 @@ between the classes: two flips of one natural key park the pair as
   write the sentence by hand, and the next `reconcile-section` lands on the pending fact
   under its natural key ([write the sentence by hand](./ratify.md#write-the-sentence-by-hand)).
 
+Entity Abstraction: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification.
+
 ### The decision at the top of the tree
 
 When the target is a containment root with no children, and no requirement states a

@@ -260,7 +260,9 @@ sections:
         and mentions back to its parent ([retract](./ratify.md#retract)); the owner may also
         write the sentence by hand, and the next `reconcile-section` lands on the pending fact
         under its natural key ([write the sentence by hand](./ratify.md#write-the-sentence-by-hand)).
-    hash: 4c8e2d6c4d5a9127
+
+      Entity Abstraction: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification.
+    hash: 52a212a0120a42c3
   /the-abstract-entity-goal/gate/the-decision-at-the-top-of-the-tree:
     title: The decision at the top of the tree
     kind: heading

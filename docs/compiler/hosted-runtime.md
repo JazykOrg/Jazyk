@@ -153,6 +153,8 @@ behavior outside this profile. The browser retains its existing memory filesyste
 and model bridge. See [the filesystem seam](../frontends/wasm.md#filesystem) and
 [editor protocol](../frontends/protocol.md).
 
+Hosted Runtime: Jazyk's Hosted Runtime runs native engine requests in isolated workspaces and exposes snapshots, read-only projections, and in-process execution to the hosting service.
+
 ## Conversation input and model deltas
 
 `Execution.inputs` drains ordered accepted inputs for one conversation at safe

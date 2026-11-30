@@ -166,7 +166,9 @@ sections:
       `mark_goal_failed({goal, reason})` is for an instance that instantiates two unrelated
       types and documents that do not say which governs. A failed goal becomes a `goal-failed`
       [diagnostic](../model/diagnostic.md) on the instance; it blocks convergence.
-    hash: 6ddfea1bf76d41f0
+
+      Instance Conformance: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links.
+    hash: 8ca84d43c7eeb292
   /the-conform-instance-goal/gate/code-block-1:
     title: yaml
     kind: code-block

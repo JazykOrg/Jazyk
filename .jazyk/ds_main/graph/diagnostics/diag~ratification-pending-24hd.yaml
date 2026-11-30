@@ -7,6 +7,7 @@ subjects:
 - ent:entity-abstraction
 message: ent:entity-abstraction is derived and no document states it.
 reasoning: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification. The exact Entity-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:entity, req:abstract-entity-docs-proposals-r3mn, req:abstract-entity-docs-proposals-sq0a, req:abstract-entity-docs-proposals-ycpp, req:abstract-entity-gate-bwax, req:abstract-entity-gate-cjb1, req:abstract-entity-splitting-bx6x)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/goals/abstract-entity.md state it? "Entity Abstraction: Entity abstraction uses documented narrower concepts to reduce the obligations led by an entity, preserving the whole and proposing any new facts for human ratification."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/goals/abstract-entity.md /the-abstract-entity-goal/gate/docs-proposals
+  status: applied

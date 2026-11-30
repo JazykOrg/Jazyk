@@ -7,6 +7,7 @@ subjects:
 - ent:sweep
 message: ent:sweep is derived and no document states it.
 reasoning: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:graph-store, req:graph-the-sweep-5mzb, req:graph-the-sweep-a4qs, req:graph-the-sweep-ck5m, req:graph-the-sweep-ectg, req:graph-the-sweep-gncq, req:graph-the-sweep-gz5n, req:graph-the-sweep-mz6t, req:graph-the-sweep-prng, req:graph-the-sweep-wc2d, req:graph-the-sweep-yf0w)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/graph.md state it? "Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/graph.md /graph-store/garbage-collection/the-sweep
+  status: applied

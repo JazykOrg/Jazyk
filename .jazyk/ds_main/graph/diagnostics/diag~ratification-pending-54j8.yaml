@@ -7,6 +7,7 @@ subjects:
 - ent:graph-store-format
 message: ent:graph-store-format is derived and no document states it.
 reasoning: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:graph-store, req:graph-node-files-0wva, req:graph-node-files-2b6s, req:graph-node-files-amvs, req:graph-node-files-avts, req:graph-node-files-cy4z, req:graph-node-files-d252, req:graph-node-files-k0g2, req:graph-node-files-ntwr, req:graph-node-files-pngy, req:graph-node-files-qzdn, req:graph-obsolete-requirement-jy72, req:graph-storage-layout-371k, req:graph-storage-layout-5xya, req:graph-storage-layout-g1kb, req:graph-storage-layout-gqz0, req:graph-storage-layout-vj4c, req:graph-store-version-a5nx, req:graph-store-version-dsjp, req:graph-store-version-jq5x, req:graph-store-version-k67n, req:graph-store-version-t0t2, req:graph-store-version-tebc, req:graph-store-version-tt69, req:graph-the-generation-zvd7, req:jazyk-folder-every-file-begins-h69w, req:jazyk-folder-graph-kind-id-yaml-hfrf, req:jazyk-folder-graph-kind-id-yaml-mwaf, req:jazyk-folder-layout-g2hb, req:jazyk-folder-requirement-source-4mcg, req:jazyk-folder-sources-doc-path-ey13, req:jazyk-folder-store-yaml-gsh6, req:graph-a-fresh-checkout-dg7s, req:graph-committed-and-local-state-w33r, req:jazyk-folder-what-is-committed-d8nw)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/graph.md state it? "Graph store format: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/graph.md /graph-store/storage-layout/node-files
+  status: applied

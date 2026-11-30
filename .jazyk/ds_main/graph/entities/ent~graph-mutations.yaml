@@ -4,38 +4,7 @@ id: ent:graph-mutations
 name: Graph mutations
 definition: The Graph store applies graph mutations to stable authored identities, their provenance, and references.
 parent: ent:graph-store
-provenance:
-  derived:
-    from:
-    - ent:graph-store
-    - req:graph-a-fresh-checkout-dypt
-    - req:graph-input-processing-decisions-ev1k
-    - req:graph-input-processing-decisions-qhmd
-    - req:graph-mutations-3jw2
-    - req:graph-mutations-6e4y
-    - req:graph-mutations-9154
-    - req:graph-mutations-9fd1
-    - req:graph-mutations-ab9h
-    - req:graph-mutations-b32r
-    - req:graph-mutations-c16c
-    - req:graph-mutations-cye1
-    - req:graph-mutations-e1z4
-    - req:graph-mutations-gk9s
-    - req:graph-mutations-gqpw
-    - req:graph-mutations-h110
-    - req:graph-mutations-h4rz
-    - req:graph-mutations-ss64
-    - req:graph-mutations-xm79
-    - req:graph-mutations-ygwq
-    - req:graph-mutations-zf4k
-    - req:graph-mutations-zntg
-    - req:graph-requirement-source-xh26
-    - req:graph-requirement-source-z1bk
-    - req:identity-operations-preserve-0yvb
-    - req:identity-operations-preserve-cdfa
-    - req:identity-operations-preserve-khrm
-    - req:identity-operations-preserve-t740
-    - req:identity-the-natural-key-under-4008
-    - req:identity-the-natural-key-under-a8w5
-    - req:identity-the-natural-key-under-j7bf
-    reasoning: The Graph store applies graph mutations to stable authored identities, their provenance, and references. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/compiler/graph.md
+  section: /graph-store/mutations
+  quote: 'Graph mutations: The Graph store applies graph mutations to stable authored identities, their provenance, and references.'

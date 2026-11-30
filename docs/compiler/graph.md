@@ -148,6 +148,8 @@ different nodes touch different files and git merges them without a conflict.
   Missing derived files are recomputed from current facts. Views remain authored
   files under `graph/views/`; a query expands only an existing view.
 
+Graph store format: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate.
+
 ### Committed and local state
 
 A repository commits the state a checkout needs to resume compiling without a rebuild.
@@ -393,6 +395,8 @@ Their semantics:
   decree provenance in the journal. See
   [per-node bumps](#per-node-bumps).
 
+Graph mutations: The Graph store applies graph mutations to stable authored identities, their provenance, and references.
+
 ## Changesets
 
 Mutations are not applied one by one. A [session](./sessions.md#staged-mutations) stages
@@ -569,6 +573,8 @@ Every other kind's gate is on its page under `goals/`; `mark_goal_done` is valid
 against the kind's gate and a false claim is rejected with the gate named
 ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).
 
+Validation gates: The Graph store checks graph mutations and goal outcomes at staging and commit through validation gates.
+
 ## Derived data
 
 Derived data is recomputed on every commit and never written by a tool. It cannot drift
@@ -710,6 +716,8 @@ Decisions on the survivor remain valid when both endpoint statements still
 match. A decision on the absorbed requirement is never retargeted to the
 survivor. The resulting pair needs its own judgment if eligible.
 
+Change records: The Graph store uses change records and durable judgments to represent what still needs building.
+
 ### A build's progress
 
 What a build is doing (its batches, the goals it parked when a budget ran out, its
@@ -748,6 +756,8 @@ names. A hosted build keeps the same in the host's database, so a build paused f
 deploy resumes where it stopped, and the host purges it when the build ends
 ([durable execution](./hosted-runtime.md#durable-execution)). Losing it costs nothing
 but the order and the causes: the next derivation finds the same work.
+
+Build progress records: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.
 
 ## Journal
 
@@ -853,6 +863,8 @@ The journal is read as files, never indexed, and every reader bounds what it par
   silent, since a missing generation hides a cause from `jazyk ripple` and a spend from
   the cost report.
 
+Journal: The Graph store keeps a local journal of committed changes, build evidence, and causal history.
+
 ## Garbage collection
 
 Garbage collection has two halves. The sweep is mechanical: deterministic, at every
@@ -912,6 +924,8 @@ Deletion runs the edit paths in reverse: dead prose kills quotes, which kills qu
 facts, which opens `retrace` on the views and instances that referenced them; derived
 data simply recomputes. See [edit paths](./compilation.md#edit-paths).
 
+Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
+
 ### GC goals
 
 The judgment half restructures: decoupling, splitting, combining. The kinds are
@@ -969,6 +983,8 @@ view renders meanwhile with collapse applied to the largest subtrees, marked as 
 the goal derives from the listed members, the store's truth, while the renderer judges
 the members and edges it draws after collapse, so a well-collapsed view can render
 cleanly while the goal stays open.
+
+Structural limits: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps.
 
 ### Per-node bumps
 
@@ -1070,6 +1086,8 @@ thresholds and no goal resolves it, so it is not a row of the table above.
   read-only with `store-busy`, never as a mix of two commits.
 - A store in an in-memory workspace is read and written by one thread, so a reader never
   meets a commit in progress there and a marker in it is always a leftover.
+
+Graph commit protocol: The graph commit protocol stages changesets and publishes them under the store writer lock. It preserves reader consistency and reports conflicts when staged work rebases.
 
 ## Input processing decisions
 

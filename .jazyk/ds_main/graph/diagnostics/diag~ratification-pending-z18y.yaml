@@ -7,6 +7,7 @@ subjects:
 - ent:change-records
 message: ent:change-records is derived and no document states it.
 reasoning: The Graph store uses change records and durable judgments to represent what still needs building. The exact Graph store-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:graph-store, req:graph-change-records-46c3, req:graph-change-records-8j49, req:graph-change-records-cjw1, req:graph-change-records-fmwr, req:graph-change-records-gvke, req:graph-change-records-j009, req:graph-change-records-qyw0, req:graph-change-records-s45s, req:graph-change-records-s76q, req:graph-change-records-sgve, req:graph-change-records-v7bq, req:graph-change-records-vb5q, req:graph-change-records-vkzm, req:graph-change-records-whp9, req:graph-change-records-x7fg, req:graph-change-records-z62y, req:jazyk-folder-graph-decisions-7khj, req:identity-identity-of-derived-0h4d, req:graph-changesets-4j6v)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/graph.md state it? "Change records: The Graph store uses change records and durable judgments to represent what still needs building."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/graph.md /graph-store/what-needs-building/change-records
+  status: applied

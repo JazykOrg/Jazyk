@@ -174,6 +174,8 @@ whose statement set is too contradictory to say what the entity is. A failed goa
 becomes a `goal-failed` [diagnostic](../model/diagnostic.md) on the entity; no review
 derives on it while that is open, and it blocks convergence.
 
+Entity Review: Entity review judges an entity’s supported definition, references, structural facts, and diagnostics once its authored evidence settles.
+
 ## Hints
 
 Computed by the harness and rendered under the goal block:

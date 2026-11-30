@@ -159,7 +159,9 @@ sections:
       behavior outside this profile. The browser retains its existing memory filesystem
       and model bridge. See [the filesystem seam](../frontends/wasm.md#filesystem) and
       [editor protocol](../frontends/protocol.md).
-    hash: 20425fb052cd0c9b
+
+      Hosted Runtime: Jazyk's Hosted Runtime runs native engine requests in isolated workspaces and exposes snapshots, read-only projections, and in-process execution to the hosting service.
+    hash: b5d78c1d1a9fa9e5
   /hosted-runtime/host-records:
     title: Host records
     kind: heading

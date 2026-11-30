@@ -206,6 +206,8 @@ Two replies have consequences the harness owns:
   encodes the pinned value, and the row's verdict says whether the code caught up
   ([the cascade](../../consumers/gen.md#the-cascade)).
 
+Human Answer: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response.
+
 ## On status surfaces
 
 - The verdict counts it: `converged, 2 blocked` or

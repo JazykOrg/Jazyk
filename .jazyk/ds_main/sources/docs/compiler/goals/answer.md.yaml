@@ -282,7 +282,9 @@ sections:
         with the ruling, and the requirement's row is the deliverable's debt; the bound test
         encodes the pinned value, and the row's verdict says whether the code caught up
         ([the cascade](../../consumers/gen.md#the-cascade)).
-    hash: 15adf52927c2aaca
+
+      Human Answer: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response.
+    hash: 407be94b445de472
   /the-answer-goal/tools:
     title: Tools
     kind: heading

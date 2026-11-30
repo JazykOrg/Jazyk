@@ -199,6 +199,8 @@ change reaches exactly the nodes with a justification path through it. The
 Ids are short and readable on purpose. Models copy readable ids into tool calls more
 reliably than opaque tokens.
 
+Graph Identifiers: Graph identifiers define how authored and derived graph records are addressed and how identity survives ordinary edits.
+
 ## Shared fields
 
 - Provenance, in one of the three kinds above. Nothing enters the graph without it.

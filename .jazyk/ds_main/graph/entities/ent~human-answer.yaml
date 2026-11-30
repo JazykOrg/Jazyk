@@ -4,15 +4,7 @@ id: ent:human-answer
 name: Human Answer
 definition: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response.
 parent: ent:compile-goal
-provenance:
-  derived:
-    from:
-    - req:answer-vz8h
-    - req:answer-created-when-m6d3
-    - req:answer-created-when-ry38
-    - req:answer-gate-tm2f
-    - req:answer-reply-eb1k
-    - req:answer-reply-rk5h
-    - req:answer-tools-hbz5
-    - req:answer-what-the-model-sees-8kse
-    reasoning: The Answer chapter distinguishes the human response from the separate handling of a recorded reply. The requirement set identifies the prompt, closure, disposition, and explicit tools under the existing Compile Goal.
+mentions:
+- doc: docs/compiler/goals/answer.md
+  section: /the-answer-goal/the-human-path/reply
+  quote: 'Human Answer: Human Answer records a person’s reply to an eligible diagnostic prompt. The reply closes the blocked goal, and a separate handler may act on the recorded response.'

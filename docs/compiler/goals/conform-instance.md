@@ -131,6 +131,8 @@ marks the goal done with a justification naming what was compared.
 types and documents that do not say which governs. A failed goal becomes a `goal-failed`
 [diagnostic](../model/diagnostic.md) on the instance; it blocks convergence.
 
+Instance Conformance: Instance conformance compares a stated example with its type and records supported repairs or findings about values, attributes, and links.
+
 ## Hints
 
 Computed by the harness and rendered under the goal block:

@@ -160,7 +160,9 @@ sections:
         read-only with `store-busy`, never as a mix of two commits.
       - A store in an in-memory workspace is read and written by one thread, so a reader never
         meets a commit in progress there and a marker in it is always a leftover.
-    hash: 14d6df476de4c3de
+
+      Graph commit protocol: The graph commit protocol stages changesets and publishes them under the store writer lock. It preserves reader consistency and reports conflicts when staged work rebases.
+    hash: d2a57758867a166f
   /graph-store/derived-data:
     title: Derived data
     kind: heading
@@ -311,7 +313,9 @@ sections:
       Deletion runs the edit paths in reverse: dead prose kills quotes, which kills quoted
       facts, which opens `retrace` on the views and instances that referenced them; derived
       data simply recomputes. See [edit paths](./compilation.md#edit-paths).
-    hash: 5ff7a5f81cca27a7
+
+      Sweep: The Graph store runs a deterministic sweep to prune obsolete graph facts and settle affected diagnostics.
+    hash: 0a1fbe5f06b782de
   /graph-store/input-processing-decisions:
     title: Input processing decisions
     kind: heading
@@ -437,7 +441,9 @@ sections:
         ([writes and unreadable files](#writes-and-unreadable-files)), but it is never
         silent, since a missing generation hides a cause from `jazyk ripple` and a spend from
         the cost report.
-    hash: 029d8b54ce123382
+
+      Journal: The Graph store keeps a local journal of committed changes, build evidence, and causal history.
+    hash: 17fc5db46184861e
   /graph-store/journal/code-block-1:
     title: yaml
     kind: code-block
@@ -595,7 +601,9 @@ sections:
       the goal derives from the listed members, the store's truth, while the renderer judges
       the members and edges it draws after collapse, so a well-collapsed view can render
       cleanly while the goal stays open.
-    hash: e81134bc56258511
+
+      Structural limits: The graph store counts authored graph structures against the structural limit registry, records crossings and preserves per-node bumps.
+    hash: 55eaf8bdecd5cfe7
   /graph-store/mutations:
     title: Mutations
     kind: heading
@@ -709,7 +717,9 @@ sections:
       - `bump_limit` sets `limits.<limit>` on one entity or view to a value, recorded with
         decree provenance in the journal. See
         [per-node bumps](#per-node-bumps).
-    hash: 7df2e33fa1bfd034
+
+      Graph mutations: The Graph store applies graph mutations to stable authored identities, their provenance, and references.
+    hash: 963ff4a970a5f9fd
   /graph-store/obsolete-requirement-fields:
     title: Obsolete requirement fields
     kind: heading
@@ -955,7 +965,9 @@ sections:
       - Relationships and state machines are rebuilt under `derived/graph/`.
         Missing derived files are recomputed from current facts. Views remain authored
         files under `graph/views/`; a query expands only an existing view.
-    hash: cd72848279626585
+
+      Graph store format: The graph store format defines the committed node and source files, their stable identities and encoding, and how compatible versions open or migrate.
+    hash: ada1f58f5dac1399
   /graph-store/storage-layout/node-files/code-block-1:
     title: ''
     kind: code-block
@@ -1187,7 +1199,9 @@ sections:
       Every other kind's gate is on its page under `goals/`; `mark_goal_done` is validated
       against the kind's gate and a false claim is rejected with the gate named
       ([resolving, failing, parking](./sessions.md#resolving-failing-parking)).
-    hash: 0f6b2cefbf0a4886
+
+      Validation gates: The Graph store checks graph mutations and goal outcomes at staging and commit through validation gates.
+    hash: 751cb665423d9bb3
   /graph-store/validation-gates/code-block-1:
     title: ''
     kind: code-block
@@ -1257,7 +1271,9 @@ sections:
       deploy resumes where it stopped, and the host purges it when the build ends
       ([durable execution](./hosted-runtime.md#durable-execution)). Losing it costs nothing
       but the order and the causes: the next derivation finds the same work.
-    hash: 3c0e5a96ec0baca8
+
+      Build progress records: Build progress records retain generation, run status, costs and active work across overlapping builds and resume.
+    hash: 0364817cc74a4bfd
   /graph-store/what-needs-building/change-records:
     title: Change records
     kind: heading
@@ -1342,7 +1358,9 @@ sections:
       Decisions on the survivor remain valid when both endpoint statements still
       match. A decision on the absorbed requirement is never retargeted to the
       survivor. The resulting pair needs its own judgment if eligible.
-    hash: 400d4c50f0b2c56d
+
+      Change records: The Graph store uses change records and durable judgments to represent what still needs building.
+    hash: 93913d7c620b0537
   /graph-store/what-needs-building/change-records/code-block-1:
     title: yaml
     kind: code-block

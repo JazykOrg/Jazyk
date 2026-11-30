@@ -1,0 +1,38 @@
+id: req:diagrams-the-emitters-843b
+entity: ent:renderer
+files:
+- bootstrap/src/render/flow.rs
+test:
+  kind: programmatic
+  label: activity_emitter_branches_on_shared_transitions
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::activity_emitter_branches_on_shared_transitions
+  run: cargo test --locked --lib render::tests::emitters::activity_emitter_branches_on_shared_transitions -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-vgqt:
+    test:
+      kind: programmatic
+      label: activity_emitter_branches_on_shared_transitions
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::activity_emitter_branches_on_shared_transitions
+      run: cargo test --locked --lib render::tests::emitters::activity_emitter_branches_on_shared_transitions -- --exact
+      cwd: bootstrap
+    criterion_hash: cff5d7097d1e34fd
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:56Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::activity_emitter_branches_on_shared_transitions -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no su…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: d383e55ded3c176e
+  test: d1b7dd0a84eac885
+  files: 6661eba4bda074a6
+verdict: pass
+lastRun: 2026-11-30T17:26:56Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::activity_emitter_branches_on_shared_transitions -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no su…'
+evidenceOrigin:
+  kind: engine-observed

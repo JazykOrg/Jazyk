@@ -1,0 +1,39 @@
+id: req:diagrams-the-emitters-fzf2
+entity: ent:renderer
+files:
+- bootstrap/src/render/structural.rs
+- bootstrap/src/render/text.rs
+test:
+  kind: programmatic
+  label: object_emitter_names_types_and_values
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::object_emitter_names_types_and_values
+  run: cargo test --locked --lib render::tests::emitters::object_emitter_names_types_and_values -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-cynq:
+    test:
+      kind: programmatic
+      label: object_emitter_names_types_and_values
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::object_emitter_names_types_and_values
+      run: cargo test --locked --lib render::tests::emitters::object_emitter_names_types_and_values -- --exact
+      cwd: bootstrap
+    criterion_hash: 0fe073e711bfcac7
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:56Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::object_emitter_names_types_and_values -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), …'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 92523811781a38d7
+  test: d1b7dd0a84eac885
+  files: f6a00aa650083831
+verdict: pass
+lastRun: 2026-11-30T17:26:56Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::object_emitter_names_types_and_values -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), …'
+evidenceOrigin:
+  kind: engine-observed

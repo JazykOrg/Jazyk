@@ -1,0 +1,39 @@
+id: req:diagrams-the-emitters-s2qk
+entity: ent:renderer
+files:
+- bootstrap/src/render/structural.rs
+- bootstrap/src/render/text.rs
+test:
+  kind: programmatic
+  label: package_emitter_nests_classes_and_never_emits_an_empty_body
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::package_emitter_nests_classes_and_never_emits_an_empty_body
+  run: cargo test --locked --lib render::tests::emitters::package_emitter_nests_classes_and_never_emits_an_empty_body -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-4rt8:
+    test:
+      kind: programmatic
+      label: package_emitter_nests_classes_and_never_emits_an_empty_body
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::package_emitter_nests_classes_and_never_emits_an_empty_body
+      run: cargo test --locked --lib render::tests::emitters::package_emitter_nests_classes_and_never_emits_an_empty_body -- --exact
+      cwd: bootstrap
+    criterion_hash: 1d8bd3723009ed0c
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:58Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::package_emitter_nests_classes_and_never_emits_an_empty_body -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.d…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 5a4c682f8b82be73
+  test: d1b7dd0a84eac885
+  files: f6a00aa650083831
+verdict: pass
+lastRun: 2026-11-30T17:26:58Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::package_emitter_nests_classes_and_never_emits_an_empty_body -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.d…'
+evidenceOrigin:
+  kind: engine-observed

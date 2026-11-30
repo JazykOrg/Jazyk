@@ -1,0 +1,39 @@
+id: req:diagrams-output-layout-eref
+entity: ent:renderer
+files:
+- bootstrap/src/layout.rs
+- bootstrap/src/render.rs
+test:
+  kind: programmatic
+  label: render_all_writes_paths_and_skips_unchanged
+  artifact: bootstrap/src/render/tests/output.rs
+  name: render::tests::output::render_all_writes_paths_and_skips_unchanged
+  run: cargo test --locked --lib render::tests::output::render_all_writes_paths_and_skips_unchanged -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-output-layout-56h4:
+    test:
+      kind: programmatic
+      label: render_all_writes_paths_and_skips_unchanged
+      artifact: bootstrap/src/render/tests/output.rs
+      name: render::tests::output::render_all_writes_paths_and_skips_unchanged
+      run: cargo test --locked --lib render::tests::output::render_all_writes_paths_and_skips_unchanged -- --exact
+      cwd: bootstrap
+    criterion_hash: 73d4110d432781d6
+    test_hash: 3b21dacc3698c587
+    verdict: pass
+    last_run: 2026-11-30T17:26:53Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::output::render_all_writes_paths_and_skips_unchanged -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such fil…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 193c591240b888ce
+  test: 3b21dacc3698c587
+  files: 4661327caa85b5db
+verdict: pass
+lastRun: 2026-11-30T17:26:53Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::output::render_all_writes_paths_and_skips_unchanged -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such fil…'
+evidenceOrigin:
+  kind: engine-observed

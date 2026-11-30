@@ -1,0 +1,38 @@
+id: req:diagrams-the-emitters-37kz
+entity: ent:renderer
+files:
+- bootstrap/src/render/flow.rs
+test:
+  kind: programmatic
+  label: timing_emitter_marks_the_measure
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::timing_emitter_marks_the_measure
+  run: cargo test --locked --lib render::tests::emitters::timing_emitter_marks_the_measure -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-v2tv:
+    test:
+      kind: programmatic
+      label: timing_emitter_marks_the_measure
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::timing_emitter_marks_the_measure
+      run: cargo test --locked --lib render::tests::emitters::timing_emitter_marks_the_measure -- --exact
+      cwd: bootstrap
+    criterion_hash: 97ecbf21af87e920
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:55Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::timing_emitter_marks_the_measure -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 8d8abd36d22f0f0e
+  test: d1b7dd0a84eac885
+  files: 6661eba4bda074a6
+verdict: pass
+lastRun: 2026-11-30T17:26:55Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::timing_emitter_marks_the_measure -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

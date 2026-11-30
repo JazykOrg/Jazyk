@@ -1,0 +1,37 @@
+id: req:document-sets-matching-and-file-ezvy
+entity: ent:document-set
+files: []
+test:
+  kind: programmatic
+  label: rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim
+  artifact: bootstrap/src/document_sets.rs
+  name: document_sets::tests::rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim
+  run: cargo test --locked --lib document_sets::tests::rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim -- --exact
+  cwd: bootstrap
+tests:
+  crit:document-sets-matching-and-file-q642:
+    test:
+      kind: programmatic
+      label: rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim
+      artifact: bootstrap/src/document_sets.rs
+      name: document_sets::tests::rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim
+      run: cargo test --locked --lib document_sets::tests::rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim -- --exact
+      cwd: bootstrap
+    criterion_hash: 0270d28443737984
+    test_hash: 5043b0a3c2c2e68a
+    verdict: pass
+    last_run: 2026-11-30T17:26:48Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib document_sets::tests::rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/.…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 78f5c70f1025cca2
+  test: 5043b0a3c2c2e68a
+  files: 30406ea523c53def
+verdict: pass
+lastRun: 2026-11-30T17:26:48Z
+exitCode: 0
+evidence: 'cargo test --locked --lib document_sets::tests::rechecking_an_unchanged_source_selection_resolves_another_sets_document_claim -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/.…'
+evidenceOrigin:
+  kind: engine-observed

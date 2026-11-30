@@ -1,0 +1,38 @@
+id: req:compiler-the-serving-1v5a
+entity: ent:mcp-server
+files:
+- bootstrap/src/tools/claims.rs
+test:
+  kind: programmatic
+  label: mark_goal_done_rejects_an_essay_and_a_false_claim
+  artifact: bootstrap/src/tools/tests/claims.rs
+  name: tools::tests::claims::mark_goal_done_rejects_an_essay_and_a_false_claim
+  run: cargo test --locked --lib tools::tests::claims::mark_goal_done_rejects_an_essay_and_a_false_claim -- --exact
+  cwd: bootstrap
+tests:
+  crit:compiler-the-serving-1pvf:
+    test:
+      kind: programmatic
+      label: mark_goal_done_rejects_an_essay_and_a_false_claim
+      artifact: bootstrap/src/tools/tests/claims.rs
+      name: tools::tests::claims::mark_goal_done_rejects_an_essay_and_a_false_claim
+      run: cargo test --locked --lib tools::tests::claims::mark_goal_done_rejects_an_essay_and_a_false_claim -- --exact
+      cwd: bootstrap
+    criterion_hash: 95c1f1b9fe12bae7
+    test_hash: 014d23f6823b91e5
+    verdict: pass
+    last_run: 2026-11-30T17:26:50Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib tools::tests::claims::mark_goal_done_rejects_an_essay_and_a_false_claim -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: a8b301e3939e96fb
+  test: 014d23f6823b91e5
+  files: 54357754db4a8747
+verdict: pass
+lastRun: 2026-11-30T17:26:50Z
+exitCode: 0
+evidence: 'cargo test --locked --lib tools::tests::claims::mark_goal_done_rejects_an_essay_and_a_false_claim -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no suc…'
+evidenceOrigin:
+  kind: engine-observed

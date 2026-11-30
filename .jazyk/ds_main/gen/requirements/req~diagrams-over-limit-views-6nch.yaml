@@ -1,0 +1,40 @@
+id: req:diagrams-over-limit-views-6nch
+entity: ent:renderer
+files:
+- bootstrap/src/render/flow.rs
+- bootstrap/src/render/scene.rs
+- bootstrap/src/render/structural.rs
+test:
+  kind: programmatic
+  label: over_limit_views_auto_collapse_or_mark_every_member
+  artifact: bootstrap/src/render/tests/scene.rs
+  name: render::tests::scene::over_limit_views_auto_collapse_or_mark_every_member
+  run: cargo test --locked --lib render::tests::scene::over_limit_views_auto_collapse_or_mark_every_member -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-over-limit-views-37ma:
+    test:
+      kind: programmatic
+      label: over_limit_views_auto_collapse_or_mark_every_member
+      artifact: bootstrap/src/render/tests/scene.rs
+      name: render::tests::scene::over_limit_views_auto_collapse_or_mark_every_member
+      run: cargo test --locked --lib render::tests::scene::over_limit_views_auto_collapse_or_mark_every_member -- --exact
+      cwd: bootstrap
+    criterion_hash: f44fe17b59366e0e
+    test_hash: 0b901f6cc3bf3298
+    verdict: pass
+    last_run: 2026-11-30T17:26:54Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::scene::over_limit_views_auto_collapse_or_mark_every_member -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 86dfe23b6f98114d
+  test: 0b901f6cc3bf3298
+  files: da968677b458a6c4
+verdict: pass
+lastRun: 2026-11-30T17:26:54Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::scene::over_limit_views_auto_collapse_or_mark_every_member -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no s…'
+evidenceOrigin:
+  kind: engine-observed

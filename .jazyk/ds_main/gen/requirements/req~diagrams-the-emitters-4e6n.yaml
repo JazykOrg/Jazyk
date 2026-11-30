@@ -1,0 +1,39 @@
+id: req:diagrams-the-emitters-4e6n
+entity: ent:renderer
+files:
+- bootstrap/src/render/structural.rs
+- bootstrap/src/render/text.rs
+test:
+  kind: programmatic
+  label: class_emitter_matches_the_showcase
+  artifact: bootstrap/src/render/tests/emitters.rs
+  name: render::tests::emitters::class_emitter_matches_the_showcase
+  run: cargo test --locked --lib render::tests::emitters::class_emitter_matches_the_showcase -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-the-emitters-jrw2:
+    test:
+      kind: programmatic
+      label: class_emitter_matches_the_showcase
+      artifact: bootstrap/src/render/tests/emitters.rs
+      name: render::tests::emitters::class_emitter_matches_the_showcase
+      run: cargo test --locked --lib render::tests::emitters::class_emitter_matches_the_showcase -- --exact
+      cwd: bootstrap
+    criterion_hash: dacfe0f706799f16
+    test_hash: d1b7dd0a84eac885
+    verdict: pass
+    last_run: 2026-11-30T17:26:55Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::emitters::class_emitter_matches_the_showcase -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 4b4639a5270e9012
+  test: d1b7dd0a84eac885
+  files: f6a00aa650083831
+verdict: pass
+lastRun: 2026-11-30T17:26:55Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::emitters::class_emitter_matches_the_showcase -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

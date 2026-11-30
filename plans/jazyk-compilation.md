@@ -4272,3 +4272,9 @@ Fixed the Answer journal contract in signed source `f48bd69c4`. The first reply 
 Reapproved generation after the final architecture checkpoint and added ten bindings for Compile Goal, composite rendering and human Answer journaling. All ten targeted tests passed. The final integrated source changed files carried by twelve previous bindings, so rerun the complete recorded programmatic set before publication.
 
 Reran all 67 recorded programmatic binding rows against the final integrated source. All passed and read back as engine-observed, with no failing, runner-failed, or stale row. The ledger has 3,551 requirements with no binding. Anchor Relocation has no outstanding Bind, Generate, or Verify work. The signed publication checkpoint includes the recompiled graph and portable binding evidence. The approved master push publishes the three public site schemas through the existing site workflow.
+
+### Master publication and later evidence
+
+Merged and pushed signed master `7100d710c`. The push carried the compiled graph, all curated view definitions, validated native fixes and the three public schema updates. GitHub did not start the automatic site workflow. Dispatched the approved deployment on the exact master revision, watched run `46473678421` succeed, and compared all three served schema files byte for byte with the deployment revision.
+
+Recorded and reran 29 further bindings in Document Set, MCP Server and Renderer. All 29 passed and were read back as engine-observed. The ledger now verifies 96 of 3,618 requirements. The remaining 3,522 lack ledger rows. The scope audit also identified an older MCP release sentence that wrongly requires the whole project to be idle. The running-build test and the control-plane contract establish the narrower serving-local guard.

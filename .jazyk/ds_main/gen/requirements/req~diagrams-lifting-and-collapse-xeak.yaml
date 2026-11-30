@@ -1,0 +1,40 @@
+id: req:diagrams-lifting-and-collapse-xeak
+entity: ent:renderer
+files:
+- bootstrap/src/render/scene.rs
+- bootstrap/src/render/structural.rs
+- bootstrap/src/render/text.rs
+test:
+  kind: programmatic
+  label: lifting_and_collapse_aggregate_hidden_edges
+  artifact: bootstrap/src/render/tests/scene.rs
+  name: render::tests::scene::lifting_and_collapse_aggregate_hidden_edges
+  run: cargo test --locked --lib render::tests::scene::lifting_and_collapse_aggregate_hidden_edges -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-lifting-and-collapse-y178:
+    test:
+      kind: programmatic
+      label: lifting_and_collapse_aggregate_hidden_edges
+      artifact: bootstrap/src/render/tests/scene.rs
+      name: render::tests::scene::lifting_and_collapse_aggregate_hidden_edges
+      run: cargo test --locked --lib render::tests::scene::lifting_and_collapse_aggregate_hidden_edges -- --exact
+      cwd: bootstrap
+    criterion_hash: c94b8e3e529e1ddf
+    test_hash: 0b901f6cc3bf3298
+    verdict: pass
+    last_run: 2026-11-30T17:26:52Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib render::tests::scene::lifting_and_collapse_aggregate_hidden_edges -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 3060efe555136446
+  test: 0b901f6cc3bf3298
+  files: 237dae97809e575e
+verdict: pass
+lastRun: 2026-11-30T17:26:52Z
+exitCode: 0
+evidence: 'cargo test --locked --lib render::tests::scene::lifting_and_collapse_aggregate_hidden_edges -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file…'
+evidenceOrigin:
+  kind: engine-observed

@@ -1,0 +1,39 @@
+id: req:mcp-the-work-loop-5yqz
+entity: ent:mcp-server
+files:
+- bootstrap/src/mcp/dispatch.rs
+- bootstrap/src/verify/status.rs
+test:
+  kind: programmatic
+  label: filtered_verification_lists_status_rows_without_an_open_verify_goal
+  artifact: bootstrap/src/mcp/tests/graph_edits.rs
+  name: mcp::tests::graph_edits::filtered_verification_lists_status_rows_without_an_open_verify_goal
+  run: cargo test --locked --lib mcp::tests::graph_edits::filtered_verification_lists_status_rows_without_an_open_verify_goal -- --exact
+  cwd: bootstrap
+tests:
+  crit:mcp-the-work-loop-vaa9:
+    test:
+      kind: programmatic
+      label: filtered_verification_lists_status_rows_without_an_open_verify_goal
+      artifact: bootstrap/src/mcp/tests/graph_edits.rs
+      name: mcp::tests::graph_edits::filtered_verification_lists_status_rows_without_an_open_verify_goal
+      run: cargo test --locked --lib mcp::tests::graph_edits::filtered_verification_lists_status_rows_without_an_open_verify_goal -- --exact
+      cwd: bootstrap
+    criterion_hash: 786eaa651bd2b7e7
+    test_hash: e58502aa0e318f4b
+    verdict: pass
+    last_run: 2026-11-30T17:26:52Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib mcp::tests::graph_edits::filtered_verification_lists_status_rows_without_an_open_verify_goal -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/l…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 276b20bd8fc53b1b
+  test: e58502aa0e318f4b
+  files: a79a22c5c3470429
+verdict: pass
+lastRun: 2026-11-30T17:26:52Z
+exitCode: 0
+evidence: 'cargo test --locked --lib mcp::tests::graph_edits::filtered_verification_lists_status_rows_without_an_open_verify_goal -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/l…'
+evidenceOrigin:
+  kind: engine-observed

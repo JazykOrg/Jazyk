@@ -1,0 +1,40 @@
+id: req:diagrams-output-layout-76xm
+entity: ent:renderer
+files:
+- bootstrap/src/docsgen.rs
+- bootstrap/src/docsgen/documents.rs
+- bootstrap/src/docsgen/links.rs
+test:
+  kind: programmatic
+  label: showcase_page_embeds_images_and_cross_links
+  artifact: bootstrap/src/docsgen/tests.rs
+  name: docsgen::tests::showcase_page_embeds_images_and_cross_links
+  run: cargo test --locked --lib docsgen::tests::showcase_page_embeds_images_and_cross_links -- --exact
+  cwd: bootstrap
+tests:
+  crit:diagrams-output-layout-77nd:
+    test:
+      kind: programmatic
+      label: showcase_page_embeds_images_and_cross_links
+      artifact: bootstrap/src/docsgen/tests.rs
+      name: docsgen::tests::showcase_page_embeds_images_and_cross_links
+      run: cargo test --locked --lib docsgen::tests::showcase_page_embeds_images_and_cross_links -- --exact
+      cwd: bootstrap
+    criterion_hash: f1fe1c6a1271d562
+    test_hash: 6f927ca732579aff
+    verdict: pass
+    last_run: 2026-11-30T17:26:53Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib docsgen::tests::showcase_page_embeds_images_and_cross_links -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 267f5c7d036a5bde
+  test: 6f927ca732579aff
+  files: 456e459170df2861
+verdict: pass
+lastRun: 2026-11-30T17:26:53Z
+exitCode: 0
+evidence: 'cargo test --locked --lib docsgen::tests::showcase_page_embeds_images_and_cross_links -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

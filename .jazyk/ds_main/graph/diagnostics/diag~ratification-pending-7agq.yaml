@@ -7,6 +7,7 @@ subjects:
 - ent:replays
 message: ent:replays is derived and no document states it.
 reasoning: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-replays-1bdq, req:replays-r894, req:replays-replay-format-45cz, req:replays-replay-format-4bvq, req:replays-replay-format-amex, req:replays-replay-format-wzz5, req:replays-running-replays-1873, req:replays-running-replays-4wdy, req:replays-where-replays-come-from-bs8s, req:replays-where-replays-come-from-er4c, req:replays-where-replays-come-from-qps3)
+lifecycle: resolved
 prompt:
   question: 'Should docs/benchmark/replays.md state it? "Replays: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/benchmark/replays.md /replays/replay-format
+  status: applied

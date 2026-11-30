@@ -4,20 +4,7 @@ id: ent:anchor-relocation
 name: Anchor relocation
 definition: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.
 parent: ent:reconciler
-provenance:
-  derived:
-    from:
-    - ent:reconciler
-    - req:alignment-anchor-relocation-4zdg
-    - req:alignment-anchor-relocation-9ddy
-    - req:alignment-anchor-relocation-mk90
-    - req:alignment-the-place-anchors-goal-2qgg
-    - req:alignment-the-place-anchors-goal-8m0s
-    - req:alignment-the-place-anchors-goal-bpm3
-    - req:alignment-the-place-anchors-goal-k7vg
-    - req:alignment-what-applies-and-what-173b
-    - req:alignment-what-applies-and-what-97k2
-    - req:alignment-what-applies-and-what-t6gh
-    - req:alignment-what-applies-and-what-vxab
-    - req:alignment-what-applies-and-what-w395
-    reasoning: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/compiler/alignment.md
+  section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
+  quote: 'Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.'

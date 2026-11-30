@@ -7,6 +7,7 @@ subjects:
 - ent:control-plane
 message: ent:control-plane is derived and no document states it.
 reasoning: The Control Plane owns policy, workflow modes, release validation and release supersession from the Modes and releases section of control-plane.md. The execution and scheduling machinery keeps its own duties. (from ent:jazyk, req:control-plane-modes-and-releases-6m99, req:control-plane-modes-and-releases-8e68, req:control-plane-modes-and-releases-b547, req:control-plane-modes-and-releases-f14h, req:control-plane-modes-and-releases-gkfy, req:control-plane-modes-and-releases-khbv, req:control-plane-modes-and-releases-mhwz, req:control-plane-modes-and-releases-pb0m, req:control-plane-modes-and-releases-s2wk, req:control-plane-modes-and-releases-v0w3, req:control-plane-modes-and-releases-wyxg, req:control-plane-ykga)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/control-plane.md state it? "Control Plane: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/control-plane.md /control-plane/modes-and-releases
+  status: applied

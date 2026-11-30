@@ -109,3 +109,5 @@ Run the deterministic synthetic checks locally.
 ```sh
 python3 -B scripts/benchmark/pair-ranking.test.py
 ```
+
+Offline pair ranking evaluation: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels.

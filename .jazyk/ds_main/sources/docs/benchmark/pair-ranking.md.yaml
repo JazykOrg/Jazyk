@@ -53,7 +53,9 @@ sections:
       ```sh
       python3 -B scripts/benchmark/pair-ranking.test.py
       ```
-    hash: 4f6950945719e27b
+
+      Offline pair ranking evaluation: Offline pair ranking evaluation compares review ordering and budgets on a frozen set of candidate pairs and supplied labels.
+    hash: e8408407ff569dc1
   /offline-pair-ranking-evaluation/compare-review-budgets/code-block-1:
     title: sh
     kind: code-block

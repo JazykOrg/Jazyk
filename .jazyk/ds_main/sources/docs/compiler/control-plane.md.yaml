@@ -213,7 +213,9 @@ sections:
       "awaiting release" instead of prompting the agent to begin. Blocked goals count in the
       [verdict](./compilation.md#convergence) as `blocked` and never hold a
       [cone](./reconciler.md#cones).
-    hash: f6a8a38bb5a5a570
+
+      Control Plane: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active.
+    hash: 2cb5d277861fbc0b
   /control-plane/persisted-open-work:
     title: Persisted open work
     kind: heading
@@ -234,7 +236,9 @@ sections:
       for explicit adoption or discard. Adoption changes the owner epoch atomically and
       records both identities. Active foreign work cannot be discarded. Resume requires
       the current owner's receipt. Discovery never refreshes expiry.
-    hash: 33d8a099dca44388
+
+      Persisted Open Work: Persisted Open Work keeps staged graph changes under a stable work ID and restores them only under their fenced owner.
+    hash: f5167ccb7d30df59
   /control-plane/workers-and-open-work:
     title: Workers and open work
     kind: heading

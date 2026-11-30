@@ -73,7 +73,9 @@ sections:
       batches several calls into one round, so `par_rounds` undercounts what honest
       sequential MCP calls need. The checks, the scores, and the verdicts are the same code
       path, so an agent's grade sits in the same table as an endpoint's.
-    hash: 36c85e3aa7365c8a
+
+      Agent-run benchmarks: Agent-run benchmarks expose isolated case sessions to external agents through the benchmark MCP tools.
+    hash: a7d7de5d4309ebb6
   /benchmark/deferred-cases:
     title: Deferred cases
     kind: heading
@@ -257,7 +259,9 @@ sections:
       Unmeasured codecs are omitted from the entry, and a run where both codecs are
       unmeasured does not touch the file. A dead endpoint never overwrites a real grade.
       See [report](#report).
-    hash: d3f9389c7d5fc3bc
+
+      Benchmark result retention: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison.
+    hash: 8b82872495586d67
   /benchmark/offline-pair-ranking:
     title: Offline pair ranking
     kind: heading
@@ -339,7 +343,9 @@ sections:
       answering prose, and a codec that scored high an hour earlier collapses to aborts. A
       collapsed grade beside a recent healthy one is endpoint trouble first, model second;
       rerun before concluding. The scorecard keeps history for exactly this comparison.
-    hash: 06b55e034bccb7b6
+
+      Benchmark report metrics: Benchmark report metrics summarize case evidence as case and tier scores, capability verdicts, throughput and efficiency.
+    hash: 768e019af08d6dd9
   /benchmark/results-file:
     title: Results file
     kind: heading
@@ -417,7 +423,9 @@ sections:
         session finishes with `done`. The model's reason is the fail line. Its checks are
         skipped and count as failed, as on an abort. Every fixture is resolvable by design,
         so a failure claim measures the model, not the fixture.
-    hash: aeb09fee1cadcad9
+
+      Benchmark sandbox execution: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates.
+    hash: cceec237f023d2f2
   /benchmark/snippets-from-a-real-project:
     title: Snippets from a real project
     kind: heading

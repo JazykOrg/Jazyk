@@ -71,7 +71,9 @@ sections:
       assert:
         - entityAbsent: {namePattern: "^Chapter 1$"}
       ```
-    hash: 1399faa62284e8de
+
+      Replays: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request.
+    hash: 3f02212cd3eb1602
   /replays/replay-format/code-block-1:
     title: yaml
     kind: code-block

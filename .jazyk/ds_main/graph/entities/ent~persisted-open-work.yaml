@@ -4,14 +4,7 @@ id: ent:persisted-open-work
 name: Persisted Open Work
 definition: Persisted Open Work keeps staged graph changes under a stable work ID and restores them only under their fenced owner.
 parent: ent:control-plane
-provenance:
-  derived:
-    from:
-    - ent:jazyk
-    - req:control-plane-persisted-open-5a2h
-    - req:control-plane-persisted-open-5z65
-    - req:control-plane-persisted-open-7smg
-    - req:control-plane-persisted-open-mz8p
-    - req:control-plane-workers-and-open-4a76
-    - req:control-plane-workers-and-open-meag
-    reasoning: The Persisted open work section of control-plane.md defines stable changesets, exact ownership, private recovery and durable disposal. Its worker and open-work entries describe the same receipt state exposed through the Control Plane.
+mentions:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/persisted-open-work
+  quote: 'Persisted Open Work: Persisted Open Work keeps staged graph changes under a stable work ID and restores them only under their fenced owner.'

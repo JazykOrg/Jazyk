@@ -7,6 +7,7 @@ subjects:
 - ent:deterministic-grading
 message: ent:deterministic-grading is derived and no document states it.
 reasoning: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-deterministic-grading-eax6, req:benchmark-deterministic-grading-pcbb, req:cases-checks-a3me, req:cases-checks-behw, req:cases-checks-cj69, req:cases-checks-ff2g, req:cases-checks-qtfb, req:cases-checks-w2nq, req:cases-checks-z7a1, req:benchmark-deferred-cases-z59f)
+lifecycle: resolved
 prompt:
   question: 'Should docs/benchmark/cases.md state it? "Deterministic grading: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/benchmark/cases.md /cases/checks
+  status: applied

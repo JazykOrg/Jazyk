@@ -18,7 +18,9 @@ sections:
       point. The [reconciler](./reconciler.md) computes what is stale and orders the work;
       this file describes what a build does with it, from dirty set to verdict. The
       [control plane](./control-plane.md) decides whether anyone may act on the work at all.
-    hash: e45a3498f86337d9
+
+      The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement.
+    hash: 306eb16c976fe17b
   /compilation/a-build:
     title: A build
     kind: heading
@@ -221,7 +223,9 @@ sections:
       staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy
       `uncovered-section` markers, including those for sections still awaiting processing.
       Unfinished work files no diagnostic: it is open work, and the verdict counts it.
-    hash: 769641d5c7df88f7
+
+      Deterministic Checks: Deterministic checks inspect reflected sources, the graph and relevant ledger evidence and report findings before the build verdict.
+    hash: fe08464be389f4c0
   /compilation/compile-and-garbage-collection:
     title: Compile and garbage collection
     kind: heading
@@ -340,7 +344,9 @@ sections:
       ```
       shape: 3 / 9 / 31 / 118 nodes per depth; fan-out 2-9: 14, 10-15: 2, over 15: 0
       ```
-    hash: 82ef61ea73d9f9a2
+
+      Build Verdict: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved.
+    hash: e298b57bbb26362e
   /compilation/convergence/code-block-1:
     title: ''
     kind: code-block
@@ -378,7 +384,9 @@ sections:
       deterministic signal: the body says `shall`, uses obligation verbs (supports, manages,
       handles, provides, requires, allows, stores, can be performed, is responsible), or
       holds definition-list bullets (`` - `name` - description ``).
-    hash: 797cef685341cfdb
+
+      Section Coverage: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation.
+    hash: c6c385f640732a58
   /compilation/edit-paths:
     title: Edit paths
     kind: heading

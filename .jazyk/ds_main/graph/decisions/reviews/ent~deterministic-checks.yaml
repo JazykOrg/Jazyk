@@ -1,4 +1,4 @@
 # Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/review.json
 id: ent:deterministic-checks
-facts: db49cca72172c1c8
+facts: 0f3ec817ee2b2c4d

@@ -87,6 +87,8 @@ Cases exist for twelve goal kinds: the four the landing graded first
   A case with `steps` is a replay: `jazyk benchmark` skips it and `jazyk replay` runs
   it.
 
+Benchmark case format: The benchmark case format declares named fixtures, goals, assertions and case selectors.
+
 ## Checks
 
 Every check is one object with one key. An entity is named by id or by exact name or
@@ -200,6 +202,8 @@ point), which no test the model writes grades:
   match `excludePattern` when one is given, is within bounds. `max: 1` over the
   modules that are not tests says the deliverable has one entry point and no duplicate
   of it. See [gen-node](./cases/gen-node.md).
+
+Deterministic grading: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes.
 
 ## Execution
 

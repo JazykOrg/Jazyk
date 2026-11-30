@@ -211,7 +211,9 @@ sections:
       On an older checkout, local pending proposals remain readable and enter the
       canonical record on the next save. If two Git branches change that record
       incompatibly, the merge reports a conflict.
-    hash: 2d0a00a432c4e03d
+
+      Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.
+    hash: bd874ff6d0ea3885
   /alignment/the-place-anchors-goal:
     title: The place-anchors goal
     kind: heading

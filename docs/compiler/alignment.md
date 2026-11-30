@@ -149,6 +149,8 @@ On an older checkout, local pending proposals remain readable and enter the
 canonical record on the next save. If two Git branches change that record
 incompatibly, the merge reports a conflict.
 
+Anchor relocation: The Reconciler uses anchor relocation and placement to preserve the sources of facts when sections move or change.
+
 ## The place-anchors goal
 
 One `place-anchors` goal per document holding proposals. The model sees each anchor's

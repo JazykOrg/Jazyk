@@ -4,18 +4,7 @@ id: ent:benchmark-report-metrics
 name: Benchmark report metrics
 definition: Benchmark report metrics summarize case evidence as case and tier scores, capability verdicts, throughput and efficiency.
 parent: ent:benchmark
-provenance:
-  derived:
-    from:
-    - ent:benchmark
-    - req:benchmark-report-6knh
-    - req:benchmark-report-7mpy
-    - req:benchmark-report-8zs6
-    - req:benchmark-report-ecyy
-    - req:benchmark-report-mf58
-    - req:benchmark-report-mwz7
-    - req:benchmark-report-r7nc
-    - req:benchmark-report-tc2y
-    - req:benchmark-report-vxtg
-    - req:benchmark-report-yt6q
-    reasoning: Benchmark report metrics summarize case evidence as case and tier scores, capability verdicts, throughput and efficiency. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/benchmark/benchmark.md
+  section: /benchmark/report
+  quote: 'Benchmark report metrics: Benchmark report metrics summarize case evidence as case and tier scores, capability verdicts, throughput and efficiency.'

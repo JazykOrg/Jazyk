@@ -7,6 +7,7 @@ subjects:
 - ent:decision-only-checkpoint
 message: ent:decision-only-checkpoint is derived and no document states it.
 reasoning: The decision-only checkpoint benchmark compares local binaries on copied snapshots with the same audited verdicts and measures their checkpoint work without inference. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:decision-only-checkpoint-7vgt, req:decision-only-checkpoint-prepare-1beg, req:decision-only-checkpoint-prepare-c17j, req:decision-only-checkpoint-prepare-e1v2, req:decision-only-checkpoint-prepare-gkg3, req:decision-only-checkpoint-run-the-8ff1, req:decision-only-checkpoint-run-the-p3bp, req:decision-only-checkpoint-run-the-qacy, req:decision-only-checkpoint-what-4pse, req:decision-only-checkpoint-what-6kcy, req:decision-only-checkpoint-what-j973, req:decision-only-checkpoint-what-ntf7, req:decision-only-checkpoint-what-vjma, req:decision-only-checkpoint-what-wsvj)
+lifecycle: resolved
 prompt:
   question: 'Should docs/benchmark/decision-only-checkpoint.md state it? "Decision-only checkpoint benchmark: The decision-only checkpoint benchmark compares local binaries on copied snapshots with the same audited verdicts and measures their checkpoint work without inference."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/benchmark/decision-only-checkpoint.md /decision-only-checkpoint-benchmark/what-each-trial-measures
+  status: applied

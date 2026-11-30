@@ -103,3 +103,5 @@ round-trip timings if trace overhead matters.
 
 Run the lightweight tests with `python3 -B scripts/benchmark-review-checkpoint.test.py`.
 The tests exercise the runner against local stdio test doubles.
+
+Decision-only checkpoint benchmark: The decision-only checkpoint benchmark compares local binaries on copied snapshots with the same audited verdicts and measures their checkpoint work without inference.

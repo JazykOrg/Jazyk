@@ -7,6 +7,7 @@ subjects:
 - ent:persisted-open-work
 message: ent:persisted-open-work is derived and no document states it.
 reasoning: The Persisted open work section of control-plane.md defines stable changesets, exact ownership, private recovery and durable disposal. Its worker and open-work entries describe the same receipt state exposed through the Control Plane. (from ent:jazyk, req:control-plane-persisted-open-5a2h, req:control-plane-persisted-open-5z65, req:control-plane-persisted-open-7smg, req:control-plane-persisted-open-mz8p, req:control-plane-workers-and-open-4a76, req:control-plane-workers-and-open-meag)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/control-plane.md state it? "Persisted Open Work: Persisted Open Work keeps staged graph changes under a stable work ID and restores them only under their fenced owner."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/control-plane.md /control-plane/persisted-open-work
+  status: applied

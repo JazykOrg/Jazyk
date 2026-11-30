@@ -65,6 +65,8 @@ field. See [cases](./cases.md#case-format).
   skipped and count as failed, as on an abort. Every fixture is resolvable by design,
   so a failure claim measures the model, not the fixture.
 
+Benchmark sandbox execution: Benchmark sandbox execution seeds an isolated project and runs the selected goal with the normal build contract and gates.
+
 ## Replays
 
 A [replay](./replays.md) is a case whose tool calls are scripted: it grades the
@@ -172,6 +174,8 @@ answering prose, and a codec that scored high an hour earlier collapses to abort
 collapsed grade beside a recent healthy one is endpoint trouble first, model second;
 rerun before concluding. The scorecard keeps history for exactly this comparison.
 
+Benchmark report metrics: Benchmark report metrics summarize case evidence as case and tier scores, capability verdicts, throughput and efficiency.
+
 ## Results file
 
 A measured embedded benchmark run writes `<set-id>/benchmark/results.yaml` in the log directory.
@@ -239,6 +243,8 @@ batches several calls into one round, so `par_rounds` undercounts what honest
 sequential MCP calls need. The checks, the scores, and the verdicts are the same code
 path, so an agent's grade sits in the same table as an endpoint's.
 
+Agent-run benchmarks: Agent-run benchmarks expose isolated case sessions to external agents through the benchmark MCP tools.
+
 ## Machine-wide history
 
 A measured, unfiltered embedded benchmark or an MCP agent report appends one entry
@@ -261,6 +267,8 @@ models and codecs.
 Unmeasured codecs are omitted from the entry, and a run where both codecs are
 unmeasured does not touch the file. A dead endpoint never overwrites a real grade.
 See [report](#report).
+
+Benchmark result retention: Benchmark result retention records measured results in run-local reports and machine-wide history and preserves the case definitions needed for comparison.
 
 ## Graded skills
 

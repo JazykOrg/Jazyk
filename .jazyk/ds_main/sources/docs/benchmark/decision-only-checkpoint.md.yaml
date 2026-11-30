@@ -157,7 +157,9 @@ sections:
 
       Run the lightweight tests with `python3 -B scripts/benchmark-review-checkpoint.test.py`.
       The tests exercise the runner against local stdio test doubles.
-    hash: ab32b4b97c178ded
+
+      Decision-only checkpoint benchmark: The decision-only checkpoint benchmark compares local binaries on copied snapshots with the same audited verdicts and measures their checkpoint work without inference.
+    hash: 6bf56407dd336e51
 coverage:
   /decision-only-checkpoint-benchmark:
     state: covered

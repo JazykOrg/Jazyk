@@ -7,6 +7,7 @@ subjects:
 - req:x-qjmb
 message: req:x-qjmb is derived and no document states it.
 reasoning: Compiler and Compilation describe build as the compiler lifecycle on one document set. Ratify in docs/compiler/compilation.md#/compilation. (from ent:compiler, ent:build, req:compiler-3jfp, req:compilation-cb3z)
+lifecycle: resolved
 prompt:
   question: Should docs/compiler/compilation.md state it? "The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement."
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/compilation.md /compilation
+  status: applied

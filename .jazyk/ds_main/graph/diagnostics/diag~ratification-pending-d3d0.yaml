@@ -7,6 +7,7 @@ subjects:
 - ent:agent-run-benchmarks
 message: ent:agent-run-benchmarks is derived and no document states it.
 reasoning: Agent-run benchmarks expose isolated case sessions to external agents through the benchmark MCP tools. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:benchmark, req:benchmark-agent-run-benchmarks-0edn, req:benchmark-agent-run-benchmarks-1wh9, req:benchmark-agent-run-benchmarks-21vp, req:benchmark-agent-run-benchmarks-859p, req:benchmark-agent-run-benchmarks-egkb, req:benchmark-agent-run-benchmarks-m7xa, req:benchmark-agent-run-benchmarks-n9az, req:benchmark-agent-run-benchmarks-w33j, req:benchmark-agent-run-benchmarks-x12c, req:benchmark-agent-run-benchmarks-x33h, req:benchmark-runs-32hn)
+lifecycle: resolved
 prompt:
   question: 'Should docs/benchmark/benchmark.md state it? "Agent-run benchmarks: Agent-run benchmarks expose isolated case sessions to external agents through the benchmark MCP tools."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/benchmark/benchmark.md /benchmark/agent-run-benchmarks
+  status: applied

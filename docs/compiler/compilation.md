@@ -11,6 +11,8 @@ point. The [reconciler](./reconciler.md) computes what is stale and orders the w
 this file describes what a build does with it, from dirty set to verdict. The
 [control plane](./control-plane.md) decides whether anyone may act on the work at all.
 
+The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement.
+
 ## A build
 
 ```
@@ -335,6 +337,8 @@ staying wedged. [The sweep](./graph.md#the-sweep) also resolves legacy
 `uncovered-section` markers, including those for sections still awaiting processing.
 Unfinished work files no diagnostic: it is open work, and the verdict counts it.
 
+Deterministic Checks: Deterministic checks inspect reflected sources, the graph and relevant ledger evidence and report findings before the build verdict.
+
 ## Convergence
 
 The build runs deterministic checks before deriving its verdict. The checks record
@@ -399,6 +403,8 @@ or a flat list, before anyone opens a diagram. E.g.:
 shape: 3 / 9 / 31 / 118 nodes per depth; fan-out 2-9: 14, 10-15: 2, over 15: 0
 ```
 
+Build Verdict: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved.
+
 ## Coverage
 
 Every section carries a coverage state in the store, except a `code-block` section,
@@ -420,6 +426,8 @@ still looks normative (`suspicious-non-normative`). "Looks normative" is a cheap
 deterministic signal: the body says `shall`, uses obligation verbs (supports, manages,
 handles, provides, requires, allows, stores, can be performed, is responsible), or
 holds definition-list bullets (`` - `name` - description ``).
+
+Section Coverage: Section coverage records which source bodies are reflected in the graph and identifies those that still need reconciliation.
 
 ## Incremental builds
 

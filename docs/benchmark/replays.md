@@ -78,6 +78,8 @@ assert:
   - entityAbsent: {namePattern: "^Chapter 1$"}
 ```
 
+Replays: Benchmark replays reproduce harness behavior from fixtures and scripted tool interactions without a model request.
+
 ## Running replays
 
 `jazyk replay <file|dir>...` runs every replay in the named files and directories and

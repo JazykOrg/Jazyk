@@ -10,11 +10,7 @@ edges:
 - a: ent:compiler
   b: ent:build
   type: composition
-provenance:
-  derived:
-    from:
-    - ent:compiler
-    - ent:build
-    - req:compiler-3jfp
-    - req:compilation-cb3z
-    reasoning: Compiler and Compilation describe build as the compiler lifecycle on one document set. Ratify in docs/compiler/compilation.md#/compilation.
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation
+  quote: The compiler runs builds that reconcile a document set and bring its graph, diagrams, deliverables and tests into agreement.

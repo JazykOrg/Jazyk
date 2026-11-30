@@ -4,18 +4,7 @@ id: ent:benchmark-case-format
 name: Benchmark case format
 definition: The benchmark case format declares named fixtures, goals, assertions and case selectors.
 parent: ent:benchmark
-provenance:
-  derived:
-    from:
-    - ent:benchmark
-    - req:benchmark-deferred-cases-zzz5
-    - req:benchmark-graded-skills-egwd
-    - req:cases-4p7n
-    - req:cases-ancr
-    - req:cases-case-format-a590
-    - req:cases-case-format-k95c
-    - req:cases-case-format-qpse
-    - req:cases-case-format-qvrd
-    - req:cases-case-format-zhzp
-    - req:cases-index-0s71
-    reasoning: The benchmark case format declares named fixtures, goals, assertions and case selectors. The exact Benchmark-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/benchmark/cases.md
+  section: /cases/case-format
+  quote: 'Benchmark case format: The benchmark case format declares named fixtures, goals, assertions and case selectors.'

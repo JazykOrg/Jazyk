@@ -100,7 +100,9 @@ sections:
       - `steps` (replays only): the scripted calls of a [replay](./replays.md#replay-format).
         A case with `steps` is a replay: `jazyk benchmark` skips it and `jazyk replay` runs
         it.
-    hash: e7eeb094519e57bf
+
+      Benchmark case format: The benchmark case format declares named fixtures, goals, assertions and case selectors.
+    hash: 45fe0ed37456a33d
   /cases/checks:
     title: Checks
     kind: heading
@@ -220,7 +222,9 @@ sections:
         match `excludePattern` when one is given, is within bounds. `max: 1` over the
         modules that are not tests says the deliverable has one entry point and no duplicate
         of it. See [gen-node](./cases/gen-node.md).
-    hash: 0aa5d72f74949f88
+
+      Deterministic grading: Deterministic grading evaluates observed sandbox evidence against the case assertions after the session finishes.
+    hash: dcaa3cbfeac18ff8
   /cases/execution:
     title: Execution
     kind: heading

@@ -4,21 +4,7 @@ id: ent:build-verdict
 name: Build Verdict
 definition: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved.
 parent: ent:build
-provenance:
-  derived:
-    from:
-    - ent:build
-    - req:compilation-a-build-hksd
-    - req:compilation-checks-g16e
-    - req:compilation-convergence-0j77
-    - req:compilation-convergence-38jy
-    - req:compilation-convergence-b800
-    - req:compilation-convergence-c6tp
-    - req:compilation-convergence-c7yx
-    - req:compilation-convergence-e471
-    - req:compilation-convergence-ppx6
-    - req:compilation-convergence-texd
-    - req:compilation-convergence-way4
-    - req:compiler-build-lifecycle-3brj
-    - req:compiler-pk3j
-    reasoning: This is the documented responsibility in docs/compiler/compilation.md. The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved. Move only the exact listed Build-led statements, preserving all other existing roles.
+mentions:
+- doc: docs/compiler/compilation.md
+  section: /compilation/convergence
+  quote: 'Build Verdict: The build verdict records convergence or incompleteness, distinguishes mandatory work from blocked and optional work, and reports whether the result was saved.'

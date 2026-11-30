@@ -104,6 +104,8 @@ with the release that would lift it, `begin_goals` refuses a blocked goal with a
 [verdict](./compilation.md#convergence) as `blocked` and never hold a
 [cone](./reconciler.md#cones).
 
+Control Plane: The Control Plane records workflow policy and releases and tells engine workers and frontends what work is authorized and active.
+
 ## Workers and open work
 
 Nothing claims work. Any number of workers (the internal loop, an MCP agent, a chat
@@ -204,3 +206,5 @@ when execution detaches. Expired records remain inspectable, unlocked and availa
 for explicit adoption or discard. Adoption changes the owner epoch atomically and
 records both identities. Active foreign work cannot be discarded. Resume requires
 the current owner's receipt. Discovery never refreshes expiry.
+
+Persisted Open Work: Persisted Open Work keeps staged graph changes under a stable work ID and restores them only under their fenced owner.

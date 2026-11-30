@@ -1,0 +1,40 @@
+id: req:reconciler-open-work-visibility-few7
+entity: ent:reconciler
+files:
+- bootstrap/src/board/answer.rs
+- bootstrap/src/board/derivation.rs
+- bootstrap/src/open_work.rs
+test:
+  kind: programmatic
+  label: durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner
+  artifact: bootstrap/src/mcp/tests/lifecycle.rs
+  name: mcp::tests::lifecycle::durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner
+  run: cargo test --locked --lib mcp::tests::lifecycle::durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-open-work-visibility-3zqj:
+    test:
+      kind: programmatic
+      label: durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner
+      artifact: bootstrap/src/mcp/tests/lifecycle.rs
+      name: mcp::tests::lifecycle::durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner
+      run: cargo test --locked --lib mcp::tests::lifecycle::durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner -- --exact
+      cwd: bootstrap
+    criterion_hash: c5d10e06c005f9fe
+    test_hash: 53fa34fb75c58fd3
+    verdict: pass
+    last_run: 2026-11-30T18:24:38Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib mcp::tests::lifecycle::durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/..…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 5e82793fe6c4e62c
+  test: 53fa34fb75c58fd3
+  files: 8ffbd64d4103de59
+verdict: pass
+lastRun: 2026-11-30T18:24:38Z
+exitCode: 0
+evidence: 'cargo test --locked --lib mcp::tests::lifecycle::durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/..…'
+evidenceOrigin:
+  kind: engine-observed

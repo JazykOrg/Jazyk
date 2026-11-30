@@ -1,0 +1,40 @@
+id: req:graph-derived-data-16pb
+entity: ent:graph-store
+files:
+- bootstrap/src/derive/views.rs
+- bootstrap/src/store/apply.rs
+- bootstrap/src/store/v5.rs
+test:
+  kind: programmatic
+  label: views_curate_delete_and_bump
+  artifact: bootstrap/src/store/tests/mutations.rs
+  name: store::tests::mutations::views_curate_delete_and_bump
+  run: cargo test --locked --lib store::tests::mutations::views_curate_delete_and_bump -- --exact
+  cwd: bootstrap
+tests:
+  crit:graph-derived-data-5syz:
+    test:
+      kind: programmatic
+      label: views_curate_delete_and_bump
+      artifact: bootstrap/src/store/tests/mutations.rs
+      name: store::tests::mutations::views_curate_delete_and_bump
+      run: cargo test --locked --lib store::tests::mutations::views_curate_delete_and_bump -- --exact
+      cwd: bootstrap
+    criterion_hash: fa7d170873cf1039
+    test_hash: 6e8532445e421b02
+    verdict: pass
+    last_run: 2026-11-30T18:05:27Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::views_curate_delete_and_bump -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: b3ce14cb1e6be374
+  test: 6e8532445e421b02
+  files: 1722fe68888b5ae9
+verdict: pass
+lastRun: 2026-11-30T18:05:27Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::views_curate_delete_and_bump -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

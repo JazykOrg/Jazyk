@@ -1,0 +1,37 @@
+id: req:reconciler-escalation-0n5z
+entity: ent:reconciler
+files: []
+test:
+  kind: programmatic
+  label: registry_has_eight_rows_with_soft_below_hard
+  artifact: bootstrap/src/limits.rs
+  name: limits::tests::registry_has_eight_rows_with_soft_below_hard
+  run: cargo test --locked --lib limits::tests::registry_has_eight_rows_with_soft_below_hard -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-escalation-b2nn:
+    test:
+      kind: programmatic
+      label: registry_has_eight_rows_with_soft_below_hard
+      artifact: bootstrap/src/limits.rs
+      name: limits::tests::registry_has_eight_rows_with_soft_below_hard
+      run: cargo test --locked --lib limits::tests::registry_has_eight_rows_with_soft_below_hard -- --exact
+      cwd: bootstrap
+    criterion_hash: 5e4e9163777b7bcd
+    test_hash: 65a80af666a3dfe2
+    verdict: pass
+    last_run: 2026-11-30T18:11:48Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib limits::tests::registry_has_eight_rows_with_soft_below_hard -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 915bb40d0c0ed0ed
+  test: 65a80af666a3dfe2
+  files: 30406ea523c53def
+verdict: pass
+lastRun: 2026-11-30T18:11:48Z
+exitCode: 0
+evidence: 'cargo test --locked --lib limits::tests::registry_has_eight_rows_with_soft_below_hard -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

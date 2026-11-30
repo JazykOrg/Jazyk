@@ -1,0 +1,39 @@
+id: req:reconciler-fan-out-smc6
+entity: ent:reconciler
+files:
+- bootstrap/src/goals/abstract_entity.rs
+- bootstrap/src/goals/fan_out.rs
+test:
+  kind: programmatic
+  label: fan_out_derivation_at_a_node_and_at_the_scope_root
+  artifact: bootstrap/src/goals/tests/abstract_entity.rs
+  name: goals::tests::abstract_entity::fan_out_derivation_at_a_node_and_at_the_scope_root
+  run: cargo test --locked --lib goals::tests::abstract_entity::fan_out_derivation_at_a_node_and_at_the_scope_root -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-fan-out-zyna:
+    test:
+      kind: programmatic
+      label: fan_out_derivation_at_a_node_and_at_the_scope_root
+      artifact: bootstrap/src/goals/tests/abstract_entity.rs
+      name: goals::tests::abstract_entity::fan_out_derivation_at_a_node_and_at_the_scope_root
+      run: cargo test --locked --lib goals::tests::abstract_entity::fan_out_derivation_at_a_node_and_at_the_scope_root -- --exact
+      cwd: bootstrap
+    criterion_hash: b436255b3dc2279b
+    test_hash: 62cdb4298020962c
+    verdict: pass
+    last_run: 2026-11-30T18:11:49Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib goals::tests::abstract_entity::fan_out_derivation_at_a_node_and_at_the_scope_root -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyli…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: fd1c773189d9f0a7
+  test: 62cdb4298020962c
+  files: d18c7cd5d02838d7
+verdict: pass
+lastRun: 2026-11-30T18:11:49Z
+exitCode: 0
+evidence: 'cargo test --locked --lib goals::tests::abstract_entity::fan_out_derivation_at_a_node_and_at_the_scope_root -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dyli…'
+evidenceOrigin:
+  kind: engine-observed

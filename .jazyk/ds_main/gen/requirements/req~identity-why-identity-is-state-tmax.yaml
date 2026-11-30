@@ -1,0 +1,39 @@
+id: req:identity-why-identity-is-state-tmax
+entity: ent:graph-store
+files:
+- bootstrap/src/store/apply.rs
+- bootstrap/src/store/neighbors.rs
+test:
+  kind: programmatic
+  label: same_sentence_subsumed_statement_refreshes_in_place
+  artifact: bootstrap/src/store/tests/mutations.rs
+  name: store::tests::mutations::same_sentence_subsumed_statement_refreshes_in_place
+  run: cargo test --locked --lib store::tests::mutations::same_sentence_subsumed_statement_refreshes_in_place -- --exact
+  cwd: bootstrap
+tests:
+  crit:identity-why-identity-is-state-zkez:
+    test:
+      kind: programmatic
+      label: same_sentence_subsumed_statement_refreshes_in_place
+      artifact: bootstrap/src/store/tests/mutations.rs
+      name: store::tests::mutations::same_sentence_subsumed_statement_refreshes_in_place
+      run: cargo test --locked --lib store::tests::mutations::same_sentence_subsumed_statement_refreshes_in_place -- --exact
+      cwd: bootstrap
+    criterion_hash: 58721b1fdc9b52f3
+    test_hash: 6e8532445e421b02
+    verdict: pass
+    last_run: 2026-11-30T18:05:28Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::mutations::same_sentence_subsumed_statement_refreshes_in_place -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (n…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 26e7a1664d666c1a
+  test: 6e8532445e421b02
+  files: 37dfcef95cc1ab49
+verdict: pass
+lastRun: 2026-11-30T18:05:28Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::mutations::same_sentence_subsumed_statement_refreshes_in_place -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (n…'
+evidenceOrigin:
+  kind: engine-observed

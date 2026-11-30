@@ -1,0 +1,41 @@
+id: req:jazyk-folder-derived-set-files-m15t
+entity: ent:graph-store
+files:
+- bootstrap/src/derive.rs
+- bootstrap/src/store/apply.rs
+- bootstrap/src/store/files.rs
+- bootstrap/src/store/v5.rs
+test:
+  kind: programmatic
+  label: a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+  artifact: bootstrap/src/store/tests/files.rs
+  name: store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+  run: cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact
+  cwd: bootstrap
+tests:
+  crit:jazyk-folder-derived-set-files-6f90:
+    test:
+      kind: programmatic
+      label: a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+      artifact: bootstrap/src/store/tests/files.rs
+      name: store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+      run: cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact
+      cwd: bootstrap
+    criterion_hash: 511ec8e74c2740b7
+    test_hash: a3000a3b105ffa89
+    verdict: pass
+    last_run: 2026-11-30T18:05:28Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../l…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 5ef36b0c2f209009
+  test: a3000a3b105ffa89
+  files: d3a06894324a6831
+verdict: pass
+lastRun: 2026-11-30T18:05:28Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../l…'
+evidenceOrigin:
+  kind: engine-observed

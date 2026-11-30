@@ -959,7 +959,10 @@ Explicit source or human diagram obligations cannot be suppressed heuristically.
 
 ## Open work visibility
 
-Board `openBy` derives from live persisted work and carries its stable work ID and
-owner identity. It never hides goals or changes readiness. Expired work remains
-available through open-work discovery. Staging overlap creates no review goal.
+Board `openBy` lists worker identifiers for open work. Active persisted batches
+have separate `openWork` summaries with durable work IDs and public owner
+metadata. A foreign batch leaves its goal visible and ready whenever the
+usual prerequisites hold. A serving labels its own open goal `you` and points
+the caller to completion. Expired work remains available through open-work
+discovery. Staging overlap creates no review goal.
 Normal dirtiness and goal derivation follow actual committed changes.

@@ -1,0 +1,40 @@
+id: req:compiler-the-control-plane-aaks
+entity: ent:build
+files:
+- bootstrap/src/mcp/lifecycle.rs
+- bootstrap/src/store/apply.rs
+- bootstrap/src/tools/session.rs
+test:
+  kind: programmatic
+  label: two_servings_overlap_warn_and_both_commit_with_recorded_overwrite
+  artifact: bootstrap/src/mcp/tests/lifecycle.rs
+  name: mcp::tests::lifecycle::two_servings_overlap_warn_and_both_commit_with_recorded_overwrite
+  run: cargo test --locked --lib mcp::tests::lifecycle::two_servings_overlap_warn_and_both_commit_with_recorded_overwrite -- --exact
+  cwd: bootstrap
+tests:
+  crit:compiler-the-control-plane-zcbj:
+    test:
+      kind: programmatic
+      label: two_servings_overlap_warn_and_both_commit_with_recorded_overwrite
+      artifact: bootstrap/src/mcp/tests/lifecycle.rs
+      name: mcp::tests::lifecycle::two_servings_overlap_warn_and_both_commit_with_recorded_overwrite
+      run: cargo test --locked --lib mcp::tests::lifecycle::two_servings_overlap_warn_and_both_commit_with_recorded_overwrite -- --exact
+      cwd: bootstrap
+    criterion_hash: 2af5998f8dadf94f
+    test_hash: 53fa34fb75c58fd3
+    verdict: pass
+    last_run: 2026-11-30T18:24:37Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib mcp::tests::lifecycle::two_servings_overlap_warn_and_both_commit_with_recorded_overwrite -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLL…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 6acadacd3ac434a7
+  test: 53fa34fb75c58fd3
+  files: f1b825aa9bf8f43b
+verdict: pass
+lastRun: 2026-11-30T18:24:37Z
+exitCode: 0
+evidence: 'cargo test --locked --lib mcp::tests::lifecycle::two_servings_overlap_warn_and_both_commit_with_recorded_overwrite -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLL…'
+evidenceOrigin:
+  kind: engine-observed

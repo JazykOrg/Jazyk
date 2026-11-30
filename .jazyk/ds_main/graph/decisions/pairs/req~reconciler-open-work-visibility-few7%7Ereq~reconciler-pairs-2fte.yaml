@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:reconciler-open-work-visibility-few7~req:reconciler-pairs-2fte
-verdict: consistent
-statements:
-  req:reconciler-open-work-visibility-few7: 8bc571ffadb5cd00
-  req:reconciler-pairs-2fte: 978ca286ea63957a

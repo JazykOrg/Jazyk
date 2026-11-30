@@ -1,0 +1,39 @@
+id: req:reconciler-pairs-ffsz
+entity: ent:requirement-pairs
+files:
+- bootstrap/src/store/files.rs
+- bootstrap/src/store/neighbors.rs
+test:
+  kind: programmatic
+  label: snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners
+  artifact: bootstrap/src/store/tests/neighbors.rs
+  name: store::tests::neighbors::snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners
+  run: cargo test --locked --lib store::tests::neighbors::snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners -- --exact
+  cwd: bootstrap
+tests:
+  crit:reconciler-pairs-29b6:
+    test:
+      kind: programmatic
+      label: snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners
+      artifact: bootstrap/src/store/tests/neighbors.rs
+      name: store::tests::neighbors::snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners
+      run: cargo test --locked --lib store::tests::neighbors::snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners -- --exact
+      cwd: bootstrap
+    criterion_hash: a662b750d773acac
+    test_hash: 8e4f71fec4ee31bd
+    verdict: pass
+    last_run: 2026-11-30T18:05:30Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::neighbors::snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/li…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 2f323053dc3b422c
+  test: 8e4f71fec4ee31bd
+  files: f8aa35214a593ff5
+verdict: pass
+lastRun: 2026-11-30T18:05:30Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::neighbors::snapshot_pair_neighbors_preserve_ranks_and_include_sticky_partners -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/li…'
+evidenceOrigin:
+  kind: engine-observed

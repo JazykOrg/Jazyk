@@ -5,7 +5,7 @@
 // Mirrors docs/compiler/model/diagnostic.md#answers and
 // docs/frontends/acp.md#answer-sessions.
 
-use crate::model::{DiagnosticAnswer, Provenance, SourceRef, Transition};
+use crate::model::{DiagnosticAnswer, Provenance, Resolved, SourceRef, Transition};
 use crate::project::Project;
 use crate::store::{Commit, Op, ProseEdit, Store, WriteEdit};
 use crate::tools::{ToolSession, WorkScope};
@@ -84,6 +84,19 @@ pub fn answer(
                 .map(|o| o.label.clone())
         })
         .unwrap_or_default();
+    let mut resolved = Vec::new();
+    if crate::goals::Answer::is_live(&store, &rid) {
+        let justification = if choice.is_some() {
+            label.as_str()
+        } else {
+            text.lines().next().unwrap_or_default()
+        };
+        resolved.push(Resolved {
+            goal: crate::goals::goal_id("answer", &rid),
+            justification: justification.to_string(),
+            ..Default::default()
+        });
+    }
     drop(store);
 
     if let Some(e) = edit {
@@ -234,6 +247,7 @@ pub fn answer(
         // puts the prose back and records no answer.
         let commit = Commit {
             all_or_nothing: !ratify || subjects.len() > 1,
+            resolved,
             ..Commit::store(kind)
         };
         s.dual_write(&project.root, &prose, ops, &commit, write)
@@ -303,7 +317,10 @@ pub fn answer(
                 error: None,
             },
         }],
-        &Commit::store("answer"),
+        &Commit {
+            resolved,
+            ..Commit::store("answer")
+        },
     );
     if !report.skipped.is_empty() {
         return Err(report.skipped.join("; "));
@@ -1139,6 +1156,7 @@ mod tests {
             .has_change(crate::store::CHANGE_PROVENANCE_PENDING, "req:pay-1"));
         let entry = journal_kind(&out, before + 1);
         assert_eq!(entry.kind, "ratify");
+        assert!(entry.resolved_goals.is_empty());
         assert!(entry.mutations.iter().any(|m| m["op"] == "edit_doc_prose"));
         assert!(entry
             .mutations
@@ -1156,6 +1174,7 @@ mod tests {
         let (project, out, did) = seed_decree("ratify-instructions");
         let path = project.root.join("docs/pay.md");
         let before = crate::vfs::read_to_string(&path).unwrap();
+        let generation = Store::load(&out).status.generation;
         let instruction =
             "This is already stated, instead just link the existing text to this criterion";
         let v = answer(&project, &out, &did, Reply::Text(instruction.into()), None).unwrap();
@@ -1168,6 +1187,7 @@ mod tests {
         assert_eq!(d.answer.as_ref().unwrap().status, "handling");
         assert_eq!(d.answer.as_ref().unwrap().text, instruction);
         assert!(handling_prompt(&out, &did).unwrap().contains(instruction));
+        assert!(journal_kind(&out, generation + 1).resolved_goals.is_empty());
         crate::vfs::remove_dir_all(&project.root).ok();
     }
 
@@ -1408,10 +1428,22 @@ mod tests {
             }],
             &session(),
         );
+        let before = s.status.generation;
         drop(s);
 
         let v = answer(&project, &out, &id, Reply::Choice(0), None).unwrap();
         assert_eq!(v["status"], "applied");
+        let entry = journal_kind(&out, before + 1);
+        assert_eq!(entry.kind, "answer");
+        assert!(entry.batch.is_empty());
+        assert_eq!(
+            entry.resolved_goals,
+            [Resolved {
+                goal: crate::goals::goal_id("answer", &id),
+                justification: "21 days".into(),
+                ..Default::default()
+            }]
+        );
         let text = crate::vfs::read_to_string(dir.join("docs/pay.md")).unwrap();
         assert!(text.contains("within 21 days"), "file rewritten: {}", text);
         let s = Store::load(&out);
@@ -1444,6 +1476,124 @@ mod tests {
         // A second answer is refused: the decision is final.
         assert!(answer(&project, &out, &id, Reply::Text("again".into()), None).is_err());
         crate::vfs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn first_handler_answer_journals_only_the_live_goal() {
+        use crate::goals::{Answer, GoalKind};
+        use crate::model::{Diagnostic, DiagnosticPrompt, PromptOption};
+
+        let (project, out, _) = seed_decree("answer-journal");
+        let file_question = |rule: &str, triage: Option<&str>| {
+            let mut s = Store::load(&out);
+            let report = s.apply(
+                vec![Op::ReportDiagnostic {
+                    id: String::new(),
+                    diagnostic: Diagnostic {
+                        goal: None,
+                        rule: rule.into(),
+                        severity: "warning".into(),
+                        subjects: vec!["req:pay-1".into()],
+                        message: "Choose how to handle the payment deadline.".into(),
+                        reasoning: None,
+                        lifecycle: "open".into(),
+                        triage: triage.map(String::from),
+                        prompt: Some(DiagnosticPrompt {
+                            question: "How should the deadline work?".into(),
+                            options: vec![PromptOption {
+                                label: "Keep the existing deadline".into(),
+                                edit: None,
+                                answer: Some("Retain 30 days in the requirements.".into()),
+                            }],
+                            freeform: true,
+                        }),
+                        answer: None,
+                        created: None,
+                        updated: None,
+                    },
+                }],
+                &session(),
+            );
+            assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+            s.graph
+                .diagnostics
+                .iter()
+                .find(|(_, d)| d.rule == rule)
+                .unwrap()
+                .0
+                .clone()
+        };
+        for (rule, triage, response, justification) in [
+            (
+                "decision",
+                None,
+                Reply::Choice(0),
+                Some("Keep the existing deadline"),
+            ),
+            (
+                "ambiguity",
+                None,
+                Reply::Text("Use 30 days.\nExplain the choice here.".into()),
+                Some("Use 30 days."),
+            ),
+            ("contradiction", Some("suppressed"), Reply::Choice(0), None),
+        ] {
+            let id = file_question(rule, triage);
+            let goal = crate::goals::goal_id("answer", &id);
+            let s = Store::load(&out);
+            let gen = crate::gen::GenSettings::resolve(&project);
+            assert_eq!(
+                Answer.derive_goals(&s, &gen).iter().any(|g| g.id == goal),
+                justification.is_some()
+            );
+            let answered = answer(&project, &out, &id, response, None).unwrap();
+            assert_eq!(answered["status"], "handling");
+            let entry = journal_kind(&out, s.status.generation + 1);
+            assert_eq!(entry.kind, "answer");
+            assert!(entry.batch.is_empty());
+            let expected: Vec<_> = justification
+                .map(|text| Resolved {
+                    goal: goal.clone(),
+                    justification: text.into(),
+                    ..Default::default()
+                })
+                .into_iter()
+                .collect();
+            assert_eq!(entry.resolved_goals, expected);
+            let s = Store::load(&out);
+            assert!(!Answer.derive_goals(&s, &gen).iter().any(|g| g.id == goal));
+            if rule == "decision" {
+                assert_eq!(answered["reply"], "Retain 30 days in the requirements.");
+                record_outcome(&out, &id, &Err("handler refused".into()));
+                assert!(journal_kind(&out, s.status.generation + 1)
+                    .resolved_goals
+                    .is_empty());
+                let before_retry = Store::load(&out).status.generation;
+                assert_eq!(
+                    answer(&project, &out, &id, Reply::Choice(0), None).unwrap()["status"],
+                    "handling"
+                );
+                assert!(journal_kind(&out, before_retry + 1)
+                    .resolved_goals
+                    .is_empty());
+            }
+        }
+
+        let id = file_question("lint", None);
+        let mut s = Store::load(&out);
+        let before = s.status.generation;
+        let report = s.apply(
+            vec![Op::ResolveDiagnostic {
+                id: id.clone(),
+                reason: "The condition lapsed.".into(),
+            }],
+            &session(),
+        );
+        assert!(report.skipped.is_empty(), "{:?}", report.skipped);
+        assert!(journal_kind(&out, before + 1).resolved_goals.is_empty());
+        assert!(answer(&project, &out, &id, Reply::Choice(0), None).is_err());
+        assert_eq!(Store::load(&out).status.generation, s.status.generation);
+        crate::vfs::remove_dir_all(&project.root).ok();
     }
 
     // The same phrase in an earlier section must not catch the edit: the search is

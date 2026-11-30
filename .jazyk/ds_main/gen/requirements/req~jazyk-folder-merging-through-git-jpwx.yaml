@@ -1,0 +1,39 @@
+id: req:jazyk-folder-merging-through-git-jpwx
+entity: ent:graph-store
+files:
+- bootstrap/src/store/apply.rs
+- bootstrap/src/store/files.rs
+test:
+  kind: programmatic
+  label: a_newer_store_stays_byte_identical_and_read_only
+  artifact: bootstrap/src/store/tests/files.rs
+  name: store::tests::files::a_newer_store_stays_byte_identical_and_read_only
+  run: cargo test --locked --lib store::tests::files::a_newer_store_stays_byte_identical_and_read_only -- --exact
+  cwd: bootstrap
+tests:
+  crit:jazyk-folder-merging-through-git-6kw6:
+    test:
+      kind: programmatic
+      label: a_newer_store_stays_byte_identical_and_read_only
+      artifact: bootstrap/src/store/tests/files.rs
+      name: store::tests::files::a_newer_store_stays_byte_identical_and_read_only
+      run: cargo test --locked --lib store::tests::files::a_newer_store_stays_byte_identical_and_read_only -- --exact
+      cwd: bootstrap
+    criterion_hash: 4df18859bf0c84f1
+    test_hash: a3000a3b105ffa89
+    verdict: pass
+    last_run: 2026-11-30T18:05:29Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::files::a_newer_store_stays_byte_identical_and_read_only -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such …'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: ce23f398f82741c6
+  test: a3000a3b105ffa89
+  files: 938a68e7e0295ba7
+verdict: pass
+lastRun: 2026-11-30T18:05:29Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::files::a_newer_store_stays_byte_identical_and_read_only -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such …'
+evidenceOrigin:
+  kind: engine-observed

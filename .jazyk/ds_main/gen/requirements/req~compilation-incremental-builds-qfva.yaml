@@ -1,0 +1,39 @@
+id: req:compilation-incremental-builds-qfva
+entity: ent:build
+files:
+- bootstrap/src/board.rs
+- bootstrap/src/reconcile/build_loop.rs
+test:
+  kind: programmatic
+  label: a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model
+  artifact: bootstrap/src/reconcile/e2e.rs
+  name: reconcile::e2e::a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model
+  run: cargo test --locked --lib reconcile::e2e::a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-incremental-builds-00qv:
+    test:
+      kind: programmatic
+      label: a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model
+      artifact: bootstrap/src/reconcile/e2e.rs
+      name: reconcile::e2e::a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model
+      run: cargo test --locked --lib reconcile::e2e::a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model -- --exact
+      cwd: bootstrap
+    criterion_hash: 074ee4c2e5eea853
+    test_hash: 82811a9f58624fd1
+    verdict: pass
+    last_run: 2026-11-30T18:05:21Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib reconcile::e2e::a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' …'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 03187037ba49efee
+  test: 82811a9f58624fd1
+  files: 7d22e7ed5792173c
+verdict: pass
+lastRun: 2026-11-30T18:05:21Z
+exitCode: 0
+evidence: 'cargo test --locked --lib reconcile::e2e::a_rebuild_of_a_converged_f1_derives_nothing_and_calls_no_model -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' …'
+evidenceOrigin:
+  kind: engine-observed

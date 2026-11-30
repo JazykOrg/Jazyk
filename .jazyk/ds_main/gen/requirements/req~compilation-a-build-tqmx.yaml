@@ -1,0 +1,39 @@
+id: req:compilation-a-build-tqmx
+entity: ent:build
+files:
+- bootstrap/src/store/apply.rs
+- bootstrap/src/store/files.rs
+test:
+  kind: programmatic
+  label: e2e_gc_runs_the_gc_burst_through_the_gates_and_converges
+  artifact: bootstrap/src/reconcile/e2e.rs
+  name: reconcile::e2e::e2e_gc_runs_the_gc_burst_through_the_gates_and_converges
+  run: cargo test --locked --lib reconcile::e2e::e2e_gc_runs_the_gc_burst_through_the_gates_and_converges -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-a-build-8vkc:
+    test:
+      kind: programmatic
+      label: e2e_gc_runs_the_gc_burst_through_the_gates_and_converges
+      artifact: bootstrap/src/reconcile/e2e.rs
+      name: reconcile::e2e::e2e_gc_runs_the_gc_burst_through_the_gates_and_converges
+      run: cargo test --locked --lib reconcile::e2e::e2e_gc_runs_the_gc_burst_through_the_gates_and_converges -- --exact
+      cwd: bootstrap
+    criterion_hash: 0c923c286e0faa04
+    test_hash: 82811a9f58624fd1
+    verdict: pass
+    last_run: 2026-11-30T18:05:17Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib reconcile::e2e::e2e_gc_runs_the_gc_burst_through_the_gates_and_converges -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no su…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 68128e8239028382
+  test: 82811a9f58624fd1
+  files: 938a68e7e0295ba7
+verdict: pass
+lastRun: 2026-11-30T18:05:17Z
+exitCode: 0
+evidence: 'cargo test --locked --lib reconcile::e2e::e2e_gc_runs_the_gc_burst_through_the_gates_and_converges -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no su…'
+evidenceOrigin:
+  kind: engine-observed

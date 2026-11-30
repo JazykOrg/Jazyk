@@ -1,0 +1,40 @@
+id: req:compilation-a-build-yay6
+entity: ent:build
+files:
+- bootstrap/src/reconcile/build_loop.rs
+- bootstrap/src/reconcile/build_loop/concurrent.rs
+- bootstrap/src/store/apply.rs
+test:
+  kind: programmatic
+  label: two_slots_run_disjoint_batches_at_once_and_converge
+  artifact: bootstrap/src/reconcile/e2e.rs
+  name: reconcile::e2e::two_slots_run_disjoint_batches_at_once_and_converge
+  run: cargo test --locked --lib reconcile::e2e::two_slots_run_disjoint_batches_at_once_and_converge -- --exact
+  cwd: bootstrap
+tests:
+  crit:compilation-a-build-w71d:
+    test:
+      kind: programmatic
+      label: two_slots_run_disjoint_batches_at_once_and_converge
+      artifact: bootstrap/src/reconcile/e2e.rs
+      name: reconcile::e2e::two_slots_run_disjoint_batches_at_once_and_converge
+      run: cargo test --locked --lib reconcile::e2e::two_slots_run_disjoint_batches_at_once_and_converge -- --exact
+      cwd: bootstrap
+    criterion_hash: f8f9a43ca32d2b1f
+    test_hash: 82811a9f58624fd1
+    verdict: pass
+    last_run: 2026-11-30T18:05:18Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib reconcile::e2e::two_slots_run_disjoint_batches_at_once_and_converge -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such fi…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 0c4d56fcaeb84e83
+  test: 82811a9f58624fd1
+  files: bd386fc8b3add0cf
+verdict: pass
+lastRun: 2026-11-30T18:05:18Z
+exitCode: 0
+evidence: 'cargo test --locked --lib reconcile::e2e::two_slots_run_disjoint_batches_at_once_and_converge -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such fi…'
+evidenceOrigin:
+  kind: engine-observed

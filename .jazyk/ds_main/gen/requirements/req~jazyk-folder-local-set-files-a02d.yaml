@@ -1,0 +1,40 @@
+id: req:jazyk-folder-local-set-files-a02d
+entity: ent:graph-store
+files:
+- bootstrap/src/store/files.rs
+- bootstrap/src/store/status.rs
+- bootstrap/src/store/v5.rs
+test:
+  kind: programmatic
+  label: a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+  artifact: bootstrap/src/store/tests/files.rs
+  name: store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+  run: cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact
+  cwd: bootstrap
+tests:
+  crit:jazyk-folder-local-set-files-nja6:
+    test:
+      kind: programmatic
+      label: a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+      artifact: bootstrap/src/store/tests/files.rs
+      name: store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document
+      run: cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact
+      cwd: bootstrap
+    criterion_hash: c3f57addbb843d9c
+    test_hash: a3000a3b105ffa89
+    verdict: pass
+    last_run: 2026-11-30T18:05:28Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../l…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 126cb68ccf7fdae3
+  test: a3000a3b105ffa89
+  files: 64107192e93177dc
+verdict: pass
+lastRun: 2026-11-30T18:05:28Z
+exitCode: 0
+evidence: 'cargo test --locked --lib store::tests::files::a_fresh_checkout_loads_committed_state_and_dirties_only_the_edited_document -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../l…'
+evidenceOrigin:
+  kind: engine-observed

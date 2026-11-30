@@ -2,11 +2,17 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:reconciler-open-work-visibility-3zqj
 requirement: req:reconciler-open-work-visibility-few7
-statement: Given a worker has live persisted work on a goal that is otherwise ready, the board exposes its work ID and owner in openBy while keeping the goal visible and ready.
-given: Given a worker has live persisted work on a goal that is otherwise ready,
-then: the board exposes its work ID and owner in openBy while keeping the goal visible and ready.
+statement: Given a foreign worker has live persisted work on an otherwise ready goal, the goal remains visible and ready, openBy lists the worker identifier, and openWork carries the stable work ID and public owner metadata.
+given: A foreign worker has live persisted work on an otherwise ready goal.
+then: The goal remains visible and ready, openBy lists the worker identifier, and openWork carries the stable work ID and public owner metadata.
 kind: positive
 source:
   doc: docs/compiler/reconciler.md
   section: /reconciler/open-work-visibility
-  quote: Board `openBy` derives from live persisted work and carries its stable work ID and owner identity. It never hides goals or changes readiness. Expired work remains available through open-work discovery.
+  quote: |-
+    Board `openBy` lists worker identifiers for open work. Active persisted batches
+    have separate `openWork` summaries with durable work IDs and public owner
+    metadata. A foreign batch leaves its goal visible and ready whenever the
+    usual prerequisites hold. A serving labels its own open goal `you` and points
+    the caller to completion. Expired work remains available through open-work
+    discovery.

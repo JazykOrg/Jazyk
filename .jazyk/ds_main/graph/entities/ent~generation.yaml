@@ -18,6 +18,10 @@ not_about:
 - req:compiler-the-store-rqnm
 - req:decision-only-checkpoint-prepare-c17j
 - req:decision-only-checkpoint-prepare-e1v2
+- req:decision-only-checkpoint-what-vjma
+- req:diagnostic-fields-gavm
+- req:distribution-additional-package-0581
+definition: Generation uses the semantic graph to produce a deliverable and its tests together.
 parent: ent:consumers
 mentions:
 - doc: docs/main.md

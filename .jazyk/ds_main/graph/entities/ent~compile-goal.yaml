@@ -2,6 +2,7 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/entity.json
 id: ent:compile-goal
 name: Compile goal
+definition: A compile goal is a derived unit of work that brings the graph into line with the documents.
 parent: ent:compiler
 mentions:
 - doc: docs/main.md

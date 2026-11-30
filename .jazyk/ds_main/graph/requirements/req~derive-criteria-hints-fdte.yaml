@@ -4,6 +4,7 @@ id: req:derive-criteria-hints-fdte
 statement: Derivation hints include requirement counts, listed IDs, statements, transitions and criterion summaries, nearby examples and the criteria skill.
 entities:
 - ent:criterion
+- ent:requirement
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/hints

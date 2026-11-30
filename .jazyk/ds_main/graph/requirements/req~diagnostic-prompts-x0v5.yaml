@@ -4,6 +4,7 @@ id: req:diagnostic-prompts-x0v5
 statement: A proposed edit may carry structured requirement fact changes for its own section. Only statement, entities, edges and transition are editable using the normal field shapes.
 entities:
 - ent:diagnostic
+- ent:requirement
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/prompts

@@ -4,6 +4,7 @@ id: req:diagnostic-prompts-9xsy
 statement: Prompt gates require labels, a locating replacement and one choice payload. Apply related fact changes in listed order and validate against the resulting requirement entities and fields.
 entities:
 - ent:diagnostic
+- ent:requirement
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/prompts

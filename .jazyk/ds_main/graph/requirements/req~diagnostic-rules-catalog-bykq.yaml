@@ -4,6 +4,7 @@ id: req:diagnostic-rules-catalog-bykq
 statement: A failed goal reports warning and its reason until change or human resolution. Pending ratification is informational. A generation choice is graded by scope, and untouched reverse-compiled drafts are unratified.
 entities:
 - ent:diagnostic
+- ent:generation
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/rules-catalog

@@ -4,6 +4,7 @@ id: req:diagnostic-prompts-aa21
 statement: Criterion evidence can be a contradiction subject with its requirement. Duplicate-requirement names both sides. Prompt sections accept local and fully qualified references.
 entities:
 - ent:diagnostic
+- ent:requirement
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/prompts

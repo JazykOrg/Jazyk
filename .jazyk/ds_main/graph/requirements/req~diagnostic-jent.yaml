@@ -5,6 +5,7 @@ statement: Report and resolve judged diagnostic rules through mutation tools. Ot
 entities:
 - ent:diagnostic
 - ent:decompilation
+- ent:generation
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic

@@ -26,6 +26,8 @@ not_about:
 - req:dedupe-candidates-tools-fd7e
 - req:derive-criteria-created-when-mdvm
 - req:derive-criteria-gate-kbbt
+- req:diagnostic-answers-w7ay
+definition: A requirement is one atomic obligation about one or more entities, written as a free-form statement.
 parent: ent:semantic-graph
 mentions:
 - doc: docs/compiler/concepts/statements.md

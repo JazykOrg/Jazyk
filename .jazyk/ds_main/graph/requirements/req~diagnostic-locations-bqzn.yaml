@@ -6,6 +6,7 @@ entities:
 - ent:diagnostic
 - ent:frontends
 - ent:entity
+- ent:requirement
 sources:
 - doc: docs/compiler/model/diagnostic.md
   section: /diagnostic/locations

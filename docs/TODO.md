@@ -228,14 +228,26 @@ sections, zero mandatory open, failed, or parked goals, zero waiting pairs and
 zero errors. They also reported 36 warnings, 1,252 optional goals, 88 individual
 human ratifications, and one generation release gate affecting 3,719 rows.
 
+The local merge `6667bd44d` has the same Git tree as `e0c1e8822`. After the
+merge, live MCP reported committed and preview g1613, 3,807 blocked and 1,253
+optional goals. CLI status agreed with the board. Both also displayed the saved
+pre-merge verdict, which counted 3,835 blocked and 1,234 optional. With no
+mandatory work or dangling diagnostics, the already-converged verdict skipped
+the automatic finalization in `goals_answer`.
+
 Show the release once with its generation and affected row count. Show remaining
 prerequisites and individually actionable ratifications alongside it. A model-free
 finalization operation should report the saved checkpoint and post-check
 generations, the verdict, and the graph, ledger, and diagnostic writes. Preserve
 `done.generation` as the batch's committed generation and add `verdictGeneration`
-or an explicit post-check field for the verdict's snapshot. Measure the final
-check, publication, and response board phases separately. Preserve release
-freshness and existing checks.
+or an explicit post-check field for the verdict's snapshot. Record the
+canonical input identity behind a saved verdict and label it historical when
+those inputs differ, including after a graph merge at the same local generation.
+On a disposable checkout, replay a canonical tree change while keeping the
+local generation and saved verdict, then verify that MCP and CLI distinguish
+the historical verdict from current counts. Measure the final check,
+publication, and response board phases separately. Preserve release freshness
+and existing checks.
 
 ## The dogfood's rate (2026-09-08)
 

@@ -249,6 +249,30 @@ the historical verdict from current counts. Measure the final check,
 publication, and response board phases separately. Preserve release freshness
 and existing checks.
 
+### Ratification and delivery evidence (2026-11-30)
+
+After merging master at `8fadf6858`, Compile answered 88 audited append-only
+proposals through `answer_diagnostic`, comprising 85 definitions and three
+composition requirements. Each deterministic answer took about six to seven
+seconds and published its own generation. Six pair reviews reopened, all
+incident to the ratified requirement endpoints.
+
+Preflight explicitly approved proposal IDs and group compatible inserts by
+target document. Preserve each proposal's source, placement, relationships,
+approval, and result. Compare final document bytes, graph facts, and incident
+verdict invalidations with serial answers. Report placement conflicts and new
+warnings per proposal or document group before publishing.
+
+The architecture audit found nine rendered views and reviewed 18 heuristic
+findings. Thirteen were genuine containment maps and five were mixed or
+redundant flows. Surface the existing views alongside new findings and identify
+the exact coverage each proposed view would add.
+
+Show native suite results and per-requirement ledger coverage as separate
+measures. The delivery audit counted 44 previously recorded verification rows
+and 3,618 requirements. Daily ledger counts should use a named snapshot and
+distinguish recorded evidence from current verified coverage.
+
 ## The dogfood's rate (2026-09-08)
 
 Measured on `docs/` under Claude Code with the pair cap: a `reconcile-section` batch

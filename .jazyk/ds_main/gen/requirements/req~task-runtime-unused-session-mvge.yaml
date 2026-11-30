@@ -1,0 +1,39 @@
+id: req:task-runtime-unused-session-mvge
+entity: ent:task-execution
+files:
+- bootstrap/src/gen/ledger.rs
+- bootstrap/src/reconcile/build_loop.rs
+test:
+  kind: programmatic
+  label: sweep_removes_only_unused_session_tasks_and_keeps_author_tasks
+  artifact: bootstrap/src/task_runtime.rs
+  name: task_runtime::tests::sweep_removes_only_unused_session_tasks_and_keeps_author_tasks
+  run: cargo test --locked --lib task_runtime::tests::sweep_removes_only_unused_session_tasks_and_keeps_author_tasks -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-unused-session-gs9c:
+    test:
+      kind: programmatic
+      label: sweep_removes_only_unused_session_tasks_and_keeps_author_tasks
+      artifact: bootstrap/src/task_runtime.rs
+      name: task_runtime::tests::sweep_removes_only_unused_session_tasks_and_keeps_author_tasks
+      run: cargo test --locked --lib task_runtime::tests::sweep_removes_only_unused_session_tasks_and_keeps_author_tasks -- --exact
+      cwd: bootstrap
+    criterion_hash: 36ae55d1627b3816
+    test_hash: 21ac7da9641bcfb5
+    verdict: pass
+    last_run: 2026-11-30T16:48:15Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib task_runtime::tests::sweep_removes_only_unused_session_tasks_and_keeps_author_tasks -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dy…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: a42f7d1632a8146f
+  test: 21ac7da9641bcfb5
+  files: 0129799fa2005677
+verdict: pass
+lastRun: 2026-11-30T16:48:15Z
+exitCode: 0
+evidence: 'cargo test --locked --lib task_runtime::tests::sweep_removes_only_unused_session_tasks_and_keeps_author_tasks -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dy…'
+evidenceOrigin:
+  kind: engine-observed

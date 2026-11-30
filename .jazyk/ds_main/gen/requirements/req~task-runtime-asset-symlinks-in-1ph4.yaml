@@ -1,0 +1,38 @@
+id: req:task-runtime-asset-symlinks-in-1ph4
+entity: ent:task-execution
+files:
+- bootstrap/src/tools/files.rs
+test:
+  kind: programmatic
+  label: native_asset_links_share_bytes_protect_writes_and_export
+  artifact: bootstrap/src/asset_tests.rs
+  name: asset_tests::native_asset_links_share_bytes_protect_writes_and_export
+  run: cargo test --locked --lib asset_tests::native_asset_links_share_bytes_protect_writes_and_export -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-asset-symlinks-in-gs5n:
+    test:
+      kind: programmatic
+      label: native_asset_links_share_bytes_protect_writes_and_export
+      artifact: bootstrap/src/asset_tests.rs
+      name: asset_tests::native_asset_links_share_bytes_protect_writes_and_export
+      run: cargo test --locked --lib asset_tests::native_asset_links_share_bytes_protect_writes_and_export -- --exact
+      cwd: bootstrap
+    criterion_hash: 67bdb36ba7571fa6
+    test_hash: 71e1bf1d1ad9e14f
+    verdict: pass
+    last_run: 2026-11-30T16:48:13Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib asset_tests::native_asset_links_share_bytes_protect_writes_and_export -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such …'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 77c886cea54e23ce
+  test: 71e1bf1d1ad9e14f
+  files: 01669a2f2b638242
+verdict: pass
+lastRun: 2026-11-30T16:48:13Z
+exitCode: 0
+evidence: 'cargo test --locked --lib asset_tests::native_asset_links_share_bytes_protect_writes_and_export -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such …'
+evidenceOrigin:
+  kind: engine-observed

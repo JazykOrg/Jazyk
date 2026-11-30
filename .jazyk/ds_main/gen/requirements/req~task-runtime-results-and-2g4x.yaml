@@ -1,0 +1,39 @@
+id: req:task-runtime-results-and-2g4x
+entity: ent:task-execution
+files:
+- bootstrap/src/session_recovery.rs
+- bootstrap/src/verify/select.rs
+test:
+  kind: programmatic
+  label: shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate
+  artifact: bootstrap/src/hosted/tests/tasks.rs
+  name: hosted::tests::tasks::shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate
+  run: cargo test --locked --lib hosted::tests::tasks::shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate -- --exact
+  cwd: bootstrap
+tests:
+  crit:task-runtime-results-and-j15a:
+    test:
+      kind: programmatic
+      label: shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate
+      artifact: bootstrap/src/hosted/tests/tasks.rs
+      name: hosted::tests::tasks::shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate
+      run: cargo test --locked --lib hosted::tests::tasks::shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate -- --exact
+      cwd: bootstrap
+    criterion_hash: c1988c9d27b492e9
+    test_hash: 00a012be5be4a7b0
+    verdict: pass
+    last_run: 2026-11-30T16:48:13Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib hosted::tests::tasks::shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darw…'
+    evidence_origin:
+      kind: engine-observed
+hashes:
+  requirement: 7231511f51864323
+  test: 00a012be5be4a7b0
+  files: f6e4355e70262384
+verdict: pass
+lastRun: 2026-11-30T16:48:13Z
+exitCode: 0
+evidence: 'cargo test --locked --lib hosted::tests::tasks::shared_task_suite_dispatches_once_per_pass_and_keeps_case_and_owner_evidence_separate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darw…'
+evidenceOrigin:
+  kind: engine-observed

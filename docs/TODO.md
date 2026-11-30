@@ -182,24 +182,46 @@ The Compile slice saved 156 consistent verdicts in eight decision-only
 checkpoints through g46 (`d54b324db`), writing exactly 156 decision shards.
 Seven prose and statement corrections at g47 through g54 expired 98 verdicts,
 all incident to the revised statement IDs. The next board showed 136 ready pair
-reviews and 17 entity reviews.
+reviews and 17 entity reviews. At g55 through g62, 134 outcomes landed. Three
+statement revisions at g63 through g65 expired 53 incident verdicts. The 96
+pairs ready at g65 shared no IDs with the immediately preceding 134 outcomes.
+After all 17 entity reviews landed at g66 through g68, eight requirements gained
+membership references. Those changes opened 28 pairs, all incident to the eight
+requirements, with their statement text unchanged.
 
 - Add a compact, generation-consistent progress view with ready, cap-deferred,
   unresolved, and retained verdict counts. In checkpoint deltas, identify
-  first-seen pairs, cap promotions, and pairs reopened because a prior verdict's
-  endpoint statement changed. Include the pair ID and affected endpoint for an
-  invalidation. Count expired verdicts separately because an expired pair may
+  first-seen pairs, cap promotions, membership-driven openings, and pairs
+  reopened because a prior verdict's endpoint statement changed. Include the
+  pair ID and affected endpoint for an opening or invalidation. Count expired verdicts separately because an expired pair may
   fall outside the current frontier. Reuse the existing ranked plan and
   decision validation so reporting preserves eligibility and queue order.
 - Make the existing one-or-two-sentence justification limit visible when a
   reviewer drafts proposals. The `settle_pairs` input schema already states it.
   In one 20-pair submission, 14 accepted verdicts stayed staged and six
   three-sentence proposals needed revision. Keep per-ID results and recovery of
-  accepted claims.
+  accepted claims. A later entity checkpoint refused its final claims
+  atomically on one overlong justification and kept earlier staged definitions.
+  Provide cheap read-only claim validation or exact entry errors under the
+  existing gate, without changing checkpoint atomicity.
 - Measure exact preview reuse separately. At g55 through g57, preview took about
   8.6 seconds, admission 8.8 seconds, settlement 0.34 seconds, and commit 18
   seconds per batch. Reuse preview evidence when the snapshot still matches.
   Preserve fresh per-ID admission checks and commit replay.
+
+### Entity dispatch and compile finalization (2026-11-30)
+
+The final three entity openings were 121 to 143 KB each. Repeated full boards
+were about 8 MB and took around 16 seconds to read. Provide a scoped entity
+review view with exact membership, current blockers, and evidence by lookup.
+
+At the end of the slice, one generation release gated 3,719 rows, and 88 distinct
+ratifications required human choices. Some rows would still have prerequisites
+after release. Show the release once with its generation and affected row count.
+Show remaining prerequisites and individually actionable ratifications alongside
+it. A model-free finalization operation should report the saved checkpoint and
+post-check generations, the verdict, and the graph, ledger, and diagnostic
+writes. Preserve release freshness and existing checks.
 
 ## The dogfood's rate (2026-09-08)
 

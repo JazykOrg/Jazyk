@@ -170,9 +170,10 @@ re-deriving after each → checks → verdict
   graph. The first build reconciles against an empty graph.
 - Parse every document into its section tree ([parsing](./parsing.md)), align the trees
   across all documents ([alignment](./alignment.md)), and compute the
-  [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an
-  `edit` entry. Exact moves apply mechanically and journal an `align` entry. The rest
-  become proposals for [`place-anchors`](./goals/place-anchors.md).
+  [dirty set](./reconciler.md#dirty-set). A human save that dirtied sections journals an `edit` entry. Exact moves apply
+mechanically and journal an `align` entry. Other moves with candidates become
+proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
+follows the stale-source rules.
 - Derive the board. `jazyk compile` prints the summary first:
   `compile: N goals (k kind, ...), b blocked`. An empty board skips straight to the
   checks.

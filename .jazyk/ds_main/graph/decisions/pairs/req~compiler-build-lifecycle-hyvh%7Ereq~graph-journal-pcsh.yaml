@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:compiler-build-lifecycle-hyvh~req:graph-journal-pcsh
-verdict: consistent
-statements:
-  req:compiler-build-lifecycle-hyvh: 266bc06c471430a7
-  req:graph-journal-pcsh: 5dcb6db5739541ad

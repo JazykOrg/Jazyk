@@ -765,8 +765,9 @@ For one owner's combined queue, call `binding_tasks` with a canonical
 `entity` and `includeProgress: true`. The response counts Bind, Generate and
 Verify rows from the same board. It reports ready, release-gated and other
 blocked counts with the board's reasons, and gives both the committed and input
-preview generations. A zero count means no row is owed at that stage. A
-Generate row blocked on unfinished bindings is provisional.
+preview generations. A zero count means no row is owed at that stage. A Generate
+row with reason `incomplete-bindings` is provisional. That reason alone does not
+block implementation.
 
 To review an exact binding cohort on a standalone native serving, call
 `begin_binding` with `entity` and `requirements` (1–20 distinct canonical

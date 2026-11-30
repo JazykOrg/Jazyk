@@ -17,15 +17,15 @@ sections:
       scheduled work is [compilation's](./compilation.md) to describe; whether anyone may act
       on it is the [control plane's](./control-plane.md).
 
-      The loop is level-triggered, not edge-triggered. Nothing about pending work is stored
-      ([what needs building](./graph.md#what-needs-building)). Every derivation reads the
-      current documents, the current graph with its decisions and sources, and the
-      [ledger](../consumers/gen.md#the-ledger), so a missed or duplicated change notification
-      is harmless, any process computes the same board, an interrupted build resumes from any
-      consumer, and a clone or a git merge needs no bookkeeping. Initial compilation is not a special case:
+      The reconciler derives the goal board on every read
+      ([what needs building](./graph.md#what-needs-building)). It reads the current
+      documents, graph decisions and sources, and [ledger](../consumers/gen.md#the-ledger).
+      A missed or duplicated change notification does not alter the board for the same
+      inputs. Pending alignment evidence and recoverable open changesets have their
+      own stored records. A clone or Git merge carries the committed evidence. Initial compilation is not a special case:
       it is reconciliation against an empty graph. A rebuild with nothing changed derives zero
       goals and makes zero LLM calls.
-    hash: 5600170ddb0c048e
+    hash: 4fb7e0bfc34fd2c5
   /reconciler/batching:
     title: Batching
     kind: heading

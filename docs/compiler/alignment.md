@@ -109,13 +109,12 @@ or `homeless`.
   carries to the new reference, and nothing is dirty. The rewrites are journaled as one
   `align` entry per build. An `unchanged` section keeps its coverage the same way, so
   a heading level change or a trailing blank line dirties nothing.
-- A rename applies mechanically too: the anchors under the old reference are rewritten
-  to the new one and the rewrite is journaled in the same `align` entry. The body is
-  unchanged, so every quote in it still locates and no proposal is made; a quote taken
-  from the heading line itself no longer locates and surfaces as a stale anchor on the
-  renamed section. The section is dirty (`section-dirty`, outcome `edited`), and its
-  coverage is not carried: the `reconcile-section` session that reads the new heading
-  marks it again.
+- A rename moves anchors without a pending placement to the new reference and
+  journals the rewrite in the same `align` entry. An anchor with a pending
+  placement keeps its previous source until the placement is decided. A quote
+  from the unchanged body still locates. A quote taken from the old heading
+  surfaces as a stale anchor. The renamed section is dirty (`section-dirty`,
+  outcome `edited`) and the `reconcile-section` session marks coverage again.
 - An anchor whose quote still locates under its own reference has not moved, whatever
   happened around it (an `edited` section, or the half of a `split` that kept its
   heading): no proposal, and the dirty section's ingest sees it as an extracted

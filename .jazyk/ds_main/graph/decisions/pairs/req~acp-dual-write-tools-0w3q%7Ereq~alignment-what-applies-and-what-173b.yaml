@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:acp-dual-write-tools-0w3q~req:alignment-what-applies-and-what-173b
-verdict: consistent
-statements:
-  req:acp-dual-write-tools-0w3q: 1f102d59ba034290
-  req:alignment-what-applies-and-what-173b: 4ffe30a0567a9c30

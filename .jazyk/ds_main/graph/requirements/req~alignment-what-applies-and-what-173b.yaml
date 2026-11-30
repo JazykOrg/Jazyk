@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:alignment-what-applies-and-what-173b
-statement: Same-place rename journals anchor movement automatically and reopens section reconciliation. Heading-only quotes that no longer locate become stale and coverage is not carried.
+statement: Renaming a section without changing its body moves anchors without pending placement and journals the rewrite. Pending placement preserves its exact old source. A quote of the previous heading becomes stale and the new section must be marked covered.
 entities:
 - ent:anchor-relocation
 - ent:graph-store
@@ -10,10 +10,9 @@ sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
   quote: |-
-    A rename applies mechanically too: the anchors under the old reference are rewritten
-      to the new one and the rewrite is journaled in the same `align` entry. The body is
-      unchanged, so every quote in it still locates and no proposal is made; a quote taken
-      from the heading line itself no longer locates and surfaces as a stale anchor on the
-      renamed section. The section is dirty (`section-dirty`, outcome `edited`), and its
-      coverage is not carried: the `reconcile-section` session that reads the new heading
-      marks it again.
+    A rename moves anchors without a pending placement to the new reference and
+      journals the rewrite in the same `align` entry. An anchor with a pending
+      placement keeps its previous source until the placement is decided. A quote
+      from the unchanged body still locates. A quote taken from the old heading
+      surfaces as a stale anchor. The renamed section is dirty (`section-dirty`,
+      outcome `edited`) and the `reconcile-section` session marks coverage again.

@@ -2,18 +2,17 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:alignment-what-applies-and-what-csss
 requirement: req:alignment-what-applies-and-what-173b
-statement: Given a heading is renamed in place without changing its body, the body quote moves to the new section reference in the align record without a proposal, and the newly named section is dirty without inherited coverage.
-given: Given a heading is renamed in place without changing its body,
-then: the body quote moves to the new section reference in the align record without a proposal, and the newly named section is dirty without inherited coverage.
+statement: Given a section is renamed in place without changing its body and a body quote has no pending placement, the quote moves to the new reference in the align record and the section is dirty without inherited coverage.
+given: A section is renamed in place without changing its body, and a body quote has no pending placement.
+then: The quote moves to the new reference in the align record and the section is dirty without inherited coverage.
 kind: positive
 source:
   doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
   quote: |-
-    A rename applies mechanically too: the anchors under the old reference are rewritten
-      to the new one and the rewrite is journaled in the same `align` entry. The body is
-      unchanged, so every quote in it still locates and no proposal is made; a quote taken
-      from the heading line itself no longer locates and surfaces as a stale anchor on the
-      renamed section. The section is dirty (`section-dirty`, outcome `edited`), and its
-      coverage is not carried: the `reconcile-section` session that reads the new heading
-      marks it again.
+    A rename moves anchors without a pending placement to the new reference and
+      journals the rewrite in the same `align` entry. An anchor with a pending
+      placement keeps its previous source until the placement is decided. A quote
+      from the unchanged body still locates. A quote taken from the old heading
+      surfaces as a stale anchor. The renamed section is dirty (`section-dirty`,
+      outcome `edited`) and the `reconcile-section` session marks coverage again.

@@ -73,12 +73,14 @@ sections:
 
       Deleting an entity still referenced by requirements or named as a `parent` is refused
       ([mutations](../graph.md#mutations)), so `entities`, `transition`, and `parent` never
-      dangle. A requirement deleted while entities reference it is the ordinary case: those
-      entities' fact hashes change, which derives [`review-entity`](./review-entity.md),
-      not a retrace; `retrace` derives only where a stored reference or a provenance on the
-      live node names the dead one. A merge rewrites every reference mechanically and derives
-      no retrace. A section removed from a document kills its quotes, the sweep deletes the
-      requirements they anchored, and the findings above follow from those deletions.
+      dangle. A requirement deleted while entities reference it changes their fact hashes
+      and derives [`review-entity`](./review-entity.md). `retrace` derives where a stored
+      reference or provenance on a live node names the dead node. A merge rewrites
+      references mechanically and derives no retrace. When a section disappears,
+      the sweep removes its unprotected source locations. Pending placement protects
+      the exact old location. A requirement survives while it has another source or
+      independent provenance. Only a deleted requirement can open the retrace or
+      review findings that follow from deletion.
 
       E.g.:
 
@@ -110,7 +112,7 @@ sections:
       ([change records](../reconciler.md#change-records)). The commit that resolves the goal
       removes every dead reference the session did not re-point, so the finding ends; deleting
       the target ends it too.
-    hash: ce56900c4ad86350
+    hash: 6b7798cad7ff0b26
   /the-retrace-goal/created-when/code-block-1:
     title: yaml
     kind: code-block

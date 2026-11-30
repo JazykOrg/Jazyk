@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:place-anchors-readiness-pe19~req:reconciler-scheduling-kygy
-verdict: consistent
-statements:
-  req:place-anchors-readiness-pe19: 94cbdda10444d78b
-  req:reconciler-scheduling-kygy: f45784e1e02b65c7

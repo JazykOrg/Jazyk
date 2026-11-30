@@ -75,11 +75,11 @@ sections:
         `unprocessed` derives the goal ([coverage](../compilation.md#coverage)); its `change`
         is `{unprocessed: true}`.
 
-      The commit that resolves the goal writes the section's text on disk into `sources/`, so
-      the next derivation finds it settled. A goal's `cause` is the build's `edit` journal
-      entry that first saw the section change, when this machine's journal holds one. This is what makes a fresh
-        store the same case as any other build, and what resumes a section an earlier session
-        left unmarked.
+      Successful reconciliation records coverage for the current section and retires
+      its outstanding change evidence. The source tree can already carry the current
+      text from intake. A goal's `cause` is the build's `edit` journal entry that first
+      saw the change, when this machine's journal holds one. An unmarked section still
+      derives work on a fresh store or after an incomplete session.
 
       Several findings on one section fold into one goal whose `change` merges their details
       (the line lists join, a line the body no longer holds drops out of `addedLines`)
@@ -112,7 +112,7 @@ sections:
           addedLines: [Held orders expire after 14 days.]
           removedLines: [Held orders expire after 21 days.]
       ```
-    hash: a0c494e670b82fb4
+    hash: 4aad11be42a2ffc7
   /the-reconcile-section-goal/created-when/code-block-1:
     title: yaml
     kind: code-block

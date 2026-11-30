@@ -409,8 +409,9 @@ sections:
       `entity` and `includeProgress: true`. The response counts Bind, Generate and
       Verify rows from the same board. It reports ready, release-gated and other
       blocked counts with the board's reasons, and gives both the committed and input
-      preview generations. A zero count means no row is owed at that stage. A
-      Generate row blocked on unfinished bindings is provisional.
+      preview generations. A zero count means no row is owed at that stage. A Generate
+      row with reason `incomplete-bindings` is provisional. That reason alone does not
+      block implementation.
 
       To review an exact binding cohort on a standalone native serving, call
       `begin_binding` with `entity` and `requirements` (1–20 distinct canonical
@@ -530,7 +531,7 @@ sections:
       exactly the rows whose files hash moved, and the pending list shrinks monotonically
       once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the
       whole cascade afterward, one line per journal entry.
-    hash: 2e5df364d33f5931
+    hash: b0ce772675d8ef0e
   /mcp/generation-and-verification-over-mcp/code-block-1:
     title: ''
     kind: code-block

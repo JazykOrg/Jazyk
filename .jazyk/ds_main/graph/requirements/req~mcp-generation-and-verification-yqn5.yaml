@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-generation-and-verification-yqn5
-statement: For a canonical owner, binding_tasks with includeProgress returns Bind, Generate and Verify counts and reasons from one board. Include committed and input preview generations, ready and release-gated counts, and other blocked counts. Zero means no row is owed at that stage. A Generate row that still needs unfinished bindings is provisional.
+statement: For a canonical owner, binding_tasks with includeProgress reports Bind, Generate and Verify counts, committed and preview generations, and ready, release-gated and other blocked counts with their reasons. Zero means the stage has no outstanding row. The incomplete-bindings reason labels provisional generation without gating it by itself.
 entities:
 - ent:binding
 - ent:mcp-server
@@ -14,5 +14,6 @@ sources:
     `entity` and `includeProgress: true`. The response counts Bind, Generate and
     Verify rows from the same board. It reports ready, release-gated and other
     blocked counts with the board's reasons, and gives both the committed and input
-    preview generations. A zero count means no row is owed at that stage. A
-    Generate row blocked on unfinished bindings is provisional.
+    preview generations. A zero count means no row is owed at that stage. A Generate
+    row with reason `incomplete-bindings` is provisional. That reason alone does not
+    block implementation.

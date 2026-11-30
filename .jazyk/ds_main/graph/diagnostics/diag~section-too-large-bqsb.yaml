@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/consumers/gen.md#/generation/the-ledger/status-is-derived-never-stored
-message: docs/consumers/gen.md#/generation/the-ledger/status-is-derived-never-stored is 6563 chars (cap 6000); split the section
+message: docs/consumers/gen.md#/generation/the-ledger/status-is-derived-never-stored is 6730 chars (cap 6000); split the section

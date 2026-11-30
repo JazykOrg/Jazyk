@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/consumers/gen.md#/generation/file-ownership-and-conventions
-message: docs/consumers/gen.md#/generation/file-ownership-and-conventions is 11616 chars (cap 6000); split the section
+message: docs/consumers/gen.md#/generation/file-ownership-and-conventions is 11781 chars (cap 6000); split the section

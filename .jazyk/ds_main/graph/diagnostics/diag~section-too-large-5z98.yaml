@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/frontends/cli.md#/cli/commands/jazyk-status
-message: docs/frontends/cli.md#/cli/commands/jazyk-status is 9931 chars (cap 6000); split the section
+message: docs/frontends/cli.md#/cli/commands/jazyk-status is 10092 chars (cap 6000); split the section

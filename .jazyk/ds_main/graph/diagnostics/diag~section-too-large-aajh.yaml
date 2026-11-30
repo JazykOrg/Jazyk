@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/consumers/gen.md#/generation/tests-tie-criteria-to-the-deliverable
-message: docs/consumers/gen.md#/generation/tests-tie-criteria-to-the-deliverable is 6241 chars (cap 6000); split the section
+message: docs/consumers/gen.md#/generation/tests-tie-criteria-to-the-deliverable is 6362 chars (cap 6000); split the section

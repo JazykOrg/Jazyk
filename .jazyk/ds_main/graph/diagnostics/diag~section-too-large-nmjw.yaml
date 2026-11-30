@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/tools.md#/tools/write-tools
-message: docs/compiler/tools.md#/tools/write-tools is 15019 chars (cap 6000); split the section
+message: docs/compiler/tools.md#/tools/write-tools is 15134 chars (cap 6000); split the section

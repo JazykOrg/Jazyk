@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/frontends/gui.md#/local-editor-api/api
-message: docs/frontends/gui.md#/local-editor-api/api is 27147 chars (cap 6000); split the section
+message: docs/frontends/gui.md#/local-editor-api/api is 27544 chars (cap 6000); split the section

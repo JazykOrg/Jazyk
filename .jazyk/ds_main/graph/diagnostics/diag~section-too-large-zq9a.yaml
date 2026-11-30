@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/benchmark/cases.md#/cases/checks
-message: docs/benchmark/cases.md#/cases/checks is 6886 chars (cap 6000); split the section
+message: docs/benchmark/cases.md#/cases/checks is 7024 chars (cap 6000); split the section

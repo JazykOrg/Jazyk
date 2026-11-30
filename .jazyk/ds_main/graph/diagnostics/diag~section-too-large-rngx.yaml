@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/graph.md#/graph-store/journal
-message: docs/compiler/graph.md#/graph-store/journal is 6543 chars (cap 6000); split the section
+message: docs/compiler/graph.md#/graph-store/journal is 6649 chars (cap 6000); split the section

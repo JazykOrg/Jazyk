@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/graph.md#/graph-store/mutations
-message: docs/compiler/graph.md#/graph-store/mutations is 7684 chars (cap 6000); split the section
+message: docs/compiler/graph.md#/graph-store/mutations is 7807 chars (cap 6000); split the section

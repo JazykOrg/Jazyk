@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/reconciler.md#/reconciler/goal-derivation/pairs
-message: docs/compiler/reconciler.md#/reconciler/goal-derivation/pairs is 9797 chars (cap 6000); split the section
+message: docs/compiler/reconciler.md#/reconciler/goal-derivation/pairs is 9950 chars (cap 6000); split the section

@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/sessions.md#/sessions/trace-events
-message: docs/compiler/sessions.md#/sessions/trace-events is 7549 chars (cap 6000); split the section
+message: docs/compiler/sessions.md#/sessions/trace-events is 7681 chars (cap 6000); split the section

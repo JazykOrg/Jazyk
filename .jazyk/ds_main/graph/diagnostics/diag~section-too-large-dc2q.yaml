@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/compiler/graph.md#/graph-store/validation-gates
-message: docs/compiler/graph.md#/graph-store/validation-gates is 7823 chars (cap 6000); split the section
+message: docs/compiler/graph.md#/graph-store/validation-gates is 7947 chars (cap 6000); split the section

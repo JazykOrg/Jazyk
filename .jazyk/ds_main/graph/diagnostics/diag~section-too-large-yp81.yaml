@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/frontends/mcp.md#/mcp/compilation-over-mcp
-message: docs/frontends/mcp.md#/mcp/compilation-over-mcp is 12228 chars (cap 6000); split the section
+message: docs/frontends/mcp.md#/mcp/compilation-over-mcp is 12386 chars (cap 6000); split the section

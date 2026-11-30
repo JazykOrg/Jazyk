@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/frontends/acp.md#/acp/worker-sessions
-message: docs/frontends/acp.md#/acp/worker-sessions is 6007 chars (cap 6000); split the section
+message: docs/frontends/acp.md#/acp/worker-sessions is 6156 chars (cap 6000); split the section

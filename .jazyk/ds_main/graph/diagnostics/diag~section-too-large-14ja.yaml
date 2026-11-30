@@ -5,4 +5,4 @@ rule: section-too-large
 severity: warning
 subjects:
 - docs/frontends/mcp.md#/mcp/generation-and-verification-over-mcp
-message: docs/frontends/mcp.md#/mcp/generation-and-verification-over-mcp is 11678 chars (cap 6000); split the section
+message: docs/frontends/mcp.md#/mcp/generation-and-verification-over-mcp is 11846 chars (cap 6000); split the section

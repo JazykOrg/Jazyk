@@ -7,6 +7,7 @@ subjects:
 - req:x-2wbb
 message: req:x-2wbb is derived and no document states it.
 reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/compilation.md#/compilation/selected-builds. (from ent:build, ent:build-selection, req:compilation-selected-builds-7dtq)
+lifecycle: resolved
 prompt:
   question: Should docs/compiler/compilation.md state it? "A build may contain a build selection that identifies the part of one document set whose goals the build runs."
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/compilation.md /compilation/selected-builds
+  status: applied

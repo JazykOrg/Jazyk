@@ -10,10 +10,7 @@ edges:
 - a: ent:build
   b: ent:build-selection
   type: composition
-provenance:
-  derived:
-    from:
-    - ent:build
-    - ent:build-selection
-    - req:compilation-selected-builds-7dtq
-    reasoning: The cited model gives the whole ownership of these parts. Ratify in docs/compiler/compilation.md#/compilation/selected-builds.
+sources:
+- doc: docs/compiler/compilation.md
+  section: /compilation/selected-builds
+  quote: A build may contain a build selection that identifies the part of one document set whose goals the build runs.

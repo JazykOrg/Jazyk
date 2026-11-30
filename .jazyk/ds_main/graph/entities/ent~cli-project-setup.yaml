@@ -4,23 +4,7 @@ id: ent:cli-project-setup
 name: CLI project setup
 definition: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.
 parent: ent:cli
-provenance:
-  derived:
-    from:
-    - ent:cli
-    - req:cli-jazyk-init-72xb
-    - req:cli-jazyk-init-cdyd
-    - req:cli-jazyk-init-g6rq
-    - req:cli-jazyk-init-nzcf
-    - req:cli-jazyk-init-r94n
-    - req:cli-jazyk-init-sgrj
-    - req:cli-jazyk-init-xchf
-    - req:cli-jazyk-setup-0b50
-    - req:cli-jazyk-setup-0g3w
-    - req:cli-jazyk-setup-4cg1
-    - req:cli-jazyk-setup-avcd
-    - req:cli-jazyk-setup-f5w7
-    - req:cli-jazyk-setup-fqvj
-    - req:cli-jazyk-setup-fw4s
-    - req:cli-jazyk-setup-p036
-    reasoning: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/cli.md
+  section: /cli/commands/jazyk-setup
+  quote: 'CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.'

@@ -120,6 +120,8 @@ A selection takes effect in [`jazyk compile --select`](../frontends/cli.md#jazyk
 in compile and workflow jobs ([selected builds](../frontends/gui.md#selected-builds)), and
 in the selected board the editor reads before it runs one.
 
+A build may contain a build selection that identifies the part of one document set whose goals the build runs.
+
 ## Compile and garbage collection
 
 Goals come in two classes, and a build interleaves them in bursts.

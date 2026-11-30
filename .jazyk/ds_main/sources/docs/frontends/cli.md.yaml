@@ -1008,7 +1008,9 @@ sections:
       IDE for every project; the ACP Client extension stays installed. A guided step is
       removed by hand: the line names where. Exit `0` when the command did what it asked,
       `1` when a file could not be read or written, `2` on a usage error.
-    hash: eed9a2277923dc34
+
+      CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.
+    hash: 8649209631414f72
   /cli/commands/jazyk-spend:
     title: jazyk spend
     kind: heading

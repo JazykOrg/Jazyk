@@ -137,6 +137,8 @@ IDE for every project; the ACP Client extension stays installed. A guided step i
 removed by hand: the line names where. Exit `0` when the command did what it asked,
 `1` when a file could not be read or written, `2` on a usage error.
 
+CLI project setup: CLI project setup initializes local configuration and manages the project and agent integrations selected by the user.
+
 ### jazyk init
 
 `jazyk init [--mcp LIST] [--acp LIST] [--agent NAME]` initializes the current directory as a project root:

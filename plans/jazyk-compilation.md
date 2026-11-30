@@ -4236,3 +4236,9 @@ The saved verdict counts 3,807 blocked rows and 1,252 optional advisories. The b
 ### Reconcile upstream master
 
 Fetched `origin/master` at `9097a6171` before starting the remaining diagram and delivery work. The 30 upstream commits include field reports, exact pair-decision retention, ACP child transcripts, the source-preserving review prompt, and structured alignment evidence. The compile branch already carries the upstream implementation, tests and contracts, with additional exact-source ownership and checkpoint changes. Resolved seven conflicts in favor of those supersets. Kept the new field reports in `docs/TODO.md`, which is excluded from the document set. Removed one duplicate copy of the pair-decision contract introduced by the textual merge. No normative input, engine source, or graph file changed in this merge.
+
+### Approved ratifications
+
+The owner approved the remaining workflow. Reviewed all 88 append-only proposals against the live target sections and graph. The 85 definitions preserve the established structure. The three requirement proposals preserve explicit composition edges and the existing manual release gates. The deterministic pilot verified one requirement and one entity, keeping each original ID.
+
+Approved proposals 1 through 2 via deterministic MCP acceptance. Verified the exact inserted prose and quote-backed fact for each.

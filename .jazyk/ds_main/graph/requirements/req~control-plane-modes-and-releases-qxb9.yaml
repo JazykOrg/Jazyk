@@ -1,0 +1,15 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:control-plane-modes-and-releases-qxb9
+statement: Manual generation and binding at generation zero require the explicit generate release marker generate_zero_approved. A missing marker or a legacy zero alone leaves both stages gated.
+entities:
+- ent:control-plane
+- ent:generation
+- ent:binding
+sources:
+- doc: docs/compiler/control-plane.md
+  section: /control-plane/modes-and-releases
+  quote: |-
+    At generation zero, the control file must also record an explicit
+      generation release in `released.generate_zero_approved`. A missing marker or a
+      legacy zero alone leaves manual work gated.

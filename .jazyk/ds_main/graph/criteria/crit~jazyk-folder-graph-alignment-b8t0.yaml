@@ -1,0 +1,13 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:jazyk-folder-graph-alignment-b8t0
+requirement: req:jazyk-folder-graph-alignment-nkq3
+statement: After pending placements clear and graph/alignment.yaml holds an empty list, reload with a stale local snapshot that still lists a proposal. The stale local proposal remains absent.
+kind: negative
+source:
+  doc: docs/compiler/jazyk-folder.md
+  section: /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-alignment-yaml
+  quote: |-
+    Pending [anchor placement evidence](./alignment.md#what-applies-and-what-is-proposed)
+    travels with the committed graph. The file retains an empty list after its last
+    placement clears, so an old local snapshot cannot revive the proposals.

@@ -189,6 +189,7 @@ fn bind_checks_read_the_status_and_rerun_the_tests() {
                 verdict: verdict.into(),
                 last_run: None,
                 exit_code: None,
+                evidence_origin: None,
                 evidence: None,
             },
         );

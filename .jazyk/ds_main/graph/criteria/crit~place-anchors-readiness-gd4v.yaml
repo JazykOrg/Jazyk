@@ -8,13 +8,12 @@ source:
   doc: docs/compiler/goals/place-anchors.md
   section: /the-place-anchors-goal/readiness
   quote: |-
-    Tier 0: always ready ([readiness](../reconciler.md#readiness)). Alignment runs before
-      ingest because a `reconcile-section` goal on the document is not ready while the
-      document has an `alignment-pending` finding: extraction over a section whose
-      anchors are undecided would re-extract statements that exist under another section
-      and mint duplicates.
+    Placement runs at tier zero ([readiness](../reconciler.md#readiness)). A
+      document with pending alignment must settle its anchors before ingestion so
+      extraction can reuse the existing requirements.
     - Locality is the document ([batching](../reconciler.md#batching)). A batch is one
       document's goal. Several documents' goals share a session only when their proposals
       are few and their loaded sets fit the context budget together.
-    - A parked goal of this kind resumes first next build. An undecided document blocks its
-      own sections and nothing else.
+    - Parked placement resumes first on the next build. Open or parked placement
+      goals keep tier one gated. A failed placement blocks only its document's
+      sections.

@@ -1195,6 +1195,7 @@ fn a_ledger_serving_writes_for_its_batch_group() {
             .handle("tools/call", &json!({"name":name,"arguments":args}))
             .unwrap()
     };
+    crate::control::release(&project, &out, Some("generate"));
     let begun = call("begin_generation", json!({"entity":"ent:receipt"}));
     assert!(!begun["isError"].as_bool().unwrap_or(false), "{begun}");
     let package: Value =

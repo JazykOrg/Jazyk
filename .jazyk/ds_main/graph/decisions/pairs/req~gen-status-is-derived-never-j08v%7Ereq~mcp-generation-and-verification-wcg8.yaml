@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:gen-status-is-derived-never-j08v~req:mcp-generation-and-verification-wcg8
+verdict: consistent
+statements:
+  req:gen-status-is-derived-never-j08v: da651614801d7ae0
+  req:mcp-generation-and-verification-wcg8: a7366b3ca9c2222f

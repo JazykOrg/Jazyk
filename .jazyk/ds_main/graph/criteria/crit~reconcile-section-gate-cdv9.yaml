@@ -20,9 +20,11 @@ source:
       current verbatim `quote` to `update_requirement`. Include `statement` only when
       it needs revision. This form replaces the requirement's sources in the named
       section and preserves its sources elsewhere. For multiple sources in the
-      section, stage each retained exact quote with `add_requirement_source`. If those
-      sources support a revised statement, pair the quote calls with a statement-only
-      `update_requirement` on the same ID. A stale mention is refreshed by an
+      section, stage each retained exact quote with `add_requirement_source`. An
+      accepted completion clears reevaluation for the flagged sources that this section
+      owns. A separately flagged source in another section still owes reassessment.
+      If those sources support a revised statement, pair the quote calls with a
+      statement-only `update_requirement` on the same ID. A stale mention is refreshed by an
       `upsert_entity` carrying a fresh `mention` in the section; a mention left dead is
       pruned by the sweep at commit.
     - Every staged quote locates whitespace-insensitively in the section it names, and

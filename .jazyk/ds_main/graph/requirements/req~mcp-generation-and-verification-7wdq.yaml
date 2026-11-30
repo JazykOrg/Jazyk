@@ -1,0 +1,19 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-7wdq
+statement: For runtime-checked binding evidence, record_binding accepts testRunId with the row bindingFence from a finalized local Jazyk saved task. Require the headline and all criteria to identify programmatic cases of that one task. Recheck the task definition, working directory, frozen project inputs and selected artifacts. Each selector must match exactly one case in the complete report, and the submitted verdict must agree. Reuse a suite receipt for independent rows. If execution refreshes ledger rows, run it before opening the cohort.
+entities:
+- ent:binding
+- ent:task-execution
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    For runtime-checked evidence, send `testRunId` with the cohort row's
+    `bindingFence` to `record_binding`. Use a finalized local Jazyk saved-task
+    run. The headline and all criteria must be programmatic cases of that one
+    task. The task definition, working directory, frozen project inputs and
+    selected artifacts must still match. Jazyk checks the complete report for
+    one matching case per selector and requires the supplied verdict to agree.
+    A suite receipt can support independent rows. Run it before opening a
+    cohort if execution also refreshes existing ledger rows.

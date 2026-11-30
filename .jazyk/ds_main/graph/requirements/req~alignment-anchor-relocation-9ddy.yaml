@@ -10,6 +10,9 @@ sources:
   section: /alignment/the-deterministic-pass/anchor-relocation
   quote: |-
     A candidate scoring under `0.3` is discarded. Candidates are ordered by descending
-    similarity and capped at three per anchor (`alignment-candidates`), the ones the
-    session will see. The outcome per anchor is a relocation (`anchor`, `from`, `to`,
-    `quoteLocates`, `similarity`, `nearest`) or `homeless`.
+    similarity. At equal similarity, matched sections come first, then other sections
+    in the original document, then sections in other documents. Candidates with the same
+    score and location priority sort by section reference. The session sees at most three
+    candidates per anchor (`alignment-candidates`). The outcome per anchor is a
+    relocation (`anchor`, `from`, `to`, `quoteLocates`, `similarity`, `nearest`)
+    or `homeless`.

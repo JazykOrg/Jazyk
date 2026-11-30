@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-fn3r~req:tools-binding-tools-7f63
+verdict: consistent
+statements:
+  req:mcp-fn3r: bdb34af435eb7d6d
+  req:tools-binding-tools-7f63: 3114253294b824c3

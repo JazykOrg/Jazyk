@@ -269,6 +269,26 @@ impl FileLock {
     }
 }
 
+impl Store {
+    pub(crate) fn with_committed_generation<T>(
+        out: &Path,
+        generation: u64,
+        run: impl FnOnce() -> T,
+    ) -> Result<T, String> {
+        let lock = FileLock::acquire(out);
+        #[cfg(not(target_arch = "wasm32"))]
+        let held = lock._file.is_some() || lock.marker.is_some();
+        #[cfg(target_arch = "wasm32")]
+        let held = lock.marker.is_some();
+        if !held || !Self::matches_committed_generation(out, generation) {
+            return Err(
+                "The committed graph could not be fenced at this generation; retry.".into(),
+            );
+        }
+        Ok(run())
+    }
+}
+
 impl Drop for FileLock {
     fn drop(&mut self) {
         if self.busy {

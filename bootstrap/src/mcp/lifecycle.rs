@@ -53,17 +53,27 @@ fn opening_goal_row(goal: &Goal, store: &Store) -> Value {
         }
         "reconcile-section" => {
             row["change"] = goal.change.clone();
+            let target = crate::model::split_section_ref(&goal.target);
             let pending: Vec<_> = goal.change["staleAnchors"]
                 .as_array()
                 .into_iter()
                 .flatten()
                 .filter_map(Value::as_str)
                 .filter(|id| {
-                    store
-                        .status
-                        .reevaluate
-                        .iter()
-                        .any(|pending| pending.as_str() == *id)
+                    target.as_ref().is_some_and(|(doc, section)| {
+                        store
+                            .graph
+                            .requirements
+                            .get(*id)
+                            .is_some_and(|requirement| {
+                                requirement.sources.iter().any(|source| {
+                                    source.doc == *doc
+                                        && store.source_needs_reevaluation(id, source)
+                                        && crate::goals::owning_section(store, doc, &source.section)
+                                            == *section
+                                })
+                            })
+                    })
                 })
                 .collect();
             row["pendingReevaluation"] = json!(pending);

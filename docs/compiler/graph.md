@@ -351,11 +351,13 @@ Their semantics:
   never causes automatic recreation. See [view tools](./tools.md#view-tools).
 - `place_anchor` rewrites one anchor's `doc` and `section` (and `quote` when given).
   An anchor whose quote does not locate in its new section stays stale, and its section
-  reconciles. With `reevaluate`, it drops the target section's hash in `sources/`, so the
-  section reconciles like an edited one. `orphan_anchor` records nothing; the anchor's stale state stands. Both are
+  reconciles. With `reevaluate`, the exact placed source remains pending in
+  `local/run.yaml` until its owning section resolves, even when the replacement
+  quote locates. Older flags that recorded only a requirement ID still load. A
+  commit carries those flags forward once per existing source and clears them
+  as each owning section resolves. `orphan_anchor` leaves the anchor stale. Both are
   staged only by [`place-anchors`](./goals/place-anchors.md) sessions, which commit them
-  like any changeset; the document's proposals are computed again at the next
-  derivation and no longer include a placed anchor.
+  like any changeset. The next derivation omits the decided proposals.
   Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the
   store and journals one `align` entry per build.
 - `edit_doc_prose` rewrites one text run in one document section. It is never staged
@@ -657,10 +659,10 @@ detail:
   [fan-out](./reconciler.md#fan-out)). `via` names the reference or computation that
   carried it (`section`, `entities`, `members`, `parent`, `from`, `ledger`, and the rest
   of the closed list in [change records](./reconciler.md#change-records)).
-- A goal's `cause` is the commit that made the finding true, when this machine's
-  [journal](#journal) holds it: the newest entry whose mutations touched the subject.
-  After a clone or a merge, a finding about work done elsewhere has no known cause, and
-  the goal is the same.
+- A goal's `cause` comes from the local change evidence or [journal](#journal) that made the finding true.
+  The goal kind determines attribution.
+  A `reconcile-section` goal that folds several edits uses the earliest contributing cause.
+  After a clone or a merge, a finding about work done elsewhere has no known cause, and the goal is the same.
 
 The kinds, what each is computed from, and the goal it feeds:
 
@@ -720,7 +722,7 @@ two machine-local kinds of file.
   mutation), so `jazyk explain` and `ripple` can name it;
 - the goals ended builds parked;
 - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet;
-- the requirements a `place_anchor` marked for re-evaluation;
+- the exact requirement sources a `place_anchor` marked for reevaluation;
 - the document set's resolved roots.
 
 `local/runs/<run>.yaml` holds one running graph build's own progress (a `jazyk

@@ -756,6 +756,52 @@ impl Store {
             .then_some(metadata)
     }
 
+    // A definite structural refusal can read only the requested canonical
+    // shards. Aliases, missing or unreadable shards, and a moving store go
+    // through ordinary admission, which also checks release and readiness.
+    pub(crate) fn committed_binding_mismatches(
+        out: &Path,
+        entity: &str,
+        requirements: &[&str],
+    ) -> Option<Vec<usize>> {
+        Self::stable_metadata(out, || {
+            if disk_version(out).ok()? != Some(STORE_VERSION) || !entity.starts_with("ent:") {
+                return None;
+            }
+            let canonical = |id: &str, kind: &str| {
+                let name = format!("{}.yaml", node_stem(id).0);
+                let graph = out.join("graph");
+                if yaml_read::<RedirectFile>(&graph.join("redirects").join(&name))
+                    .ok()?
+                    .is_some()
+                {
+                    return None;
+                }
+                let node =
+                    yaml_read::<serde_norway::Value>(&graph.join(kind).join(&name)).ok()??;
+                (node.get("id")?.as_str()? == id).then_some(node)
+            };
+
+            let owner = canonical(entity, "entities")?;
+            serde_norway::from_value::<Entity>(owner).ok()?;
+            let mut mismatches = Vec::new();
+            for (index, id) in requirements.iter().enumerate() {
+                if !id.starts_with("req:") {
+                    return None;
+                }
+                let node = canonical(id, "requirements")?;
+                let requirement = serde_norway::from_value::<Requirement>(node).ok()?;
+                let lead = requirement.entities.first()?;
+                if lead != entity {
+                    let lead_node = canonical(lead, "entities")?;
+                    serde_norway::from_value::<Entity>(lead_node).ok()?;
+                    mismatches.push(index);
+                }
+            }
+            Some(mismatches)
+        })
+    }
+
     pub(crate) fn committed_redirects(out: &Path) -> BTreeMap<String, String> {
         Self::stable_metadata(out, || {
             let mut errors = Vec::new();
@@ -1075,8 +1121,16 @@ impl Store {
             let run: super::v5::RunFile = shard(&crate::layout::run_file(out), &mut errors);
             store.status.changes = run.changes;
             store.status.parked = run.parked;
-            store.status.alignment = run.alignment;
+            store.status.alignment =
+                match yaml_read::<Vec<DocAlignment>>(&crate::layout::alignment_file(out)) {
+                    Ok(alignment) => alignment.unwrap_or(run.alignment),
+                    Err(error) => {
+                        errors.push(error);
+                        run.alignment
+                    }
+                };
             store.status.reevaluate = run.reevaluate;
+            store.status.reevaluate_sources = run.reevaluate_sources;
             store.status.roots = run.roots;
         }
         // The local half of the status. Mirrors docs/compiler/graph.md#the-generation.
@@ -1235,6 +1289,15 @@ impl Store {
             return;
         }
         let _marker = CommitMarker::begin(&self.out);
+        let alignment = crate::layout::alignment_file(&self.out);
+        // Write the protection before advancing the canonical source trees. An
+        // empty file supersedes local proposals left by a different checkout.
+        if !self.status.alignment.is_empty() || alignment.vexists() {
+            if let Err(error) = write_yaml(&alignment, &self.status.alignment) {
+                report_write(&alignment, Err(error));
+                return;
+            }
+        }
         self.save_nodes();
         self.save_status_files();
     }
@@ -1404,6 +1467,9 @@ impl Store {
             || loaded.graph.redirects != self.graph.redirects
         {
             return Err("saved graph differs from the pending commit image".into());
+        }
+        if loaded.status.alignment != self.status.alignment {
+            return Err("saved alignment differs from the pending commit image".into());
         }
         let referenced = reference_sources(&self.graph);
         let saved_referenced = reference_sources(&loaded.graph);

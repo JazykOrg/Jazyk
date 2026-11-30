@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:hosted-runtime-workspace-4xhw~req:task-runtime-settings-geeh
-verdict: consistent
-statements:
-  req:hosted-runtime-workspace-4xhw: 2d02484007199880
-  req:task-runtime-settings-geeh: 756bdb8aa3c53ff1

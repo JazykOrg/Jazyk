@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:place-anchors-created-when-2dn9
-statement: Pending alignment observations create place-anchors from anchored section changes, candidate rankings and homeless sources. Recompute them from source and graph.
+statement: The board derives place-anchors from current pending alignment proposals. Intake records the evidence for anchors with candidates that need a decision, and later edits refresh those candidates. The alignment-pending finding counts proposals and the goal change carries them.
 entities:
 - ent:compile-goal
 - ent:reconciler
@@ -9,12 +9,11 @@ sources:
 - doc: docs/compiler/goals/place-anchors.md
   section: /the-place-anchors-goal/created-when
   quote: |-
-    Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
-    The goal derives from an `alignment-pending` [change record](../graph.md#change-records)
-    on the document, computed per derivation: [alignment](../alignment.md) of the document's
-    [`sources/` file](../jazyk-folder.md#sourcesdoc-pathyaml) against the document on disk
-    leaves at least one proposal it cannot apply alone: an anchor whose section was edited,
-    split, merged, or deleted, with candidates ranked by similarity, or with no candidate at
-    all (`homeless`). The proposals are computed again by every derivation, the same while
-    the document and the graph stand; the finding's `detail` counts them, and the goal's
-    `change` is the document's proposals.
+    The board derives placement goals from pending alignment evidence
+    ([what needs building](../graph.md#what-needs-building)). Alignment compares the
+    stored sections with the current document and records a proposal when an anchor
+    still has candidates but needs a decision. Store evidence in
+    [`graph/alignment.yaml`](../jazyk-folder.md#graphalignmentyaml). Later edits
+    refresh candidates from the current sections. The `alignment-pending` finding
+    counts the proposals, and the goal's `change` carries the proposals for its
+    document. An anchor with no candidate follows the ordinary stale-source rules.

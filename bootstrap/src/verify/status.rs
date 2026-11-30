@@ -312,7 +312,7 @@ pub fn pending(
         if !actionable {
             continue;
         }
-        out.push(json!({
+        let mut item = json!({
             "requirement": rid,
             "entity": row.entity,
             "status": status,
@@ -321,7 +321,11 @@ pub fn pending(
             "test": {"kind": row.test.kind, "label": row.test.label, "artifact": row.test.artifact,
                      "name": row.test.name, "run": row.test.run, "cwd": row.test.cwd},
             "lastVerdict": row.verdict,
-        }));
+        });
+        if filter == Some("all") {
+            item["evidenceProvenance"] = row.evidence_provenance();
+        }
+        out.push(item);
     }
     // Graph requirements with no ledger row at all.
     for (rid, r) in &store.graph.requirements {

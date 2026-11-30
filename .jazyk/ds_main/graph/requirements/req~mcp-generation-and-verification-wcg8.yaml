@@ -1,0 +1,17 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-wcg8
+statement: A binding receipt establishes the result retained by the local Jazyk runtime for the configured task, test assertion and captured inputs. The binding worker selects an appropriate test for each criterion. Without testRunId, accept external evidence under the caller-reported contract, with the caller responsible for executing the declared test and reporting the verdict for the current files.
+entities:
+- ent:binding
+- ent:generation-ledger
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    The receipt trusts Jazyk's local runtime records, the configured task, and
+    the test's asserted behavior. It proves the retained run result for those
+    inputs. Selection of the correct test for a criterion remains the binding
+    worker's responsibility. Bindings without `testRunId` keep the existing
+    external evidence contract. The caller is responsible for running the
+    declared test and reporting a verdict for the current files.

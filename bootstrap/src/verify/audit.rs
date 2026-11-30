@@ -57,6 +57,7 @@ pub fn audit(store: &Store, gs: &GenSettings) -> Value {
             // (docs/consumers/gen.md#runners).
             if row.verdict != "none" {
                 row.verdict = "none".into();
+                row.evidence_origin = None;
                 row.exit_code = None;
                 reset.push(rid.clone());
             }
@@ -161,6 +162,7 @@ pub fn audit(store: &Store, gs: &GenSettings) -> Value {
                     verdict: "none".into(),
                     last_run: None,
                     exit_code: None,
+                    evidence_origin: None,
                     evidence: None,
                 },
             );

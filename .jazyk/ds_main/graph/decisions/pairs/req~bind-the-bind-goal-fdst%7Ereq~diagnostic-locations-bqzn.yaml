@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:bind-the-bind-goal-fdst~req:diagnostic-locations-bqzn
+verdict: consistent
+statements:
+  req:bind-the-bind-goal-fdst: f19b9dac6cbc4a22
+  req:diagnostic-locations-bqzn: d22a5368eebe3637

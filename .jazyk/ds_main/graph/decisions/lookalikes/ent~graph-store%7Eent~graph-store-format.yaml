@@ -2,4 +2,4 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/lookalike.json
 id: ent:graph-store~ent:graph-store-format
 verdict: separate
-score: 0.62
+score: 0.61

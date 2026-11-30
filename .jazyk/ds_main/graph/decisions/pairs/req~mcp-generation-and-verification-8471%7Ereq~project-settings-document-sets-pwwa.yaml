@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:mcp-generation-and-verification-8471~req:project-settings-document-sets-pwwa
+verdict: consistent
+statements:
+  req:mcp-generation-and-verification-8471: 13d503564d0cb6c2
+  req:project-settings-document-sets-pwwa: dfea01748e7e473b

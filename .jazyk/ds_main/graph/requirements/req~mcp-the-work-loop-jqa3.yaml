@@ -1,13 +1,20 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:mcp-the-work-loop-jqa3
-statement: Ordinary begin_goals opens the next ready batch, a batch by ID, or the complete scheduled batch containing all named goals. Binding, generation and verification begin calls each claim one ledger row. Goal opening returns instructions and loaded-set package, and ledger opening returns its row package.
+statement: Ordinary begin_goals opens the next ready batch, a batch by ID, or the complete scheduled batch containing all named goals. Exact pair review opens only the requested pairs. Generation and verification openings select one row each. Binding can open one row or an exact cohort for existing evidence. Goal openings return instructions and a loaded-set package. Ledger openings return the selected row or cohort package.
 entities:
 - ent:mcp-server
 sources:
 - doc: docs/frontends/mcp.md
   section: /mcp/the-work-loop
-  quote: '2. Begin: `begin_goals` opens the next ready batch, the named batch, or the scheduled batch containing all named goals. Exact pair review opens only the requested pairs. `begin_binding`, `begin_generation`, and `begin_verification` claim one row each. The reply is the batch''s contract: the assembled prompt as `instructions` and the loaded set as `package` for goals, the package for the rest.'
+  quote: |-
+    2. Begin: `begin_goals` opens the next ready batch, the named batch, or the
+       scheduled batch containing all named goals. Exact pair review opens only the
+       requested pairs. `begin_generation` and `begin_verification` open one row
+       each. `begin_binding` can open one row or an
+       [exact cohort for existing evidence](#generation-and-verification-over-mcp).
+       Goal openings return `instructions` and the loaded `package`. Ledger
+       openings return the selected row or cohort package.
 - doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
   quote: '- `begin_goals({batch?, goals?, full?})` opens the named batch on the current board, the entire scheduled batch containing all named `goals`, or (with neither) the next ready batch (the highest ready tier, one locality, filled to the context budget: [batching](../compiler/reconciler.md#batching)). A `batch` the current board does not hold is refused, and the reply carries the current batches so the agent picks again without a second `goals` call.'

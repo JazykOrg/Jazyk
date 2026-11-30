@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-mutations-gk9s~req:place-anchors-gate-h9vc
-verdict: consistent
-statements:
-  req:graph-mutations-gk9s: 4029fae70135aa35
-  req:place-anchors-gate-h9vc: 02135f503e8cef71

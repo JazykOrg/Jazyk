@@ -868,7 +868,7 @@ pub struct AnchorProposal {
     pub candidates: Vec<AnchorCandidate>,
 }
 
-// The pending proposals of one target document, persisted in status.yaml.
+// The pending proposals of one target document in the canonical alignment record.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct DocAlignment {
     pub doc: String,
@@ -1412,6 +1412,12 @@ pub const DECISION_KINDS: [&str; 8] = [
     "curation",
 ];
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SourceReevaluation {
+    pub requirement: String,
+    pub source: SourceRef,
+}
+
 // The whole of status.yaml. Mirrors docs/compiler/graph.md#storage-layout.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Status {
@@ -1448,10 +1454,12 @@ pub struct Status {
     // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub alignment: Vec<DocAlignment>,
-    // Anchors a place-anchors session placed with `reevaluate`: listed as stale anchors
-    // on their document's reconcile item until that session addresses them.
+    // Older stores flagged whole requirements without recording the source.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub reevaluate: Vec<String>,
+    // The exact placed sources still owed a reconcile-section decision.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reevaluate_sources: Vec<SourceReevaluation>,
     // The documents matching the project roots, stamped by the build at sync. Commits
     // outside a build read it to order documents by link level.
     // Mirrors docs/compiler/graph.md#storage-layout and reconciler.md#link-levels.
@@ -1478,6 +1486,7 @@ impl Default for Status {
             diagnostics: BTreeMap::new(),
             alignment: Vec::new(),
             reevaluate: Vec::new(),
+            reevaluate_sources: Vec::new(),
             roots: Vec::new(),
             lookalikes: Vec::new(),
         }

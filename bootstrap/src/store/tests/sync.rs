@@ -233,7 +233,7 @@ fn sync_docs_numbers_one_generation_without_duplicate_record_ids() {
 }
 
 // A moved-and-edited section yields proposals, not stale anchors; the block persists
-// in status.yaml and the anchor survives the sweep until the session decides.
+// with the graph and the anchor survives the sweep until the session decides.
 #[test]
 fn sync_docs_proposes_for_a_moved_and_edited_section_and_gc_waits() {
     let mut s = Store {
@@ -414,6 +414,7 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     );
     assert_eq!(report.applied, 3, "{:?}", report.skipped);
     assert!(s.status.alignment.is_empty());
+    assert!(Store::load(&s.out).status.alignment.is_empty());
     assert!(!s.status.has_change(CHANGE_ALIGNMENT_PENDING, "t.md"));
     assert_eq!(
         s.graph.requirements["req:t-1"]
@@ -443,7 +444,8 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         report.swept
     );
     assert!(s.status.has_change(CHANGE_REQ_DELETED, "req:t-3"));
-    assert_eq!(s.status.reevaluate, vec!["req:t-2".to_string()]);
+    assert_eq!(s.status.reevaluate_sources.len(), 1);
+    assert!(s.source_needs_reevaluation("req:t-2", &s.graph.requirements["req:t-2"].sources[0]));
     // A substantive quote change is a revision owed a pair judgment: the commit
     // records it, and the sweep behind it clears the record at once because
     // req:t-2 has no candidate pair (docs/compiler/reconciler.md#pairs). The
@@ -474,7 +476,8 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
     // A commit that leaves the flagged anchor alone leaves the flag; resolving
     // the section's reconcile goal clears it.
     s.apply(vec![], &session());
-    assert_eq!(s.status.reevaluate, vec!["req:t-2".to_string()]);
+    assert_eq!(s.status.reevaluate_sources.len(), 1);
+    assert!(s.source_needs_reevaluation("req:t-2", &s.graph.requirements["req:t-2"].sources[0]));
     let mut commit = session();
     commit.resolved.push(Resolved {
         goal: "g:reconcile-section:t.md#/t/basket".into(),
@@ -482,7 +485,297 @@ fn place_and_orphan_anchor_apply_and_clear_the_block() {
         evidence: serde_json::Value::Null,
     });
     s.apply(vec![], &commit);
-    assert!(s.status.reevaluate.is_empty());
+    assert!(s.status.reevaluate_sources.is_empty());
+}
+
+#[test]
+fn placement_reevaluation_completes_independently_at_each_source() {
+    use crate::goals::{GoalKind, ReconcileSection};
+    let mut store = Store {
+        out: own_dir("source-reevaluation"),
+        ..Default::default()
+    };
+    let id = "req:queue";
+    let sources = [
+        mention("root.md", "/root", "The queue preserves accepted tickets."),
+        mention("worker.md", "/worker/old", "Tickets stay in the queue."),
+        mention(
+            "report.md",
+            "/report/old",
+            "The report shows accepted tickets.",
+        ),
+    ];
+    let targets = [
+        mention(
+            "worker.md",
+            "/worker/current",
+            "Accepted tickets stay in the queue.",
+        ),
+        mention(
+            "report.md",
+            "/report/current",
+            "The report lists accepted tickets.",
+        ),
+    ];
+    seed_doc(
+        &mut store,
+        "root.md",
+        "# Root\n\nThe queue preserves accepted tickets.",
+    );
+    seed_doc(&mut store, "worker.md", "# Worker\n\n## Old\n\nTickets stay in the queue.\n\n## Current\n\nAccepted tickets stay in the queue.");
+    seed_doc(&mut store, "report.md", "# Report\n\n## Old\n\nThe report shows accepted tickets.\n\n## Current\n\nThe report lists accepted tickets.");
+    store.graph.requirements.insert(
+        id.into(),
+        Requirement {
+            statement: "Preserve accepted tickets.".into(),
+            sources: sources.to_vec(),
+            ..Default::default()
+        },
+    );
+    let coverage = sources
+        .iter()
+        .chain(&targets)
+        .map(|source| Op::SetCoverage {
+            doc: source.doc.clone(),
+            section: source.section.clone(),
+            state: "covered".into(),
+            note: None,
+        })
+        .collect();
+    store.apply(coverage, &session());
+    let pending = |store: &Store| {
+        ReconcileSection
+            .derive_goals(store, &crate::gen::GenSettings::from_out(&store.out))
+            .into_iter()
+            .map(|goal| goal.target)
+            .collect::<BTreeSet<_>>()
+    };
+    assert!(pending(&store).is_empty());
+
+    store.apply(
+        sources[1..]
+            .iter()
+            .zip(&targets)
+            .map(|(from, to)| Op::PlaceAnchor {
+                id: id.into(),
+                from: from.clone(),
+                to: to.clone(),
+                reevaluate: true,
+            })
+            .collect(),
+        &session(),
+    );
+    let mut store = Store::load(&store.out);
+    let worker = "worker.md#/worker/current".to_string();
+    let report = "report.md#/report/current".to_string();
+    assert_eq!(
+        pending(&store),
+        BTreeSet::from([worker.clone(), report.clone()])
+    );
+    assert!(!store.source_needs_reevaluation(id, &sources[0]));
+
+    let reaffirm = |source: &SourceRef| Op::AddRequirementSource {
+        id: id.into(),
+        source: source.clone(),
+    };
+    let worker_sections = vec![targets[0].section.clone()];
+    let worker_scope = &[("worker.md", worker_sections.as_slice())];
+    assert_eq!(
+        crate::goals::untouched_stale(&store, &[reaffirm(&sources[0])], &[], worker_scope),
+        vec![id]
+    );
+    assert!(
+        crate::goals::untouched_stale(&store, &[reaffirm(&targets[0])], &[], worker_scope)
+            .is_empty()
+    );
+    let finish = |store: &mut Store, target: &str, source: &SourceRef| {
+        let mut commit = session();
+        commit.resolved.push(Resolved {
+            goal: format!("g:reconcile-section:{target}"),
+            justification: "The current quote supports the same obligation.".into(),
+            evidence: serde_json::Value::Null,
+        });
+        let result = store.apply(vec![reaffirm(source)], &commit);
+        assert!(result.skipped.is_empty(), "{:?}", result.skipped);
+    };
+    finish(&mut store, &worker, &targets[0]);
+    assert_eq!(
+        pending(&Store::load(&store.out)),
+        BTreeSet::from([report.clone()])
+    );
+    finish(&mut store, &report, &targets[1]);
+    store = Store::load(&store.out);
+    assert!(pending(&store).is_empty());
+    assert_eq!(
+        store.graph.requirements[id].sources,
+        vec![sources[0].clone(), targets[0].clone(), targets[1].clone()]
+    );
+
+    // A pre-upgrade ID had no source identity. It retains all existing evidence,
+    // but completing a secondary section must not schedule that section again.
+    store.status.reevaluate.push(id.into());
+    store.save_for_test();
+    store = Store::load(&store.out);
+    assert!(pending(&store).contains(&worker));
+    finish(&mut store, &worker, &targets[0]);
+    store = Store::load(&store.out);
+    assert_eq!(
+        pending(&store),
+        BTreeSet::from(["root.md#/root".into(), report])
+    );
+}
+
+#[test]
+fn pending_alignment_survives_a_canonical_transfer_and_a_second_edit() {
+    let mut original = Store {
+        out: own_dir("portable-alignment"),
+        ..Default::default()
+    };
+    let before = "# T\n\n## Rule\n\nThe queue rejects stale tickets. The queue keeps every accepted ticket in order. The implementation records queue events beside the ticket history.";
+    let after = before
+        .replace("## Rule", "## Handling")
+        .replace("stale tickets", "expired tickets");
+    let parse = |text: &str| {
+        BTreeMap::from([(
+            "docs/main.md".into(),
+            (hash_hex(text), crate::md::parse_sections(text)),
+        )])
+    };
+    original.sync_docs(&parse(before));
+    let quote = "The queue rejects stale tickets.";
+    original
+        .graph
+        .requirements
+        .insert("req:queue".into(), req_at("docs/main.md", "/t/rule", quote));
+    original.sync_docs(&parse(&after));
+    let evidence = original.status.alignment.clone();
+    assert_eq!(evidence.len(), 1);
+    assert_eq!(evidence[0].proposals.len(), 1);
+    let first = &evidence[0].proposals[0];
+    assert_eq!(first.from, "docs/main.md#/t/rule");
+    assert_eq!(first.quote, quote);
+    assert!(first.excerpt.contains(quote));
+    assert_eq!(first.candidates[0].section, "docs/main.md#/t/handling");
+    assert!(!original.docs["docs/main.md"]
+        .sections
+        .contains_key("/t/rule"));
+
+    // An existing local-only record upgrades on the first write.
+    let portable = crate::layout::alignment_file(&original.out);
+    std::fs::remove_file(&portable).unwrap();
+    let mut legacy = Store::load(&original.out);
+    assert_eq!(legacy.status.alignment, evidence);
+    legacy.write_status("save portable evidence").unwrap();
+    assert!(portable.exists());
+
+    let transfer = own_dir("portable-alignment-copy");
+    std::fs::copy(original.out.join("store.yaml"), transfer.join("store.yaml")).unwrap();
+    for folder in ["graph", "sources"] {
+        copy_dir(&original.out.join(folder), &transfer.join(folder));
+    }
+    let mut copied = Store::load(&transfer);
+    assert_eq!(copied.status.alignment, evidence);
+    assert!(copied
+        .status
+        .has_change(CHANGE_ALIGNMENT_PENDING, "docs/main.md"));
+    copied.sync_docs_in_memory(&parse(&after));
+    copied.gc();
+    assert_eq!(
+        copied.graph.requirements["req:queue"].sources[0].quote,
+        quote
+    );
+
+    let second = format!(
+        "{}\n\n## Unrelated\n\nThis describes a different feature.",
+        after.replace("expired tickets", "revised tickets")
+    );
+    for mut store in [Store::load(&original.out), Store::load(&transfer)] {
+        store.sync_docs(&parse(&second));
+        let replanned = &store.status.alignment[0].proposals[0];
+        assert_eq!(replanned.from, first.from);
+        assert_eq!(replanned.quote, first.quote);
+        assert_eq!(replanned.excerpt, first.excerpt);
+        assert_eq!(replanned.candidates[0].section, "docs/main.md#/t/handling");
+        assert!(replanned.candidates[0].excerpt.contains("revised tickets"));
+        store.gc();
+        assert_eq!(
+            store.graph.requirements["req:queue"].sources[0].section,
+            "/t/rule"
+        );
+        let reloaded = Store::load(&store.out);
+        assert_eq!(reloaded.status.alignment, store.status.alignment);
+
+        // A fresh search can still prove that the anchor has no home.
+        let local_path = crate::layout::run_file(&store.out);
+        let stale_local = std::fs::read(&local_path).unwrap();
+        store.sync_docs(&parse("# Zodiac\n\nPlanets travel."));
+        assert!(store.status.alignment.is_empty());
+        std::fs::write(&local_path, stale_local).unwrap();
+        assert!(Store::load(&store.out).status.alignment.is_empty());
+        store.gc();
+        assert!(!store.graph.requirements.contains_key("req:queue"));
+    }
+}
+
+#[test]
+fn pending_alignment_tracks_a_matched_destination_across_files() {
+    let mut store = Store {
+        out: own_dir("portable-alignment-cross-file"),
+        ..Default::default()
+    };
+    let quote = "The queue rejects stale tickets.";
+    let body = format!(
+        "{quote} The queue keeps every accepted ticket in order. The implementation records queue events beside the ticket history."
+    );
+    let docs = |original: &str, destination: &str| {
+        [("source.md", original), ("destination.md", destination)]
+            .into_iter()
+            .map(|(path, text)| {
+                (
+                    path.into(),
+                    (hash_hex(text), crate::md::parse_sections(text)),
+                )
+            })
+            .collect()
+    };
+    store.sync_docs(&docs(
+        &format!("# Reference\n\n## Rule\n\n{body}"),
+        "# Guide",
+    ));
+    store.graph.requirements.insert(
+        "req:queue".into(),
+        req_at("source.md", "/reference/rule", quote),
+    );
+    let edited = body.replace("stale tickets", "expired tickets");
+    store.sync_docs(&docs(
+        "# Reference",
+        &format!("# Guide\n\n## Handling\n\n{edited}"),
+    ));
+    let first = &store.status.alignment[0].proposals[0];
+    assert_eq!(
+        first.candidates[0].section,
+        "destination.md#/guide/handling"
+    );
+    assert!(!first.candidates[0].quote_locates);
+
+    let mut store = Store::load(&store.out);
+    store.sync_docs(&docs(
+        "# Reference",
+        &format!("# Guide\n\n## Ticket Handling\n\n{edited}"),
+    ));
+    let proposal = &store.status.alignment[0].proposals[0];
+    assert_eq!(proposal.from, "source.md#/reference/rule");
+    assert_eq!(proposal.quote, quote);
+    assert_eq!(
+        proposal.candidates[0].section,
+        "destination.md#/guide/ticket-handling"
+    );
+    assert!(!proposal.candidates[0].quote_locates);
+    store.gc();
+    assert_eq!(
+        store.graph.requirements["req:queue"].sources[0].quote,
+        quote
+    );
 }
 
 // Exact moves are journaled, and a heading level change is an exact move: nothing

@@ -644,6 +644,7 @@ pub fn mark(
                         verdict: "none".into(),
                         last_run: None,
                         exit_code: None,
+                        evidence_origin: None,
                         evidence: None,
                     });
                     tests.insert(cid, value);
@@ -686,6 +687,7 @@ pub fn mark(
             }) {
                 for test in tests.values_mut() {
                     test.verdict = "none".into();
+                    test.evidence_origin = None;
                     test.last_run = None;
                     test.exit_code = None;
                     test.evidence = None;
@@ -706,6 +708,7 @@ pub fn mark(
                     verdict,
                     last_run,
                     exit_code,
+                    evidence_origin: prior.and_then(|row| row.evidence_origin.clone()),
                     evidence,
                 },
             );

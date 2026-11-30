@@ -3,5 +3,5 @@
 id: req:place-anchors-readiness-pe19~req:reconcile-section-readiness-p4tz
 verdict: consistent
 statements:
-  req:place-anchors-readiness-pe19: 94cbdda10444d78b
+  req:place-anchors-readiness-pe19: 14e04ed84c918600
   req:reconcile-section-readiness-p4tz: 44a91a64e384b9e4

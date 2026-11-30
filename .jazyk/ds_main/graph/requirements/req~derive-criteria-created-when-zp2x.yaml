@@ -6,6 +6,7 @@ entities:
 - ent:criterion
 - ent:statement
 - ent:requirement
+- ent:generation
 sources:
 - doc: docs/compiler/goals/derive-criteria.md
   section: /derive-criteria/created-when

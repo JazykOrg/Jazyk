@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:mcp-the-control-plane-over-mcp-etph~req:mcp-the-work-loop-jqa3
-verdict: consistent
-statements:
-  req:mcp-the-control-plane-over-mcp-etph: 3cc1c11091a6afe2
-  req:mcp-the-work-loop-jqa3: 0d34f1a4a713361a

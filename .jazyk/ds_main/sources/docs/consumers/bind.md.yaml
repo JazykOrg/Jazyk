@@ -350,7 +350,7 @@ coverage:
   /binding/the-bind-goal:
     state: covered
     note: 'Quoted binding obligations: req:bind-the-bind-goal-fdst, req:bind-the-bind-goal-r3w1, req:bind-the-bind-goal-85q0, req:bind-the-bind-goal-vy6r, req:bind-the-bind-goal-q9f7, req:bind-the-bind-goal-010m, req:bind-the-bind-goal-qq4v, req:bind-the-bind-goal-vqcq, req:bind-the-bind-goal-xbje, req:bind-the-bind-goal-k1xb, req:bind-the-bind-goal-7kbg, req:bind-the-bind-goal-n5xv, req:bind-the-bind-goal-m6c9, req:bind-the-bind-goal-6fkx, req:bind-the-bind-goal-s9x4, req:bind-the-bind-goal-r8er, req:bind-the-bind-goal-gjzd, req:bind-the-bind-goal-qy56, req:bind-the-bind-goal-x3bw.'
-    claimedBy: g133
+    claimedBy: g10
   /binding/the-unclaimed-report:
     state: covered
     note: 'Quoted binding obligations: req:bind-the-unclaimed-report-dxyk, req:bind-the-unclaimed-report-1q4e, req:bind-the-unclaimed-report-9vs7, req:bind-the-unclaimed-report-4g20.'

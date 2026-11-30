@@ -3,5 +3,5 @@
 id: req:place-anchors-created-when-hzp3~req:retrace-created-when-3teb
 verdict: consistent
 statements:
-  req:place-anchors-created-when-hzp3: 72a23f435fae57f1
-  req:retrace-created-when-3teb: c0ed1718fd2323e9
+  req:place-anchors-created-when-hzp3: a0be5576e1f79174
+  req:retrace-created-when-3teb: ae55b5a11462f9c1

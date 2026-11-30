@@ -1,0 +1,18 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:tools-binding-tools-7f63
+statement: A single-row MCP begin_binding caller may set deferInstructions to replace inline instructions with an instructionSkill reference. Fetch the bind skill using the returned read_jazyk_skill call when its body is missing or the contentHash has changed. Reuse a matching cached body. Return the same per-requirement evidence and enforce the same gates in either response. Saved-task guidance remains in execute-task.
+entities:
+- ent:binding
+- ent:mcp-server
+sources:
+- doc: docs/compiler/tools.md
+  section: /tools/binding-tools
+  quote: |-
+    - MCP callers can set `deferInstructions: true` to receive `instructionSkill`
+      in place of inline instructions. Reuse the bind skill body only when its
+      `contentHash` matches. Fetch it with the returned `read_jazyk_skill` call
+      when the body is missing or its digest has changed. A new worker or a worker
+      resuming without that body fetches it before acting. Per-requirement evidence
+      and gates are the same in either response. Saved-task guidance is available
+      separately through the `execute-task` skill.

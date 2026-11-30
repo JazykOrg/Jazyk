@@ -2,9 +2,13 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:mcp-compilation-over-mcp-z5hs
 requirement: req:mcp-compilation-over-mcp-6pvz
-statement: Ordinary reconciliation opening includes change and pendingReevaluation for the goal's own stale anchors, including any still-locating flagged quotes; an empty array means none.
+statement: Open two section goals that reference the same requirement, with reevaluation pending for just one exact source. The owning row lists the requirement ID in pendingReevaluation, including for a still-locating quote. The other row has an empty list.
 kind: positive
 source:
   doc: docs/frontends/mcp.md
   section: /mcp/compilation-over-mcp
-  quote: A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own `change.staleAnchors` that still have a reevaluation flag. A flagged quote can already locate. An empty `pendingReevaluation` array means no flagged anchors in that goal.
+  quote: |-
+    A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
+      `change.staleAnchors` with a reevaluation flag on a source owned by the goal's
+      section. A flagged quote can already locate. An empty `pendingReevaluation`
+      array means no flagged anchors in that goal.

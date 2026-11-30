@@ -1,0 +1,14 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-zh3q
+requirement: req:mcp-generation-and-verification-gj28
+statement: Re-recording a binding with unchanged evidence and keeping its verdict preserves that verdict's existing origin.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    Jazyk records the origin when it replaces a verdict and clears the origin
+    when it discards that verdict. It carries the origin with a verdict kept
+    across an unchanged binding. Evidence text and selectors do not determine
+    origin. Verdict freshness and `verified` retain their existing rules.

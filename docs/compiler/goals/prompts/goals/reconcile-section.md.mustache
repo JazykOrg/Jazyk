@@ -54,7 +54,7 @@ For a stale quote, attach the fresh quote to the existing requirement when the o
 
 Stale anchors are a contract: for each one listed, re-record it when the document still states the fact, revise it when the fact changed, delete it when the fact is gone; an untouched anchor parks the goal and drops the section's coverage mark with it.
 
-`place_anchor` with `reevaluate: true` can save a quote that already locates. A structured opening lists these requirements in `pendingReevaluation`. Read the quote in context to decide what the text now requires. If the obligation stays on the same requirement ID, stage its exact current quote in this reconcile batch. Include `statement` only when it needs revision. A statement-only update supplies no quote for `added-line-unaccounted`.
+`place_anchor` with `reevaluate: true` can save a quote that already locates. A structured opening lists requirements with a flagged source owned by this section in `pendingReevaluation`. Review sibling quotes as context for the obligation. Read the quote in context to decide what the text now requires. If the obligation stays on the same requirement ID, stage its exact current quote in this reconcile batch. Include `statement` only when it needs revision. A statement-only update supplies no quote for `added-line-unaccounted`.
 
 For example, if the existing hold expiry changes from 21 to 14 days, the requirement has exactly one source in this section, and no other source still states 21 days, call `update_requirement` with these arguments.
 

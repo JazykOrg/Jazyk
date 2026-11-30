@@ -7,4 +7,5 @@ not_about:
 - req:gui-api-z818
 - req:gui-workflow-jobs-t1rk
 - req:jazyk-folder-open-changeset-8etn
+definition: A document set is a named project scope with its own graph, ledger, diagnostics, diagrams and compile state.
 parent: ent:jazyk

@@ -47,7 +47,9 @@ until a release approves them:
   it to the hash after, since the commit absorbed the new text and nothing in it
   waits to be read.
 - A `generate` goal is blocked until `released.generate` equals the graph's current
-  generation. A commit moves the generation, so new graph facts gate new generation
+  generation. At generation zero, the control file must also record an explicit
+  generation release in `released.generate_zero_approved`. A missing marker or a
+  legacy zero alone leaves manual work gated. A commit moves the generation, so new graph facts gate new generation
   work until the next release. The generate release first syncs the documents on disk
   into the store, writing the pending `edit` entry a build would write, and approves
   the generation that results, so the approval covers the state the human sees. A

@@ -668,11 +668,13 @@ sections:
         never causes automatic recreation. See [view tools](./tools.md#view-tools).
       - `place_anchor` rewrites one anchor's `doc` and `section` (and `quote` when given).
         An anchor whose quote does not locate in its new section stays stale, and its section
-        reconciles. With `reevaluate`, it drops the target section's hash in `sources/`, so the
-        section reconciles like an edited one. `orphan_anchor` records nothing; the anchor's stale state stands. Both are
+        reconciles. With `reevaluate`, the exact placed source remains pending in
+        `local/run.yaml` until its owning section resolves, even when the replacement
+        quote locates. Older flags that recorded only a requirement ID still load. A
+        commit carries those flags forward once per existing source and clears them
+        as each owning section resolves. `orphan_anchor` leaves the anchor stale. Both are
         staged only by [`place-anchors`](./goals/place-anchors.md) sessions, which commit them
-        like any changeset; the document's proposals are computed again at the next
-        derivation and no longer include a placed anchor.
+        like any changeset. The next derivation omits the decided proposals.
         Exact moves never reach a session: [alignment](./alignment.md) rewrites them in the
         store and journals one `align` entry per build.
       - `edit_doc_prose` rewrites one text run in one document section. It is never staged
@@ -707,7 +709,7 @@ sections:
       - `bump_limit` sets `limits.<limit>` on one entity or view to a value, recorded with
         decree provenance in the journal. See
         [per-node bumps](#per-node-bumps).
-    hash: 1bae5d7d6d65cd80
+    hash: 7df2e33fa1bfd034
   /graph-store/obsolete-requirement-fields:
     title: Obsolete requirement fields
     kind: heading
@@ -1229,7 +1231,7 @@ sections:
         mutation), so `jazyk explain` and `ripple` can name it;
       - the goals ended builds parked;
       - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet;
-      - the requirements a `place_anchor` marked for re-evaluation;
+      - the exact requirement sources a `place_anchor` marked for reevaluation;
       - the document set's resolved roots.
 
       `local/runs/<run>.yaml` holds one running graph build's own progress (a `jazyk
@@ -1255,7 +1257,7 @@ sections:
       deploy resumes where it stopped, and the host purges it when the build ends
       ([durable execution](./hosted-runtime.md#durable-execution)). Losing it costs nothing
       but the order and the causes: the next derivation finds the same work.
-    hash: bdb4d091fc9e7605
+    hash: 3c0e5a96ec0baca8
   /graph-store/what-needs-building/change-records:
     title: Change records
     kind: heading
@@ -1290,10 +1292,10 @@ sections:
         [fan-out](./reconciler.md#fan-out)). `via` names the reference or computation that
         carried it (`section`, `entities`, `members`, `parent`, `from`, `ledger`, and the rest
         of the closed list in [change records](./reconciler.md#change-records)).
-      - A goal's `cause` is the commit that made the finding true, when this machine's
-        [journal](#journal) holds it: the newest entry whose mutations touched the subject.
-        After a clone or a merge, a finding about work done elsewhere has no known cause, and
-        the goal is the same.
+      - A goal's `cause` comes from the local change evidence or [journal](#journal) that made the finding true.
+        The goal kind determines attribution.
+        A `reconcile-section` goal that folds several edits uses the earliest contributing cause.
+        After a clone or a merge, a finding about work done elsewhere has no known cause, and the goal is the same.
 
       The kinds, what each is computed from, and the goal it feeds:
 
@@ -1340,7 +1342,7 @@ sections:
       Decisions on the survivor remain valid when both endpoint statements still
       match. A decision on the absorbed requirement is never retargeted to the
       survivor. The resulting pair needs its own judgment if eligible.
-    hash: 8f05f798afac2477
+    hash: 400d4c50f0b2c56d
   /graph-store/what-needs-building/change-records/code-block-1:
     title: yaml
     kind: code-block
@@ -1421,8 +1423,8 @@ coverage:
     claimedBy: g63
   /graph-store/mutations:
     state: covered
-    note: Quoted requirements cover store behavior, persistence, layout, and node bytes. Existing obligations reuse their matching source locations.
-    claimedBy: g53
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g33
   /graph-store/obsolete-requirement-fields:
     state: covered
     note: Quoted requirements and attached sources cover source mutation, authored persistence, or legacy field compatibility.
@@ -1469,8 +1471,8 @@ coverage:
     claimedBy: g55
   /graph-store/what-needs-building/a-build-s-progress:
     state: covered
-    note: Quoted requirements capture local run state, causal records, and evidence retention. The sample shows the journal format.
-    claimedBy: g60
+    note: The exact current quotes account for the scoped pending reevaluation and independent ownership of sibling sources.
+    claimedBy: g33
   /graph-store/what-needs-building/change-records:
     state: covered
     note: The exact placed rows cover the clarified entity review fingerprint and adjoining unchanged conformance route.

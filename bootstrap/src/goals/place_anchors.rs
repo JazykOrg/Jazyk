@@ -25,23 +25,37 @@ pub fn untouched_stale(
     scopes: &[(&str, &[String])],
 ) -> Vec<String> {
     let mut untouched: Vec<String> = Vec::new();
+    let in_scope = |src: &SourceRef| {
+        scopes.is_empty()
+            || scopes.iter().any(|(doc, sections)| {
+                *doc == src.doc
+                    && (sections.is_empty()
+                        || sections.contains(&src.section)
+                        || sections.contains(&owning_section(store, doc, &src.section)))
+            })
+    };
+    // Commit revalidates the gate against the current store. Include flags
+    // introduced since this scope was opened, even if its stale list was empty.
+    let mut anchors: BTreeSet<&str> = anchors.iter().map(String::as_str).collect();
+    if !scopes.is_empty() {
+        anchors.extend(
+            store
+                .status
+                .reevaluate_sources
+                .iter()
+                .filter(|entry| in_scope(&entry.source))
+                .map(|entry| entry.requirement.as_str()),
+        );
+        anchors.extend(store.status.reevaluate.iter().map(String::as_str));
+    }
     for a in anchors {
         let Some(r) = store.graph.requirements.get(a) else {
             continue;
         };
         for src in &r.sources {
-            if !scopes.is_empty()
-                && !scopes.iter().any(|(doc, sections)| {
-                    *doc == src.doc
-                        && (sections.is_empty()
-                            || sections.contains(&src.section)
-                            || sections.contains(&owning_section(store, doc, &src.section)))
-                })
-            {
-                continue;
-            }
-            if store.quote_locates(&src.doc, &src.section, &src.quote)
-                && !store.status.reevaluate.contains(a)
+            if !in_scope(src)
+                || (store.quote_locates(&src.doc, &src.section, &src.quote)
+                    && !store.source_needs_reevaluation(a, src))
             {
                 continue;
             }
@@ -71,7 +85,7 @@ pub fn untouched_stale(
                 _ => false,
             });
             if !addressed {
-                untouched.push(a.clone());
+                untouched.push(a.to_owned());
             }
         }
     }

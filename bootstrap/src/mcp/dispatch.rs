@@ -317,7 +317,21 @@ impl McpServer {
                     if name == "update_tasks" {
                         self.accept_task_revision(&reply, previous_config.as_deref());
                     }
-                    self.worker_reply(&name, reply)
+                    let mut reply = self.worker_reply(&name, reply);
+                    if name == "begin_binding"
+                        && params["arguments"]["deferInstructions"] == true
+                        && reply["isError"] != true
+                    {
+                        if let Some(mut package) = reply["content"][0]["text"]
+                            .as_str()
+                            .and_then(|text| serde_json::from_str::<Value>(text).ok())
+                        {
+                            package.as_object_mut().unwrap().remove("instructions");
+                            package["instructionSkill"] = crate::agent_workflows::bind_reference();
+                            reply = text_result(package, false);
+                        }
+                    }
+                    reply
                 });
                 if let Ok(v) = &reply {
                     let is_err = v["isError"] == true;
@@ -629,10 +643,17 @@ impl McpServer {
                     }
                     _ => {}
                 }
-                let args = params["arguments"].clone();
+                let mut args = params["arguments"].clone();
                 let enabled = self.enabled_tools();
                 if !enabled.contains(&name.as_str()) {
                     return Err((-32602, format!("{UNKNOWN_TOOL} `{}`", name)));
+                }
+                if name == "run_task" {
+                    if let Some(fields) = args.as_object_mut() {
+                        // The workspace catalog adds setId for routing. Task
+                        // execution itself is project-wide.
+                        fields.remove("setId");
+                    }
                 }
                 let is_write = !crate::tools::READ_TOOLS.contains(&name.as_str())
                     && name != crate::tools::FEEDBACK_TOOL;
@@ -672,6 +693,15 @@ impl McpServer {
                 // Graph writes and goal tools stage into the open batch's changeset,
                 // narrowed to the union of the batch's goal kinds' toolsets. Mirrors
                 // docs/frontends/mcp.md#compilation-over-mcp.
+                let cohort_open = name == "begin_binding"
+                    && (args.get("requirements").is_some() || args.get("entity").is_some());
+                let cohort_record = name == "record_binding" && args.get("bindingFence").is_some();
+                if name == "record_binding" && args.get("testRunId").is_some() && !cohort_record {
+                    return Ok(super::ledger::reply(Err(json!({"error": {
+                        "rule": "bad-test-receipt",
+                        "message": "testRunId requires fenced MCP cohort recording."
+                    }}))));
+                }
                 let mut open = self.open.lock().unwrap();
                 if name == "edit_graph" && self.conversational_graph_writer() {
                     let mut reply = self.edit_graph_chat(&args);
@@ -680,6 +710,20 @@ impl McpServer {
                     }
                     let is_err = !reply["error"].is_null();
                     return Ok(text_result(reply, is_err));
+                }
+                if cohort_open || cohort_record {
+                    if open.is_some() || self.bridge.ephemeral || self.bridge.only.is_some() {
+                        return Ok(super::ledger::reply(Err(json!({"error": {
+                            "rule": "wrong-toolset", "message": "Exact binding cohorts use a standalone serving without an open batch."
+                        }}))));
+                    }
+                    drop(open);
+                    let result = if cohort_open {
+                        self.begin_binding_cohort(&args)
+                    } else {
+                        self.record_cohort_binding(&args)
+                    };
+                    return Ok(super::ledger::reply(result));
                 }
                 if let Some(o) = open.as_mut() {
                     let kinds = o.session.scope.kinds();
@@ -743,6 +787,10 @@ impl McpServer {
                     ));
                 }
                 drop(open);
+
+                if name == "binding_tasks" && args["includeProgress"] == true {
+                    return Ok(super::ledger::reply(self.binding_progress(&args)));
+                }
 
                 // The ledger task tools answer from the board: the open bind,
                 // generate, and verify goals, which the ledger lifecycles claim and
@@ -927,8 +975,7 @@ impl McpServer {
                 if name == "begin_generation" {
                     let c = crate::control::Control::load(&self.project, &self.out);
                     if self.bridge.build_token.is_none()
-                        && c.generate == "manual"
-                        && c.released.generate != Store::load(&self.out).status.generation
+                        && !c.allows_generation(Store::load(&self.out).status.generation)
                     {
                         return Ok(text_result(
                             json!({"error": {"rule": "awaiting-release", "message":
@@ -979,8 +1026,7 @@ impl McpServer {
                 if name == "begin_binding" {
                     let c = crate::control::Control::load(&self.project, &self.out);
                     if self.bridge.build_token.is_none()
-                        && c.generate == "manual"
-                        && c.released.generate != Store::load(&self.out).status.generation
+                        && !c.allows_generation(Store::load(&self.out).status.generation)
                     {
                         return Ok(text_result(
                             json!({"error": {"rule": "awaiting-release", "message":

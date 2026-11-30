@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:alignment-what-applies-and-what-w395
-statement: Alignment proposals rederive from current files and committed sources. Exact moves update anchors and source tree together. Pending alignment retains prior sections until placement, and dirty sections retain old text until coverage commits.
+statement: Persist pending anchor placements in graph/alignment.yaml with the exact old location, quote, historical excerpt and candidate evidence. The source tree may advance at intake. Pending evidence protects that source on a fresh checkout. Later edits refresh candidates while retaining historical evidence. Clear the proposal if the quote locates at the original reference, no candidate remains, or the exact source is placed or orphaned. Pending moves require an explicit decision. Import legacy local proposals on the next save and report incompatible concurrent Git changes as a conflict.
 entities:
 - ent:anchor-relocation
 - ent:graph-store
@@ -9,18 +9,22 @@ sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/what-applies-and-what-is-proposed
   quote: |-
-    Proposals are never stored. Every derivation runs the deterministic pass again and
-    computes the same proposals, each carrying the old location, the old quote, an excerpt
-    of the old section around it, and its candidates. A structured
+    Pending placements travel with the graph in `graph/alignment.yaml`. Each records
+    the anchor, old location, verbatim quote, historical excerpt, and candidate evidence.
+    A structured
     [MCP opening](../frontends/mcp.md#compilation-over-mcp) also shows current text at
-    the original reference when that section survives. Proposals stay repeatable
-    because `sources/` moves only when the work it implies commits:
+    the original reference when that section survives. The source section tree can
+    advance at intake. Pending placement evidence protects the exact old source during
+    the sweep, including on a fresh checkout with no local run files.
 
-    - An exact move rewrites the anchors and the document's entry in `sources/` at once.
-    - A document with proposals keeps its old sections in `sources/` until its
-      `place-anchors` commit has decided every proposal; that commit rewrites the entry.
-    - A changed section keeps its old text in `sources/` until the `reconcile-section`
-      commit that covers it writes the new text and hash.
+    A later edit refreshes pending candidates from the current sections. It follows
+    section matches through the new edit and searches the original document and exact
+    quote hits elsewhere. The old location, quote and historical excerpt stay fixed.
+    An anchor that locates again at its old reference clears its proposal. A fresh
+    search with no candidate clears protection and ordinary stale-source rules apply.
+    Placement or orphaning clears the exact decided source. Pending sources require
+    an explicit placement even when a candidate section moves mechanically again.
 
-    So a build that stops before the decision loses nothing: the next derivation finds the
-    same proposals and the same dirty sections ([what needs building](./graph.md#what-needs-building)).
+    On an older checkout, local pending proposals remain readable and enter the
+    canonical record on the next save. If two Git branches change that record
+    incompatibly, the merge reports a conflict.

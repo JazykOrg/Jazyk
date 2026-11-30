@@ -23,7 +23,7 @@ sections:
   /the-jazyk-folder/committed-set-files-jazyk-set-id/gen:
     title: '`gen/`'
     kind: heading
-    order: 4
+    order: 5
     parent: /the-jazyk-folder/committed-set-files-jazyk-set-id
     raw: |
       ### `gen/`
@@ -72,6 +72,18 @@ sections:
       verdict: pass
       ```
     hash: f798be1e266bf8f7
+  /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-alignment-yaml:
+    title: '`graph/alignment.yaml`'
+    kind: heading
+    order: 3
+    parent: /the-jazyk-folder/committed-set-files-jazyk-set-id
+    raw: |
+      ### `graph/alignment.yaml`
+
+      Pending [anchor placement evidence](./alignment.md#what-applies-and-what-is-proposed)
+      travels with the committed graph. The file retains an empty list after its last
+      placement clears, so an old local snapshot cannot revive the proposals.
+    hash: 92be0fa83725a8ba
   /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-decisions-kind-id-yaml:
     title: '`graph/decisions/<kind>/<id>.yaml`'
     kind: heading
@@ -370,7 +382,7 @@ sections:
   /the-jazyk-folder/committed-set-files-jazyk-set-id/sources-doc-path-yaml:
     title: '`sources/<doc path>.yaml`'
     kind: heading
-    order: 3
+    order: 4
     parent: /the-jazyk-folder/committed-set-files-jazyk-set-id
     raw: |
       ### `sources/<doc path>.yaml`
@@ -599,6 +611,7 @@ sections:
         local/                             local       project machine state
         <set-id>/                          one document set, e.g. my-set-ks8mf/
           store.yaml                       committed   store version
+          graph/alignment.yaml             committed   pending anchor placement evidence, when used
           graph/entities/<id>.yaml         committed   one entity
           graph/requirements/<id>.yaml     committed   one requirement
           graph/criteria/<id>.yaml         committed   one criterion
@@ -628,7 +641,7 @@ sections:
 
       `<id>`, `<pair>`, and `<doc path>` are [file ids](./graph.md#node-files): `:` written `~`,
       `/` written `+`, other bytes `%XX`. A pair is the two ids joined by `~`, smaller first.
-    hash: 9c66125b5b88ec62
+    hash: 94f461097e85ec74
   /the-jazyk-folder/layout/code-block-1:
     title: ''
     kind: code-block
@@ -644,6 +657,7 @@ sections:
         local/                             local       project machine state
         <set-id>/                          one document set, e.g. my-set-ks8mf/
           store.yaml                       committed   store version
+          graph/alignment.yaml             committed   pending anchor placement evidence, when used
           graph/entities/<id>.yaml         committed   one entity
           graph/requirements/<id>.yaml     committed   one requirement
           graph/criteria/<id>.yaml         committed   one criterion
@@ -664,7 +678,7 @@ sections:
           local/                           local       this machine's state
           derived/                         local       rebuilt output
       ```
-    hash: 781a9ef8edced6ea
+    hash: 0ad73ed074b3d7f8
   /the-jazyk-folder/local-set-files-jazyk-set-id-local:
     title: 'Local set files: `.jazyk/<set-id>/local/`'
     kind: heading
@@ -1188,6 +1202,10 @@ coverage:
     state: covered
     note: Quoted requirements req:jazyk-folder-gen-zy3b cover the section’s stated behavior.
     claimedBy: g269
+  /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-alignment-yaml:
+    state: covered
+    note: The marker requirement captures durable placement evidence and the empty-list guard after settlement.
+    claimedBy: g15
   /the-jazyk-folder/committed-set-files-jazyk-set-id/graph-decisions-kind-id-yaml:
     state: covered
     note: Quoted requirements req:jazyk-folder-graph-decisions-7khj cover the section’s stated behavior.
@@ -1226,8 +1244,8 @@ coverage:
     claimedBy: g273
   /the-jazyk-folder/layout:
     state: covered
-    note: Quoted requirements req:jazyk-folder-layout-8h8j, req:jazyk-folder-layout-k2pe, req:jazyk-folder-layout-g2hb cover the section’s stated behavior.
-    claimedBy: g252
+    note: The existing layout source covers the committed pending alignment file alongside the other store paths.
+    claimedBy: g15
   /the-jazyk-folder/local-set-files-jazyk-set-id-local:
     state: covered
     note: Quoted requirements req:jazyk-folder-local-set-files-a02d, req:jazyk-folder-local-set-files-9f4r cover the section’s stated behavior.

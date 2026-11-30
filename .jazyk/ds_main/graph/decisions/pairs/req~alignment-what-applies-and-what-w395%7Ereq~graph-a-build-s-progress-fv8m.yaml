@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-what-applies-and-what-w395~req:graph-a-build-s-progress-fv8m
-verdict: consistent
-statements:
-  req:alignment-what-applies-and-what-w395: 64086e992253d29c
-  req:graph-a-build-s-progress-fv8m: 4194240ebc75aaa3

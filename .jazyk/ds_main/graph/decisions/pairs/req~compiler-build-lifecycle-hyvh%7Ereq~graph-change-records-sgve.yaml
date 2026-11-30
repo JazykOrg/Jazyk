@@ -3,5 +3,5 @@
 id: req:compiler-build-lifecycle-hyvh~req:graph-change-records-sgve
 verdict: consistent
 statements:
-  req:compiler-build-lifecycle-hyvh: 266bc06c471430a7
+  req:compiler-build-lifecycle-hyvh: 1138c0de9031538e
   req:graph-change-records-sgve: 408757ef3c0dc0d3

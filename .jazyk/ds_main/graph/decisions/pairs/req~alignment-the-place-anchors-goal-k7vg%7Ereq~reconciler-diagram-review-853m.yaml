@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:alignment-the-place-anchors-goal-k7vg~req:reconciler-diagram-review-853m
-verdict: consistent
-statements:
-  req:alignment-the-place-anchors-goal-k7vg: bac761259c50333d
-  req:reconciler-diagram-review-853m: 914d62d694d9f3e1

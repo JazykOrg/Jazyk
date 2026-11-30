@@ -20,16 +20,20 @@ tests:
       run: cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact
       cwd: bootstrap
     criterion_hash: 1d8f1491685c8381
-    test_hash: 418ef95c536589aa
+    test_hash: 841433d909e5f033
     verdict: pass
-    last_run: 2026-11-28T20:45:12Z
+    last_run: 2026-11-29T17:27:17Z
     exit_code: 0
-    evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.77s |      Running unittests src/lib.rs (/private/tmp/jazyk-coverage-slice.CBDWQb/debug/deps/jazyk-8fc15fd…'
+    evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: 955355c8ef28f20a
-  test: 418ef95c536589aa
-  files: 976fdc4daf0ee12e
+  test: 841433d909e5f033
+  files: cdd91c9d1998cdea
 verdict: pass
-lastRun: 2026-11-28T20:45:12Z
+lastRun: 2026-11-29T17:27:17Z
 exitCode: 0
-evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:   | |   = note: `#[warn(linker_messages)]` on by default |  | warning: `jazyk` (lib test) generated 1 warning |     Finished `test` profile [unoptimized] target(s) in 0.77s |      Running unittests src/lib.rs (/private/tmp/jazyk-coverage-slice.CBDWQb/debug/deps/jazyk-8fc15fd…'
+evidence: 'cargo test --locked --lib store::tests::sync::fenced_dirty_lines_match_the_owner_board_context_and_coverage_gate -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM…'
+evidenceOrigin:
+  kind: engine-observed

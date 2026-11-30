@@ -31,6 +31,11 @@ tools:
 Use when asked to connect existing code to documented requirements and criteria.
 
 - Inspect `binding_tasks` for the requested scope. Claim it with `begin_binding`.
+- In MCP, set `deferInstructions: true` on `begin_binding` when you can keep
+  the bind skill body available. Follow the returned `instructionSkill` reference
+  if its digest differs or you no longer have that body.
+- Fetch the `execute-task` skill before using saved tasks when you do not
+  have that guidance.
 - Read the package's requirements, criteria, existing code inventory, and tests.
   Inspect actual implementation and executable evidence with available tools.
 - Record observed implementation and test links with `record_binding` using the

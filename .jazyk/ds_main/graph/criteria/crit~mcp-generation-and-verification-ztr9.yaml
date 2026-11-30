@@ -1,0 +1,18 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:mcp-generation-and-verification-ztr9
+requirement: req:mcp-generation-and-verification-1v2r
+statement: An exact cohort opening for one ready row grants the caller no file-writing lease.
+kind: positive
+source:
+  doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    To review an exact binding cohort on a standalone native serving, call
+    `begin_binding` with `entity` and `requirements` (1–20 distinct canonical
+    requirement IDs). All rows must be ready Bind goals led by that owner on the
+    current committed graph. Send this selector alone. If any row fails admission,
+    the call returns the mismatches and opens no cohort. Success returns the rows
+    in request order, one bind skill reference, and common deliverable, source and
+    test conventions under `shared`. This opening is for existing evidence and
+    does not acquire a file-writing lease.

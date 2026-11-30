@@ -86,7 +86,7 @@ pub fn inbox_value(
         }
     }
     let mut pending_entities = 0usize;
-    if control.generate == "manual" && control.released.generate != store.status.generation {
+    if !control.allows_generation(store.status.generation) {
         pending_entities = crate::gen::pending(store, gs).len();
     }
     let errors = problems.get("error").copied().unwrap_or(0);

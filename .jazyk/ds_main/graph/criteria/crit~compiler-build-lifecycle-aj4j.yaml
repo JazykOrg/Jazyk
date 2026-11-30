@@ -2,9 +2,13 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:compiler-build-lifecycle-aj4j
 requirement: req:compiler-build-lifecycle-hyvh
-statement: Save a human edit that moves an exact anchor, and compare a fuzzy move. The edit and exact alignment are journaled; the uncertain move becomes a placement proposal.
+statement: Save a human edit that moves an exact anchor, and compare an uncertain move with a candidate. The edit and exact alignment are journaled, and the uncertain move opens a placement proposal.
 kind: positive
 source:
   doc: docs/compiler/compiler.md
   section: /compiler/build-lifecycle
-  quote: A human save that dirtied sections journals an `edit` entry. Exact moves apply mechanically and journal an `align` entry. The rest become proposals for [`place-anchors`](./goals/place-anchors.md).
+  quote: |-
+    A human save that dirtied sections journals an `edit` entry. Exact moves apply
+    mechanically and journal an `align` entry. Other moves with candidates become
+    proposals for [`place-anchors`](./goals/place-anchors.md). An anchor with no candidate
+    follows the stale-source rules.

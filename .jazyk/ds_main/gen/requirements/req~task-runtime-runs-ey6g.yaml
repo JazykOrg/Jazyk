@@ -18,19 +18,19 @@ tests:
       run: cargo test --locked --lib task_runtime::scoped_tests::waiting_run_task_polls_in_code_and_interrupts_with_ordinary_status_replies -- --exact
       cwd: bootstrap
     criterion_hash: 94fd6b5f698e194d
-    test_hash: 7c3e1932062661f0
+    test_hash: 09782af7eda7eb28
     verdict: pass
-    last_run: 2026-11-29T15:57:59Z
+    last_run: 2026-11-29T17:27:24Z
     exit_code: 0
     evidence: 'cargo test --locked --lib task_runtime::scoped_tests::waiting_run_task_polls_in_code_and_interrupts_with_ordinary_status_replies -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bi…'
     evidence_origin:
       kind: engine-observed
 hashes:
   requirement: b4b2c733d99411b3
-  test: 7c3e1932062661f0
+  test: 09782af7eda7eb28
   files: 30406ea523c53def
 verdict: pass
-lastRun: 2026-11-29T15:57:59Z
+lastRun: 2026-11-29T17:27:24Z
 exitCode: 0
 evidence: 'cargo test --locked --lib task_runtime::scoped_tests::waiting_run_task_polls_in_code_and_interrupts_with_ordinary_status_replies -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bi…'
 evidenceOrigin:

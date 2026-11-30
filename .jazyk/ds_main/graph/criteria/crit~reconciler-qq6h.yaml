@@ -9,4 +9,10 @@ kind: positive
 source:
   doc: docs/compiler/reconciler.md
   section: /reconciler
-  quote: The loop is level-triggered, not edge-triggered. Nothing about pending work is stored ([what needs building](./graph.md#what-needs-building)). Every derivation reads the current documents, the current graph with its decisions and sources, and the [ledger](../consumers/gen.md#the-ledger), so a missed or duplicated change notification is harmless, any process computes the same board, an interrupted build resumes from any consumer, and a clone or a git merge needs no bookkeeping.
+  quote: |-
+    The reconciler derives the goal board on every read
+    ([what needs building](./graph.md#what-needs-building)). It reads the current
+    documents, graph decisions and sources, and [ledger](../consumers/gen.md#the-ledger).
+    A missed or duplicated change notification does not alter the board for the same
+    inputs. Pending alignment evidence and recoverable open changesets have their
+    own stored records. A clone or Git merge carries the committed evidence.

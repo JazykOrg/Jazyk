@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:task-runtime-asset-symlinks-in-1ph4~req:task-runtime-report-only-binding-3xze
+verdict: consistent
+statements:
+  req:task-runtime-asset-symlinks-in-1ph4: ea0e4d67ebef2fd1
+  req:task-runtime-report-only-binding-3xze: f772c0ba2f3bb2cd

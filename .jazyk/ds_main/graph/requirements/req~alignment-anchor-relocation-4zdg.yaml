@@ -9,7 +9,7 @@ sources:
 - doc: docs/compiler/alignment.md
   section: /alignment/the-deterministic-pass/anchor-relocation
   quote: |-
-    otherwise take the best fuzzy window: the candidate section whose tokens hold the
+    - score sections without a hit by their best fuzzy window, the span whose tokens hold the
       longest common subsequence with the quote's tokens, scored as that length over the
       quote's length, with the matched window recorded as `nearest`. Fuzzy windows are
       taken over the matched sections and the old section's own document only. In any

@@ -22,12 +22,18 @@ tests:
     criterion_hash: 6afb036c45f88b44
     test_hash: 014d23f6823b91e5
     verdict: pass
-    last_run: 2026-11-28T20:43:52Z
-    evidence: The coverage tool rejects a placeholder, preserves the explanatory note, and accepts completion.
+    last_run: 2026-11-29T17:27:17Z
+    exit_code: 0
+    evidence: 'cargo test --locked --lib tools::tests::claims::placeholder_note_counts_as_absent -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+    evidence_origin:
+      kind: engine-observed
 hashes:
   requirement: 34085d2419e62784
   test: 014d23f6823b91e5
-  files: 3ecc501064318282
+  files: 5e12127bd2ee9f4f
 verdict: pass
-lastRun: 2026-11-28T20:43:52Z
-evidence: The coverage tool rejects a placeholder, preserves the explanatory note, and accepts completion.
+lastRun: 2026-11-29T17:27:17Z
+exitCode: 0
+evidence: 'cargo test --locked --lib tools::tests::claims::placeholder_note_counts_as_absent -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''…'
+evidenceOrigin:
+  kind: engine-observed

@@ -1,0 +1,7 @@
+# Jazyk decision: two requirements judged against each other. Written by jazyk.
+# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
+id: req:graph-changesets-fx0j~req:graph-committed-and-local-state-74ee
+verdict: consistent
+statements:
+  req:graph-changesets-fx0j: 0136cd9f4d57e5a6
+  req:graph-committed-and-local-state-74ee: fd80b01ffe41f22b

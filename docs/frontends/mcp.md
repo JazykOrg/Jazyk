@@ -379,10 +379,11 @@ Omit `filter` to inspect the board and its `readyCount`.
    carries the build verdict when no goal is open.
 2. Begin: `begin_goals` opens the next ready batch, the named batch, or the
    scheduled batch containing all named goals. Exact pair review opens only the
-   requested pairs. `begin_binding`, `begin_generation`, and `begin_verification`
-   claim one row each. The reply is the batch's contract: the assembled prompt as
-   `instructions` and the loaded set as `package` for goals, the package for the
-   rest.
+   requested pairs. `begin_generation` and `begin_verification` open one row
+   each. `begin_binding` can open one row or an
+   [exact cohort for existing evidence](#generation-and-verification-over-mcp).
+   Goal openings return `instructions` and the loaded `package`. Ledger
+   openings return the selected row or cohort package.
 3. Do the work: a goal batch stages graph writes and marks each goal
    `mark_goal_done` with a one-line justification (or `mark_goal_failed` with a
    reason); binding searches the deliverable and writes the missing test; generation
@@ -629,9 +630,9 @@ several are open. The compile lifecycle uses the following tools.
   It includes at most seven lines and 1024 bytes, ending on a UTF-8 character
   boundary. This excerpt is heuristic context for judging the anchor's placement.
   A `reconcile-section` row includes `pendingReevaluation`, the IDs in its own
-  `change.staleAnchors` that still have a reevaluation flag. A flagged quote can
-  already locate. An empty `pendingReevaluation` array means no flagged anchors
-  in that goal. Workspace serving set-qualifies `change.anchors`,
+  `change.staleAnchors` with a reevaluation flag on a source owned by the goal's
+  section. A flagged quote can already locate. An empty `pendingReevaluation`
+  array means no flagged anchors in that goal. Workspace serving set-qualifies `change.anchors`,
   `change.staleAnchors`, `alignmentProposals[].anchor`, and `pendingReevaluation`.
   Proposal text, section references, and dirty lines retain their exact values.
   Packaged bridge openings carry goal IDs only. The serving's toolset for the batch is
@@ -759,6 +760,83 @@ It never substitutes for file inspection or verification. Also,
 reason). Generation waits for graph and criterion readiness, then completes source
 and current requirement bindings together
 ([readiness](../compiler/goals/generate.md#readiness)).
+
+For one owner's combined queue, call `binding_tasks` with a canonical
+`entity` and `includeProgress: true`. The response counts Bind, Generate and
+Verify rows from the same board. It reports ready, release-gated and other
+blocked counts with the board's reasons, and gives both the committed and input
+preview generations. A zero count means no row is owed at that stage. A Generate
+row with reason `incomplete-bindings` is provisional. That reason alone does not
+block implementation.
+
+To review an exact binding cohort on a standalone native serving, call
+`begin_binding` with `entity` and `requirements` (1–20 distinct canonical
+requirement IDs). All rows must be ready Bind goals led by that owner on the
+current committed graph. Send this selector alone. If any row fails admission,
+the call returns the mismatches and opens no cohort. Success returns the rows
+in request order, one bind skill reference, and common deliverable, source and
+test conventions under `shared`. This opening is for existing evidence and
+does not acquire a file-writing lease.
+
+A stable committed owner mismatch can refuse the whole request before
+release, input preview or readiness derivation. In that case `checked`
+names the checks this response performed and `readinessDeferred` lists
+the other requested rows by index and ID. Resubmit a structurally valid
+roster for full admission.
+
+Record each row with ordinary `record_binding` arguments and the row's
+`bindingFence`. Each write uses the normal evidence validation. A fence covers
+the store and generation, current source inputs and source settings, exact
+requirement and criteria evidence, and the prior binding row. If any changes,
+reopen the affected row before recording. A different row recorded from the
+same cohort does not consume this row's fence. Check scoped progress after a
+lost record reply before attempting another write. A fence is a concurrency
+check, not a release or authority to execute tests.
+
+For runtime-checked evidence, send `testRunId` with the cohort row's
+`bindingFence` to `record_binding`. Use a finalized local Jazyk saved-task
+run. The headline and all criteria must be programmatic cases of that one
+task. The task definition, working directory, frozen project inputs and
+selected artifacts must still match. Jazyk checks the complete report for
+one matching case per selector and requires the supplied verdict to agree.
+A suite receipt can support independent rows. Run it before opening a
+cohort if execution also refreshes existing ledger rows.
+
+An input change refuses the receipt-backed write as `stale-test-evidence`.
+Rerun the suite. A current row fence remains usable after a receipt refusal.
+Malformed, incomplete, missing or ambiguous receipts are refused. An
+accepted reply includes `testRunId` and `inputDigest`. The ledger records
+observed input hashes and run evidence.
+
+The receipt trusts Jazyk's local runtime records, the configured task, and
+the test's asserted behavior. It proves the retained run result for those
+inputs. Selection of the correct test for a criterion remains the binding
+worker's responsibility. Bindings without `testRunId` keep the existing
+external evidence contract. The caller is responsible for running the
+declared test and reporting a verdict for the current files.
+
+A local Podman task can declare exact `receipt_inputs` for a
+[report-only run](../compiler/task-runtime.md#report-only-binding-runs).
+Submit the retained run ID with the row fence. The binding must name only
+test artifacts and implementation files present in the sealed input. A change
+to any selected file requires a fresh run.
+
+Binding replies and `verification_tasks(filter: "all")` expose
+`evidenceProvenance` for the headline and each criterion. Each entry
+reports its `kind`:
+
+- `runtime-sealed` identifies a validated binding receipt with `runId`
+  and `inputDigest`.
+- `caller-reported` identifies a verdict supplied by a tool caller.
+- `engine-observed` identifies a verdict produced by Jazyk's verification
+  or task report import under its existing execution contract.
+- `untracked` indicates no persisted origin for the verdict, including
+  older rows.
+
+Jazyk records the origin when it replaces a verdict and clears the origin
+when it discards that verdict. It carries the origin with a verdict kept
+across an unchanged binding. Evidence text and selectors do not determine
+origin. Verdict freshness and `verified` retain their existing rules.
 
 Verification: `run_tests` executes recorded programmatic tests (the build first, then
 the commands) and records verdicts as a side effect. `llm` rows go through

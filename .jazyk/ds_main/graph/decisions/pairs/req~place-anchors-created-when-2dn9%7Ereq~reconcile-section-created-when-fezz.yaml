@@ -3,5 +3,5 @@
 id: req:place-anchors-created-when-2dn9~req:reconcile-section-created-when-fezz
 verdict: consistent
 statements:
-  req:place-anchors-created-when-2dn9: 472f4090fc9f7064
+  req:place-anchors-created-when-2dn9: 6404403524c5c411
   req:reconcile-section-created-when-fezz: bbfc42b6d9b76408

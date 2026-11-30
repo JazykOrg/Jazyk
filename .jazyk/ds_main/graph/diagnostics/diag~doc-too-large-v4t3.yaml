@@ -5,4 +5,4 @@ rule: doc-too-large
 severity: warning
 subjects:
 - docs/compiler/jazyk-folder.md#/the-jazyk-folder
-message: docs/compiler/jazyk-folder.md has 50 sections (cap 40); split the document
+message: docs/compiler/jazyk-folder.md has 51 sections (cap 40); split the document

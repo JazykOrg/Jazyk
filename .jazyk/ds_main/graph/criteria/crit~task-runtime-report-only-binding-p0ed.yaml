@@ -1,0 +1,16 @@
+# Jazyk criterion: how one would observe a requirement is met. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
+id: crit:task-runtime-report-only-binding-p0ed
+requirement: req:task-runtime-report-only-binding-3xze
+statement: A task with selected receipt paths is refused without `reports`, and is also refused if it declares `cache` or `products`.
+kind: negative
+source:
+  doc: docs/compiler/task-runtime.md
+  section: /task-execution/runs/report-only-binding-runs
+  quote: |-
+    A saved task can opt in with `receipt_inputs`, a nonempty list of exact,
+    project-relative regular files. Include every workspace file the test needs,
+    including its named test artifacts and implementation files. Every listed file
+    must exist. Symlinks, nested projects, protected paths, and report paths are
+    ineligible. A task with this list requires `reports` and accepts no `cache`
+    or `products`. An omitted list keeps the full eligible-workspace snapshot.

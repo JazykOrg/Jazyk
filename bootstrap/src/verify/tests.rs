@@ -84,6 +84,7 @@ pub(super) fn multi_llm_fixture(out: &std::path::Path) -> (Store, GenSettings) {
                 verdict: "pass".into(),
                 last_run: None,
                 exit_code: None,
+                evidence_origin: None,
                 evidence: None,
             },
         );

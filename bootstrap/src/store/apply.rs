@@ -178,6 +178,7 @@ impl Store {
         let recovery_before = self.clone();
         let before_fields = super::rebase::facts(self);
         let snapshot = commit.all_or_nothing.then(|| self.clone());
+        self.scope_legacy_reevaluation();
         let sync_entries = parsed
             .map(|parsed| self.sync_docs_for_commit(parsed))
             .unwrap_or_default();
@@ -1413,6 +1414,9 @@ impl Store {
                             }
                         }
                     }
+                    for entry in &mut self.status.reevaluate_sources {
+                        rewire(&mut entry.requirement);
+                    }
                     self.redirect(&absorb, &keep);
                     remap.insert(absorb.clone(), keep.clone());
                     applied.push(Op::MergeRequirements {
@@ -2324,9 +2328,19 @@ impl Store {
                         }
                         // Flagged, or placed under a quote that does not locate: the
                         // reconcile session owes this anchor a decision.
-                        if reevaluate || !locates {
-                            if !self.status.reevaluate.contains(&rid) {
-                                self.status.reevaluate.push(rid.clone());
+                        let pending = &mut self.status.reevaluate_sources;
+                        let was_flagged = pending
+                            .iter()
+                            .any(|entry| entry.requirement == rid && entry.source == old_source);
+                        pending
+                            .retain(|entry| entry.requirement != rid || entry.source != old_source);
+                        if reevaluate || !locates || was_flagged {
+                            let entry = SourceReevaluation {
+                                requirement: rid.clone(),
+                                source: to.clone(),
+                            };
+                            if !pending.contains(&entry) {
+                                pending.push(entry);
                             }
                             dirt.stale_anchors.push((
                                 format!("{}#{}", to.doc, to.section),
@@ -2833,14 +2847,6 @@ impl Store {
             });
         }
         self.status.alignment.retain(|b| !b.proposals.is_empty());
-        // An anchor under re-evaluation is addressed by an update, delete, or re-record
-        // on its id, or by the reconcile-section goal of its section.
-        let addressed: BTreeSet<String> = dirt
-            .named_reqs
-            .keys()
-            .chain(dirt.deleted.keys())
-            .cloned()
-            .collect();
         let resolved_targets: Vec<(&str, &str)> = commit
             .resolved
             .iter()
@@ -2855,19 +2861,28 @@ impl Store {
                 self.status.alignment.retain(|b| b.doc != *target);
             }
         }
-        let reqs = &self.graph.requirements;
-        self.status.reevaluate.retain(|rid| {
-            if addressed.contains(rid) {
-                return false;
-            }
-            let Some(src) = reqs.get(rid).and_then(|r| r.sources.first()) else {
-                return false;
-            };
-            !resolved_targets.iter().any(|(kind, target)| {
-                *kind == "reconcile-section"
-                    && (*target == src.doc || *target == format!("{}#{}", src.doc, src.section))
+        // The reconcile gate checks each owed source against the owning section.
+        // Keep the remaining flags even if another section updated the same id.
+        self.status.reevaluate_sources = std::mem::take(&mut self.status.reevaluate_sources)
+            .into_iter()
+            .filter(|entry| {
+                let src = &entry.source;
+                self.graph
+                    .requirements
+                    .get(&entry.requirement)
+                    .is_some_and(|req| req.sources.contains(src))
+                    && !resolved_targets.iter().any(|(kind, target)| {
+                        *kind == "reconcile-section"
+                            && (*target == src.doc
+                                || *target
+                                    == format!(
+                                        "{}#{}",
+                                        src.doc,
+                                        crate::goals::owning_section(self, &src.doc, &src.section)
+                                    ))
+                    })
             })
-        });
+            .collect();
 
         self.status.generation = generation;
         if commit.kind == "session" {

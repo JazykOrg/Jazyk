@@ -157,7 +157,9 @@ sections:
         it to the hash after, since the commit absorbed the new text and nothing in it
         waits to be read.
       - A `generate` goal is blocked until `released.generate` equals the graph's current
-        generation. A commit moves the generation, so new graph facts gate new generation
+        generation. At generation zero, the control file must also record an explicit
+        generation release in `released.generate_zero_approved`. A missing marker or a
+        legacy zero alone leaves manual work gated. A commit moves the generation, so new graph facts gate new generation
         work until the next release. The generate release first syncs the documents on disk
         into the store, writing the pending `edit` entry a build would write, and approves
         the generation that results, so the approval covers the state the human sees. A
@@ -211,7 +213,7 @@ sections:
       "awaiting release" instead of prompting the agent to begin. Blocked goals count in the
       [verdict](./compilation.md#convergence) as `blocked` and never hold a
       [cone](./reconciler.md#cones).
-    hash: 1e1472ede93080b6
+    hash: f6a8a38bb5a5a570
   /control-plane/persisted-open-work:
     title: Persisted open work
     kind: heading
@@ -291,8 +293,8 @@ coverage:
     claimedBy: g254
   /control-plane/modes-and-releases:
     state: covered
-    note: Quoted requirements capture the documented control-plane behavior this section defines.
-    claimedBy: g263
+    note: Reaffirmed release synchronization and captured explicit generation-zero approval as a separately testable requirement.
+    claimedBy: g13
   /control-plane/persisted-open-work:
     state: covered
     note: The existing requirement quotes the native registry manifest, event log and compact heartbeat lease, preserving the hosted and browser distinctions.

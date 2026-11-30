@@ -1,0 +1,16 @@
+# Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
+id: req:mcp-generation-and-verification-srfs
+statement: Refuse an input-stale binding receipt with stale-test-evidence and keep a still-current row fence usable. Refuse malformed, incomplete, missing and ambiguous receipts. Upon acceptance return testRunId and inputDigest, and persist the observed input hashes and run evidence in the ledger.
+entities:
+- ent:binding
+- ent:task-execution
+sources:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: |-
+    An input change refuses the receipt-backed write as `stale-test-evidence`.
+    Rerun the suite. A current row fence remains usable after a receipt refusal.
+    Malformed, incomplete, missing or ambiguous receipts are refused. An
+    accepted reply includes `testRunId` and `inputDigest`. The ledger records
+    observed input hashes and run evidence.

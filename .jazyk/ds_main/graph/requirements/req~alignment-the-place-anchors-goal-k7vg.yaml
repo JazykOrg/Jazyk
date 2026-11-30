@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:alignment-the-place-anchors-goal-k7vg
-statement: place_anchor relocates provenance. Explicit reevaluate or a quote that fails to locate marks it for revisit, and reconciliation handles semantic revision later.
+statement: place_anchor relocates the selected requirement source. Explicit reevaluate or a quote that fails to locate marks the exact replacement source, including its quote. Reconciliation of the owning section clears the flags for the reviewed sources. Separately flagged sources still owe their own review and unchanged sibling sources keep their state.
 entities:
 - ent:anchor-relocation
 - ent:compile-goal
@@ -11,6 +11,20 @@ sources:
   quote: |-
     `place_anchor` moves the source to the section that states it. An explicit
       `reevaluate: true` or a quote that no longer locates records pending
-      reevaluation. The `reconcile-section` goal reads that anchor as stale and
-      re-records, revises, or deletes the fact under its
-      [gate](./goals/reconcile-section.md#gate).
+      reevaluation for the exact replacement source. The owning `reconcile-section`
+      goal reads that anchor as stale and re-records, revises, or deletes the fact
+      under its [gate](./goals/reconcile-section.md#gate). Unchanged sibling sources
+      stay available as context. Completing the owning goal clears that source's
+      reevaluation, while independently flagged sources still owe their own review.
+- doc: docs/compiler/goals/place-anchors.md
+  section: /the-place-anchors-goal/gate
+  quote: |-
+    The reevaluation flag belongs to the exact placed requirement source, including
+    its quote. Other sources of the same requirement retain their own placement and
+    reevaluation state.
+- doc: docs/compiler/goals/reconcile-section.md
+  section: /the-reconcile-section-goal/gate
+  quote: |-
+    An
+      accepted completion clears reevaluation for the flagged sources that this section
+      owns. A separately flagged source in another section still owes reassessment.

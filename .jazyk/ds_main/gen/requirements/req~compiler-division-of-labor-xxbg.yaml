@@ -21,7 +21,7 @@ tests:
     criterion_hash: d0ae6e6530d78d3f
     test_hash: 35a79d025aee8c72
     verdict: pass
-    last_run: 2026-11-30T16:40:49Z
+    last_run: 2026-11-30T17:09:17Z
     exit_code: 0
     evidence: 'cargo test --locked --lib store::tests::sync::exact_moves_are_journaled_and_survive_a_level_change -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no su…'
     evidence_origin:
@@ -31,7 +31,7 @@ hashes:
   test: 35a79d025aee8c72
   files: 538f0c3eef7590dd
 verdict: pass
-lastRun: 2026-11-30T16:40:49Z
+lastRun: 2026-11-30T17:09:17Z
 exitCode: 0
 evidence: 'cargo test --locked --lib store::tests::sync::exact_moves_are_journaled_and_survive_a_level_change -- --exact:             Reason: tried: ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no such file), ''/Users/matus/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/../lib/libLLVM.dylib'' (no su…'
 evidenceOrigin:

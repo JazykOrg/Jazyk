@@ -21,9 +21,9 @@ tests:
     criterion_hash: 1049351ace054806
     test_hash: 74390330053ee396
     verdict: pass
-    last_run: 2026-11-30T16:40:52Z
+    last_run: 2026-11-30T17:09:23Z
     exit_code: 0
-    evidence: "go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .: ok  \tjazyk.org/runtime-worker\t0.023s"
+    evidence: "go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .: ok  \tjazyk.org/runtime-worker\t0.020s"
     evidence_origin:
       kind: engine-observed
 hashes:
@@ -31,8 +31,8 @@ hashes:
   test: 74390330053ee396
   files: 652cb04549679a07
 verdict: pass
-lastRun: 2026-11-30T16:40:52Z
+lastRun: 2026-11-30T17:09:23Z
 exitCode: 0
-evidence: "go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .: ok  \tjazyk.org/runtime-worker\t0.023s"
+evidence: "go test -count=1 -run '^TestOversizedCacheCannotHideProductsOrInputChanges$' .: ok  \tjazyk.org/runtime-worker\t0.020s"
 evidenceOrigin:
   kind: engine-observed

@@ -2,9 +2,13 @@
 # yaml-language-server: $schema=https://jazyk.org/schemas/criterion.json
 id: crit:compilation-incremental-builds-mxtt
 requirement: req:compilation-incremental-builds-q5yq
-statement: Move quoted material during a section split. Placement handles the moved source, and a no-longer-locating quote is reconsidered during reconciliation.
+statement: Split a section so a quote has multiple placement candidates, then select a target that still carries the quote and flag it for reevaluation. Placement records the destination and reconciliation lists the still-locating source for review.
 kind: positive
 source:
   doc: docs/compiler/compilation.md
   section: /compilation/incremental-builds
-  quote: A section moved, split, or merged → a `place-anchors` session decides its anchors, then `reconcile-section` re-judges only the ones whose quotes no longer locate.
+  quote: |-
+    Exact moves preserve source locations mechanically.
+      An uncertain move with placement candidates opens `place-anchors`.
+      Reconciliation reviews quotes that no longer locate and sources flagged for reevaluation,
+      including a still-locating quote.

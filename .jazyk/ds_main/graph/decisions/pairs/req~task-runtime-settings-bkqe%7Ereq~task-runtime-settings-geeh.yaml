@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:task-runtime-settings-bkqe~req:task-runtime-settings-geeh
-verdict: consistent
-statements:
-  req:task-runtime-settings-bkqe: a48514394c93d4c0
-  req:task-runtime-settings-geeh: 756bdb8aa3c53ff1

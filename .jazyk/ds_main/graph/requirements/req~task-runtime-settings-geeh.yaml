@@ -1,7 +1,7 @@
 # Jazyk requirement: one obligation stated in your docs. Written by jazyk: edit the docs, not this file.
 # yaml-language-server: $schema=https://jazyk.org/schemas/requirement.json
 id: req:task-runtime-settings-geeh
-statement: Optional task options specify image, cwd, size, timeout, non-secret environment, products, cache and reports. Defaults are Python 3.12 slim, project root, small and 1800 seconds; preserve explicit timeouts and limit to 7200 seconds. Hosts can lower bounds and project TOML grants no credentials.
+statement: Optional task options specify image, cwd, size, timeout, non-secret environment, products, cache, reports and scoped receipt inputs. Defaults are Python 3.12 slim, project root, small and 1800 seconds; preserve explicit timeouts and limit to 7200 seconds. Hosts can lower bounds and project TOML grants no credentials.
 entities:
 - ent:task-execution
 sources:

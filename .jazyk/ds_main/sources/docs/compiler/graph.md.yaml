@@ -1292,10 +1292,10 @@ sections:
         [fan-out](./reconciler.md#fan-out)). `via` names the reference or computation that
         carried it (`section`, `entities`, `members`, `parent`, `from`, `ledger`, and the rest
         of the closed list in [change records](./reconciler.md#change-records)).
-      - A goal's `cause` is the commit that made the finding true, when this machine's
-        [journal](#journal) holds it: the newest entry whose mutations touched the subject.
-        After a clone or a merge, a finding about work done elsewhere has no known cause, and
-        the goal is the same.
+      - A goal's `cause` comes from the local change evidence or [journal](#journal) that made the finding true.
+        The goal kind determines attribution.
+        A `reconcile-section` goal that folds several edits uses the earliest contributing cause.
+        After a clone or a merge, a finding about work done elsewhere has no known cause, and the goal is the same.
 
       The kinds, what each is computed from, and the goal it feeds:
 
@@ -1342,7 +1342,7 @@ sections:
       Decisions on the survivor remain valid when both endpoint statements still
       match. A decision on the absorbed requirement is never retargeted to the
       survivor. The resulting pair needs its own judgment if eligible.
-    hash: 8f05f798afac2477
+    hash: 400d4c50f0b2c56d
   /graph-store/what-needs-building/change-records/code-block-1:
     title: yaml
     kind: code-block

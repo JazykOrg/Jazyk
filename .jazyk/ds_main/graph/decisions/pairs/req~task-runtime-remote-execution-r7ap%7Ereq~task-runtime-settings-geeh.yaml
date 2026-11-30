@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:task-runtime-remote-execution-r7ap~req:task-runtime-settings-geeh
-verdict: consistent
-statements:
-  req:task-runtime-remote-execution-r7ap: 81b29b5ec44053d8
-  req:task-runtime-settings-geeh: 756bdb8aa3c53ff1

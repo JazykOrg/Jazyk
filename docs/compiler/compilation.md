@@ -427,8 +427,10 @@ There is no separate incremental mode:
 - A cosmetic edit → one `reconcile-section` session that stages no mutations → graph
   unchanged, nothing written but the section's new text in `sources/`, nothing
   downstream.
-- A section moved, split, or merged → a `place-anchors` session decides its anchors,
-  then `reconcile-section` re-judges only the ones whose quotes no longer locate.
+- Exact moves preserve source locations mechanically.
+  An uncertain move with placement candidates opens `place-anchors`.
+  Reconciliation reviews quotes that no longer locate and sources flagged for reevaluation,
+  including a still-locating quote.
 - A real edit → sessions for that section, then for the goals its commit opens. The rest
   of the graph is not visited: a change reaches exactly its cone, never the pyramid.
 

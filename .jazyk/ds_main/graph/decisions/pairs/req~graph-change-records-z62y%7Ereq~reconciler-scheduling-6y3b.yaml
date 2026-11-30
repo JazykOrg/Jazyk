@@ -1,7 +1,0 @@
-# Jazyk decision: two requirements judged against each other. Written by jazyk.
-# yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
-id: req:graph-change-records-z62y~req:reconciler-scheduling-6y3b
-verdict: consistent
-statements:
-  req:graph-change-records-z62y: c4c98d5638c9b1e6
-  req:reconciler-scheduling-6y3b: d0fb4178a37f4e8b

@@ -710,6 +710,9 @@ fn pending_alignment_survives_a_canonical_transfer_and_a_second_edit() {
         let stale_local = std::fs::read(&local_path).unwrap();
         store.sync_docs(&parse("# Zodiac\n\nPlanets travel."));
         assert!(store.status.alignment.is_empty());
+        let settled: Vec<DocAlignment> = yaml_to(&crate::layout::alignment_file(&store.out))
+            .expect("settled alignment retains its canonical list");
+        assert!(settled.is_empty(), "expected an empty list: {settled:?}");
         std::fs::write(&local_path, stale_local).unwrap();
         assert!(Store::load(&store.out).status.alignment.is_empty());
         store.gc();

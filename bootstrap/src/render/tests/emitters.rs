@@ -379,7 +379,15 @@ fn component_emitter_draws_lollipops_and_sockets() {
 
 #[test]
 fn composite_emitter_frames_parts() {
-    let s = showcase();
+    let mut s = showcase();
+    add_req(
+        &mut s,
+        "req:shop-cross-boundary",
+        "ent:shopping-cart",
+        "ent:stock-api",
+        "dependency",
+    );
+    recompute(&mut s, "g2", &mut RecordBatch::new(2));
     let puml = emit_kind(
         &s,
         "composite",
@@ -388,6 +396,7 @@ fn composite_emitter_frames_parts() {
             "ent:shopping-cart",
             "ent:order",
             "ent:order-item",
+            "ent:stock-api",
         ],
     );
     let c = canon(&puml);
@@ -396,7 +405,9 @@ fn composite_emitter_frames_parts() {
     assert_eq!(c[3], "component Order");
     assert_eq!(c[4], "component Order Item");
     assert_eq!(c[5], "}");
-    assert_eq!(c[6], "Shopping Cart *-- 1..* Order Item");
+    assert_eq!(c[6], "component Stock API");
+    assert_eq!(c[7], "Shopping Cart *-- 1..* Order Item");
+    assert_eq!(c[8], "Shopping Cart ..> Stock API");
 }
 
 #[test]

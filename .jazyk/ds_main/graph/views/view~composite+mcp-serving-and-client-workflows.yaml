@@ -1,0 +1,28 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/mcp-serving-and-client-workflows
+area:
+  target: ent:mcp-server
+  extent: area
+purpose: Which parts of the MCP server handle connections, tools, and the work clients perform through them?
+kind: composite
+title: MCP serving and client workflows
+members:
+- ent:mcp-server
+- ent:compilation-over-mcp
+- ent:conversational-mcp-tools
+- ent:generation-and-verification-over
+- ent:mcp-agent-setup
+- ent:mcp-read-tools
+- ent:mcp-toolsets
+- ent:mcp-transport
+- ent:mcp-work-loop
+- ent:mcp-write-tools
+query:
+  parent: ent:mcp-server
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:mcp-server
+    reasoning: The MCP contract separates transport and client setup, toolsets and read and write tools, and the compile, conversational, and generation and verification work loops. The view follows those documented boundaries.

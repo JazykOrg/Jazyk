@@ -1,0 +1,28 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/benchmark-execution-grading-and
+area:
+  target: ent:benchmark
+  extent: area
+purpose: Which benchmarking responsibilities define cases, run and grade them, retain results, and support replay and offline measurements?
+kind: composite
+title: Benchmark execution, grading, and replay
+members:
+- ent:benchmark
+- ent:agent-run-benchmarks
+- ent:benchmark-case-format
+- ent:benchmark-report-metrics
+- ent:benchmark-result-retention
+- ent:benchmark-sandbox-execution
+- ent:decision-only-checkpoint
+- ent:deterministic-grading
+- ent:offline-pair-ranking-evaluation
+- ent:replays
+query:
+  parent: ent:benchmark
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:benchmark
+    reasoning: The benchmark documentation separates case definitions, sandbox and external agent runs, deterministic grading, metrics, result retention, scripted replay, pair-ranking evaluation, and decision-only checkpoint measurement.

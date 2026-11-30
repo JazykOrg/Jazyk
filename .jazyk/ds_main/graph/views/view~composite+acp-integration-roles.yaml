@@ -1,0 +1,27 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/acp-integration-roles
+area:
+  target: ent:acp-agent
+  extent: area
+purpose: Which ACP roles configure clients and agents, bridge editor conversations, and execute compiler work?
+kind: composite
+title: ACP integration roles
+members:
+- ent:acp-agent
+- ent:acp-agent-profiles
+- ent:acp-chat-commands-and-updates
+- ent:acp-chat-provider-setup
+- ent:acp-conversation-replay-and
+- ent:acp-embedded-agent
+- ent:acp-ide-proxy
+- ent:acp-registration
+- ent:acp-worker-sessions
+query:
+  parent: ent:acp-agent
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:acp-agent
+    reasoning: The ACP specification documents profiles, registration, the embedded agent, the IDE proxy, and worker sessions alongside provider setup, chat updates, replay, and steering. Those roles are separate parts of the ACP integration.

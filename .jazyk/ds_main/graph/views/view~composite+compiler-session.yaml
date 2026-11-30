@@ -1,0 +1,23 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/compiler-session
+area:
+  target: ent:session
+  extent: area
+purpose: Which parts of a compiler session assemble its context, run the agent, stage changes, and preserve a trace?
+kind: composite
+title: Compiler session responsibilities
+members:
+- ent:session
+- ent:session-changeset
+- ent:session-execution
+- ent:session-prompt
+- ent:session-trace
+query:
+  parent: ent:session
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:session
+    reasoning: The Sessions specification distinguishes the assembled prompt, scoped execution, staged changeset, and recorded trace. The view presents those four responsibilities as parts of a session.

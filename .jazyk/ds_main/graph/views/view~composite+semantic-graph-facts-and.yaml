@@ -1,0 +1,27 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/semantic-graph-facts-and
+area:
+  target: ent:semantic-graph
+  extent: area
+purpose: What does the semantic graph store about the domain, its obligations, and their source evidence?
+kind: composite
+title: Semantic graph facts and evidence
+members:
+- ent:semantic-graph
+- ent:criterion
+- ent:derived-graph-data
+- ent:diagnostic
+- ent:entity
+- ent:graph-identifiers
+- ent:graph-provenance
+- ent:requirement
+- ent:section-coverage
+query:
+  parent: ent:semantic-graph
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:semantic-graph
+    reasoning: The model defines entities, requirements, criteria, and diagnostics and gives identity, provenance, section coverage, and derived graph data separate roles. The saved direct children describe that division.

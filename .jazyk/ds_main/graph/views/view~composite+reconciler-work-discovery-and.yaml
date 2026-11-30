@@ -1,0 +1,25 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/reconciler-work-discovery-and
+area:
+  target: ent:reconciler
+  extent: area
+purpose: Which reconciler responsibilities turn document changes into ready batches and requirement-pair reviews?
+kind: composite
+title: Reconciler work discovery and scheduling
+members:
+- ent:reconciler
+- ent:anchor-relocation
+- ent:batching
+- ent:dirty-set
+- ent:goal-derivation
+- ent:readiness
+- ent:requirement-pairs
+query:
+  parent: ent:reconciler
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:reconciler
+    reasoning: The Reconciler specification assigns separate responsibilities to anchor relocation, dirty evidence, goal derivation, pair judgment, readiness, and batch formation. The view shows those roles within the same documented boundary.

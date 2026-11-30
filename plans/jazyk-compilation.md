@@ -4256,3 +4256,7 @@ Approved proposals 67 through 82 via deterministic MCP acceptance. Verified the 
 Approved proposals 83 through 88 via deterministic MCP acceptance. Verified the exact inserted prose and quote-backed fact for each.
 
 All 88 proposals were ratified by generation 1701. Acceptance opened six new pair comparisons for the now-quoted composition requirements. Generation 1702 judged all six against the exact published text. The deterministic tail at 1703 refreshed size advisories, including one new warning for the Control Plane section. Zero mandatory graph work and zero pending ratifications remain. The diagram review is next, before the separate generation release.
+
+### Architecture and deliverable verification
+
+Generation 1704 saved 13 architectural containment diagrams and five reasoned suppressions in the one scheduled architecture batch. The suppressions covered three repetitive ancestor views and two flows that mixed unrelated scenarios. Nine prior authored diagrams were preserved. All 18 diagram-coverage goals cleared. The emitted PlantUML lists the expected direct children. Inspection of the new SVGs found a renderer defect: isolated nested children were omitted, so the SVGs show only their boundary. The renderer follow-up is isolated from the graph work. Three existing programmatic verification rows reopened after the test assertion for the settled alignment marker changed.

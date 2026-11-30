@@ -1,0 +1,26 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/gui-serving-and-editor
+area:
+  target: ent:gui
+  extent: area
+purpose: Which capabilities does the Jazyk GUI expose for projects, graph inspection, work, editing, and conversations?
+kind: composite
+title: GUI serving and editor capabilities
+members:
+- ent:gui
+- ent:gui-conversations
+- ent:gui-document-and-fact-editing
+- ent:gui-event-stream
+- ent:gui-graph-inspection
+- ent:gui-jobs
+- ent:gui-project-files
+- ent:local-gui-serving
+query:
+  parent: ent:gui
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:gui
+    reasoning: The GUI specification distinguishes local serving from project files, graph inspection, editing, jobs, event streaming, and conversations. The view shows these capabilities within their documented serving boundary.

@@ -1,0 +1,28 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/graph-store-publication-and
+area:
+  target: ent:graph-store
+  extent: area
+purpose: Which graph store responsibilities validate and publish changes, persist current facts, and preserve build history?
+kind: composite
+title: Graph store publication and recovery
+members:
+- ent:graph-store
+- ent:build-progress-records
+- ent:change-records
+- ent:graph-commit-protocol
+- ent:graph-mutations
+- ent:graph-store-format
+- ent:journal
+- ent:structural-limits
+- ent:sweep
+- ent:validation-gates
+query:
+  parent: ent:graph-store
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:graph-store
+    reasoning: The store specification separates mutations, validation, and the commit protocol from storage format, change records, journal, and build progress. Structural limits and the sweep are maintained as distinct store responsibilities.

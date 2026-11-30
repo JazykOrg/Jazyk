@@ -1,0 +1,38 @@
+id: flow:ent:jazyk:docs/frontends/wasm.md
+boundary:
+  target: ent:jazyk
+  parent: null
+  scope: public
+  rule:
+    version: 1
+    family: flow
+    soft: 3
+    hard: 11
+target: ent:jazyk
+family: flow
+candidates:
+  req:wasm-1wrj: a5cde26c51789525
+  req:wasm-diagrams-xxtd: 0bb75fa5bc6babc8
+  req:wasm-the-inbox-jma3: 1a9492fe3b138675
+  req:wasm-the-inbox-kph3: 4c250e09bd011619
+  req:wasm-what-a-tab-does-not-do-7qd5: dc56939a846c49e2
+  req:wasm-what-a-tab-does-not-do-r3zq: fbffa0ef51ead4ea
+kinds:
+- activity
+- sequence
+- communication
+count: 6
+soft: 3
+hard: 11
+reason: The six candidates cover shared engine code, browser diagram rendering, Inbox answers, and unavailable native capabilities. Only the Inbox requirements describe the same scenario, so combining the rest would imply an execution order the browser specification does not state.
+ruleVersion: 1
+provenance:
+  derived:
+    from:
+    - req:wasm-1wrj
+    - req:wasm-diagrams-xxtd
+    - req:wasm-the-inbox-jma3
+    - req:wasm-the-inbox-kph3
+    - req:wasm-what-a-tab-does-not-do-7qd5
+    - req:wasm-what-a-tab-does-not-do-r3zq
+    reasoning: The six candidates cover shared engine code, browser diagram rendering, Inbox answers, and unavailable native capabilities. Only the Inbox requirements describe the same scenario, so combining the rest would imply an execution order the browser specification does not state.

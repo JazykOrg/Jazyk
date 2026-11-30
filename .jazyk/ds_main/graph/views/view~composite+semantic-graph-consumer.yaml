@@ -1,0 +1,23 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/semantic-graph-consumer
+area:
+  target: ent:consumers
+  extent: area
+purpose: Which workflows use the semantic graph to build deliverables, generate documentation, extract intent, or track work?
+kind: composite
+title: Semantic graph consumer workflows
+members:
+- ent:consumers
+- ent:decompilation
+- ent:documentation-generation
+- ent:generation
+- ent:project-management
+query:
+  parent: ent:consumers
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:consumers
+    reasoning: The Consumers documentation describes generation, documentation generation, decompilation, and project management as distinct workflows. The view shows their common consumer boundary.

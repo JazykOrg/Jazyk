@@ -1,0 +1,24 @@
+# Jazyk view: what one diagram shows, curated. Written by jazyk: edit the docs, not this file.
+# yaml-language-server: $schema=https://jazyk.org/schemas/view.json
+id: view:composite/entity-structure-and-review
+area:
+  target: ent:entity
+  extent: area
+purpose: Which concepts organize entities and check that their definitions, parts, and instances agree with the documents?
+kind: composite
+title: Entity structure and review
+members:
+- ent:entity
+- ent:containment-level
+- ent:entity-abstraction
+- ent:entity-review
+- ent:grouping
+- ent:instance-conformance
+query:
+  parent: ent:entity
+  depth: 1
+provenance:
+  derived:
+    from:
+    - ent:entity
+    reasoning: The Entity specification and goal pages distinguish containment levels and grouping, entity review and abstraction, and instance conformance. The view treats them as concepts for organizing and reviewing entities.

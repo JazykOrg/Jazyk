@@ -7,6 +7,7 @@ subjects:
 - ent:acp-registration
 message: ent:acp-registration is derived and no document states it.
 reasoning: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration. These exact source-backed responsibilities preserve existing secondary roles. (from ent:acp-agent, req:acp-paseo-client-setup-6jcx, req:acp-registration-03xp, req:acp-registration-rp15, req:acp-registration-t6j1, req:acp-registration-vrvz, req:acp-registration-w153)
+lifecycle: resolved
 prompt:
   question: 'Should docs/frontends/acp.md state it? "ACP registration: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/frontends/acp.md /acp/registration
+  status: applied

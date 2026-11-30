@@ -7,6 +7,7 @@ subjects:
 - ent:file-ownership-and-conventions
 message: ent:file-ownership-and-conventions is derived and no document states it.
 reasoning: Generation uses file ownership and conventions to preserve exclusive implementation paths, shared support and safe file operations. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:generation, req:gen-file-ownership-and-4bfs, req:gen-file-ownership-and-603e, req:gen-file-ownership-and-9k1w, req:gen-file-ownership-and-b8ea, req:gen-file-ownership-and-cwc0, req:gen-file-ownership-and-fagy, req:gen-file-ownership-and-hg7a, req:gen-file-ownership-and-j51t, req:gen-file-ownership-and-m4dj, req:gen-file-ownership-and-m6sj, req:gen-file-ownership-and-m75s, req:gen-file-ownership-and-n56n, req:gen-file-ownership-and-wzps, req:gen-file-ownership-and-x53g, req:gen-file-ownership-and-xhse, req:generate-file-and-command-tools-13fv, req:generate-file-and-command-tools-2x6v, req:generate-file-and-command-tools-53ws, req:generate-file-and-command-tools-9jgx, req:generate-file-and-command-tools-eq9n, req:generate-file-and-command-tools-v79k, req:generate-file-and-command-tools-xcnw, req:generate-gate-tavn, req:gen-avpv)
+lifecycle: resolved
 prompt:
   question: 'Should docs/consumers/gen.md state it? "File ownership and conventions: Generation uses file ownership and conventions to preserve exclusive implementation paths, shared support and safe file operations."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/consumers/gen.md /generation/file-ownership-and-conventions
+  status: applied

@@ -4,17 +4,7 @@ id: ent:acp-chat-commands-and-updates
 name: ACP chat commands and updates
 definition: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.
 parent: ent:acp-agent
-provenance:
-  derived:
-    from:
-    - ent:acp-agent
-    - req:acp-dual-write-tools-7may
-    - req:acp-edit-effects-390z
-    - req:acp-slash-commands-2nyz
-    - req:acp-slash-commands-82be
-    - req:acp-slash-commands-fsd5
-    - req:acp-slash-commands-jsg0
-    - req:acp-slash-commands-kssh
-    - req:acp-slash-commands-mb4b
-    - req:acp-slash-commands-mb8w
-    reasoning: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/chat-sessions/slash-commands
+  quote: 'ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.'

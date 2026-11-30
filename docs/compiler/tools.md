@@ -304,6 +304,8 @@ There is no write tool for relationships or state machines. They are
   proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
 - `delete_criterion({id, reason})`: a criterion the documents no longer support.
 
+MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.
+
 ### Grouping tools
 
 Two write tools in the graph group build and unbuild

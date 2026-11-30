@@ -355,7 +355,9 @@ sections:
         field. An empty artifact resolves to the deliverable directory itself and fails at
         run time with a path that explains nothing; the rejection at record time says what
         to fix.
-    hash: 5ea82041babe95c8
+
+      File ownership and conventions: Generation uses file ownership and conventions to preserve exclusive implementation paths, shared support and safe file operations.
+    hash: 80e9cad62d467a5b
   /generation/incremental-regeneration:
     title: Incremental regeneration
     kind: heading
@@ -417,7 +419,9 @@ sections:
       run per file. The snapshot is the diff baseline for frontends: the
       [GUI](../frontends/gui.md#editor-specification) shows what the last generation changed
       against it. A file the run creates fresh has no baseline.
-    hash: b6159ddc5d2d8154
+
+      Incremental regeneration: Incremental regeneration uses component grouping and current fact evidence to regenerate only needed parts in dependency order.
+    hash: 0c0e4d6cde998315
   /generation/invented-choices:
     title: Invented choices
     kind: heading
@@ -463,7 +467,9 @@ sections:
       new manifest omits resolves, so a regeneration under better documents clears its own
       debt, and a choice it repeats keeps its diagnostic, so triage and answers survive
       regeneration.
-    hash: a9f8ed96865d6b25
+
+      Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation.
+    hash: d76cfa229df10455
   /generation/invented-choices/the-unattached-remainder:
     title: The unattached remainder
     kind: heading
@@ -635,7 +641,9 @@ sections:
       inputs through the project snapshot when text file tools cannot carry them, or when
       an older deliverable layout places the input outside its directory. Source write
       boundaries still apply.
-    hash: 8a2ed54be826e37a
+
+      Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.
+    hash: 87f1c3521f114055
   /generation/requirement-source-locations:
     title: Requirement source locations
     kind: heading
@@ -843,7 +851,9 @@ sections:
       checked. When no falsifiable assertion is available from the artifact at hand, the row
       is `llm`. Choosing `llm` is a correct outcome, not a failure to try harder; inventing a
       stand-in assertion is the failure.
-    hash: 3c48de63ce239e22
+
+      Test runners: Generation uses test runners to execute recorded tests and retain criterion evidence for the deliverable.
+    hash: 1bf56d048ec75c93
   /generation/the-build:
     title: The build
     kind: heading
@@ -910,7 +920,9 @@ sections:
 
       The build is a fact the generator derives from the requirements, like every other
       choice about form. Jazyk holds no list of media and no template per format.
-    hash: 88b23b80e69d0030
+
+      Deliverable build: The deliverable build records the selected medium and assembles and checks its promised artifact when that medium requires a build.
+    hash: 40037882a4c78709
   /generation/the-build/code-block-1:
     title: yaml
     kind: code-block
@@ -1505,7 +1517,9 @@ sections:
       `failing` row is a diagnostic, never a goal: `verification_tasks` and the board leave
       it alone until its test or files change. `jazyk test` and `run_tests` with no target
       rerun it anyway, because a rerun is what a person asking for one wants.
-    hash: b87fa56e452cc305
+
+      Generation ledger: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files.
+    hash: f14d2277cc8207be
   /generation/the-ledger/status-words:
     title: Status words
     kind: heading

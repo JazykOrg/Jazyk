@@ -7,6 +7,7 @@ subjects:
 - ent:generation-ledger
 message: ent:generation-ledger is derived and no document states it.
 reasoning: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:generation, req:compiler-outputs-p6fx, req:gen-coverage-as-a-graph-query-btv4, req:gen-coverage-as-a-graph-query-jd34, req:gen-coverage-as-a-graph-query-vgvv, req:gen-deletion-prunes-the-ledger-6dzt, req:gen-deletion-prunes-the-ledger-71kw, req:gen-rows-recorded-over-an-open-1hh3, req:gen-rows-recorded-over-an-open-4vz5, req:gen-rows-recorded-over-an-open-86fr, req:gen-rows-recorded-over-an-open-f4bf, req:gen-status-is-derived-never-7n3p, req:gen-status-is-derived-never-7yjw, req:gen-status-is-derived-never-b08f, req:gen-status-is-derived-never-bgfe, req:gen-status-is-derived-never-btg2, req:gen-status-is-derived-never-ez74, req:gen-status-is-derived-never-j08v, req:gen-status-is-derived-never-kmx0, req:gen-status-is-derived-never-qt3m, req:gen-status-is-derived-never-sfv6, req:gen-status-is-derived-never-x4jt, req:gen-status-words-0zwe, req:gen-status-words-8vcs, req:gen-status-words-ps8b, req:gen-status-words-smbx, req:gen-status-words-v608, req:gen-the-cascade-9ax8, req:gen-the-cascade-q10f, req:gen-the-cascade-wh65, req:gen-the-cascade-ykze, req:gen-the-ledger-0yqv, req:gen-the-ledger-10b9, req:gen-the-ledger-1ks5, req:gen-the-ledger-8v1g, req:gen-the-ledger-h2nm, req:gen-the-ledger-jhtb)
+lifecycle: resolved
 prompt:
   question: 'Should docs/consumers/gen.md state it? "Generation ledger: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/consumers/gen.md /generation/the-ledger/status-is-derived-never-stored
+  status: applied

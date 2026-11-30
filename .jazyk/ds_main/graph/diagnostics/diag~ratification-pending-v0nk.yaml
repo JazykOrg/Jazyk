@@ -7,6 +7,7 @@ subjects:
 - ent:mcp-write-tools
 message: ent:mcp-write-tools is derived and no document states it.
 reasoning: MCP write tools stage, validate and commit changes to authored graph facts and their provenance. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:mcp-server, req:tools-authored-diagram-n6ez, req:tools-authored-diagram-q067, req:tools-grouping-tools-c65n, req:tools-grouping-tools-ehak, req:tools-grouping-tools-hg26, req:tools-requirement-source-tools-cdtv, req:tools-validation-and-errors-7sdd, req:tools-validation-and-errors-7sen, req:tools-validation-and-errors-89ye, req:tools-validation-and-errors-8p7k, req:tools-validation-and-errors-jfqp, req:tools-validation-and-errors-s225, req:tools-validation-and-errors-w30c, req:tools-validation-and-errors-z52b, req:tools-view-tools-ajvg, req:tools-view-tools-fhhm, req:tools-view-tools-fyj8, req:tools-view-tools-p7er, req:tools-write-tools-0fet, req:tools-write-tools-1gtm, req:tools-write-tools-30az, req:tools-write-tools-4m8d, req:tools-write-tools-58tg, req:tools-write-tools-5x2g, req:tools-write-tools-85gv, req:tools-write-tools-a251, req:tools-write-tools-bt3k, req:tools-write-tools-bzq2, req:tools-write-tools-dr1p, req:tools-write-tools-dycv, req:tools-write-tools-emwh, req:tools-write-tools-hkp1, req:tools-write-tools-qq2m, req:tools-write-tools-t4nc, req:tools-write-tools-vahe, req:tools-write-tools-yk8h)
+lifecycle: resolved
 prompt:
   question: 'Should docs/compiler/tools.md state it? "MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/compiler/tools.md /tools/write-tools
+  status: applied

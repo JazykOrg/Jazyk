@@ -4,16 +4,7 @@ id: ent:acp-chat-provider-setup
 name: ACP chat provider setup
 definition: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.
 parent: ent:acp-agent
-provenance:
-  derived:
-    from:
-    - ent:acp-agent
-    - req:acp-browser-setup-handoff-hzj2
-    - req:acp-chat-configuration-commands-kja9
-    - req:acp-chat-configuration-commands-xvqt
-    - req:acp-native-chat-sign-in-cwg8
-    - req:acp-native-chat-sign-in-pt3c
-    - req:acp-switching-agents-dbdz
-    - req:acp-switching-agents-df9d
-    - req:acp-switching-agents-vmmc
-    reasoning: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/agents/switching-agents
+  quote: 'ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.'

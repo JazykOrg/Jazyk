@@ -1372,7 +1372,9 @@ sections:
         and resolves its ratification proposal (or removes that member from a shared
         proposal). Already quoted criteria must be re-sourced through `upsert_criterion`.
       - `delete_criterion({id, reason})`: a criterion the documents no longer support.
-    hash: 1ed823fca78b6854
+
+      MCP write tools: MCP write tools stage, validate and commit changes to authored graph facts and their provenance.
+    hash: 2e7afe2c0ca3ac54
   /tools/write-tools/grouping-tools:
     title: Grouping tools
     kind: heading

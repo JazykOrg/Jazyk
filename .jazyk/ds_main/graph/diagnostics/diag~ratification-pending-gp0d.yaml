@@ -7,6 +7,7 @@ subjects:
 - ent:referenced-assets
 message: ent:referenced-assets is derived and no document states it.
 reasoning: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles. (from ent:generation, req:gen-referenced-assets-03v5, req:gen-referenced-assets-9dge, req:gen-referenced-assets-9ssf, req:gen-referenced-assets-9xds, req:gen-referenced-assets-e576, req:gen-referenced-assets-exd6, req:gen-referenced-assets-ffkk, req:gen-referenced-assets-jqjy, req:gen-referenced-assets-k3bt, req:gen-referenced-assets-kmjk, req:gen-referenced-assets-tjvk, req:gen-referenced-assets-tnym, req:gen-referenced-assets-zqkw)
+lifecycle: resolved
 prompt:
   question: 'Should docs/consumers/gen.md state it? "Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/consumers/gen.md /generation/referenced-assets
+  status: applied

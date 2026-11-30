@@ -99,6 +99,8 @@ Cloud and endpoint credentials coexist in the private machine chat-provider file
 An authentication rejection explains which provider needs setup, offers the setup
 flow and does not describe a 401 as a transient error.
 
+ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.
+
 ### Claude Code
 
 Claude Code runs as an ACP agent through the `claude-agent-acp` adapter. The
@@ -149,6 +151,8 @@ What the adapter does that a session must account for:
   the adapter's, not a missing capability; dropping the advertisement would break
   [doc edit delegation](#doc-edit-delegation), and `serve_files` is for agents with no
   editor of their own.
+
+ACP agent profiles: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence.
 
 ## Executors
 
@@ -236,6 +240,8 @@ rest later. A complete rewrite includes the whole file in one call. Append is
 limited to append-oriented artifacts or new output that cannot fit one call.
 These file-tool instructions do not change generation's
 [buffered FILE replies](../consumers/gen.md#dense-entities-generate-in-parts).
+
+ACP embedded agent: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.
 
 ### Choosing a model
 
@@ -377,6 +383,8 @@ What the store serves:
 - After any load, the proxy re-advertises the [slash commands](#slash-commands) and
   the store keeps appending to the same conversation file, so a reopened session
   behaves like the one it continues.
+
+ACP conversation replay and steering: ACP conversation replay and steering identify, list, reload and append client transcripts and negotiate ACP steering delivery.
 
 ## Worker sessions
 
@@ -714,6 +722,8 @@ Jazyk's names win over the downstream agent's. An agent that advertises its own
 `/init` is shadowed inside a jazyk project, which is the intended trade: in a jazyk
 session, `/init` is the project's own setup.
 
+ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.
+
 ## Plans
 
 Build progress is an ACP plan. The runner publishes one plan entry per goal batch,
@@ -766,6 +776,8 @@ the protocol on stdio; downstream it drives the configured agent. In between:
   session, and because a session's tools are injected when it is created, the agent's
   own jazyk tools arrive with the next session. The reply says so. The IDE's global
   agent entry works everywhere; jazyk lights up only where a project exists.
+
+ACP IDE proxy: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits.
 
 ### Doc edit delegation
 
@@ -851,6 +863,8 @@ The Zed, JetBrains, VS Code, and Cursor entries follow two rules.
   comments, trailing commas, formatting, and every other agent survive it. A rerun
   that would change nothing writes nothing; a stale `Jazyk` entry is corrected in
   place rather than duplicated.
+
+ACP registration: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.
 
 ## Protocol versions
 

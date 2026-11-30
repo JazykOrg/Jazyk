@@ -215,6 +215,8 @@ build:
 The build is a fact the generator derives from the requirements, like every other
 choice about form. Jazyk holds no list of media and no template per format.
 
+Deliverable build: The deliverable build records the selected medium and assembles and checks its promised artifact when that medium requires a build.
+
 ## The entity is the unit of generation
 
 Each [entity](../compiler/model/entity.md) is one `generate` goal. The goal's loaded set
@@ -445,6 +447,8 @@ manifest.
   run time with a path that explains nothing; the rejection at record time says what
   to fix.
 
+File ownership and conventions: Generation uses file ownership and conventions to preserve exclusive implementation paths, shared support and safe file operations.
+
 ## Dense entities generate in parts
 
 A stringent component legitimately carries 50 or more requirements, and one generation
@@ -562,6 +566,8 @@ checked. When no falsifiable assertion is available from the artifact at hand, t
 is `llm`. Choosing `llm` is a correct outcome, not a failure to try harder; inventing a
 stand-in assertion is the failure.
 
+Test runners: Generation uses test runners to execute recorded tests and retain criterion evidence for the deliverable.
+
 ## Traceability
 
 Every quote-provenanced requirement carries a verbatim `quote`
@@ -676,6 +682,8 @@ Preserve the supplied appearance and content. Saved project tasks can copy binar
 inputs through the project snapshot when text file tools cannot carry them, or when
 an older deliverable layout places the input outside its directory. Source write
 boundaries still apply.
+
+Referenced assets: Generation resolves referenced assets and records their input evidence so deliverables can use the current original bytes.
 
 ## The ledger
 
@@ -896,6 +904,8 @@ an `unimplemented` or `partial` row or an entity whose facts moved, a `verify` g
 `failing` row is a diagnostic, never a goal: `verification_tasks` and the board leave
 it alone until its test or files change. `jazyk test` and `run_tests` with no target
 rerun it anyway, because a rerun is what a person asking for one wants.
+
+Generation ledger: The generation ledger records the deliverable evidence for each entity, requirement and criterion and derives status from current facts and files.
 
 ### Status words
 
@@ -1195,6 +1205,8 @@ run per file. The snapshot is the diff baseline for frontends: the
 [GUI](../frontends/gui.md#editor-specification) shows what the last generation changed
 against it. A file the run creates fresh has no baseline.
 
+Incremental regeneration: Incremental regeneration uses component grouping and current fact evidence to regenerate only needed parts in dependency order.
+
 ## Command
 
 `jazyk gen [entity...]` runs the built-in generation worker. See
@@ -1323,6 +1335,8 @@ resolves the diagnostic. Re-recording an entity overwrites its invented set: a c
 new manifest omits resolves, so a regeneration under better documents clears its own
 debt, and a choice it repeats keeps its diagnostic, so triage and answers survive
 regeneration.
+
+Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation.
 
 ### The unattached remainder
 

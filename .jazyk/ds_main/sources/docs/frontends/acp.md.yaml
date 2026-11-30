@@ -116,7 +116,9 @@ sections:
         the adapter's, not a missing capability; dropping the advertisement would break
         [doc edit delegation](#doc-edit-delegation), and `serve_files` is for agents with no
         editor of their own.
-    hash: a9c26e0539fce59c
+
+      ACP agent profiles: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence.
+    hash: edcbeb87c8ad2721
   /acp/agents/claude-code/code-block-1:
     title: toml
     kind: code-block
@@ -173,7 +175,9 @@ sections:
       Cloud and endpoint credentials coexist in the private machine chat-provider file.
       An authentication rejection explains which provider needs setup, offers the setup
       flow and does not describe a 401 as a transient error.
-    hash: b6564cd369a9ac33
+
+      ACP chat provider setup: ACP chat provider setup configures the native chat provider and selects conversation-specific routes without starting inference.
+    hash: 1cbb386861a26e74
   /acp/browser-setup-handoff:
     title: Browser setup handoff
     kind: heading
@@ -516,7 +520,9 @@ sections:
       Jazyk's names win over the downstream agent's. An agent that advertises its own
       `/init` is shadowed inside a jazyk project, which is the intended trade: in a jazyk
       session, `/init` is the project's own setup.
-    hash: 8212670e187bd81a
+
+      ACP chat commands and updates: ACP chat commands and updates advertise and dispatch proxy commands and encode committed edits, build traces and outcomes in ACP client updates.
+    hash: 3c0abf00c66f0536
   /acp/configuration:
     title: Configuration
     kind: heading
@@ -756,7 +762,9 @@ sections:
         comments, trailing commas, formatting, and every other agent survive it. A rerun
         that would change nothing writes nothing; a stale `Jazyk` entry is corrected in
         place rather than duplicated.
-    hash: d6111d67df78abdc
+
+      ACP registration: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.
+    hash: 671717a645605b2b
   /acp/roles:
     title: Roles
     kind: heading
@@ -851,7 +859,9 @@ sections:
       - After any load, the proxy re-advertises the [slash commands](#slash-commands) and
         the store keeps appending to the same conversation file, so a reopened session
         behaves like the one it continues.
-    hash: 267fca54ae0232bd
+
+      ACP conversation replay and steering: ACP conversation replay and steering identify, list, reload and append client transcripts and negotiate ACP steering delivery.
+    hash: 2254b5095be657b4
   /acp/steering-active-turns:
     title: Steering active turns
     kind: heading
@@ -932,7 +942,9 @@ sections:
       limited to append-oriented artifacts or new output that cannot fit one call.
       These file-tool instructions do not change generation's
       [buffered FILE replies](../consumers/gen.md#dense-entities-generate-in-parts).
-    hash: 774c07fc0ac8cde3
+
+      ACP embedded agent: The embedded ACP agent adapts the shared runtime to the ACP session lifecycle, MCP connections, model selection and ACP child-turn updates.
+    hash: ec306b56aa8280e8
   /acp/the-embedded-agent/choosing-a-model:
     title: Choosing a model
     kind: heading
@@ -1065,7 +1077,9 @@ sections:
         session, and because a session's tools are injected when it is created, the agent's
         own jazyk tools arrive with the next session. The reply says so. The IDE's global
         agent entry works everywhere; jazyk lights up only where a project exists.
-    hash: 8cd6c8bccd347a6c
+
+      ACP IDE proxy: The ACP IDE proxy bridges editor clients and configured agents, forwarding updates and delegating session-scoped Jazyk operations and file edits.
+    hash: ff62d06c34d45c7c
   /acp/the-ide-proxy/doc-edit-delegation:
     title: Doc edit delegation
     kind: heading

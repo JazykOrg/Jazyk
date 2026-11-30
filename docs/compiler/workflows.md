@@ -100,3 +100,5 @@ Publication remains a managed delivery operation. A workflow can prepare the
 candidate, then the editor offers the selected deliveries with their destination
 and existing confirmation. Publication is never selected by default. Reloading
 must not silently repeat a publication. Downloads are explicit artifact actions.
+
+Workflow: A Workflow is an engine-owned job that executes selected actions in order for one document set and retains its results independently of the editor page.

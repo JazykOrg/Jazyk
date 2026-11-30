@@ -4,17 +4,7 @@ id: ent:acp-conversation-replay-and
 name: ACP conversation replay and steering
 definition: ACP conversation replay and steering identify, list, reload and append client transcripts and negotiate ACP steering delivery.
 parent: ent:acp-agent
-provenance:
-  derived:
-    from:
-    - ent:acp-agent
-    - req:acp-session-store-4mm3
-    - req:acp-session-store-cjvy
-    - req:acp-session-store-fn6a
-    - req:acp-session-store-fxky
-    - req:acp-session-store-yrd4
-    - req:acp-steering-active-turns-41rr
-    - req:acp-steering-adapter-bcn7
-    - req:acp-steering-adapter-v0e1
-    - req:acp-steering-active-turns-gaj1
-    reasoning: ACP conversation replay and steering identify, list, reload and append client transcripts and negotiate ACP steering delivery. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/sessions/session-store
+  quote: 'ACP conversation replay and steering: ACP conversation replay and steering identify, list, reload and append client transcripts and negotiate ACP steering delivery.'

@@ -4,14 +4,7 @@ id: ent:acp-registration
 name: ACP registration
 definition: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.
 parent: ent:acp-agent
-provenance:
-  derived:
-    from:
-    - ent:acp-agent
-    - req:acp-paseo-client-setup-6jcx
-    - req:acp-registration-03xp
-    - req:acp-registration-rp15
-    - req:acp-registration-t6j1
-    - req:acp-registration-vrvz
-    - req:acp-registration-w153
-    reasoning: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration. These exact source-backed responsibilities preserve existing secondary roles.
+mentions:
+- doc: docs/frontends/acp.md
+  section: /acp/registration
+  quote: 'ACP registration: ACP registration installs or documents client entries for the Jazyk ACP command and preserves existing client configuration.'

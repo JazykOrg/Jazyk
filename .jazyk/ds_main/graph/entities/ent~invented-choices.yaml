@@ -4,20 +4,7 @@ id: ent:invented-choices
 name: Invented choices
 definition: Generation records invented choices for human review and reports the unattached part of an implementation.
 parent: ent:generation
-provenance:
-  derived:
-    from:
-    - ent:generation
-    - req:compilation-edit-paths-3bn7
-    - req:gen-invented-choices-41ph
-    - req:gen-invented-choices-6rzt
-    - req:gen-invented-choices-bswq
-    - req:gen-invented-choices-j70f
-    - req:gen-invented-choices-m3jw
-    - req:gen-pluggable-workers-tbzp
-    - req:gen-the-unattached-remainder-0hjm
-    - req:gen-the-unattached-remainder-7ezs
-    - req:gen-the-unattached-remainder-8d9q
-    - req:gen-the-unattached-remainder-wse3
-    - req:generate-invented-choices-c951
-    reasoning: Generation records invented choices for human review and reports the unattached part of an implementation. The exact Generation-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/consumers/gen.md
+  section: /generation/invented-choices
+  quote: 'Invented choices: Generation records invented choices for human review and reports the unattached part of an implementation.'

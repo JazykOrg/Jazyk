@@ -215,13 +215,27 @@ The final three entity openings were 121 to 143 KB each. Repeated full boards
 were about 8 MB and took around 16 seconds to read. Provide a scoped entity
 review view with exact membership, current blockers, and evidence by lookup.
 
-At the end of the slice, one generation release gated 3,719 rows, and 88 distinct
-ratifications required human choices. Some rows would still have prerequisites
-after release. Show the release once with its generation and affected row count.
-Show remaining prerequisites and individually actionable ratifications alongside
-it. A model-free finalization operation should report the saved checkpoint and
-post-check generations, the verdict, and the graph, ledger, and diagnostic
-writes. Preserve release freshness and existing checks.
+The continuation ended at signed `e0c1e8822` on `17bc8623` after 454 pair
+outcomes and 17 entity reviews. The last batch added 41 quoted criteria on 12
+requirements and resolved three goals. Its `done` took 60.88 seconds, compared
+with about 17 to 22 seconds for an ordinary pair checkpoint. The call committed
+criteria at g76. Deterministic checks then updated four existing warning texts at
+g77 before the reply. `done.generation` reported 76 and its verdict described
+the g77 state. No model session or task execution ran during this finalization.
+
+Independent status and board reads at g77 reported coverage of 829 of 829
+sections, zero mandatory open, failed, or parked goals, zero waiting pairs and
+zero errors. They also reported 36 warnings, 1,252 optional goals, 88 individual
+human ratifications, and one generation release gate affecting 3,719 rows.
+
+Show the release once with its generation and affected row count. Show remaining
+prerequisites and individually actionable ratifications alongside it. A model-free
+finalization operation should report the saved checkpoint and post-check
+generations, the verdict, and the graph, ledger, and diagnostic writes. Preserve
+`done.generation` as the batch's committed generation and add `verdictGeneration`
+or an explicit post-check field for the verdict's snapshot. Measure the final
+check, publication, and response board phases separately. Preserve release
+freshness and existing checks.
 
 ## The dogfood's rate (2026-09-08)
 

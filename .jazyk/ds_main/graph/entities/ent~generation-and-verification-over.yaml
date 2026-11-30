@@ -4,39 +4,7 @@ id: ent:generation-and-verification-over
 name: Generation and verification over MCP
 definition: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.
 parent: ent:mcp-server
-provenance:
-  derived:
-    from:
-    - ent:mcp-server
-    - req:mcp-generation-and-verification-1gtb
-    - req:mcp-generation-and-verification-2y0m
-    - req:mcp-generation-and-verification-3t1m
-    - req:mcp-generation-and-verification-3vgq
-    - req:mcp-generation-and-verification-5r6e
-    - req:mcp-generation-and-verification-621z
-    - req:mcp-generation-and-verification-9g4v
-    - req:mcp-generation-and-verification-c0m8
-    - req:mcp-generation-and-verification-cvr7
-    - req:mcp-generation-and-verification-dh1y
-    - req:mcp-generation-and-verification-ekra
-    - req:mcp-generation-and-verification-er6r
-    - req:mcp-generation-and-verification-fkks
-    - req:mcp-generation-and-verification-twfp
-    - req:mcp-generation-and-verification-z8h0
-    - req:tools-binding-tools-bkzy
-    - req:tools-binding-tools-zjrm
-    - req:tools-decompilation-tools-1vag
-    - req:tools-decompilation-tools-x5f9
-    - req:tools-generation-tools-8s6z
-    - req:tools-generation-tools-b9r4
-    - req:tools-generation-tools-d7jm
-    - req:tools-generation-tools-h86k
-    - req:tools-generation-tools-nzgr
-    - req:tools-generation-tools-qbdx
-    - req:tools-generation-tools-yv47
-    - req:tools-verification-tools-d34q
-    - req:tools-verification-tools-erpw
-    - req:tools-verification-tools-pdr5
-    - req:tools-verification-tools-sxzn
-    - req:tools-verification-tools-tz9h
-    reasoning: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/generation-and-verification-over-mcp
+  quote: 'Generation and verification over MCP: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.'

@@ -64,7 +64,11 @@ sections:
         Store --> PM;
         Store --> Docsgen;
       ```
-    hash: 8170c31db76cd8d7
+
+      Consumers: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.
+
+      Frontends: Compiler integration surfaces that expose the Jazyk graph to tools and users.
+    hash: 55ea8746ecef431d
   /jazyk/architecture/code-block-1:
     title: mermaid
     kind: code-block

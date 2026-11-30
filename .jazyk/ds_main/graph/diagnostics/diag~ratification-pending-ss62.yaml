@@ -7,6 +7,7 @@ subjects:
 - ent:frontends
 message: ent:frontends is derived and no document states it.
 reasoning: The Frontends section in docs/main.md names this family and these members. The grouping makes that documented organization visible in Jazyk's level. (from ent:cli, ent:mcp-server, ent:language-server, ent:viewer, ent:gui)
+lifecycle: resolved
 prompt:
   question: 'Should docs/main.md state it? "Frontends: Compiler integration surfaces that expose the Jazyk graph to tools and users."'
   options:
@@ -19,3 +20,7 @@ prompt:
   - label: Retract
     answer: retract
   freeform: true
+answer:
+  choice: 0
+  text: Insert into docs/main.md /jazyk/architecture
+  status: applied

@@ -129,6 +129,8 @@ The short configuration lock and `baseHash` comparison still protect replacement
 On a compile serving, `done` is the one finishing call: the session prompt says
 `done`, so the model never translates a verb.
 
+MCP toolsets: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.
+
 ## MCP into ACP sessions
 
 When jazyk creates an [ACP session](./acp.md#worker-sessions), it injects one MCP
@@ -203,6 +205,8 @@ default: the `session/new` entry names the `jazyk mcp` command and the agent spa
 it. An agent that advertises `mcpCapabilities.http` in its `initialize` reply gets
 the same serving over [MCP over HTTP](#mcp-over-http) by default
 ([worker sessions](./acp.md#worker-sessions)).
+
+MCP transport: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions.
 
 ## Workflow skills
 
@@ -415,6 +419,8 @@ notice it prints (`--once` for a single blocking wake-up), or call `await_change
   counts (open, blocked, parked, failed, per class), the open diagnostic counts, the
   pending generation work, the pending verification work grouped by reason, and the
   workflow modes with the gated counts.
+
+MCP work loop: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.
 
 ### Watching edits
 
@@ -891,6 +897,8 @@ A fix-fail-reverify cycle is self-terminating: editing a deliverable file re-sta
 exactly the rows whose files hash moved, and the pending list shrinks monotonically
 once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the
 whole cascade afterward, one line per journal entry.
+
+Generation and verification over MCP: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.
 
 ## Transcripts
 

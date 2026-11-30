@@ -126,6 +126,10 @@ graph TD;
   Store --> Docsgen;
 ```
 
+Consumers: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.
+
+Frontends: Compiler integration surfaces that expose the Jazyk graph to tools and users.
+
 ## Compiler
 
 The compiler reconciles the documentation into the semantic graph, surfaces ambiguity,

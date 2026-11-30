@@ -4,35 +4,7 @@ id: ent:mcp-toolsets
 name: MCP toolsets
 definition: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.
 parent: ent:mcp-server
-provenance:
-  derived:
-    from:
-    - ent:mcp-server
-    - req:mcp-toolsets-1x1h
-    - req:mcp-toolsets-3pe8
-    - req:mcp-toolsets-4nj0
-    - req:mcp-toolsets-5sxz
-    - req:mcp-toolsets-6ra9
-    - req:mcp-toolsets-9853
-    - req:mcp-toolsets-agp3
-    - req:mcp-toolsets-db3b
-    - req:mcp-toolsets-eejq
-    - req:mcp-toolsets-fhc4
-    - req:mcp-toolsets-gfq4
-    - req:mcp-toolsets-gg8v
-    - req:mcp-toolsets-h1q0
-    - req:mcp-toolsets-hgnd
-    - req:mcp-toolsets-jcsm
-    - req:mcp-toolsets-k9yq
-    - req:mcp-toolsets-pv1m
-    - req:mcp-toolsets-r31n
-    - req:mcp-toolsets-s4vv
-    - req:mcp-toolsets-tcpc
-    - req:mcp-workflow-skills-x7a5
-    - req:tools-toolsets-0tkg
-    - req:tools-toolsets-58qr
-    - req:tools-toolsets-9cfy
-    - req:tools-toolsets-da3z
-    - req:tools-toolsets-kqw8
-    - req:tools-toolsets-ncwa
-    reasoning: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/toolsets
+  quote: 'MCP toolsets: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.'

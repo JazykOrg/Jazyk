@@ -7,11 +7,7 @@ not_about:
 - req:main-frontends-43av
 definition: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.
 parent: ent:jazyk
-provenance:
-  derived:
-    from:
-    - ent:generation
-    - ent:decompilation
-    - ent:project-management
-    - ent:documentation-generation
-    reasoning: The Consumers section in docs/main.md names this family and these members. The grouping makes that documented organization visible in Jazyk's level.
+mentions:
+- doc: docs/main.md
+  section: /jazyk/architecture
+  quote: 'Consumers: Downstream workflows that use the Jazyk graph for generation, decompilation, project management, and generated documentation.'

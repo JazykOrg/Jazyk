@@ -4,41 +4,7 @@ id: ent:mcp-work-loop
 name: MCP work loop
 definition: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.
 parent: ent:mcp-server
-provenance:
-  derived:
-    from:
-    - ent:mcp-server
-    - req:mcp-reads-and-locking-97te
-    - req:mcp-reads-and-locking-hwz5
-    - req:mcp-reads-and-locking-xem2
-    - req:mcp-recoverable-changesets-3m3q
-    - req:mcp-recoverable-changesets-6rzh
-    - req:mcp-recoverable-changesets-9p0f
-    - req:mcp-recoverable-changesets-a5q0
-    - req:mcp-recoverable-changesets-m4n2
-    - req:mcp-recoverable-changesets-qx52
-    - req:mcp-stop-fence-9nkv
-    - req:mcp-stop-fence-gjar
-    - req:mcp-the-work-loop-1mzt
-    - req:mcp-the-work-loop-60bs
-    - req:mcp-the-work-loop-8wd5
-    - req:mcp-the-work-loop-9h2k
-    - req:mcp-the-work-loop-c1pz
-    - req:mcp-the-work-loop-e0wx
-    - req:mcp-the-work-loop-gb70
-    - req:mcp-the-work-loop-nkhz
-    - req:mcp-the-work-loop-p1kb
-    - req:mcp-the-work-loop-smb3
-    - req:mcp-transcripts-xcvg
-    - req:mcp-transcripts-zfc8
-    - req:mcp-watching-edits-7m2m
-    - req:mcp-watching-edits-apq1
-    - req:mcp-watching-edits-b0t7
-    - req:mcp-watching-edits-ghgn
-    - req:mcp-watching-edits-jmg8
-    - req:mcp-watching-edits-rk48
-    - req:mcp-watching-edits-yx7s
-    - req:tools-open-work-tools-adba
-    - req:tools-open-work-tools-bdd5
-    - req:tools-open-work-tools-gq21
-    reasoning: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence. The exact MCP Server-led statements cite its authored contract, and each move preserves existing secondary roles.
+mentions:
+- doc: docs/frontends/mcp.md
+  section: /mcp/the-work-loop
+  quote: 'MCP work loop: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.'

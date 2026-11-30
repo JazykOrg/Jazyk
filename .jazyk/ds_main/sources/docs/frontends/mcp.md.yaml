@@ -535,7 +535,9 @@ sections:
       exactly the rows whose files hash moved, and the pending list shrinks monotonically
       once tests pass. [`jazyk ripple docs/orders.md`](./cli.md#jazyk-ripple) replays the
       whole cascade afterward, one line per journal entry.
-    hash: b0ce772675d8ef0e
+
+      Generation and verification over MCP: Generation and verification over MCP expose the binding, delivery and verification evidence workflows supported by each serving.
+    hash: 323d2822b4053d0f
   /mcp/generation-and-verification-over-mcp/code-block-1:
     title: ''
     kind: code-block
@@ -661,7 +663,9 @@ sections:
       it. An agent that advertises `mcpCapabilities.http` in its `initialize` reply gets
       the same serving over [MCP over HTTP](#mcp-over-http) by default
       ([worker sessions](./acp.md#worker-sessions)).
-    hash: 458d993dbfdc6258
+
+      MCP transport: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions.
+    hash: 0c0c2e17bbf8216c
   /mcp/mcp-over-http:
     title: MCP over HTTP
     kind: heading
@@ -925,7 +929,9 @@ sections:
         counts (open, blocked, parked, failed, per class), the open diagnostic counts, the
         pending generation work, the pending verification work grouped by reason, and the
         workflow modes with the gated counts.
-    hash: b6290925601aca4a
+
+      MCP work loop: The MCP work loop discovers work, observes changes, preserves staged work and records completion and recovery evidence.
+    hash: 28b86d8a4574213d
   /mcp/the-work-loop/watching-edits:
     title: Watching edits
     kind: heading
@@ -1103,7 +1109,9 @@ sections:
 
       On a compile serving, `done` is the one finishing call: the session prompt says
       `done`, so the model never translates a verb.
-    hash: 8bc8d8834755c3eb
+
+      MCP toolsets: MCP toolsets determine which tools a serving exposes for the selected workflow and the active scope.
+    hash: a1089e6a86c44c07
   /mcp/transcripts:
     title: Transcripts
     kind: heading

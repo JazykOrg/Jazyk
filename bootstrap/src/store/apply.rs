@@ -182,6 +182,17 @@ impl Store {
         let sync_entries = parsed
             .map(|parsed| self.sync_docs_for_commit(parsed))
             .unwrap_or_default();
+        // A dual write can rebase after another answer or triage. Journal only
+        // goals still live in the store where the answer actually lands.
+        if current_commit.kind == "answer" {
+            current_commit.resolved.retain(|resolution| {
+                resolution
+                    .goal
+                    .strip_prefix("g:answer:")
+                    .is_some_and(|id| crate::goals::Answer::is_live(self, id))
+            });
+        }
+        let commit = &current_commit;
         let generation = self.status.generation + 1;
         let build = format!("g{}", generation);
         let mut remap: BTreeMap<String, String> = BTreeMap::new();

@@ -405,9 +405,9 @@ fn composite_emitter_frames_parts() {
     assert_eq!(c[3], "component Order");
     assert_eq!(c[4], "component Order Item");
     assert_eq!(c[5], "}");
-    assert_eq!(c[6], "component Stock API");
+    assert_eq!(c[6], "component stock API");
     assert_eq!(c[7], "Shopping Cart *-- 1..* Order Item");
-    assert_eq!(c[8], "Shopping Cart ..> Stock API");
+    assert_eq!(c[8], "Shopping Cart ..> stock API");
 }
 
 #[test]

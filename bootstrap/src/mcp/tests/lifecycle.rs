@@ -1696,6 +1696,28 @@ fn durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner()
         serde_json::from_str::<Value>(r["content"][0]["text"].as_str().unwrap()).unwrap()
     };
     let one = make();
+    one.handle(
+        "initialize",
+        &json!({"clientInfo":{"name":"Review worker"}}),
+    )
+    .unwrap();
+    let worker = one.worker_id();
+    let observer = make();
+    let observed_goal = || {
+        let board = call(&observer, "goals", json!({"full":true}));
+        board["goals"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|goal| goal["id"] == "g:reconcile-section:docs/a.md#/a")
+            .expect("the observer sees the reconcile goal")
+            .clone()
+    };
+    let before = observed_goal();
+    assert_eq!(before["ready"], true, "{before}");
+    assert!(before.get("openBy").is_none());
+    assert!(before.get("openWork").is_none());
+
     let opened = call(&one, "begin_goals", json!({}));
     let id = opened["workId"].as_str().unwrap();
     let token = opened["ownerToken"].clone();
@@ -1707,6 +1729,16 @@ fn durable_open_work_survives_disconnect_and_expired_adoption_fences_old_owner()
     );
     assert!(staged["error"].is_null(), "{staged}");
     assert_eq!(crate::open_work::read(&out, id).unwrap().sequence, 1);
+    let after = observed_goal();
+    assert_eq!(after["ready"], before["ready"], "{after}");
+    assert_eq!(after["openBy"], json!([worker.as_str()]));
+    let work = after["openWork"].as_array().unwrap();
+    assert_eq!(work.len(), 1, "{after}");
+    assert_eq!(work[0]["workId"], id);
+    assert_eq!(work[0]["identity"]["workerId"], worker);
+    assert_eq!(work[0]["identity"]["clientName"], "Review worker");
+    assert!(work[0].get("ownerToken").is_none());
+
     let generation = crate::store::read_generation(&out);
     one.eof_finish();
     drop(one);

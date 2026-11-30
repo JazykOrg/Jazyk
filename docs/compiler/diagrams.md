@@ -141,9 +141,9 @@ The kinds, with what each reads from the graph:
   ```
 
 - `composite`: one member entity as the boundary, its children among the members as
-  parts (`[Part]`, a bracket in a part's name rendered as a parenthesis) inside
-  `component "Name" { }`, connectors from the relationships among the parts and from
-  parts to members outside the boundary.
+  parts (`component "Part" as Part`, a bracket in a part's name rendered as a
+  parenthesis) inside `component "Name" { }`, connectors from the relationships
+  among the parts and from parts to members outside the boundary.
 - `deployment`: the member entities as `artifact`s. Every attribute with a `value` on a
   member is a placement: the artifact sits inside a `node` labeled `<value> <name>`
   (`region = EU` → `node "EU region"`), and members sharing a placement share the node.
@@ -378,6 +378,10 @@ Known gaps, and the emitter rules they dictate:
   `plantuml-little` with `invalid DOT input`. The package emitter therefore never
   aliases a package: packages go by their quoted name, and the classes inside keep
   their aliases.
+- A composite with only a component boundary and bracket shorthand can be parsed
+  as a class diagram, which drops the parts when there are no connectors. Emit
+  explicit component declarations for all non-boundary members so the renderer
+  draws and links them even without connectors.
 - The crate rejects a diagram with no elements, so a view with no members renders as
   one `rectangle "<title>: no members"`.
 - In a component diagram the crate draws no `actor` (declared with an alias it drops the
